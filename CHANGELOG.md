@@ -9,6 +9,8 @@ All notable changes to Flare are documented here. This project adheres to
 
 - Default Text and Filled commands in menus, IDE tool panels and toolbars use neutral theme colors. An explicit button color still takes precedence.
 
+- FlareColorPicker preserves the brightness of grayscale colors.
+
 ## [0.62.0] - 2026-11-27
 
 ### Added

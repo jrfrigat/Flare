@@ -514,7 +514,7 @@ else
         double min = Math.Min(rf, Math.Min(gf, bf));
         double delta = max - min;
         l = (max + min) / 2.0;
-        if (delta == 0) { h = 0; s = 0; return; }
+        if (delta == 0) { h = 0; s = 0; l *= 100; return; }
         s = delta / (1 - Math.Abs(2 * l - 1));
         if (max == rf)      h = 60 * (((gf - bf) / delta) % 6);
         else if (max == gf) h = 60 * ((bf - rf) / delta + 2);

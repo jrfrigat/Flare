@@ -71,6 +71,17 @@ public class FlareColorPickerTests : FlareTestContext
         Assert.Equal("#1188EE", cut.Find($".{Css.Classes.Colorpicker.TriggerLabel}").TextContent);
     }
 
+    [Theory]
+    [InlineData("#000000")]
+    [InlineData("#808080")]
+    [InlineData("#D4D4D4")]
+    [InlineData("#FFFFFF")]
+    public void AchromaticValue_PreservesLightnessOnTrigger(string value)
+    {
+        var cut = Render<FlareColorPicker>(p => p.Add(x => x.Value, value));
+        Assert.Equal(value, cut.Find($".{Css.Classes.Colorpicker.TriggerLabel}").TextContent);
+    }
+
     [Fact]
     public void RgbaValue_WithRgbFormat_RoundTripsOnTrigger()
     {
