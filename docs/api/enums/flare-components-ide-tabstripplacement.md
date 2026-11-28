@@ -15,4 +15,5 @@ Which edge of a FlareToolPanelGroup carries its tool tab strip.
 
 ## Used by components
 
+- `FlareDockWorkspace`
 - `FlareToolPanelGroup`

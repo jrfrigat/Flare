@@ -96,6 +96,32 @@ public sealed record DockItem(
     bool BadgeDot = false,
     FlareColor BadgeColor = default);
 
+/// <summary>Identifies the branch of a horizontal split used as a side panel.</summary>
+public enum DockPanelSide
+{
+    /// <summary>The first branch in the logical reading direction.</summary>
+    Start,
+    /// <summary>The second branch in the logical reading direction.</summary>
+    End
+}
+
+/// <summary>Controls the area occupied by a side branch.</summary>
+public enum DockSidePanelMode
+{
+    /// <summary>The branch takes its assigned space in the split.</summary>
+    Docked,
+    /// <summary>Only the rail takes space in the split.</summary>
+    Collapsed,
+    /// <summary>The branch opens over adjacent content while the rail stays in the split.</summary>
+    Overlay
+}
+
+/// <summary>Supplies the presentation of a branch without changing the dock tree.</summary>
+/// <param name="SplitKey">The key of the horizontal split containing the branch.</param>
+/// <param name="Mode">The space and visibility assigned by the host.</param>
+/// <param name="RailSize">The rail width in pixels when the branch is collapsed or overlaid.</param>
+public sealed record DockSidePanel(string SplitKey, DockSidePanelMode Mode, int RailSize = 32);
+
 /// <summary>The kind of change proposed by the workspace.</summary>
 public enum DockAction
 {

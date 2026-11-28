@@ -2848,14 +2848,21 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"CanRequest", @"Func<DockAction, string?, string, bool>?", null, @"Declares which operations the application currently offers. Actual approval belongs to the callback.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"ContentTemplate", @"RenderFragment<DockItem>?", null, @"Renders content for a mounted item. Keep the type of the root component stable across moves.", null, false, false, true, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"DropZones", @"DockDropZones", @"DockDropZones.All", @"Which body regions the workspace offers as drop targets. The tab row stays available for reordering.", null, false, false, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"EndPanel", @"DockSidePanel?", null, @"Controls the presentation of the end branch of a horizontal split.", null, false, false, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"GroupActionsTemplate", @"RenderFragment<DockGroup>?", null, @"Supplies host actions at the end of a group's tab strip.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"GroupLabel", @"Func<DockGroup, string>?", null, @"Provides a localized accessible label for a group.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"Items", @"IReadOnlyList<DockItem>", null, @"Presentation entries for the keys placed in the workspace.", null, false, false, true, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"Layout", @"DockNode", null, @"The accepted topology, supplied by the application each time it changes.", null, false, false, true, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"OnChangeRequested", @"EventCallback<DockLayoutChange>", null, @"Receives a proposed transition. Apply Proposed to Layout to accept it. After asynchronous approval, check that Previous is still current before applying the proposal.", null, false, true, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"OverlayDismissed", @"EventCallback<DockPanelSide>", null, @"Requests dismissal when the user presses Escape or clicks outside an overlaid branch.", null, false, true, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"ShowDropGuide", @"bool", @"true", @"Whether the base guide is painted while a tab is dragged over a drop zone. False keeps the zones active and the move possible but draws no candidate or over highlight, so a host can present its own guide without overriding the workspace's internal classes.", null, false, false, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"SideRailTemplate", @"RenderFragment<DockPanelSide>?", null, @"Supplies the controls or labels displayed in a collapsed side rail.", null, false, false, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"StartPanel", @"DockSidePanel?", null, @"Controls the presentation of the start branch of a horizontal split.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabActionsTemplate", @"RenderFragment<DockItem>?", null, @"Optionally renders actions for a tab beside the tab button, outside it. A host command belongs here so it can be a real button; the strip starts a drag only from the grip, so an action never begins one.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabLabelTemplate", @"RenderFragment<DockItem>?", null, @"Replaces the content after the draggable icon, including the title and badge. The leading icon comes from Icon, or defaults to a vertical ellipsis. When both templates are supplied, this template takes precedence over TabTemplate.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabMarkerTemplate", @"RenderFragment<DockItem>?", null, @"Optionally renders non-interactive markers inside a tab after its content - a pin, a dirty dot, a preview state. The fragment is drawn inside the tab button, so it may contain only phrasing content; put controls in TabActionsTemplate instead.", null, false, false, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"TabStripPlacement", @"TabStripPlacement", @"TabStripPlacement.Top", @"The edge used by tab strips that have no group-specific placement.", null, false, false, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"TabStripPlacementForGroup", @"Func<DockGroup, TabStripPlacement>?", null, @"Selects the tab strip edge for each group.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabTemplate", @"RenderFragment<DockItem>?", null, @"Replaces the full non-interactive tab content and leaves a separate drag grip. Use TabLabelTemplate to keep the draggable item icon outside custom content.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"UseTabContextMenu", @"bool", @"false", @"Moves the tab actions from the end of each strip to a menu on the invoked tab. Right-click, the context-menu key, or Shift+F10 opens that menu.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
@@ -9981,6 +9988,36 @@ public static class ComponentApiRegistry
                 @"FlareDockWorkspace",
             });
 
+        e[@"DockPanelSide"] = new ApiEnumInfo(
+            @"DockPanelSide",
+            @"Flare.Components.IDE.DockPanelSide",
+            @"Flare.Components.IDE",
+            @"Identifies the branch of a horizontal split used as a side panel.",
+            null,
+            new ApiEnumMember[]
+            {
+                new ApiEnumMember(@"Start", @"0", @"The first branch in the logical reading direction."),
+                new ApiEnumMember(@"End", @"1", @"The second branch in the logical reading direction."),
+            },
+            new string[]
+            {
+                @"FlareDockWorkspace",
+            });
+
+        e[@"DockSidePanelMode"] = new ApiEnumInfo(
+            @"DockSidePanelMode",
+            @"Flare.Components.IDE.DockSidePanelMode",
+            @"Flare.Components.IDE",
+            @"Controls the area occupied by a side branch.",
+            null,
+            new ApiEnumMember[]
+            {
+                new ApiEnumMember(@"Docked", @"0", @"The branch takes its assigned space in the split."),
+                new ApiEnumMember(@"Collapsed", @"1", @"Only the rail takes space in the split."),
+                new ApiEnumMember(@"Overlay", @"2", @"The branch opens over adjacent content while the rail stays in the split."),
+            },
+            System.Array.Empty<string>());
+
         e[@"DrawerAnchor"] = new ApiEnumInfo(
             @"DrawerAnchor",
             @"Flare.Components.DrawerAnchor",
@@ -11325,6 +11362,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
+                @"FlareDockWorkspace",
                 @"FlareToolPanelGroup",
             });
 

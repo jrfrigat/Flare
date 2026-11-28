@@ -15,14 +15,21 @@ Renders and coordinates dynamic tab groups and nested splits within one Blazor r
 | `CanRequest` | `Func<DockAction, string?, string, bool>?` | `` | Parameter |  | Declares which operations the application currently offers. Actual approval belongs to the callback. |
 | `ContentTemplate` | `RenderFragment<DockItem>?` | `` | Parameter | Yes | Renders content for a mounted item. Keep the type of the root component stable across moves. |
 | `DropZones` | `DockDropZones` | `DockDropZones.All` | Parameter |  | Which body regions the workspace offers as drop targets. The tab row stays available for reordering. |
+| `EndPanel` | `DockSidePanel?` | `` | Parameter |  | Controls the presentation of the end branch of a horizontal split. |
+| `GroupActionsTemplate` | `RenderFragment<DockGroup>?` | `` | Parameter |  | Supplies host actions at the end of a group's tab strip. |
 | `GroupLabel` | `Func<DockGroup, string>?` | `` | Parameter |  | Provides a localized accessible label for a group. |
 | `Items` | `IReadOnlyList<DockItem>` | `` | Parameter | Yes | Presentation entries for the keys placed in the workspace. |
 | `Layout` | `DockNode` | `` | Parameter | Yes | The accepted topology, supplied by the application each time it changes. |
 | `OnChangeRequested` | `EventCallback<DockLayoutChange>` | `` | Callback |  | Receives a proposed transition. Apply Proposed to Layout to accept it. After asynchronous approval, check that Previous is still current before applying the proposal. |
+| `OverlayDismissed` | `EventCallback<DockPanelSide>` | `` | Callback |  | Requests dismissal when the user presses Escape or clicks outside an overlaid branch. |
 | `ShowDropGuide` | `bool` | `true` | Parameter |  | Whether the base guide is painted while a tab is dragged over a drop zone. False keeps the zones active and the move possible but draws no candidate or over highlight, so a host can present its own guide without overriding the workspace's internal classes. |
+| `SideRailTemplate` | `RenderFragment<DockPanelSide>?` | `` | Parameter |  | Supplies the controls or labels displayed in a collapsed side rail. |
+| `StartPanel` | `DockSidePanel?` | `` | Parameter |  | Controls the presentation of the start branch of a horizontal split. |
 | `TabActionsTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Optionally renders actions for a tab beside the tab button, outside it. A host command belongs here so it can be a real button; the strip starts a drag only from the grip, so an action never begins one. |
 | `TabLabelTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Replaces the content after the draggable icon, including the title and badge. The leading icon comes from Icon, or defaults to a vertical ellipsis. When both templates are supplied, this template takes precedence over TabTemplate. |
 | `TabMarkerTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Optionally renders non-interactive markers inside a tab after its content - a pin, a dirty dot, a preview state. The fragment is drawn inside the tab button, so it may contain only phrasing content; put controls in TabActionsTemplate instead. |
+| `TabStripPlacement` | `TabStripPlacement` | `TabStripPlacement.Top` | Parameter |  | The edge used by tab strips that have no group-specific placement. |
+| `TabStripPlacementForGroup` | `Func<DockGroup, TabStripPlacement>?` | `` | Parameter |  | Selects the tab strip edge for each group. |
 | `TabTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Replaces the full non-interactive tab content and leaves a separate drag grip. Use TabLabelTemplate to keep the draggable item icon outside custom content. |
 | `UseTabContextMenu` | `bool` | `false` | Parameter |  | Moves the tab actions from the end of each strip to a menu on the invoked tab. Right-click, the context-menu key, or Shift+F10 opens that menu. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |

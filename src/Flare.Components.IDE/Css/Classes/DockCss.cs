@@ -6,6 +6,9 @@ internal static class DockCss
     internal const string Canvas = "flare-dock__canvas";
     internal const string Header = "flare-dock__header";
     internal const string Pane = "flare-dock__pane";
+    internal const string Rail = "flare-dock__rail";
+    internal const string Overlay = "flare-dock__overlay";
+    internal const string OverlayDismiss = "flare-dock__overlay-dismiss";
     internal const string Splitter = "flare-dock__splitter";
     internal const string TabZone = "flare-dock__tab-zone";
     internal const string Tabs = "flare-dock__tabs";

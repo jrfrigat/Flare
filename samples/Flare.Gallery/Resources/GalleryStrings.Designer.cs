@@ -14787,6 +14787,8 @@ namespace Flare.Gallery.Resources {
         public static string DockDemo_Empty { get { return ResourceManager.GetString("DockDemo_Empty", resourceCulture); } }
         /// <summary>Drop targets</summary>
         public static string DockDemo_DropTargets { get { return ResourceManager.GetString("DockDemo_DropTargets", resourceCulture); } }
+        /// <summary>Place report tabs below their content</summary>
+        public static string DockDemo_BottomReportTabs => ResourceManager.GetString("DockDemo_BottomReportTabs", resourceCulture);
         /// <summary>Show the docking guide</summary>
         public static string DockDemo_ShowGuide { get { return ResourceManager.GetString("DockDemo_ShowGuide", resourceCulture); } }
         /// <summary>All regions</summary>

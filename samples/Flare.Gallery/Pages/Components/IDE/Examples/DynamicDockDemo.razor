@@ -7,10 +7,11 @@
                  ItemLabel="ZoneLabel" Label="@GalleryStrings.DockDemo_DropTargets"
                  data-testid="dock-drop-zones" />
     <FlareCheckbox TValue="bool" @bind-Value="_showDropGuide" Label="@GalleryStrings.DockDemo_ShowGuide" />
+    <FlareCheckbox TValue="bool" @bind-Value="_reportTabsBelow" Label="@GalleryStrings.DockDemo_BottomReportTabs" />
     <FlareStack Height="24rem">
         <FlareDockWorkspace id="dynamic-dock-demo" Layout="_layout" Items="Items" DropZones="_dropZones"
                             ShowDropGuide="_showDropGuide" AdaptiveTabCompression="true"
-                            OnChangeRequested="Apply" GroupLabel="DescribeGroup">
+                            TabStripPlacementForGroup="PlaceTabs" OnChangeRequested="Apply" GroupLabel="DescribeGroup">
             <ContentTemplate Context="item">
             @switch (item.Key)
             {
@@ -46,6 +47,10 @@
 
     private DockDropZones _dropZones = DockDropZones.All;
     private bool _showDropGuide = true;
+    private bool _reportTabsBelow = true;
+
+    private TabStripPlacement PlaceTabs(DockGroup group) =>
+        _reportTabsBelow && group.Key == "reports" ? TabStripPlacement.Bottom : TabStripPlacement.Top;
 
     private DockNode _layout = new DockSplit("workspace", DockAxis.Horizontal,
         new DockGroup("reports", ["data", "draft"], "data"),

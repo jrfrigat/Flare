@@ -880,6 +880,43 @@ button.flare-editor-breadcrumb-bar__segment-button {
 
 .flare-dock__header:has([aria-expanded="true"]) { z-index: 3; }
 
+.flare-dock__header[data-flare-dock-tab-placement="bottom"] .flare-dock__actions {
+    inset-block-start: auto;
+    inset-block-end: 100%;
+}
+
+.flare-dock__canvas > [hidden] { display: none; }
+
+.flare-dock__rail,
+.flare-dock__overlay-dismiss {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+.flare-dock__rail {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    z-index: 8;
+    background: var(--flare-ide-surface-variant, var(--flare-color-surface-variant));
+}
+
+.flare-dock__overlay-dismiss {
+    inset: 0;
+    z-index: 4;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.flare-dock__canvas > .flare-dock__overlay { z-index: 5; }
+.flare-dock__canvas > .flare-dock__header.flare-dock__overlay { z-index: 6; }
+.flare-dock__canvas > .flare-dock__targets.flare-dock__overlay { z-index: 7; }
+.flare-dock__pane.flare-dock__overlay {
+    background: var(--flare-ide-surface, var(--flare-color-surface));
+    box-shadow: var(--flare-elevation-2);
+}
+
 .flare-dock__tab-zone,
 .flare-dock__tabs {
     display: flex;

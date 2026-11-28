@@ -9,17 +9,26 @@ internal sealed class DockGeometry
     internal const int GroupMin = 96;
 
     internal sealed record Entry(string Id, string Style, DockGroup? Group = null, DockSplit? Split = null,
-        string? Item = null, double Size = 0, double Min = 0, double Max = 0, double Available = 0);
+        string? Item = null, double Size = 0, double Min = 0, double Max = 0, double Available = 0,
+        string? BodyStyle = null, bool TabsBelow = false, bool Collapsed = false, bool Overlay = false);
+
+    internal sealed record Rail(DockPanelSide Side, DockSidePanelMode Mode, string Style);
+
+    private Func<DockGroup, TabStripPlacement>? _tabPlacement;
+    private DockSidePanel? _startPanel;
+    private DockSidePanel? _endPanel;
 
     internal List<Entry> Entries { get; } = [];
+    internal List<Rail> Rails { get; } = [];
     internal string Style { get; private set; } = "";
 
     internal static DockGeometry Build(DockNode root, Func<string, string> id, double width, double height,
-        int gutter, int groupMin)
+        int gutter, int groupMin, Func<DockGroup, TabStripPlacement>? tabPlacement = null,
+        DockSidePanel? startPanel = null, DockSidePanel? endPanel = null)
     {
-        var layout = new DockGeometry();
+        var layout = new DockGeometry { _tabPlacement = tabPlacement, _startPanel = startPanel, _endPanel = endPanel };
         var size = new Dictionary<string, (int Width, int Height)>(StringComparer.Ordinal);
-        Measure(root, size, gutter, groupMin);
+        layout.Measure(root, size, gutter, groupMin);
         var min = size[root.Key];
         var css = new StringBuilder($"min-inline-size:{min.Width}px;min-block-size:{min.Height}px;");
         layout.Add(root, id, size, css, "0px", "0px", "100%", "100%",
@@ -28,7 +37,7 @@ internal sealed class DockGeometry
         return layout;
     }
 
-    private static (int Width, int Height) Measure(DockNode node, Dictionary<string, (int Width, int Height)> sizes,
+    private (int Width, int Height) Measure(DockNode node, Dictionary<string, (int Width, int Height)> sizes,
         int gutter, int groupMin)
     {
         var result = (Width: groupMin, Height: groupMin);
@@ -36,9 +45,17 @@ internal sealed class DockGeometry
         {
             var first = Measure(split.First, sizes, gutter, groupMin);
             var next = Measure(split.Second, sizes, gutter, groupMin);
-            result = split.Axis == DockAxis.Horizontal
-                ? (first.Width + gutter + next.Width, Math.Max(first.Height, next.Height))
-                : (Math.Max(first.Width, next.Width), first.Height + gutter + next.Height);
+            if (SideOf(split) is { } panel)
+            {
+                var other = panel.Side == DockPanelSide.Start ? next : first;
+                result = (RailWidth(panel.Panel) + other.Width, other.Height);
+            }
+            else
+            {
+                result = split.Axis == DockAxis.Horizontal
+                    ? (first.Width + gutter + next.Width, Math.Max(first.Height, next.Height))
+                    : (Math.Max(first.Width, next.Width), first.Height + gutter + next.Height);
+            }
         }
         sizes.Add(node.Key, result);
         return result;
@@ -57,14 +74,23 @@ internal sealed class DockGeometry
             // The header keeps the height the theme's tabs ask for; the browser measures it and writes
             // the variable the body reads, so the dock never pins a tab height of its own.
             var header = $"var({HeaderVar(key)}, var(--flare-spacing-16))";
-            Entries.Add(new(key, Position(x, y, w, "auto"), Group: group));
-            var body = Position(x, $"calc({y} + {header})", w, $"calc({h} - {header})");
+            var below = _tabPlacement?.Invoke(group) == TabStripPlacement.Bottom;
+            var stripY = below ? $"calc({y} + {h} - {header})" : y;
+            var bodyY = below ? y : $"calc({y} + {header})";
+            var body = Position(x, bodyY, w, $"calc({h} - {header})");
+            Entries.Add(new(key, Position(x, stripY, w, "auto"), Group: group, BodyStyle: body, TabsBelow: below));
             foreach (var item in group.Items)
                 Entries.Add(new(key, body, Group: group, Item: item));
             return;
         }
 
         var split = (DockSplit)node;
+        if (SideOf(split) is { } panel)
+        {
+            AddSide(split, panel.Side, panel.Panel, id, sizes, css, x, y, w, h, width, height, gutter);
+            return;
+        }
+
         var horizontal = split.Axis == DockAxis.Horizontal;
         var start = sizes[split.First.Key];
         var end = sizes[split.Second.Key];
@@ -92,6 +118,67 @@ internal sealed class DockGeometry
                 Size: firstSize, Min: min, Max: max, Available: available));
             Add(split.Second, id, sizes, css, x, $"calc({y} + {first} + {gutter}px)", w, next, width, available - firstSize, gutter);
         }
+    }
+
+    private (DockPanelSide Side, DockSidePanel Panel)? SideOf(DockSplit split)
+    {
+        if (split.Axis != DockAxis.Horizontal)
+        {
+            return null;
+        }
+
+        if (_startPanel is { Mode: DockSidePanelMode.Collapsed or DockSidePanelMode.Overlay } start &&
+            start.SplitKey == split.Key)
+        {
+            return (DockPanelSide.Start, start);
+        }
+
+        if (_endPanel is { Mode: DockSidePanelMode.Collapsed or DockSidePanelMode.Overlay } end &&
+            end.SplitKey == split.Key)
+        {
+            return (DockPanelSide.End, end);
+        }
+
+        return null;
+    }
+
+    private static int RailWidth(DockSidePanel panel) => Math.Max(1, panel.RailSize);
+
+    private void AddSide(DockSplit split, DockPanelSide side, DockSidePanel panel,
+        Func<string, string> id, Dictionary<string, (int Width, int Height)> sizes, StringBuilder css,
+        string x, string y, string w, string h, double width, double height, int gutter)
+    {
+        var atStart = side == DockPanelSide.Start;
+        var rail = RailWidth(panel);
+        var railX = atStart ? x : $"calc({x} + {w} - {rail}px)";
+        Rails.Add(new Rail(side, panel.Mode, Position(railX, y, $"{rail}px", h)));
+
+        var branch = atStart ? split.First : split.Second;
+        var other = atStart ? split.Second : split.First;
+        var otherX = atStart ? $"calc({x} + {rail}px)" : x;
+        var otherW = $"calc({w} - {rail}px)";
+        var otherWidth = Math.Max(1, width - rail);
+        var preferred = (width - gutter) * (atStart ? split.Fraction : 1 - split.Fraction);
+        var overlayWidth = Math.Clamp(preferred, Math.Min(sizes[branch.Key].Width, otherWidth), otherWidth);
+        var overlayW = $"{CssNumber(overlayWidth)}px";
+        var overlayX = atStart ? otherX : $"calc({railX} - {overlayW})";
+
+        var firstEntry = Entries.Count;
+        var firstNestedRail = Rails.Count;
+        var collapsed = panel.Mode == DockSidePanelMode.Collapsed;
+        Add(branch, id, sizes, css, overlayX, y, overlayW, h, overlayWidth, height, gutter);
+        if (collapsed)
+        {
+            Rails.RemoveRange(firstNestedRail, Rails.Count - firstNestedRail);
+        }
+
+        for (var index = firstEntry; index < Entries.Count; index++)
+        {
+            var entry = Entries[index];
+            Entries[index] = entry with { Collapsed = collapsed || entry.Collapsed, Overlay = !collapsed };
+        }
+
+        Add(other, id, sizes, css, otherX, y, otherW, h, otherWidth, height, gutter);
     }
 
     internal static string CssNumber(double value) => value.ToString("0.########", CultureInfo.InvariantCulture);

@@ -3,14 +3,28 @@
 
 <FlareDragContext TPayload="string" OnDrop="HandleDropAsync" OnDragStart="BeginDrag"
                   OnDragEnd="EndDrag" CanDrop="AllowsDrop" KeyboardReorder="false">
-    <div class="@BuildCssClass(_guideClass)" style="@Style" tabindex="-1" @attributes="AdditionalAttributes">
+    <div class="@BuildCssClass(_guideClass)" style="@Style" tabindex="-1" @onkeydown="DismissOverlayOnEscapeAsync"
+         @attributes="AdditionalAttributes">
         <div class="@DockCss.Canvas" id="@_canvasId" @ref="_canvas" style="@_geometry.Style"
              data-flare-dock-adaptive-tabs="@(AdaptiveTabCompression || AdaptiveTabCompressionForGroup is not null ? "" : null)">
+            @foreach (var rail in _geometry.Rails)
+            {
+                if (rail.Mode == DockSidePanelMode.Overlay && OverlayDismissed.HasDelegate)
+                {
+                    <button @key="@($"{rail.Side}-dismiss")" type="button" tabindex="-1" class="@DockCss.OverlayDismiss"
+                            aria-label="@Text("Dock_DismissOverlay")"
+                            @onclick="() => DismissOverlayAsync(rail.Side)"></button>
+                }
+                <div @key="rail.Side" id="@RailId(rail.Side)" tabindex="-1" class="@DockCss.Rail" style="@rail.Style">
+                    @SideRailTemplate?.Invoke(rail.Side)
+                </div>
+            }
             @foreach (var entry in _geometry.Entries)
             {
                 if (entry.Split is { } split)
                 {
-                    <div @key="entry.Id" class="@DockCss.Splitter" style="@entry.Style">
+                    <div @key="entry.Id" class="@DockCss.Splitter @OverlayClass(entry)" style="@entry.Style"
+                         hidden="@entry.Collapsed">
                         @if (MayRequest(DockAction.Resize, null, split.Key))
                         {
                             <FlareSplitter Orientation="@(split.Axis == DockAxis.Horizontal
@@ -25,8 +39,8 @@
                 else if (entry.Item is { } key && entry.Group is { } owner && _catalog.TryGetValue(key, out var item))
                 {
                     <section @key="PanelId(key)" id="@PanelId(key)" role="tabpanel" tabindex="0"
-                             aria-labelledby="@TabId(key)" hidden="@(owner.ActiveKey != key)"
-                             class="@DockCss.Pane" style="@entry.Style" data-flare-dock-pane>
+                             aria-labelledby="@TabId(key)" hidden="@(entry.Collapsed || owner.ActiveKey != key)"
+                             class="@DockCss.Pane @OverlayClass(entry)" style="@entry.Style" data-flare-dock-pane>
                         @if (owner.ActiveKey == key || item.KeepAlive && _activated.Contains(key))
                         {
                             @ContentTemplate?.Invoke(item)
@@ -39,10 +53,11 @@
                     var labelTemplate = TabLabelTemplate;
                     var legacyTemplate = labelTemplate is null ? TabTemplate : null;
                     <header @key="entry.Id" id="@HeaderId(group.Key)" data-flare-dock-header="@entry.Id"
-                            class="@DockCss.Header @Css.Classes.Tabs.Root @Css.Classes.Tabs.BarOnly"
+                            class="@DockCss.Header @Css.Classes.Tabs.Root @Css.Classes.Tabs.BarOnly @(entry.TabsBelow ? Css.Classes.Tabs.Bottom : null) @OverlayClass(entry)"
+                            data-flare-dock-tab-placement="@(entry.TabsBelow ? "bottom" : "top")"
                             data-flare-dock-fit-enabled="@(adaptiveTabs ? "" : null)"
-                            style="@entry.Style" tabindex="-1">
-                        <FlareScroller Class="@Css.Classes.Tabs.BarWrap" HeaderEnd="@(UseTabContextMenu ? null : GroupActions(group))">
+                            style="@entry.Style" hidden="@entry.Collapsed" tabindex="-1">
+                        <FlareScroller Class="@Css.Classes.Tabs.BarWrap" HeaderEnd="@HeaderActions(group)">
                         <ChildContent>
                         <FlareDropZone Target="@ZoneId(group.Key, "row")" Placement="DropPlacement.Between"
                                        Class="@DockCss.TabZone">
@@ -137,7 +152,8 @@
             {
                 var group = entry.Group!;
                 var targetsId = ZoneId(group.Key, "targets");
-                <div @key="targetsId" class="@DockCss.Targets" style="@BodyStyle(entry.Id)" aria-hidden="true">
+                <div @key="targetsId" class="@DockCss.Targets @OverlayClass(entry)" style="@entry.BodyStyle"
+                     hidden="@entry.Collapsed" aria-hidden="true">
                     @foreach (var zone in BodyZones.Where(AllowsZone))
                     {
                         <FlareDropZone @key="zone" Target="@ZoneId(group.Key, zone)" Class="@DockCss.Target"
@@ -174,6 +190,15 @@
 </FlareDragContext>
 
 @code {
+    private RenderFragment? HeaderActions(DockGroup group) =>
+        GroupActionsTemplate is not { } template ? (UseTabContextMenu ? null : GroupActions(group)) : @<text>
+            @template(group)
+            @if (!UseTabContextMenu)
+            {
+                @GroupActions(group)
+            }
+        </text>;
+
     private RenderFragment GroupActions(DockGroup group) => @<text>
         @if (group.ActiveKey is { } active)
         {
