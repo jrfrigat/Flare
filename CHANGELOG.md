@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Default Text and Filled commands in menus, IDE tool panels and toolbars use neutral theme colors. An explicit button color still takes precedence.
+
 ## [0.62.0] - 2026-11-27
 
 ### Added

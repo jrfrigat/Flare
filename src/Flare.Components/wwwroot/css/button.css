@@ -130,8 +130,8 @@
 /* Each variant names its paint in three private properties and reads them back. The disabled rules below
    mix the theme's disabled colours into exactly those, so a variant never needs a disabled rule of its own. */
 .flare-btn--filled {
-    --_flare-btn-container: var(--fc-main, var(--flare-btn-filled-container));
-    --_flare-btn-content: var(--fc-on, var(--flare-btn-filled-content));
+    --_flare-btn-container: var(--fc-main, var(--_flare-btn-command-container, var(--flare-btn-filled-container)));
+    --_flare-btn-content: var(--fc-on, var(--_flare-btn-command-content, var(--flare-btn-filled-content)));
     background-color: var(--_flare-btn-container);
     color: var(--_flare-btn-content);
     box-shadow: var(--flare-elevation-0);
@@ -151,7 +151,7 @@
 }
 
 .flare-btn--text {
-    --_flare-btn-content: var(--fc-main, var(--flare-btn-text-content));
+    --_flare-btn-content: var(--fc-main, var(--_flare-btn-command-content, var(--flare-btn-text-content)));
     background-color: transparent;
     color: var(--_flare-btn-content);
 }

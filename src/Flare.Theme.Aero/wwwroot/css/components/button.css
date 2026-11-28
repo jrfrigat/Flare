@@ -29,24 +29,24 @@
     .flare-btn--filled {
         background-image: linear-gradient(
             to bottom,
-            color-mix(in srgb, var(--fc-main, var(--flare-color-primary)) 78%, #ffffff) 0%,
-            var(--fc-main, var(--flare-color-primary)) 48%,
-            color-mix(in srgb, var(--fc-main, var(--flare-color-primary)) 86%, #000000) 100%);
-        border-color: color-mix(in srgb, var(--fc-main, var(--flare-color-primary)) 55%, #000000);
+            color-mix(in srgb, var(--_flare-btn-container) 78%, #ffffff) 0%,
+            var(--_flare-btn-container) 48%,
+            color-mix(in srgb, var(--_flare-btn-container) 86%, #000000) 100%);
+        border-color: color-mix(in srgb, var(--_flare-btn-container) 55%, #000000);
     }
     .flare-btn--filled:hover {
         background-image: linear-gradient(
             to bottom,
-            color-mix(in srgb, var(--fc-main, var(--flare-color-primary)) 62%, #ffffff) 0%,
-            color-mix(in srgb, var(--fc-main, var(--flare-color-primary)) 90%, #ffffff) 48%,
-            var(--fc-main, var(--flare-color-primary)) 100%);
+            color-mix(in srgb, var(--_flare-btn-container) 62%, #ffffff) 0%,
+            color-mix(in srgb, var(--_flare-btn-container) 90%, #ffffff) 48%,
+            var(--_flare-btn-container) 100%);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 4px var(--flare-aero-glow);
     }
     .flare-btn--filled:active {
         background-image: linear-gradient(
             to bottom,
-            color-mix(in srgb, var(--fc-main, var(--flare-color-primary)) 88%, #000000) 0%,
-            var(--fc-main, var(--flare-color-primary)) 100%);
+            color-mix(in srgb, var(--_flare-btn-container) 88%, #000000) 0%,
+            var(--_flare-btn-container) 100%);
         box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
     }
 

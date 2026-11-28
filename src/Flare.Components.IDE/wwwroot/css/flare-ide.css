@@ -223,13 +223,6 @@
     border-bottom: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
 }
 
-/* Header controls are neutral chrome: a text button in the title row or its action slot keeps the
-   measured grey foreground instead of the accent a bare text button would use. */
-.flare-toolpanel-group__header > .flare-btn--text,
-.flare-toolpanel-group__actions .flare-btn--text {
-    color: var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant));
-}
-
 /* Every tab stays in one row: the strip never scrolls, the tabs shrink and their labels ellipsize.
    The IDE module marks a tab narrow enough to show its icon alone (see the compact rule below). */
 .flare-toolpanel-group__tabs {
@@ -414,6 +407,17 @@
 .flare-statusbar__right {
     flex: 1;
     justify-content: flex-end;
+}
+
+/* Ordinary commands take their paint from the IDE surface. Dialogs and free-content overlays
+   have their own action hierarchy even when opened from inside a tool panel. */
+@scope (.flare-menubar, [role="toolbar"], .flare-ribbon__commands, .flare-toolpanel,
+        .flare-toolpanel-group__header, .flare-editor-breadcrumb-bar__actions, .flare-dock__header)
+    to (.flare-dialog, .flare-popover__paper, .flare-menu__panel[role="group"]) {
+    :is(.flare-btn--text, .flare-btn--filled):where(:not(:disabled, [aria-disabled="true"], [aria-pressed])) {
+        --_flare-btn-command-content: var(--flare-ide-on-surface, var(--flare-color-on-surface));
+        --_flare-btn-command-container: var(--flare-color-surface-container-high);
+    }
 }
 
 .flare-menubar {

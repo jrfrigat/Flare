@@ -1,0 +1,61 @@
+@page "/command-colors/{ThemeId}/{ModeName}"
+@using Flare.Abstractions.Tokens
+@using Flare.Components.IDE
+@inject IThemeService ThemeService
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareThemeScope Theme="@ThemeId" Palette="@Palette" Mode="@Mode" Class="command-colors">
+        <FlareMenuBar>
+            <FlareMenu AriaLabel="File commands">
+                <Activator>
+                    <FlareButton Variant="ButtonVariant.Text" id="menu-bar-command"
+                                 @attributes="context.Attributes">File</FlareButton>
+                </Activator>
+                <ChildContent>
+                    <FlareMenuItem>Open</FlareMenuItem>
+                </ChildContent>
+            </FlareMenu>
+        </FlareMenuBar>
+        <FlareMenu AriaLabel="Other commands">
+            <Activator>
+                <FlareButton Variant="ButtonVariant.Text" id="menu-command"
+                             @attributes="context.Attributes">Actions</FlareButton>
+            </Activator>
+            <ChildContent>
+                <FlareMenuItem>Refresh</FlareMenuItem>
+            </ChildContent>
+        </FlareMenu>
+        <FlareToolbar>
+            <FlareButton Variant="ButtonVariant.Text" id="toolbar-text">Default text</FlareButton>
+            <FlareButton id="toolbar-filled">Default filled</FlareButton>
+            <FlareButton Variant="ButtonVariant.Text" Color="FlareColor.Primary" id="toolbar-primary-text">Primary text</FlareButton>
+            <FlareButton Color="FlareColor.Primary" id="toolbar-primary-filled">Primary filled</FlareButton>
+        </FlareToolbar>
+        <FlareToolPanel Title="Toolbox" ShowToolbar="true">
+            <ToolbarContent>
+                <FlareButton id="toolbox-filled">Run</FlareButton>
+            </ToolbarContent>
+            <ChildContent>
+                <FlareButton Variant="ButtonVariant.Text" id="toolbox-text">Add tool</FlareButton>
+                <FlarePopover Trigger="PopoverTrigger.Click" @bind-Open="_popoverOpen">
+                    <AnchorContent>More options</AnchorContent>
+                    <ChildContent>
+                        <FlareButton Variant="ButtonVariant.Text" id="popover-action">Save preference</FlareButton>
+                    </ChildContent>
+                </FlarePopover>
+            </ChildContent>
+        </FlareToolPanel>
+        <FlareButton Variant="ButtonVariant.Text" id="standalone-text">Standalone text</FlareButton>
+        <FlareButton id="standalone-filled">Standalone filled</FlareButton>
+        <FlareButton Style="--fc-main: var(--flare-color-surface-container-high)" id="neutral-fill-reference">Neutral fill reference</FlareButton>
+    </FlareThemeScope>
+</FlareThemeProvider>
+
+@code {
+    [Parameter] public string ThemeId { get; set; } = string.Empty;
+    [Parameter] public string ModeName { get; set; } = string.Empty;
+
+    private bool _popoverOpen;
+    private string? Palette => ThemeService.Themes.FirstOrDefault(theme => theme.Id == ThemeId)?.DefaultPaletteId;
+    private ThemeMode Mode => ModeName == "dark" ? ThemeMode.Dark : ThemeMode.Light;
+}
