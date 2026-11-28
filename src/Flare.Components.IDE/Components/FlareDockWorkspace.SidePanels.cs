@@ -11,6 +11,12 @@ public partial class FlareDockWorkspace
     /// <summary>Selects the tab strip edge for each group.</summary>
     [Parameter] public Func<DockGroup, TabStripPlacement>? TabStripPlacementForGroup { get; set; }
 
+    /// <summary>Supplies content above a group's pane, independent of its tab strip. Return null for groups without a caption.</summary>
+    [Parameter] public Func<DockGroup, RenderFragment?>? GroupCaptionTemplate { get; set; }
+
+    /// <summary>Controls whether each group's tab strip is visible. Groups show their tab strip by default.</summary>
+    [Parameter] public Func<DockGroup, bool>? ShowTabStripForGroup { get; set; }
+
     /// <summary>Controls the presentation of the start branch of a horizontal split.</summary>
     [Parameter] public DockSidePanel? StartPanel { get; set; }
 

@@ -863,6 +863,7 @@ button.flare-editor-breadcrumb-bar__segment-button {
 }
 
 .flare-dock__header,
+.flare-dock__caption,
 .flare-dock__pane,
 .flare-dock__splitter,
 .flare-dock__targets {
@@ -870,7 +871,8 @@ button.flare-editor-breadcrumb-bar__segment-button {
     box-sizing: border-box;
 }
 
-.flare-dock__header {
+.flare-dock__header,
+.flare-dock__caption {
     display: flex;
     min-inline-size: 0;
     background: var(--flare-ide-surface-variant, var(--flare-color-surface-variant));
@@ -910,7 +912,8 @@ button.flare-editor-breadcrumb-bar__segment-button {
 }
 
 .flare-dock__canvas > .flare-dock__overlay { z-index: 5; }
-.flare-dock__canvas > .flare-dock__header.flare-dock__overlay { z-index: 6; }
+.flare-dock__canvas > .flare-dock__header.flare-dock__overlay,
+.flare-dock__canvas > .flare-dock__caption.flare-dock__overlay { z-index: 6; }
 .flare-dock__canvas > .flare-dock__targets.flare-dock__overlay { z-index: 7; }
 .flare-dock__pane.flare-dock__overlay {
     background: var(--flare-ide-surface, var(--flare-color-surface));

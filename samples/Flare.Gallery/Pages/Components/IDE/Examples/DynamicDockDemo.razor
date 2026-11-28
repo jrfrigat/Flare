@@ -8,10 +8,12 @@
                  data-testid="dock-drop-zones" />
     <FlareCheckbox TValue="bool" @bind-Value="_showDropGuide" Label="@GalleryStrings.DockDemo_ShowGuide" />
     <FlareCheckbox TValue="bool" @bind-Value="_reportTabsBelow" Label="@GalleryStrings.DockDemo_BottomReportTabs" />
+    <FlareCheckbox TValue="bool" @bind-Value="_showReportTabs" Label="@GalleryStrings.DockDemo_ShowReportStrip" />
     <FlareStack Height="24rem">
         <FlareDockWorkspace id="dynamic-dock-demo" Layout="_layout" Items="Items" DropZones="_dropZones"
                             ShowDropGuide="_showDropGuide" AdaptiveTabCompression="true"
-                            TabStripPlacementForGroup="PlaceTabs" OnChangeRequested="Apply" GroupLabel="DescribeGroup">
+                            TabStripPlacementForGroup="PlaceTabs" ShowTabStripForGroup="ShowTabs"
+                            GroupCaptionTemplate="GroupCaption" OnChangeRequested="Apply" GroupLabel="DescribeGroup">
             <ContentTemplate Context="item">
             @switch (item.Key)
             {
@@ -48,6 +50,15 @@
     private DockDropZones _dropZones = DockDropZones.All;
     private bool _showDropGuide = true;
     private bool _reportTabsBelow = true;
+    private bool _showReportTabs = true;
+
+    private bool ShowTabs(DockGroup group) => group.Key != "reports" || _showReportTabs;
+
+    private RenderFragment? GroupCaption(DockGroup group) =>
+        group.Key == "reports" ? @<FlareText>@CaptionTitle(group)</FlareText> : null;
+
+    private string CaptionTitle(DockGroup group) =>
+        Items.FirstOrDefault(item => item.Key == group.ActiveKey)?.Title ?? DescribeGroup(group);
 
     private TabStripPlacement PlaceTabs(DockGroup group) =>
         _reportTabsBelow && group.Key == "reports" ? TabStripPlacement.Bottom : TabStripPlacement.Top;

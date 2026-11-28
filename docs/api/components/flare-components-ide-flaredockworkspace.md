@@ -17,12 +17,14 @@ Renders and coordinates dynamic tab groups and nested splits within one Blazor r
 | `DropZones` | `DockDropZones` | `DockDropZones.All` | Parameter |  | Which body regions the workspace offers as drop targets. The tab row stays available for reordering. |
 | `EndPanel` | `DockSidePanel?` | `` | Parameter |  | Controls the presentation of the end branch of a horizontal split. |
 | `GroupActionsTemplate` | `RenderFragment<DockGroup>?` | `` | Parameter |  | Supplies host actions at the end of a group's tab strip. |
+| `GroupCaptionTemplate` | `Func<DockGroup, RenderFragment?>?` | `` | Parameter |  | Supplies content above a group's pane, independent of its tab strip. Return null for groups without a caption. |
 | `GroupLabel` | `Func<DockGroup, string>?` | `` | Parameter |  | Provides a localized accessible label for a group. |
 | `Items` | `IReadOnlyList<DockItem>` | `` | Parameter | Yes | Presentation entries for the keys placed in the workspace. |
 | `Layout` | `DockNode` | `` | Parameter | Yes | The accepted topology, supplied by the application each time it changes. |
 | `OnChangeRequested` | `EventCallback<DockLayoutChange>` | `` | Callback |  | Receives a proposed transition. Apply Proposed to Layout to accept it. After asynchronous approval, check that Previous is still current before applying the proposal. |
 | `OverlayDismissed` | `EventCallback<DockPanelSide>` | `` | Callback |  | Requests dismissal when the user presses Escape or clicks outside an overlaid branch. |
 | `ShowDropGuide` | `bool` | `true` | Parameter |  | Whether the base guide is painted while a tab is dragged over a drop zone. False keeps the zones active and the move possible but draws no candidate or over highlight, so a host can present its own guide without overriding the workspace's internal classes. |
+| `ShowTabStripForGroup` | `Func<DockGroup, bool>?` | `` | Parameter |  | Controls whether each group's tab strip is visible. Groups show their tab strip by default. |
 | `SideRailTemplate` | `RenderFragment<DockPanelSide>?` | `` | Parameter |  | Supplies the controls or labels displayed in a collapsed side rail. |
 | `StartPanel` | `DockSidePanel?` | `` | Parameter |  | Controls the presentation of the start branch of a horizontal split. |
 | `TabActionsTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Optionally renders actions for a tab beside the tab button, outside it. A host command belongs here so it can be a real button; the strip starts a drag only from the grip, so an action never begins one. |

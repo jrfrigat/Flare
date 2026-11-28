@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using Microsoft.AspNetCore.Components;
 
 namespace Flare.Components.IDE;
 
@@ -10,11 +11,14 @@ internal sealed class DockGeometry
 
     internal sealed record Entry(string Id, string Style, DockGroup? Group = null, DockSplit? Split = null,
         string? Item = null, double Size = 0, double Min = 0, double Max = 0, double Available = 0,
-        string? BodyStyle = null, bool TabsBelow = false, bool Collapsed = false, bool Overlay = false);
+        string? BodyStyle = null, bool TabsBelow = false, bool Collapsed = false, bool Overlay = false,
+        RenderFragment? Caption = null, bool ShowTabs = true);
 
     internal sealed record Rail(DockPanelSide Side, DockSidePanelMode Mode, string Style);
 
     private Func<DockGroup, TabStripPlacement>? _tabPlacement;
+    private Func<DockGroup, RenderFragment?>? _captionTemplate;
+    private Func<DockGroup, bool>? _showTabStrip;
     private DockSidePanel? _startPanel;
     private DockSidePanel? _endPanel;
 
@@ -24,9 +28,17 @@ internal sealed class DockGeometry
 
     internal static DockGeometry Build(DockNode root, Func<string, string> id, double width, double height,
         int gutter, int groupMin, Func<DockGroup, TabStripPlacement>? tabPlacement = null,
-        DockSidePanel? startPanel = null, DockSidePanel? endPanel = null)
+        DockSidePanel? startPanel = null, DockSidePanel? endPanel = null,
+        Func<DockGroup, RenderFragment?>? captionTemplate = null, Func<DockGroup, bool>? showTabStrip = null)
     {
-        var layout = new DockGeometry { _tabPlacement = tabPlacement, _startPanel = startPanel, _endPanel = endPanel };
+        var layout = new DockGeometry
+        {
+            _tabPlacement = tabPlacement,
+            _startPanel = startPanel,
+            _endPanel = endPanel,
+            _captionTemplate = captionTemplate,
+            _showTabStrip = showTabStrip
+        };
         var size = new Dictionary<string, (int Width, int Height)>(StringComparer.Ordinal);
         layout.Measure(root, size, gutter, groupMin);
         var min = size[root.Key];
@@ -71,16 +83,7 @@ internal sealed class DockGeometry
         h = Variable(css, key, "h", h);
         if (node is DockGroup group)
         {
-            // The header keeps the height the theme's tabs ask for; the browser measures it and writes
-            // the variable the body reads, so the dock never pins a tab height of its own.
-            var header = $"var({HeaderVar(key)}, var(--flare-spacing-16))";
-            var below = _tabPlacement?.Invoke(group) == TabStripPlacement.Bottom;
-            var stripY = below ? $"calc({y} + {h} - {header})" : y;
-            var bodyY = below ? y : $"calc({y} + {header})";
-            var body = Position(x, bodyY, w, $"calc({h} - {header})");
-            Entries.Add(new(key, Position(x, stripY, w, "auto"), Group: group, BodyStyle: body, TabsBelow: below));
-            foreach (var item in group.Items)
-                Entries.Add(new(key, body, Group: group, Item: item));
+            AddGroup(group, key, x, y, w, h);
             return;
         }
 
@@ -117,6 +120,34 @@ internal sealed class DockGeometry
             Entries.Add(new(key, Position(x, $"calc({y} + {first})", w, $"{gutter}px"), Split: split,
                 Size: firstSize, Min: min, Max: max, Available: available));
             Add(split.Second, id, sizes, css, x, $"calc({y} + {first} + {gutter}px)", w, next, width, available - firstSize, gutter);
+        }
+    }
+
+    private void AddGroup(DockGroup group, string key, string x, string y, string w, string h)
+    {
+        var paneY = y;
+        var paneHeight = h;
+        if (_captionTemplate?.Invoke(group) is { } caption)
+        {
+            var captionId = $"{key}-caption";
+            var captionHeight = $"var({HeaderVar(captionId)}, var(--flare-spacing-6, 24px))";
+            Entries.Add(new(captionId, Position(x, y, w, "auto"), Group: group, Caption: caption));
+            paneY = $"calc({y} + {captionHeight})";
+            paneHeight = $"calc({h} - {captionHeight})";
+        }
+
+        var showTabs = _showTabStrip?.Invoke(group) ?? true;
+        var below = _tabPlacement?.Invoke(group) == TabStripPlacement.Bottom;
+        var tabHeight = $"var({HeaderVar(key)}, var(--flare-spacing-16))";
+        var stripY = below ? $"calc({y} + {h} - {tabHeight})" : paneY;
+        var bodyY = showTabs && !below ? $"calc({paneY} + {tabHeight})" : paneY;
+        var bodyHeight = showTabs ? $"calc({paneHeight} - {tabHeight})" : paneHeight;
+        var body = Position(x, bodyY, w, bodyHeight);
+        Entries.Add(new(key, Position(x, stripY, w, "auto"), Group: group, BodyStyle: body,
+            TabsBelow: below, ShowTabs: showTabs));
+        foreach (var item in group.Items)
+        {
+            Entries.Add(new(key, body, Group: group, Item: item, ShowTabs: showTabs));
         }
     }
 
