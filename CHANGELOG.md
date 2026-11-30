@@ -3,12 +3,17 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.63.0] - 2026-11-30
+
+### Added
+
+- `FlareDockWorkspace` can place a group's tab strip at the top or bottom of the group through `TabStripPlacement` and `TabStripPlacementForGroup`.
+- `FlareDockWorkspace` presents a side branch through `StartPanel`, `EndPanel` and the `DockSidePanel` record: docked, collapsed to a rail or overlaid on the workspace. `SideRailTemplate` supplies the rail content, `GroupActionsTemplate` adds host actions to a group's tab strip, and `OverlayDismissed` requests closing an overlaid branch.
+- `FlareDockWorkspace` can give a group a caption above its pane through `GroupCaptionTemplate` and hide its tab strip with `ShowTabStripForGroup`, so a caption does not depend on the strip's placement.
 
 ### Fixed
 
 - Default Text and Filled commands in menus, IDE tool panels and toolbars use neutral theme colors. An explicit button color still takes precedence.
-
 - FlareColorPicker preserves the brightness of grayscale colors.
 
 ## [0.62.0] - 2026-11-27
