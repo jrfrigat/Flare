@@ -266,8 +266,9 @@ public partial class DataGridFilterMenu
     /// <inheritdoc />
     protected override Task OnAfterRenderAsync(bool firstRender)
     {
-        // Fire-and-forget: the observer starts after placement settles, and that wait must not hold
-        // the render pipeline open.
+        // Fire-and-forget: observation is browser work and must not hold the render pipeline open.
+        // The observer starts with the first render after opening; a pointer-down arms it, so the
+        // placement engine's cap is never mistaken for a user resize.
         _ = SyncSizeWatchAsync();
         return Task.CompletedTask;
     }
