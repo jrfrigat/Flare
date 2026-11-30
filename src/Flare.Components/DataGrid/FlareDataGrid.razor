@@ -596,23 +596,23 @@
         }
         else if (ctx.Type == ColumnFilterType.Number)
         {
-            <FlareField TValue="string" Type="number" Immediate="true" Size="FlareSize.Sm"
-                        Placeholder="@(FilterPlaceholder ?? CoreText["DataGrid_FilterPlaceholder"])"
-                        Value="@TypedFilterValue(ctx.Key)"
-                        ValueChanged="@(v => OnTypedFilterChanged(ctx.Key, FilterOperator.Equals, v))" />
+            <DataGridFilterInput Type="number" DebounceMs="@FilterDebounceFor(ctx.Key)"
+                                 Placeholder="@(FilterPlaceholder ?? CoreText["DataGrid_FilterPlaceholder"])"
+                                 Value="@TypedFilterValue(ctx.Key)"
+                                 ValueChanged="@(v => OnTypedFilterChanged(ctx.Key, FilterOperator.Equals, v))" />
         }
         else if (ctx.Type == ColumnFilterType.Date)
         {
-            <FlareField TValue="string" Type="date" Immediate="true" Size="FlareSize.Sm"
-                        Value="@TypedFilterValue(ctx.Key)"
-                        ValueChanged="@(v => OnTypedFilterChanged(ctx.Key, FilterOperator.Equals, v))" />
+            <DataGridFilterInput Type="date" DebounceMs="@FilterDebounceFor(ctx.Key)"
+                                 Value="@TypedFilterValue(ctx.Key)"
+                                 ValueChanged="@(v => OnTypedFilterChanged(ctx.Key, FilterOperator.Equals, v))" />
         }
         else
         {
-            <FlareField TValue="string" Type="text" Immediate="true" Size="FlareSize.Sm"
-                        Placeholder="@(FilterPlaceholder ?? CoreText["DataGrid_FilterPlaceholder"])"
-                        Value="@TextFilterValue(ctx.Key)"
-                        ValueChanged="@(v => OnFilterInput(ctx.Key, v ?? string.Empty))" />
+            <DataGridFilterInput Type="text" DebounceMs="@FilterDebounceFor(ctx.Key)"
+                                 Placeholder="@(FilterPlaceholder ?? CoreText["DataGrid_FilterPlaceholder"])"
+                                 Value="@TextFilterValue(ctx.Key)"
+                                 ValueChanged="@(v => OnFilterInput(ctx.Key, v ?? string.Empty))" />
         }
     </text>;
 

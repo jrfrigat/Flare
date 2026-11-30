@@ -18,6 +18,7 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 
 ## Used by components
 
+- `DataGridFilterInput`
 - `FlareAvatar`
 - `FlareAvatarGroup`
 - `FlareBadge`

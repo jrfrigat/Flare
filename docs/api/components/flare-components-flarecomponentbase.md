@@ -28,6 +28,7 @@ This component exposes no documented public methods.
 - `DataGridColumnPicker`
 - `DataGridExport`
 - `DataGridFilterBuilder`
+- `DataGridFilterInput`
 - `DataGridFilterMenu`
 - `FlareAccordion`
 - `FlareAccordionPanel`

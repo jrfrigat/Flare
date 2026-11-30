@@ -685,7 +685,6 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         _attachedContext = null;
         _providerCts?.Cancel();
         _providerCts?.Dispose();
-        _filterDebounceTimer?.Dispose();
         await DisposePresentationWatchAsync();
         await DisposeInfiniteObserverAsync();
         _infiniteRef?.Dispose();

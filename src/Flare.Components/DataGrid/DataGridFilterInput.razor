@@ -1,0 +1,11 @@
+@namespace Flare.Components
+@inherits FlareComponentBase
+
+@* A text-like filter field for the DataGrid's filter row. It owns the draft text and the debounce, so
+   a keystroke re-renders this field only; the grid is called once the user pauses. FlareField remains
+   the control, so the field family's look and keyboard behavior apply unchanged. *@
+
+<FlareField TValue="string" Type="@Type" Immediate="true" Size="@Size"
+            Placeholder="@Placeholder"
+            Value="@_text"
+            ValueChanged="OnInput" />

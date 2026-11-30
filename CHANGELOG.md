@@ -13,6 +13,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Fixed
 
 - Typing, searching and checking values in a column filter popup no longer re-render the whole grid, and the client filter pipeline runs once per applied filter instead of twice.
+- Typing in the Simple filter row no longer re-renders the grid on each keystroke: the text is buffered in the cell and applied once after the column's debounce. Number and date filter fields honor `FilterDebounceMs` as well.
 - Filter and sort icons in column headers align with the label text.
 
 ### Changed

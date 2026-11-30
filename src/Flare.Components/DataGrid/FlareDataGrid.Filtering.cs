@@ -33,49 +33,31 @@ public partial class FlareDataGrid<TItem>
         StateHasChanged();
     }
 
-    private Timer? _filterDebounceTimer;
+    // The debounce the filter cells use: the column's own setting, then a composite field's, then the
+    // grid default. The cell owns the wait (DataGridFilterInput), so a keystroke never reaches the grid.
+    private int FilterDebounceFor(string key)
+        => _gridColumns.FirstOrDefault(c => c.Key == key)?.FilterDebounceMs
+           ?? CompositeFieldByKey(key)?.FilterDebounceMs
+           ?? 300;
 
-    private void OnFilterInput(string columnTitle, string value)
+    // Called by a filter cell once its debounce elapses (or on every input when it is zero).
+    private async Task OnFilterInput(string columnTitle, string value)
     {
         if (string.IsNullOrEmpty(value))
             _filters.Remove(columnTitle);
         else
             _filters[columnTitle] = value;
 
-        // Resolve debounce delay: column-level, then composite-field-level (default 300ms).
-        var col = _gridColumns.FirstOrDefault(c => c.Key == columnTitle);
-        var debounceMs = col?.FilterDebounceMs ?? CompositeFieldByKey(columnTitle)?.FilterDebounceMs ?? 300;
-
-        if (debounceMs <= 0)
-        {
-            // Instant filter application
-            InvalidateData();
-            _itemsCount = null;
-            _page = 0;
-            _focusRow = -1;
-            _ = RaiseFilterChangedAsync();
-            _ = (_provider is not null ? LoadFromProviderAsync() : InvalidateAndRefreshAsync());
-            return;
-        }
-
-        // Debounce
-        _filterDebounceTimer?.Dispose();
-        _filterDebounceTimer = new Timer(async _ =>
-        {
-            await InvokeAsync(async () =>
-            {
-                InvalidateData();
-                _itemsCount = null;
-                _page = 0;
-                _focusRow = -1;
-                await RaiseFilterChangedAsync();
-                if (_provider is not null)
-                    await LoadFromProviderAsync();
-                else
-                    await InvalidateAndRefreshAsync();
-                StateHasChanged();
-            });
-        }, null, debounceMs, Timeout.Infinite);
+        InvalidateData();
+        _itemsCount = null;
+        _page = 0;
+        _focusRow = -1;
+        await RaiseFilterChangedAsync();
+        if (_provider is not null)
+            await LoadFromProviderAsync();
+        else
+            await InvalidateAndRefreshAsync();
+        StateHasChanged();
     }
 
 

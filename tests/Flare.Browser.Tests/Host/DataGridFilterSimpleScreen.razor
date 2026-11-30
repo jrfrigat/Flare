@@ -1,0 +1,36 @@
+@page "/datagrid-filter-simple"
+
+@* The Simple filter row at scale: 500 rows and the default 300 ms debounce. The header probe counts
+   grid renders, so a test can prove that typing in the row filters once after the pause instead of
+   re-rendering the table per keystroke. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div id="grid-shell" style="inline-size:900px;padding:1rem">
+        <FlareDataGrid TItem="Product" Items="@_items" FilterMode="DataGridFilterMode.Simple"
+                       RowClassFunc="@RowClass">
+            <Columns>
+                <FlareColumn Title="Code" Field="@(p => p.Code)" Sortable="true" Filterable="true">
+                    <TitleContent>
+                        @{ _headerRenders++; }
+                        <span class="header-probe" data-renders="@_headerRenders">Code</span>
+                    </TitleContent>
+                </FlareColumn>
+            </Columns>
+        </FlareDataGrid>
+    </div>
+    <div id="page-background" style="min-block-size:600px">Background</div>
+</FlareThemeProvider>
+
+@code {
+    private int _headerRenders;
+    private int _rowRenders;
+
+    // A row's class changes whenever the grid re-renders its body, so a browser test can see it.
+    private string RowClass(Product product) => $"row-{++_rowRenders}";
+
+    private sealed record Product(string Code);
+
+    private readonly List<Product> _items = Enumerable.Range(1, 500)
+        .Select(i => new Product($"SKU-{i:0000}"))
+        .ToList();
+}

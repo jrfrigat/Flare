@@ -131,6 +131,34 @@ public static class ComponentApiRegistry
             System.Array.Empty<string>()
             );
 
+        c[@"DataGridFilterInput"] = new ApiComponentInfo(
+            @"DataGridFilterInput",
+            @"Flare.Components.DataGridFilterInput",
+            @"Flare.Components",
+            @"A text-like field for a FlareDataGrid filter cell. The component owns the draft text and waits DebounceMs after the last keystroke before raising ValueChanged, so typing re-renders this field only and the grid applies the filter once per pause.",
+            @"An external Value change - clearing all filters, applying a preset, the imperative filter API - wins over a pending draft, so the field can never show text the grid no longer holds. DebounceMs of zero or less raises the change synchronously on every input event.",
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"DebounceMs", @"int", @"300", @"Quiet period in milliseconds after the last keystroke; zero or less applies instantly.", null, false, false, false, @"DataGridFilterInput"),
+                new ApiParameterInfo(@"Placeholder", @"string?", null, @"Placeholder text; pass null for a date field.", null, false, false, false, @"DataGridFilterInput"),
+                new ApiParameterInfo(@"Size", @"FlareSize", @"FlareSize.Sm", @"Field height step from the shared size ramp.", null, false, false, false, @"DataGridFilterInput"),
+                new ApiParameterInfo(@"Type", @"string", @"""text""", @"HTML input type: text, number or date.", null, false, false, false, @"DataGridFilterInput"),
+                new ApiParameterInfo(@"Value", @"string?", null, @"Current filter text, owned by the grid.", null, false, false, false, @"DataGridFilterInput"),
+                new ApiParameterInfo(@"ValueChanged", @"EventCallback<string?>", null, @"Raised with the text once the debounce elapses (or immediately when it is zero).", null, false, true, false, @"DataGridFilterInput"),
+                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+            },
+            System.Array.Empty<ApiMethodInfo>(),
+            new string[]
+            {
+                @"FlareComponentBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
         c[@"DataGridFilterMenu"] = new ApiComponentInfo(
             @"DataGridFilterMenu",
             @"Flare.Components.DataGridFilterMenu",
@@ -1848,6 +1876,7 @@ public static class ComponentApiRegistry
                 @"DataGridColumnPicker",
                 @"DataGridExport",
                 @"DataGridFilterBuilder",
+                @"DataGridFilterInput",
                 @"DataGridFilterMenu",
                 @"FlareAccordion",
                 @"FlareAccordionPanel",
@@ -10330,6 +10359,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
+                @"DataGridFilterInput",
                 @"FlareAvatar",
                 @"FlareAvatarGroup",
                 @"FlareBadge",
