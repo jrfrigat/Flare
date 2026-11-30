@@ -3,6 +3,22 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.64.0] - 2026-12-01
+
+### Added
+
+- Column filter popups in `FlareDataGrid` can be resized and remember their size. Long value checklists virtualize, and the operator dropdown shows an icon next to each localized label.
+- `DataGridFilterMenu` exposes a column's filter widget for custom headers, and `FlareIcons.FilterAltOutline` supplies the unfilled funnel.
+
+### Fixed
+
+- Typing, searching and checking values in a column filter popup no longer re-render the whole grid, and the client filter pipeline runs once per applied filter instead of twice.
+- Filter and sort icons in column headers align with the label text.
+
+### Changed
+
+- The filter trigger shows an outlined funnel until the column has a filter; a filtered column keeps the filled funnel.
+
 ## [0.63.0] - 2026-11-30
 
 ### Added
