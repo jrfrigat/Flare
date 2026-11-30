@@ -1,0 +1,39 @@
+@page "/datagrid-infinite"
+
+@* The infinite-scroll demo: 320 rows, 25 per chunk, simulated latency. The test scrolls the wrapper
+   to the bottom and expects the next page to be appended. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="inline-size:800px;padding:1rem">
+        <FlareDataGrid TItem="Person" ItemsProvider="LoadAsync" InfiniteScroll="true"
+                       PageSize="25" Height="420px">
+            <Columns>
+                <FlareColumn Title="#" Field="@(p => p.Score)" Width="90px" />
+                <FlareColumn Title="Name" Field="@(p => p.Name)" />
+                <FlareColumn Title="Role" Field="@(p => p.Role)" />
+                <FlareColumn Title="City" Field="@(p => p.City)" />
+            </Columns>
+        </FlareDataGrid>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class Person
+    {
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+        public string City { get; set; } = "";
+        public int Score { get; set; }
+    }
+
+    private static readonly List<Person> _all = Enumerable.Range(1, 320)
+        .Select(i => new Person { Name = $"Person {i:000}", Role = "Engineer", City = "Berlin", Score = i })
+        .ToList();
+
+    private async Task<DataGridResult<Person>> LoadAsync(DataGridRequest req)
+    {
+        await Task.Delay(120);
+        var page = _all.Skip(req.Page * req.PageSize).Take(req.PageSize);
+        return new DataGridResult<Person>(page, _all.Count);
+    }
+}

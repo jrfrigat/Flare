@@ -33,17 +33,9 @@ public sealed class FilterGroupNode
 // same localized labels, and every operator gets an icon that says what it compares.
 internal static class DataGridFilterOperators
 {
-    /// <summary>Operators offered by the per-column menu filter.</summary>
-    public static readonly FilterOperator[] Menu =
-    [
-        FilterOperator.Contains,
-        FilterOperator.Equals,
-        FilterOperator.NotEquals,
-        FilterOperator.StartsWith,
-        FilterOperator.EndsWith,
-        FilterOperator.GreaterThan,
-        FilterOperator.LessThan,
-    ];
+    /// <summary>Operators offered by the per-column menu filter: the same set as the advanced
+    /// builder, so a quick column filter can express every comparison.</summary>
+    public static readonly FilterOperator[] Menu = Enum.GetValues<FilterOperator>();
 
     public static string Label(IStringLocalizer<FlareStrings> text, FilterOperator op) => op switch
     {

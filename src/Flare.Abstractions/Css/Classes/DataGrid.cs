@@ -165,6 +165,12 @@ public static class DataGrid
     public const string ThSelect = "flare-datagrid__th--select";
     /// <summary>The <c>flare-datagrid__cell--edit</c> CSS class.</summary>
     public const string TdEdit = "flare-datagrid__cell--edit";
+    /// <summary>The <c>flare-datagrid__edit-input</c> CSS class: the size-contained wrapper around a
+    /// cell's inline editor, which keeps the editor from changing the column's width.</summary>
+    public const string EditInput = "flare-datagrid__edit-input";
+    /// <summary>The <c>flare-datagrid__edit-sizing</c> CSS class: a hidden zero-height copy of the
+    /// display cell that keeps the column's intrinsic width while its editor replaces it.</summary>
+    public const string EditSizing = "flare-datagrid__edit-sizing";
     /// <summary>The <c>flare-datagrid__cell--range</c> CSS class.</summary>
     public const string CellRange = "flare-datagrid__cell--range";
     /// <summary>The <c>flare-datagrid__cell--active</c> CSS class.</summary>

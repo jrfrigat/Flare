@@ -235,9 +235,19 @@
   opacity: var(--flare-datagrid-loading-dim);
 }
 
-/* Skeleton placeholder rows (virtual not-yet-loaded rows / skeleton loading mode). */
+/* Skeleton placeholder rows (virtual not-yet-loaded rows / skeleton loading mode). They use the data
+   cell's padding and a skeleton bar as tall as the body line, so swapping skeleton for data does not
+   change the grid's height. */
 .flare-datagrid__placeholder-row td {
-  padding: var(--flare-spacing-4) var(--flare-spacing-8);
+  padding: var(--flare-spacing-6) var(--flare-spacing-8);
+}
+
+.flare-datagrid__placeholder-row .flare-skeleton--text {
+  /* Block, not inline-block: a baseline-aligned inline-block adds the cell's line-height descender
+     space below the bar, which made every placeholder 4px taller than the data row it replaces. */
+  display: block;
+  height: var(--flare-typescale-body-medium-height);
+  transform: none;
 }
 
 /* "Loading more" row at the bottom of an infinite-scroll grid. */
@@ -842,6 +852,29 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   width: 5.5rem;
   text-align: right;
   white-space: nowrap;
+}
+
+/* An editor fills its cell without taking part in the table's width calculation. Auto table layout
+   otherwise measures the editor's intrinsic width and redistributes every column the moment a row
+   enters edit mode; size containment on the inline axis makes the wrapper contribute no width. */
+.flare-datagrid__edit-input {
+  contain: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* The editor contributes no inline width, so the display cell stays in the cell as a hidden
+   zero-height block: its text is what the automatic table layout measures for this column, and
+   without it the column - and every column measured alongside it - shrank on entering edit mode. */
+.flare-datagrid__edit-sizing {
+  display: block;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.flare-datagrid__edit-input > .flare-input {
+  inline-size: 100%;
 }
 
 .flare-datagrid__row--editing .flare-datagrid__td {

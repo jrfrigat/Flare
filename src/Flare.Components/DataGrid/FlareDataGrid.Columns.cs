@@ -76,7 +76,10 @@ public partial class FlareDataGrid<TItem>
     }
 
     // Every visible column declares a plain length: the table keeps exactly their sum. Filling the
-    // wrapper instead would divide the spare width over every column, widening compact ones.
+    // wrapper instead would divide the spare width over every column, widening compact ones. A
+    // composite host column is excluded from the sum today, so a grid that has one can never be
+    // "exact" - making it exact from the flat columns alone set the table to e.g. 90px when a 280px
+    // card column sat beside it, leaving the grid narrow and detached from the wrapper's width.
     private bool _visibleColumnWidthsExact
     {
         get
@@ -85,7 +88,8 @@ public partial class FlareDataGrid<TItem>
             var visible = 0;
             foreach (var column in _gridColumns)
             {
-                if (column.IsComposite || _hiddenColumns.Contains(column.Key)) continue;
+                if (_hiddenColumns.Contains(column.Key)) continue;
+                if (column.IsComposite) return false;
                 visible++;
                 if (!IsPlainLength(column.Width)) return false;
             }

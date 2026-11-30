@@ -1,6 +1,8 @@
 using Flare.Components.Resources;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using System.Globalization;
+using System.Reflection;
 using System.Text;
 
 namespace Flare.Components;
@@ -221,11 +223,10 @@ public partial class FlareDataGrid<TItem>
     }
 
     // Pastes the clipboard's tab-separated text into the cells, starting at the top-left of the current
-    // selection, and raises OnPaste so the host applies the values (the grid can't write through the
-    // read-only column accessors). No-op without an OnPaste handler.
+    // selection. An OnPaste handler applies the values; without one, the default writes each cell
+    // through the row's writable property or field named by the column key.
     private async Task PasteCellRangeAsync()
     {
-        if (!OnPaste.HasDelegate) return;
         var text = await Clipboard.ReadAsync();
         if (string.IsNullOrEmpty(text)) return;
 
@@ -253,9 +254,139 @@ public partial class FlareDataGrid<TItem>
         }
         if (cells.Count == 0) return;
 
-        await OnPaste.InvokeAsync(new DataGridPaste<TItem>(cells));
+        if (OnPaste.HasDelegate)
+            await OnPaste.InvokeAsync(new DataGridPaste<TItem>(cells));
+        else
+            ApplyPasteCells(cells);
+
         InvalidateData();
+        _itemsCount = null;
         StateHasChanged();
+    }
+
+    // Applies pasted cells through writable public properties or fields named by their column keys.
+    // The lookup is per column for the whole paste; a cell with no writable member (a computed or
+    // custom column) is skipped, which is what OnPaste exists to handle.
+    private static void ApplyPasteCells(IReadOnlyList<DataGridPasteCell<TItem>> cells)
+    {
+        Dictionary<string, Action<TItem, string>?>? setters = null;
+        foreach (var cell in cells)
+        {
+            if (cell.Item is null) continue;
+            setters ??= new(StringComparer.Ordinal);
+            if (!setters.TryGetValue(cell.ColumnKey, out var setter))
+            {
+                setter = BuildPasteSetter(cell.ColumnKey);
+                setters[cell.ColumnKey] = setter;
+            }
+            setter?.Invoke(cell.Item, cell.Value);
+        }
+    }
+
+    private static Action<TItem, string>? BuildPasteSetter(string key)
+    {
+        var type = typeof(TItem);
+        var property = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            .FirstOrDefault(p => string.Equals(p.Name, key, StringComparison.OrdinalIgnoreCase));
+        if (property is { CanWrite: true } && property.GetSetMethod() is not null)
+        {
+            return (item, value) =>
+            {
+                if (TryConvertPasteValue(value, property.PropertyType, out var converted))
+                    property.SetValue(item, converted);
+            };
+        }
+
+        var field = type.GetFields(BindingFlags.Public | BindingFlags.Instance)
+            .FirstOrDefault(f => string.Equals(f.Name, key, StringComparison.OrdinalIgnoreCase));
+        if (field is { IsInitOnly: false, IsLiteral: false })
+        {
+            return (item, value) =>
+            {
+                if (TryConvertPasteValue(value, field.FieldType, out var converted))
+                    field.SetValue(item, converted);
+            };
+        }
+
+        return null;
+    }
+
+    private static bool TryConvertPasteValue(string text, Type targetType, out object? value)
+    {
+        value = null;
+        var underlying = Nullable.GetUnderlyingType(targetType);
+        var type = underlying ?? targetType;
+        if (underlying is not null && string.IsNullOrWhiteSpace(text)) return true;
+        if (type == typeof(string)) { value = text; return true; }
+
+        var trimmed = text.Trim();
+        if (type == typeof(bool))
+        {
+            if (bool.TryParse(trimmed, out var b)) { value = b; return true; }
+            switch (trimmed.ToLowerInvariant())
+            {
+                case "1" or "yes" or "y" or "on": value = true; return true;
+                case "0" or "no" or "n" or "off": value = false; return true;
+                default: return false;
+            }
+        }
+        if (type.IsEnum)
+        {
+            if (Enum.TryParse(type, trimmed, true, out var e)) { value = e; return true; }
+            return false;
+        }
+        if (type == typeof(Guid))
+        {
+            if (Guid.TryParse(trimmed, out var g)) { value = g; return true; }
+            return false;
+        }
+        if (type == typeof(DateOnly))
+        {
+            if (DateOnly.TryParse(trimmed, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+                || DateOnly.TryParse(trimmed, CultureInfo.CurrentCulture, DateTimeStyles.None, out d))
+            { value = d; return true; }
+            return false;
+        }
+        if (type == typeof(TimeOnly))
+        {
+            if (TimeOnly.TryParse(trimmed, CultureInfo.InvariantCulture, DateTimeStyles.None, out var t)
+                || TimeOnly.TryParse(trimmed, CultureInfo.CurrentCulture, DateTimeStyles.None, out t))
+            { value = t; return true; }
+            return false;
+        }
+        if (type == typeof(TimeSpan))
+        {
+            if (TimeSpan.TryParse(trimmed, CultureInfo.InvariantCulture, out var ts)
+                || TimeSpan.TryParse(trimmed, CultureInfo.CurrentCulture, out ts))
+            { value = ts; return true; }
+            return false;
+        }
+        if (type == typeof(DateTime))
+        {
+            if (DateTime.TryParse(trimmed, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt)
+                || DateTime.TryParse(trimmed, CultureInfo.CurrentCulture, DateTimeStyles.None, out dt))
+            { value = dt; return true; }
+            return false;
+        }
+        if (type == typeof(DateTimeOffset))
+        {
+            if (DateTimeOffset.TryParse(trimmed, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dto)
+                || DateTimeOffset.TryParse(trimmed, CultureInfo.CurrentCulture, DateTimeStyles.None, out dto))
+            { value = dto; return true; }
+            return false;
+        }
+
+        if (Type.GetTypeCode(type) is not TypeCode.Object)
+        {
+            if (decimal.TryParse(trimmed, NumberStyles.Any, CultureInfo.InvariantCulture, out var number)
+                || decimal.TryParse(trimmed, NumberStyles.Any, CultureInfo.CurrentCulture, out number))
+            {
+                try { value = Convert.ChangeType(number, type, CultureInfo.InvariantCulture); return true; }
+                catch (OverflowException) { return false; }
+                catch (InvalidCastException) { return false; }
+            }
+        }
+        return false;
     }
 
     // Splits clipboard text into rows (newline) and columns (tab); tolerates CRLF and a trailing newline.

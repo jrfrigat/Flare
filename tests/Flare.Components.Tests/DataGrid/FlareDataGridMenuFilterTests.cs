@@ -117,6 +117,82 @@ public class FlareDataGridMenuFilterTests : FlareTestContext
     }
 
     [Fact]
+    public void MenuOperator_OffersEveryFilterOperator()
+    {
+        var cut = Render(Grid());
+        cut.Find($"button.{Css.Classes.DataGrid.FilterTrigger}").Click();
+
+        var select = cut.FindComponents<FlareSelect<FilterOperator>>().Single();
+        Assert.Equal(Enum.GetValues<FilterOperator>().Length, select.Instance.Items!.Count());
+    }
+
+    [Fact]
+    public async Task BetweenOperator_ShowsASecondValueField_AndFiltersTheRange()
+    {
+        var cut = Render(Grid());
+        cut.Find($"button.{Css.Classes.DataGrid.FilterTrigger}").Click();
+
+        var select = cut.FindComponents<FlareSelect<FilterOperator>>().Single();
+        await cut.InvokeAsync(() => select.Instance.ValueChanged.InvokeAsync(FilterOperator.Between));
+        cut.Render();
+
+        var fields = cut.FindAll($".{Css.Classes.DataGrid.FilterMenuField}");
+        Assert.Equal(4, fields.Count); // search, operator, value, second value
+        fields[2].QuerySelector("input")!.Input("Banana");
+        fields[3].QuerySelector("input")!.Input("Cherry");
+
+        cut.FindAll($".{Css.Classes.DataGrid.FilterMenuActions} button")[^1].Click();
+
+        var rows = cut.FindAll($"tr.{Css.Classes.DataGrid.Row}");
+        Assert.Equal(2, rows.Count);
+        var text = string.Join("|", rows.Select(r => r.TextContent));
+        Assert.Contains("Banana", text);
+        Assert.Contains("Cherry", text);
+        Assert.DoesNotContain("Apple", text);
+    }
+
+    [Fact]
+    public async Task IsNullOperator_NeedsNoValue_AndKeepsEmptyRows()
+    {
+        var items = new[] { new Fruit("Apple"), new Fruit(null!), new Fruit("") };
+        var cut = Render(GridOf(items));
+        cut.Find($"button.{Css.Classes.DataGrid.FilterTrigger}").Click();
+
+        var select = cut.FindComponents<FlareSelect<FilterOperator>>().Single();
+        await cut.InvokeAsync(() => select.Instance.ValueChanged.InvokeAsync(FilterOperator.IsNull));
+        cut.Render();
+
+        // The condition value field is hidden for a null check; only search and operator remain.
+        Assert.Equal(2, cut.FindAll($".{Css.Classes.DataGrid.FilterMenuField}").Count);
+
+        cut.FindAll($".{Css.Classes.DataGrid.FilterMenuActions} button")[^1].Click();
+
+        Assert.Equal(2, cut.FindAll($"tr.{Css.Classes.DataGrid.Row}").Count);
+    }
+
+    [Fact]
+    public async Task NotInOperator_UsesTheCheckedValuesAsTheExcludedSet()
+    {
+        var cut = Render(Grid());
+        cut.Find($"button.{Css.Classes.DataGrid.FilterTrigger}").Click();
+
+        // Uncheck Cherry; the checked set is Apple + Banana, which NotIn excludes.
+        var boxes = cut.Find($".{Css.Classes.DataGrid.FilterMenuListScroll}")
+            .QuerySelectorAll("input[type=checkbox]");
+        boxes[^1].Change(false);
+
+        var select = cut.FindComponents<FlareSelect<FilterOperator>>().Single();
+        await cut.InvokeAsync(() => select.Instance.ValueChanged.InvokeAsync(FilterOperator.NotIn));
+        cut.Render();
+
+        cut.FindAll($".{Css.Classes.DataGrid.FilterMenuActions} button")[^1].Click();
+
+        var rows = cut.FindAll($"tr.{Css.Classes.DataGrid.Row}");
+        Assert.Single(rows);
+        Assert.Contains("Cherry", rows[0].TextContent);
+    }
+
+    [Fact]
     public void TriggerIcon_IsAnOutlineFunnelUntilAFilterApplies()
     {
         var cut = Render(Grid());
@@ -174,6 +250,22 @@ public class FlareDataGridMenuFilterTests : FlareTestContext
                     header.AddContent(0, "Name");
                 }));
             }
+            inner.CloseComponent();
+        }));
+        b.CloseComponent();
+    };
+
+    private static RenderFragment GridOf(IEnumerable<Fruit> items) => b =>
+    {
+        b.OpenComponent<FlareDataGrid<Fruit>>(0);
+        b.AddAttribute(1, "Items", items);
+        b.AddAttribute(2, "FilterMode", DataGridFilterMode.Menu);
+        b.AddAttribute(3, "Columns", (RenderFragment)(inner =>
+        {
+            inner.OpenComponent<FlareColumn<Fruit>>(10);
+            inner.AddAttribute(11, "Title", "Name");
+            inner.AddAttribute(12, "Field", (Func<Fruit, object?>)(f => f.Name));
+            inner.AddAttribute(13, "Filterable", true);
             inner.CloseComponent();
         }));
         b.CloseComponent();

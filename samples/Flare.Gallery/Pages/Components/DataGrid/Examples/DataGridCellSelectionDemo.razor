@@ -1,9 +1,9 @@
-@using System.Globalization
-
 @* Excel-like cell selection: click a cell (or click-drag / Shift+Click) to select, arrow keys move,
-   Shift+Arrow extends, Ctrl+C copies the range and Ctrl+V pastes tab-separated text back into it. *@
+   Shift+Arrow extends, Ctrl+C copies the range and Ctrl+V pastes tab-separated text back into it.
+   The default paste writes writable row properties named by the column keys; an OnPaste handler,
+   when supplied, replaces it for computed or custom columns. *@
 
-<FlareDataGrid TItem="Sales" Items="@_data" CellSelection="true" OnPaste="OnPaste" PageSize="8">
+<FlareDataGrid TItem="Sales" Items="@_data" CellSelection="true" PageSize="8">
     <Columns>
         <FlareColumn Title="Product" Field="@(p => p.Name)" />
         <FlareColumn Title="Q1" Field="@(p => p.Q1)" Type="ColumnDataType.Number" Format="N0" />
@@ -32,20 +32,4 @@
         new() { Name = "Webcams",   Q1 = 210,  Q2 = 260,  Q3 = 300,  Q4 = 340 },
         new() { Name = "Headsets",  Q1 = 540,  Q2 = 600,  Q3 = 650,  Q4 = 720 },
     ];
-
-    // Apply each pasted cell to its row by column key (the grid hands us item + column + value).
-    private void OnPaste(DataGridPaste<Sales> paste)
-    {
-        foreach (var cell in paste.Cells)
-        {
-            switch (cell.ColumnKey)
-            {
-                case "Product": cell.Item.Name = cell.Value; break;
-                case "Q1" when int.TryParse(cell.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out var q1): cell.Item.Q1 = q1; break;
-                case "Q2" when int.TryParse(cell.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out var q2): cell.Item.Q2 = q2; break;
-                case "Q3" when int.TryParse(cell.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out var q3): cell.Item.Q3 = q3; break;
-                case "Q4" when int.TryParse(cell.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out var q4): cell.Item.Q4 = q4; break;
-            }
-        }
-    }
 }

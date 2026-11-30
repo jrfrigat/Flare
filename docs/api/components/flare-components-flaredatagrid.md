@@ -117,6 +117,34 @@ Returns: `Task`.
 | --- | --- | --- |
 | `text` | `string` | — |
 
+### `BeginBatchEditAsync(IEnumerable<TItem> items)`
+
+Adds rows to the batch edit set, whatever the EditMode: each listed row renders its editors and the batch toolbar saves or cancels them together.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `items` | `IEnumerable<TItem>` | Rows to add; rows already in the batch keep their values. |
+
+### `BeginEditAsync(TItem item)`
+
+Starts editing a row. In Batch the row joins the batch; otherwise it is inline-edited. Does nothing when this grid has no editable column.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `item` | `TItem` | The row to edit. |
+
+### `BeginEditSelectedAsync()`
+
+Starts editing the selected rows. In Batch every selected row joins the batch; otherwise the first selected row is inline-edited. Does nothing when nothing is selected or the grid has no editable column.
+Returns: `Task`.
+
+### `CancelBatchEditAsync()`
+
+Discards every batch edit; raises OnBatchCancel.
+Returns: `Task`.
+
 ### `ClearAdvancedFilter()`
 
 Clears all advanced filters.
@@ -192,6 +220,11 @@ Returns: `void`.
 ### `ResetQueryAsync()`
 
 Clears sorts, filters and paging, returning the grid to the query it started with.
+Returns: `Task`.
+
+### `SaveBatchEditAsync()`
+
+Saves every row in the batch edit set; raises OnBatchSave.
 Returns: `Task`.
 
 ### `SelectAllAsync()`

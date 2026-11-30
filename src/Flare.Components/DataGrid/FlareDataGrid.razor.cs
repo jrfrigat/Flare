@@ -47,6 +47,11 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private const float DefaultVirtualItemSize = 48f;
     private int _effectiveOverscanCount => OverscanCount > 0 ? OverscanCount.Value : 20;
 
+    // Skeleton rows stand in for the page that is loading, so a skeleton grid keeps the height the
+    // data page will have. A page size beyond 50 is capped: a thousand placeholders is not a useful
+    // loading state, and a grid that large is already a different problem.
+    private int _skeletonRowCount => _effectivePageSize > 0 ? Math.Min(_effectivePageSize, 50) : 5;
+
     private DataGridLoadingIndicator _effectiveLoadingIndicator => LoadingIndicator;
     private string? _effectiveLoadingText => LoadingText;
 
@@ -205,6 +210,8 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private double? _observedWidth;
     private bool _stacked;
     private ElementReference _infiniteSentinel;
+    private ElementReference _infiniteObservedSentinel;
+    private string? _infiniteObservedSentinelId;
     private DotNetObjectReference<FlareDataGrid<TItem>>? _infiniteRef;
     private bool _infiniteObserverReady;
     private int _infinitePage;
@@ -648,20 +655,31 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
             }
         }
 
-        // (Re)attach the IntersectionObserver to the sentinel while in infinite mode.
-        if (_infiniteMode && !_infiniteObserverReady)
+        // (Re)attach the IntersectionObserver to the sentinel while in infinite mode. A render that
+        // inserts rows before the tail can replace the sentinel element; the observer would then keep
+        // watching a detached node and the next page would never load. The element reference id tells
+        // us when the captured sentinel changed.
+        if (_infiniteMode)
         {
-            _infiniteRef ??= DotNetObjectReference.Create(this);
-            try
+            var sentinelId = _infiniteSentinel.Id;
+            if (!string.IsNullOrEmpty(sentinelId)
+                && (!_infiniteObserverReady || sentinelId != _infiniteObservedSentinelId))
             {
-                await Grid.InitInfiniteAsync(_infiniteSentinel, _wrapperRef, _infiniteRef, "160px");
-                _infiniteObserverReady = true;
+                if (_infiniteObserverReady) await DisposeInfiniteObserverAsync();
+                _infiniteRef ??= DotNetObjectReference.Create(this);
+                try
+                {
+                    await Grid.InitInfiniteAsync(_infiniteSentinel, _wrapperRef, _infiniteRef, "160px");
+                    _infiniteObservedSentinel = _infiniteSentinel;
+                    _infiniteObservedSentinelId = sentinelId;
+                    _infiniteObserverReady = true;
+                }
+                catch (InvalidOperationException) { }
+                catch (JSDisconnectedException) { }
+                catch (JSException) { }
             }
-            catch (InvalidOperationException) { }
-            catch (JSDisconnectedException) { }
-            catch (JSException) { }
         }
-        else if (!_infiniteMode && _infiniteObserverReady)
+        else if (_infiniteObserverReady)
         {
             await DisposeInfiniteObserverAsync();
         }
@@ -671,11 +689,12 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
 
     private async Task DisposeInfiniteObserverAsync()
     {
-        try { await Grid.DisposeInfiniteAsync(_infiniteSentinel); }
+        try { await Grid.DisposeInfiniteAsync(_infiniteObservedSentinel); }
         catch (InvalidOperationException) { }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
         _infiniteObserverReady = false;
+        _infiniteObservedSentinelId = null;
     }
 
     /// <summary>Tears down JS interop and observers.</summary>

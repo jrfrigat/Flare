@@ -1,0 +1,161 @@
+using Flare.Css.Classes;
+using Microsoft.Playwright;
+using static Microsoft.Playwright.Assertions;
+
+namespace Flare.Browser.Tests;
+
+/// <summary>
+/// The DataGrid layout regressions from the Gallery: row detail, composite columns, inline editing and
+/// skeleton rows must not change the table's column widths or height, and infinite scroll must keep
+/// appending after the sentinel is re-rendered.
+/// </summary>
+public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
+{
+    private async Task<(IBrowserContext Context, IPage Page)> OpenAsync(string route)
+    {
+        var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 1280, Height = 900 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}{route}");
+        await page.WaitForSelectorAsync("[data-flare-theme]");
+        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        return (context, page);
+    }
+
+    private static async Task<double[]> HeaderWidthsAsync(ILocator grid) =>
+        await grid.Locator("thead th").EvaluateAllAsync<double[]>(
+            "els => els.map(e => Math.round(e.getBoundingClientRect().width * 10) / 10)");
+
+    private static void AssertWidthsUnchanged(double[] before, double[] after)
+    {
+        Assert.Equal(before.Length, after.Length);
+        for (var i = 0; i < before.Length; i++)
+            // Subpixel table distribution can move a column by a pixel when the row's content box
+            // changes; a real reflow (the bug this guards) moved columns by tens of pixels.
+            Assert.True(Math.Abs(before[i] - after[i]) < 1.5,
+                $"Column {i} changed width from {before[i]} to {after[i]}.");
+    }
+
+    [Fact]
+    public async Task RowDetail_DoesNotChangeColumnWidths_AndSpansTheWholeTable()
+    {
+        var (context, page) = await OpenAsync("/datagrid-regressions");
+        await using var _ = context;
+
+        var grid = page.Locator($"#detail-grid .{DataGrid.Root}");
+        await Expect(grid.Locator($"tbody tr.{DataGrid.Row}").First).ToBeVisibleAsync();
+
+        var headers = await HeaderWidthsAsync(grid);
+        Assert.Equal(4, headers.Length); // detail toggle + Name + Role + Score
+        Assert.False(await grid.EvaluateAsync<bool>(
+            $"el => {{ const w = el.querySelector('.{DataGrid.Wrapper}'); return w.scrollWidth > w.clientWidth + 1; }}"));
+
+        await grid.Locator($".{DataGrid.DetailBtn}").First.ClickAsync();
+        await Expect(grid.Locator($"tr.{DataGrid.DetailRow}")).ToHaveCountAsync(1);
+
+        AssertWidthsUnchanged(headers, await HeaderWidthsAsync(grid));
+
+        // The detail row spans every header column; a double-counted colspan used to widen the table.
+        var detailCell = grid.Locator($"tr.{DataGrid.DetailRow} td").First;
+        Assert.Equal("4", await detailCell.GetAttributeAsync("colspan"));
+        Assert.False(await grid.EvaluateAsync<bool>(
+            $"el => {{ const w = el.querySelector('.{DataGrid.Wrapper}'); return w.scrollWidth > w.clientWidth + 1; }}"));
+    }
+
+    [Fact]
+    public async Task CompositeColumn_KeepsTheTableAsWideAsTheWrapper()
+    {
+        var (context, page) = await OpenAsync("/datagrid-regressions");
+        await using var _ = context;
+
+        var grid = page.Locator($"#composite-grid .{DataGrid.Root}");
+        await Expect(grid.Locator($"tbody tr.{DataGrid.Row}").First).ToBeVisibleAsync();
+        await Expect(grid.Locator("thead th")).ToHaveCountAsync(2);
+
+        var table = grid.Locator("table");
+        // clientWidth is the wrapper's content box; the border is not the table's to fill.
+        var sizes = await grid.Locator($".{DataGrid.Wrapper}").EvaluateAsync<double[]>(
+            "el => [el.querySelector('table').getBoundingClientRect().width, el.clientWidth]");
+        var (width, wrapWidth) = (sizes[0], sizes[1]);
+
+        Assert.True(width >= wrapWidth - 1, $"The table is {width}px wide inside a {wrapWidth}px wrapper.");
+        // A composite column has no single width to sum, so the table must not switch to exact widths.
+        Assert.DoesNotContain(DataGrid.TableWidthsExact, await table.GetAttributeAsync("class") ?? "");
+        Assert.False(await grid.EvaluateAsync<bool>(
+            $"el => {{ const w = el.querySelector('.{DataGrid.Wrapper}'); return w.scrollWidth > w.clientWidth + 1; }}"));
+    }
+
+    [Fact]
+    public async Task InlineEditing_KeepsColumnWidths_AndUsesFlareDateInputs()
+    {
+        var (context, page) = await OpenAsync("/datagrid-regressions");
+        await using var _ = context;
+
+        var grid = page.Locator($"#inline-grid .{DataGrid.Root}");
+        await Expect(grid.Locator($"tbody tr.{DataGrid.Row}").First).ToBeVisibleAsync();
+
+        var headers = await HeaderWidthsAsync(grid);
+        await grid.Locator($".{DataGrid.TdEditActions} button").First.ClickAsync();
+        var editingRow = grid.Locator($"tbody tr.{DataGrid.RowEditing}");
+        await Expect(editingRow).ToHaveCountAsync(1);
+        await page.WaitForTimeoutAsync(150); // let the table finish re-laying out the editors
+
+        AssertWidthsUnchanged(headers, await HeaderWidthsAsync(grid));
+
+        // Typed editors are Flare controls, never the browser's native date control.
+        await Expect(editingRow.Locator($"input[type=date]")).ToHaveCountAsync(0);
+        await Expect(editingRow.Locator($".{Css.Classes.DatePicker.Root}")).ToHaveCountAsync(1);
+        await Expect(editingRow.Locator($".{DataGrid.EditInput}")).ToHaveCountAsync(5);
+    }
+
+    [Fact]
+    public async Task SkeletonRows_MatchTheLoadedRowsInCountAndHeight()
+    {
+        var (context, page) = await OpenAsync("/datagrid-skeleton");
+        await using var _ = context;
+
+        var grid = page.Locator($".{DataGrid.Root}");
+        var placeholder = grid.Locator($"tbody tr.{DataGrid.PlaceholderRow}");
+        await Expect(placeholder).ToHaveCountAsync(8); // PageSize
+
+        var skeletonHeight = await placeholder.First.EvaluateAsync<double>("el => el.getBoundingClientRect().height");
+        var skeletonCells = await placeholder.First.Locator("td").CountAsync();
+
+        var loaded = grid.Locator($"tbody tr.{DataGrid.Row}:not(.{DataGrid.PlaceholderRow})");
+        await page.WaitForFunctionAsync(
+            $"() => document.querySelectorAll('tbody tr.{DataGrid.Row}:not(.{DataGrid.PlaceholderRow})').length === 8",
+            null, new() { Timeout = 20_000 });
+        await Expect(loaded).ToHaveCountAsync(8);
+
+        var loadedHeight = await loaded.First.EvaluateAsync<double>("el => el.getBoundingClientRect().height");
+        Assert.True(Math.Abs(skeletonHeight - loadedHeight) < 1,
+            $"A skeleton row is {skeletonHeight}px tall, a loaded row is {loadedHeight}px.");
+        Assert.Equal(skeletonCells, await loaded.First.Locator("td").CountAsync());
+        Assert.Equal(4, skeletonCells);
+    }
+
+    [Fact]
+    public async Task InfiniteScroll_AppendsAgainAfterTheSentinelIsReRendered()
+    {
+        var (context, page) = await OpenAsync("/datagrid-infinite");
+        await using var _ = context;
+
+        var grid = page.Locator($".{DataGrid.Root}");
+        var rows = grid.Locator($"tbody tr.{DataGrid.Row}");
+        await Expect(rows).ToHaveCountAsync(25);
+
+        // Two appends: the second one proves the observer is re-registered when the sentinel element
+        // is replaced by the appended page's render.
+        for (var expected = 50; expected <= 75; expected += 25)
+        {
+            await grid.Locator($".{DataGrid.Wrapper}").EvaluateAsync(
+                "el => { el.scrollTop = el.scrollHeight; }");
+            await page.WaitForFunctionAsync(
+                $"() => document.querySelectorAll('tbody tr.{DataGrid.Row}').length >= {expected}",
+                null, new() { Timeout = 20_000 });
+            await Expect(rows).ToHaveCountAsync(expected);
+        }
+    }
+}

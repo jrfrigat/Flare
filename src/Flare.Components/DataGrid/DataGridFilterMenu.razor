@@ -82,12 +82,25 @@
             </FlareSelect>
         </div>
 
-        <div class="@Css.Classes.DataGrid.FilterMenuField">
-            <FlareField TValue="string" Size="FlareSize.Sm" Immediate="true"
-                        Placeholder="@CoreText["DataGrid_FilterValue"]"
-                        Value="@_value"
-                        ValueChanged="@(v => _value = v ?? "")" />
-        </div>
+        @if (ShowValueField)
+        {
+            <div class="@Css.Classes.DataGrid.FilterMenuField">
+                <FlareField TValue="string" Size="FlareSize.Sm" Immediate="true"
+                            Placeholder="@CoreText["DataGrid_FilterValue"]"
+                            Value="@_value"
+                            ValueChanged="@(v => _value = v ?? "")" />
+            </div>
+        }
+
+        @if (ShowSecondValueField)
+        {
+            <div class="@Css.Classes.DataGrid.FilterMenuField">
+                <FlareField TValue="string" Size="FlareSize.Sm" Immediate="true"
+                            Placeholder="@CoreText["DataGrid_FilterValue2"]"
+                            Value="@_value2"
+                            ValueChanged="@(v => _value2 = v ?? "")" />
+            </div>
+        }
 
         <div class="@Css.Classes.DataGrid.FilterMenuActions">
             <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm"

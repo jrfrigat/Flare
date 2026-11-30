@@ -79,30 +79,59 @@ public partial class FlareDataGrid<TItem>
         builder.CloseElement();
     }
 
-    // Edit-aware cell: while the row is inline-edited and the column is Editable, render its
-    // EditTemplate (if any) or a compact FlareField bound to the edit buffer; otherwise display.
+    // Edit-aware cell: while the row is inline- or batch-edited and the column is Editable, render its
+    // EditTemplate (if any) or a compact Flare editor bound to that row's edit buffer; otherwise
+    // display. The editor sits in a size-contained wrapper so its intrinsic width cannot re-lay-out
+    // the table's columns. Containment zeroes that width rather than keeping the old one, which let an
+    // auto-layout column shrink when its widest cell became an editor - so the display cell is also
+    // rendered in a hidden, zero-height block whose text keeps the column's intrinsic width unchanged.
     private RenderFragment RenderCellOrInput(DataGridColumn<TItem> col, TItem item, bool isEditing) => builder =>
     {
-        if (isEditing && col.Editable)
+        var buffer = EditBufferFor(item);
+        if (isEditing && col.Editable && buffer is not null)
         {
+            // Custom templates are not duplicated: their content may register JS or render interactive
+            // elements that must exist once. A caller-supplied EditTemplate owns its cell's sizing.
+            if (col.CellTemplate is null)
+            {
+                builder.OpenElement(0, "span");
+                builder.AddAttribute(1, "class", Css.Classes.DataGrid.EditSizing);
+                builder.AddAttribute(2, "aria-hidden", "true");
+                builder.AddContent(3, RenderCell(col, item));
+                builder.CloseElement();
+            }
+
+            builder.OpenElement(4, "div");
+            builder.AddAttribute(5, "class", Css.Classes.DataGrid.EditInput);
             if (col.EditTemplate is not null)
             {
-                builder.AddContent(0, col.EditTemplate(item));
-                return;
+                builder.AddContent(6, col.EditTemplate(item));
             }
-            if (col.Value is not null)
+            else if (col.Value is not null)
             {
                 var key = col.Title;
-                if (!_editValues.ContainsKey(key))
-                    _editValues[key] = EditSeed(col, item);
-                BuildTypedEditInput(builder, col, key);
-                return;
+                if (!buffer.ContainsKey(key))
+                    buffer[key] = EditSeed(col, item);
+                BuildTypedEditInput(builder, col, key, buffer);
             }
+            builder.CloseElement();
+            return;
         }
         builder.OpenRegion(0);
         BuildCell(builder, col, item);
         builder.CloseRegion();
     };
+
+    // The buffer a row's editors write into: the per-row batch buffer while the row is in a batch,
+    // otherwise the single inline buffer. Null when the row is not being edited.
+    private Dictionary<string, string>? EditBufferFor(TItem item)
+    {
+        if (IsBatchEditing(item))
+            return _batchEditValues.TryGetValue(item, out var batch) ? batch : null;
+        return _editingItem is not null && EqualityComparer<TItem>.Default.Equals(_editingItem, item)
+            ? _editValues
+            : null;
+    }
 
     // Seeds the edit buffer with a round-trip-safe string for the column type: invariant numbers and
     // ISO dates/times so the matching typed editor (and the consumer of GetEditValues) can parse them.
@@ -137,42 +166,81 @@ public partial class FlareDataGrid<TItem>
         _ => null,
     };
 
-    // Picks the inline editor from the column's data type: bool -> checkbox, enum -> select,
-    // number/date/time -> typed input, otherwise a text box. All write back into the string buffer.
-    private void BuildTypedEditInput(RenderTreeBuilder builder, DataGridColumn<TItem> col, string key)
+    // Picks the inline editor from the column's data type: bool -> checkbox, enum -> select, typed
+    // values -> the Flare picker/field for that type, otherwise a text box. All write back into the
+    // row's string buffer; the date and time controls convert to/from their own value types.
+    private void BuildTypedEditInput(RenderTreeBuilder builder, DataGridColumn<TItem> col, string key,
+        Dictionary<string, string> buffer)
     {
-        var current = _editValues.TryGetValue(key, out var v) ? v : string.Empty;
+        var current = buffer.TryGetValue(key, out var v) ? v : string.Empty;
         switch (ResolveColumnDataType(col.Key, col.Type))
         {
             case ColumnDataType.Boolean:
                 builder.OpenComponent<FlareCheckbox<bool>>(0);
                 builder.AddAttribute(1, "Value", string.Equals(current, "true", StringComparison.OrdinalIgnoreCase));
-                builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<bool>(this, b => _editValues[key] = b.ToString()));
+                builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<bool>(this, b => buffer[key] = b.ToString()));
                 builder.CloseComponent();
                 break;
             case ColumnDataType.Enum:
                 builder.OpenComponent<FlareSelect<string>>(0);
                 builder.AddAttribute(1, "Items", DistinctValues(col.Key).ToList());
                 builder.AddAttribute(2, "Value", current);
-                builder.AddAttribute(3, "ValueChanged", EventCallback.Factory.Create<string?>(this, val => _editValues[key] = val ?? string.Empty));
+                builder.AddAttribute(3, "ValueChanged", EventCallback.Factory.Create<string?>(this, val => buffer[key] = val ?? string.Empty));
                 builder.AddAttribute(4, "Size", FlareSize.Xs);
                 builder.CloseComponent();
                 break;
-            case ColumnDataType.Number: BuildEditInput(builder, key, "number"); break;
-            case ColumnDataType.Date: BuildEditInput(builder, key, "date"); break;
-            case ColumnDataType.DateTime: BuildEditInput(builder, key, "datetime-local"); break;
-            case ColumnDataType.Time: BuildEditInput(builder, key, "time"); break;
-            default: BuildEditInput(builder, key, "text"); break;
+            case ColumnDataType.Number: BuildEditInput(builder, buffer, key, "number"); break;
+            case ColumnDataType.Date: BuildDateEditInput(builder, buffer, key, current); break;
+            case ColumnDataType.DateTime: BuildDateTimeEditInput(builder, buffer, key, current); break;
+            case ColumnDataType.Time: BuildTimeEditInput(builder, buffer, key, current); break;
+            default: BuildEditInput(builder, buffer, key, "text"); break;
         }
     }
 
-    // Compact FlareField bound to the per-row edit buffer for the given column key.
-    private void BuildEditInput(RenderTreeBuilder builder, string key, string inputType = "text")
+    private void BuildDateEditInput(RenderTreeBuilder builder, Dictionary<string, string> buffer, string key, string current)
+    {
+        var value = DateOnly.TryParseExact(current, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date : (DateOnly?)null;
+        builder.OpenComponent<FlareDatePicker>(0);
+        builder.AddAttribute(1, "Value", value);
+        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<DateOnly?>(this,
+            v => buffer[key] = v?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty));
+        builder.AddAttribute(3, "Size", FlareSize.Xs);
+        builder.CloseComponent();
+    }
+
+    private void BuildDateTimeEditInput(RenderTreeBuilder builder, Dictionary<string, string> buffer, string key, string current)
+    {
+        var value = DateTime.TryParseExact(current, "yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? new DateTimeOffset(date) : (DateTimeOffset?)null;
+        builder.OpenComponent<FlareDateTimePicker>(0);
+        builder.AddAttribute(1, "Value", value);
+        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<DateTimeOffset?>(this,
+            v => buffer[key] = v?.DateTime.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture) ?? string.Empty));
+        builder.AddAttribute(3, "Size", FlareSize.Xs);
+        builder.CloseComponent();
+    }
+
+    private void BuildTimeEditInput(RenderTreeBuilder builder, Dictionary<string, string> buffer, string key, string current)
+    {
+        var value = TimeOnly.TryParseExact(current, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out var time)
+            ? time : (TimeOnly?)null;
+        builder.OpenComponent<FlareTimePicker>(0);
+        builder.AddAttribute(1, "Value", value);
+        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<TimeOnly?>(this,
+            v => buffer[key] = v?.ToString("HH:mm", CultureInfo.InvariantCulture) ?? string.Empty));
+        builder.AddAttribute(3, "Size", FlareSize.Xs);
+        builder.CloseComponent();
+    }
+
+    // Compact FlareField bound to the row's edit buffer for the given column key.
+    private void BuildEditInput(RenderTreeBuilder builder, Dictionary<string, string> buffer, string key,
+        string inputType = "text")
     {
         builder.OpenComponent<FlareField<string>>(0);
-        builder.AddAttribute(1, "Value", _editValues.TryGetValue(key, out var v) ? v : string.Empty);
+        builder.AddAttribute(1, "Value", buffer.TryGetValue(key, out var v) ? v : string.Empty);
         builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<string?>(
-            this, val => _editValues[key] = val ?? string.Empty));
+            this, val => buffer[key] = val ?? string.Empty));
         builder.AddAttribute(3, "Immediate", true);
         builder.AddAttribute(4, "Size", FlareSize.Xs);
         builder.AddAttribute(5, "Type", inputType);
@@ -198,6 +266,14 @@ public partial class FlareDataGrid<TItem>
 
     private RenderFragment RenderEditActions(TItem item) => builder =>
     {
+        // A batch row leaves the batch from its own action; the batch toolbar saves or cancels all.
+        if (IsBatchEditing(item))
+        {
+            BuildIconButton(builder, 0, FlareIcons.Close, CoreText["DataGrid_Cancel"],
+                () => { ToggleBatchEdit(item); StateHasChanged(); return Task.CompletedTask; });
+            return;
+        }
+
         // EqualityComparer.Default (not ReferenceEquals) so a struct TItem is not boxed into two
         // distinct references that never match -- and to stay consistent with selection equality.
         var isEditing = _editingItem is not null && EqualityComparer<TItem>.Default.Equals(_editingItem, item);
@@ -211,6 +287,50 @@ public partial class FlareDataGrid<TItem>
             BuildIconButton(builder, 0, FlareIcons.Edit, CoreText["DataGrid_Edit"], () => { BeginEdit(item); return Task.CompletedTask; });
         }
     };
+
+    /// <summary>Starts editing a row. In <see cref="DataGridEditMode.Batch"/> the row joins the batch;
+    /// otherwise it is inline-edited. Does nothing when this grid has no editable column.</summary>
+    /// <param name="item">The row to edit.</param>
+    public Task BeginEditAsync(TItem item)
+    {
+        if (!_inlineEditEnabled || item is null) return Task.CompletedTask;
+        if (EditMode == DataGridEditMode.Batch) BeginBatchEdit(item);
+        else BeginEdit(item);
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Starts editing the selected rows. In <see cref="DataGridEditMode.Batch"/> every selected
+    /// row joins the batch; otherwise the first selected row is inline-edited. Does nothing when nothing
+    /// is selected or the grid has no editable column.</summary>
+    public Task BeginEditSelectedAsync()
+    {
+        if (!_inlineEditEnabled || _selection.Count == 0) return Task.CompletedTask;
+        if (EditMode == DataGridEditMode.Batch)
+            foreach (var item in _selection) BeginBatchEdit(item);
+        else
+            BeginEdit(_selection.First());
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Adds rows to the batch edit set, whatever the <see cref="EditMode"/>: each listed row
+    /// renders its editors and the batch toolbar saves or cancels them together.</summary>
+    /// <param name="items">Rows to add; rows already in the batch keep their values.</param>
+    public Task BeginBatchEditAsync(IEnumerable<TItem> items)
+    {
+        if (!_inlineEditEnabled || items is null) return Task.CompletedTask;
+        foreach (var item in items)
+            if (item is not null) BeginBatchEdit(item);
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Saves every row in the batch edit set; raises <c>OnBatchSave</c>.</summary>
+    public Task SaveBatchEditAsync() => SaveBatchAsync();
+
+    /// <summary>Discards every batch edit; raises <c>OnBatchCancel</c>.</summary>
+    public Task CancelBatchEditAsync() => CancelBatchAsync();
 
     private void BeginEdit(TItem item)
     {
@@ -237,8 +357,6 @@ public partial class FlareDataGrid<TItem>
     /// <summary>Returns the current edit values keyed by column title. Available during OnRowSaved.</summary>
     public IReadOnlyDictionary<string, string> GetEditValues() => _editValues;
 
-
-    private bool _batchMode => EditMode == DataGridEditMode.Batch;
 
     private void BeginBatchEdit(TItem item)
     {

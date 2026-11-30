@@ -1,0 +1,93 @@
+@page "/datagrid-regressions"
+
+@* The three layout-sensitive DataGrid demos from the Gallery, in one page: row detail, composite card
+   and inline editing. The browser regression tests measure column widths and the composite grid's
+   width here. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="inline-size:900px;padding:1rem;display:flex;flex-direction:column;gap:2rem">
+        <div id="detail-grid">
+            <FlareDataGrid Items="@_people" PageSize="6">
+                <RowDetailTemplate Context="item">
+                    <FlareStack Row Wrap Gap="FlareSpacing.XSmall">
+                        <FlareText Element="strong" Inherit>@item.Name</FlareText>
+                        <FlareText Inherit>@item.City</FlareText>
+                    </FlareStack>
+                </RowDetailTemplate>
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" Sortable="true" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" Sortable="true" />
+                    <FlareColumn Title="Score" Field="@(p => p.Score)" Width="80px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="composite-grid">
+            <FlareDataGrid Items="@_people" PageSize="6">
+                <Columns>
+                    <FlareColumn Title="Employee" Width="280px" CompositeMode="CompositeMode.Card">
+                        <Composite>
+                            <FlareColumnRow>
+                                <FlareColumn Title="Name" Field="@(p => p.Name)" />
+                                <FlareColumn Title="City" Field="@(p => p.City)" />
+                            </FlareColumnRow>
+                            <FlareColumnRow>
+                                <FlareColumn Title="Role" Field="@(p => p.Role)" ColSpan="2" />
+                            </FlareColumnRow>
+                        </Composite>
+                    </FlareColumn>
+                    <FlareColumn Title="Score" Field="@(p => p.Score)" Width="90px" Sortable="true" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="inline-grid">
+            <FlareDataGrid TItem="Employee" Items="@_employees" PageSize="5">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(e => e.Name)" Editable="true" />
+                    <FlareColumn Title="Active" Field="@(e => e.Active)" Editable="true" />
+                    <FlareColumn Title="Role" Field="@(e => e.Role)" Editable="true" />
+                    <FlareColumn Title="Salary" Field="@(e => e.Salary)" Type="ColumnDataType.Number" Format="N0" Editable="true" />
+                    <FlareColumn Title="Hired" Field="@(e => e.Hired)" Type="ColumnDataType.Date" Editable="true" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+    </div>
+    <div id="page-background" style="min-block-size:400px">Background</div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class Person
+    {
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+        public string City { get; set; } = "";
+        public int Score { get; set; }
+    }
+
+    private sealed class Employee
+    {
+        public string Name { get; set; } = "";
+        public bool Active { get; set; }
+        public string Role { get; set; } = "";
+        public decimal Salary { get; set; }
+        public DateTime Hired { get; set; }
+    }
+
+    private static readonly List<Person> _people = Enumerable.Range(1, 8)
+        .Select(i => new Person
+        {
+            Name = $"Person {i:00}",
+            Role = i % 2 == 0 ? "Engineer" : "Designer",
+            City = i % 3 == 0 ? "Berlin" : "London",
+            Score = 60 + i,
+        })
+        .ToList();
+
+    private readonly List<Employee> _employees =
+    [
+        new() { Name = "Alice Johnson", Active = true, Role = "Engineer", Salary = 98000, Hired = new DateTime(2021, 3, 14) },
+        new() { Name = "Bob Smith", Active = false, Role = "Designer", Salary = 76000, Hired = new DateTime(2019, 11, 2) },
+        new() { Name = "Carol Williams", Active = true, Role = "Manager", Salary = 91000, Hired = new DateTime(2020, 1, 20) },
+    ];
+}

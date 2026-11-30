@@ -994,7 +994,7 @@
     <value>Пакетное редактирование</value>
   </data>
   <data name="DataGrid_BatchEditingDesc" xml:space="preserve">
-    <value>Редактирование нескольких строк и сохранение всех сразу с EditMode.Batch.</value>
+    <value>Выберите строки и нажмите «Редактировать выбранные», чтобы менять несколько записей сразу; панель пакетного редактирования сохраняет или отменяет их вместе с EditMode.Batch.</value>
   </data>
   <data name="DataGrid_ColumnBandsTitle" xml:space="preserve">
     <value>Полосы колонок</value>
@@ -1114,7 +1114,10 @@
     <value>Выбор ячеек (как в Excel)</value>
   </data>
   <data name="DataGrid_CellSelectionDesc" xml:space="preserve">
-    <value>Перетаскивание мышью или Shift+Click для выбора ячеек (работают также стрелки / Shift+стрелка), Ctrl+C копирует диапазон как текст с табуляцией, а Ctrl+V вставляет его обратно через OnPaste. Включается через CellSelection.</value>
+    <value>Перетаскивание мышью или Shift+Click для выбора ячеек (работают также стрелки / Shift+стрелка), Ctrl+C копирует диапазон как текст с табуляцией, а Ctrl+V записывает его в доступные для записи свойства строки. OnPaste переопределяет вставку по умолчанию. Включается через CellSelection.</value>
+  </data>
+  <data name="DataGrid_EditSelected" xml:space="preserve">
+    <value>Редактировать выбранные</value>
   </data>
   <data name="DataGrid_ColumnTypesTitle" xml:space="preserve">
     <value>Типы колонок</value>

@@ -994,7 +994,7 @@
     <value>Batch Editing</value>
   </data>
   <data name="DataGrid_BatchEditingDesc" xml:space="preserve">
-    <value>Edit multiple rows and save all at once with EditMode.Batch.</value>
+    <value>Select rows and choose Edit selected to edit several records at once; the batch toolbar saves or cancels them together with EditMode.Batch.</value>
   </data>
   <data name="DataGrid_ColumnBandsTitle" xml:space="preserve">
     <value>Column Bands</value>
@@ -1114,7 +1114,10 @@
     <value>Cell Selection (Excel-like)</value>
   </data>
   <data name="DataGrid_CellSelectionDesc" xml:space="preserve">
-    <value>Click-drag or Shift+Click to select cells (arrow keys / Shift+Arrow also work), Ctrl+C copies the range as tab-separated text and Ctrl+V pastes it back via OnPaste. Enable with CellSelection.</value>
+    <value>Click-drag or Shift+Click to select cells (arrow keys / Shift+Arrow also work), Ctrl+C copies the range as tab-separated text and Ctrl+V writes it back into writable row properties; OnPaste overrides the default paste. Enable with CellSelection.</value>
+  </data>
+  <data name="DataGrid_EditSelected" xml:space="preserve">
+    <value>Edit selected</value>
   </data>
   <data name="DataGrid_ColumnTypesTitle" xml:space="preserve">
     <value>Column Types</value>

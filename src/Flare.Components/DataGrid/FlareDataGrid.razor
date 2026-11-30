@@ -191,12 +191,13 @@
                         var item = row.Item;
                         var rowIdx = row.Index;
                         var rowKey = _rowKey(item);
-                        var isEditing = inlineEditEnabled && _editingItem is not null && ReferenceEquals(_editingItem, item);
+                        var isEditing = inlineEditEnabled && _editingItem is not null && EqualityComparer<TItem>.Default.Equals(_editingItem, item);
+                        var isBatchEditing = inlineEditEnabled && IsBatchEditing(item);
                         var isExpandedDetail = RowDetailTemplate != null && _expandedRows.Contains(rowKey);
                         var selected = _selection.Contains(item);
                         var rowClass = string.Concat(Css.Classes.DataGrid.Row,
                             selected ? " " + Css.Classes.DataGrid.RowSelected : "",
-                            isEditing ? " " + Css.Classes.DataGrid.RowEditing : "",
+                            isEditing || isBatchEditing ? " " + Css.Classes.DataGrid.RowEditing : "",
                             RowReorderable ? " " + Css.Classes.Drag.Item : "");
                         if (RowClassFunc?.Invoke(item) is { Length: > 0 } extraClass) rowClass += " " + extraClass;
                     }
@@ -270,7 +271,7 @@
                                         <FlareIconView Value="@(expanded ? Tree!.ExpandedIcon : Tree!.CollapsedIcon)" />
                                     </span>
                                 }
-                                @if (isEditing && col.Editable)
+                                @if (isEditing || isBatchEditing)
                                 {
                                     @RenderCellOrInput(col, item, true)
                                 }
@@ -308,7 +309,10 @@
                     </tr>
                     @if (isExpandedDetail)
                     {
-                        var detailColSpan = _totalColumnCount + 1 + (SelectionMode == SelectionMode.Multiple ? 1 : 0) + (inlineEditEnabled ? 1 : 0);
+                        // _totalColumnCount already includes the detail toggle, selection and edit
+                        // columns; adding them again created an extra table column and re-laid out
+                        // every fixed-layout width when the detail opened.
+                        var detailColSpan = _totalColumnCount;
                         <tr class="@Css.Classes.DataGrid.DetailRow">
                             <td colspan="@detailColSpan" class="@Css.Classes.DataGrid.DetailCell">
                                 @RowDetailTemplate!(item)
@@ -326,7 +330,7 @@
                 @<text>
                     @if (line.Item is GroupLine gl)
                     {
-                        var colSpan = _totalColumnCount + (SelectionMode == SelectionMode.Multiple ? 1 : 0) + (RowDetailTemplate != null ? 1 : 0) + (_inlineEditEnabled ? 1 : 0);
+                        var colSpan = _totalColumnCount;
                         var collapsed = _collapsedGroups.Contains(gl.Path);
                         <tr class="@Css.Classes.DataGrid.GroupHeader" data-level="@gl.Level">
                             <td colspan="@(colSpan == 0 ? 1 : colSpan)">
@@ -369,7 +373,7 @@
                     @foreach (var col in _gridColumns)
                     {
                         @if (_hiddenColumns.Contains(col.Key)) { continue; }
-                        <td class="@Css.Classes.DataGrid.Td"><FlareSkeleton Variant="SkeletonVariant.Text" Height="1rem" /></td>
+                        <td class="@Css.Classes.DataGrid.Td"><FlareSkeleton Variant="SkeletonVariant.Text" /></td>
                     }
                     @if (_inlineEditEnabled)
                     {
@@ -391,7 +395,7 @@
                         }
                         else
                         {
-                            var moreColSpan = _totalColumnCount + (SelectionMode == SelectionMode.Multiple ? 1 : 0) + (RowDetailTemplate != null ? 1 : 0) + (_inlineEditEnabled ? 1 : 0);
+                            var moreColSpan = _totalColumnCount;
                             <tr class="@Css.Classes.DataGrid.PlaceholderRow">
                                 <td colspan="@(moreColSpan == 0 ? 1 : moreColSpan)" class="@Css.Classes.DataGrid.InfiniteMore">
                                     <FlareProgressCircular Size="FlareSize.Xs" />
@@ -441,7 +445,7 @@
                 }
                 else if (_loading && LoadingIndicator == DataGridLoadingIndicator.Skeleton && !_shouldVirtualize)
                 {
-                    for (var i = 0; i < 5; i++)
+                    for (var i = 0; i < _skeletonRowCount; i++)
                     {
                         @SkeletonRow
                     }
@@ -509,7 +513,7 @@
                     }
                     @if (!_loading && !_infiniteLoading && !_pageItems.Any())
                     {
-                        var emptyColSpan = _totalColumnCount + (SelectionMode == SelectionMode.Multiple ? 1 : 0) + (RowDetailTemplate != null ? 1 : 0) + (_inlineEditEnabled ? 1 : 0);
+                        var emptyColSpan = _totalColumnCount;
                         <tr>
                             <td colspan="@(emptyColSpan == 0 ? 1 : emptyColSpan)"
                                 class="@Css.Classes.DataGrid.Empty">

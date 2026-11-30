@@ -1,14 +1,44 @@
+@using System.Globalization
 @using Flare.Gallery.Pages.Components.DataGrid.Examples
 
+@* Batch editing is started by the host: select rows, then the toolbar button calls
+   BeginEditSelectedAsync. Each selected row renders its editors; the batch toolbar saves or cancels
+   them together, and OnBatchSave hands the values to the host. *@
 <FlareStack Gap="FlareSpacing.Medium">
-    <FlareDataGrid Items="@DatagridData._people" PageSize="8"
+    <FlareDataGrid @ref="_grid" Items="@DatagridData._people" PageSize="8"
                    EditMode="DataGridEditMode.Batch"
-                   RowKey="@(p => p.Name)">
+                   SelectionMode="SelectionMode.Multiple"
+                   RowKey="@(p => p.Name)"
+                   OnBatchSave="@(EventCallback.Factory.Create<IReadOnlyDictionary<Person, IReadOnlyDictionary<string, string>>>(this, ApplyBatch))">
         <Columns>
             <FlareColumn Title="Name" Field="@(p => p.Name)" Editable="true" />
             <FlareColumn Title="Role" Field="@(p => p.Role)" Editable="true" />
             <FlareColumn Title="City" Field="@(p => p.City)" />
             <FlareColumn Title="Score" Field="@(p => p.Score)" Width="80px" Editable="true" />
         </Columns>
+        <ToolbarContent>
+            <FlareButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm" OnClick="EditSelectedAsync">
+                <LeadingIcon><FlareIconView Value="@FlareIcons.Edit" /></LeadingIcon>
+                <ChildContent>@GalleryStrings.DataGrid_EditSelected</ChildContent>
+            </FlareButton>
+        </ToolbarContent>
     </FlareDataGrid>
 </FlareStack>
+
+@code {
+    private FlareDataGrid<Person>? _grid;
+
+    private Task EditSelectedAsync() => _grid is null ? Task.CompletedTask : _grid.BeginEditSelectedAsync();
+
+    private void ApplyBatch(IReadOnlyDictionary<Person, IReadOnlyDictionary<string, string>> rows)
+    {
+        foreach (var (person, values) in rows)
+        {
+            if (values.TryGetValue("Name", out var name)) person.Name = name;
+            if (values.TryGetValue("Role", out var role)) person.Role = role;
+            if (values.TryGetValue("Score", out var score)
+                && int.TryParse(score, NumberStyles.Any, CultureInfo.InvariantCulture, out var value))
+                person.Score = value;
+        }
+    }
+}

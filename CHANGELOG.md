@@ -10,6 +10,9 @@ All notable changes to Flare are documented here. This project adheres to
 - `DataGridChange.QuickFilter` distinguishes a quick-filter change from column and advanced filter changes, so a host control can follow the grid's quick search precisely.
 - Column filter popups in `FlareDataGrid` can be resized and remember their size. Long value checklists virtualize, and the operator dropdown shows an icon next to each localized label.
 - `DataGridFilterMenu` exposes a column's filter widget for custom headers, and `FlareIcons.FilterAltOutline` supplies the unfilled funnel.
+- The column filter menu offers every operator of the advanced filter builder, including ranges, null checks and set membership.
+- `FlareDataGrid` starts editing from code: `BeginEditAsync`, `BeginEditSelectedAsync`, `BeginBatchEditAsync`, `SaveBatchEditAsync` and `CancelBatchEditAsync` let a toolbar button edit the selected rows.
+- Pasting into a cell selection writes the clipboard through writable row members by default; `OnPaste` replaces that behavior instead of being required.
 
 ### Fixed
 
@@ -17,6 +20,10 @@ All notable changes to Flare are documented here. This project adheres to
 - Typing in the Simple filter row no longer re-renders the grid on each keystroke: the text is buffered in the cell and applied once after the column's debounce. Number and date filter fields honor `FilterDebounceMs` as well.
 - The quick search box of `FlareDataGrid` no longer reapplies a pending query after Clear filters, follows a quick filter applied by another control, and shows an already active quick filter when it mounts.
 - Filter and sort icons in column headers align with the label text.
+- Opening a row detail, a composite column grid or inline editing no longer changes column widths; a composite table fills the grid instead of shrinking to the flat columns' width.
+- Inline editing uses `FlareDatePicker`, `FlareDateTimePicker` and `FlareTimePicker` instead of the browser's native date control.
+- Skeleton loading shows one placeholder row per grid page at the height of a data row, so the grid no longer shrinks while loading.
+- Infinite scroll registers its observer again when the sentinel is re-rendered, so the next page keeps loading.
 
 ### Changed
 

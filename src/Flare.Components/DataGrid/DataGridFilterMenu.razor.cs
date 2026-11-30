@@ -55,6 +55,7 @@ public partial class DataGridFilterMenu
     private List<string> _values = [];
     private string _search = "";
     private string _value = "";
+    private string _value2 = "";
     private FilterOperator _operator = FilterOperator.Contains;
     private bool _open;
 
@@ -100,25 +101,40 @@ public partial class DataGridFilterMenu
         _open = true;
     }
 
-    // An In filter restores its checked set; a value that no longer exists is dropped rather than
-    // silently kept in a filter the menu cannot show. Anything else starts with every value checked.
+    // A set operator takes its values from the checklist; a null check takes none; a range takes two;
+    // every other operator takes one.
+    private bool ShowValueField =>
+        _operator is not (FilterOperator.In or FilterOperator.NotIn or FilterOperator.IsNull or FilterOperator.IsNotNull);
+
+    private bool ShowSecondValueField =>
+        _operator is FilterOperator.Between or FilterOperator.NotBetween;
+
+    // An In/NotIn filter restores its operand set into the checklist; anything else starts with every
+    // value checked. The operator and values are restored for every operator the enum has.
     private void SeedDraft()
     {
         _checked.Clear();
-        if (Filter is { Operator: FilterOperator.In, Values: { } selected })
+        _value2 = "";
+        if (Filter is { } filter)
         {
-            foreach (var value in _values)
-                if (selected.Contains(value)) _checked.Add(value);
-            _value = Filter.Value ?? "";
-            _operator = FilterOperator.Contains;
+            if (filter.Operator is FilterOperator.In or FilterOperator.NotIn && filter.Values is { } selected)
+            {
+                foreach (var value in _values)
+                    if (selected.Contains(value)) _checked.Add(value);
+            }
+            else
+            {
+                foreach (var value in _values) _checked.Add(value);
+            }
+            _value = filter.Value ?? "";
+            _value2 = filter.Value2 ?? "";
+            _operator = filter.Operator;
         }
         else
         {
             foreach (var value in _values) _checked.Add(value);
-            _value = Filter?.Value ?? "";
-            _operator = Filter is { } filter && DataGridFilterOperators.Menu.Contains(filter.Operator)
-                ? filter.Operator
-                : FilterOperator.Contains;
+            _value = "";
+            _operator = FilterOperator.Contains;
         }
     }
 
@@ -150,19 +166,31 @@ public partial class DataGridFilterMenu
         return matches;
     }
 
-    // Anything unchecked is an In filter and takes precedence; otherwise the condition applies; an
-    // all-checked, empty condition clears the column. This mirrors what the menu has always done.
+    // Set operators use the checked values; a null check needs no value; a range needs both ends; any
+    // other operator prefers its typed condition. With no condition, an unchecked checklist is still
+    // the Excel-style In fallback.
     private async Task ApplyAsync()
     {
         DataGridFilter? filter;
-        if (_values.Any(value => !_checked.Contains(value)))
+        if (_operator is FilterOperator.In or FilterOperator.NotIn)
+        {
+            var selected = _values.Where(_checked.Contains).ToList();
+            filter = new DataGridFilter(ColumnKey, _operator, Values: selected);
+        }
+        else if (_operator is FilterOperator.IsNull or FilterOperator.IsNotNull)
+        {
+            filter = new DataGridFilter(ColumnKey, _operator);
+        }
+        else if (!string.IsNullOrEmpty(_value)
+            && (_operator is not (FilterOperator.Between or FilterOperator.NotBetween) || !string.IsNullOrEmpty(_value2)))
+        {
+            var value2 = _operator is FilterOperator.Between or FilterOperator.NotBetween ? _value2 : null;
+            filter = new DataGridFilter(ColumnKey, _operator, _value, value2);
+        }
+        else if (_values.Any(value => !_checked.Contains(value)))
         {
             var selected = _values.Where(_checked.Contains).ToList();
             filter = new DataGridFilter(ColumnKey, FilterOperator.In, Values: selected);
-        }
-        else if (!string.IsNullOrEmpty(_value))
-        {
-            filter = new DataGridFilter(ColumnKey, _operator, _value);
         }
         else
         {

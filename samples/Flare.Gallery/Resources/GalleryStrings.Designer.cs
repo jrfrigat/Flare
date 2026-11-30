@@ -3117,7 +3117,7 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Edit multiple rows and save all at once with EditMode.Batch..
+        ///   Ищет локализованную строку, похожую на Select rows and choose Edit selected to edit several records at once; the batch toolbar saves or cancels them together with EditMode.Batch..
         /// </summary>
         public static string DataGrid_BatchEditingDesc {
             get {
@@ -3135,7 +3135,7 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Click-drag or Shift+Click to select cells (arrow keys / Shift+Arrow also work), Ctrl+C copies the range as tab-separated text and Ctrl+V pastes it back via OnPaste. Enable with CellSelection..
+        ///   Ищет локализованную строку, похожую на Click-drag or Shift+Click to select cells (arrow keys / Shift+Arrow also work), Ctrl+C copies the range as tab-separated text and Ctrl+V writes it back into writable row properties; OnPaste overrides the default paste. Enable with CellSelection..
         /// </summary>
         public static string DataGrid_CellSelectionDesc {
             get {
@@ -3167,6 +3167,15 @@ namespace Flare.Gallery.Resources {
         public static string DataGrid_CellStylingTitle {
             get {
                 return ResourceManager.GetString("DataGrid_CellStylingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Edit selected.
+        /// </summary>
+        public static string DataGrid_EditSelected {
+            get {
+                return ResourceManager.GetString("DataGrid_EditSelected", resourceCulture);
             }
         }
         

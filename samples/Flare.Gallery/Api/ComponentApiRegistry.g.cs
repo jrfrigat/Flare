@@ -2255,6 +2255,20 @@ public static class ComponentApiRegistry
                     {
                         new ApiMethodParameter(@"text", @"string", null),
                     }),
+                new ApiMethodInfo(@"BeginBatchEditAsync", @"BeginBatchEditAsync(IEnumerable<TItem> items)", @"Task", null, @"Adds rows to the batch edit set, whatever the EditMode: each listed row renders its editors and the batch toolbar saves or cancels them together.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"items", @"IEnumerable<TItem>", @"Rows to add; rows already in the batch keep their values."),
+                    }),
+                new ApiMethodInfo(@"BeginEditAsync", @"BeginEditAsync(TItem item)", @"Task", null, @"Starts editing a row. In Batch the row joins the batch; otherwise it is inline-edited. Does nothing when this grid has no editable column.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"item", @"TItem", @"The row to edit."),
+                    }),
+                new ApiMethodInfo(@"BeginEditSelectedAsync", @"BeginEditSelectedAsync()", @"Task", null, @"Starts editing the selected rows. In Batch every selected row joins the batch; otherwise the first selected row is inline-edited. Does nothing when nothing is selected or the grid has no editable column.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"CancelBatchEditAsync", @"CancelBatchEditAsync()", @"Task", null, @"Discards every batch edit; raises OnBatchCancel.",
+                    System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"ClearAdvancedFilter", @"ClearAdvancedFilter()", @"Task", null, @"Clears all advanced filters.",
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"ClearAllFiltersAsync", @"ClearAllFiltersAsync()", @"Task", null, @"Clears all filters.",
@@ -2293,6 +2307,8 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"band", @"FlareColumnBand", null),
                     }),
                 new ApiMethodInfo(@"ResetQueryAsync", @"ResetQueryAsync()", @"Task", null, @"Clears sorts, filters and paging, returning the grid to the query it started with.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"SaveBatchEditAsync", @"SaveBatchEditAsync()", @"Task", null, @"Saves every row in the batch edit set; raises OnBatchSave.",
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"SelectAllAsync", @"SelectAllAsync()", @"Task", null, @"Selects every row on the current page.",
                     System.Array.Empty<ApiMethodParameter>()),
