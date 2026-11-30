@@ -7,6 +7,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 ### Added
 
+- `DataGridChange.QuickFilter` distinguishes a quick-filter change from column and advanced filter changes, so a host control can follow the grid's quick search precisely.
 - Column filter popups in `FlareDataGrid` can be resized and remember their size. Long value checklists virtualize, and the operator dropdown shows an icon next to each localized label.
 - `DataGridFilterMenu` exposes a column's filter widget for custom headers, and `FlareIcons.FilterAltOutline` supplies the unfilled funnel.
 
@@ -14,6 +15,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 - Typing, searching and checking values in a column filter popup no longer re-render the whole grid, and the client filter pipeline runs once per applied filter instead of twice.
 - Typing in the Simple filter row no longer re-renders the grid on each keystroke: the text is buffered in the cell and applied once after the column's debounce. Number and date filter fields honor `FilterDebounceMs` as well.
+- The quick search box of `FlareDataGrid` no longer reapplies a pending query after Clear filters, follows a quick filter applied by another control, and shows an already active quick filter when it mounts.
 - Filter and sort icons in column headers align with the label text.
 
 ### Changed

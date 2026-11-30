@@ -12,11 +12,12 @@ What changed in a DataGridContext, as a bit mask. Raised by Changed and matched 
 | --- | --- | --- |
 | `None` | `0` | Nothing changed. |
 | `Sort` | `1` | The sort stack changed (a column was sorted, re-sorted or unsorted). |
-| `Filter` | `2` | A column filter, the quick filter or the advanced filter tree changed. |
+| `Filter` | `2` | A column filter or the advanced filter tree changed. |
 | `Page` | `4` | The current page or the page size changed. |
 | `Columns` | `8` | The column set changed: registration, visibility, display order or width. |
 | `Selection` | `16` | The selected rows changed. |
 | `Grouping` | `32` | The group-by keys changed. |
 | `Data` | `64` | The rows or the total row count changed (a provider load, a refresh, new Items). |
 | `Editing` | `128` | A row or cell entered, left or committed edit mode. |
-| `All` | `255` | Every change kind. The default for a control that does not narrow its interest. |
+| `QuickFilter` | `256` | The quick filter text changed (a search box applied or cleared it). |
+| `All` | `511` | Every change kind. The default for a control that does not narrow its interest. |

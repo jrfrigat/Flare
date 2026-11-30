@@ -9753,14 +9753,15 @@ public static class ComponentApiRegistry
             {
                 new ApiEnumMember(@"None", @"0", @"Nothing changed."),
                 new ApiEnumMember(@"Sort", @"1", @"The sort stack changed (a column was sorted, re-sorted or unsorted)."),
-                new ApiEnumMember(@"Filter", @"2", @"A column filter, the quick filter or the advanced filter tree changed."),
+                new ApiEnumMember(@"Filter", @"2", @"A column filter or the advanced filter tree changed."),
                 new ApiEnumMember(@"Page", @"4", @"The current page or the page size changed."),
                 new ApiEnumMember(@"Columns", @"8", @"The column set changed: registration, visibility, display order or width."),
                 new ApiEnumMember(@"Selection", @"16", @"The selected rows changed."),
                 new ApiEnumMember(@"Grouping", @"32", @"The group-by keys changed."),
                 new ApiEnumMember(@"Data", @"64", @"The rows or the total row count changed (a provider load, a refresh, new Items)."),
                 new ApiEnumMember(@"Editing", @"128", @"A row or cell entered, left or committed edit mode."),
-                new ApiEnumMember(@"All", @"255", @"Every change kind. The default for a control that does not narrow its interest."),
+                new ApiEnumMember(@"QuickFilter", @"256", @"The quick filter text changed (a search box applied or cleared it)."),
+                new ApiEnumMember(@"All", @"511", @"Every change kind. The default for a control that does not narrow its interest."),
             },
             System.Array.Empty<string>());
 

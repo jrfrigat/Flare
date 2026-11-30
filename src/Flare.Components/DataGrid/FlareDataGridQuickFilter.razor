@@ -5,13 +5,15 @@
 
 @* A standalone global search box for a FlareDataGrid: typing filters rows where any visible column
    contains the text (case-insensitive). Place it in the grid's ToolbarContent or anywhere, bound via
-   Context or Grid. Debounced. *@
+   Context or Grid. The box owns the draft and the debounce; the grid sees one change per pause. *@
 <FlareField TValue="string" Type="search" Size="@Size" Immediate="true"
             Placeholder="@(Placeholder ?? CoreText["DataGrid_Search"])"
             Value="@_text" ValueChanged="OnChanged" />
 
 @code {
-    protected override DataGridChange Observes => DataGridChange.Filter;
+    // Only the quick filter's own text is displayed here; a column or advanced filter change has
+    // nothing to say to this box.
+    protected override DataGridChange Observes => DataGridChange.QuickFilter;
 
     /// <summary>Placeholder text for the search box (defaults to the localized "Search").</summary>
     [Parameter] public string? Placeholder { get; set; }
@@ -22,36 +24,55 @@
 
     private string _text = "";
     private Timer? _debounce;
+    private bool _pending;
+    private bool _disposed;
+    private DataGridContext<TItem>? _seededOwner;
 
-    // The box shows the grid's quick filter, not just what was typed here: a Clear-filters command from
-    // another control has to empty it too. Skipped while a keystroke is still debouncing, so the field
-    // does not fight the user's typing.
+    // The box shows the grid's quick filter, not just what was typed here. A change that does not
+    // match this box's own normalized draft is external - another control set the text, or a
+    // Clear-filters command cleared it - and external wins over the draft, pending keystrokes included.
     protected override void OnGridStateChanged(DataGridChange change)
     {
-        if (_debounce is null)
+        var current = Owner?.QuickFilterText ?? "";
+        if (current != Normalize(_text))
         {
-            var current = Owner?.QuickFilterText ?? "";
-            if (current != _text) _text = current;
+            _text = current;
+            CancelDebounce();
         }
         base.OnGridStateChanged(change);
+    }
+
+    // A grid already quick-filtered before this box mounted, or a box rebound to another grid, must
+    // show that text instead of waiting for the next change.
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        var owner = Owner;
+        if (owner is not { IsAttached: true } || ReferenceEquals(owner, _seededOwner)) return;
+        _seededOwner = owner;
+        _text = owner.QuickFilterText ?? "";
+        CancelDebounce();
     }
 
     private void OnChanged(string? value)
     {
         _text = value ?? "";
-        _debounce?.Dispose();
         if (DebounceMs <= 0)
         {
+            CancelDebounce();
             _ = Apply();
             return;
         }
-        _debounce = new Timer(_ => _ = InvokeAsync(ApplyAndSettle), null, DebounceMs, Timeout.Infinite);
+
+        _pending = true;
+        _debounce ??= new Timer(_ => _ = InvokeAsync(ApplyAndSettle));
+        _debounce.Change(DebounceMs, Timeout.Infinite);
     }
 
     private async Task ApplyAndSettle()
     {
-        _debounce?.Dispose();
-        _debounce = null;
+        if (_disposed || !_pending) return;
+        _pending = false;
         await Apply();
     }
 
@@ -60,9 +81,19 @@
         if (Owner is not null) await Owner.SetQuickFilterAsync(_text);
     }
 
+    private void CancelDebounce()
+    {
+        _pending = false;
+        _debounce?.Change(Timeout.Infinite, Timeout.Infinite);
+    }
+
+    private static string Normalize(string? text)
+        => string.IsNullOrWhiteSpace(text) ? "" : text.Trim();
+
     /// <inheritdoc />
     public override void Dispose()
     {
+        _disposed = true;
         _debounce?.Dispose();
         base.Dispose();
     }

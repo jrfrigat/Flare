@@ -91,7 +91,7 @@ public partial class FlareDataGrid<TItem>
         {
             _typedFilters[columnKey] = filter;
         }
-        await AfterQueryChangedAsync(DataGridChange.Filter, RaiseFilterChangedAsync);
+        await AfterQueryChangedAsync(DataGridChange.Filter, () => RaiseFilterChangedAsync());
     }
 
     /// <summary>Shows or hides one column by its stable key.</summary>

@@ -14,7 +14,7 @@ public enum DataGridChange
     None = 0,
     /// <summary>The sort stack changed (a column was sorted, re-sorted or unsorted).</summary>
     Sort = 1,
-    /// <summary>A column filter, the quick filter or the advanced filter tree changed.</summary>
+    /// <summary>A column filter or the advanced filter tree changed.</summary>
     Filter = 2,
     /// <summary>The current page or the page size changed.</summary>
     Page = 4,
@@ -28,6 +28,8 @@ public enum DataGridChange
     Data = 64,
     /// <summary>A row or cell entered, left or committed edit mode.</summary>
     Editing = 128,
+    /// <summary>The quick filter text changed (a search box applied or cleared it).</summary>
+    QuickFilter = 256,
     /// <summary>Every change kind. The default for a control that does not narrow its interest.</summary>
-    All = Sort | Filter | Page | Columns | Selection | Grouping | Data | Editing,
+    All = Sort | Filter | Page | Columns | Selection | Grouping | Data | Editing | QuickFilter,
 }

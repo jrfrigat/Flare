@@ -147,7 +147,7 @@ public partial class FlareDataGrid<TItem>
         InvalidateData();
         _itemsCount = null;
         _page = 0;
-        await RaiseFilterChangedAsync();
+        await RaiseFilterChangedAsync(DataGridChange.QuickFilter);
         if (_provider is not null)
             await LoadFromProviderAsync();
         else
@@ -164,7 +164,8 @@ public partial class FlareDataGrid<TItem>
         InvalidateData();
         _itemsCount = null;
         _page = 0;
-        await RaiseFilterChangedAsync();
+        // The quick search box has a draft of its own; the flag tells it this clear also covers it.
+        await RaiseFilterChangedAsync(DataGridChange.QuickFilter);
         if (_provider is not null)
             await LoadFromProviderAsync();
         else
@@ -240,14 +241,14 @@ public partial class FlareDataGrid<TItem>
         _resultCountSeen = count;
     }
 
-    private async Task RaiseFilterChangedAsync()
+    private async Task RaiseFilterChangedAsync(DataGridChange also = DataGridChange.None)
     {
         _resultCountSeen = CurrentResultCount();
         Announce("DataGrid_AnnounceFiltered", _resultCountSeen);
         if (OnFilterChanged.HasDelegate) await OnFilterChanged.InvokeAsync(BuildFilters());
         if (OnStateChanged.HasDelegate) await OnStateChanged.InvokeAsync(BuildState());
         await SaveStateAsync();
-        NotifyContext(DataGridChange.Filter);
+        NotifyContext(DataGridChange.Filter | also);
     }
 
     /// <summary>Applies an advanced filter tree from DataGridFilterBuilder.</summary>
