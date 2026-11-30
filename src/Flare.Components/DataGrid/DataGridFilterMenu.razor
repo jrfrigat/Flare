@@ -1,0 +1,99 @@
+@namespace Flare.Components
+@inherits FlareLocalizedComponentBase
+@implements IAsyncDisposable
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+@* One column's menu filter: the trigger, its popup and the draft state inside it. Keeping all three
+   together is what bounds a keystroke or a checkbox click to this widget - with the draft on the grid,
+   every event re-rendered the whole table. The body reuses FlareField, FlareSelect, FlareCheckbox and
+   FlareButton; only the trigger itself is grid chrome. *@
+
+<span class="@Css.Classes.DataGrid.FilterWidget"
+      @ref="_widgetRef"
+      @onclick:stopPropagation="true"
+      @onkeydown:stopPropagation="true"
+      @onmouseup:stopPropagation="true">
+    <button type="button"
+            @ref="_triggerRef"
+            class="@Css.Classes.DataGrid.FilterTrigger @(Active ? Css.Classes.DataGrid.FilterTriggerActive : "")"
+            aria-label="@CoreText["DataGrid_Filter"]"
+            aria-haspopup="dialog"
+            aria-expanded="@(_open ? "true" : "false")"
+            @onclick="ToggleAsync">
+        <FlareIconView Value="@(Active ? FlareIcons.FilterAlt : FlareIcons.FilterAltOutline)" />
+    </button>
+
+    <FlarePopup @ref="_popup"
+                Open="@_open"
+                Anchor="_triggerRef"
+                DismissRoot="_widgetRef"
+                MatchWidth="false"
+                Class="@MenuClass"
+                Style="@MenuStyle"
+                role="dialog"
+                aria-label="@CoreText["DataGrid_Filter"]"
+                tabindex="-1"
+                @onpointerdown="ArmResize"
+                @onpointerup="OnPointerUp"
+                OnDismiss="Close">
+        <span class="@Css.Classes.DataGrid.FilterMenuLabel">
+            @if (TitleContent is not null) { @TitleContent }
+            else { @Title }
+        </span>
+
+        <div class="@Css.Classes.DataGrid.FilterMenuField">
+            <FlareField TValue="string" Type="search" Size="FlareSize.Sm" Immediate="true"
+                        Placeholder="@CoreText["DataGrid_Search"]"
+                        Value="@_search"
+                        ValueChanged="@(v => _search = v ?? "")" />
+        </div>
+
+        <div class="@Css.Classes.DataGrid.FilterMenuList">
+            @* Select-all stays outside the scroller: a row meaning "all values" is useless once
+               scrolling hides it, the same reason the select family pins its NullOption row. *@
+            <FlareCheckbox TValue="bool" Label="@CoreText["DataGrid_SelectAll"]"
+                           Value="@AllSelected"
+                           ValueChanged="@((bool on) => ToggleAll(on))" />
+            <div class="@Css.Classes.DataGrid.FilterMenuListScroll">
+                @* Remounting on a new search resets the scroll window, so the first matches are what
+                   the user sees instead of wherever the previous list happened to be scrolled. *@
+                <Virtualize @key="_search" Items="@VisibleValues()" Context="value" ItemSize="24f" OverscanCount="8">
+                    <FlareCheckbox TValue="bool" Label="@value"
+                                   Value="@_checked.Contains(value)"
+                                   ValueChanged="@((bool on) => SetChecked(value, on))" />
+                </Virtualize>
+            </div>
+        </div>
+
+        <div class="@Css.Classes.DataGrid.FilterMenuDivider"></div>
+
+        <div class="@Css.Classes.DataGrid.FilterMenuField">
+            <FlareSelect TValue="FilterOperator" Size="FlareSize.Sm"
+                         Items="@DataGridFilterOperators.Menu"
+                         ItemLabel="@(op => DataGridFilterOperators.Label(CoreText, op))"
+                         Value="@_operator"
+                         ValueChanged="@(op => _operator = op)">
+                <ItemTemplate Context="op">
+                    <span class="@Css.Classes.DataGrid.FilterOp">
+                        <FlareIconView Value="@DataGridFilterOperators.Icon(op)" Class="@Css.Classes.DataGrid.BtnIcon" />
+                        <span>@DataGridFilterOperators.Label(CoreText, op)</span>
+                    </span>
+                </ItemTemplate>
+            </FlareSelect>
+        </div>
+
+        <div class="@Css.Classes.DataGrid.FilterMenuField">
+            <FlareField TValue="string" Size="FlareSize.Sm" Immediate="true"
+                        Placeholder="@CoreText["DataGrid_FilterValue"]"
+                        Value="@_value"
+                        ValueChanged="@(v => _value = v ?? "")" />
+        </div>
+
+        <div class="@Css.Classes.DataGrid.FilterMenuActions">
+            <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm"
+                         OnClick="ClearAsync">@CoreText["DataGrid_ClearFilter"]</FlareButton>
+            <FlareButton Variant="ButtonVariant.Filled" Size="FlareSize.Sm"
+                         OnClick="ApplyAsync">@CoreText["DataGrid_ApplyFilters"]</FlareButton>
+        </div>
+    </FlarePopup>
+</span>

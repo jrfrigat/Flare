@@ -192,6 +192,8 @@ public static class FlareIcons
     public static FlareSvgIcon KeyboardArrowUp { get; } = Reg("keyboard_arrow_up", "M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z");
     /// <summary>The built-in <c>filter_alt</c> icon.</summary>
     public static FlareSvgIcon FilterAlt { get; } = Reg("filter_alt", "M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6c0 0 3.72-4.8 5.74-7.39C20.25 4.95 19.78 4 18.95 4H5.04C4.21 4 3.74 4.95 4.25 5.61z");
+    /// <summary>The built-in <c>filter_alt_outline</c> icon: the unfilled funnel.</summary>
+    public static FlareSvgIcon FilterAltOutline { get; } = Reg("filter_alt_outline", """<path d="M440-160q-17 0-28.5-11.5T400-200v-240L161-745q-14-17-4-36t31-19h584q21 0 31 19t-4 36L560-440v240q0 17-11.5 28.5T520-160h-80Zm40-276 240-304H240l240 304Zm0 0Z"/>""", "0 -960 960 960");
     /// <summary>The built-in <c>view_column</c> icon.</summary>
     public static FlareSvgIcon ViewColumn { get; } = Reg("view_column", "M14.67 5v14H9.33V5h5.34zm1 14H21V5h-5.33v14zM8.33 19V5H3v14h5.33z");
     /// <summary>The built-in <c>description</c> icon.</summary>

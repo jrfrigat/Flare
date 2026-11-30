@@ -71,8 +71,16 @@ public sealed class PersistedSort
     public string Direction { get; set; } = "Ascending";
 }
 
+/// <summary>The size a reader last dragged a column filter popover to, stored per grid.</summary>
+internal sealed class DataGridFilterMenuSizeState
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+}
+
 // CamelCase on purpose: it is the shape BrowserStorage writes through its reflection path, so the
 // generated metadata keeps every grid layout already saved in a reader's browser readable.
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(DataGridPersistedState))]
+[JsonSerializable(typeof(DataGridFilterMenuSizeState))]
 internal partial class DataGridJsonContext : JsonSerializerContext;

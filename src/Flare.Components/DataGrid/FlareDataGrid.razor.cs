@@ -222,27 +222,6 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private IReadOnlyList<TItem> _pinnedTop => PinnedTopRows ?? [];
     private IReadOnlyList<TItem> _pinnedBottom => PinnedBottomRows ?? [];
 
-    private string? _filterMenuOpen; // column key of the open filter menu
-    private string _filterMenuOperator = "contains";
-    private string _filterMenuValue = "";
-    // Excel-style value checklist state: the set of currently checked distinct values + the search box.
-    private readonly HashSet<string> _filterMenuValues = new(StringComparer.Ordinal);
-    private string _filterMenuSearch = "";
-    private readonly string _filterTriggerPrefix = $"flare-grid-filter-{Guid.NewGuid():N}-";
-    // One trigger and one widget root per column: the standard popup anchors to the clicked column's
-    // trigger and measures its dismissal containment against that column's widget.
-    private readonly Dictionary<string, ElementReference> _filterTriggerRefs = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, ElementReference> _filterWidgetRefs = new(StringComparer.Ordinal);
-
-    // The DOM id of a column's filter trigger, which is what the open panel is anchored to.
-    private string FilterTriggerId(string? columnKey) => _filterTriggerPrefix + Uri.EscapeDataString(columnKey ?? "");
-
-    // The render reads a column's ref before the capture callbacks of that same render have filled it
-    // (and, while the menu is closed, a column that has not rendered yet has none): default until it does.
-    private static ElementReference FilterElementRef(
-        IReadOnlyDictionary<string, ElementReference> refs, string columnKey)
-        => refs.TryGetValue(columnKey, out var element) ? element : default;
-
     // Active group-by keys (server contract), populated from the effective grouping levels.
     private readonly List<string> _groupKeys = [];
 
@@ -689,18 +668,6 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
 
         await EnsurePresentationWatchAsync();
     }
-
-    // The standard popup's dismissal (pointer-down outside the widget, focus-out escaping it, or
-    // Escape). The key guard drops a dismissal that arrives after another column's trigger has already
-    // opened its menu - the old popup reports its dismissal a round trip after the new one opened.
-    private Task CloseFilterMenu(string columnKey) => InvokeAsync(() =>
-    {
-        if (_filterMenuOpen != columnKey) return;
-        _filterMenuOpen = null;
-        _filterMenuValue = "";
-        _filterMenuOperator = "contains";
-        StateHasChanged();
-    });
 
     private async Task DisposeInfiniteObserverAsync()
     {

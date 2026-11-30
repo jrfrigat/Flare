@@ -1,132 +1,27 @@
 namespace Flare.Components;
 
 // Column filtering: simple text filter row, header menu filters, typed (select/number/date)
-// filters, the value-selector cache and distinct-value helpers. Split out of FlareDataGrid.razor.
+// filters, the value-selector cache and distinct-value helpers. The menu filter widget itself is
+// DataGridFilterMenu. Split out of FlareDataGrid.razor.
 public partial class FlareDataGrid<TItem>
 {
 
-    private readonly List<string> _menuFilterOperators = ["contains", "equals", "not equals", "starts with", "ends with", "greater than", "less than"];
+    // The menu filter stores its popover size under a key derived from the grid's persistence key, so
+    // a grid that already persists its layout remembers its own size; grids without one share the
+    // browser-wide preference.
+    private string _filterMenuSizeStorageKey => (PersistStateKey ?? "flare-datagrid") + ":filter-menu"; // cssaudit:allow-literal - a storage slot, not a class
 
-    private void ToggleFilterMenu(string columnKey)
+    // The filter currently applied to a column, so the menu can seed its drafts from it.
+    private DataGridFilter? FilterForMenu(string columnKey)
+        => _typedFilters.TryGetValue(columnKey, out var filter) ? filter : null;
+
+    // The menu's one outcome: a filter to set, or null to clear the column. One path for Apply and
+    // Clear, so both refresh the data and announce the same way.
+    private async Task ApplyFilterMenu(string columnKey, DataGridFilter? filter)
     {
-        if (_filterMenuOpen == columnKey)
-        {
-            _filterMenuOpen = null;
-            _filterMenuValue = "";
-            _filterMenuOperator = "contains";
-        }
-        else
-        {
-            _filterMenuOpen = columnKey;
-            _filterMenuSearch = "";
-            var distinct = DistinctValues(columnKey).ToList();
-            _filterMenuValues.Clear();
-            // Pre-fill from the current filter: an In filter restores its checked set, anything else
-            // (or no filter) starts with every value checked.
-            if (_typedFilters.TryGetValue(columnKey, out var existing))
-            {
-                if (existing.Operator == FilterOperator.In && existing.Values is not null)
-                    foreach (var v in existing.Values) _filterMenuValues.Add(v);
-                else
-                    foreach (var v in distinct) _filterMenuValues.Add(v);
-                _filterMenuValue = existing.Value ?? "";
-                _filterMenuOperator = existing.Operator switch
-                {
-                    FilterOperator.Equals => "equals",
-                    FilterOperator.NotEquals => "not equals",
-                    FilterOperator.StartsWith => "starts with",
-                    FilterOperator.EndsWith => "ends with",
-                    FilterOperator.GreaterThan => "greater than",
-                    FilterOperator.LessThan => "less than",
-                    _ => "contains"
-                };
-            }
-            else
-            {
-                foreach (var v in distinct) _filterMenuValues.Add(v);
-                _filterMenuValue = "";
-                _filterMenuOperator = "contains";
-            }
-        }
-        StateHasChanged();
-    }
+        if (filter is null) _typedFilters.Remove(columnKey);
+        else _typedFilters[columnKey] = filter;
 
-    // Distinct values matching the menu search box (the Excel-style value checklist contents).
-    private IEnumerable<string> MenuFilterValues(string columnKey)
-    {
-        var all = DistinctValues(columnKey);
-        return string.IsNullOrEmpty(_filterMenuSearch)
-            ? all
-            : all.Where(v => v.Contains(_filterMenuSearch, StringComparison.OrdinalIgnoreCase));
-    }
-
-    // True when every distinct value is checked (drives the "select all" checkbox).
-    private bool MenuAllSelected(string columnKey) => _filterMenuValues.Count >= DistinctValues(columnKey).Count();
-
-    private void ToggleMenuValue(string value)
-    {
-        if (!_filterMenuValues.Remove(value)) _filterMenuValues.Add(value);
-        StateHasChanged();
-    }
-
-    private void ToggleSelectAllMenu(string columnKey)
-    {
-        var distinct = DistinctValues(columnKey).ToList();
-        var allOn = _filterMenuValues.Count >= distinct.Count;
-        _filterMenuValues.Clear();
-        if (!allOn)
-            foreach (var v in distinct) _filterMenuValues.Add(v);
-        StateHasChanged();
-    }
-
-    private async Task ApplyFilterMenu(string columnKey)
-    {
-        var distinct = DistinctValues(columnKey).ToList();
-        // A value checklist with anything unchecked is an "In" (set) filter and takes precedence;
-        // otherwise fall back to the operator/value condition; an all-checked, empty condition clears.
-        if (_filterMenuValues.Count < distinct.Count)
-        {
-            _typedFilters[columnKey] = new DataGridFilter(columnKey, FilterOperator.In, Values: [.. _filterMenuValues]);
-        }
-        else if (!string.IsNullOrEmpty(_filterMenuValue))
-        {
-            var op = _filterMenuOperator switch
-            {
-                "equals" => FilterOperator.Equals,
-                "not equals" => FilterOperator.NotEquals,
-                "starts with" => FilterOperator.StartsWith,
-                "ends with" => FilterOperator.EndsWith,
-                "greater than" => FilterOperator.GreaterThan,
-                "less than" => FilterOperator.LessThan,
-                _ => FilterOperator.Contains
-            };
-            _typedFilters[columnKey] = new DataGridFilter(columnKey, op, _filterMenuValue);
-        }
-        else
-        {
-            _typedFilters.Remove(columnKey);
-        }
-
-        _filterMenuOpen = null;
-        _filterMenuValue = "";
-        _filterMenuOperator = "contains";
-        InvalidateData();
-        _itemsCount = null;
-        _page = 0;
-        await RaiseFilterChangedAsync();
-        if (_provider is not null)
-            await LoadFromProviderAsync();
-        else
-            await InvalidateAndRefreshAsync();
-        StateHasChanged();
-    }
-
-    private async Task ClearFilterMenu(string columnKey)
-    {
-        _typedFilters.Remove(columnKey);
-        _filterMenuOpen = null;
-        _filterMenuValue = "";
-        _filterMenuOperator = "contains";
         InvalidateData();
         _itemsCount = null;
         _page = 0;
@@ -301,16 +196,29 @@ public partial class FlareDataGrid<TItem>
             await LoadFromProviderAsync();
     }
 
-    // Distinct non-empty string values for a column, used to populate a Select filter.
-    private IEnumerable<string> DistinctValues(string key)
+    // Distinct non-empty string values for a column, used to populate the menu filter and a Select
+    // filter. Cached per column: the menu reads it on open, and the old code recomputed and re-sorted
+    // every value on every render while the menu was open. The cache is dropped with the selectors on
+    // a column-set change and by InvalidateData on a data change.
+    private readonly Dictionary<string, IReadOnlyList<string>> _distinctValuesCache = new(StringComparer.Ordinal);
+
+    private IReadOnlyList<string> DistinctValues(string key)
     {
+        if (_distinctValuesCache.TryGetValue(key, out var cached)) return cached;
         var sel = ResolveSelector(key);
-        if (sel is null || Items is null) return [];
-        return Items.Select(i => sel(i)?.ToString() ?? "")
-            .Where(s => s.Length > 0)
-            .Distinct()
-            .OrderBy(s => s, StringComparer.Create(FormattingCulture, true));
+        if (sel is null || Items is null) return _distinctValuesCache[key] = [];
+        var values = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in Items)
+        {
+            var value = sel(item)?.ToString() ?? "";
+            if (value.Length > 0 && seen.Add(value)) values.Add(value);
+        }
+        values.Sort(StringComparer.Create(FormattingCulture, true));
+        return _distinctValuesCache[key] = values;
     }
+
+    private void InvalidateDistinctValues() => _distinctValuesCache.Clear();
 
     // Resolve a column value selector by its filter key (sort key or title).
     // Cache of key -> value selector so per-row filter evaluation is O(1) instead of scanning
@@ -322,6 +230,7 @@ public partial class FlareDataGrid<TItem>
         _selectorCache.Clear();
         _alignClassCache.Clear();
         _dataTypeCache.Clear();
+        InvalidateDistinctValues();
     }
 
     private Func<TItem, object?>? ResolveSelector(string key)

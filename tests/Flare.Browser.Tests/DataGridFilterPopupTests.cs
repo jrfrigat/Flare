@@ -1,0 +1,146 @@
+using Flare.Css.Classes;
+using Microsoft.Playwright;
+using static Microsoft.Playwright.Assertions;
+
+namespace Flare.Browser.Tests;
+
+/// <summary>
+/// The column filter popup as a user meets it: the header affixes sit on the text's line, the panel can
+/// be resized and remembers that size, and a grid of hundreds of rows does not re-render while someone
+/// types or checks values in the popup.
+/// </summary>
+public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
+{
+    private async Task<IPage> OpenAsync(string path)
+    {
+        var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 1000, Height = 800 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}{path}");
+        await page.WaitForSelectorAsync("[data-flare-theme]");
+        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        return page;
+    }
+
+    [Fact]
+    public async Task HeaderAffixes_ShareTheLabelLine()
+    {
+        var page = await OpenAsync("/datagrid-filter");
+        var header = page.Locator("th").First;
+        await header.ClickAsync(); // apply a sort, which reveals the sort arrow
+
+        var label = await header.Locator($".{DataGrid.ThLabel}").BoundingBoxAsync();
+        var sort = await header.Locator($".{DataGrid.SortIcon}").BoundingBoxAsync();
+        var trigger = await header.Locator($"button.{DataGrid.FilterTrigger}").BoundingBoxAsync();
+
+        Assert.NotNull(label);
+        Assert.NotNull(sort);
+        Assert.NotNull(trigger);
+        var center = label!.Y + label.Height / 2;
+        Assert.InRange((double)(sort!.Y + sort.Height / 2), center - 1.5, center + 1.5);
+        Assert.InRange((double)(trigger!.Y + trigger.Height / 2), center - 1.5, center + 1.5);
+    }
+
+    [Fact]
+    public async Task FilterMenu_IsResizable_AndRemembersItsSize()
+    {
+        var page = await OpenAsync("/datagrid-filter-big");
+        var trigger = page.Locator($"button.{DataGrid.FilterTrigger}").First;
+        var menu = page.Locator($".{DataGrid.FilterMenu}");
+
+        await trigger.ClickAsync();
+        await Expect(menu).ToHaveAttributeAsync("data-flare-placed", "");
+        // The size observer attaches on the first render after opening; a real gesture follows it.
+        await page.WaitForTimeoutAsync(250);
+        var before = await menu.BoundingBoxAsync();
+        Assert.NotNull(before);
+
+        // The native resize corner; the panel grows away from its top-left anchor.
+        var x = before!.X + before.Width - 6;
+        var y = before.Y + before.Height - 6;
+        await page.Mouse.MoveAsync(x, y);
+        await page.Mouse.DownAsync();
+        await page.Mouse.MoveAsync(x + 140, y + 90, new() { Steps = 12 });
+        await page.Mouse.UpAsync();
+
+        var resized = await menu.BoundingBoxAsync();
+        Assert.NotNull(resized);
+        Assert.True(resized!.Width > before.Width + 60, $"width {before.Width} -> {resized.Width}");
+        Assert.True(resized.Height > before.Height + 40, $"height {before.Height} -> {resized.Height}");
+
+        // Closing and reopening applies the remembered size.
+        await page.Keyboard.PressAsync("Escape");
+        await Expect(menu).ToBeHiddenAsync();
+        await trigger.ClickAsync();
+        await Expect(menu).ToBeVisibleAsync();
+        var reopened = await menu.BoundingBoxAsync();
+        Assert.NotNull(reopened);
+        Assert.InRange(reopened!.Width, resized.Width - 2, resized.Width + 2);
+        Assert.InRange(reopened.Height, resized.Height - 2, resized.Height + 2);
+
+        // And so does a reload, which is the persistence half.
+        await page.ReloadAsync();
+        await page.WaitForSelectorAsync("[data-flare-theme]");
+        await trigger.ClickAsync();
+        await Expect(menu).ToBeVisibleAsync();
+        var afterReload = await menu.BoundingBoxAsync();
+        Assert.NotNull(afterReload);
+        Assert.InRange(afterReload!.Width, resized.Width - 2, resized.Width + 2);
+        Assert.InRange(afterReload.Height, resized.Height - 2, resized.Height + 2);
+    }
+
+    [Fact]
+    public async Task TypingSearchingAndChecking_DoNotReRenderTheGrid()
+    {
+        var page = await OpenAsync("/datagrid-filter-big");
+        var probe = page.Locator(".header-probe");
+        var renders = await probe.GetAttributeAsync("data-renders");
+        Assert.False(string.IsNullOrEmpty(renders));
+
+        await page.Locator($"button.{DataGrid.FilterTrigger}").First.ClickAsync();
+        var menu = page.Locator($".{DataGrid.FilterMenu}");
+        await Expect(menu).ToBeVisibleAsync();
+        // Let the one-time placement/presentation observers settle; they may render the grid once.
+        await page.WaitForTimeoutAsync(600);
+        var opened = await probe.GetAttributeAsync("data-renders");
+
+        var firstRow = page.Locator("tbody tr").First;
+        var rowClass = await firstRow.GetAttributeAsync("class");
+        var pageProbe = page.Locator("#page-probe");
+        var pageRenders = await pageProbe.GetAttributeAsync("data-renders");
+
+        var search = menu.Locator($".{DataGrid.FilterMenuField}").First.Locator("input");
+        await search.PressSequentiallyAsync("S", new() { Delay = 40 });
+        await page.WaitForTimeoutAsync(200);
+        Assert.Equal(pageRenders, await pageProbe.GetAttributeAsync("data-renders")); // the page did not re-render
+        Assert.Equal(rowClass, await firstRow.GetAttributeAsync("class"));             // the body did not re-render
+        Assert.Equal(opened, await probe.GetAttributeAsync("data-renders"));           // after one search character
+
+        await search.PressSequentiallyAsync("KU-01", new() { Delay = 40 });
+        Assert.Equal(opened, await probe.GetAttributeAsync("data-renders")); // after search typing
+        await Expect(menu.Locator($".{DataGrid.FilterMenuListScroll} input").First).ToBeVisibleAsync();
+
+        var value = menu.Locator($".{DataGrid.FilterMenuField}").Nth(2).Locator("input");
+        await value.PressSequentiallyAsync("123", new() { Delay = 40 });
+        Assert.Equal(opened, await probe.GetAttributeAsync("data-renders")); // after value typing
+
+        await menu.Locator($".{DataGrid.FilterMenuListScroll} input").First.ClickAsync();
+        Assert.Equal(opened, await probe.GetAttributeAsync("data-renders")); // after a checkbox
+    }
+
+    [Fact]
+    public async Task ValueChecklist_IsVirtualized()
+    {
+        var page = await OpenAsync("/datagrid-filter-big");
+        await page.Locator($"button.{DataGrid.FilterTrigger}").First.ClickAsync();
+        var menu = page.Locator($".{DataGrid.FilterMenu}");
+
+        var boxes = menu.Locator($".{DataGrid.FilterMenuListScroll} input[type=checkbox]");
+        await Expect(boxes.First).ToBeVisibleAsync();
+        var rendered = await boxes.CountAsync();
+        // 500 distinct values, and only the window the scroller can show is mounted.
+        Assert.InRange(rendered, 1, 100);
+    }
+}

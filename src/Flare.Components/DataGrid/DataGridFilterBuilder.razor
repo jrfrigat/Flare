@@ -183,17 +183,7 @@
     private void RemoveCondition(FilterGroupNode g, FilterCondition c) => g.Conditions.Remove(c);
     private void RemoveGroup(FilterGroupNode parent, FilterGroupNode g) => parent.Groups.Remove(g);
 
-    private string OperatorLabel(FilterOperator op) => op switch
-    {
-        FilterOperator.Contains => CoreText["DataGrid_OpContains"], FilterOperator.Equals => CoreText["DataGrid_OpEquals"],
-        FilterOperator.NotEquals => CoreText["DataGrid_OpNotEquals"], FilterOperator.StartsWith => CoreText["DataGrid_OpStartsWith"],
-        FilterOperator.EndsWith => CoreText["DataGrid_OpEndsWith"], FilterOperator.GreaterThan => CoreText["DataGrid_OpGreaterThan"],
-        FilterOperator.GreaterThanOrEqual => CoreText["DataGrid_OpGreaterOrEqual"], FilterOperator.LessThan => CoreText["DataGrid_OpLessThan"],
-        FilterOperator.LessThanOrEqual => CoreText["DataGrid_OpLessOrEqual"], FilterOperator.Between => CoreText["DataGrid_OpBetween"],
-        FilterOperator.NotBetween => CoreText["DataGrid_OpNotBetween"], FilterOperator.In => CoreText["DataGrid_OpIn"],
-        FilterOperator.NotIn => CoreText["DataGrid_OpNotIn"], FilterOperator.IsNull => CoreText["DataGrid_OpIsNull"],
-        FilterOperator.IsNotNull => CoreText["DataGrid_OpIsNotNull"], _ => op.ToString(),
-    };
+    private string OperatorLabel(FilterOperator op) => DataGridFilterOperators.Label(CoreText, op);
 
     private bool OpHasNoValue(FilterOperator op) => op is FilterOperator.IsNull or FilterOperator.IsNotNull;
 
@@ -238,7 +228,14 @@
                                 <FlareSelect TValue="FilterOperator" Size="FlareSize.Xs"
                                              Items="Enum.GetValues<FilterOperator>().ToList()"
                                              ItemLabel="OperatorLabel" Value="@c.Operator"
-                                             ValueChanged="@(v => { c.Operator = v; StateHasChanged(); })" />
+                                             ValueChanged="@(v => { c.Operator = v; StateHasChanged(); })">
+                                    <ItemTemplate Context="op">
+                                        <span class="@Css.Classes.DataGrid.FilterOp">
+                                            <FlareIconView Value="@DataGridFilterOperators.Icon(op)" Class="@Css.Classes.DataGrid.BtnIcon" />
+                                            <span>@OperatorLabel(op)</span>
+                                        </span>
+                                    </ItemTemplate>
+                                </FlareSelect>
                             </div>
                             @if (!OpHasNoValue(c.Operator))
                             {

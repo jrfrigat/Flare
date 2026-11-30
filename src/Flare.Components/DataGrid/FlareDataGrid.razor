@@ -134,7 +134,9 @@
                        default field is. The class sets the shared --flare-input-* tokens, which cascade
                        into every nested field - datagrid.css used to copy four of its six declarations
                        instead, and silently dropped the two focus ones. *@
-                    <tr class="@Css.Classes.DataGrid.FilterRow @Css.Classes.Input.VariantOutlined">
+                    <tr class="@Css.Classes.DataGrid.FilterRow @Css.Classes.Input.VariantOutlined"
+                        @onkeydown:stopPropagation="true"
+                        @onmouseup:stopPropagation="true">
                         @if (RowDetailTemplate != null)
                         {
                             <th class="@Css.Classes.DataGrid.FilterTh"></th>
@@ -641,97 +643,40 @@
         data-flare-drag="@(ReorderableColumns ? ColumnDragId(col.Key) : null)"
         data-flare-drag-group="@(ReorderableColumns ? ColumnZone : null)"
         @onclick="@(async (e) => await OnHeaderClick(col, e))">
-        @if (col.TitleContent is not null) { @col.TitleContent }
-        else { <span class="@Css.Classes.DataGrid.ThLabel">@col.Title</span> }
-        @if (col.Sortable)
-        {
-            var sortIdx = _sortStack.FindIndex(s => s.Column.Key == col.Key);
-            if (sortIdx >= 0)
+        @* One flex row for the label and every affix: inline vertical-align put the 24px filter
+           trigger and the sort arrow off the text's optical center. *@
+        <span class="@Css.Classes.DataGrid.ThContent">
+            @if (col.TitleContent is not null) { @col.TitleContent }
+            else { <span class="@Css.Classes.DataGrid.ThLabel">@col.Title</span> }
+            @if (col.Sortable)
             {
-                <FlareIconView Value="@(_sortStack[sortIdx].Direction == SortDirection.Ascending ? FlareIcons.ArrowUpward : FlareIcons.ArrowDownward)" Class="@Css.Classes.DataGrid.SortIcon" />
+                var sortIdx = _sortStack.FindIndex(s => s.Column.Key == col.Key);
+                if (sortIdx >= 0)
+                {
+                    <FlareIconView Value="@(_sortStack[sortIdx].Direction == SortDirection.Ascending ? FlareIcons.ArrowUpward : FlareIcons.ArrowDownward)" Class="@Css.Classes.DataGrid.SortIcon" />
+                }
+                if (_sortStack.Count > 1 && sortIdx >= 0)
+                {
+                    <span class="@Css.Classes.DataGrid.SortPriority">@(sortIdx + 1)</span>
+                }
             }
-            if (_sortStack.Count > 1 && sortIdx >= 0)
+            @if (col.Resizable)
             {
-                <span class="@Css.Classes.DataGrid.SortPriority">@(sortIdx + 1)</span>
+                <span class="@Css.Classes.DataGrid.ResizeHandle" @onclick:stopPropagation="true"></span>
             }
-        }
-        @if (col.Resizable)
-        {
-            <span class="@Css.Classes.DataGrid.ResizeHandle" @onclick:stopPropagation="true"></span>
-        }
-        @if (FilterMode == DataGridFilterMode.Menu && col.Filterable)
-        {
-            var filterActive = _typedFilters.ContainsKey(col.Key);
-            @* The trigger and its popup share one widget root. FlarePopup's dismissal treats a
-               pointer-down inside it as inside the widget - so the trigger only toggles - and a click
-               anywhere else, the page background included, closes the menu. stopPropagation keeps a
-               click in the widget from bubbling to the th and sorting the column. The menu takes focus
-               (tabindex -1): a click on its text would otherwise hand focus to the focusable table
-               outside the widget, and that focus-out closed the menu. *@
-            <span class="@Css.Classes.DataGrid.FilterWidget"
-                  @ref="_filterWidgetRefs[col.Key]"
-                  @onclick:stopPropagation="true">
-                <button type="button"
-                        id="@FilterTriggerId(col.Key)"
-                        @ref="_filterTriggerRefs[col.Key]"
-                        class="@Css.Classes.DataGrid.FilterTrigger @(filterActive ? Css.Classes.DataGrid.FilterTriggerActive : "")"
-                        aria-label="@CoreText["DataGrid_Filter"]"
-                        aria-haspopup="dialog"
-                        aria-expanded="@(_filterMenuOpen == col.Key ? "true" : "false")"
-                        @onclick="@(() => ToggleFilterMenu(col.Key))">
-                    <FlareIconView Value="@(filterActive ? FlareIcons.FilterAlt : FlareIcons.FilterList)" />
-                </button>
-                <FlarePopup Open="@(_filterMenuOpen == col.Key)"
-                            Anchor="FilterElementRef(_filterTriggerRefs, col.Key)"
-                            DismissRoot="FilterElementRef(_filterWidgetRefs, col.Key)"
-                            MatchWidth="false"
-                            Class="@Css.Classes.DataGrid.FilterMenu"
-                            role="dialog"
-                            aria-label="@CoreText["DataGrid_Filter"]"
-                            tabindex="-1"
-                            OnDismiss="@(() => CloseFilterMenu(col.Key))">
-                    <span class="@Css.Classes.DataGrid.FilterMenuLabel">@col.Title</span>
-                    @* Excel-style value checklist: search + (Select all) + the distinct values. *@
-                    <div class="@Css.Classes.DataGrid.FilterMenuField">
-                        <FlareField TValue="string" Type="search" Size="FlareSize.Sm" Immediate="true"
-                                    Placeholder="@CoreText["DataGrid_Search"]"
-                                    Value="@_filterMenuSearch"
-                                    ValueChanged="@(v => _filterMenuSearch = v ?? "")" />
-                    </div>
-                    <div class="@Css.Classes.DataGrid.FilterMenuList">
-                        <FlareCheckbox TValue="bool" Label="@CoreText["DataGrid_SelectAll"]"
-                                       Value="@MenuAllSelected(col.Key)"
-                                       ValueChanged="@((bool _) => ToggleSelectAllMenu(col.Key))" />
-                        @foreach (var v in MenuFilterValues(col.Key))
-                        {
-                            var val = v;
-                            <FlareCheckbox TValue="bool" Label="@val"
-                                           Value="@_filterMenuValues.Contains(val)"
-                                           ValueChanged="@((bool _) => ToggleMenuValue(val))" />
-                        }
-                    </div>
-                    <div class="@Css.Classes.DataGrid.FilterMenuDivider"></div>
-                    <div class="@Css.Classes.DataGrid.FilterMenuField">
-                        <FlareSelect TValue="string" Size="FlareSize.Sm"
-                                     Items="@_menuFilterOperators"
-                                     Value="@_filterMenuOperator"
-                                     ValueChanged="@(v => _filterMenuOperator = v ?? "contains")" />
-                    </div>
-                    <div class="@Css.Classes.DataGrid.FilterMenuField">
-                        <FlareField TValue="string" Size="FlareSize.Sm" Immediate="true"
-                                    Placeholder="@CoreText["DataGrid_FilterValue"]"
-                                    Value="@_filterMenuValue"
-                                    ValueChanged="@(v => _filterMenuValue = v ?? "")" />
-                    </div>
-                    <div class="@Css.Classes.DataGrid.FilterMenuActions">
-                        <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm"
-                                     OnClick="@(() => ClearFilterMenu(col.Key))">@CoreText["DataGrid_ClearFilter"]</FlareButton>
-                        <FlareButton Variant="ButtonVariant.Filled" Size="FlareSize.Sm"
-                                     OnClick="@(() => ApplyFilterMenu(col.Key))">@CoreText["DataGrid_ApplyFilters"]</FlareButton>
-                    </div>
-                </FlarePopup>
-            </span>
-        }
+            @if (FilterMode == DataGridFilterMode.Menu && col.Filterable)
+            {
+                @* The trigger, popup and drafts live in one widget; a keystroke there re-renders only
+                   the popup, never this grid. *@
+                <DataGridFilterMenu ColumnKey="@col.Key"
+                                    Title="@col.Title"
+                                    DistinctValues="@(() => DistinctValues(col.Key))"
+                                    Filter="@FilterForMenu(col.Key)"
+                                    Active="@_typedFilters.ContainsKey(col.Key)"
+                                    SizeStorageKey="@_filterMenuSizeStorageKey"
+                                    Applied="@(filter => ApplyFilterMenu(col.Key, filter))" />
+            }
+        </span>
     </th>;
 
 }

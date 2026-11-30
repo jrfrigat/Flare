@@ -9,6 +9,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`DataGridColumnPicker`](components/flare-components-datagridcolumnpicker.md) — A button with a menu of the grid's columns, where each column is shown or hidden with a check.
 - [`DataGridExport`](components/flare-components-datagridexport.md) — Toolbar buttons that export the grid's filtered and sorted rows, one per exporter, or a split button with the first exporter as its main action.
 - [`DataGridFilterBuilder`](components/flare-components-datagridfilterbuilder.md) — An editor for the grid's advanced filter: a tree of conditions joined by And or Or, applied to the grid.
+- [`DataGridFilterMenu`](components/flare-components-datagridfiltermenu.md) — One column's menu filter for a FlareDataGrid: the trigger in the column header, the anchored popup and the draft filter state between them. Typing, searching and checking values re-render this widget only, never the grid.
 - [`FlareAccordion`](components/flare-components-flareaccordion.md)
 - [`FlareAccordionPanel`](components/flare-components-flareaccordionpanel.md)
 - [`FlareAlert`](components/flare-components-flarealert.md)

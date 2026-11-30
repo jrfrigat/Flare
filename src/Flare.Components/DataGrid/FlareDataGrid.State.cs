@@ -287,10 +287,15 @@ public partial class FlareDataGrid<TItem>
         NotifyContext(DataGridChange.Page);
     }
 
-    /// <summary>Invalidates the sorted cache and refreshes Virtualize if present.</summary>
+    /// <summary>Re-renders the view after the caller invalidated the data caches.</summary>
+    /// <remarks>
+    /// The caller has already called <see cref="InvalidateData"/>: every path that changes the query
+    /// does so before raising its change events. Invalidating again here used to drop the projection
+    /// <see cref="RaiseFilterChangedAsync"/> had just built to count the rows, so every filter change
+    /// ran the full filter/sort pipeline twice.
+    /// </remarks>
     private async Task InvalidateAndRefreshAsync()
     {
-        InvalidateData();
         _itemsCount = null;
         try
         {
@@ -328,10 +333,12 @@ public partial class FlareDataGrid<TItem>
     // One place to say "the data changed". There are two caches over the same source - the paged list
     // the provider path fills, and the sorted/filtered projection the client path works from - and they
     // are cleared together or not at all: one call, so no site can clear one and leave the other stale.
+    // The distinct-value cache is derived from the same rows and follows them.
     private void InvalidateData()
     {
         _sortedCache = null;
         _unpagedMemo = null;
+        InvalidateDistinctValues();
     }
 
     private List<TItem> Sorted()

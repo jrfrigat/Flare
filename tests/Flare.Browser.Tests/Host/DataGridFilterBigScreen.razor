@@ -1,0 +1,40 @@
+@page "/datagrid-filter-big"
+
+@* A grid large enough for the filter popup's performance and virtualization checks: 500 rows and 500
+   distinct values in one filterable column. The header probe counts the grid's own renders, so a test
+   can prove that typing in the popup does not re-render the table. *@
+
+@{ _pageRenders++; }
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div id="grid-shell" style="inline-size:900px;padding:1rem">
+        <span id="page-probe" data-renders="@_pageRenders"></span>
+        <FlareDataGrid TItem="Product" Items="@_items" FilterMode="DataGridFilterMode.Menu"
+                       RowClassFunc="@RowClass">
+            <Columns>
+                <FlareColumn Title="Code" Field="@(p => p.Code)" Sortable="true" Filterable="true">
+                    <TitleContent>
+                        @{ _headerRenders++; }
+                        <span class="header-probe" data-renders="@_headerRenders">Code</span>
+                    </TitleContent>
+                </FlareColumn>
+            </Columns>
+        </FlareDataGrid>
+    </div>
+    <div id="page-background" style="min-block-size:600px">Background</div>
+</FlareThemeProvider>
+
+@code {
+    private int _headerRenders;
+    private int _rowRenders;
+    private int _pageRenders;
+
+    // A row's class changes whenever the grid re-renders its body, so a browser test can see it.
+    private string RowClass(Product product) => $"row-{++_rowRenders}";
+
+    private sealed record Product(string Code);
+
+    private readonly List<Product> _items = Enumerable.Range(1, 500)
+        .Select(i => new Product($"SKU-{i:0000}"))
+        .ToList();
+}

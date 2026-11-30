@@ -63,11 +63,12 @@ public class FloatingPanelLayerTests : FlareTestContext
     }
 
     [Fact]
-    public void DataGridFilterMenu_TriggersCarryDistinctIdsForTheEngineToAnchorTo()
+    public void DataGridFilterMenu_EachTriggerAnchorsItsOwnPopup()
     {
-        // The panel is anchored by the trigger's DOM id rather than by a captured reference: the
-        // triggers are rendered one per column, and a single captured reference would hold the last
-        // column's button rather than the one that was clicked.
+        // Every column's filter widget is its own DataGridFilterMenu, so the popup holds that
+        // widget's trigger reference. A single captured reference on the grid would hold the last
+        // column's button rather than the one that was clicked; two distinct anchors prove the
+        // widgets do not share one.
         var cut = Render<FlareDataGrid<Row>>(p => p
             .Add(g => g.Items, new[] { new Row("a", "b") })
             .Add(g => g.FilterMode, DataGridFilterMode.Menu)
@@ -85,13 +86,17 @@ public class FloatingPanelLayerTests : FlareTestContext
                 b.CloseComponent();
             }));
 
-        var ids = cut.FindAll($".{Css.Classes.DataGrid.FilterTrigger}")
-            .Select(e => e.GetAttribute("id"))
-            .ToList();
+        var triggers = cut.FindAll($".{Css.Classes.DataGrid.FilterTrigger}");
+        Assert.Equal(2, triggers.Count);
+        foreach (var trigger in triggers) trigger.Click();
 
-        Assert.Equal(2, ids.Count);
-        Assert.All(ids, id => Assert.False(string.IsNullOrEmpty(id)));
-        Assert.Equal(ids.Count, ids.Distinct().Count());
+        var anchors = cut.FindComponents<FlarePopup>()
+            .Where(p => p.Instance.Class?.Contains(Css.Classes.DataGrid.FilterMenu) == true)
+            .Select(p => p.Instance.Anchor.Id)
+            .ToList();
+        Assert.Equal(2, anchors.Count);
+        Assert.All(anchors, id => Assert.False(string.IsNullOrEmpty(id)));
+        Assert.Equal(anchors.Count, anchors.Distinct().Count());
     }
 
     private sealed record Row(string First, string Second);

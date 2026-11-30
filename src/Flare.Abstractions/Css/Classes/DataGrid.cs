@@ -90,6 +90,9 @@ public static class DataGrid
     public const string FilterTriggerActive = "flare-datagrid__filter-trigger--active";
     /// <summary>The <c>flare-datagrid__filter-menu</c> CSS class.</summary>
     public const string FilterMenu = "flare-datagrid__filter-menu";
+    /// <summary>The <c>flare-datagrid__filter-menu--sized</c> CSS class: a filter menu whose width and
+    /// height were chosen by the user.</summary>
+    public const string FilterMenuSized = "flare-datagrid__filter-menu--sized";
     /// <summary>The <c>flare-datagrid__filter-menu-label</c> CSS class.</summary>
     public const string FilterMenuLabel = "flare-datagrid__filter-menu-label";
     /// <summary>The <c>flare-datagrid__filter-menu-field</c> CSS class.</summary>
@@ -98,10 +101,18 @@ public static class DataGrid
     public const string FilterMenuActions = "flare-datagrid__filter-menu-actions";
     /// <summary>The <c>flare-datagrid__filter-menu-list</c> CSS class.</summary>
     public const string FilterMenuList = "flare-datagrid__filter-menu-list";
+    /// <summary>The <c>flare-datagrid__filter-menu-list-scroll</c> CSS class.</summary>
+    public const string FilterMenuListScroll = "flare-datagrid__filter-menu-list-scroll";
+    /// <summary>The <c>flare-datagrid__filter-op</c> CSS class: the icon and label of one filter
+    /// operator inside a select.</summary>
+    public const string FilterOp = "flare-datagrid__filter-op";
     /// <summary>The <c>flare-datagrid__filter-menu-divider</c> CSS class.</summary>
     public const string FilterMenuDivider = "flare-datagrid__filter-menu-divider";
     /// <summary>The <c>flare-datagrid__th</c> CSS class.</summary>
     public const string Th = "flare-datagrid__th";
+    /// <summary>The <c>flare-datagrid__th-content</c> CSS class: the flex row holding a header's label
+    /// and its sort/filter affixes.</summary>
+    public const string ThContent = "flare-datagrid__th-content";
     /// <summary>The <c>flare-datagrid__th--sortable</c> CSS class.</summary>
     public const string ThSortable = "flare-datagrid__th--sortable";
     /// <summary>The <c>flare-datagrid__th--frozen</c> CSS class.</summary>

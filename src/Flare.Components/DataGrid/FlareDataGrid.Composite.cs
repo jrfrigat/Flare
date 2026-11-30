@@ -160,6 +160,8 @@ public partial class FlareDataGrid<TItem>
                                 builder.AddAttribute(seq++, "aria-sort", sortIdx >= 0 ? (_sortStack[sortIdx].Direction == SortDirection.Ascending ? "ascending" : "descending") : "none");
                                 builder.AddAttribute(seq++, "onclick", EventCallback.Factory.Create<MouseEventArgs>(this, ev => OnCompositeFieldHeaderClick(host, f, ev)));
                             }
+                            builder.OpenElement(seq++, "span");
+                            builder.AddAttribute(seq++, "class", Css.Classes.DataGrid.ThContent);
                             builder.AddContent(seq++, f.Title);
                             if (sortIdx >= 0)
                             {
@@ -169,6 +171,7 @@ public partial class FlareDataGrid<TItem>
                                 builder.AddAttribute(seq++, "Class", Css.Classes.DataGrid.SortIcon);
                                 builder.CloseComponent();
                             }
+                            builder.CloseElement();
                             // Per-field inline filter: lives in the field sub-header so it stays aligned
                             // across the record's rows (a single filter row cannot span them).
                             if (f.Filterable && FilterMode != DataGridFilterMode.Menu)
@@ -176,6 +179,10 @@ public partial class FlareDataGrid<TItem>
                                 builder.OpenElement(seq++, "div");
                                 builder.AddAttribute(seq++, "class", Css.Classes.DataGrid.CompositeFilter);
                                 builder.AddEventStopPropagationAttribute(seq++, "onclick", true);
+                                // The header is inside the table, whose key/mouse handlers belong to the
+                                // grid: without these, every keystroke in a field filter re-rendered it.
+                                builder.AddEventStopPropagationAttribute(seq++, "onkeydown", true);
+                                builder.AddEventStopPropagationAttribute(seq++, "onmouseup", true);
                                 builder.AddContent(seq++, RenderFilterEditor(new(CompositeFieldKey(host, f), ResolveFilterType(CompositeFieldKey(host, f), f.FilterType, f.Type), f.FilterOptions)));
                                 builder.CloseElement();
                             }

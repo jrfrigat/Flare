@@ -60,6 +60,16 @@
   white-space: nowrap;
 }
 
+/* One flex row for the label and every affix. The affixes used to be inline with
+   `vertical-align: middle`, which centers them on the baseline's half-x-height rather than on the text,
+   so a 24px filter trigger and an 18px sort arrow both sat slightly off the label. */
+.flare-datagrid__th-content {
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-3);
+  min-width: 0;
+}
+
 .flare-datagrid__th--sortable {
   cursor: pointer;
   user-select: none;
@@ -71,13 +81,11 @@
 }
 
 .flare-datagrid__sort-icon {
-  margin-left: var(--flare-spacing-3);
   color: var(--flare-color-primary);
   /* .flare-icon declares its own font-size, which beats anything inherited: the size must travel as
      the custom property, not as font-size here. */
   --_flare-icon-size: var(--flare-datagrid-sort-icon-size);
   font-size: var(--_flare-icon-size);
-  vertical-align: middle;
 }
 
 /* Appearance modifiers */
@@ -272,9 +280,10 @@
 
 .flare-datagrid__sort-priority {
   font-size: var(--flare-datagrid-sort-priority-size);
-  vertical-align: super;
+  align-self: flex-start;
+  line-height: 1;
+  padding-block-start: var(--flare-spacing-1);
   color: var(--flare-color-on-surface-variant);
-  margin-left: var(--flare-spacing-1);
 }
 
 .flare-datagrid__th {
@@ -645,17 +654,17 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 
 /* Fixed layout takes every column width from the header, so a label wider than its column is cut
    with an ellipsis instead of spilling into the next one. Only the plain label is cut: the sort,
-   resize and filter affordances after it stay visible and move to the next line when no room is
-   left. A table whose every visible column declares a plain Width also takes exactly their sum,
-   written as an inline calc() width by the component; the spare part of the wrapper stays empty,
-   painted as grid surface by the wrapper rule. */
+   resize and filter affordances stay visible, and the label takes whatever room they leave. A table
+   whose every visible column declares a plain Width also takes exactly their sum, written as an
+   inline calc() width by the component; the spare part of the wrapper stays empty, painted as grid
+   surface by the wrapper rule. */
 .flare-datagrid__table--fixed .flare-datagrid__th-label {
-  display: inline-block;
-  max-width: 100%;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  vertical-align: middle;
 }
 
 .flare-datagrid__th--frozen,
@@ -750,7 +759,7 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 .flare-datagrid__detail-btn,
 .flare-datagrid__column-picker-item,
 .flare-datagrid__filter-trigger,
-.flare-datagrid__filter-menu-list > .flare-checkbox {
+.flare-datagrid__filter-menu-list .flare-checkbox {
   position: relative;
   z-index: 0;
 }
@@ -758,7 +767,7 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 .flare-datagrid__detail-btn::before,
 .flare-datagrid__column-picker-item::before,
 .flare-datagrid__filter-trigger::before,
-.flare-datagrid__filter-menu-list > .flare-checkbox::before {
+.flare-datagrid__filter-menu-list .flare-checkbox::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -909,14 +918,12 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  margin-inline-start: var(--flare-spacing-2);
   padding: 0;
   border: none;
   border-radius: var(--flare-shape-full);
   background: transparent;
   color: var(--flare-color-on-surface-variant);
   cursor: pointer;
-  vertical-align: middle;
   transition: background var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard),
               color var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
 }
@@ -951,8 +958,13 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   flex-direction: column;
   gap: var(--flare-spacing-4);
   min-width: 13rem;
+  min-block-size: 6rem;
+  max-inline-size: calc(100vw - var(--flare-overlay-viewport-inset-compact));
   max-block-size: calc(100dvh - var(--flare-overlay-viewport-inset-compact));
-  overflow-y: auto;
+  /* Native resize: a value list wider or taller than the panel is why the reader resizes it. The
+     box already scrolls, which is what CSS resize requires; the grid stores the chosen size. */
+  resize: both;
+  overflow: auto;
   padding: var(--flare-spacing-6);
   background: var(--flare-color-surface-container);
   border: var(--flare-border-divider);
@@ -963,6 +975,22 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   cursor: default;
   font-weight: var(--flare-typescale-body-medium-weight);
   color: var(--flare-color-on-surface);
+}
+
+/* A user-chosen height gives the value checklist the extra room: it takes what the fixed controls
+   leave instead of staying at its 11rem default. */
+.flare-datagrid__filter-menu--sized {
+  min-block-size: 10rem;
+}
+
+.flare-datagrid__filter-menu--sized > :not(.flare-datagrid__filter-menu-list) {
+  flex: 0 0 auto;
+}
+
+.flare-datagrid__filter-menu--sized .flare-datagrid__filter-menu-list {
+  flex: 1 1 auto;
+  max-height: none;
+  min-block-size: 5rem;
 }
 
 .flare-datagrid__filter-menu-label {
@@ -976,24 +1004,45 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 
 .flare-datagrid__filter-menu-field { display: block; }
 
-/* Excel-style value checklist inside the menu filter. */
+/* One operator in a select: the icon column and the label share a line in the list and in the
+   closed field, so "equals" and "greater than" read apart at a glance. */
+.flare-datagrid__filter-op {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--flare-spacing-3);
+  min-width: 0;
+}
+
+/* Excel-style value checklist inside the menu filter. The outer box keeps the border and pins the
+   select-all row; only the values scroll, so "all values" stays reachable however long the list is.
+   The scroller is also what the Virtualize component measures, so the panel mounts a window of rows
+   rather than every distinct value at once. */
 .flare-datagrid__filter-menu-list {
   display: flex;
   flex-direction: column;
   gap: var(--flare-spacing-1);
+  min-height: 0;
   max-height: 11rem;
-  overflow-y: auto;
-  padding: var(--flare-spacing-1) var(--flare-spacing-1);
+  padding: var(--flare-spacing-1);
   border: var(--flare-border-divider);
   border-radius: var(--flare-shape-extra-small);
 }
 
-.flare-datagrid__filter-menu-list > .flare-checkbox {
+.flare-datagrid__filter-menu-list-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flare-spacing-1);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.flare-datagrid__filter-menu-list .flare-checkbox {
   padding: var(--flare-spacing-1) var(--flare-spacing-2);
   border-radius: var(--flare-shape-extra-small);
 }
 
-.flare-datagrid__filter-menu-list > .flare-checkbox:hover::before {
+.flare-datagrid__filter-menu-list .flare-checkbox:hover::before {
   background: var(--flare-state-hover-layer);
   opacity: 1;
 }

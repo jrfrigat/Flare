@@ -131,6 +131,37 @@ public static class ComponentApiRegistry
             System.Array.Empty<string>()
             );
 
+        c[@"DataGridFilterMenu"] = new ApiComponentInfo(
+            @"DataGridFilterMenu",
+            @"Flare.Components.DataGridFilterMenu",
+            @"Flare.Components",
+            @"One column's menu filter for a FlareDataGrid: the trigger in the column header, the anchored popup and the draft filter state between them. Typing, searching and checking values re-render this widget only, never the grid.",
+            @"The component is mounted with the header, so its drafts are seeded from Filter each time the popup opens. DistinctValues is called at that moment, which lets the grid cache the column's values without computing them for every column on every render. The popup is resizable and remembers its size in browser storage under SizeStorageKey.",
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"Active", @"bool", @"false", @"Whether the column currently has a filter, which paints the trigger and picks the filled funnel icon.", null, false, false, false, @"DataGridFilterMenu"),
+                new ApiParameterInfo(@"Applied", @"EventCallback<DataGridFilter?>", null, @"Invoked with the filter to apply; null clears the column's filter.", null, false, true, false, @"DataGridFilterMenu"),
+                new ApiParameterInfo(@"ColumnKey", @"string", @"""""", @"Column key recorded on the filter this menu applies.", null, false, false, true, @"DataGridFilterMenu"),
+                new ApiParameterInfo(@"DistinctValues", @"Func<IReadOnlyList<string>>?", null, @"Returns the column's distinct values; called each time the popup opens.", null, false, false, true, @"DataGridFilterMenu"),
+                new ApiParameterInfo(@"Filter", @"DataGridFilter?", null, @"The filter currently applied to the column, used to seed the drafts on open.", null, false, false, false, @"DataGridFilterMenu"),
+                new ApiParameterInfo(@"SizeStorageKey", @"string", @"""""", @"Browser-storage key the popup size is remembered under.", null, false, false, true, @"DataGridFilterMenu"),
+                new ApiParameterInfo(@"Title", @"string", @"""""", @"Column title shown at the top of the popup.", null, false, false, true, @"DataGridFilterMenu"),
+                new ApiParameterInfo(@"TitleContent", @"RenderFragment?", null, @"Markup for the popup title, when the column title needs more than text; falls back to Title.", null, false, false, false, @"DataGridFilterMenu"),
+                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+            },
+            System.Array.Empty<ApiMethodInfo>(),
+            new string[]
+            {
+                @"FlareLocalizedComponentBase",
+                @"FlareComponentBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
         c[@"FlareAccordion"] = new ApiComponentInfo(
             @"FlareAccordion",
             @"Flare.Components.FlareAccordion",
@@ -1817,6 +1848,7 @@ public static class ComponentApiRegistry
                 @"DataGridColumnPicker",
                 @"DataGridExport",
                 @"DataGridFilterBuilder",
+                @"DataGridFilterMenu",
                 @"FlareAccordion",
                 @"FlareAccordionPanel",
                 @"FlareAlert",
