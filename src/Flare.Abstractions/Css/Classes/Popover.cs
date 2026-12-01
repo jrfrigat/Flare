@@ -39,4 +39,7 @@ public static class Popover
     public const string PaperTopStart = "flare-popover__paper--top-start";
     /// <summary>The <c>flare-popover--arrow</c> CSS class.</summary>
     public const string Arrow = "flare-popover--arrow";
+    /// <summary>The <c>flare-popover__resizer</c> CSS class: the bottom-right grip shown when the
+    /// popover is resizable.</summary>
+    public const string Resizer = "flare-popover__resizer";
 }

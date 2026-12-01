@@ -2164,6 +2164,18 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Popover_NestedOptionsBody" xml:space="preserve">
     <value>A second popover anchored inside the first one.</value>
   </data>
+  <data name="Popover_Resizable" xml:space="preserve">
+    <value>Resizable panel</value>
+  </data>
+  <data name="Popover_ResizableButton" xml:space="preserve">
+    <value>Open resizable popover</value>
+  </data>
+  <data name="Popover_ResizableTitle" xml:space="preserve">
+    <value>Drag the bottom-right corner</value>
+  </data>
+  <data name="Popover_ResizableBody" xml:space="preserve">
+    <value>Resize with the grip, or focus it and use the arrow keys. The panel stays anchored and inside the window.</value>
+  </data>
   <data name="PasswordInput_Title" xml:space="preserve">
     <value>Password Field</value>
   </data>

@@ -1,7 +1,8 @@
 @namespace Flare.Components
 @using Microsoft.JSInterop
-@inherits FlareComponentBase
+@inherits FlareLocalizedComponentBase
 @inject Flare.Components.Services.IOverlayJsService Overlay
+@inject Flare.Components.Services.IPanelResizeJsService PanelResize
 @implements IAsyncDisposable
 
 <div class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes" @ref="_anchorRef"
@@ -47,6 +48,13 @@
                     @ChildContent
                 </CascadingValue>
             </div>
+            @if (Resizable)
+            {
+                @* Focusable and named: the pointer gesture has a keyboard twin (arrow keys resize),
+                   so a user without a pointer is not locked out of the feature. *@
+                <div class="@Css.Classes.Popover.Resizer" @ref="_resizerRef" role="separator"
+                     tabindex="0" aria-label="@CoreText["Dialog_Resize"]"></div>
+            }
         </div>
     }
 </div>
@@ -76,6 +84,11 @@
     [Parameter] public string?              MinWidth      { get; set; }
     /// <summary>CSS max-height applied to the panel; taller content scrolls inside it.</summary>
     [Parameter] public string?              MaxHeight     { get; set; }
+    /// <summary>Lets the user resize the panel from a bottom-right grip. The gesture has a keyboard
+    /// twin (arrow keys on the focused grip), stays inside the visible viewport and respects
+    /// <see cref="MinWidth"/>, <see cref="MaxWidth"/> and <see cref="MaxHeight"/>. Default
+    /// <see langword="false"/>.</summary>
+    [Parameter] public bool                 Resizable     { get; set; }
     /// <summary>Keeps the panel at least as wide as the anchor (like a dropdown). It still grows past
     /// that when its content needs the room, and never past the viewport; overrides
     /// <see cref="MinWidth"/> and <see cref="MaxWidth"/>.</summary>
@@ -106,6 +119,8 @@
     private DotNetObjectReference<FlarePopover>? _selfRef;
     private bool _escapeLayerRegistered;
     private bool _dismissRegistered;
+    private ElementReference _resizerRef;
+    private bool _resizeRegistered;
 
     private string _placementClass => Placement switch
     {
@@ -169,6 +184,10 @@
             GapToken = Offset is null ? Css.Tokens.PopoverPopup.Offset : null,
             MatchWidth = MatchAnchorWidth,
         });
+
+        // The grip is registered only once the panel is placed: it resizes the fixed paper, and the
+        // placement engine must know the panel before a user-chosen size reaches it.
+        await SyncResizeAsync();
 
         // The open panel owns Escape: it registers as the topmost layer, so a dialog around it stays
         // open even though focus is inside the panel. Every trigger registers - a hover panel is just
@@ -244,6 +263,32 @@
             try { await Overlay.ReleaseFocusTrapAsync(_id); } catch { }
             _trapRegistered = false;
         }
+    }
+
+    // Reconciles the browser's resize registration with the current parameters: the grip exists only
+    // while the panel is open and Resizable, and a parameter change while it stays open must follow.
+    private async Task SyncResizeAsync()
+    {
+        if (!Open || !Resizable)
+        {
+            if (!_resizeRegistered) return;
+            _resizeRegistered = false;
+            try { await PanelResize.RemoveAsync(_resizerRef); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+            return;
+        }
+
+        if (_resizeRegistered || !_layer.Placed) return;
+        try
+        {
+            await PanelResize.RegisterAsync(_resizerRef, _floatingRef);
+            _resizeRegistered = true;
+        }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
     }
 
     private async Task CloseAsync() => await OpenChanged.InvokeAsync(false);
@@ -338,6 +383,14 @@
         if (_dismissRegistered)
         {
             try { await Overlay.RemoveDismissAsync(_id); }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
+        if (_resizeRegistered)
+        {
+            _resizeRegistered = false;
+            try { await PanelResize.RemoveAsync(_resizerRef); }
+            catch (InvalidOperationException) { }
             catch (JSDisconnectedException) { }
             catch (JSException) { }
         }

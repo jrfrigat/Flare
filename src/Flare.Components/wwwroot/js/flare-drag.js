@@ -310,22 +310,39 @@ export function removeDialogDrag(handle) {
     _dialogDrags.drop(handle);
 }
 
-const _dialogResizes = registry();
+const _panelResizes = registry();
 
-export function registerDialogResize(handle, panel, minWidth, minHeight) {
+// One bottom-right resize gesture for any panel: inline width/height, viewport clamping, keyboard
+// arrows, and a `data-flare-user-sized` mark the placement engine reads so it does not rewrite the
+// width back to the anchor's. `respectCaps` separates the two callers: a dialog lifts its size-preset
+// max caps (the visible area becomes the limit), while a popover keeps its configured MaxWidth /
+// MaxHeight and clamps to them.
+export function registerPanelResize(handle, panel, minWidth, minHeight, respectCaps) {
     if (!handle || !panel) return;
     const minW = parseFloat(minWidth) || 0;
     const minH = parseFloat(minHeight) || 0;
+    const caps = () => {
+        if (!respectCaps) return { width: Infinity, height: Infinity };
+        const s = getComputedStyle(panel);
+        const w = parseFloat(s.maxWidth), h = parseFloat(s.maxHeight);
+        return {
+            width: Number.isFinite(w) ? w : Infinity,
+            height: Number.isFinite(h) ? h : Infinity,
+        };
+    };
     let start = null;
     const resizeTo = (sw, sh, dx, dy) => {
         const v = dialogViewport();
         const r = panel.getBoundingClientRect();
-        const maxW = Math.max(minW, v.left + v.width - DIALOG_MARGIN - r.left);
-        const maxH = Math.max(minH, v.top + v.height - DIALOG_MARGIN - r.top);
+        const c = caps();
+        const maxW = Math.max(minW, Math.min(v.left + v.width - DIALOG_MARGIN - r.left, c.width));
+        const maxH = Math.max(minH, Math.min(v.top + v.height - DIALOG_MARGIN - r.top, c.height));
         panel.style.width = Math.max(minW, Math.min(sw + dx, maxW)) + 'px';
         panel.style.height = Math.max(minH, Math.min(sh + dy, maxH)) + 'px';
+        panel.dataset.flareUserSized = '';
     };
     const liftCaps = () => {
+        if (respectCaps) return;
         // The size preset caps max-width/height; lift them so the dragged size takes effect. The new
         // caps are the visible area, applied in resizeTo, so the panel cannot leave the screen.
         panel.style.maxWidth = 'none';
@@ -352,14 +369,22 @@ export function registerDialogResize(handle, panel, minWidth, minHeight) {
         e.preventDefault();
     };
     handle.addEventListener('keydown', keyboard);
-    _dialogResizes.keep(handle, () => {
+    _panelResizes.keep(handle, () => {
         off();
         handle.removeEventListener('keydown', keyboard);
     });
 }
 
+export function removePanelResize(handle) {
+    _panelResizes.drop(handle);
+}
+
+export function registerDialogResize(handle, panel, minWidth, minHeight) {
+    registerPanelResize(handle, panel, minWidth, minHeight, false);
+}
+
 export function removeDialogResize(handle) {
-    _dialogResizes.drop(handle);
+    _panelResizes.drop(handle);
 }
 
 const _splitters = registry();

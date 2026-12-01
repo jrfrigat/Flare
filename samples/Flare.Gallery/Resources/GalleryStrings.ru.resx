@@ -2164,6 +2164,18 @@
   <data name="Popover_NestedOptionsBody" xml:space="preserve">
     <value>Второй поповер, привязанный внутри первого.</value>
   </data>
+  <data name="Popover_Resizable" xml:space="preserve">
+    <value>Панель с изменяемым размером</value>
+  </data>
+  <data name="Popover_ResizableButton" xml:space="preserve">
+    <value>Открыть popover с изменяемым размером</value>
+  </data>
+  <data name="Popover_ResizableTitle" xml:space="preserve">
+    <value>Потяните за правый нижний угол</value>
+  </data>
+  <data name="Popover_ResizableBody" xml:space="preserve">
+    <value>Измените размер за угол или наведите на него фокус и используйте стрелки. Панель остается привязанной к якорю и в пределах окна.</value>
+  </data>
   <data name="PasswordInput_Title" xml:space="preserve">
     <value>Поле пароля</value>
   </data>

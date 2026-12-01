@@ -7978,6 +7978,42 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Resizable panel.
+        /// </summary>
+        public static string Popover_Resizable {
+            get {
+                return ResourceManager.GetString("Popover_Resizable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Open resizable popover.
+        /// </summary>
+        public static string Popover_ResizableButton {
+            get {
+                return ResourceManager.GetString("Popover_ResizableButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Drag the bottom-right corner.
+        /// </summary>
+        public static string Popover_ResizableTitle {
+            get {
+                return ResourceManager.GetString("Popover_ResizableTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Resize with the grip, or focus it and use the arrow keys. The panel stays anchored and inside the window..
+        /// </summary>
+        public static string Popover_ResizableBody {
+            get {
+                return ResourceManager.GetString("Popover_ResizableBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на FlarePopover anchored content with placements and an optional arrow..
         /// </summary>
         public static string Popover_Subtitle {

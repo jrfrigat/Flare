@@ -5,6 +5,10 @@ All notable changes to Flare are documented here. This project adheres to
 
 ## [0.65.0] - 2026-12-01
 
+### Added
+
+- `FlarePopover.Resizable` lets the user resize a popover from a bottom-right grip. The gesture has a keyboard twin, respects `MinWidth`/`MaxWidth`/`MaxHeight`, stays inside the viewport, and keeps the panel anchored. The default is `false`.
+
 ### Fixed
 
 - A drawer with `LayoutMotion.Surface` keeps its panel inside the drawer's own grid cell, so an app bar above the drawer no longer overlaps the panel's top.

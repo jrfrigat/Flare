@@ -5731,6 +5731,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"Open", @"bool", @"false", @"Controls whether the popover panel is visible.", null, false, false, false, @"FlarePopover"),
                 new ApiParameterInfo(@"OpenChanged", @"EventCallback<bool>", null, @"Callback raised when the open state should change.", null, false, true, false, @"FlarePopover"),
                 new ApiParameterInfo(@"Placement", @"Placement", @"Placement.BottomStart", @"Position of the panel relative to the anchor element.", null, false, false, false, @"FlarePopover"),
+                new ApiParameterInfo(@"Resizable", @"bool", @"false", @"Lets the user resize the panel from a bottom-right grip. The gesture has a keyboard twin (arrow keys on the focused grip), stays inside the visible viewport and respects MinWidth, MaxWidth and MaxHeight. Default false.", null, false, false, false, @"FlarePopover"),
                 new ApiParameterInfo(@"Trigger", @"PopoverTrigger", @"PopoverTrigger.Manual", @"How the popover opens. Click toggles it from the anchor, Hover opens on hover or keyboard focus, and Manual (default) leaves it fully controlled. All modes still drive Open/OpenChanged.", null, false, false, false, @"FlarePopover"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -5745,6 +5746,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
+                @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
                 @"object",

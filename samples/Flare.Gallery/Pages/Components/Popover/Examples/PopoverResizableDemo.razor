@@ -1,0 +1,15 @@
+<FlarePopover @bind-Open="_open" Placement="Placement.BottomStart" MatchAnchorWidth="true" Resizable="true">
+    <AnchorContent>
+        <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => _open = !_open)">@GalleryStrings.Popover_ResizableButton</FlareButton>
+    </AnchorContent>
+    <ChildContent>
+        <FlareStack Gap="FlareSpacing.Small" Padding="FlareSpacing.Custom" PaddingValue="1rem">
+            <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Popover_ResizableTitle</FlareText>
+            <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">@GalleryStrings.Popover_ResizableBody</FlareText>
+        </FlareStack>
+    </ChildContent>
+</FlarePopover>
+
+@code {
+    private bool _open;
+}

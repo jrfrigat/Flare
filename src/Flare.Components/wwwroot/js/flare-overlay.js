@@ -453,7 +453,9 @@ export function positionAnchoredPanel(id, anchor, panel, options) {
         const vh = vv ? vv.height : window.innerHeight, vw = vv ? vv.width : window.innerWidth;
         const vBottom = vTop + vh, vRight = vLeft + vw;
         panel.style.setProperty(WIDTH_VAR, `${Math.max(0, vw - 2 * margin)}px`);
-        if (opts.matchWidth) {
+        // A panel the user resized keeps that width: rewriting it to the anchor's on every scroll or
+        // window resize would undo the gesture from the next placement on.
+        if (opts.matchWidth && !('flareUserSized' in panel.dataset)) {
             // At least as wide as the field, and wider when an option needs it. Pinning the panel to
             // the field's width made the list clip the very values it exists to show - a name only
             // slightly longer than its box became unreadable at the point of choosing it. Capped so

@@ -1,0 +1,40 @@
+@page "/popover-resize"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="padding:4rem">
+        <FlarePopover @bind-Open="_open" Trigger="PopoverTrigger.Click" Placement="Placement.BottomStart"
+                      MatchAnchorWidth="true" Resizable="true">
+            <AnchorContent>
+                <FlareButton id="popover-anchor" Style="inline-size:18rem">Open resizable popover</FlareButton>
+            </AnchorContent>
+            <ChildContent>
+                <div id="popover-body" style="min-block-size:10rem;padding:1rem">Resize me</div>
+            </ChildContent>
+        </FlarePopover>
+
+        <FlarePopover @bind-Open="_plainOpen" Trigger="PopoverTrigger.Click" Placement="Placement.BottomStart">
+            <AnchorContent>
+                <FlareButton id="popover-anchor-plain">Open plain popover</FlareButton>
+            </AnchorContent>
+            <ChildContent>
+                <div style="padding:1rem">Plain panel</div>
+            </ChildContent>
+        </FlarePopover>
+
+        <FlarePopover @bind-Open="_cappedOpen" Trigger="PopoverTrigger.Click" Placement="Placement.BottomStart"
+                      Resizable="true" MaxWidth="20rem">
+            <AnchorContent>
+                <FlareButton id="popover-anchor-capped">Open capped popover</FlareButton>
+            </AnchorContent>
+            <ChildContent>
+                <div style="min-block-size:6rem;padding:1rem">Capped panel</div>
+            </ChildContent>
+        </FlarePopover>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private bool _open;
+    private bool _plainOpen;
+    private bool _cappedOpen;
+}

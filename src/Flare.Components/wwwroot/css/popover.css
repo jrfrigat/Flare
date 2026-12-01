@@ -40,6 +40,22 @@
     border-radius: inherit;
 }
 
+/* Resize grip (opt-in through Resizable). It sits on the paper, outside the scrolling inner box, so
+   it stays at the corner while the content scrolls. Physical bottom-right: the gesture grows width
+   and height with the pointer axes, which a logical inline edge would mirror away under RTL. */
+.flare-popover__resizer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    inline-size: var(--flare-spacing-8);
+    block-size: var(--flare-spacing-8);
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, var(--flare-color-outline) 50%);
+    opacity: 0.6;
+    touch-action: none;
+    border-bottom-right-radius: var(--flare-popover-radius);
+}
+
 /* MatchAnchorWidth: the panel tracks the anchor's width. Once the placement engine has it, the engine
    measures the anchor and sets the width itself (and lets a long line grow it, capped at the viewport);
    this is the resting form for the frame before that, where the panel is still a child of the

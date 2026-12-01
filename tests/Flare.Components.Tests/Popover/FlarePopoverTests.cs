@@ -74,4 +74,36 @@ public class FlarePopoverTests : FlareTestContext
 
         Assert.NotEmpty(cut.FindAll($".{Css.Classes.Popover.PaperTop}"));
     }
+
+    [Fact]
+    public void Resizable_DefaultsToFalse_AndRendersNoGrip()
+    {
+        var cut = Render<FlarePopover>(p => p
+            .Add(x => x.Open, true));
+
+        Assert.Empty(cut.FindAll($".{Css.Classes.Popover.Resizer}"));
+    }
+
+    [Fact]
+    public void Resizable_True_RendersAFocusableSeparator()
+    {
+        var cut = Render<FlarePopover>(p => p
+            .Add(x => x.Open, true)
+            .Add(x => x.Resizable, true));
+
+        var grip = cut.Find($".{Css.Classes.Popover.Resizer}");
+        Assert.Equal("separator", grip.GetAttribute("role"));
+        Assert.Equal("0", grip.GetAttribute("tabindex"));
+        Assert.False(string.IsNullOrWhiteSpace(grip.GetAttribute("aria-label")));
+    }
+
+    [Fact]
+    public void Resizable_GripExistsOnlyWhileOpen()
+    {
+        var cut = Render<FlarePopover>(p => p
+            .Add(x => x.Open, false)
+            .Add(x => x.Resizable, true));
+
+        Assert.Empty(cut.FindAll($".{Css.Classes.Popover.Resizer}"));
+    }
 }

@@ -218,6 +218,7 @@ public class FlareTestContext : BunitContext
         Services.AddScoped<Flare.Components.Services.IUiJsService, Flare.Components.Services.UiJsService>();
         Services.AddScoped<Flare.Components.Services.IResizeJsService, Flare.Components.Services.ResizeJsService>();
         Services.AddScoped<Flare.Components.Services.IDialogDragJsService, Flare.Components.Services.DialogDragJsService>();
+        Services.AddScoped<Flare.Components.Services.IPanelResizeJsService, Flare.Components.Services.PanelResizeJsService>();
         Services.AddScoped<Flare.Components.Services.IDragDropJsService, Flare.Components.Services.DragDropJsService>();
         Services.AddScoped<Flare.Components.Services.IChartMotionJsService, Flare.Components.Services.ChartMotionJsService>();
         Services.AddScoped<Flare.Components.Services.IChartInputJsService, Flare.Components.Services.ChartInputJsService>();

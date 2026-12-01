@@ -22,6 +22,7 @@
 | `Open` | `bool` | `false` | Parameter |  | Controls whether the popover panel is visible. |
 | `OpenChanged` | `EventCallback<bool>` | `` | Callback |  | Callback raised when the open state should change. |
 | `Placement` | `Placement` | `Placement.BottomStart` | Parameter |  | Position of the panel relative to the anchor element. |
+| `Resizable` | `bool` | `false` | Parameter |  | Lets the user resize the panel from a bottom-right grip. The gesture has a keyboard twin (arrow keys on the focused grip), stays inside the visible viewport and respects MinWidth, MaxWidth and MaxHeight. Default false. |
 | `Trigger` | `PopoverTrigger` | `PopoverTrigger.Manual` | Parameter |  | How the popover opens. Click toggles it from the anchor, Hover opens on hover or keyboard focus, and Manual (default) leaves it fully controlled. All modes still drive Open/OpenChanged. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
@@ -42,6 +43,7 @@ Returns: `Task`.
 
 ## Inheritance
 
+- `FlareLocalizedComponentBase`
 - `FlareComponentBase`
 - `ComponentBase`
 - `object`
