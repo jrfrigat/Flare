@@ -42,6 +42,12 @@ Drag a tab to a group edge to create a split. The tab actions menu also supports
 reordering, and splitting by click, tap, or keyboard. Each group keeps its own selection.
 Use unique item and node keys. A group can be empty when it is the root.
 
+The branches of a split can become collapsible panels: `StartPanel` and `EndPanel` control a
+horizontal split, and `BottomPanel` controls the second branch of a vertical split. `Collapsed`
+leaves a rail on the matching edge, `Overlay` floats the branch over its neighbour while
+unpinned, and `Docked` keeps the ordinary split. `SideRailTemplate` draws every rail and
+`OverlayDismissed` reports a dismissed overlay.
+
 Set `AdaptiveTabCompression="true"` to fit tabs to each group. It is off by default.
 As a group narrows, tab labels truncate, then give way to the draggable icons.
 The icon comes from `DockItem.Icon` and defaults to a vertical ellipsis. Each tab keeps

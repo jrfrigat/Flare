@@ -903,6 +903,8 @@ button.flare-editor-breadcrumb-bar__segment-button {
     background: var(--flare-ide-surface-variant, var(--flare-color-surface-variant));
 }
 
+.flare-dock__rail[data-flare-dock-side="bottom"] { flex-direction: row; }
+
 .flare-dock__overlay-dismiss {
     inset: 0;
     z-index: 4;

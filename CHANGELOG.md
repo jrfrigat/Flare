@@ -7,6 +7,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 ### Added
 
+- `FlareDockWorkspace.BottomPanel` presents the second branch of a vertical split as a collapsible bottom panel. `Collapsed` leaves a rail along the bottom edge, `Overlay` floats the branch above the rail without taking the first branch's height, and `Docked` keeps the ordinary split. `DockPanelSide.Bottom` identifies that rail.
 - `FlarePopover.Resizable` lets the user resize a popover from a bottom-right grip. The gesture has a keyboard twin, respects `MinWidth`/`MaxWidth`/`MaxHeight`, stays inside the viewport, and keeps the panel anchored. The default is `false`.
 
 ### Fixed

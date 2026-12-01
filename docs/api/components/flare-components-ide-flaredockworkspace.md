@@ -12,6 +12,7 @@ Renders and coordinates dynamic tab groups and nested splits within one Blazor r
 | --- | --- | --- | --- | --- | --- |
 | `AdaptiveTabCompression` | `bool` | `false` | Parameter |  | Truncates tab labels and then switches to compact tabs as each group narrows. Compact tabs show the draggable icon. A full TabTemplate uses a short Title when it has no icon. The default is false, which scrolls full labels. |
 | `AdaptiveTabCompressionForGroup` | `Func<DockGroup, bool>?` | `` | Parameter |  | Decides whether each group uses adaptive tab compression. When supplied, its result overrides AdaptiveTabCompression for that group. |
+| `BottomPanel` | `DockSidePanel?` | `` | Parameter |  | Controls the presentation of the second branch of a vertical split as a bottom panel. The panel is collapsed to a rail at the bottom edge, or overlays the first branch while unpinned. |
 | `CanRequest` | `Func<DockAction, string?, string, bool>?` | `` | Parameter |  | Declares which operations the application currently offers. Actual approval belongs to the callback. |
 | `ContentTemplate` | `RenderFragment<DockItem>?` | `` | Parameter | Yes | Renders content for a mounted item. Keep the type of the root component stable across moves. |
 | `DropZones` | `DockDropZones` | `DockDropZones.All` | Parameter |  | Which body regions the workspace offers as drop targets. The tab row stays available for reordering. |

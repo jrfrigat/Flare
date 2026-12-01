@@ -15,7 +15,8 @@
                             aria-label="@Text("Dock_DismissOverlay")"
                             @onclick="() => DismissOverlayAsync(rail.Side)"></button>
                 }
-                <div @key="rail.Side" id="@RailId(rail.Side)" tabindex="-1" class="@DockCss.Rail" style="@rail.Style">
+                <div @key="rail.Side" id="@RailId(rail.Side)" tabindex="-1" class="@DockCss.Rail"
+                     data-flare-dock-side="@rail.Side.ToString().ToLowerInvariant()" style="@rail.Style">
                     @SideRailTemplate?.Invoke(rail.Side)
                 </div>
             }

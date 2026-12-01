@@ -23,6 +23,10 @@ public partial class FlareDockWorkspace
     /// <summary>Controls the presentation of the end branch of a horizontal split.</summary>
     [Parameter] public DockSidePanel? EndPanel { get; set; }
 
+    /// <summary>Controls the presentation of the second branch of a vertical split as a bottom panel.
+    /// The panel is collapsed to a rail at the bottom edge, or overlays the first branch while unpinned.</summary>
+    [Parameter] public DockSidePanel? BottomPanel { get; set; }
+
     /// <summary>Supplies the controls or labels displayed in a collapsed side rail.</summary>
     [Parameter] public RenderFragment<DockPanelSide>? SideRailTemplate { get; set; }
 

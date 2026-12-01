@@ -146,7 +146,7 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
     private void Rebuild()
     {
         _geometry = DockGeometry.Build(_accepted, Id, _width, _height, _gutter, _groupMin,
-            TabStripPlacementForGroup ?? DefaultTabStripPlacement, StartPanel, EndPanel,
+            TabStripPlacementForGroup ?? DefaultTabStripPlacement, StartPanel, EndPanel, BottomPanel,
             GroupCaptionTemplate, ShowTabStripForGroup);
         _targets.Clear();
         foreach (var group in _index.Groups.Values)

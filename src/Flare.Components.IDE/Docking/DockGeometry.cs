@@ -21,6 +21,7 @@ internal sealed class DockGeometry
     private Func<DockGroup, bool>? _showTabStrip;
     private DockSidePanel? _startPanel;
     private DockSidePanel? _endPanel;
+    private DockSidePanel? _bottomPanel;
 
     internal List<Entry> Entries { get; } = [];
     internal List<Rail> Rails { get; } = [];
@@ -28,7 +29,7 @@ internal sealed class DockGeometry
 
     internal static DockGeometry Build(DockNode root, Func<string, string> id, double width, double height,
         int gutter, int groupMin, Func<DockGroup, TabStripPlacement>? tabPlacement = null,
-        DockSidePanel? startPanel = null, DockSidePanel? endPanel = null,
+        DockSidePanel? startPanel = null, DockSidePanel? endPanel = null, DockSidePanel? bottomPanel = null,
         Func<DockGroup, RenderFragment?>? captionTemplate = null, Func<DockGroup, bool>? showTabStrip = null)
     {
         var layout = new DockGeometry
@@ -36,6 +37,7 @@ internal sealed class DockGeometry
             _tabPlacement = tabPlacement,
             _startPanel = startPanel,
             _endPanel = endPanel,
+            _bottomPanel = bottomPanel,
             _captionTemplate = captionTemplate,
             _showTabStrip = showTabStrip
         };
@@ -61,6 +63,12 @@ internal sealed class DockGeometry
             {
                 var other = panel.Side == DockPanelSide.Start ? next : first;
                 result = (RailWidth(panel.Panel) + other.Width, other.Height);
+            }
+            else if (BottomOf(split) is { } bottom)
+            {
+                // The rail always reserves its height at the bottom edge; the overlay branch floats
+                // over the first branch and must not add height to the split.
+                result = (first.Width, first.Height + RailWidth(bottom));
             }
             else
             {
@@ -91,6 +99,12 @@ internal sealed class DockGeometry
         if (SideOf(split) is { } panel)
         {
             AddSide(split, panel.Side, panel.Panel, id, sizes, css, x, y, w, h, width, height, gutter);
+            return;
+        }
+
+        if (BottomOf(split) is { } bottomPanel)
+        {
+            AddBottom(split, bottomPanel, id, sizes, css, x, y, w, h, width, height, gutter);
             return;
         }
 
@@ -173,6 +187,19 @@ internal sealed class DockGeometry
         return null;
     }
 
+    private DockSidePanel? BottomOf(DockSplit split)
+    {
+        if (split.Axis != DockAxis.Vertical)
+        {
+            return null;
+        }
+
+        return _bottomPanel is { Mode: DockSidePanelMode.Collapsed or DockSidePanelMode.Overlay } bottom &&
+               bottom.SplitKey == split.Key
+            ? bottom
+            : null;
+    }
+
     private static int RailWidth(DockSidePanel panel) => Math.Max(1, panel.RailSize);
 
     private void AddSide(DockSplit split, DockPanelSide side, DockSidePanel panel,
@@ -210,6 +237,41 @@ internal sealed class DockGeometry
         }
 
         Add(other, id, sizes, css, otherX, y, otherW, h, otherWidth, height, gutter);
+    }
+
+    private void AddBottom(DockSplit split, DockSidePanel panel,
+        Func<string, string> id, Dictionary<string, (int Width, int Height)> sizes, StringBuilder css,
+        string x, string y, string w, string h, double width, double height, int gutter)
+    {
+        var rail = RailWidth(panel);
+        Rails.Add(new Rail(DockPanelSide.Bottom, panel.Mode,
+            Position(x, $"calc({y} + {h} - {rail}px)", w, $"{rail}px")));
+
+        var branch = split.Second;
+        var other = split.First;
+        var otherH = $"calc({h} - {rail}px)";
+        var otherHeight = Math.Max(1, height - rail);
+        var preferred = (height - gutter) * (1 - split.Fraction);
+        var overlayHeight = Math.Clamp(preferred, Math.Min(sizes[branch.Key].Height, otherHeight), otherHeight);
+        var overlayH = $"{CssNumber(overlayHeight)}px";
+        var overlayY = $"calc({y} + {h} - {rail}px - {overlayH})";
+
+        var firstEntry = Entries.Count;
+        var firstNestedRail = Rails.Count;
+        var collapsed = panel.Mode == DockSidePanelMode.Collapsed;
+        Add(branch, id, sizes, css, x, overlayY, w, overlayH, width, overlayHeight, gutter);
+        if (collapsed)
+        {
+            Rails.RemoveRange(firstNestedRail, Rails.Count - firstNestedRail);
+        }
+
+        for (var index = firstEntry; index < Entries.Count; index++)
+        {
+            var entry = Entries[index];
+            Entries[index] = entry with { Collapsed = collapsed || entry.Collapsed, Overlay = !collapsed };
+        }
+
+        Add(other, id, sizes, css, x, y, w, otherH, width, otherHeight, gutter);
     }
 
     internal static string CssNumber(double value) => value.ToString("0.########", CultureInfo.InvariantCulture);

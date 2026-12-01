@@ -4,7 +4,7 @@
 
 `Flare.Components.IDE.DockPanelSide`
 
-Identifies the branch of a horizontal split used as a side panel.
+Identifies the branch of a split used as a collapsible panel.
 
 ## Values
 
@@ -12,6 +12,7 @@ Identifies the branch of a horizontal split used as a side panel.
 | --- | --- | --- |
 | `Start` | `0` | The first branch in the logical reading direction. |
 | `End` | `1` | The second branch in the logical reading direction. |
+| `Bottom` | `2` | The second branch of a vertical split, docked at the bottom. |
 
 ## Used by components
 

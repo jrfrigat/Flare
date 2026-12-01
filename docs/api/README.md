@@ -308,7 +308,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`Flare.Components.IDE.DockAction`](enums/flare-components-ide-dockaction.md) — The kind of change proposed by the workspace.
 - [`Flare.Components.IDE.DockAxis`](enums/flare-components-ide-dockaxis.md) — The axis on which a split distributes space.
 - [`Flare.Components.IDE.DockDropZones`](enums/flare-components-ide-dockdropzones.md) — Body regions a dock group offers as drop targets. The tab row is a separate reorder surface.
-- [`Flare.Components.IDE.DockPanelSide`](enums/flare-components-ide-dockpanelside.md) — Identifies the branch of a horizontal split used as a side panel.
+- [`Flare.Components.IDE.DockPanelSide`](enums/flare-components-ide-dockpanelside.md) — Identifies the branch of a split used as a collapsible panel.
 - [`Flare.Components.IDE.DockSidePanelMode`](enums/flare-components-ide-docksidepanelmode.md) — Controls the area occupied by a side branch.
 - [`Flare.Components.DrawerAnchor`](enums/flare-components-draweranchor.md) — Screen edge a FlareDrawer is anchored to.
 - [`Flare.Components.DrawerVariant`](enums/flare-components-drawervariant.md) — Display variant for FlareDrawer.
