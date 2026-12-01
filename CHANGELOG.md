@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.64.1] - 2026-12-01
+
+### Fixed
+
+- A drawer with `LayoutMotion.Surface` keeps its panel inside the drawer's own grid cell, so an app bar above the drawer no longer overlaps the panel's top.
+
 ## [0.64.0] - 2026-12-01
 
 ### Added

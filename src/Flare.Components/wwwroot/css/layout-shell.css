@@ -174,6 +174,10 @@
 .flare-layout--motion-surface .flare-layout-drawer--persistent:not(.flare-layout-drawer--floating),
 .flare-layout--motion-surface .flare-layout-drawer--responsive:not(.flare-layout-drawer--floating),
 .flare-layout--motion-surface .flare-layout-drawer--mini:not(.flare-layout-drawer--floating) {
+    /* The panel below is absolutely positioned; without this the drawer is not its containing
+       block and the panel anchors to the shell, starting above the drawer's row - under the app
+       bar - and running its full height. */
+    position: relative;
     overflow: visible;
     background: transparent;
     box-shadow: none;
