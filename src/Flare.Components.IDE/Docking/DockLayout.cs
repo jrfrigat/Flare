@@ -122,7 +122,8 @@ public enum DockSidePanelMode
 /// <param name="SplitKey">The key of the horizontal split containing a side branch, or of the
 /// vertical split containing a bottom branch.</param>
 /// <param name="Mode">The space and visibility assigned by the host.</param>
-/// <param name="RailSize">The rail width in pixels when the branch is collapsed or overlaid.</param>
+/// <param name="RailSize">The rail thickness in pixels when the branch is collapsed or overlaid:
+/// the width for a side panel and the height for the bottom panel.</param>
 public sealed record DockSidePanel(string SplitKey, DockSidePanelMode Mode, int RailSize = 32);
 
 /// <summary>The kind of change proposed by the workspace.</summary>
