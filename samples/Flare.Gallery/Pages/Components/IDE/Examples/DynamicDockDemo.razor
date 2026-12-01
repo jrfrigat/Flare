@@ -1,3 +1,4 @@
+@using Flare.Components
 @using Flare.Components.IDE
 @using Flare.Icons
 @inherits LocalizedPage
@@ -12,7 +13,7 @@
     <FlareStack Height="24rem">
         <FlareDockWorkspace id="dynamic-dock-demo" Layout="_layout" Items="Items" DropZones="_dropZones"
                             ShowDropGuide="_showDropGuide" AdaptiveTabCompression="true"
-                            TabStripPlacementForGroup="PlaceTabs" ShowTabStripForGroup="ShowTabs"
+                            GroupTabs="PlaceTabs" ShowTabStripForGroup="ShowTabs"
                             GroupCaptionTemplate="GroupCaption" OnChangeRequested="Apply" GroupLabel="DescribeGroup">
             <ContentTemplate Context="item">
             @switch (item.Key)
@@ -60,8 +61,10 @@
     private string CaptionTitle(DockGroup group) =>
         Items.FirstOrDefault(item => item.Key == group.ActiveKey)?.Title ?? DescribeGroup(group);
 
-    private TabStripPlacement PlaceTabs(DockGroup group) =>
-        _reportTabsBelow && group.Key == "reports" ? TabStripPlacement.Bottom : TabStripPlacement.Top;
+    private DockGroupTabs PlaceTabs(DockGroup group) =>
+        _reportTabsBelow && group.Key == "reports"
+            ? new DockGroupTabs(TabsPlacement.Bottom)
+            : new DockGroupTabs();
 
     private DockNode _layout = new DockSplit("workspace", DockAxis.Horizontal,
         new DockGroup("reports", ["data", "draft"], "data"),

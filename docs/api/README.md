@@ -244,6 +244,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 
 - [`DataGridColumn`](types/flare-components-datagridcolumn.md) — A column as data: everything FlareDataGrid needs to render, sort, filter and edit one column, with no component attached. Declarative <FlareColumn> markup is projected into this shape, and a list of these can be handed to the grid directly through FlareDataGrid.ColumnDefinitions - which is how columns are generated from metadata, kept in a field, shared between grids or reordered in C# rather than in markup.
 - [`DockGroup`](types/flare-components-ide-dockgroup.md) — A group of docked tabs with its own selection.
+- [`DockGroupTabs`](types/flare-components-ide-dockgrouptabs.md) — Presentation of one dock group's tab strip.
 - [`DockItem`](types/flare-components-ide-dockitem.md) — A presentation entry whose key can appear in a dock group.
 - [`DockLayoutChange`](types/flare-components-ide-docklayoutchange.md) — A workspace transition that the application can accept or reject.
 - [`DockNode`](types/flare-components-ide-docknode.md) — A workspace layout node with a key unique within the workspace. The workspace understands DockGroup and DockSplit; another derived type is not part of the layout model and makes the whole layout invalid.
@@ -382,7 +383,6 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`Flare.Components.SubmenuPlacement`](enums/flare-components-submenuplacement.md) — Placement of the submenu relative to the parent item.
 - [`Flare.Components.TabInteractionType`](enums/flare-components-tabinteractiontype.md) — The kind of tab interaction reported to FlareTabs.OnPreviewInteraction.
 - [`Flare.Components.TabLabelRotation`](enums/flare-components-tablabelrotation.md) — Rotation applied to each tab's label in FlareTabs.
-- [`Flare.Components.IDE.TabStripPlacement`](enums/flare-components-ide-tabstripplacement.md) — Which edge of a FlareToolPanelGroup carries its tool tab strip.
 - [`Flare.Components.TabsPlacement`](enums/flare-components-tabsplacement.md) — Side of the content the FlareTabs bar is placed on.
 - [`Flare.Components.TabsVariant`](enums/flare-components-tabsvariant.md) — Visual style of a FlareTabs bar, independent of the active theme. Each theme reskins the variants through its tokens, so a variant looks native everywhere (e.g. Filled is a solid accent pill). Four names mirror ButtonVariant (Text/Tonal/Filled/Outlined).
 - [`Flare.Components.TextAlign`](enums/flare-components-textalign.md) — Horizontal text alignment for FlareText. Default inherits the surrounding alignment; the other values map to text-align via shared flare-text--align-* classes (no inline style needed).

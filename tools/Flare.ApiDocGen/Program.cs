@@ -141,6 +141,7 @@ string[] supportingTypeNames =
     "Flare.Components.DataGridColumn`1",
     "Flare.Components.IDE.DockNode",
     "Flare.Components.IDE.DockGroup",
+    "Flare.Components.IDE.DockGroupTabs",
     "Flare.Components.IDE.DockSplit",
     "Flare.Components.IDE.DockItem",
     "Flare.Components.IDE.DockLayoutChange",

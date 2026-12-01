@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Text;
+using Flare.Components;
+using Flare.Css.Tokens;
 using Microsoft.AspNetCore.Components;
 
 namespace Flare.Components.IDE;
@@ -11,12 +13,12 @@ internal sealed class DockGeometry
 
     internal sealed record Entry(string Id, string Style, DockGroup? Group = null, DockSplit? Split = null,
         string? Item = null, double Size = 0, double Min = 0, double Max = 0, double Available = 0,
-        string? BodyStyle = null, bool TabsBelow = false, bool Collapsed = false, bool Overlay = false,
+        string? BodyStyle = null, DockGroupTabs? Tabs = null, bool Collapsed = false, bool Overlay = false,
         RenderFragment? Caption = null, bool ShowTabs = true);
 
     internal sealed record Rail(DockPanelSide Side, DockSidePanelMode Mode, string Style);
 
-    private Func<DockGroup, TabStripPlacement>? _tabPlacement;
+    private Func<DockGroup, DockGroupTabs>? _groupTabs;
     private Func<DockGroup, RenderFragment?>? _captionTemplate;
     private Func<DockGroup, bool>? _showTabStrip;
     private DockSidePanel? _startPanel;
@@ -28,13 +30,13 @@ internal sealed class DockGeometry
     internal string Style { get; private set; } = "";
 
     internal static DockGeometry Build(DockNode root, Func<string, string> id, double width, double height,
-        int gutter, int groupMin, Func<DockGroup, TabStripPlacement>? tabPlacement = null,
+        int gutter, int groupMin, Func<DockGroup, DockGroupTabs>? groupTabs = null,
         DockSidePanel? startPanel = null, DockSidePanel? endPanel = null, DockSidePanel? bottomPanel = null,
         Func<DockGroup, RenderFragment?>? captionTemplate = null, Func<DockGroup, bool>? showTabStrip = null)
     {
         var layout = new DockGeometry
         {
-            _tabPlacement = tabPlacement,
+            _groupTabs = groupTabs,
             _startPanel = startPanel,
             _endPanel = endPanel,
             _bottomPanel = bottomPanel,
@@ -151,14 +153,46 @@ internal sealed class DockGeometry
         }
 
         var showTabs = _showTabStrip?.Invoke(group) ?? true;
-        var below = _tabPlacement?.Invoke(group) == TabStripPlacement.Bottom;
-        var tabHeight = $"var({HeaderVar(key)}, var(--flare-spacing-16))";
-        var stripY = below ? $"calc({y} + {h} - {tabHeight})" : paneY;
-        var bodyY = showTabs && !below ? $"calc({paneY} + {tabHeight})" : paneY;
-        var bodyHeight = showTabs ? $"calc({paneHeight} - {tabHeight})" : paneHeight;
-        var body = Position(x, bodyY, w, bodyHeight);
-        Entries.Add(new(key, Position(x, stripY, w, "auto"), Group: group, BodyStyle: body,
-            TabsBelow: below, ShowTabs: showTabs));
+        var tabs = _groupTabs?.Invoke(group) ?? new DockGroupTabs();
+        var stripSize = tabs.Placement is TabsPlacement.Left or TabsPlacement.Right
+            ? $"var({HeaderVar(key)}, var(--flare-spacing-32, 2rem))"
+            : $"var({HeaderVar(key)}, var(--flare-spacing-16))";
+        string stripStyle;
+        string body;
+        if (tabs.Placement is TabsPlacement.Left or TabsPlacement.Right)
+        {
+            // The strip is a vertical column on one side of the pane; the caption stays above both.
+            var atStart = tabs.Placement == TabsPlacement.Left;
+            var stripX = atStart ? x : $"calc({x} + {w} - {stripSize})";
+            stripStyle = Position(stripX, paneY, stripSize, paneHeight);
+            var bodyX = atStart ? $"calc({x} + {stripSize})" : x;
+            var bodyWidth = showTabs ? $"calc({w} - {stripSize})" : w;
+            body = Position(bodyX, paneY, bodyWidth, paneHeight);
+        }
+        else
+        {
+            var below = tabs.Placement == TabsPlacement.Bottom;
+            var stripY = below ? $"calc({y} + {h} - {stripSize})" : paneY;
+            var bodyY = showTabs && !below ? $"calc({paneY} + {stripSize})" : paneY;
+            var bodyHeight = showTabs ? $"calc({paneHeight} - {stripSize})" : paneHeight;
+            stripStyle = Position(x, stripY, w, "auto");
+            body = Position(x, bodyY, w, bodyHeight);
+        }
+
+        var rotation = tabs.Rotation switch
+        {
+            TabLabelRotation.Rotate90 => 90,
+            TabLabelRotation.Rotate180 => 180,
+            TabLabelRotation.Rotate270 => 270,
+            _ => 0
+        };
+        if (rotation != 0)
+        {
+            stripStyle += $"{LocalVars.TabLabelRotation}:{rotation}deg;";
+        }
+
+        Entries.Add(new(key, stripStyle, Group: group, BodyStyle: body,
+            Tabs: tabs, ShowTabs: showTabs));
         foreach (var item in group.Items)
         {
             Entries.Add(new(key, body, Group: group, Item: item, ShowTabs: showTabs));

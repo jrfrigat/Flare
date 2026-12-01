@@ -7,12 +7,18 @@ All notable changes to Flare are documented here. This project adheres to
 
 ### Added
 
+- `FlareDockWorkspace.GroupTabs` configures each group's tab strip through the `DockGroupTabs` record: `Placement` picks the top, bottom, left or right edge, `Variant` applies a `TabsVariant`, and `Rotation` turns the labels with a `TabLabelRotation`. A left or right strip is a vertical column with the pane inset beside it, and the group caption stays above both. A group without an entry uses the top edge, the default variant and no rotation.
 - `FlareDockWorkspace.BottomPanel` presents the second branch of a vertical split as a collapsible bottom panel. `Collapsed` leaves a rail along the bottom edge, `Overlay` floats the branch above the rail without taking the first branch's height, and `Docked` keeps the ordinary split. `DockPanelSide.Bottom` identifies that rail.
 - `FlarePopover.Resizable` lets the user resize a popover from a bottom-right grip. The gesture has a keyboard twin, respects `MinWidth`/`MaxWidth`/`MaxHeight`, stays inside the viewport, and keeps the panel anchored. The default is `false`.
 
 ### Fixed
 
 - A drawer with `LayoutMotion.Surface` keeps its panel inside the drawer's own grid cell, so an app bar above the drawer no longer overlaps the panel's top.
+
+### Breaking changes
+
+- `TabStripPlacement` and `FlareDockWorkspace.TabStripPlacement`/`TabStripPlacementForGroup` are removed. Configure each group through `GroupTabs` and the `DockGroupTabs` record instead; the placement values are the `TabsPlacement` used by `FlareTabs`.
+- `FlareToolPanelGroup.TabStripPlacement` is replaced by `Placement` of type `TabsPlacement`. The top and bottom edges are supported; left and right keep the top strip.
 
 ## [0.64.0] - 2026-12-01
 

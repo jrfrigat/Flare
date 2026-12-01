@@ -48,6 +48,12 @@ leaves a rail on the matching edge, `Overlay` floats the branch over its neighbo
 unpinned, and `Docked` keeps the ordinary split. `SideRailTemplate` draws every rail and
 `OverlayDismissed` reports a dismissed overlay.
 
+`GroupTabs` configures one group's tab strip through the `DockGroupTabs` record: `Placement`
+picks the top, bottom, left or right edge, `Variant` applies a `TabsVariant`, and `Rotation`
+turns the labels with a `TabLabelRotation`. A left or right strip is a vertical column with
+the pane inset beside it; the group caption stays above both. Groups without an entry use the
+top edge, the default variant and no rotation.
+
 Set `AdaptiveTabCompression="true"` to fit tabs to each group. It is off by default.
 As a group narrows, tab labels truncate, then give way to the draggable icons.
 The icon comes from `DockItem.Icon` and defaults to a vertical ellipsis. Each tab keeps

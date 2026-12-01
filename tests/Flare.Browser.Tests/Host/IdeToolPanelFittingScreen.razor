@@ -1,4 +1,5 @@
 @page "/ide-toolpanel-fitting"
+@using Flare.Components
 @using Flare.Components.IDE
 @using Flare.Icons
 
@@ -17,7 +18,7 @@
         </div>
         <div id="bottom-group" style="width:100%;max-width:100%;min-width:0">
             <FlareToolPanelGroup Position="ToolPanelPosition.Bottom"
-                                 TabStripPlacement="TabStripPlacement.Bottom">
+                                 Placement="TabsPlacement.Bottom">
                 <FlareToolPanel Title="Solution Explorer" Key="explorer-bottom" Icon="@FlareIcons.Folder">
                     <p>Bottom explorer body</p>
                 </FlareToolPanel>

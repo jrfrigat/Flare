@@ -1,3 +1,4 @@
+using Flare.Components;
 using Flare.Components.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -26,12 +27,12 @@ public partial class FlareToolPanelGroup : FlareLocalizedComponentBase
     /// instead of their own <see cref="FlareToolPanel.Position"/>.</summary>
     [Parameter] public ToolPanelPosition Position { get; set; } = ToolPanelPosition.Left;
 
-    /// <summary>Which edge carries the tool tab strip. <see cref="Flare.Components.IDE.TabStripPlacement.Top"/>
-    /// keeps the strip in the header above the body, the default and the only placement used before this
-    /// parameter existed. <see cref="Flare.Components.IDE.TabStripPlacement.Bottom"/> renders the strip below
-    /// the body and shows the active tool's title (and its icon, when set) in the header, so a pinned tool
-    /// window keeps its name visible while the tabs sit at the bottom edge.</summary>
-    [Parameter] public TabStripPlacement TabStripPlacement { get; set; } = TabStripPlacement.Top;
+    /// <summary>Which edge carries the tool tab strip. <see cref="TabsPlacement.Top"/> keeps the strip in
+    /// the header above the body. <see cref="TabsPlacement.Bottom"/> renders the strip below the body and
+    /// shows the active tool's title (and its icon, when set) in the header, so a pinned tool window keeps
+    /// its name visible while the tabs sit at the bottom edge. This standalone group renders a horizontal
+    /// strip; Left and Right fall back to Top.</summary>
+    [Parameter] public TabsPlacement Placement { get; set; } = TabsPlacement.Top;
 
     /// <summary>Effective key (<see cref="FlareToolPanel.Key"/>, or the title when that is unset) of the
     /// panel to show. Null or empty keeps the group's own selection. A key that matches no panel keeps
@@ -60,7 +61,7 @@ public partial class FlareToolPanelGroup : FlareLocalizedComponentBase
 
     internal bool IsActive(FlareToolPanel panel) => ReferenceEquals(_active, panel);
 
-    private bool TabsAtBottom => TabStripPlacement == TabStripPlacement.Bottom;
+    private bool TabsAtBottom => Placement == TabsPlacement.Bottom;
 
     private bool TitleInHeader => TabsAtBottom;
 
@@ -84,7 +85,7 @@ public partial class FlareToolPanelGroup : FlareLocalizedComponentBase
     private FlareToolPanel? _active;
     private ElementReference _bar;
     private ElementReference _registeredBar;
-    private TabStripPlacement _placementAtLastRender = TabStripPlacement.Top;
+    private TabsPlacement _placementAtLastRender = TabsPlacement.Top;
     private DotNetObjectReference<FlareToolPanelGroup>? _reference;
     private bool _keyboardRegistered;
     private IJSObjectReference? _fittingModule;
@@ -96,11 +97,11 @@ public partial class FlareToolPanelGroup : FlareLocalizedComponentBase
     protected override void OnParametersSet()
     {
         base.OnParametersSet();
-        if (_placementAtLastRender != TabStripPlacement)
+        if (_placementAtLastRender != Placement)
         {
             // The strip moves to another element when the placement changes, so the module must be
             // bound to the new tablist after the next render.
-            _placementAtLastRender = TabStripPlacement;
+            _placementAtLastRender = Placement;
             _keyboardRegistered = false;
             _registeredBar = default;
         }

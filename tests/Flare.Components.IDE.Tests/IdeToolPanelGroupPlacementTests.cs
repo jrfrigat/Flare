@@ -1,3 +1,4 @@
+using Flare.Components;
 using Flare.Components.IDE;
 using Flare.Icons;
 using Microsoft.AspNetCore.Components;
@@ -5,7 +6,7 @@ using Microsoft.AspNetCore.Components;
 namespace Flare.Components.Tests;
 
 /// <summary>
-/// <see cref="FlareToolPanelGroup.TabStripPlacement"/> puts the one tab strip either in the header
+/// <see cref="FlareToolPanelGroup.Placement"/> puts the one tab strip either in the header
 /// (the default, unchanged) or below the body, where the header carries the active tool's title and
 /// icon. Selection, ARIA and keyboard behavior stay identical in both placements.
 /// </summary>
@@ -32,13 +33,13 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
         }
     };
 
-    private static RenderFragment Group(TabStripPlacement placement, RenderFragment panels,
+    private static RenderFragment Group(TabsPlacement placement, RenderFragment panels,
         RenderFragment? toolbar = null, string? activeKey = null,
         EventCallback<string?> activeKeyChanged = default) => builder =>
     {
         builder.OpenComponent<FlareToolPanelGroup>(0);
         builder.AddAttribute(1, nameof(FlareToolPanelGroup.ChildContent), panels);
-        builder.AddAttribute(2, nameof(FlareToolPanelGroup.TabStripPlacement), placement);
+        builder.AddAttribute(2, nameof(FlareToolPanelGroup.Placement), placement);
         if (toolbar is not null)
             builder.AddAttribute(3, nameof(FlareToolPanelGroup.ToolbarContent), toolbar);
         if (activeKey is not null)
@@ -57,9 +58,9 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
         builder.CloseElement();
     };
 
-    private IRenderedComponent<FlareToolPanelGroup> RenderGroup(TabStripPlacement placement,
+    private IRenderedComponent<FlareToolPanelGroup> RenderGroup(TabsPlacement placement,
         params Panel[] panels) => Render<FlareToolPanelGroup>(p => p
-            .Add(x => x.TabStripPlacement, placement)
+            .Add(x => x.Placement, placement)
             .Add(x => x.ChildContent, Panels(panels)));
 
     private static string[] Selected(IRenderedComponent<FlareToolPanelGroup> cut) =>
@@ -71,7 +72,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     [Fact]
     public void BottomPlacement_PutsTheOneTabStripAfterTheBody()
     {
-        var cut = RenderGroup(TabStripPlacement.Bottom,
+        var cut = RenderGroup(TabsPlacement.Bottom,
             new("Explorer", "Files"), new("Properties", "Details"));
 
         var root = cut.Find($".{Css.Classes.Ide.ToolPanelGroup.Root}");
@@ -91,7 +92,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     [Fact]
     public void TopPlacement_KeepsTheStripInTheHeaderAndRendersNoTitle()
     {
-        var cut = RenderGroup(TabStripPlacement.Top,
+        var cut = RenderGroup(TabsPlacement.Top,
             new("Explorer", "Files"), new("Properties", "Details"));
 
         var root = cut.Find($".{Css.Classes.Ide.ToolPanelGroup.Root}");
@@ -107,7 +108,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     [Fact]
     public async Task BottomPlacement_ShowsTheActiveTitleAndFollowsATabClick()
     {
-        var cut = RenderGroup(TabStripPlacement.Bottom,
+        var cut = RenderGroup(TabsPlacement.Bottom,
             new("Explorer", "Files"), new("Properties", "Details"));
 
         Assert.Equal("Explorer", TitleText(cut));
@@ -124,7 +125,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     public void BottomPlacement_TitleFollowsAControlledKey()
     {
         var cut = Render<FlareToolPanelGroup>(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Bottom)
+            .Add(x => x.Placement, TabsPlacement.Bottom)
             .Add(x => x.ActiveKey, "explorer")
             .Add(x => x.ChildContent,
                 Panels(new("Explorer", "Files", Key: "explorer"),
@@ -133,7 +134,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
         Assert.Equal("Explorer", TitleText(cut));
 
         cut.Render(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Bottom)
+            .Add(x => x.Placement, TabsPlacement.Bottom)
             .Add(x => x.ActiveKey, "properties")
             .Add(x => x.ChildContent,
                 Panels(new("Explorer", "Files", Key: "explorer"),
@@ -147,14 +148,14 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     public async Task BottomPlacement_TitleFallsBackWhenTheActivePanelIsRemoved()
     {
         var cut = Render<FlareToolPanelGroup>(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Bottom)
+            .Add(x => x.Placement, TabsPlacement.Bottom)
             .Add(x => x.ChildContent,
                 Panels(new("Explorer", "Files"), new("Properties", "Details"))));
         await cut.FindAll("[role=tab]")[1].ClickAsync(new());
         Assert.Equal("Properties", TitleText(cut));
 
         cut.Render(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Bottom)
+            .Add(x => x.Placement, TabsPlacement.Bottom)
             .Add(x => x.ChildContent, Panels(new Panel("Explorer", "Files"))));
 
         Assert.Equal("Explorer", TitleText(cut));
@@ -165,13 +166,13 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     public void BottomPlacement_TitleFollowsAChangedTitle()
     {
         var cut = Render<FlareToolPanelGroup>(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Bottom)
+            .Add(x => x.Placement, TabsPlacement.Bottom)
             .Add(x => x.ChildContent, Panels(new Panel("Explorer", "Files"))));
 
         Assert.Equal("Explorer", TitleText(cut));
 
         cut.Render(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Bottom)
+            .Add(x => x.Placement, TabsPlacement.Bottom)
             .Add(x => x.ChildContent, Panels(new Panel("Solution Explorer", "Files"))));
 
         Assert.Equal("Solution Explorer", TitleText(cut));
@@ -181,7 +182,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     [Fact]
     public void BottomPlacement_ShowsTheActiveToolIcon()
     {
-        var cut = RenderGroup(TabStripPlacement.Bottom,
+        var cut = RenderGroup(TabsPlacement.Bottom,
             new Panel("Explorer", "Files", Icon: FlareIcons.Folder));
 
         Assert.Single(cut.Find($".{Css.Classes.Ide.ToolPanelGroup.Title}")
@@ -191,7 +192,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     [Fact]
     public void BottomPlacement_RendersNoIconWhenTheToolHasNone()
     {
-        var cut = RenderGroup(TabStripPlacement.Bottom, new Panel("Explorer", "Files"));
+        var cut = RenderGroup(TabsPlacement.Bottom, new Panel("Explorer", "Files"));
 
         Assert.Empty(cut.Find($".{Css.Classes.Ide.ToolPanelGroup.Title}")
             .QuerySelectorAll("svg"));
@@ -200,7 +201,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     [Fact]
     public void BottomPlacement_KeepsActionsInTheHeader()
     {
-        var cut = Render(Group(TabStripPlacement.Bottom,
+        var cut = Render(Group(TabsPlacement.Bottom,
             Panels(new Panel("Explorer", "Files")), toolbar: Actions()));
 
         var header = cut.Find($".{Css.Classes.Ide.ToolPanelGroup.Header}");
@@ -214,7 +215,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     [Fact]
     public async Task BottomPlacement_KeyboardNavigationSelectsAndMovesTheTitle()
     {
-        var cut = RenderGroup(TabStripPlacement.Bottom,
+        var cut = RenderGroup(TabsPlacement.Bottom,
             new("One", "", Key: "one"), new("Two", "", Key: "two"), new("Three", "", Key: "three"));
 
         await cut.InvokeAsync(() => cut.Instance.OnTabNavigation("ArrowRight", rtl: false));
@@ -231,7 +232,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     [Fact]
     public async Task BottomPlacement_KeepsTheTabAndPanelAriaRelationship()
     {
-        var cut = RenderGroup(TabStripPlacement.Bottom,
+        var cut = RenderGroup(TabsPlacement.Bottom,
             new("Explorer", "Files"), new("Properties", "Details"));
 
         var tabs = cut.FindAll("[role=tab]");
@@ -250,13 +251,13 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
     public async Task PlacementSwitch_KeepsOneTablistAndTheSelection()
     {
         var cut = Render<FlareToolPanelGroup>(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Top)
+            .Add(x => x.Placement, TabsPlacement.Top)
             .Add(x => x.ChildContent,
                 Panels(new("Explorer", "Files"), new("Properties", "Details"))));
         await cut.FindAll("[role=tab]")[1].ClickAsync(new());
 
         cut.Render(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Bottom)
+            .Add(x => x.Placement, TabsPlacement.Bottom)
             .Add(x => x.ChildContent,
                 Panels(new("Explorer", "Files"), new("Properties", "Details"))));
 
@@ -271,7 +272,7 @@ public class IdeToolPanelGroupPlacementTests : FlareTestContext
         string? reportedKey = null;
         string? reportedTitle = null;
         var cut = Render<FlareToolPanelGroup>(p => p
-            .Add(x => x.TabStripPlacement, TabStripPlacement.Bottom)
+            .Add(x => x.Placement, TabsPlacement.Bottom)
             .Add(x => x.ActiveKey, "explorer")
             .Add(x => x.ActiveKeyChanged, key => reportedKey = key)
             .Add(x => x.OnActiveChanged, title => reportedTitle = title)

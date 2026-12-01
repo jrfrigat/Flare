@@ -1,5 +1,6 @@
 @namespace Flare.Components.IDE
 @inherits FlareLocalizedComponentBase
+@using Flare.Components
 
 <FlareDragContext TPayload="string" OnDrop="HandleDropAsync" OnDragStart="BeginDrag"
                   OnDragEnd="EndDrag" CanDrop="AllowsDrop" KeyboardReorder="false">
@@ -59,15 +60,20 @@
                 }
                 else if (entry.Group is { } group)
                 {
-                    var adaptiveTabs = AdaptiveTabCompressionForGroup?.Invoke(group) ?? AdaptiveTabCompression;
+                    var tabs = entry.Tabs ?? new DockGroupTabs();
+                    var vertical = tabs.Placement is TabsPlacement.Left or TabsPlacement.Right;
+                    var adaptiveTabs = !vertical &&
+                        (AdaptiveTabCompressionForGroup?.Invoke(group) ?? AdaptiveTabCompression);
                     var labelTemplate = TabLabelTemplate;
                     var legacyTemplate = labelTemplate is null ? TabTemplate : null;
                     <header @key="entry.Id" id="@HeaderId(group.Key)" data-flare-dock-header="@entry.Id"
-                            class="@DockCss.Header @Css.Classes.Tabs.Root @Css.Classes.Tabs.BarOnly @(entry.TabsBelow ? Css.Classes.Tabs.Bottom : null) @OverlayClass(entry)"
-                            data-flare-dock-tab-placement="@(entry.TabsBelow ? "bottom" : "top")"
+                            class="@DockCss.Header @Css.Classes.Tabs.Root @Css.Classes.Tabs.BarOnly @(vertical ? Css.Classes.Tabs.Vertical : null) @(tabs.Placement == TabsPlacement.Bottom ? Css.Classes.Tabs.Bottom : null) @(tabs.Placement == TabsPlacement.Right ? Css.Classes.Tabs.Right : null) @TabsVariantClass(tabs.Variant) @(IsRotated(tabs.Rotation) ? Css.Classes.Tabs.Rotated : null) @OverlayClass(entry)"
+                            data-flare-dock-tab-placement="@TabsPlacementName(tabs.Placement)"
+                            data-flare-dock-label-rotation="@LabelRotationName(tabs.Rotation)"
                             data-flare-dock-fit-enabled="@(adaptiveTabs ? "" : null)"
                             style="@entry.Style" hidden="@(entry.Collapsed || !entry.ShowTabs)" tabindex="-1">
-                        <FlareScroller Class="@Css.Classes.Tabs.BarWrap" HeaderEnd="@HeaderActions(group)">
+                        <FlareScroller Class="@Css.Classes.Tabs.BarWrap" Vertical="@vertical"
+                                       HeaderEnd="@HeaderActions(group)">
                         <ChildContent>
                         <FlareDropZone Target="@ZoneId(group.Key, "row")" Placement="DropPlacement.Between"
                                        Class="@DockCss.TabZone">

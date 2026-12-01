@@ -20,8 +20,8 @@ public partial class FlareToolPanel : FlareLocalizedComponentBase
 
     /// <summary>Icon that represents the tool. Inside a <see cref="FlareToolPanelGroup"/> it is shown in the
     /// tool's tab, and it is the only visible content of that tab once the tab is too narrow for text;
-    /// with <see cref="FlareToolPanelGroup.TabStripPlacement"/> set to
-    /// <see cref="Flare.Components.IDE.TabStripPlacement.Bottom"/> it is also shown beside the active tool's
+    /// with <see cref="FlareToolPanelGroup.Placement"/> set to
+    /// <see cref="TabsPlacement.Bottom"/> it is also shown beside the active tool's
     /// title in the header. Null renders no icon.</summary>
     [Parameter] public FlareIcon? Icon { get; set; }
 

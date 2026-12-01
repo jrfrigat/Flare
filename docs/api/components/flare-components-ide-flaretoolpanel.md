@@ -13,7 +13,7 @@ A collapsible tool panel. Wraps content with a header bar containing title, opti
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | Content rendered inside the panel body. |
 | `Collapsed` | `bool` | `false` | Parameter |  | Whether the panel is currently collapsed. Ignored while the panel is one tab of a FlareToolPanelGroup. |
 | `CollapsedChanged` | `EventCallback<bool>` | `` | Callback |  | Callback when the collapsed state changes. |
-| `Icon` | `FlareIcon?` | `` | Parameter |  | Icon that represents the tool. Inside a FlareToolPanelGroup it is shown in the tool's tab, and it is the only visible content of that tab once the tab is too narrow for text; with TabStripPlacement set to Bottom it is also shown beside the active tool's title in the header. Null renders no icon. |
+| `Icon` | `FlareIcon?` | `` | Parameter |  | Icon that represents the tool. Inside a FlareToolPanelGroup it is shown in the tool's tab, and it is the only visible content of that tab once the tab is too narrow for text; with Placement set to Bottom it is also shown beside the active tool's title in the header. Null renders no icon. |
 | `Key` | `string?` | `` | Parameter |  | Stable key that ActiveKey uses to select this panel. When unset the panel is addressed by Title, which is enough for a fixed, untranslated title; set an explicit key when titles are localized, repeat or change at run time. |
 | `Position` | `ToolPanelPosition` | `ToolPanelPosition.Left` | Parameter |  | Position of the panel in the IDE chrome. |
 | `ShowToolbar` | `bool` | `false` | Parameter |  | Whether to show the toolbar area. |

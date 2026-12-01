@@ -100,10 +100,14 @@ function syncHeaders(canvas, state) {
     for (const header of canvas.querySelectorAll('[data-flare-dock-header]')) {
         const id = header.dataset.flareDockHeader;
         if (!id || !header.isConnected) continue;
-        const height = header.getBoundingClientRect().height;
-        if (height <= 0) continue;
+        // A vertical strip's thickness is its width; a horizontal strip's is its height.
+        const placement = header.dataset.flareDockTabPlacement;
+        const vertical = placement === 'left' || placement === 'right';
+        const bounds = header.getBoundingClientRect();
+        const size = vertical ? bounds.width : bounds.height;
+        if (size <= 0) continue;
         const property = '--flare-dock-' + id + '-header';
-        const value = Math.round(height * 100) / 100 + 'px';
+        const value = Math.round(size * 100) / 100 + 'px';
         if (canvas.style.getPropertyValue(property) !== value)
             canvas.style.setProperty(property, value);
     }

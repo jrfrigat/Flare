@@ -1,4 +1,5 @@
 using System.Globalization;
+using Flare.Components;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
@@ -146,8 +147,7 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
     private void Rebuild()
     {
         _geometry = DockGeometry.Build(_accepted, Id, _width, _height, _gutter, _groupMin,
-            TabStripPlacementForGroup ?? DefaultTabStripPlacement, StartPanel, EndPanel, BottomPanel,
-            GroupCaptionTemplate, ShowTabStripForGroup);
+            GroupTabs, StartPanel, EndPanel, BottomPanel, GroupCaptionTemplate, ShowTabStripForGroup);
         _targets.Clear();
         foreach (var group in _index.Groups.Values)
         {
@@ -157,6 +157,37 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
                 _targets.Add(ZoneId(group.Key, zone), (group.Key, zone));
         }
     }
+
+    private string? TabsVariantClass(TabsVariant variant) => variant switch
+    {
+        TabsVariant.Underline => Css.Classes.Tabs.Underline,
+        TabsVariant.Primary => Css.Classes.Tabs.Primary,
+        TabsVariant.Secondary => Css.Classes.Tabs.Secondary,
+        TabsVariant.Text => Css.Classes.Tabs.Text,
+        TabsVariant.Tonal => Css.Classes.Tabs.Tonal,
+        TabsVariant.Filled => Css.Classes.Tabs.Filled,
+        TabsVariant.Outlined => Css.Classes.Tabs.Outlined,
+        _ => null
+    };
+
+    private static bool IsRotated(TabLabelRotation rotation) =>
+        rotation is TabLabelRotation.Rotate90 or TabLabelRotation.Rotate270;
+
+    private static string TabsPlacementName(TabsPlacement placement) => placement switch
+    {
+        TabsPlacement.Bottom => "bottom",
+        TabsPlacement.Left => "left",
+        TabsPlacement.Right => "right",
+        _ => "top"
+    };
+
+    private static string LabelRotationName(TabLabelRotation rotation) => rotation switch
+    {
+        TabLabelRotation.Rotate90 => "90",
+        TabLabelRotation.Rotate180 => "180",
+        TabLabelRotation.Rotate270 => "270",
+        _ => "0"
+    };
 
     private string Id(string key)
     {

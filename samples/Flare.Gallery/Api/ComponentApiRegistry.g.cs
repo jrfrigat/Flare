@@ -2930,6 +2930,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"GroupActionsTemplate", @"RenderFragment<DockGroup>?", null, @"Supplies host actions at the end of a group's tab strip.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"GroupCaptionTemplate", @"Func<DockGroup, RenderFragment?>?", null, @"Supplies content above a group's pane, independent of its tab strip. Return null for groups without a caption.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"GroupLabel", @"Func<DockGroup, string>?", null, @"Provides a localized accessible label for a group.", null, false, false, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"GroupTabs", @"Func<DockGroup, DockGroupTabs>?", null, @"Supplies the tab strip presentation of each group: the edge it sits on, the visual variant and the label rotation. Every group configures its own; a group without an entry uses the top edge, the default variant and no rotation.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"Items", @"IReadOnlyList<DockItem>", null, @"Presentation entries for the keys placed in the workspace.", null, false, false, true, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"Layout", @"DockNode", null, @"The accepted topology, supplied by the application each time it changes.", null, false, false, true, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"OnChangeRequested", @"EventCallback<DockLayoutChange>", null, @"Receives a proposed transition. Apply Proposed to Layout to accept it. After asynchronous approval, check that Previous is still current before applying the proposal.", null, false, true, false, @"FlareDockWorkspace"),
@@ -2941,8 +2942,6 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"TabActionsTemplate", @"RenderFragment<DockItem>?", null, @"Optionally renders actions for a tab beside the tab button, outside it. A host command belongs here so it can be a real button; the strip starts a drag only from the grip, so an action never begins one.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabLabelTemplate", @"RenderFragment<DockItem>?", null, @"Replaces the content after the draggable icon, including the title and badge. The leading icon comes from Icon, or defaults to a vertical ellipsis. When both templates are supplied, this template takes precedence over TabTemplate.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabMarkerTemplate", @"RenderFragment<DockItem>?", null, @"Optionally renders non-interactive markers inside a tab after its content - a pin, a dirty dot, a preview state. The fragment is drawn inside the tab button, so it may contain only phrasing content; put controls in TabActionsTemplate instead.", null, false, false, false, @"FlareDockWorkspace"),
-                new ApiParameterInfo(@"TabStripPlacement", @"TabStripPlacement", @"TabStripPlacement.Top", @"The edge used by tab strips that have no group-specific placement.", null, false, false, false, @"FlareDockWorkspace"),
-                new ApiParameterInfo(@"TabStripPlacementForGroup", @"Func<DockGroup, TabStripPlacement>?", null, @"Selects the tab strip edge for each group.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabTemplate", @"RenderFragment<DockItem>?", null, @"Replaces the full non-interactive tab content and leaves a separate drag grip. Use TabLabelTemplate to keep the draggable item icon outside custom content.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"UseTabContextMenu", @"bool", @"false", @"Moves the tab actions from the end of each strip to a menu on the invoked tab. Right-click, the context-menu key, or Shift+F10 opens that menu.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
@@ -8555,7 +8554,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"Content rendered inside the panel body.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"Collapsed", @"bool", @"false", @"Whether the panel is currently collapsed. Ignored while the panel is one tab of a FlareToolPanelGroup.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"CollapsedChanged", @"EventCallback<bool>", null, @"Callback when the collapsed state changes.", null, false, true, false, @"FlareToolPanel"),
-                new ApiParameterInfo(@"Icon", @"FlareIcon?", null, @"Icon that represents the tool. Inside a FlareToolPanelGroup it is shown in the tool's tab, and it is the only visible content of that tab once the tab is too narrow for text; with TabStripPlacement set to Bottom it is also shown beside the active tool's title in the header. Null renders no icon.", null, false, false, false, @"FlareToolPanel"),
+                new ApiParameterInfo(@"Icon", @"FlareIcon?", null, @"Icon that represents the tool. Inside a FlareToolPanelGroup it is shown in the tool's tab, and it is the only visible content of that tab once the tab is too narrow for text; with Placement set to Bottom it is also shown beside the active tool's title in the header. Null renders no icon.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"Key", @"string?", null, @"Stable key that ActiveKey uses to select this panel. When unset the panel is addressed by Title, which is enough for a fixed, untranslated title; set an explicit key when titles are localized, repeat or change at run time.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"Position", @"ToolPanelPosition", @"ToolPanelPosition.Left", @"Position of the panel in the IDE chrome.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"ShowToolbar", @"bool", @"false", @"Whether to show the toolbar area.", null, false, false, false, @"FlareToolPanel"),
@@ -8588,8 +8587,8 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"ActiveKeyChanged", @"EventCallback<string?>", null, @"Reports the effective key of the panel the user activated. Bind it to ActiveKey to accept the choice; in controlled mode the group moves only after the parent sets the new key.", null, false, true, false, @"FlareToolPanelGroup"),
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"Tool panels shown as tabs. Every child is a FlareToolPanel; its content stays mounted while another tab is active.", null, false, false, false, @"FlareToolPanelGroup"),
                 new ApiParameterInfo(@"OnActiveChanged", @"EventCallback<string?>", null, @"Reports the title of the panel the user activated, for a status line or command state. Not raised for parameter-driven changes or when the removal of a panel falls back to a neighbour.", null, false, true, false, @"FlareToolPanelGroup"),
+                new ApiParameterInfo(@"Placement", @"TabsPlacement", @"TabsPlacement.Top", @"Which edge carries the tool tab strip. Top keeps the strip in the header above the body. Bottom renders the strip below the body and shows the active tool's title (and its icon, when set) in the header, so a pinned tool window keeps its name visible while the tabs sit at the bottom edge. This standalone group renders a horizontal strip; Left and Right fall back to Top.", null, false, false, false, @"FlareToolPanelGroup"),
                 new ApiParameterInfo(@"Position", @"ToolPanelPosition", @"ToolPanelPosition.Left", @"Placement of the group in the application's chrome. The hosted panels use this position instead of their own Position.", null, false, false, false, @"FlareToolPanelGroup"),
-                new ApiParameterInfo(@"TabStripPlacement", @"TabStripPlacement", @"TabStripPlacement.Top", @"Which edge carries the tool tab strip. Top keeps the strip in the header above the body, the default and the only placement used before this parameter existed. Bottom renders the strip below the body and shows the active tool's title (and its icon, when set) in the header, so a pinned tool window keeps its name visible while the tabs sit at the bottom edge.", null, false, false, false, @"FlareToolPanelGroup"),
                 new ApiParameterInfo(@"ToolbarContent", @"RenderFragment?", null, @"Host actions shown in the group header after the tab strip - for example pin, close or other application commands.", null, false, false, false, @"FlareToolPanelGroup"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -11434,23 +11433,6 @@ public static class ComponentApiRegistry
                 @"FlareTabs",
             });
 
-        e[@"TabStripPlacement"] = new ApiEnumInfo(
-            @"TabStripPlacement",
-            @"Flare.Components.IDE.TabStripPlacement",
-            @"Flare.Components.IDE",
-            @"Which edge of a FlareToolPanelGroup carries its tool tab strip.",
-            null,
-            new ApiEnumMember[]
-            {
-                new ApiEnumMember(@"Top", @"0", @"The tab strip sits in the group header, above the panel body. Default."),
-                new ApiEnumMember(@"Bottom", @"1", @"The tab strip sits below the panel body; the header keeps the active tool's title and icon, the host actions and the region collapse button."),
-            },
-            new string[]
-            {
-                @"FlareDockWorkspace",
-                @"FlareToolPanelGroup",
-            });
-
         e[@"TabsPlacement"] = new ApiEnumInfo(
             @"TabsPlacement",
             @"Flare.Components.TabsPlacement",
@@ -11467,6 +11449,7 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareTabs",
+                @"FlareToolPanelGroup",
             });
 
         e[@"TabsVariant"] = new ApiEnumInfo(

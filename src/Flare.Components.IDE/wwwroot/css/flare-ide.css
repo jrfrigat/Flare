@@ -887,6 +887,48 @@ button.flare-editor-breadcrumb-bar__segment-button {
     inset-block-end: 100%;
 }
 
+/* A dock group's vertical tab strip uses the measured header size as its width. The shared
+   vertical tab bar reserves room for a wide standalone bar, so relax that and let the dock strip
+   fill its column. The actions sit at the end of the strip. */
+.flare-dock__header[data-flare-dock-tab-placement="left"],
+.flare-dock__header[data-flare-dock-tab-placement="right"] {
+    flex-direction: row;
+}
+
+.flare-dock__header[data-flare-dock-tab-placement="left"] .flare-tabs__bar,
+.flare-dock__header[data-flare-dock-tab-placement="right"] .flare-tabs__bar {
+    flex: 1 1 auto;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-width: 0;
+}
+
+.flare-dock__header[data-flare-dock-tab-placement="left"] .flare-tabs__bar-wrap,
+.flare-dock__header[data-flare-dock-tab-placement="right"] .flare-tabs__bar-wrap {
+    block-size: 100%;
+    min-block-size: 0;
+}
+
+/* A rotated label is laid out vertically so it stays inside the narrow strip. */
+.flare-dock__header[data-flare-dock-tab-placement="left"] .flare-tabs--rotated .flare-tabs__label,
+.flare-dock__header[data-flare-dock-tab-placement="right"] .flare-tabs--rotated .flare-tabs__label {
+    transform: none;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+}
+
+.flare-dock__header[data-flare-dock-tab-placement="left"][data-flare-dock-label-rotation="270"] .flare-tabs--rotated .flare-tabs__label,
+.flare-dock__header[data-flare-dock-tab-placement="right"][data-flare-dock-label-rotation="270"] .flare-tabs--rotated .flare-tabs__label {
+    writing-mode: vertical-lr;
+}
+
+/* The per-tab close control does not fit the narrow strip; the group actions and the context menu
+   still close the tab. */
+.flare-dock__header[data-flare-dock-tab-placement="left"] .flare-dock__tab-actions,
+.flare-dock__header[data-flare-dock-tab-placement="right"] .flare-dock__tab-actions {
+    display: none;
+}
+
 .flare-dock__canvas > [hidden] { display: none; }
 
 .flare-dock__rail,

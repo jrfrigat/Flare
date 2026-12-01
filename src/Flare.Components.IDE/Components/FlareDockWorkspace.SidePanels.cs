@@ -5,11 +5,10 @@ namespace Flare.Components.IDE;
 
 public partial class FlareDockWorkspace
 {
-    /// <summary>The edge used by tab strips that have no group-specific placement.</summary>
-    [Parameter] public TabStripPlacement TabStripPlacement { get; set; } = TabStripPlacement.Top;
-
-    /// <summary>Selects the tab strip edge for each group.</summary>
-    [Parameter] public Func<DockGroup, TabStripPlacement>? TabStripPlacementForGroup { get; set; }
+    /// <summary>Supplies the tab strip presentation of each group: the edge it sits on, the visual variant
+    /// and the label rotation. Every group configures its own; a group without an entry uses the top edge,
+    /// the default variant and no rotation.</summary>
+    [Parameter] public Func<DockGroup, DockGroupTabs>? GroupTabs { get; set; }
 
     /// <summary>Supplies content above a group's pane, independent of its tab strip. Return null for groups without a caption.</summary>
     [Parameter] public Func<DockGroup, RenderFragment?>? GroupCaptionTemplate { get; set; }
@@ -35,8 +34,6 @@ public partial class FlareDockWorkspace
 
     /// <summary>Requests dismissal when the user presses Escape or clicks outside an overlaid branch.</summary>
     [Parameter] public EventCallback<DockPanelSide> OverlayDismissed { get; set; }
-
-    private TabStripPlacement DefaultTabStripPlacement(DockGroup group) => TabStripPlacement;
 
     private static string? OverlayClass(DockGeometry.Entry entry) => entry.Overlay ? DockCss.Overlay : null;
 
