@@ -91,7 +91,7 @@
                                                 aria-haspopup="@(UseTabContextMenu ? "menu" : null)"
                                                 @oncontextmenu="TabContextMenuHandler(tabKey)"
                                                 @oncontextmenu:preventDefault="@UseTabContextMenu"
-                                                data-flare-dock-has-icon="@(adaptiveTabs && (legacyTemplate is null || tab.Icon is not null) ? "" : null)"
+                                                data-flare-tab-icon="@(adaptiveTabs && (legacyTemplate is null || tab.Icon is not null) ? "" : null)"
                                                 tabindex="@TabIndex(group, tabKey)" @onclick="() => ActivateAsync(group, tabKey)"
                                                 @onkeydown="args => TabKeyAsync(args, group, tabKey)">
                                             @if (legacyTemplate is not null)

@@ -4,7 +4,15 @@ function observeTabFit(canvas) {
     const headers = new Map();
     const pending = new Set();
     const enabled = 'data-flare-dock-fit-enabled';
+    // The shared tab compact contract: the attribute sits on the tab itself, exactly as the base
+    // fit measurer writes it for FlareTabs. The dock CSS decides what a compact tab shows.
+    const compactAttribute = 'data-flare-tab-compact';
     let frame = 0;
+
+    const setCompact = (bar, compact) => {
+        for (const tab of bar.querySelectorAll('[role="tab"]'))
+            tab.toggleAttribute(compactAttribute, compact);
+    };
 
     function update() {
         frame = 0;
@@ -12,7 +20,7 @@ function observeTabFit(canvas) {
         for (const strip of pending) {
             const bar = strip.querySelector('[data-flare-dock-tabs]');
             if (!strip.isConnected || !bar) continue;
-            bar.removeAttribute('data-flare-dock-compact');
+            setCompact(bar, false);
             rows.push({ strip, bar });
         }
         pending.clear();
@@ -24,7 +32,7 @@ function observeTabFit(canvas) {
             row.compact = row.bar.scrollWidth > row.limit;
         }
         for (const { bar, compact } of rows)
-            bar.toggleAttribute('data-flare-dock-compact', compact);
+            setCompact(bar, compact);
         for (const row of rows)
             row.fits = !row.compact || row.bar.scrollWidth <= row.limit;
         for (const { strip, fits } of rows)
@@ -46,7 +54,8 @@ function observeTabFit(canvas) {
     function clearFit(strip) {
         pending.delete(strip);
         strip.removeAttribute('data-flare-dock-fits');
-        strip.querySelector('[data-flare-dock-tabs]')?.removeAttribute('data-flare-dock-compact');
+        const bar = strip.querySelector('[data-flare-dock-tabs]');
+        if (bar) setCompact(bar, false);
     }
 
     function sync() {

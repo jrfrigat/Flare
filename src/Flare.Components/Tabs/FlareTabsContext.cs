@@ -13,4 +13,5 @@ internal sealed record FlareTabsContext(
     Action<FlareTab> Register,
     Action<FlareTab> Unregister,
     bool Lazy = false,
-    Action? HeaderChanged = null);
+    Action? HeaderChanged = null,
+    bool BarOnly = false);

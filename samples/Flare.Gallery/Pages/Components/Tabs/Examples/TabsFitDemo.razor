@@ -1,0 +1,35 @@
+@* Fit shares the bar width between the tabs instead of scrolling. Labels ellipsize, and a tab with
+   an icon shows the icon alone once its share is too narrow for text; the accessible name stays.
+   Resize the window or the card to see the compact state follow. *@
+<FlareCard Variant="CardVariant.Outlined" MaxWidth="24rem" Padding="FlareSpacing.None">
+    <FlareTabs Overflow="TabsOverflow.Fit">
+        @foreach (var t in _tabs)
+        {
+            <FlareTab Label="@t.Label" LeadingIcon="@Icon(t.Icon)">
+                <ChildContent>
+                    <FlareText Typo="TypographyScale.BodyMedium">@t.Label</FlareText>
+                </ChildContent>
+            </FlareTab>
+        }
+    </FlareTabs>
+</FlareCard>
+
+@code {
+    // The iconless tools keep their (ellipsized) label when the icon tools drop to the icon alone,
+    // which is exactly the contract of the Fit mode.
+    private readonly (string Label, FlareIcon? Icon)[] _tabs =
+    [
+        ("Solution Explorer", FlareIcons.Folder),
+        ("Properties", FlareIcons.Tune),
+        ("Source Control", FlareIcons.Code),
+        ("Extensions", FlareIcons.Settings),
+        ("Testing", null),
+        ("Documentation", null),
+    ];
+
+    private static RenderFragment? Icon(FlareIcon? icon)
+    {
+        if (icon is null) return null;
+        return @<FlareIconView Value="@icon" />;
+    }
+}

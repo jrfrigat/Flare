@@ -2079,7 +2079,6 @@ public static class ComponentApiRegistry
                 @"FlareToggleButton",
                 @"FlareToggleGroup",
                 @"FlareToolPanel",
-                @"FlareToolPanelGroup",
                 @"FlareToolbar",
                 @"FlareTooltip",
                 @"FlareTransfer",
@@ -7780,20 +7779,23 @@ public static class ComponentApiRegistry
             @"FlareTabs",
             @"Flare.Components.FlareTabs",
             @"Flare.Components",
-            null,
+            @"CSS modifiers derived from the presentation parameters of the tab set.",
             null,
             new ApiParameterInfo[]
             {
                 new ApiParameterInfo(@"ActiveIndex", @"int", @"0", @"Zero-based index of the active tab. Supports two-way binding (@bind-ActiveIndex).", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"ActiveIndexChanged", @"EventCallback<int>", null, @"Fired with the new active-tab index whenever the selection changes.", null, false, true, false, @"FlareTabs"),
+                new ApiParameterInfo(@"ActiveKey", @"string?", null, @"Stable key (see Key) of the tab to activate, for a selection that survives reordering and tab insertion. Supports two-way binding (@bind-ActiveKey); when the parent changes it, that tab is selected even if ActiveIndex did not move. A key that matches no tab keeps the current selection. When both bindings are present, the parameter the parent changed last wins; the component reports both on every selection it makes itself.", null, false, false, false, @"FlareTabs"),
+                new ApiParameterInfo(@"ActiveKeyChanged", @"EventCallback<string?>", null, @"Fired with the active tab's key when the selection changes.", null, false, true, false, @"FlareTabs"),
+                new ApiParameterInfo(@"BarOnly", @"bool", @"false", @"Renders the tab bar only, without the panel container: FlareTab children act as tab descriptors (label, icon, badge, tooltip, key, closeable) and the host renders the selected content itself, following ActiveIndexChanged or ActiveKeyChanged. No tabpanel is emitted, so the tabs carry no aria-controls in this mode. Default false renders every tab's panel as usual.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"FlareTab panels rendered inside the tab container.", null, false, false, false, @"FlareTabs"),
-                new ApiParameterInfo(@"Collapsible", @"bool", @"false", @"When true, the tab bar never scrolls: tabs that do not fit fold into a trailing three-dot overflow menu instead of showing scroll arrows, and the visible window keeps the active tab on screen. Default false keeps the scrolling bar.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"HeaderEnd", @"RenderFragment?", null, @"Custom content rendered at the end (right/bottom) of the tab header, after the tabs - e.g. action buttons. The tab bar grows to push this to the far edge.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"HeaderStart", @"RenderFragment?", null, @"Custom content rendered at the start (left/top) of the tab header, before the tabs - e.g. a title or action buttons.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"LabelRotation", @"TabLabelRotation", @"TabLabelRotation.None", @"Rotation applied to each tab label (0/90/180/270 degrees). Default none.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"Lazy", @"bool", @"false", @"When true, only the active tab's panel content is rendered: switching tabs unmounts the previous panel and mounts the new one. Keeps heavy tab content (large forms, token editors, data grids) out of the DOM and the component tree until its tab is opened. Default false renders every panel up front (inactive ones hidden with CSS), which preserves transient panel state across switches at the cost of building all panels at once.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"OnPreviewInteraction", @"EventCallback<TabInteractionEventArgs>", null, @"Invoked before a tab is activated or closed. Set Cancel in the handler to veto the interaction (e.g. block switching away from a tab with unsaved changes). Async handlers are awaited before the interaction proceeds.", null, false, true, false, @"FlareTabs"),
                 new ApiParameterInfo(@"OnTabClose", @"EventCallback<string>", null, @"Callback fired with the label of a closed tab.", null, false, true, false, @"FlareTabs"),
+                new ApiParameterInfo(@"Overflow", @"TabsOverflow", @"TabsOverflow.Scroll", @"How the bar handles tabs that do not fit its width. Default Scroll keeps the scrolling bar with its arrows; Fold folds them into a trailing overflow menu; Fit shares the width and compacts narrow tabs.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"OverflowLabel", @"string?", null, @"Accessible label of the overflow button. Null uses the built-in localized label.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"Placement", @"TabsPlacement", @"TabsPlacement.Top", @"Side the tab bar is placed on (Top/Bottom/Left/Right). Left/Right render a vertical bar. Default Top.", null, false, false, false, @"FlareTabs"),
                 new ApiParameterInfo(@"Reorderable", @"bool", @"false", @"Enables dragging a tab to a new position and pressing Alt+ArrowLeft/Right while it is focused. The active tab stays selected and keyboard focus follows the moved tab.", null, false, false, false, @"FlareTabs"),
@@ -8547,15 +8549,13 @@ public static class ComponentApiRegistry
             @"FlareToolPanel",
             @"Flare.Components.IDE.FlareToolPanel",
             @"Flare.Components.IDE",
-            @"A collapsible tool panel. Wraps content with a header bar containing title, optional toolbar and a collapse button. Composed from base Flare components - no custom tokens. Standalone, or as a tab inside FlareToolPanelGroup.",
+            @"A collapsible tool panel. Wraps content with a header bar containing a title, an optional toolbar and a collapse button. Composed from base Flare components - no custom tokens. Standalone; a host that needs several tools as tabs composes FlareTabs with one FlareTab per tool and places this panel (or any other content) inside each tab.",
             null,
             new ApiParameterInfo[]
             {
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"Content rendered inside the panel body.", null, false, false, false, @"FlareToolPanel"),
-                new ApiParameterInfo(@"Collapsed", @"bool", @"false", @"Whether the panel is currently collapsed. Ignored while the panel is one tab of a FlareToolPanelGroup.", null, false, false, false, @"FlareToolPanel"),
+                new ApiParameterInfo(@"Collapsed", @"bool", @"false", @"Whether the panel is currently collapsed.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"CollapsedChanged", @"EventCallback<bool>", null, @"Callback when the collapsed state changes.", null, false, true, false, @"FlareToolPanel"),
-                new ApiParameterInfo(@"Icon", @"FlareIcon?", null, @"Icon that represents the tool. Inside a FlareToolPanelGroup it is shown in the tool's tab, and it is the only visible content of that tab once the tab is too narrow for text; with Placement set to Bottom it is also shown beside the active tool's title in the header. Null renders no icon.", null, false, false, false, @"FlareToolPanel"),
-                new ApiParameterInfo(@"Key", @"string?", null, @"Stable key that ActiveKey uses to select this panel. When unset the panel is addressed by Title, which is enough for a fixed, untranslated title; set an explicit key when titles are localized, repeat or change at run time.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"Position", @"ToolPanelPosition", @"ToolPanelPosition.Left", @"Position of the panel in the IDE chrome.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"ShowToolbar", @"bool", @"false", @"Whether to show the toolbar area.", null, false, false, false, @"FlareToolPanel"),
                 new ApiParameterInfo(@"Title", @"string?", null, @"Panel title displayed in the header.", null, false, false, false, @"FlareToolPanel"),
@@ -8565,44 +8565,6 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
             },
             System.Array.Empty<ApiMethodInfo>(),
-            new string[]
-            {
-                @"FlareLocalizedComponentBase",
-                @"FlareComponentBase",
-                @"ComponentBase",
-                @"object",
-            },
-            System.Array.Empty<string>()
-            );
-
-        c[@"FlareToolPanelGroup"] = new ApiComponentInfo(
-            @"FlareToolPanelGroup",
-            @"Flare.Components.IDE.FlareToolPanelGroup",
-            @"Flare.Components.IDE",
-            @"Presents several FlareToolPanel children as one tabbed tool area: a tab strip, a single visible panel and the panel bodies kept mounted while hidden. The strip never scrolls horizontally: tabs share one row and their labels ellipsize as the group narrows; a tab whose tool has an icon and which becomes too narrow for text keeps the icon alone while the accessible name stays on the tab. The group is standalone; host placement, docking and collapse are the application's composition.",
-            null,
-            new ApiParameterInfo[]
-            {
-                new ApiParameterInfo(@"ActiveKey", @"string?", null, @"Effective key (Key, or the title when that is unset) of the panel to show. Null or empty keeps the group's own selection. A key that matches no panel keeps the current one, so a stale or not-yet-registered key never leaves the body empty. Bind it with ActiveKeyChanged and set it from a host command to select a tool.", null, false, false, false, @"FlareToolPanelGroup"),
-                new ApiParameterInfo(@"ActiveKeyChanged", @"EventCallback<string?>", null, @"Reports the effective key of the panel the user activated. Bind it to ActiveKey to accept the choice; in controlled mode the group moves only after the parent sets the new key.", null, false, true, false, @"FlareToolPanelGroup"),
-                new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"Tool panels shown as tabs. Every child is a FlareToolPanel; its content stays mounted while another tab is active.", null, false, false, false, @"FlareToolPanelGroup"),
-                new ApiParameterInfo(@"OnActiveChanged", @"EventCallback<string?>", null, @"Reports the title of the panel the user activated, for a status line or command state. Not raised for parameter-driven changes or when the removal of a panel falls back to a neighbour.", null, false, true, false, @"FlareToolPanelGroup"),
-                new ApiParameterInfo(@"Placement", @"TabsPlacement", @"TabsPlacement.Top", @"Which edge carries the tool tab strip. Top keeps the strip in the header above the body. Bottom renders the strip below the body and shows the active tool's title (and its icon, when set) in the header, so a pinned tool window keeps its name visible while the tabs sit at the bottom edge. This standalone group renders a horizontal strip; Left and Right fall back to Top.", null, false, false, false, @"FlareToolPanelGroup"),
-                new ApiParameterInfo(@"Position", @"ToolPanelPosition", @"ToolPanelPosition.Left", @"Placement of the group in the application's chrome. The hosted panels use this position instead of their own Position.", null, false, false, false, @"FlareToolPanelGroup"),
-                new ApiParameterInfo(@"ToolbarContent", @"RenderFragment?", null, @"Host actions shown in the group header after the tab strip - for example pin, close or other application commands.", null, false, false, false, @"FlareToolPanelGroup"),
-                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
-                new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
-                new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
-            },
-            new ApiMethodInfo[]
-            {
-                new ApiMethodInfo(@"OnTabNavigation", @"OnTabNavigation(string key, bool rtl)", @"Task", null, @"Activates and focuses the tab addressed by an orientation-aware navigation key.",
-                    new ApiMethodParameter[]
-                    {
-                        new ApiMethodParameter(@"key", @"string", @"The navigation key whose native scroll behavior was prevented."),
-                        new ApiMethodParameter(@"rtl", @"bool", @"Whether the tablist resolves to right-to-left in the browser."),
-                    }),
-            },
             new string[]
             {
                 @"FlareLocalizedComponentBase",
@@ -11433,6 +11395,23 @@ public static class ComponentApiRegistry
                 @"FlareTabs",
             });
 
+        e[@"TabsOverflow"] = new ApiEnumInfo(
+            @"TabsOverflow",
+            @"Flare.Components.TabsOverflow",
+            @"Flare.Components",
+            @"How a FlareTabs bar handles the tabs that do not fit its width.",
+            null,
+            new ApiEnumMember[]
+            {
+                new ApiEnumMember(@"Scroll", @"0", @"The bar scrolls and shows previous/next arrows when the tabs overflow. Default."),
+                new ApiEnumMember(@"Fold", @"1", @"The bar never scrolls: overflowing tabs fold into a trailing overflow menu, and the visible window keeps the active tab on screen."),
+                new ApiEnumMember(@"Fit", @"2", @"The bar never scrolls and has no overflow menu: the tabs share the width, their labels ellipsize, and a tab that has a leading icon shows the icon alone once its share is too narrow for text. The accessible name stays on the tab in every state."),
+            },
+            new string[]
+            {
+                @"FlareTabs",
+            });
+
         e[@"TabsPlacement"] = new ApiEnumInfo(
             @"TabsPlacement",
             @"Flare.Components.TabsPlacement",
@@ -11449,7 +11428,6 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareTabs",
-                @"FlareToolPanelGroup",
             });
 
         e[@"TabsVariant"] = new ApiEnumInfo(
@@ -11650,7 +11628,6 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareToolPanel",
-                @"FlareToolPanelGroup",
             });
 
         e[@"TreeDropPosition"] = new ApiEnumInfo(

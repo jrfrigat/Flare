@@ -1,18 +1,21 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
 
-<div class="@BuildCssClass(Css.Classes.Tabs.Panel, _isActive ? null : Css.Classes.Tabs.PanelHidden)"
-     style="@Style"
-     @attributes="AdditionalAttributes"
-     role="tabpanel"
-     id="@PanelId"
-     aria-labelledby="@TabId">
-    @* Lazy mode renders only the active panel, so inactive (heavy) content is never built or kept. *@
-    @if (!_lazy || _isActive)
-    {
-        @ChildContent
-    }
-</div>
+@if (!_barOnly)
+{
+    <div class="@BuildCssClass(Css.Classes.Tabs.Panel, _isActive ? null : Css.Classes.Tabs.PanelHidden)"
+         style="@Style"
+         @attributes="AdditionalAttributes"
+         role="tabpanel"
+         id="@PanelId"
+         aria-labelledby="@TabId">
+        @* Lazy mode renders only the active panel, so inactive (heavy) content is never built or kept. *@
+        @if (!_lazy || _isActive)
+        {
+            @ChildContent
+        }
+    </div>
+}
 
 @code {
     [CascadingParameter] private FlareTabsContext? TabsContext { get; set; }
@@ -51,6 +54,9 @@
 
     private bool _isActive => TabsContext?.ActiveTab == this;
     private bool _lazy => TabsContext?.Lazy == true;
+    // A bar-only set has no panels: the tab still registers and draws its header, but its content is
+    // the host's to place. Its markup is empty, so no orphan tabpanel reaches the DOM.
+    private bool _barOnly => TabsContext?.BarOnly == true;
 
     // What the tab bar last drew from this tab. The bar belongs to FlareTabs, which renders it BEFORE
     // this tab receives its new parameters, so a changed label or badge would stay one render behind

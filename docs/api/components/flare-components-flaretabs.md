@@ -4,20 +4,25 @@
 
 `Flare.Components.FlareTabs`
 
+CSS modifiers derived from the presentation parameters of the tab set.
+
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
 | `ActiveIndex` | `int` | `0` | Parameter |  | Zero-based index of the active tab. Supports two-way binding (@bind-ActiveIndex). |
 | `ActiveIndexChanged` | `EventCallback<int>` | `` | Callback |  | Fired with the new active-tab index whenever the selection changes. |
+| `ActiveKey` | `string?` | `` | Parameter |  | Stable key (see Key) of the tab to activate, for a selection that survives reordering and tab insertion. Supports two-way binding (@bind-ActiveKey); when the parent changes it, that tab is selected even if ActiveIndex did not move. A key that matches no tab keeps the current selection. When both bindings are present, the parameter the parent changed last wins; the component reports both on every selection it makes itself. |
+| `ActiveKeyChanged` | `EventCallback<string?>` | `` | Callback |  | Fired with the active tab's key when the selection changes. |
+| `BarOnly` | `bool` | `false` | Parameter |  | Renders the tab bar only, without the panel container: FlareTab children act as tab descriptors (label, icon, badge, tooltip, key, closeable) and the host renders the selected content itself, following ActiveIndexChanged or ActiveKeyChanged. No tabpanel is emitted, so the tabs carry no aria-controls in this mode. Default false renders every tab's panel as usual. |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | FlareTab panels rendered inside the tab container. |
-| `Collapsible` | `bool` | `false` | Parameter |  | When true, the tab bar never scrolls: tabs that do not fit fold into a trailing three-dot overflow menu instead of showing scroll arrows, and the visible window keeps the active tab on screen. Default false keeps the scrolling bar. |
 | `HeaderEnd` | `RenderFragment?` | `` | Parameter |  | Custom content rendered at the end (right/bottom) of the tab header, after the tabs - e.g. action buttons. The tab bar grows to push this to the far edge. |
 | `HeaderStart` | `RenderFragment?` | `` | Parameter |  | Custom content rendered at the start (left/top) of the tab header, before the tabs - e.g. a title or action buttons. |
 | `LabelRotation` | `TabLabelRotation` | `TabLabelRotation.None` | Parameter |  | Rotation applied to each tab label (0/90/180/270 degrees). Default none. |
 | `Lazy` | `bool` | `false` | Parameter |  | When true, only the active tab's panel content is rendered: switching tabs unmounts the previous panel and mounts the new one. Keeps heavy tab content (large forms, token editors, data grids) out of the DOM and the component tree until its tab is opened. Default false renders every panel up front (inactive ones hidden with CSS), which preserves transient panel state across switches at the cost of building all panels at once. |
 | `OnPreviewInteraction` | `EventCallback<TabInteractionEventArgs>` | `` | Callback |  | Invoked before a tab is activated or closed. Set Cancel in the handler to veto the interaction (e.g. block switching away from a tab with unsaved changes). Async handlers are awaited before the interaction proceeds. |
 | `OnTabClose` | `EventCallback<string>` | `` | Callback |  | Callback fired with the label of a closed tab. |
+| `Overflow` | `TabsOverflow` | `TabsOverflow.Scroll` | Parameter |  | How the bar handles tabs that do not fit its width. Default Scroll keeps the scrolling bar with its arrows; Fold folds them into a trailing overflow menu; Fit shares the width and compacts narrow tabs. |
 | `OverflowLabel` | `string?` | `` | Parameter |  | Accessible label of the overflow button. Null uses the built-in localized label. |
 | `Placement` | `TabsPlacement` | `TabsPlacement.Top` | Parameter |  | Side the tab bar is placed on (Top/Bottom/Left/Right). Left/Right render a vertical bar. Default Top. |
 | `Reorderable` | `bool` | `false` | Parameter |  | Enables dragging a tab to a new position and pressing Alt+ArrowLeft/Right while it is focused. The active tab stays selected and keyboard focus follows the moved tab. |

@@ -5790,69 +5790,6 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Tool Panel Group.
-        /// </summary>
-        public static string Ide_ToolPanelGroup_Title {
-            get {
-                return ResourceManager.GetString("Ide_ToolPanelGroup_Title", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Several tool panels as one tabbed area.
-        /// </summary>
-        public static string Ide_ToolPanelGroup_Desc {
-            get {
-                return ResourceManager.GetString("Ide_ToolPanelGroup_Desc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Tabs on top.
-        /// </summary>
-        public static string Ide_ToolPanelGroup_Top {
-            get {
-                return ResourceManager.GetString("Ide_ToolPanelGroup_Top", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Tabs on bottom.
-        /// </summary>
-        public static string Ide_ToolPanelGroup_Bottom {
-            get {
-                return ResourceManager.GetString("Ide_ToolPanelGroup_Bottom", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Explorer.
-        /// </summary>
-        public static string Ide_ToolPanelGroup_Explorer {
-            get {
-                return ResourceManager.GetString("Ide_ToolPanelGroup_Explorer", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Outline.
-        /// </summary>
-        public static string Ide_ToolPanelGroup_Outline {
-            get {
-                return ResourceManager.GetString("Ide_ToolPanelGroup_Outline", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Properties.
-        /// </summary>
-        public static string Ide_ToolPanelGroup_Properties {
-            get {
-                return ResourceManager.GetString("Ide_ToolPanelGroup_Properties", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Screens.
         /// </summary>
         public static string Ide_ScreensPanel {
@@ -10703,7 +10640,25 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Tabs_Collapsible", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Fit to the strip.
+        /// </summary>
+        public static string Tabs_Fit {
+            get {
+                return ResourceManager.GetString("Tabs_Fit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Bar without panels.
+        /// </summary>
+        public static string Tabs_BarOnly {
+            get {
+                return ResourceManager.GetString("Tabs_BarOnly", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на FlareTabs - variants, closeable, vertical, scrollable, badges and header zones..
         /// </summary>

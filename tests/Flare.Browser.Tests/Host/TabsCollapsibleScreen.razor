@@ -1,13 +1,13 @@
 @page "/tabs-collapsible"
 @using Flare.Abstractions.Tokens
 
-@* Collapsible folds the tabs that do not fit into the trailing overflow menu instead of scrolling.
+@* Fold keeps the bar from scrolling: the tabs that do not fit go into the trailing overflow menu.
    The scrolling strip beside it is the unchanged default, and the vertical case proves the fold works
    along the other axis. *@
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <FlareThemeScope Theme="fluent2" Palette="fluent-blue" Mode="ThemeMode.Light">
         <div id="collapsible" style="width:340px">
-            <FlareTabs Collapsible>
+            <FlareTabs Overflow="TabsOverflow.Fold">
                 @foreach (var t in _tabs)
                 {
                     <FlareTab Label="@t"><span>@t</span></FlareTab>
@@ -23,7 +23,7 @@
             </FlareTabs>
         </div>
         <div id="vertical" style="height:160px;display:flex;margin-top:24px">
-            <FlareTabs Collapsible Placement="TabsPlacement.Left">
+            <FlareTabs Overflow="TabsOverflow.Fold" Placement="TabsPlacement.Left">
                 @foreach (var t in _tabs)
                 {
                     <FlareTab Label="@t"><span>@t</span></FlareTab>
@@ -34,7 +34,7 @@
            The overflow menu must still dismiss from a click outside the box. *@
         <div id="contained-collapsible"
              style="content-visibility:auto;width:340px;min-height:120px;margin-top:24px">
-            <FlareTabs Collapsible>
+            <FlareTabs Overflow="TabsOverflow.Fold">
                 @foreach (var t in _tabs)
                 {
                     <FlareTab Label="@t"><span>@t</span></FlareTab>

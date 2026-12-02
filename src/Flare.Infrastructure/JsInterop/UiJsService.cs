@@ -58,6 +58,12 @@ public sealed class UiJsService : FlareJsModule, IUiJsService
     public ValueTask RemoveTabsCollapseAsync(ElementReference root) => InvokeVoidAsync("removeTabsCollapse", root);
 
     /// <inheritdoc />
+    public ValueTask RegisterTabsFitAsync(ElementReference root) => InvokeVoidAsync("registerTabsFit", root);
+
+    /// <inheritdoc />
+    public ValueTask RemoveTabsFitAsync(ElementReference root) => InvokeVoidAsync("removeTabsFit", root);
+
+    /// <inheritdoc />
     public ValueTask RegisterShortcutsAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(string id, DotNetObjectReference<T> dotNetRef) where T : class
         => InvokeVoidAsync("registerShortcutListener", id, dotNetRef);
 

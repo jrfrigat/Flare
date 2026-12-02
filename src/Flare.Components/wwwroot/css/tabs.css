@@ -471,7 +471,7 @@
 }
 .flare-tabs--rotated .flare-tabs__label { white-space: nowrap; }
 
-/* ---- Bar-only tab sets (docking and tool strips) ----
+/* ---- Bar-only tab sets (docking and host strips) ----
    The same tab contract without panels: the bar wrap fills a row and the header-end zone carries
    the host's actions. Values come from the shared tab tokens. */
 .flare-tabs--bar-only {
@@ -492,37 +492,63 @@
   min-inline-size: 0;
 }
 
-/* ---- Compact tool-window tabs (FlareToolPanelGroup) ----
-   A shorter tab whose selection is the accent outline, not the bottom indicator. Every value is a
-   --flare-tabs-tool-* token, so a theme changes the tool tab without knowing the IDE package. */
-.flare-tabs--tool .flare-tabs__tab {
-  min-block-size: var(--flare-tabs-tool-height);
-  padding: var(--flare-tabs-tool-padding-block) var(--flare-tabs-tool-padding-inline);
-  border: var(--flare-tabs-tool-border-width) solid transparent;
-  border-bottom: none;
-  border-radius: var(--flare-tabs-tool-radius);
-  margin-bottom: 0;
-  color: var(--flare-tabs-tool-inactive-color);
-  font-family: var(--flare-tabs-tool-label-font);
-  font-size: var(--flare-tabs-tool-label-size);
-  font-weight: var(--flare-tabs-tool-label-weight);
-  line-height: var(--flare-tabs-tool-label-height);
-  letter-spacing: var(--flare-tabs-tool-label-spacing);
+/* Fit: the bar does not scroll and has no overflow menu. The tabs share the width, their labels
+   ellipsize, and a tab that has an icon drops to the icon alone once its share is too narrow for
+   text. The compact state is written by the shared fit measurer as data-flare-tab-compact on the
+   tab button, because Blazor owns the class attribute and would drop a class written by script.
+   The label is clipped into the visually-hidden recipe rather than removed, so the accessible name
+   survives in every state. */
+.flare-tabs--fit .flare-tabs__bar-wrap {
+  flex-wrap: nowrap;
 }
 
-.flare-tabs--tool .flare-tabs__tab:hover:not(:disabled):not(.flare-tabs__tab--active) {
-  color: var(--flare-tabs-tool-active-color);
+.flare-tabs--fit .flare-scroller__content {
+  overflow: hidden;
 }
 
-.flare-tabs--tool .flare-tabs__tab--active {
-  background: var(--flare-tabs-tool-active-bg);
-  border-color: var(--flare-tabs-tool-active-border-color);
-  color: var(--flare-tabs-tool-active-color);
+.flare-tabs--fit .flare-tabs__bar {
+  overflow: hidden;
 }
 
-/* The tool group draws the header or footer divider itself; the strip inside it does not repeat it. */
-.flare-tabs--tool > .flare-tabs__bar-wrap {
-  border-bottom: none;
+.flare-tabs--fit .flare-tabs__item {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+.flare-tabs--fit .flare-tabs__tab {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+/* The icon keeps its size; the label is the part that gives way. Inline SVG, the morph wrapper and
+   the font-based providers (a span carrying .flare-icon) are all covered. */
+.flare-tabs--fit .flare-tabs__tab > :is(svg, .flare-icon, .flare-icon-morph) {
+  flex-shrink: 0;
+}
+
+.flare-tabs--fit .flare-tabs__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flare-tabs--fit .flare-tabs__tab[data-flare-tab-compact] {
+  justify-content: center;
+}
+
+.flare-tabs--fit .flare-tabs__tab[data-flare-tab-compact] .flare-tabs__label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Collapsible: the bar does not scroll and the tabs that do not fit fold into the trailing overflow

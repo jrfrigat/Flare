@@ -257,7 +257,7 @@ inline/batch-редактирование, выделение, переупор�
 
 **Office/IDE-оболочка (`Flare.Components.IDE`):** `FlareDockWorkspace`, `FlareBackstage`, `FlareBackstageItem`,
 `FlareCaptionButton`, `FlareEditorBreadcrumbBar`, `FlareEditorBreadcrumbSegment`, `FlareMenuBar`,
-`FlareToolbar`, `FlareQuickAccessToolbar`, `FlareStatusBar`, `FlareToolPanel`, `FlareToolPanelGroup`,
+`FlareToolbar`, `FlareQuickAccessToolbar`, `FlareStatusBar`, `FlareToolPanel`,
 `FlarePropertyGrid`, `FlarePropertyGridItem`, `FlareDiagnosticList`, `FlareShortcutEditor`, `FlareFormulaBar`,
 `FlareRibbon` (+ `FlareRibbonTab`, `FlareRibbonGroup`, `FlareRibbonButton`, `FlareRibbonDropdown`,
 `FlareRibbonSeparator`).

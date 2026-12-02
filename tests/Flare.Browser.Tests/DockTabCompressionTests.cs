@@ -139,7 +139,6 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         var right = workspace.GetByRole(AriaRole.Tab, new() { Name = Fourth });
         var leftLabel = left.Locator(".flare-dock__label");
         var rightLabel = right.Locator(".flare-dock__label");
-        var leftBar = left.Locator("xpath=ancestor::*[@role='tablist']");
 
         await Expect(left).ToHaveAttributeAsync("title", First);
         await Expect(leftLabel).ToBeHiddenAsync();
@@ -152,7 +151,7 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await Expect(left).ToHaveAttributeAsync("id", leftId!);
         await Expect(left).Not.ToHaveAttributeAsync("title", First);
         await Expect(leftLabel).ToBeVisibleAsync();
-        await Expect(leftBar).Not.ToHaveAttributeAsync("data-flare-dock-compact", string.Empty);
+        await Expect(left).Not.ToHaveAttributeAsync("data-flare-tab-compact", string.Empty);
         await Expect(right).ToHaveAttributeAsync("title", Fourth);
         await Expect(rightLabel).ToBeHiddenAsync();
     }

@@ -9,9 +9,6 @@
   <data name="FormulaBar_Formula" xml:space="preserve"><value>Формула</value></data>
   <data name="ToolPanel_Expand" xml:space="preserve"><value>Развернуть</value></data>
   <data name="ToolPanel_Collapse" xml:space="preserve"><value>Свернуть</value></data>
-  <data name="ToolPanelGroup_Actions" xml:space="preserve"><value>Действия панели</value></data>
-  <data name="ToolPanelGroup_Label" xml:space="preserve"><value>Панели инструментов</value></data>
-  <data name="ToolPanelGroup_Untitled" xml:space="preserve"><value>Без названия</value></data>
   <data name="BottomPanel_Actions" xml:space="preserve"><value>Действия нижней панели</value></data>
   <data name="BottomPanel_Pin" xml:space="preserve"><value>Закрепить панель</value></data>
   <data name="EditorBar_Actions" xml:space="preserve"><value>Действия редактора</value></data>

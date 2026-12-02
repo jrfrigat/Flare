@@ -7,8 +7,9 @@ public static class Tabs
     public const string Root = "flare-tabs";
     /// <summary>A tab set that renders the bar only, without panels (docking and tool strips).</summary>
     public const string BarOnly = "flare-tabs--bar-only";
-    /// <summary>Compact tool-window presentation of the bar (FlareToolPanelGroup).</summary>
-    public const string Tool = "flare-tabs--tool";
+    /// <summary>The bar shares its width between the tabs and compacts narrow ones instead of
+    /// scrolling (FlareTabs.Overflow = Fit).</summary>
+    public const string Fit = "flare-tabs--fit";
     /// <summary>The <c>flare-tabs--vertical</c> CSS class.</summary>
     public const string Vertical = "flare-tabs--vertical";
     // Variant modifiers (FlareTabs.Variant).
@@ -73,7 +74,7 @@ public static class Tabs
     /// <summary>The <c>flare-tabs--fill</c> CSS class.</summary>
     public const string Fill = "flare-tabs--fill";
     /// <summary>The <c>flare-tabs--collapsible</c> CSS class: the bar does not scroll, overflowing tabs
-    /// fold into the trailing overflow menu.</summary>
+    /// fold into the trailing overflow menu (FlareTabs.Overflow = Fold).</summary>
     public const string Collapsible = "flare-tabs--collapsible";
     /// <summary>The <c>flare-tabs__more</c> CSS class (the overflow menu beside the bar).</summary>
     public const string More = "flare-tabs__more";

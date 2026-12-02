@@ -479,6 +479,67 @@ export function removeTabsCollapse(root) {
     _tabsCollapsers.delete(root);
 }
 
+// A fitted tab bar never scrolls: the tabs share the width, their labels ellipsize in CSS, and a
+// tab that has an icon drops to the icon alone once its share of the width is too small for text.
+// That last decision depends on the bar width and the tab count, not on one element's content, so
+// it is the part CSS cannot make. The attribute is a data attribute because Blazor owns the class
+// attribute and would drop a class written here on its next render; the accessible name survives
+// because the label is clipped, not removed.
+// The thresholds are expressed in the tab's own font size, so a theme or text scale moves them.
+// Leaving the icon-only state needs a wider tab than entering it: clipping labels changes the bar's
+// max-content width, and a shrink-to-fit host could otherwise flip states forever.
+const TABS_FIT_COMPACT_ATTR = 'data-flare-tab-compact';
+const TABS_FIT_ICON_ATTR = 'data-flare-tab-icon';
+const TABS_FIT_COMPACT_EM = 6;
+const TABS_FIT_EXPAND_EM = 8;
+const _tabsFitters = new Map();
+
+export function registerTabsFit(root) {
+    if (!root) return;
+    removeTabsFit(root);
+    const bar = root.querySelector('.flare-tabs__bar');
+    if (!bar) return;
+
+    let compact = null;
+    const apply = () => {
+        if (!root.isConnected) return;
+        const tabs = Array.from(bar.querySelectorAll(':scope > .flare-tabs__item > [role="tab"]'));
+        if (tabs.length === 0 || bar.clientWidth === 0) return;
+        const fontSize = parseFloat(getComputedStyle(tabs[0]).fontSize) || 12;
+        const share = bar.clientWidth / tabs.length;
+        compact = compact === true ? share <= fontSize * TABS_FIT_EXPAND_EM : share < fontSize * TABS_FIT_COMPACT_EM;
+        for (const tab of tabs)
+            tab.toggleAttribute(TABS_FIT_COMPACT_ATTR, compact && tab.hasAttribute(TABS_FIT_ICON_ATTR));
+    };
+
+    // Resize covers the bar changing width; mutations cover tabs being added, removed or gaining an
+    // icon, which changes which tabs may compact. Its attribute filter keeps the observer from
+    // re-running on the attribute it writes itself.
+    const resizes = new ResizeObserver(apply);
+    resizes.observe(root);
+    const mutations = new MutationObserver(apply);
+    mutations.observe(bar, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: [TABS_FIT_ICON_ATTR]
+    });
+    _tabsFitters.set(root, () => {
+        resizes.disconnect();
+        mutations.disconnect();
+    });
+    apply();
+}
+
+export function removeTabsFit(root) {
+    const dispose = root && _tabsFitters.get(root);
+    if (!dispose) return;
+    dispose();
+    _tabsFitters.delete(root);
+    for (const tab of root.querySelectorAll(`[${TABS_FIT_COMPACT_ATTR}]`))
+        tab.removeAttribute(TABS_FIT_COMPACT_ATTR);
+}
+
 const _shortcutOwners = new Map();
 
 export function registerShortcutListener(id, dotNetRef) {

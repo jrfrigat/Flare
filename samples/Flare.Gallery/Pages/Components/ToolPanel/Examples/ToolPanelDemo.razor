@@ -2,7 +2,7 @@
 
 @* Standalone FlareToolPanel: a titled, collapsible panel with an optional header toolbar
    (ShowToolbar + ToolbarContent). Collapsing shrinks the panel to a thin rail; bind Collapsed to
-   drive it. Inside a FlareToolPanelGroup the panel becomes one tab and the group owns the header. *@
+   drive it. A host that needs several tools as tabs composes FlareTabs with FlareTab. *@
 <FlareStack Row="true" Gap="FlareSpacing.Custom" GapValue="0.75rem" Height="280px" Align="FlareAlignItems.Stretch">
     <FlareCard Variant="CardVariant.Outlined" Width="240px" Padding="FlareSpacing.None">
         <FlareToolPanel Title="Explorer" ShowToolbar="true"

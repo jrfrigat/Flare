@@ -3,6 +3,21 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `FlareTabs.Overflow` replaces `Collapsible` with one overflow model for the tab bar: `Scroll` keeps the existing scrolling strip and arrows, `Fold` folds the tabs that do not fit into the trailing overflow menu, and `Fit` shares the width between the tabs, ellipsizes their labels and shows the icon alone on a tab that becomes too narrow for text.
+- `FlareTabs.BarOnly` renders the tab strip without a panel container, so a host can place the selected content itself; `FlareTab` children then act as tab descriptors.
+- `FlareTabs.ActiveKey` and `ActiveKeyChanged` select a tab by its stable `FlareTab.Key`, including across reordering and tab insertion.
+- `FlareDockWorkspace` adaptive tab compression marks each compact tab with the shared `data-flare-tab-compact` attribute instead of a dock-wide attribute, so a theme can style compact tabs the same way in the base strip and in the dock.
+
+### Breaking changes
+
+- `FlareTabs.Collapsible` is removed; use `Overflow="TabsOverflow.Fold"`.
+- `FlareToolPanelGroup` is removed. Compose a tabbed tool area from `FlareTabs` and one `FlareTab` per tool; `FlareToolPanel` stays a standalone collapsible panel and no longer has `Icon`/`Key` or a tabbed mode.
+- The `flare-tabs--tool` class (`Css.Classes.Tabs.Tool`) and the `--flare-tabs-tool-*` tokens (`TabsTokens.Tool*`) are removed with the group.
+
 ## [0.65.0] - 2026-12-01
 
 ### Added

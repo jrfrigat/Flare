@@ -208,7 +208,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareTab`](components/flare-components-flaretab.md)
 - [`FlareTable`](components/flare-components-flaretable.md)
 - [`FlareTableOfContents`](components/flare-components-flaretableofcontents.md)
-- [`FlareTabs`](components/flare-components-flaretabs.md)
+- [`FlareTabs`](components/flare-components-flaretabs.md) — CSS modifiers derived from the presentation parameters of the tab set.
 - [`FlareTagField`](components/flare-components-flaretagfield.md)
 - [`FlareText`](components/flare-components-flaretext.md) — Renders a semantic HTML element (h1-h5, p) styled with the active theme's type scale. Uses BuildRenderTree to support dynamic element names - standard Razor cannot do this.
 - [`FlareTextArea`](components/flare-components-flaretextarea.md)
@@ -224,8 +224,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareTocLink`](components/flare-components-flaretoclink.md)
 - [`FlareToggleButton`](components/flare-components-flaretogglebutton.md)
 - [`FlareToggleGroup`](components/flare-components-flaretogglegroup.md)
-- [`FlareToolPanel`](components/flare-components-ide-flaretoolpanel.md) — A collapsible tool panel. Wraps content with a header bar containing title, optional toolbar and a collapse button. Composed from base Flare components - no custom tokens. Standalone, or as a tab inside FlareToolPanelGroup.
-- [`FlareToolPanelGroup`](components/flare-components-ide-flaretoolpanelgroup.md) — Presents several FlareToolPanel children as one tabbed tool area: a tab strip, a single visible panel and the panel bodies kept mounted while hidden. The strip never scrolls horizontally: tabs share one row and their labels ellipsize as the group narrows; a tab whose tool has an icon and which becomes too narrow for text keeps the icon alone while the accessible name stays on the tab. The group is standalone; host placement, docking and collapse are the application's composition.
+- [`FlareToolPanel`](components/flare-components-ide-flaretoolpanel.md) — A collapsible tool panel. Wraps content with a header bar containing a title, an optional toolbar and a collapse button. Composed from base Flare components - no custom tokens. Standalone; a host that needs several tools as tabs composes FlareTabs with one FlareTab per tool and places this panel (or any other content) inside each tab.
 - [`FlareToolbar`](components/flare-components-ide-flaretoolbar.md)
 - [`FlareTooltip`](components/flare-components-flaretooltip.md)
 - [`FlareTransfer`](components/flare-components-flaretransfer.md)
@@ -383,6 +382,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`Flare.Components.SubmenuPlacement`](enums/flare-components-submenuplacement.md) — Placement of the submenu relative to the parent item.
 - [`Flare.Components.TabInteractionType`](enums/flare-components-tabinteractiontype.md) — The kind of tab interaction reported to FlareTabs.OnPreviewInteraction.
 - [`Flare.Components.TabLabelRotation`](enums/flare-components-tablabelrotation.md) — Rotation applied to each tab's label in FlareTabs.
+- [`Flare.Components.TabsOverflow`](enums/flare-components-tabsoverflow.md) — How a FlareTabs bar handles the tabs that do not fit its width.
 - [`Flare.Components.TabsPlacement`](enums/flare-components-tabsplacement.md) — Side of the content the FlareTabs bar is placed on.
 - [`Flare.Components.TabsVariant`](enums/flare-components-tabsvariant.md) — Visual style of a FlareTabs bar, independent of the active theme. Each theme reskins the variants through its tokens, so a variant looks native everywhere (e.g. Filled is a solid accent pill). Four names mirror ButtonVariant (Text/Tonal/Filled/Outlined).
 - [`Flare.Components.TextAlign`](enums/flare-components-textalign.md) — Horizontal text alignment for FlareText. Default inherits the surrounding alignment; the other values map to text-align via shared flare-text--align-* classes (no inline style needed).

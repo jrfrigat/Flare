@@ -5,9 +5,9 @@ using static Microsoft.Playwright.Assertions;
 namespace Flare.Browser.Tests;
 
 /// <summary>
-/// FlareTabs.Collapsible: the bar never scrolls and the tabs that do not fit fold into the trailing
-/// overflow menu, while the active tab stays in the visible window. With the switch off the bar is the
-/// scrolling strip it always was.
+/// FlareTabs.Overflow = Fold: the bar never scrolls and the tabs that do not fit fold into the
+/// trailing overflow menu, while the active tab stays in the visible window. The default Scroll mode
+/// beside it is the scrolling strip it always was.
 /// </summary>
 public sealed class TabsCollapsibleTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {

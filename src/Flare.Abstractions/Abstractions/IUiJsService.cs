@@ -71,6 +71,15 @@ public interface IUiJsService : IAsyncDisposable
     /// <summary>Removes the collapse observer for <paramref name="root"/>.</summary>
     ValueTask RemoveTabsCollapseAsync(ElementReference root) => ValueTask.CompletedTask;
 
+    /// <summary>Watches a fitted tab bar and marks each icon tab with <c>data-flare-tab-compact</c>
+    /// when its share of the bar is too narrow for text. The module owns the attribute and keeps it
+    /// current across renders, so there is no callback.</summary>
+    /// <param name="root">The tab container element.</param>
+    ValueTask RegisterTabsFitAsync(ElementReference root) => ValueTask.CompletedTask;
+
+    /// <summary>Removes the fit observer for <paramref name="root"/>.</summary>
+    ValueTask RemoveTabsFitAsync(ElementReference root) => ValueTask.CompletedTask;
+
     /// <summary>Registers a global keydown listener that invokes <c>HandleKeyDown</c> with the combo string.</summary>
     /// <param name="id">Unique owner id; registering another owner does not replace this one.</param>
     /// <param name="dotNetRef">The component reference whose <c>HandleKeyDown(string)</c> is invoked.</param>

@@ -9,9 +9,6 @@
   <data name="FormulaBar_Formula" xml:space="preserve"><value>Formula</value></data>
   <data name="ToolPanel_Expand" xml:space="preserve"><value>Expand</value></data>
   <data name="ToolPanel_Collapse" xml:space="preserve"><value>Collapse</value></data>
-  <data name="ToolPanelGroup_Actions" xml:space="preserve"><value>Panel actions</value></data>
-  <data name="ToolPanelGroup_Label" xml:space="preserve"><value>Tool panels</value></data>
-  <data name="ToolPanelGroup_Untitled" xml:space="preserve"><value>Untitled</value></data>
   <data name="BottomPanel_Actions" xml:space="preserve"><value>Bottom panel actions</value></data>
   <data name="BottomPanel_Pin" xml:space="preserve"><value>Pin panel</value></data>
   <data name="EditorBar_Actions" xml:space="preserve"><value>Editor actions</value></data>

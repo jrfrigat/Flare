@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
 
@@ -13,7 +12,7 @@ public sealed class TabsContractParityTests(BrowserFixture fixture) : IClassFixt
 {
     [Theory]
     [InlineData("/tabs-fallback")]
-    [InlineData("/ide-toolpanel-group")]
+    [InlineData("/dock-tab-look")]
     public async Task EveryTabRendersTheSharedItemContract(string url)
     {
         await using var context = await fixture.Browser.NewContextAsync();
@@ -24,11 +23,22 @@ public sealed class TabsContractParityTests(BrowserFixture fixture) : IClassFixt
         await Expect(tabs.First).ToBeVisibleAsync();
         var count = await tabs.CountAsync();
         Assert.True(count > 0, $"{url} rendered no tabs");
-        Assert.Equal(count, await page.Locator($"[role=tab].{Css.Classes.Tabs.TabButton}").CountAsync());
+        // The shared item is the element that carries the tab styling: the button itself in
+        // FlareTabs, the drag wrapper around the button in the dock. Either way one per tab.
+        Assert.Equal(count, await page.Locator($".{Css.Classes.Tabs.TabButton}").CountAsync());
         Assert.Equal(count, await page.Locator($"[role=tab] .{Css.Classes.Tabs.Label}").CountAsync());
 
-        var active = page.Locator("[role=tab][aria-selected=true]");
-        await Expect(active).ToHaveCountAsync(1);
-        await Expect(active).ToHaveClassAsync(new Regex($@"\b{Regex.Escape(Css.Classes.Tabs.TabActive)}\b"));
+        // One selection per tab set; a page may show several independent sets.
+        var lists = page.Locator("[role=tablist]");
+        var listCount = await lists.CountAsync();
+        Assert.True(listCount > 0, $"{url} rendered no tablist");
+        for (var i = 0; i < listCount; i++)
+        {
+            var active = lists.Nth(i).Locator("[role=tab][aria-selected=true]");
+            await Expect(active).ToHaveCountAsync(1);
+            var activeItem = active.Locator(
+                $"xpath=ancestor-or-self::*[contains(concat(' ', normalize-space(@class), ' '), ' {Css.Classes.Tabs.TabActive} ')]");
+            await Expect(activeItem).ToHaveCountAsync(1);
+        }
     }
 }

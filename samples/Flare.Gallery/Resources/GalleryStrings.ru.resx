@@ -858,27 +858,6 @@
   <data name="Ide_ToolPanel_Desc" xml:space="preserve">
     <value>FlareToolPanel - закрепляемая сворачиваемая панель с заголовком и необязательной панелью инструментов в шапке.</value>
   </data>
-  <data name="Ide_ToolPanelGroup_Title" xml:space="preserve">
-    <value>Группа панелей инструментов</value>
-  </data>
-  <data name="Ide_ToolPanelGroup_Desc" xml:space="preserve">
-    <value>Несколько панелей инструментов как одна область с вкладками: общая шапка, одно видимое тело, остальные тела остаются смонтированными. По умолчанию полоса вкладок находится в шапке; при размещении снизу она переходит под тело, а в шапке остается название активного инструмента. Эта автономная группа рисует только горизонтальную полосу - Left и Right откатываются к Top.</value>
-  </data>
-  <data name="Ide_ToolPanelGroup_Top" xml:space="preserve">
-    <value>Вкладки сверху</value>
-  </data>
-  <data name="Ide_ToolPanelGroup_Bottom" xml:space="preserve">
-    <value>Вкладки снизу</value>
-  </data>
-  <data name="Ide_ToolPanelGroup_Explorer" xml:space="preserve">
-    <value>Проводник</value>
-  </data>
-  <data name="Ide_ToolPanelGroup_Outline" xml:space="preserve">
-    <value>Структура</value>
-  </data>
-  <data name="Ide_ToolPanelGroup_Properties" xml:space="preserve">
-    <value>Свойства</value>
-  </data>
   <data name="Ide_ScreensPanel" xml:space="preserve">
     <value>Экраны</value>
   </data>
@@ -2615,7 +2594,13 @@
     <value>Стрелки прокрутки при переполнении</value>
   </data>
   <data name="Tabs_Collapsible" xml:space="preserve">
-    <value>Сворачивание в меню переполнения</value>
+    <value>Складывание в меню переполнения</value>
+  </data>
+  <data name="Tabs_Fit" xml:space="preserve">
+    <value>Подгонка по ширине полосы</value>
+  </data>
+  <data name="Tabs_BarOnly" xml:space="preserve">
+    <value>Полоса без панелей</value>
   </data>
   <data name="Tabs_Placement" xml:space="preserve">
     <value>Расположение и поворот подписей</value>

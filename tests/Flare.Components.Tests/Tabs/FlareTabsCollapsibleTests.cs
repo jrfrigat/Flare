@@ -19,7 +19,7 @@ public class FlareTabsCollapsibleTests : FlareTestContext
     public void Collapsible_RendersTheOverflowControlBesideTheTablist()
     {
         var cut = Render<FlareTabs>(p => p
-            .Add(x => x.Collapsible, true)
+            .Add(x => x.Overflow, TabsOverflow.Fold)
             .Add(x => x.ChildContent, Tabs()));
 
         Assert.Single(cut.FindAll($".{Css.Classes.Tabs.More}"));
@@ -39,7 +39,7 @@ public class FlareTabsCollapsibleTests : FlareTestContext
     public void OverflowLabel_NamesTheOverflowButton()
     {
         var cut = Render<FlareTabs>(p => p
-            .Add(x => x.Collapsible, true)
+            .Add(x => x.Overflow, TabsOverflow.Fold)
             .Add(x => x.OverflowLabel, "More tabs")
             .Add(x => x.ChildContent, Tabs()));
 
@@ -52,7 +52,7 @@ public class FlareTabsCollapsibleTests : FlareTestContext
     {
         var calls = new List<string>();
         var cut = Render<FlareTabs>(p => p
-            .Add(x => x.Collapsible, true)
+            .Add(x => x.Overflow, TabsOverflow.Fold)
             .Add(x => x.ChildContent, Tabs(EventCallback.Factory.Create(this, () => calls.Add("click"))))
             .Add(x => x.OnPreviewInteraction, _ => calls.Add("preview"))
             .Add(x => x.ActiveIndexChanged, _ => calls.Add("active")));

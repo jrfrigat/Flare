@@ -18,4 +18,3 @@ Side of the content the FlareTabs bar is placed on.
 ## Used by components
 
 - `FlareTabs`
-- `FlareToolPanelGroup`

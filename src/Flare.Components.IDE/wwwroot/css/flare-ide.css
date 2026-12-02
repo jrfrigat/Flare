@@ -186,150 +186,15 @@
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    /* A tool window is a surface of its own. The neutral variant is the same role the group header
-       already uses, so the panel, its header and its strip read as one window under every theme. */
+    /* A tool window is a surface of its own. The neutral variant is the role the IDE chrome uses,
+       so the panel and its header read as one window under every theme. */
     background: var(--flare-ide-surface-variant, var(--flare-color-surface-variant));
 }
 
-/* A group keeps its inactive panels mounted and marks them with the hidden attribute. The author
-   display rule above outranks the user-agent [hidden] rule, so the attribute needs a declaration
-   here to actually remove the inactive panel from the layout. */
+/* The panel's author display rule outranks the user-agent [hidden] rule, so a host that hides a
+   panel with the hidden attribute needs a declaration here to actually remove it from the layout. */
 .flare-toolpanel[hidden] {
     display: none;
-}
-
-/* Several tool panels as one tabbed area. Panel bodies stay mounted and hidden; the group header
-   carries the collapse button because the individual panel headers are replaced by tabs. */
-.flare-toolpanel-group {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-    background: var(--flare-ide-surface-variant, var(--flare-color-surface-variant));
-}
-
-/* The tool-window title row: the measured 26px on the panel surface, with the host's pin/close
-   actions and the group's own collapse control sitting in it. The height is a public hook so a
-   theme or host can take it back to the older, taller row. */
-.flare-toolpanel-group__header {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    box-sizing: border-box;
-    min-block-size: var(--flare-ide-tool-header-height, 1.625rem);
-    gap: var(--flare-ide-spacing-1, var(--flare-spacing-1));
-    background: var(--flare-ide-tool-header-bg, var(--flare-ide-surface-variant, var(--flare-color-surface-variant)));
-    border-bottom: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
-}
-
-/* Every tab stays in one row: the strip never scrolls, the tabs shrink and their labels ellipsize.
-   The IDE module marks a tab narrow enough to show its icon alone (see the compact rule below). */
-.flare-toolpanel-group__tabs {
-    display: flex;
-    flex: 1;
-    min-inline-size: 0;
-    overflow: hidden;
-}
-
-/* Host actions (pin, close, custom) sit at the end of the header and never shrink, so a narrow
-   region shrinks its tabs instead of pushing the actions out of view. */
-.flare-toolpanel-group__actions {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: var(--flare-ide-spacing-1, var(--flare-spacing-1));
-}
-
-/* One compact tab: the shared FlareTabs element with the tool presentation (flare-tabs--tool).
-   Only the shrink/ellipsis structure belongs here; every visual value is a --flare-tabs-tool-* token. */
-.flare-toolpanel-group__tab {
-    display: flex;
-    flex: 0 1 auto;
-    align-items: center;
-    box-sizing: border-box;
-    min-inline-size: 0;
-    overflow: hidden;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-/* The icon keeps its size; the label is the part that gives way. Inline SVG, the morph wrapper and
-   the font-based providers (a span carrying .flare-icon) are all covered. */
-.flare-toolpanel-group__tab > :is(svg, .flare-icon, .flare-icon-morph) {
-    flex-shrink: 0;
-}
-
-.flare-toolpanel-group__tab-label {
-    min-inline-size: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* Narrowest tab: the icon alone stays visible and the label is clipped into the
-   visually-hidden recipe instead of display:none, so the tab keeps its accessible name. The
-   attribute is owned by the IDE module; the class list stays the render tree's. */
-.flare-toolpanel-group__tab[data-flare-tab-compact] {
-    position: relative;
-    justify-content: center;
-}
-
-.flare-toolpanel-group__tab[data-flare-tab-compact] .flare-toolpanel-group__tab-label {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    inline-size: 1px;
-    block-size: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-/* Bottom placement: the strip sits below the body and the header carries the active tool title.
-   It stays the same tool-window chrome, so it takes the tool header surface rather than the bottom
-   panel's sheet-tab surface; the selected tab keeps the one accent outline. */
-.flare-toolpanel-group__title {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: var(--flare-ide-spacing-2, var(--flare-spacing-2));
-    min-inline-size: 0;
-    padding-inline: var(--flare-ide-spacing-4, var(--flare-spacing-4));
-    overflow: hidden;
-    color: var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant));
-    font-size: var(--flare-ide-typescale-body-small-size, var(--flare-typescale-body-small-size));
-    font-family: var(--flare-ide-typescale-body-small-font, var(--flare-typescale-body-small-font));
-    font-weight: var(--flare-ide-typescale-label-small-weight, var(--flare-typescale-label-small-weight));
-    line-height: var(--flare-ide-typescale-body-small-height, var(--flare-typescale-body-small-height));
-    letter-spacing: var(--flare-ide-typescale-body-small-spacing, var(--flare-typescale-body-small-spacing));
-}
-
-.flare-toolpanel-group__title-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.flare-toolpanel-group__tabs--bottom {
-    flex: 0 1 auto;
-    min-inline-size: 0;
-    align-items: center;
-    border-top: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
-    background: var(--flare-ide-tool-header-bg, var(--flare-ide-surface-variant, var(--flare-color-surface-variant)));
-}
-
-.flare-toolpanel-group__body {
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-}
-
-.flare-toolpanel-group__body > .flare-toolpanel {
-    height: 100%;
 }
 
 .flare-toolpanel__header {
@@ -412,7 +277,7 @@
 /* Ordinary commands take their paint from the IDE surface. Dialogs and free-content overlays
    have their own action hierarchy even when opened from inside a tool panel. */
 @scope (.flare-menubar, [role="toolbar"], .flare-ribbon__commands, .flare-toolpanel,
-        .flare-toolpanel-group__header, .flare-editor-breadcrumb-bar__actions, .flare-dock__header)
+        .flare-editor-breadcrumb-bar__actions, .flare-dock__header)
     to (.flare-dialog, .flare-popover__paper, .flare-menu__panel[role="group"]) {
     :is(.flare-btn--text, .flare-btn--filled):where(:not(:disabled, [aria-disabled="true"], [aria-pressed])) {
         --_flare-btn-command-content: var(--flare-ide-on-surface, var(--flare-color-on-surface));
@@ -1024,11 +889,11 @@ button.flare-editor-breadcrumb-bar__segment-button {
     }
 
     .flare-dock__label > span { overflow: hidden; text-overflow: ellipsis; }
-    [data-flare-dock-compact] .flare-dock__label { grid-template-columns: 4ch; }
-    [data-flare-dock-compact] [data-flare-dock-has-icon] > .flare-dock__label,
-    [data-flare-dock-compact] .flare-dock__tab-template { display: none; }
-    [data-flare-dock-compact] .flare-dock__compact-icon { display: inline-flex; }
-    [data-flare-dock-compact] .flare-dock__compact-title { display: block; }
+    .flare-dock__tab[data-flare-tab-compact] .flare-dock__label { grid-template-columns: 4ch; }
+    .flare-dock__tab[data-flare-tab-compact][data-flare-tab-icon] > .flare-dock__label,
+    .flare-dock__tab[data-flare-tab-compact] .flare-dock__tab-template { display: none; }
+    .flare-dock__tab[data-flare-tab-compact] .flare-dock__compact-icon { display: inline-flex; }
+    .flare-dock__tab[data-flare-tab-compact] .flare-dock__compact-title { display: block; }
 
     .flare-tabs__scroll { max-inline-size: 25%; padding-inline: 0; }
     /* The arrows would otherwise hold the scroller narrower than a newly fitting run of tabs. */

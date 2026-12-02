@@ -1,0 +1,39 @@
+@page "/tabs-fit"
+@using Flare.Components
+@using Flare.Icons
+
+@* Fit shares the bar width. The narrow set is wide enough for three tabs to be measured but not for
+   text, so the icon tabs go compact and the iconless one keeps its label. The wide set must stay
+   readable. A real browser is needed: the compact state is measured, not written by the markup. *@
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div id="narrow-frame" style="width:160px">
+        <FlareTabs Overflow="TabsOverflow.Fit">
+            <FlareTab Label="Alpha report">
+                <LeadingIcon><FlareIconView Value="FlareIcons.Folder" /></LeadingIcon>
+                <ChildContent><span>Alpha</span></ChildContent>
+            </FlareTab>
+            <FlareTab Label="Beta report">
+                <LeadingIcon><FlareIconView Value="FlareIcons.Tune" /></LeadingIcon>
+                <ChildContent><span>Beta</span></ChildContent>
+            </FlareTab>
+            <FlareTab Label="Plain report">
+                <ChildContent><span>Plain</span></ChildContent>
+            </FlareTab>
+        </FlareTabs>
+    </div>
+    <div id="wide-frame" style="width:800px">
+        <FlareTabs Overflow="TabsOverflow.Fit">
+            <FlareTab Label="Alpha report">
+                <LeadingIcon><FlareIconView Value="FlareIcons.Folder" /></LeadingIcon>
+                <ChildContent><span>Alpha</span></ChildContent>
+            </FlareTab>
+            <FlareTab Label="Beta report">
+                <LeadingIcon><FlareIconView Value="FlareIcons.Tune" /></LeadingIcon>
+                <ChildContent><span>Beta</span></ChildContent>
+            </FlareTab>
+            <FlareTab Label="Plain report">
+                <ChildContent><span>Plain</span></ChildContent>
+            </FlareTab>
+        </FlareTabs>
+    </div>
+</FlareThemeProvider>

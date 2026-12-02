@@ -1,0 +1,18 @@
+@* BarOnly renders the tab strip without a panel container: FlareTab children are descriptors and
+   the host places the selected content itself, here a card that follows the active tab. *@
+<FlareCard Variant="CardVariant.Outlined" Padding="FlareSpacing.None">
+    <FlareTabs BarOnly @bind-ActiveIndex="_active">
+        @foreach (var t in _tabs)
+        {
+            <FlareTab Label="@t" />
+        }
+    </FlareTabs>
+    <FlareStack Padding="FlareSpacing.Medium">
+        <FlareText Typo="TypographyScale.BodyMedium">@_tabs[_active]</FlareText>
+    </FlareStack>
+</FlareCard>
+
+@code {
+    private int _active;
+    private readonly string[] _tabs = ["Overview", "Details", "History"];
+}
