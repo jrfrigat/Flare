@@ -820,10 +820,13 @@ button.flare-editor-breadcrumb-bar__segment-button {
     background: transparent;
 }
 
-.flare-dock__canvas > .flare-dock__overlay { z-index: 5; }
+/* An opened flyout wins over the rails it overlaps - the bottom overlay spans the full width.
+   The dismissal backdrop stays at 4, below the rail, so a rail is clickable wherever no pane
+   covers it. */
+.flare-dock__canvas > .flare-dock__overlay { z-index: 9; }
 .flare-dock__canvas > .flare-dock__header.flare-dock__overlay,
-.flare-dock__canvas > .flare-dock__caption.flare-dock__overlay { z-index: 6; }
-.flare-dock__canvas > .flare-dock__targets.flare-dock__overlay { z-index: 7; }
+.flare-dock__canvas > .flare-dock__caption.flare-dock__overlay { z-index: 10; }
+.flare-dock__canvas > .flare-dock__targets.flare-dock__overlay { z-index: 11; }
 .flare-dock__pane.flare-dock__overlay {
     background: var(--flare-ide-surface, var(--flare-color-surface));
     box-shadow: var(--flare-elevation-2);
