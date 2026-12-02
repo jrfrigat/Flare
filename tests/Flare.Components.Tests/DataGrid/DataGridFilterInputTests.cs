@@ -55,15 +55,18 @@ public class DataGridFilterInputTests : FlareTestContext
     }
 
     [Fact]
-    public async Task DebouncedText_AppliesAfterThePause()
+    public void DebouncedText_AppliesAfterThePause()
     {
         var cut = Render(Grid(80));
         cut.Find($".{Css.Classes.DataGrid.FilterRow} input").Input("Al");
 
         Assert.Equal(3, cut.FindAll($"tr.{Css.Classes.DataGrid.Row}").Count);
 
-        await Task.Delay(400, Xunit.TestContext.Current.CancellationToken);
-        cut.WaitForAssertion(() => Assert.Equal(2, cut.FindAll($"tr.{Css.Classes.DataGrid.Row}").Count));
+        // Wait for the applied filter instead of assuming a fixed pause is enough: the 80 ms timer
+        // can reach the renderer late on a loaded CI runner.
+        cut.WaitForAssertion(
+            () => Assert.Equal(2, cut.FindAll($"tr.{Css.Classes.DataGrid.Row}").Count),
+            TimeSpan.FromSeconds(10));
         var body = cut.Find("tbody").TextContent;
         Assert.Contains("Alice", body);
         Assert.Contains("Alan", body);
