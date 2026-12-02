@@ -994,10 +994,9 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   min-block-size: 6rem;
   max-inline-size: calc(100vw - var(--flare-overlay-viewport-inset-compact));
   max-block-size: calc(100dvh - var(--flare-overlay-viewport-inset-compact));
-  /* Native resize: a value list wider or taller than the panel is why the reader resizes it. The
-     box already scrolls, which is what CSS resize requires; the grid stores the chosen size. */
-  resize: both;
-  overflow: auto;
+  /* The shared panel resize gesture owns the grip. The panel must not scroll - the value list is the
+     scroller - or the absolutely positioned grip would travel with the content. */
+  overflow: hidden;
   padding: var(--flare-spacing-6);
   background: var(--flare-color-surface-container);
   border: var(--flare-border-divider);
@@ -1013,7 +1012,9 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 /* A user-chosen height gives the value checklist the extra room: it takes what the fixed controls
    leave instead of staying at its 11rem default. */
 .flare-datagrid__filter-menu--sized {
-  min-block-size: 10rem;
+  /* The panel does not scroll (the grip stays on its corner), so the minimum must fit the fixed
+     controls; only the value list may collapse. */
+  min-block-size: 20rem;
 }
 
 .flare-datagrid__filter-menu--sized > :not(.flare-datagrid__filter-menu-list) {
@@ -1023,7 +1024,22 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 .flare-datagrid__filter-menu--sized .flare-datagrid__filter-menu-list {
   flex: 1 1 auto;
   max-height: none;
-  min-block-size: 5rem;
+  min-block-size: 0;
+}
+
+/* The filter popup's grip for the shared panel resize gesture. The panel is positioned (absolute
+   before placement, fixed after), so the grip stays on its bottom-right corner. */
+.flare-datagrid__filter-resizer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  inline-size: var(--flare-spacing-8);
+  block-size: var(--flare-spacing-8);
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, var(--flare-color-outline) 50%);
+  opacity: 0.6;
+  touch-action: none;
+  border-bottom-right-radius: var(--flare-shape-small);
 }
 
 .flare-datagrid__filter-menu-label {

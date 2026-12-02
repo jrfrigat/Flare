@@ -103,6 +103,9 @@ public static class DataGrid
     public const string FilterMenuList = "flare-datagrid__filter-menu-list";
     /// <summary>The <c>flare-datagrid__filter-menu-list-scroll</c> CSS class.</summary>
     public const string FilterMenuListScroll = "flare-datagrid__filter-menu-list-scroll";
+    /// <summary>The <c>flare-datagrid__filter-resizer</c> CSS class: the filter popup's bottom-right
+    /// resize grip.</summary>
+    public const string FilterResizer = "flare-datagrid__filter-resizer";
     /// <summary>The <c>flare-datagrid__filter-op</c> CSS class: the icon and label of one filter
     /// operator inside a select.</summary>
     public const string FilterOp = "flare-datagrid__filter-op";

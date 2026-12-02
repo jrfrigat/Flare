@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization.Metadata;
+using Flare.Components.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
@@ -21,6 +22,7 @@ public partial class DataGridFilterMenu
 {
     [Inject] private IBrowserStorage Storage { get; set; } = default!;
     [Inject] private IBrowserViewportService Viewport { get; set; } = default!;
+    [Inject] private IPanelResizeJsService PanelResize { get; set; } = default!;
 
     /// <summary>Column key recorded on the filter this menu applies.</summary>
     [Parameter, EditorRequired] public string ColumnKey { get; set; } = "";
@@ -62,6 +64,8 @@ public partial class DataGridFilterMenu
     private ElementReference _triggerRef;
     private ElementReference _widgetRef;
     private FlarePopup? _popup;
+    private ElementReference _resizerRef;
+    private bool _resizeRegistered;
 
     private DataGridFilterMenuSizeState? _size;
     private double _liveWidth;
@@ -298,13 +302,50 @@ public partial class DataGridFilterMenu
         // The observer starts with the first render after opening; a pointer-down arms it, so the
         // placement engine's cap is never mistaken for a user resize.
         _ = SyncSizeWatchAsync();
+        _ = SyncResizeAsync();
         return Task.CompletedTask;
+    }
+
+    // Reconciles the shared resize gesture with the popup's open state. The grip is rendered only
+    // while the popup is open and the panel element exists; the placement engine observes the size
+    // it sets and keeps the panel on screen.
+    private async Task SyncResizeAsync()
+    {
+        if (!_open)
+        {
+            if (!_resizeRegistered) return;
+            _resizeRegistered = false;
+            try { await PanelResize.RemoveAsync(_resizerRef); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+            return;
+        }
+
+        var panel = _popup?.Panel ?? default;
+        if (_resizeRegistered || string.IsNullOrEmpty(panel.Id)) return;
+        try
+        {
+            await PanelResize.RegisterAsync(_resizerRef, panel);
+            _resizeRegistered = true;
+        }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
     }
 
     /// <inheritdoc />
     public override async ValueTask DisposeAsync()
     {
         _disposed = true;
+        if (_resizeRegistered)
+        {
+            _resizeRegistered = false;
+            try { await PanelResize.RemoveAsync(_resizerRef); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
         await DisposeSizeWatchAsync();
         await base.DisposeAsync();
     }

@@ -108,5 +108,14 @@
             <FlareButton Variant="ButtonVariant.Filled" Size="FlareSize.Sm"
                          OnClick="ApplyAsync">@CoreText["DataGrid_ApplyFilters"]</FlareButton>
         </div>
+
+        @if (_open)
+        {
+            @* The shared panel gesture's grip. Focusable and named: the pointer gesture has a keyboard
+               twin (arrow keys resize), so the popup is not pointer-only. The panel does not scroll,
+               so the grip stays on its corner. *@
+            <div class="@Css.Classes.DataGrid.FilterResizer" @ref="_resizerRef" role="separator"
+                 tabindex="0" aria-label="@CoreText["Dialog_Resize"]"></div>
+        }
     </FlarePopup>
 </span>

@@ -19,6 +19,10 @@ All notable changes to Flare are documented here. This project adheres to
 
 - A drawer with `LayoutMotion.Surface` keeps its panel inside the drawer's own grid cell, so an app bar above the drawer no longer overlaps the panel's top.
 
+### Changed
+
+- The DataGrid column filter popup resizes through the shared panel gesture: its grip is focusable and supports the arrow keys, and the chosen size is still remembered.
+
 ### Breaking changes
 
 - `FlareTabs.Collapsible` is removed; use `Overflow="TabsOverflow.Fold"`.

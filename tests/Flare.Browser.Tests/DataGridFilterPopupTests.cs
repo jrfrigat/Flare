@@ -57,9 +57,13 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
         var before = await menu.BoundingBoxAsync();
         Assert.NotNull(before);
 
-        // The native resize corner; the panel grows away from its top-left anchor.
-        var x = before!.X + before.Width - 6;
-        var y = before.Y + before.Height - 6;
+        // The shared resize grip; the panel grows away from its top-left anchor.
+        var grip = menu.Locator($".{DataGrid.FilterResizer}");
+        await Expect(grip).ToBeVisibleAsync();
+        var handle = await grip.BoundingBoxAsync();
+        Assert.NotNull(handle);
+        var x = handle!.X + handle.Width / 2;
+        var y = handle.Y + handle.Height / 2;
         await page.Mouse.MoveAsync(x, y);
         await page.Mouse.DownAsync();
         await page.Mouse.MoveAsync(x + 140, y + 90, new() { Steps = 12 });
@@ -89,6 +93,63 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
         Assert.NotNull(afterReload);
         Assert.InRange(afterReload!.Width, resized.Width - 2, resized.Width + 2);
         Assert.InRange(afterReload.Height, resized.Height - 2, resized.Height + 2);
+    }
+
+    [Fact]
+    public async Task FilterMenu_AtItsMinimumSize_KeepsTheActionsInside()
+    {
+        var page = await OpenAsync("/datagrid-filter-big");
+        var trigger = page.Locator($"button.{DataGrid.FilterTrigger}").First;
+        var menu = page.Locator($".{DataGrid.FilterMenu}");
+        await trigger.ClickAsync();
+        await Expect(menu).ToHaveAttributeAsync("data-flare-placed", "");
+
+        var grip = menu.Locator($".{DataGrid.FilterResizer}");
+        await Expect(grip).ToBeVisibleAsync();
+        var handle = await grip.BoundingBoxAsync();
+        Assert.NotNull(handle);
+        var x = handle!.X + handle.Width / 2;
+        var y = handle.Y + handle.Height / 2;
+        await page.Mouse.MoveAsync(x, y);
+        await page.Mouse.DownAsync();
+        await page.Mouse.MoveAsync(x - 400, y - 400, new() { Steps = 12 });
+        await page.Mouse.UpAsync();
+        await page.WaitForTimeoutAsync(300);
+
+        var panel = await menu.BoundingBoxAsync();
+        var apply = await menu.Locator($".{DataGrid.FilterMenuActions} button").Last.BoundingBoxAsync();
+        Assert.NotNull(panel);
+        Assert.NotNull(apply);
+        // The panel is the scroller for the controls; a squeezed panel must not clip the actions.
+        Assert.True(apply!.Y >= panel!.Y - 1,
+            $"the actions start above the panel: actions {apply.Y:0.#}, panel {panel.Y:0.#}");
+        Assert.True(apply.Y + apply.Height <= panel.Y + panel.Height + 1,
+            $"the actions are clipped: actions bottom {apply.Y + apply.Height:0.#}, panel bottom {panel.Y + panel.Height:0.#}");
+    }
+
+    [Fact]
+    public async Task FilterMenu_GripResizesWithTheKeyboard()
+    {
+        var page = await OpenAsync("/datagrid-filter-big");
+        var trigger = page.Locator($"button.{DataGrid.FilterTrigger}").First;
+        var menu = page.Locator($".{DataGrid.FilterMenu}");
+        await trigger.ClickAsync();
+        await Expect(menu).ToHaveAttributeAsync("data-flare-placed", "");
+
+        var grip = menu.Locator($".{DataGrid.FilterResizer}");
+        await Expect(grip).ToBeVisibleAsync();
+        var before = await menu.BoundingBoxAsync();
+        Assert.NotNull(before);
+
+        await grip.FocusAsync();
+        for (var i = 0; i < 4; i++) await page.Keyboard.PressAsync("ArrowRight");
+        for (var i = 0; i < 3; i++) await page.Keyboard.PressAsync("ArrowDown");
+        await page.WaitForTimeoutAsync(250);
+
+        var after = await menu.BoundingBoxAsync();
+        Assert.NotNull(after);
+        Assert.True(after!.Width >= before!.Width + 50, $"width {before.Width} -> {after.Width}");
+        Assert.True(after.Height >= before.Height + 35, $"height {before.Height} -> {after.Height}");
     }
 
     [Fact]
