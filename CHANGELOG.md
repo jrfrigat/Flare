@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.65.1] - 2026-12-02
+
+### Fixed
+
+- An opened flyout of `FlareDockWorkspace` is painted above the side rails it overlaps instead of being cut by them. The dismissal backdrop stays below the rails, so a rail remains clickable wherever no pane covers it.
+
 ## [0.65.0] - 2026-12-02
 
 ### Added
