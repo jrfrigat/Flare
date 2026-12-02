@@ -2593,7 +2593,7 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Tabs_Scrollable" xml:space="preserve">
     <value>Overflow scroll arrows</value>
   </data>
-  <data name="Tabs_Collapsible" xml:space="preserve">
+  <data name="Tabs_Fold" xml:space="preserve">
     <value>Folded overflow menu</value>
   </data>
   <data name="Tabs_Fit" xml:space="preserve">

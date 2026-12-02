@@ -37,7 +37,7 @@ public partial class FlareTabs
     private string? _fillClass => FillHeight ? $"{Css.Classes.Fill.Root} {Css.Classes.Tabs.Fill}" : null;
     private string? _overflowClass => Overflow switch
     {
-        TabsOverflow.Fold => Css.Classes.Tabs.Collapsible,
+        TabsOverflow.Fold => Css.Classes.Tabs.OverflowFold,
         TabsOverflow.Fit => Css.Classes.Tabs.Fit,
         _ => null,
     };

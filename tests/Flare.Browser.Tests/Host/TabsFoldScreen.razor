@@ -1,4 +1,4 @@
-@page "/tabs-collapsible"
+@page "/tabs-fold"
 @using Flare.Abstractions.Tokens
 
 @* Fold keeps the bar from scrolling: the tabs that do not fit go into the trailing overflow menu.
@@ -6,7 +6,7 @@
    along the other axis. *@
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <FlareThemeScope Theme="fluent2" Palette="fluent-blue" Mode="ThemeMode.Light">
-        <div id="collapsible" style="width:340px">
+        <div id="fold" style="width:340px">
             <FlareTabs Overflow="TabsOverflow.Fold">
                 @foreach (var t in _tabs)
                 {
@@ -32,7 +32,7 @@
         </div>
         @* content-visibility confines a fixed backdrop to this box - the Gallery's FlareLazy shape.
            The overflow menu must still dismiss from a click outside the box. *@
-        <div id="contained-collapsible"
+        <div id="contained-fold"
              style="content-visibility:auto;width:340px;min-height:120px;margin-top:24px">
             <FlareTabs Overflow="TabsOverflow.Fold">
                 @foreach (var t in _tabs)

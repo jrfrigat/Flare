@@ -9,33 +9,33 @@ namespace Flare.Browser.Tests;
 /// trailing overflow menu, while the active tab stays in the visible window. The default Scroll mode
 /// beside it is the scrolling strip it always was.
 /// </summary>
-public sealed class TabsCollapsibleTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
+public sealed class TabsFoldTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
     [Fact]
-    public async Task CollapsibleFoldsTheOverflowIntoTheMenu()
+    public async Task FoldFoldsTheOverflowIntoTheMenu()
     {
         await using var context = await fixture.Browser.NewContextAsync(new()
         {
             ViewportSize = new() { Width = 900, Height = 700 },
         });
         var page = await context.NewPageAsync();
-        await page.GotoAsync($"{fixture.BaseUrl}/tabs-collapsible");
+        await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
-        var more = page.Locator($"#collapsible .{Css.Classes.Tabs.More}");
+        var more = page.Locator($"#fold .{Css.Classes.Tabs.More}");
         await Expect(more).ToBeVisibleAsync();
-        await Expect(page.Locator($"#collapsible .{Css.Classes.Tabs.Scroll}")).ToHaveCountAsync(0);
+        await Expect(page.Locator($"#fold .{Css.Classes.Tabs.Scroll}")).ToHaveCountAsync(0);
 
         // The fold runs after the first measurement; some tabs must be folded and the active one visible.
-        var folded = page.Locator($"#collapsible .{Css.Classes.Tabs.Item}[data-flare-tabs-hidden]");
+        var folded = page.Locator($"#fold .{Css.Classes.Tabs.Item}[data-flare-tabs-hidden]");
         await Expect(folded.First).ToHaveCountAsync(1);
 
-        var active = page.Locator("#collapsible [role=tab][aria-selected=true]");
+        var active = page.Locator("#fold [role=tab][aria-selected=true]");
         await Expect(active).ToBeVisibleAsync();
         Assert.Null(await active.GetAttributeAsync("data-flare-tabs-hidden"));
 
         // The menu lists exactly the folded tabs.
         await more.Locator("button").ClickAsync();
-        var overflowTabs = page.Locator($"#collapsible .{Css.Classes.Tabs.OverflowTab}");
+        var overflowTabs = page.Locator($"#fold .{Css.Classes.Tabs.OverflowTab}");
         await Expect(overflowTabs.First).ToBeVisibleAsync();
         Assert.Equal(await folded.CountAsync(), await overflowTabs.CountAsync());
 
@@ -45,14 +45,14 @@ public sealed class TabsCollapsibleTests(BrowserFixture fixture) : IClassFixture
         await target.ClickAsync();
         await Expect(overflowTabs).ToHaveCountAsync(0);
 
-        var nowActive = page.Locator($"#collapsible [role=tab][aria-selected=true]");
+        var nowActive = page.Locator($"#fold [role=tab][aria-selected=true]");
         await Expect(nowActive).ToHaveTextAsync(targetLabel);
         await Expect(nowActive).ToBeVisibleAsync();
         Assert.Null(await nowActive.GetAttributeAsync("data-flare-tabs-hidden"));
     }
 
     [Fact]
-    public async Task CollapsibleMenuClosesOnAClickOutsideAContainedBox()
+    public async Task FoldMenuClosesOnAClickOutsideAContainedBox()
     {
         // The Gallery wraps every demo in FlareLazy (content-visibility: auto), which confines a fixed
         // backdrop to the box. The overflow menu must dismiss from a click outside it regardless.
@@ -61,9 +61,9 @@ public sealed class TabsCollapsibleTests(BrowserFixture fixture) : IClassFixture
             ViewportSize = new() { Width = 900, Height = 700 },
         });
         var page = await context.NewPageAsync();
-        await page.GotoAsync($"{fixture.BaseUrl}/tabs-collapsible");
+        await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
-        var section = page.Locator("#contained-collapsible");
+        var section = page.Locator("#contained-fold");
         var more = section.Locator($".{Css.Classes.Tabs.More}");
         await Expect(more).ToBeVisibleAsync();
 
@@ -83,7 +83,7 @@ public sealed class TabsCollapsibleTests(BrowserFixture fixture) : IClassFixture
             ViewportSize = new() { Width = 900, Height = 700 },
         });
         var page = await context.NewPageAsync();
-        await page.GotoAsync($"{fixture.BaseUrl}/tabs-collapsible");
+        await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
         // Wait for the app to render before measuring; a count assertion on an element that should be
         // absent passes vacuously against an empty page.
@@ -100,14 +100,14 @@ public sealed class TabsCollapsibleTests(BrowserFixture fixture) : IClassFixture
     }
 
     [Fact]
-    public async Task CollapsibleFoldsVerticallyToo()
+    public async Task FoldFoldsVerticallyToo()
     {
         await using var context = await fixture.Browser.NewContextAsync(new()
         {
             ViewportSize = new() { Width = 900, Height = 700 },
         });
         var page = await context.NewPageAsync();
-        await page.GotoAsync($"{fixture.BaseUrl}/tabs-collapsible");
+        await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
         await Expect(page.Locator($"#vertical .{Css.Classes.Tabs.More}")).ToBeVisibleAsync();
         await Expect(page.Locator($"#vertical .{Css.Classes.Tabs.Item}[data-flare-tabs-hidden]").First)
@@ -119,9 +119,9 @@ public sealed class TabsCollapsibleTests(BrowserFixture fixture) : IClassFixture
     {
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
-        await page.GotoAsync($"{fixture.BaseUrl}/tabs-collapsible");
+        await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
-        var section = page.Locator("#collapsible");
+        var section = page.Locator("#fold");
         var more = section.Locator($".{Css.Classes.Tabs.More}");
         await Expect(more).ToBeVisibleAsync();
         await SetTabWidthsAsync(section, 27);
@@ -135,9 +135,9 @@ public sealed class TabsCollapsibleTests(BrowserFixture fixture) : IClassFixture
     {
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
-        await page.GotoAsync($"{fixture.BaseUrl}/tabs-collapsible");
+        await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
-        var section = page.Locator("#collapsible");
+        var section = page.Locator("#fold");
         await Expect(section.Locator($".{Css.Classes.Tabs.More}")).ToBeVisibleAsync();
         await SetTabWidthsAsync(section, 30, 160);
         await section.Locator("[role=tab][aria-selected=true]").PressAsync("End");

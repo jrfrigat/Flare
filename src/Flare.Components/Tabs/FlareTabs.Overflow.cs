@@ -74,7 +74,7 @@ public partial class FlareTabs
         catch (InvalidOperationException) { }
     }
 
-    /// <summary>Receives the visible window of a collapsible tab bar: the first visible index and how
+    /// <summary>Receives the visible window of a folding tab bar: the first visible index and how
     /// many tabs fit. Tabs outside the window are folded into the overflow menu.</summary>
     /// <param name="start">Zero-based index of the first visible tab.</param>
     /// <param name="visible">How many tabs fit in the bar.</param>

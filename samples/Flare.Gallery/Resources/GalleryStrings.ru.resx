@@ -2593,7 +2593,7 @@
   <data name="Tabs_Scrollable" xml:space="preserve">
     <value>Стрелки прокрутки при переполнении</value>
   </data>
-  <data name="Tabs_Collapsible" xml:space="preserve">
+  <data name="Tabs_Fold" xml:space="preserve">
     <value>Складывание в меню переполнения</value>
   </data>
   <data name="Tabs_Fit" xml:space="preserve">

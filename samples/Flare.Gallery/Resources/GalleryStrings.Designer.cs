@@ -10633,11 +10633,11 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Collapsible overflow menu.
+        ///   Ищет локализованную строку, похожую на Folded overflow menu.
         /// </summary>
-        public static string Tabs_Collapsible {
+        public static string Tabs_Fold {
             get {
-                return ResourceManager.GetString("Tabs_Collapsible", resourceCulture);
+                return ResourceManager.GetString("Tabs_Fold", resourceCulture);
             }
         }
 

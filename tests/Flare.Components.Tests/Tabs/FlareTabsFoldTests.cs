@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace Flare.Components.Tests;
 
-public class FlareTabsCollapsibleTests : FlareTestContext
+public class FlareTabsFoldTests : FlareTestContext
 {
     private static RenderFragment Tabs(EventCallback secondClick = default) => b =>
     {
@@ -16,7 +16,7 @@ public class FlareTabsCollapsibleTests : FlareTestContext
     };
 
     [Fact]
-    public void Collapsible_RendersTheOverflowControlBesideTheTablist()
+    public void Fold_RendersTheOverflowControlBesideTheTablist()
     {
         var cut = Render<FlareTabs>(p => p
             .Add(x => x.Overflow, TabsOverflow.Fold)
@@ -28,7 +28,7 @@ public class FlareTabsCollapsibleTests : FlareTestContext
     }
 
     [Fact]
-    public void WithoutCollapsible_ThereIsNoOverflowControl()
+    public void WithoutFold_ThereIsNoOverflowControl()
     {
         var cut = Render<FlareTabs>(p => p.Add(x => x.ChildContent, Tabs()));
 

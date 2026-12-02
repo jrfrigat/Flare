@@ -4,7 +4,7 @@
 [семантическому версионированию](https://semver.org/). Записи, отсутствующие в этом файле,
 показываются на английском из `CHANGELOG.md`.
 
-## [Unreleased]
+## [0.65.0] - 2026-12-02
 
 ### Добавлено
 
@@ -12,17 +12,6 @@
 - `FlareTabs.BarOnly` рисует полосу без контейнера панелей, поэтому хост сам размещает содержимое выбранной вкладки; дети `FlareTab` тогда служат дескрипторами вкладок.
 - `FlareTabs.ActiveKey` и `ActiveKeyChanged` выбирают вкладку по стабильному `FlareTab.Key`, в том числе после переупорядочивания и добавления вкладок.
 - Адаптивное сжатие вкладок в `FlareDockWorkspace` помечает каждую сжатую вкладку общим атрибутом `data-flare-tab-compact` вместо атрибута всей полосы, поэтому тема оформляет сжатые вкладки одинаково в базовой полосе и в доке.
-
-### Изменения совместимости
-
-- `FlareTabs.Collapsible` удален; используйте `Overflow="TabsOverflow.Fold"`.
-- `FlareToolPanelGroup` удален. Область инструментов с вкладками собирается из `FlareTabs` и по одному `FlareTab` на инструмент; `FlareToolPanel` остается самостоятельной сворачиваемой панелью, у него больше нет `Icon`/`Key` и режима вкладки.
-- Класс `flare-tabs--tool` (`Css.Classes.Tabs.Tool`) и токены `--flare-tabs-tool-*` (`TabsTokens.Tool*`) удалены вместе с группой.
-
-## [0.65.0] - 2026-12-01
-
-### Добавлено
-
 - `FlareDockWorkspace.GroupTabs` настраивает полосу вкладок каждой группы через запись `DockGroupTabs`: `Placement` выбирает верхний, нижний, левый или правый край, `Variant` задает `TabsVariant`, а `Rotation` поворачивает подписи через `TabLabelRotation`. Левая или правая полоса - вертикальный столбец, рядом с которым ужимается панель, а заголовок группы остается сверху на всю ширину. Группа без записи использует верхний край, вариант по умолчанию и без поворота.
 - `FlareDockWorkspace.BottomPanel` показывает вторую ветку вертикального сплита как сворачиваемую нижнюю панель. `Collapsed` оставляет полосу у нижнего края, `Overlay` выводит ветку поверх полосы, не занимая высоту первой ветки, а `Docked` сохраняет обычный сплит. `DockPanelSide.Bottom` обозначает такую полосу.
 - `FlarePopover.Resizable` позволяет пользователю менять размер popover за правый нижний угол. У жеста есть клавиатурный аналог, соблюдаются `MinWidth`/`MaxWidth`/`MaxHeight`, панель остается в пределах окна и привязанной к якорю. По умолчанию `false`.
@@ -33,8 +22,11 @@
 
 ### Изменения совместимости
 
+- `FlareTabs.Collapsible` удален; используйте `Overflow="TabsOverflow.Fold"`.
+- Класс сворачивания переименован: `flare-tabs--collapsible` (`Css.Classes.Tabs.Collapsible`) стал `flare-tabs--fold` (`Css.Classes.Tabs.OverflowFold`).
+- `FlareToolPanelGroup` удален. Область инструментов с вкладками собирается из `FlareTabs` и по одному `FlareTab` на инструмент; `FlareToolPanel` остается самостоятельной сворачиваемой панелью, у него больше нет `Icon`/`Key` и режима вкладки.
+- Класс `flare-tabs--tool` (`Css.Classes.Tabs.Tool`) и токены `--flare-tabs-tool-*` (`TabsTokens.Tool*`) удалены вместе с группой.
 - `TabStripPlacement` и `FlareDockWorkspace.TabStripPlacement`/`TabStripPlacementForGroup` удалены. Настраивайте каждую группу через `GroupTabs` и запись `DockGroupTabs`; расположения задаются типом `TabsPlacement`, который использует `FlareTabs`.
-- `FlareToolPanelGroup.TabStripPlacement` заменен на `Placement` типа `TabsPlacement`. Поддерживаются верхний и нижний края; для левого и правого полоса остается сверху.
 
 ## [0.64.0] - 2026-12-01
 

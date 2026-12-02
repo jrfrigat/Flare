@@ -25,7 +25,7 @@ public class FlareTabsOverflowTests : FlareTestContext
         var cut = Render<FlareTabs>(p => p.Add(x => x.ChildContent, Tabs()));
 
         var root = cut.Find($".{Css.Classes.Tabs.Root}");
-        Assert.DoesNotContain(Css.Classes.Tabs.Collapsible, root.ClassList);
+        Assert.DoesNotContain(Css.Classes.Tabs.OverflowFold, root.ClassList);
         Assert.DoesNotContain(Css.Classes.Tabs.Fit, root.ClassList);
         Assert.Empty(cut.FindAll($".{Css.Classes.Tabs.More}"));
     }
@@ -37,7 +37,7 @@ public class FlareTabsOverflowTests : FlareTestContext
             .Add(x => x.Overflow, TabsOverflow.Fold)
             .Add(x => x.ChildContent, Tabs()));
 
-        Assert.Contains(Css.Classes.Tabs.Collapsible, cut.Find($".{Css.Classes.Tabs.Root}").ClassList);
+        Assert.Contains(Css.Classes.Tabs.OverflowFold, cut.Find($".{Css.Classes.Tabs.Root}").ClassList);
         Assert.Single(cut.FindAll($".{Css.Classes.Tabs.More}"));
     }
 
@@ -50,7 +50,7 @@ public class FlareTabsOverflowTests : FlareTestContext
 
         var root = cut.Find($".{Css.Classes.Tabs.Root}");
         Assert.Contains(Css.Classes.Tabs.Fit, root.ClassList);
-        Assert.DoesNotContain(Css.Classes.Tabs.Collapsible, root.ClassList);
+        Assert.DoesNotContain(Css.Classes.Tabs.OverflowFold, root.ClassList);
         Assert.Empty(cut.FindAll($".{Css.Classes.Tabs.More}"));
     }
 

@@ -551,26 +551,26 @@
   border: 0;
 }
 
-/* Collapsible: the bar does not scroll and the tabs that do not fit fold into the trailing overflow
+/* Fold: the bar does not scroll and the tabs that do not fit fold into the trailing overflow
    menu. The fold itself is an attribute the measurer writes; these rules only take the scroll
    surfaces away and place the menu beside the bar (below it when the bar is vertical). */
-.flare-tabs--collapsible .flare-tabs__bar-wrap {
+.flare-tabs--fold .flare-tabs__bar-wrap {
   flex-wrap: nowrap;
 }
 
-.flare-tabs--collapsible .flare-scroller__content {
+.flare-tabs--fold .flare-scroller__content {
   overflow: hidden;
 }
 
-.flare-tabs--collapsible .flare-tabs__bar {
+.flare-tabs--fold .flare-tabs__bar {
   overflow: hidden;
 }
 
-.flare-tabs--vertical.flare-tabs--collapsible .flare-scroller__content {
+.flare-tabs--vertical.flare-tabs--fold .flare-scroller__content {
   flex-direction: column;
 }
 
-.flare-tabs--collapsible [data-flare-tabs-hidden] {
+.flare-tabs--fold [data-flare-tabs-hidden] {
   display: none;
 }
 
