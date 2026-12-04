@@ -1179,6 +1179,15 @@
   <data name="DataGrid_FooterPagerDesc" xml:space="preserve">
     <value>ShowPager=false вместе с FooterContent (нижний аналог панели инструментов): FlareDataGridPager и быстрый фильтр находятся в подвале, получая таблицу из каскада, чтобы элементы управления можно было размещать где угодно.</value>
   </data>
+  <data name="DataGrid_FillHeightTitle" xml:space="preserve">
+    <value>Заполнение доступной высоты</value>
+  </data>
+  <data name="DataGrid_FillHeightDesc" xml:space="preserve">
+    <value>Без Height сетка занимает высоту, которую дает контейнер: карточка задает 24rem, и сетка заполняет их. Height="auto" возвращает высоту по содержимому, а явный Height, например 220px, ограничивает компонент.</value>
+  </data>
+  <data name="DataGrid_FillHeightOptOut" xml:space="preserve">
+    <value>Height="auto": высота по содержимому</value>
+  </data>
   <data name="Dialog_Title" xml:space="preserve">
     <value>Диалог</value>
   </data>

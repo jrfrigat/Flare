@@ -393,18 +393,18 @@ Three rules of thumb:
   works by replacing the element's height with a share of its parent's - so when `Style` declares a
   `height`, that height wins and `FillHeight` is ignored on that box. You do not have to get the
   combination right; the written number is what you get.
-- **Every link below it needs it.** A grid in a tab set in a card needs `FillHeight` on the grid, on
-  the tab set, on the card *and* on the content region; one missing link resolves to `auto` and the
-  whole chain collapses to content height. The switch is on the container family - `FlareCard`,
-  `FlarePaper`, `FlareStack`, `FlareGrid`, `FlareCol`, `FlareTabs`, `FlareDataGrid`,
-  `FlareLayoutContent` - and means the same thing on all of them.
-- **`Height` and `FillHeight` are alternatives.** `Height="400px"` is a number you wrote down;
-  `FillHeight` is the number the layout works out. When both are set, `FillHeight` wins.
+- **Every container above the grid needs it.** A grid in a tab set in a card needs `FillHeight` on the
+  tab set, on the card *and* on the content region; the grid itself fills by default. One missing link
+  resolves to `auto` and the whole chain collapses to content height. The switch is on the container
+  family - `FlareCard`, `FlarePaper`, `FlareStack`, `FlareGrid`, `FlareCol`, `FlareTabs`,
+  `FlareDataGrid`, `FlareLayoutContent` - and means the same thing on all of them.
+- **A grid with no `Height` fills its box.** That is the default and the same number `FillHeight`
+  asks for; `Height="400px"` is a number you wrote down instead. When both are set, `FillHeight` wins.
 - **`Height` caps the WHOLE component, in every mode.** Toolbar, pager and footer are inside the
   budget; only the rows scroll. An absolute length is a cap - a grid with fewer rows than that is as
   tall as its rows. A percentage is a height rather than a cap, and still needs an ancestor with a
-  definite height, which is what `FillHeight` says without a number. `Height="auto"` (or `null`)
-  removes the cap and lets the page scroll instead.
+  definite height. `Height="auto"` or `"none"` opts out of filling, removes the cap and lets the page
+  scroll instead; leaving `Height` unset fills the parent.
 
 Size, paging and row recycling are three separate questions in `FlareDataGrid`, not one mode switch.
 Scrolling is not among them: a grid scrolls when its rows do not fit the height it was given, paged
@@ -412,14 +412,16 @@ or not.
 
 | Parameter | What it decides | Default |
 | :-- | :-- | :-- |
-| `Height` / `FillHeight` | how tall the component is, and so whether it scrolls | `400px` |
+| `Height` / `FillHeight` | how tall the component is, and so whether it scrolls | fills the parent |
 | `PageSize` | `0` puts every row on one page; a positive size adds the pager | `0` |
 | `StickyHeader` | whether the header stays put while the rows scroll under it | `true` |
 | `Virtual` | only the rows in view live in the DOM - and nothing else changes | auto |
 
 `Virtual` composes with all of the above: a virtualized grid pages, groups, indents its tree, expands
 detail rows and reorders exactly like one that is not. Left unset it decides for itself - an in-memory
-set of more than 500 rows, in a grid with a height to scroll in, is recycled. Set it to `false` when
+set of more than 500 rows, in a grid with an explicit `Height` or `FillHeight` to scroll in, is recycled.
+A default-fill grid cannot know its parent's height at render time, so give a large one `Virtual="true"`
+explicitly. Set it to `false` when
 every row must be in the DOM for the browser's own find or for printing.
 
 ---

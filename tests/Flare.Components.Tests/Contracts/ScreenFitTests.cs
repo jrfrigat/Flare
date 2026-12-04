@@ -121,12 +121,12 @@ public sealed class ScreenFitTests : FlareTestContext
         Assert.Contains("--_flare-datagrid-height:50%", root.GetAttribute("style"), StringComparison.Ordinal);
     }
 
+    // A grid with no written height spends what its box gives it. The grid's own modifier carries the
+    // default (content flex basis plus block-size); the shared zero-basis class belongs to FillHeight.
     [Theory]
     [InlineData(null)]
     [InlineData("")]
-    [InlineData("auto")]
-    [InlineData("none")]
-    public void DataGrid_Height_Unset_LeavesTheGridToGrow(string? height)
+    public void DataGrid_WithoutAHeight_FillsItsBox(string? height)
     {
         var cut = Render<FlareDataGrid<Row>>(p => p
             .Add(x => x.Items, Rows(5))
@@ -134,9 +134,47 @@ public sealed class ScreenFitTests : FlareTestContext
             .Add(x => x.Columns, OneColumn()));
 
         var root = cut.Find($".{Css.Classes.DataGrid.Root}");
+        Assert.DoesNotContain(Css.Classes.Fill.Root, root.ClassName, StringComparison.Ordinal);
+        Assert.Contains(Css.Classes.DataGrid.Fill, root.ClassName, StringComparison.Ordinal);
         Assert.DoesNotContain(Css.Classes.DataGrid.Bounded, root.ClassName, StringComparison.Ordinal);
         Assert.DoesNotContain(Css.Classes.DataGrid.Sized, root.ClassName, StringComparison.Ordinal);
         Assert.DoesNotContain("--_flare-datagrid-height", root.GetAttribute("style") ?? "", StringComparison.Ordinal);
+    }
+
+    // The old content-sized behavior is still reachable, but now it is the explicit choice rather than
+    // what a missing Height happens to mean.
+    [Theory]
+    [InlineData("auto")]
+    [InlineData("none")]
+    public void DataGrid_HeightAuto_GrowsWithItsContent(string height)
+    {
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, Rows(5))
+            .Add(x => x.Height, height)
+            .Add(x => x.Columns, OneColumn()));
+
+        var root = cut.Find($".{Css.Classes.DataGrid.Root}");
+        Assert.DoesNotContain(Css.Classes.Fill.Root, root.ClassName, StringComparison.Ordinal);
+        Assert.DoesNotContain(Css.Classes.DataGrid.Fill, root.ClassName, StringComparison.Ordinal);
+        Assert.DoesNotContain(Css.Classes.DataGrid.Bounded, root.ClassName, StringComparison.Ordinal);
+        Assert.DoesNotContain(Css.Classes.DataGrid.Sized, root.ClassName, StringComparison.Ordinal);
+        Assert.DoesNotContain("--_flare-datagrid-height", root.GetAttribute("style") ?? "", StringComparison.Ordinal);
+    }
+
+    // "Fill your parent" and "be this tall" remain contradictory for the default fill as well. A height
+    // written in Style is the more specific instruction and keeps its box instead of taking a share.
+    [Fact]
+    public void DataGrid_WrittenStyleHeight_BeatsTheDefaultFill()
+    {
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, Rows(5))
+            .Add(x => x.Style, "height:320px")
+            .Add(x => x.Columns, OneColumn()));
+
+        var root = cut.Find($".{Css.Classes.DataGrid.Root}");
+        Assert.DoesNotContain(Css.Classes.Fill.Root, root.ClassName, StringComparison.Ordinal);
+        Assert.DoesNotContain(Css.Classes.DataGrid.Fill, root.ClassName, StringComparison.Ordinal);
+        Assert.Equal("height:320px", root.GetAttribute("style"));
     }
 
     [Fact]
@@ -214,12 +252,13 @@ public sealed class ScreenFitTests : FlareTestContext
     }
 
     // Recycling no longer changes anything but the number of rows in the DOM, so the grid can decide for
-    // itself. It only decides YES with a height to scroll in - Virtualize derives its window from a
-    // scroll container, and an unbounded one has no extent - and only for a set worth recycling. Both
-    // guards matter: switching it on where it cannot work is the 0.26.2 bug, arrived at by accident.
+    // itself. It only decides YES with a height it was explicitly given - Virtualize derives its window
+    // from a scroll container, and an unbounded one has no extent - and only for a set worth recycling.
+    // A default-fill grid cannot know its parent at render time, so a large one takes Virtual explicitly.
+    // Both guards matter: switching it on where it cannot work is the 0.26.2 bug, arrived at by accident.
     [Theory]
-    [InlineData(600, "400px", null, true)]   // large set, a height: recycle
-    [InlineData(600, null, null, false)]     // no height: nothing to scroll in, so no window to compute
+    [InlineData(600, "400px", null, true)]   // large set, an explicit height: recycle
+    [InlineData(600, null, null, false)]     // default fill: the parent height is unknown, so no window
     [InlineData(100, "400px", null, false)]  // small set: every row in the DOM is cheaper than the machinery
     [InlineData(600, "400px", false, false)] // an explicit no is a no
     [InlineData(600, "400px", true, true)]   // an explicit yes is a yes

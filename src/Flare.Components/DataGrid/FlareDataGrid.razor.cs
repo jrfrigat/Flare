@@ -31,7 +31,8 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     //
     // A height, because Virtualize derives its window from a scroll container: an unbounded grid's
     // container has no scrollable extent, so the window is computed once, comes out tiny and never
-    // grows. Switching recycling on by accident is therefore worse than leaving it off.
+    // grows. A default-fill grid's parent is not knowable here, so only a written Height or FillHeight
+    // turns this on; a large default-fill grid asks for Virtual explicitly.
     //
     // An in-memory source, because the total is what the decision is made from. A provider reports its
     // total only after a load, so an auto decision would fetch the whole set once, discover it is large,
@@ -119,7 +120,15 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private string? _hoverable => _effectiveHoverable ? Css.Classes.DataGrid.Hoverable : null;
     private string? _dense => _effectiveDense ? Css.Classes.DataGrid.Dense : null;
     private string? _bordered => Bordered ? Css.Classes.DataGrid.Bordered : null;
-    private string? _fill => FillHeight ? $"{Css.Classes.Fill.Root} {Css.Classes.DataGrid.Fill}" : null;
+    // Filling is the default: a grid without a written Height spends the height its box gives it. The
+    // grid's own modifier carries the whole default (a content flex basis plus block-size, see
+    // datagrid.css); only FillHeight adds the shared zero-basis class, because that is what its
+    // callers already get and the two bases behave differently in an auto-height flex parent.
+    private string? _fill => !_fillsHeight || DeclaresOwnHeight(Style)
+        ? null
+        : FillHeight
+            ? $"{Css.Classes.Fill.Root} {Css.Classes.DataGrid.Fill}"
+            : Css.Classes.DataGrid.Fill;
 
     // Stable render key for a row (RowKey selector, else the item reference).
     private object _rowKey(TItem item) => RowKey?.Invoke(item) ?? item!;
@@ -140,12 +149,17 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         ? $"{Css.Classes.DataGrid.Wrapper} {Css.Classes.DataGrid.WrapperStickyHead}"
         : Css.Classes.DataGrid.Wrapper;
 
-    // "auto"/"none" are the CSS words for "no height of my own"; null and empty say the same thing in
-    // C#. All four mean the grid grows with its rows and the page scrolls.
+    // An unset Height now means "fill what the box gives me", so the wording changed with the default.
+    // A written length or a percentage is a height of the grid's own; "auto"/"none" is the explicit
+    // opt-out and the grid grows with its rows while the page scrolls.
+    private bool _heightOptOut => string.Equals(_effectiveHeight, "auto", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(_effectiveHeight, "none", StringComparison.OrdinalIgnoreCase);
+
     private bool _hasHeight => !FillHeight
         && !string.IsNullOrWhiteSpace(_effectiveHeight)
-        && !_effectiveHeight!.Equals("auto", StringComparison.OrdinalIgnoreCase)
-        && !_effectiveHeight!.Equals("none", StringComparison.OrdinalIgnoreCase);
+        && !_heightOptOut;
+
+    private bool _fillsHeight => FillHeight || string.IsNullOrWhiteSpace(_effectiveHeight);
 
     // A percentage sizes the component; anything else caps it. The distinction is not cosmetic: a
     // percentage max-height against a content-sized parent computes to none, so a cap written in

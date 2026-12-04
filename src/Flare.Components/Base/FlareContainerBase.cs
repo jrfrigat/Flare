@@ -42,7 +42,7 @@ public abstract class FlareContainerBase : FlareComponentBase
     // so it wins and the fill is dropped. The alternative - basing the flex on the height instead of on
     // zero - fixes this case and breaks a commoner one, because an item whose basis is its full height
     // takes its shrink out of its siblings, squashing the toolbar or header it sits next to.
-    private static bool DeclaresOwnHeight(string? style)
+    internal static bool DeclaresOwnHeight(string? style)
     {
         if (string.IsNullOrWhiteSpace(style)) return false;
 

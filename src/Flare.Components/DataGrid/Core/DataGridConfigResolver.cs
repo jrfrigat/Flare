@@ -14,8 +14,9 @@ public static class DataGridConfigResolver
     public static bool ResolveInfiniteScroll(bool? flat, DataGridVirtualization? grouped) =>
         grouped?.InfiniteScroll ?? flat ?? false;
 
-    /// <summary>Resolves the effective grid height.</summary>
-    public static string ResolveHeight(string? flat, DataGridVirtualization? grouped, string defaultVal = "400px") =>
+    /// <summary>Resolves the effective grid height. The default is unset, which makes the grid fill its
+    /// parent; a written value caps it.</summary>
+    public static string? ResolveHeight(string? flat, DataGridVirtualization? grouped, string? defaultVal = null) =>
         grouped?.Height ?? flat ?? defaultVal;
 
     /// <summary>Resolves the row count above which virtualization turns on.</summary>
