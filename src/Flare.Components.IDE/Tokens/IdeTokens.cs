@@ -109,6 +109,8 @@ public sealed record IdeTokens
     [CssVar(Names.ToolbarGap)] public string ToolbarGap { get; init; } = Var(Css.Tokens.Spacing.S2);
     /// <summary>Design override for <c>--flare-ide-toolbar-dense-gap</c>.</summary>
     [CssVar(Names.ToolbarDenseGap)] public string ToolbarDenseGap { get; init; } = Var(Css.Tokens.Spacing.S1);
+    /// <summary>Design override for <c>--flare-ide-toolbar-margin-block</c>.</summary>
+    [CssVar(Names.ToolbarMarginBlock)] public string ToolbarMarginBlock { get; init; } = Var(Css.Tokens.Spacing.S2);
     /// <summary>Design override for <c>--flare-ide-toolbar-edge-color</c>.</summary>
     [CssVar(Names.ToolbarEdgeColor)] public string ToolbarEdgeColor { get; init; } = Var(Css.Tokens.Color.OutlineVariant);
     /// <summary>Design override for <c>--flare-ide-toolbar-well-surface</c>.</summary>

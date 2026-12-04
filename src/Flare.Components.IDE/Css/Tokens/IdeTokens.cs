@@ -115,6 +115,8 @@ public static class Vars
     public const string ToolbarGap = "--flare-ide-toolbar-gap";
     /// <summary>CSS custom property <c>--flare-ide-toolbar-dense-gap</c>.</summary>
     public const string ToolbarDenseGap = "--flare-ide-toolbar-dense-gap";
+    /// <summary>External space above and below a toolbar, separate from its inner padding.</summary>
+    public const string ToolbarMarginBlock = "--flare-ide-toolbar-margin-block";
     /// <summary>CSS custom property <c>--flare-ide-toolbar-edge-color</c>.</summary>
     public const string ToolbarEdgeColor = "--flare-ide-toolbar-edge-color";
     /// <summary>CSS custom property <c>--flare-ide-toolbar-well-surface</c>.</summary>

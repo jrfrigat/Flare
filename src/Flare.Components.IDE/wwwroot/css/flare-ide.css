@@ -317,6 +317,9 @@
     box-sizing: border-box;
     gap: var(--flare-ide-toolbar-gap, var(--flare-ide-spacing-2, var(--flare-spacing-2)));
     padding: var(--flare-ide-toolbar-padding, var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-4, var(--flare-spacing-4)));
+    /* External breathing room, not the inner padding: a host that stacks menu, command rows and tabs
+       gets a gap around each row without a local margin. The theme's spacing step supplies it. */
+    margin-block: var(--flare-ide-toolbar-margin-block, var(--flare-spacing-2));
     min-height: var(--flare-ide-toolbar-height, 36px);
     flex-wrap: wrap;
     background: var(--flare-ide-toolbar-surface, var(--flare-ide-commandbar-bg, transparent));
