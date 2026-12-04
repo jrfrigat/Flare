@@ -1,21 +1,22 @@
 @* The screen-fit chain, end to end. The box below has a height; FillHeight makes the tab set spend it
    instead of growing to its content, and the grid inside takes what is left under the bar and scrolls
-   in its own box with a sticky header. Turn the switch off to see the default: the panel is as tall as
-   its content, the grid keeps its own 400px cap, and the box's height means nothing.
+   in its own box with a sticky header. Turn the switch off to see the old shape: the panel is as tall
+   as its content, and the grid with it.
 
    In an application the box is FlareLayoutContent, which already has a height of its own - so a
-   full-screen page is FillHeight on the tab set and FillHeight on the grid, and no CSS. *@
+   full-screen page is FillHeight on the tab set; the grid fills by default and needs no switch. *@
 <FlareStack Gap="FlareSpacing.Medium">
     <FlareSwitch @bind-Value="_fill" Label="FillHeight on every link of the chain" />
 
     @* The chain in full. The outer box SUPPLIES the first height and therefore does NOT fill - in a page
-       that box is FlareLayoutContent. Everything below it spends what it was given: card, tab set, grid.
-       Miss one link and the chain collapses back to content height, which is what the switch shows. *@
+       that box is FlareLayoutContent. Everything below it spends what it was given: card and tab set;
+       the grid fills by default. Miss one link and the chain collapses back to content height, which
+       is what the switch shows. *@
     <FlareCard Variant="CardVariant.Elevated" Height="24rem" Padding="FlareSpacing.None">
         <FlareCard Variant="CardVariant.Text" FillHeight="_fill">
         <FlareTabs FillHeight="_fill">
             <FlareTab Label="Orders">
-                <FlareDataGrid Items="@_orders" FillHeight="_fill" Striped="true" Hoverable="true">
+                <FlareDataGrid Items="@_orders" Striped="true" Hoverable="true">
                     <Columns>
                         <FlareColumn Title="Order" Field="@(o => o.Number)" Width="120px" />
                         <FlareColumn Title="Customer" Field="@(o => o.Customer)" Sortable="true" />

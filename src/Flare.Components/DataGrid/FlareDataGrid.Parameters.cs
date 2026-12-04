@@ -102,17 +102,24 @@ public partial class FlareDataGrid<TItem>
     /// <summary>
     /// How tall the whole component may be, as a CSS length - the toolbar, the pager and the footer
     /// are inside the budget, and the table container scrolls in what is left. Applies in EVERY mode,
-    /// paged or not, virtualized or not; <c>null</c>, <c>"auto"</c> or <c>"none"</c> removes it and the
-    /// grid grows with its rows so the page scrolls instead. Ignored when <see cref="FlareContainerBase.FillHeight"/> is set.
+    /// paged or not, virtualized or not. Ignored when <see cref="FlareContainerBase.FillHeight"/> is set.
     /// <para>
-    /// An absolute length is a CAP: a grid with fewer rows than that is as tall as its rows. A
+    /// Unset by default: the grid spends the height its parent gives it, the same way
+    /// <see cref="FlareContainerBase.FillHeight"/> does. In a block or flex parent with a definite
+    /// height it fills that height; where the parent has none it grows with its rows, so the page
+    /// scrolls. <c>"auto"</c> and <c>"none"</c> opt out of filling explicitly and keep that
+    /// content-sized behavior.
+    /// </para>
+    /// <para>
+    /// A written length is a CAP: a grid with fewer rows than that is as tall as its rows. A
     /// PERCENTAGE is a height rather than a cap, because a percentage cap against a content-sized
     /// parent computes to <c>none</c>; it needs an ancestor with a definite height, and falls back to
     /// content height where there is none. When the height is the layout's answer rather than a number
-    /// the page can write down, <see cref="FlareContainerBase.FillHeight"/> says so without a number.
+    /// the page can write down, leave this unset or set
+    /// <see cref="FlareContainerBase.FillHeight"/>.
     /// </para>
     /// </summary>
-    [Parameter] public string? Height { get; set; } = "400px";
+    [Parameter] public string? Height { get; set; }
     /// <summary>How the loading state is shown: a circular ring (default), skeleton rows, or text only.</summary>
     [Parameter] public DataGridLoadingIndicator LoadingIndicator { get; set; } = DataGridLoadingIndicator.Spinner;
     /// <summary>

@@ -1179,6 +1179,15 @@
   <data name="DataGrid_FooterPagerDesc" xml:space="preserve">
     <value>ShowPager=false plus FooterContent (the toolbar's bottom counterpart): FlareDataGridPager and a quick filter live in the footer, resolving the grid from the cascade so grid controls can be placed anywhere.</value>
   </data>
+  <data name="DataGrid_FillHeightTitle" xml:space="preserve">
+    <value>Fill the available height</value>
+  </data>
+  <data name="DataGrid_FillHeightDesc" xml:space="preserve">
+    <value>With no Height the grid spends the height its box gives it: the 24rem card supplies the size and the grid fills it. Height="auto" goes back to the content height, and a written Height such as 220px caps the component.</value>
+  </data>
+  <data name="DataGrid_FillHeightOptOut" xml:space="preserve">
+    <value>Height="auto": grow with the content</value>
+  </data>
   <data name="Dialog_Title" xml:space="preserve">
     <value>Dialog</value>
   </data>

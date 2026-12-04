@@ -1,0 +1,67 @@
+@page "/datagrid-fill"
+
+@* The default height contract in one page. A grid with no written Height spends the height its box
+   gives it in both formatting contexts, keeps its content height where the box has none, and still
+   obeys a written cap; Height="auto" is the explicit opt-out. DataGridFillTests measures each box. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="inline-size:900px;padding:1rem;display:flex;flex-direction:column;gap:2rem">
+        <div id="block-box" style="block-size:300px">
+            <FlareDataGrid TItem="Person" Items="@_people">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="flex-box" style="block-size:300px;display:flex;flex-direction:column;gap:8px">
+            <div id="flex-header" style="block-size:40px;flex:0 0 auto">Header</div>
+            <FlareDataGrid TItem="Person" Items="@_people">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="auto-box">
+            <FlareDataGrid TItem="Person" Items="@_people">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="capped-box" style="block-size:300px">
+            <FlareDataGrid TItem="Person" Items="@_people" Height="120px">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="optout-box" style="block-size:300px">
+            <FlareDataGrid TItem="Person" Items="@_people" Height="auto">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class Person
+    {
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+    }
+
+    private static readonly List<Person> _people = Enumerable.Range(1, 10)
+        .Select(i => new Person { Name = $"Person {i:00}", Role = "Engineer" })
+        .ToList();
+}

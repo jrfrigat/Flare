@@ -3448,7 +3448,34 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("DataGrid_FooterPagerTitle", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на With no Height the grid spends the height its box gives it: the 24rem card supplies the size and the grid fills it. Height=&quot;auto&quot; goes back to the content height, and a written Height such as 220px caps the component..
+        /// </summary>
+        public static string DataGrid_FillHeightDesc {
+            get {
+                return ResourceManager.GetString("DataGrid_FillHeightDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Height=&quot;auto&quot;: grow with the content.
+        /// </summary>
+        public static string DataGrid_FillHeightOptOut {
+            get {
+                return ResourceManager.GetString("DataGrid_FillHeightOptOut", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Fill the available height.
+        /// </summary>
+        public static string DataGrid_FillHeightTitle {
+            get {
+                return ResourceManager.GetString("DataGrid_FillHeightTitle", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Pin columns to the left edge with Frozen or to the right edge with FrozenRight; both stack with cumulative offsets..
         /// </summary>

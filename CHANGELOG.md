@@ -3,6 +3,42 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.66.0] - 2026-12-04
+
+### Added
+
+- `FlareTabs.BarTrailing` places content at the end of the tab strip. The strip stops growing for it, the trailing zone stays next to the tabs and outside the tablist, so a host can keep actions such as Add or Refresh beside the tabs.
+- `FlareDialog.HeaderContent` and `DialogOptions.HeaderContent` put controls at the end of the dialog header. The slot works for inline and service dialogs, including bottom sheets; a control inside a draggable header receives the click instead of starting a drag.
+- `FlareTreeView` is reachable with a single Tab stop and moves through its visible nodes with ArrowUp/ArrowDown, Home/End and ArrowRight/ArrowLeft, expanding and collapsing as it goes. The active node owns the Tab stop and keeps it when children appear.
+- `FlareDataGrid` resizes a column from the keyboard: the resize handle is a focusable separator, ArrowLeft/ArrowRight change the width by 8px (Shift: 1px), the minimum is 40px and the frozen offsets follow. The handle shows on keyboard focus.
+- Cell selection in `FlareDataGrid` reaches the accessibility tree: cells carry `aria-selected` for the current range, and Escape clears the range.
+- Alt+wheel scrolls a wide `FlareDataGrid` horizontally without moving the page or the vertical position; a plain wheel keeps its vertical behavior.
+- The Visual Studio scrollbar widens its thumb on hover without changing the bar's width or the layout. `ScrollbarTokens.HitSize` and `ThumbHoverSize` expose the hit area and the hover thickness; a theme that sets neither keeps its previous look.
+
+### Fixed
+
+- The last row of `FlareDataGrid` keeps the same divider as every other row.
+- The filter operator menu in `FlareDataGrid` has an accessible name and reports its expanded state.
+- A compressed dock tab strip keeps the active or focused tab in view: the strip scrolls it back when it narrows, and keyboard focus does the same.
+- A Fluent UI 2 tab keeps a custom icon colour on the active tab, hover and keyboard focus.
+- The light Visual Studio theme meets AA contrast for secondary text on `SurfaceVariant`.
+- Visual Studio menu items without an icon reserve the icon column, so labels line up with items that have one.
+- The copy confirmation of `FlareClipboard` stays readable on Default and Filled buttons; the icon still changes.
+- An ordinary button in Material keeps its hover shadow.
+- Hovering the scrollbar in Visual Studio keeps the thumb inside its padding box instead of painting a wider bar.
+
+### Changed
+
+- `FlareDataGrid` fills the height its parent gives it when no `Height` is set. A block or flex parent with a definite height is filled; a parent without one leaves the grid at content height. `Height="auto"` or `"none"` is the explicit content-sized opt-out, and a written `Height` still caps the component or sizes it by a percentage.
+- An ordinary `FlareButton` (no `Variant`, or `Variant="Default"`) follows the theme's ordinary style: neutral in Fluent UI 2 and Visual Studio, filled in Material, Aero and Liquid Glass. `Variant="Filled"` keeps the filled look. In Fluent UI 2 and Visual Studio, a `Text` button without `Color` uses the theme's neutral text colour; an explicit `Color` still wins.
+- IDE menu bars, toolbars, tool panels, ribbons, breadcrumbs and dock headers paint ordinary commands in the theme's neutral command colours; an explicit `Color` or `IconColor` still wins.
+- The IDE toolbar no longer draws a bottom border. Its outer vertical margin comes from the theme's spacing scale through `--flare-ide-toolbar-margin-block`.
+
+### Breaking changes
+
+- `FlareDataGrid.Height` no longer defaults to `"400px"`. A grid without `Height` fills its parent instead of capping at 400px; use `Height="auto"` or `"none"` for the old content-sized behavior and `Height="400px"` for the old cap. `DataGridVirtualization.Height` and `DataGridConfigResolver.ResolveHeight` lost the same default.
+- `ButtonVariant.Default` is the first member of the enum and the default for `FlareButton.Variant`; the numeric values of the existing members shift by one. A button that relied on the old implicit `Filled` default takes `Variant="Filled"` explicitly.
+
 ## [0.65.1] - 2026-12-02
 
 ### Fixed

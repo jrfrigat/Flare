@@ -9,8 +9,9 @@ public sealed class DataGridVirtualization
     public bool Enabled { get; set; }
     /// <summary>Enable infinite scroll (load more on scroll to bottom).</summary>
     public bool InfiniteScroll { get; set; }
-    /// <summary>Height of the scroll container. Works with or without virtualization.</summary>
-    public string Height { get; set; } = "400px";
+    /// <summary>Height of the scroll container. Works with or without virtualization. Unset by default,
+    /// which lets the grid spend the height its parent gives it.</summary>
+    public string? Height { get; set; }
     /// <summary>Minimum row count before virtualization kicks in.</summary>
     public int Threshold { get; set; } = 100;
     /// <summary>Estimated height of each row in pixels.</summary>

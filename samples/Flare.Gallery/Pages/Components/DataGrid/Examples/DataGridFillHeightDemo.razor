@@ -1,0 +1,42 @@
+@using Flare.Gallery.Resources
+
+@* The default height contract. The outer card supplies 24rem; the inner card spends it with FillHeight,
+   and the grid needs no switch of its own: an unset Height fills what the box gives it. Turn the
+   opt-out on to see Height="auto" keep the grid at its content height instead. *@
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareSwitch @bind-Value="_contentHeight" Label="@GalleryStrings.DataGrid_FillHeightOptOut" />
+
+    <FlareCard Variant="CardVariant.Elevated" Height="24rem" Padding="FlareSpacing.None">
+        <FlareCard Variant="CardVariant.Text" FillHeight="true">
+            <FlareDataGrid Items="@_orders" Height="@_height"
+                           Striped="true" Hoverable="true">
+                <Columns>
+                    <FlareColumn Title="Order" Field="@(o => o.Number)" Width="120px" />
+                    <FlareColumn Title="Customer" Field="@(o => o.Customer)" Sortable="true" />
+                    <FlareColumn Title="Placed" Field="@(o => o.Placed.ToString("yyyy-MM-dd"))" Width="140px" />
+                </Columns>
+            </FlareDataGrid>
+        </FlareCard>
+    </FlareCard>
+</FlareStack>
+
+@code {
+    private sealed record Order(string Number, string Customer, DateTime Placed);
+
+    private static readonly string[] _customers =
+        ["Northwind", "Contoso", "Fabrikam", "Adventure Works", "Tailspin"];
+
+    private bool _contentHeight;
+    private string? _height => _contentHeight ? "auto" : null;
+
+    private readonly List<Order> _orders = BuildOrders();
+
+    private static List<Order> BuildOrders()
+    {
+        var placed = new DateTime(2026, 2, 1, 0, 0, 0, DateTimeKind.Utc);
+        var list = new List<Order>(5);
+        for (var i = 1; i <= 5; i++)
+            list.Add(new Order($"SO-{i:000}", _customers[i % _customers.Length], placed.AddDays(i)));
+        return list;
+    }
+}

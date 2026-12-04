@@ -6,9 +6,10 @@
 }
 
 /* The table container is a scroll box in every mode. Whether it actually scrolls is decided one level
-   up, by whether the component was given a height at all - not by a mode flag. `overflow: auto` also
-   makes it the scrollport its own sticky header answers to, so an unbounded grid's header stays put in
-   the page rather than pinning itself to the viewport. */
+   up, by whether the component has a definite height - its own Height, FillHeight, or the default fill
+   spending the parent's height. `overflow: auto` also makes it the scrollport its own sticky header
+   answers to, so an unbounded grid's header stays put in the page rather than pinning itself to the
+   viewport. */
 .flare-datagrid__wrapper {
   position: relative;
   overflow: auto;
@@ -144,6 +145,8 @@
 }
 
 /* ---- Height: a budget for the WHOLE component, not for the table container ----
+   A written Height is also the opt-out from the default fill: the grid keeps this budget instead of
+   spending whatever its box offers.
    The cap used to sit on the wrapper, which left the toolbar and the pager outside the number the page
    asked for, and - worse - it was gated on a mode flag, so a paged grid ignored `Height` entirely. Here
    the component is capped and the container takes what is left, which is the only arrangement in which
@@ -160,14 +163,32 @@
   block-size: var(--_flare-datagrid-height);
 }
 
-/* ---- FillHeight: the grid takes the height of its box instead of setting one ----
+/* ---- The default fill: the grid takes the height of its box instead of setting one ----
    Height is a cap measured in CSS units, which a screen-fit page cannot know: the space left over
-   under a toolbar, beside a chart, inside a tab panel is whatever the layout leaves. Filling drops the
-   cap and lets the flex chain hand the number down; the shared `.flare-fill` is what makes the grid
-   itself spend the height, and this is the component-specific half - the table container takes what is
-   left after the toolbar, the pager and the footer. Child combinator: a grid nested in a cell of
-   another one keeps its own sizing. */
+   under a toolbar, beside a chart, inside a tab panel is whatever the layout leaves. A grid with no
+   written Height fills by default, and FillHeight still says the same thing explicitly; `Height="auto"`
+   or `"none"` is the opt-out that keeps the grid at content height.
+
+   The default keeps its CONTENT as the flex basis. The shared FillHeight contract uses `flex-basis: 0`,
+   which is right when the caller has already promised a definite height; in an auto-height flex column
+   there is no free space to distribute, so a zero basis with `min-block-size: 0` collapses the grid to
+   nothing. A content basis keeps the full height there and still shrinks to the space left over in a
+   definite-height column. `block-size: 100%` is the block-parent half of the same decision.
+
+   `.flare-fill` below restores the zero basis for FillHeight, which keeps that public behavior exactly
+   as it was. Child combinator: a grid nested in a cell of another one keeps its own sizing. */
+.flare-datagrid--fill {
+  flex: 1 1 auto;
+  block-size: 100%;
+  min-block-size: 0;
+}
+.flare-fill.flare-datagrid--fill {
+  flex: 1 1 0;
+}
 .flare-datagrid--fill > .flare-datagrid__wrapper {
+  flex: 1 1 auto;
+}
+.flare-fill.flare-datagrid--fill > .flare-datagrid__wrapper {
   flex: 1 1 0;
 }
 
