@@ -324,6 +324,13 @@
   }
 }
 
+/* The handle is a real keyboard control: hover may not have uncovered it, so focus has to. */
+.flare-datagrid__resize-handle:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--flare-color-primary);
+  outline-offset: -1px;
+}
+
 .flare-datagrid__group-header td {
   padding: 0;
   font-weight: 600;

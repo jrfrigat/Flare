@@ -123,30 +123,63 @@ export const FlareLazy = (() => {
 export const FlareDataGrid = {
     initResize(thEl) {
         const handle = thEl.querySelector('.flare-datagrid__resize-handle');
-        if (!handle || handle.dataset.flareResize) return; // idempotent: attach once
-        handle.dataset.flareResize = '1';
+        if (!handle) return;
+        // Focusable separator: the range the pointer drags by is also what the keyboard reports.
+        const reflect = width => {
+            const tableEl = thEl.closest('table');
+            const max = Math.max(40, Math.round(Math.max(width, tableEl?.offsetWidth || 0)));
+            handle.setAttribute('aria-valuemin', '40');
+            handle.setAttribute('aria-valuemax', String(max));
+            handle.setAttribute('aria-valuenow', String(Math.round(width)));
+            handle.setAttribute('aria-valuetext', Math.round(width) + 'px');
+        };
+        if (!handle.dataset.flareResize) {
+            handle.dataset.flareResize = '1'; // idempotent: attach once
 
-        let startW = 0;
-        let startTableW = 0;
-        let table = null;
-        let exact = false;
-        startDrag(handle, {
-            cursor: 'col-resize',
-            onStart() {
-                startW = thEl.offsetWidth;
-                table = thEl.closest('table');
-                startTableW = table.offsetWidth;
-                exact = table.classList.contains('flare-datagrid__table--widths-exact');
-            },
-            onMove(dx) {
-                const width = Math.max(40, startW + dx);
+            let startW = 0;
+            let startTableW = 0;
+            let table = null;
+            let exact = false;
+            startDrag(handle, {
+                cursor: 'col-resize',
+                onStart() {
+                    startW = thEl.offsetWidth;
+                    table = thEl.closest('table');
+                    startTableW = table.offsetWidth;
+                    exact = table.classList.contains('flare-datagrid__table--widths-exact');
+                },
+                onMove(dx) {
+                    const width = Math.max(40, startW + dx);
+                    thEl.style.width = width + 'px';
+                    // An exact-width table is as wide as the sum of its columns; the drag has to move the
+                    // table too, or the spare width returns to the columns and the column cannot shrink.
+                    if (exact) table.style.width = startTableW + width - startW + 'px';
+                    FlareDataGrid.updateFrozenOffsets(table);   // sticky offsets stay right during the drag
+                    reflect(width);
+                },
+            });
+
+            // ArrowLeft/ArrowRight give the pointer gesture a keyboard twin. The event stops here: the
+            // grid's own arrow navigation must not act on a key pressed on the resize handle. Shift
+            // narrows the step to one pixel for fine sizing.
+            handle.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                e.preventDefault();
+                e.stopPropagation();
+                const tableEl = thEl.closest('table');
+                const startWidth = thEl.offsetWidth;
+                const startTableWidth = tableEl?.offsetWidth || 0;
+                const step = e.shiftKey ? 1 : 8;
+                const width = Math.max(40, startWidth + (e.key === 'ArrowRight' ? step : -step));
                 thEl.style.width = width + 'px';
-                // An exact-width table is as wide as the sum of its columns; the drag has to move the
-                // table too, or the spare width returns to the columns and the column cannot shrink.
-                if (exact) table.style.width = startTableW + width - startW + 'px';
-                FlareDataGrid.updateFrozenOffsets(table);   // sticky offsets stay right during the drag
-            },
-        });
+                if (tableEl?.classList.contains('flare-datagrid__table--widths-exact')) {
+                    tableEl.style.width = startTableWidth + width - startWidth + 'px';
+                }
+                FlareDataGrid.updateFrozenOffsets(tableEl);
+                reflect(width);
+            });
+        }
+        reflect(thEl.offsetWidth);
     },
     initAllResizeHandles(tableEl) {
         tableEl?.querySelectorAll('th').forEach(th => FlareDataGrid.initResize(th));

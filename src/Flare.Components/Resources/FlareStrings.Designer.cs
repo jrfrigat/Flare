@@ -800,7 +800,16 @@ namespace Flare.Components.Resources {
                 return ResourceManager.GetString("DataGrid_RemoveGroup", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Resize column {0}.
+        /// </summary>
+        public static string DataGrid_ResizeColumn {
+            get {
+                return ResourceManager.GetString("DataGrid_ResizeColumn", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Rows:.
         /// </summary>

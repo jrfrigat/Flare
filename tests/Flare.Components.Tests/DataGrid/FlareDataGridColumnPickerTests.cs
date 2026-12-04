@@ -363,6 +363,13 @@ public class FlareDataGridColumnPickerTests : FlareTestContext
             }));
 
         Assert.NotEmpty(cut.FindAll($".{Css.Classes.DataGrid.ResizeHandle}"));
+
+        var handle = cut.Find($".{Css.Classes.DataGrid.ResizeHandle}");
+        Assert.Equal("separator", handle.GetAttribute("role"));
+        Assert.Equal("vertical", handle.GetAttribute("aria-orientation"));
+        Assert.Equal("0", handle.GetAttribute("tabindex"));
+        Assert.Equal("40", handle.GetAttribute("aria-valuemin"));
+        Assert.Equal(string.Format(FlareStrings.DataGrid_ResizeColumn, "Role"), handle.GetAttribute("aria-label"));
     }
 
     [Fact]

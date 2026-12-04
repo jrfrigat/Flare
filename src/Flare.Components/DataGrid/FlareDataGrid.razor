@@ -666,7 +666,15 @@
             }
             @if (col.Resizable)
             {
-                <span class="@Css.Classes.DataGrid.ResizeHandle" @onclick:stopPropagation="true"></span>
+                @* Focusable and named so the width can change without a pointer: the arrows on this
+                   separator resize the column, and the JS side keeps aria-valuenow/max in step. *@
+                <span class="@Css.Classes.DataGrid.ResizeHandle"
+                      role="separator"
+                      aria-orientation="vertical"
+                      tabindex="0"
+                      aria-label="@CoreText["DataGrid_ResizeColumn", string.IsNullOrWhiteSpace(col.Title) ? col.Key : col.Title]"
+                      aria-valuemin="40"
+                      @onclick:stopPropagation="true"></span>
             }
             @if (FilterMode == DataGridFilterMode.Menu && col.Filterable)
             {

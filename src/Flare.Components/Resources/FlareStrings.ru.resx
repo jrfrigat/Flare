@@ -73,6 +73,7 @@
   <data name="DataGrid_Or" xml:space="preserve"><value>Или</value></data>
   <data name="DataGrid_AddGroup" xml:space="preserve"><value>Добавить группу</value></data>
   <data name="DataGrid_RemoveGroup" xml:space="preserve"><value>Удалить группу</value></data>
+  <data name="DataGrid_ResizeColumn" xml:space="preserve"><value>Изменить ширину столбца {0}</value></data>
   <data name="DataGrid_ColumnsLabel" xml:space="preserve"><value>Столбцы</value></data>
   <data name="DataGrid_RowsLabel" xml:space="preserve"><value>Строки:</value></data>
 
