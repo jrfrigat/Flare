@@ -185,7 +185,20 @@ export function registerTabScroller(root, dotNetRef) {
         if (dotNetRef) dotNetRef.invokeMethodAsync('OnTabScrollState', overflowing, atStart, atEnd).catch(() => { });
     }
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const ro = new ResizeObserver(onScroll);
+    // A width change can push the active tab out of view without touching aria-selected or the tab
+    // list, which is the one case the mutation observer below cannot see: a dock panel narrowing
+    // until the selected tab is parked past the edge. Reveal the tab the user is on, or the focused
+    // one when focus is already inside the strip, and leave a manual scroll alone otherwise.
+    const revealCurrent = () => {
+        if (!bar.hasAttribute('data-flare-reveal-active')) return;
+        const focused = document.activeElement;
+        const target = focused?.matches?.('[role="tab"]') && focused.closest('[role="tablist"]') === bar
+            ? focused
+            : bar.querySelector('[role="tab"][aria-selected="true"]');
+        if (target) revealTab(bar, target);
+    };
+    const onResize = () => { revealCurrent(); onScroll(); };
+    const ro = new ResizeObserver(onResize);
     ro.observe(bar);
     let observer;
     if (bar.hasAttribute('data-flare-reveal-active')) {
@@ -193,8 +206,7 @@ export function registerTabScroller(root, dotNetRef) {
             ro.disconnect();
             ro.observe(bar);
             for (const child of bar.children) ro.observe(child);
-            const active = bar.querySelector('[role="tab"][aria-selected="true"]');
-            if (active) revealTab(bar, active);
+            revealCurrent();
             onScroll();
         };
         observer = new MutationObserver(observeTabs);

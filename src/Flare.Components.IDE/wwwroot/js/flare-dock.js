@@ -256,6 +256,17 @@ export function focusTab(canvas, id) {
     for (const entry of tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]'))
         entry.tabIndex = entry === tab ? 0 : -1;
     tab.focus();
+    revealTab(tab);
+}
+
+// Arrow-key focus lands on a tab by id, so the browser's own scroll-into-view cannot be relied on:
+// the tab may have been laid out when it was outside the strip's scroll window. Move only the strip.
+function revealTab(tab) {
+    const bar = tab.closest('[role="tablist"]');
+    if (!bar) return;
+    const box = bar.getBoundingClientRect(), item = tab.getBoundingClientRect();
+    const horizontal = item.left < box.left ? item.left - box.left : item.right > box.right ? item.right - box.right : 0;
+    if (horizontal) bar.scrollBy({ left: horizontal, behavior: 'auto' });
 }
 
 export function focusActions(canvas) {

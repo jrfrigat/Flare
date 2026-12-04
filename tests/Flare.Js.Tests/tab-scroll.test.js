@@ -58,3 +58,58 @@ it('scrolls toward logical next in RTL and honors reduced motion', () => {
     scrollTabs(bar, -1);
     expect(bar.scrollBy).toHaveBeenLastCalledWith({ left: 80, behavior: 'smooth' });
 });
+
+it('reveals the active tab when the strip narrows without a selection change', () => {
+    bar = document.createElement('div');
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('data-flare-reveal-active', '');
+    const active = document.createElement('button');
+    active.setAttribute('role', 'tab');
+    active.setAttribute('aria-selected', 'true');
+    bar.append(active);
+    document.body.append(bar);
+    Object.defineProperties(bar, {
+        clientWidth: { value: 100 }, scrollWidth: { value: 400 }, scrollLeft: { value: 0, writable: true },
+    });
+    bar.getBoundingClientRect = () => ({ left: 0, right: 100, top: 0, bottom: 20 });
+    active.getBoundingClientRect = () => ({ left: 150, right: 200, top: 0, bottom: 20 });
+    bar.scrollBy = vi.fn();
+    let resize;
+    vi.stubGlobal('ResizeObserver', class { constructor(callback) { resize = callback; } observe() { } disconnect() { } });
+    registerTabScroller(bar, { invokeMethodAsync: vi.fn().mockResolvedValue() });
+    bar.scrollBy.mockClear();
+
+    resize([]);
+
+    expect(bar.scrollBy).toHaveBeenCalledWith({ left: 100, top: 0, behavior: 'auto' });
+});
+
+it('reveals the focused tab ahead of the selected one when focus is in the strip', () => {
+    bar = document.createElement('div');
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('data-flare-reveal-active', '');
+    const active = document.createElement('button');
+    active.setAttribute('role', 'tab');
+    active.setAttribute('aria-selected', 'true');
+    const focused = document.createElement('button');
+    focused.setAttribute('role', 'tab');
+    focused.setAttribute('aria-selected', 'false');
+    bar.append(active, focused);
+    document.body.append(bar);
+    Object.defineProperties(bar, {
+        clientWidth: { value: 100 }, scrollWidth: { value: 400 }, scrollLeft: { value: 0, writable: true },
+    });
+    bar.getBoundingClientRect = () => ({ left: 0, right: 100, top: 0, bottom: 20 });
+    active.getBoundingClientRect = () => ({ left: 20, right: 60, top: 0, bottom: 20 });
+    focused.getBoundingClientRect = () => ({ left: 120, right: 160, top: 0, bottom: 20 });
+    bar.scrollBy = vi.fn();
+    let resize;
+    vi.stubGlobal('ResizeObserver', class { constructor(callback) { resize = callback; } observe() { } disconnect() { } });
+    registerTabScroller(bar, { invokeMethodAsync: vi.fn().mockResolvedValue() });
+    bar.scrollBy.mockClear();
+    focused.focus();
+
+    resize([]);
+
+    expect(bar.scrollBy).toHaveBeenCalledWith({ left: 60, top: 0, behavior: 'auto' });
+});
