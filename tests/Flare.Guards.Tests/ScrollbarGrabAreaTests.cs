@@ -12,18 +12,23 @@ namespace Flare.Guards.Tests;
 /// </summary>
 public class ScrollbarGrabAreaTests
 {
+    public static TheoryData<string, string> Rules => new()
+    {
+        { ":where(*)::-webkit-scrollbar", $"width: var({Css.Tokens.Scrollbar.HitSize})" },
+        { ":where(*)::-webkit-scrollbar", $"height: var({Css.Tokens.Scrollbar.HitSize})" },
+        { ":where(*)::-webkit-scrollbar-thumb", "background-clip: padding-box" },
+        { ":where(*)::-webkit-scrollbar-thumb:vertical",
+            $"border-left-width: calc((var({Css.Tokens.Scrollbar.HitSize}) - var({Css.Tokens.Scrollbar.Size})) / 2)" },
+        { ":where(*)::-webkit-scrollbar-thumb:horizontal",
+            $"border-top-width: calc((var({Css.Tokens.Scrollbar.HitSize}) - var({Css.Tokens.Scrollbar.Size})) / 2)" },
+        { ":where(*)::-webkit-scrollbar-thumb:hover:vertical",
+            $"border-left-width: calc((var({Css.Tokens.Scrollbar.HitSize}) - var({Css.Tokens.Scrollbar.ThumbHoverSize})) / 2)" },
+        { ":where(*)::-webkit-scrollbar-thumb:hover:horizontal",
+            $"border-top-width: calc((var({Css.Tokens.Scrollbar.HitSize}) - var({Css.Tokens.Scrollbar.ThumbHoverSize})) / 2)" },
+    };
+
     [Theory]
-    [InlineData(":where(*)::-webkit-scrollbar", "width: var(--flare-scrollbar-hit-size)")]
-    [InlineData(":where(*)::-webkit-scrollbar", "height: var(--flare-scrollbar-hit-size)")]
-    [InlineData(":where(*)::-webkit-scrollbar-thumb", "background-clip: padding-box")]
-    [InlineData(":where(*)::-webkit-scrollbar-thumb:vertical",
-        "border-left-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-size)) / 2)")]
-    [InlineData(":where(*)::-webkit-scrollbar-thumb:horizontal",
-        "border-top-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-size)) / 2)")]
-    [InlineData(":where(*)::-webkit-scrollbar-thumb:hover:vertical",
-        "border-left-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-thumb-hover-size)) / 2)")]
-    [InlineData(":where(*)::-webkit-scrollbar-thumb:hover:horizontal",
-        "border-top-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-thumb-hover-size)) / 2)")]
+    [MemberData(nameof(Rules))]
     public void TheThumbIsThinnerThanTheBarAndWidensOnHover(string selector, string declaration)
     {
         var css = StripComments(File.ReadAllText(Path.Combine(CssDir, "reset.css")));

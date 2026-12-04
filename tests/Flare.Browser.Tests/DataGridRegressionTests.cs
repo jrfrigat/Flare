@@ -76,12 +76,12 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
         // The theme injects its variables after the first render; the border is a var() and stays
         // `none` until they land. Poll a computed declaration rather than the theme attribute.
         await page.WaitForFunctionAsync(
-            "() => getComputedStyle(document.querySelector('td.flare-datagrid__td')).borderBottomStyle !== 'none'");
+            "() => getComputedStyle(document.querySelector('td." + DataGrid.Td + "')).borderBottomStyle !== 'none'");
 
         // The detail-toggle cell is outside the measured columns and carries no divider of its own;
         // the row's first measured cell is what the rule paints.
         var borders = await grid.Locator($"tbody tr.{DataGrid.Row}").EvaluateAllAsync<string[]>(
-            "rows => rows.map(r => getComputedStyle(r.querySelector('td.flare-datagrid__td')).borderBottomWidth)");
+            "rows => rows.map(r => getComputedStyle(r.querySelector('td." + DataGrid.Td + "')).borderBottomWidth)");
 
         Assert.True(borders.Length > 1);
         Assert.Equal(borders[0], borders[^1]);
@@ -109,7 +109,7 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
 
         await page.Mouse.WheelAsync(0, 120);
         await page.WaitForFunctionAsync(
-            "() => document.querySelector('#wide-grid .flare-datagrid__wrapper').scrollTop > 0");
+            "() => document.querySelector('#wide-grid ." + DataGrid.Wrapper + "').scrollTop > 0");
         Assert.Equal(0, await wrapper.EvaluateAsync<double>("el => el.scrollLeft"));
         Assert.False(await page.EvaluateAsync<bool>("() => !!window.flareWheelSeen.plain"));
         Assert.False(await page.EvaluateAsync<bool>("() => !!window.flareWheelSeen.alt"));
@@ -120,7 +120,7 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
         await page.Keyboard.UpAsync("Alt");
 
         await page.WaitForFunctionAsync(
-            "() => document.querySelector('#wide-grid .flare-datagrid__wrapper').scrollLeft > 0");
+            "() => document.querySelector('#wide-grid ." + DataGrid.Wrapper + "').scrollLeft > 0");
         Assert.True(await page.EvaluateAsync<bool>("() => window.flareWheelSeen.alt"));
     }
 
