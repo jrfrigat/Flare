@@ -10561,6 +10561,15 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Add view.
+        /// </summary>
+        public static string Tabs_AddView {
+            get {
+                return ResourceManager.GetString("Tabs_AddView", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Badges &amp; tooltips.
         /// </summary>
         public static string Tabs_Badges {

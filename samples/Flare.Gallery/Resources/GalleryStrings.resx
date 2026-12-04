@@ -2608,6 +2608,9 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Tabs_Controlled" xml:space="preserve">
     <value>Controlled &amp; guarded</value>
   </data>
+  <data name="Tabs_AddView" xml:space="preserve">
+    <value>Add view</value>
+  </data>
   <data name="Tabs_Badges" xml:space="preserve">
     <value>Badges &amp; tooltips</value>
   </data>

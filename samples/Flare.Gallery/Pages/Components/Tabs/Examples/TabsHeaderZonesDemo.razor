@@ -15,6 +15,13 @@
                 <ChildContent>New</ChildContent>
             </FlareButton>
         </HeaderEnd>
+        <BarTrailing>
+            <FlareIconButton Size="FlareSize.Sm" Variant="ButtonVariant.Text"
+                             Icon="@MaterialDesign3Icons.Regular.Add"
+                             AriaLabel="@GalleryStrings.Tabs_AddView"
+                             Tooltip="@GalleryStrings.Tabs_AddView"
+                             OnClick="@(() => Snackbar.Show(GalleryStrings.Tabs_AddView))" />
+        </BarTrailing>
 
         <ChildContent>
             <FlareTab Label="Overview">
@@ -40,4 +47,5 @@
         [TypographyScale.LabelLarge, TypographyScale.TitleSmall, TypographyScale.TitleMedium, TypographyScale.BodyLarge];
 }
 
-@* HeaderStart / HeaderEnd host arbitrary content (title, buttons) beside the tabs; Typo sets the label type scale. *@
+@* HeaderStart / HeaderEnd host arbitrary content (title, buttons) beside the tabs; BarTrailing keeps an
+   action inside the tab run, right after the last tab; Typo sets the label type scale. *@

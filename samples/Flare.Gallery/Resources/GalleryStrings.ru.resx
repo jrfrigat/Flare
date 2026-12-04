@@ -2608,6 +2608,9 @@
   <data name="Tabs_Controlled" xml:space="preserve">
     <value>Управляемые и с подтверждением</value>
   </data>
+  <data name="Tabs_AddView" xml:space="preserve">
+    <value>Добавить представление</value>
+  </data>
   <data name="Tabs_Badges" xml:space="preserve">
     <value>Значки и подсказки</value>
   </data>
