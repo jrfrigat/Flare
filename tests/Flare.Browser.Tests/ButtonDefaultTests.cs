@@ -122,6 +122,30 @@ public sealed class ButtonDefaultTests(BrowserFixture fixture) : IClassFixture<B
         Assert.True(pressed != hovered, "Press did not change the button's paint.");
     }
 
+    [Fact]
+    public async Task CopyFeedbackKeepsTheDefaultButtonForeground()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new()
+        {
+            Permissions = ["clipboard-read", "clipboard-write"],
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/button-default/md3/light");
+
+        var button = page.Locator("#copy-default");
+        var foreground = await ResolveColorAsync(button, Var(Css.Tokens.Button.DefaultContent));
+        await Expect(button).ToHaveCSSAsync("color", foreground);
+        var icon = button.Locator($".{Css.Classes.Icon.Root}");
+        var initialMarkup = await icon.InnerHTMLAsync();
+
+        await button.ClickAsync();
+
+        var copied = page.Locator($"#copy-default.{Css.Classes.Clipboard.Copied}");
+        await Expect(copied).ToHaveCSSAsync("color", foreground);
+        Assert.NotEqual(initialMarkup, await icon.InnerHTMLAsync());
+        Assert.Equal("Copied value", await page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
+    }
+
     private static Task<string> ResolveFillAsync(ILocator element, string theme, string value) =>
         ResolveColorAsync(element, theme == "liquid-glass"
             ? $"color-mix(in srgb, {value} 88%, transparent)"
