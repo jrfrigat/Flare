@@ -1,3 +1,4 @@
+using Flare.Css;
 using static Microsoft.Playwright.Assertions;
 
 namespace Flare.Browser.Tests;
@@ -5,17 +6,19 @@ namespace Flare.Browser.Tests;
 /// <summary>The bar-trailing slot belongs to the scrolling tab run, not to the header-end zone.</summary>
 public sealed class TabsTrailingTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
-    private const string Measure = @"() => {
-        const tabs = document.querySelector('.flare-tabs');
-        const list = tabs.querySelector('[role=tablist]');
-        const strip = tabs.querySelector('[data-flare-scroller-bar]');
-        const trailing = tabs.querySelector('.flare-scroller__trailing');
-        const last = tabs.querySelectorAll('[role=tab]')[2];
-        const l = last.getBoundingClientRect();
-        const t = trailing.getBoundingClientRect();
-        return [strip.contains(trailing) ? 1 : 0, list.contains(trailing) ? 1 : 0,
-            t.left >= l.right - 1 && t.left - l.right < 32 ? 1 : 0];
-    }";
+    private static readonly string Measure = $$"""
+        () => {
+            const tabs = document.querySelector('.{{Css.Classes.Tabs.Root}}');
+            const list = tabs.querySelector('[role=tablist]');
+            const strip = tabs.querySelector('[data-flare-scroller-bar]');
+            const trailing = tabs.querySelector('.{{Css.Classes.Scroller.Trailing}}');
+            const last = tabs.querySelectorAll('[role=tab]')[2];
+            const l = last.getBoundingClientRect();
+            const t = trailing.getBoundingClientRect();
+            return [strip.contains(trailing) ? 1 : 0, list.contains(trailing) ? 1 : 0,
+                t.left >= l.right - 1 && t.left - l.right < 32 ? 1 : 0];
+        }
+        """;
 
     [Fact]
     public async Task TrailingContentFollowsTheLastTabInsideTheScrollStrip()
@@ -44,6 +47,6 @@ public sealed class TabsTrailingTests(BrowserFixture fixture) : IClassFixture<Br
         await page.WaitForTimeoutAsync(250);
 
         Assert.Equal(1, await page.EvaluateAsync<int>(
-            "() => document.querySelector('[data-flare-scroller-bar]').contains(document.querySelector('.flare-scroller__trailing')) ? 1 : 0"));
+            $"() => document.querySelector('[data-flare-scroller-bar]').contains(document.querySelector('.{Css.Classes.Scroller.Trailing}')) ? 1 : 0"));
     }
 }
