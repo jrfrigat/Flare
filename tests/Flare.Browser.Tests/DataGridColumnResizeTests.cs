@@ -10,16 +10,19 @@ namespace Flare.Browser.Tests;
 /// </summary>
 public sealed class DataGridColumnResizeTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
-    [Fact]
-    public async Task ResizeHandle_IsAKeyboardSeparator()
+    [Theory]
+    [InlineData("visualstudio")]
+    [InlineData("fluent2")]
+    public async Task ResizeHandle_IsAKeyboardSeparator(string theme)
     {
         await using var context = await fixture.Browser.NewContextAsync(new()
         {
             ViewportSize = new() { Width = 1000, Height = 800 }
         });
+        await context.AddInitScriptAsync($"localStorage.setItem('flare-theme', '{theme}');");
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
+        await Expect(page.Locator("[data-flare-theme]")).ToHaveAttributeAsync("data-flare-theme", theme);
 
         var handle = page.Locator($".{DataGrid.ResizeHandle}").First;
         await Expect(handle).ToBeVisibleAsync();

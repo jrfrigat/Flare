@@ -2,7 +2,7 @@
 
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <div id="grid-shell" style="inline-size:720px;padding:1rem">
-        <FlareDataGrid TItem="Employee" Items="@_items" FilterMode="DataGridFilterMode.Menu">
+        <FlareDataGrid TItem="Employee" Items="@_items" FilterMode="DataGridFilterMode.Menu" CellSelection="true">
             <Columns>
                 <FlareColumn Title="Name" Field="@(e => e.Name)" Sortable="true" Filterable="true" Resizable="true" />
                 <FlareColumn Title="City" Field="@(e => e.City)" Filterable="true" />

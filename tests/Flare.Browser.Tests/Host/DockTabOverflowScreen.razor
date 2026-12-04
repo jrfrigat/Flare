@@ -55,6 +55,16 @@
             </FlareDockWorkspace>
         </div>
     </FlareThemeScope>
+    @* The same adaptive strip under the theme where the audit reproduced the clipped tab. *@
+    <FlareThemeScope Theme="visualstudio" Palette="vs-blue" Mode="ThemeMode.Dark">
+        <div id="dock-adaptive-vs-frame" style="width:1200px;height:200px">
+            <FlareDockWorkspace id="dock-adaptive-vs" Layout="_standardVs" Items="_adaptiveItems"
+                                AdaptiveTabCompression="true"
+                                OnChangeRequested="@(change => _standardVs = change.Proposed)">
+                <ContentTemplate Context="item"><FlareText>@item.Title</FlareText></ContentTemplate>
+            </FlareDockWorkspace>
+        </div>
+    </FlareThemeScope>
 </FlareThemeProvider>
 
 @code {
@@ -77,6 +87,7 @@
         new DockGroup("left", ["one", "two"], "one"),
         new DockGroup("right", ["three", "four"], "four"));
     private DockNode _standard = _initial;
+    private DockNode _standardVs = _initial;
     private DockNode _custom = _initial;
     private bool _compressCustom = true;
     private bool _compressLeft = true;

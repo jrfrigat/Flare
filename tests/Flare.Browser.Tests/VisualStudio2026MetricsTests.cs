@@ -180,10 +180,12 @@ public sealed class VisualStudio2026MetricsTests(BrowserFixture fixture) : IClas
         Assert.Equal(32, plainOffset, 0.5);
     }
 
-    [Fact]
-    public async Task Tree_IsReachableWithoutSelection_AndArrowsWalkTheHierarchy()
+    [Theory]
+    [InlineData("visualstudio")]
+    [InlineData("fluent2")]
+    public async Task Tree_IsReachableWithoutSelection_AndArrowsWalkTheHierarchy(string theme)
     {
-        await using var context = await OpenDarkContextAsync();
+        await using var context = await OpenDarkContextAsync(theme);
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
         await WaitForThemeAsync(page);
