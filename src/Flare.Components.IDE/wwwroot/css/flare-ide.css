@@ -320,7 +320,9 @@
     min-height: var(--flare-ide-toolbar-height, 36px);
     flex-wrap: wrap;
     background: var(--flare-ide-toolbar-surface, var(--flare-ide-commandbar-bg, transparent));
-    border-bottom: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-toolbar-edge-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
+    /* No edge of its own: the toolbar sits between chrome rows that already carry their separators,
+       and a second line read as a rule across the whole shell. --flare-ide-toolbar-edge-color stays
+       public for hosts that paint their own chrome; the group borders below are the visible dividers. */
 }
 
 .flare-toolbar--dense {
