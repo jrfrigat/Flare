@@ -35,20 +35,27 @@ public class FlareDialogProviderComponentTests : FlareTestContext
         Assert.Contains("Edit profile", cut.Find($".{Css.Classes.Dialog.Title}").TextContent);
     }
 
-    [Fact]
-    public void Show_WithHeaderContent_RendersItInTheHeaderWithTheDialogInstance()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Show_WithHeaderContent_RendersItInTheHeaderWithTheDialogInstance(bool sheet)
     {
         var service = Services.GetRequiredService<IDialogService>();
         var cut = Render<FlareDialogProvider>();
 
-        service.Show<TestDialogBody>("Edit profile", null, new DialogOptions
+        var options = new DialogOptions
         {
             HeaderContent = (RenderFragment)(b =>
             {
                 b.OpenComponent<HeaderInstanceProbe>(0);
                 b.CloseComponent();
             })
-        });
+        };
+        if (sheet)
+            _ = service.ShowSheetAsync<TestDialogBody>("Edit profile", options: options);
+        else
+            service.Show<TestDialogBody>("Edit profile", options: options);
+
         cut.WaitForState(() => cut.FindAll($".{Css.Classes.Dialog.HeaderContent}").Count > 0);
 
         Assert.Contains("dialog", cut.Find("#header-instance").TextContent);

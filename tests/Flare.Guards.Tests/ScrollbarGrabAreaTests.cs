@@ -17,6 +17,7 @@ public class ScrollbarGrabAreaTests
         { ":where(*)::-webkit-scrollbar", $"width: var({Css.Tokens.Scrollbar.HitSize})" },
         { ":where(*)::-webkit-scrollbar", $"height: var({Css.Tokens.Scrollbar.HitSize})" },
         { ":where(*)::-webkit-scrollbar-thumb", "background-clip: padding-box" },
+        { ":where(*)::-webkit-scrollbar-thumb:hover", $"background-color: var({Css.Tokens.Scrollbar.ThumbHover})" },
         { ":where(*)::-webkit-scrollbar-thumb:vertical",
             $"border-left-width: calc((var({Css.Tokens.Scrollbar.HitSize}) - var({Css.Tokens.Scrollbar.Size})) / 2)" },
         { ":where(*)::-webkit-scrollbar-thumb:horizontal",

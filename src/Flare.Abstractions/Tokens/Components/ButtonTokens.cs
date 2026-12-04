@@ -261,7 +261,7 @@ public sealed record ButtonTokens
     /// its stroke here.</summary>
     [CssVar(Button.DefaultBorderColor)] public string DefaultBorderColor { get; init; } = Var(Css.Tokens.Color.Primary);
     /// <summary>Shadow the ordinary button lifts to on hover. A flat theme parks this at zero elevation.</summary>
-    [CssVar(Button.DefaultHoverShadow)] public string DefaultHoverShadow { get; init; } = Var(Css.Tokens.Elevation.Level0);
+    [CssVar(Button.DefaultHoverShadow)] public string DefaultHoverShadow { get; init; } = Var(Css.Tokens.Elevation.Level1);
     /// <summary>Label and icon colour of a Text button with no Color set. A language whose toolbar and
     /// menu commands are neutral chrome names its text colour here; a Color on the button still wins.</summary>
     [CssVar(Button.TextContent)] public string TextContent { get; init; } = Var(Css.Tokens.Color.Primary);

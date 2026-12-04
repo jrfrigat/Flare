@@ -93,6 +93,7 @@ public sealed class DialogService : IDialogService
                 CloseOnNavigation = options.CloseOnNavigation,
                 BeforeClose = options.BeforeClose,
                 TitleProvider = options.TitleProvider,
+                HeaderContent = options.HeaderContent,
                 ShowGrabber = true,
                 Position = DialogPosition.Bottom,
             };

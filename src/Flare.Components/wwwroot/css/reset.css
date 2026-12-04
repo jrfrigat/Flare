@@ -64,7 +64,7 @@
 }
 
 :where(*)::-webkit-scrollbar-thumb:hover {
-    background: var(--flare-scrollbar-thumb-hover);
+    background-color: var(--flare-scrollbar-thumb-hover);
 }
 
 /* Hovering the thumb (its transparent border included) shrinks the inset and widens the paint. The
