@@ -25,7 +25,7 @@ public class FlareTreeViewKeyboardTests : FlareTestContext
         builder.CloseComponent();
     };
 
-    private IRenderedComponent<FlareTreeView> RenderTree() => Render<FlareTreeView>(p => p
+    private IRenderedComponent<FlareTreeView> RenderKeyboardTree() => Render<FlareTreeView>(p => p
         .Add(x => x.AriaLabel, "Projects")
         .AddChildContent(builder =>
         {
@@ -52,7 +52,7 @@ public class FlareTreeViewKeyboardTests : FlareTestContext
 
     [Fact]
     public void WithoutSelection_TheFirstRowIsTheOnlyTabStop() =>
-        Assert.Equal("A", TabStop(RenderTree()));
+        Assert.Equal("A", TabStop(RenderKeyboardTree()));
 
     [Fact]
     public void SelectedRow_OwnsTheInitialTabStop()
@@ -69,7 +69,7 @@ public class FlareTreeViewKeyboardTests : FlareTestContext
     [Fact]
     public void ArrowsHomeAndEnd_MoveTheTabStopThroughVisibleRows()
     {
-        var cut = RenderTree();
+        var cut = RenderKeyboardTree();
 
         Press(cut, "A", "ArrowDown");
         Assert.Equal("B", TabStop(cut));
@@ -84,7 +84,7 @@ public class FlareTreeViewKeyboardTests : FlareTestContext
     [Fact]
     public void RightAndLeft_WalkTheHierarchy()
     {
-        var cut = RenderTree();
+        var cut = RenderKeyboardTree();
 
         Press(cut, "A", "ArrowRight");
         cut.WaitForAssertion(() => Assert.Equal(["A", "A1", "A2", "B"], Rows(cut)));
@@ -107,7 +107,7 @@ public class FlareTreeViewKeyboardTests : FlareTestContext
     [Fact]
     public void ExpandingKeepsTheTabStopOnTheParentWhileChildrenArrive()
     {
-        var cut = RenderTree();
+        var cut = RenderKeyboardTree();
 
         Press(cut, "A", "ArrowRight");
 
@@ -118,7 +118,7 @@ public class FlareTreeViewKeyboardTests : FlareTestContext
     [Fact]
     public void ClickingARow_MakesItTheTabStop()
     {
-        var cut = RenderTree();
+        var cut = RenderKeyboardTree();
 
         cut.FindAll($".{Css.Classes.Tree.ItemRow}").Single(r => r.TextContent == "B").Click();
 
@@ -130,7 +130,7 @@ public class FlareTreeViewKeyboardTests : FlareTestContext
     [InlineData(" ")]
     public void EnterAndSpace_TakeTheTabStop(string key)
     {
-        var cut = RenderTree();
+        var cut = RenderKeyboardTree();
 
         Press(cut, "B", key);
 
