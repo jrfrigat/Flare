@@ -384,6 +384,17 @@ public sealed class VisualStudio2026ParityTests
     }
 
     [Fact]
+    public void SecondaryText_ClearsAaContrastOnSurfaceVariant()
+    {
+        Assert.True(ColorMath.ContrastRatio(VisualStudio.LightColors.OnSurfaceVariant, VisualStudio.LightColors.SurfaceVariant) >= 4.5,
+            "Light secondary text on SurfaceVariant must meet 4.5:1.");
+        Assert.True(ColorMath.ContrastRatio(VisualStudio.DarkColors.OnSurfaceVariant, VisualStudio.DarkColors.SurfaceVariant) >= 4.5,
+            "Dark secondary text on SurfaceVariant must meet 4.5:1.");
+        // The dark scheme keeps its measured value; only the light pair was too close.
+        Assert.Equal("#CCCCCC", VisualStudio.DarkColors.OnSurfaceVariant);
+    }
+
+    [Fact]
     public void LightChromeRoles_NamePaletteRolesInsteadOfMeasuredDarkLiterals()
     {
         var light = VisualStudio.DesignReference.Extended;

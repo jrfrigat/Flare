@@ -763,7 +763,9 @@ internal class VisualStudioTokens
         Surface = "#FFFFFF",
         OnSurface = "#1E1E1E",
         SurfaceVariant = "#EEEEF2",
-        OnSurfaceVariant = "#6E6E6E",
+        // #6B6B6B, not the measured #6E6E6E: secondary text on SurfaceVariant has to clear 4.5:1
+        // (4.61 measured), and the panel header reads that pair.
+        OnSurfaceVariant = "#6B6B6B",
         OnSurfaceVariant2 = "#9C9DA4",
         SurfaceContainerLowest = "#FFFFFF",
         SurfaceContainerLow = "#F5F5F7",
