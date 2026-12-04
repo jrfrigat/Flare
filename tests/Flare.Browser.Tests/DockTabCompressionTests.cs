@@ -156,6 +156,33 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await Expect(rightLabel).ToBeHiddenAsync();
     }
 
+    [Fact]
+    public async Task ShrinkingKeepsTheSelectedTabFullyVisible()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-overflow");
+        var workspace = page.Locator("#dock-adaptive");
+        var tabs = workspace.GetByRole(AriaRole.Tab);
+        var selected = tabs.Last;
+        await selected.ClickAsync();
+        await Expect(selected).ToHaveAttributeAsync("aria-selected", "true");
+
+        await SetWidthAsync(page.Locator("#dock-adaptive-frame"), 120);
+
+        var bar = workspace.GetByRole(AriaRole.Tablist);
+        await Expect(bar).ToBeVisibleAsync();
+        await page.WaitForFunctionAsync("""
+            (selector) => {
+              const bar = document.querySelector(selector + ' [role="tablist"]');
+              const tab = document.querySelector(selector + ' [role="tab"][aria-selected="true"]');
+              if (!bar || !tab) return false;
+              const b = bar.getBoundingClientRect(), t = tab.getBoundingClientRect();
+              return t.left >= b.left - 0.5 && t.right <= b.right + 0.5;
+            }
+            """, "#dock-adaptive");
+    }
+
     private static Task SetWidthAsync(ILocator frame, int width) =>
         frame.EvaluateAsync("(el, width) => { el.style.width = width + 'px'; }", width);
 }

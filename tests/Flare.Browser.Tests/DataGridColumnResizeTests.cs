@@ -1,0 +1,49 @@
+using Flare.Css.Classes;
+using Microsoft.Playwright;
+using static Microsoft.Playwright.Assertions;
+
+namespace Flare.Browser.Tests;
+
+/// <summary>
+/// The column resize handle is a focusable separator: the arrow keys change the width without a
+/// pointer and the ARIA range follows the measured column.
+/// </summary>
+public sealed class DataGridColumnResizeTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
+{
+    [Fact]
+    public async Task ResizeHandle_IsAKeyboardSeparator()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 1000, Height = 800 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
+        await page.WaitForSelectorAsync("[data-flare-theme]");
+
+        var handle = page.Locator($".{DataGrid.ResizeHandle}").First;
+        await Expect(handle).ToBeVisibleAsync();
+        await Expect(handle).ToHaveAttributeAsync("role", "separator");
+        await Expect(handle).ToHaveAttributeAsync("tabindex", "0");
+        await Expect(handle).ToHaveAttributeAsync("aria-orientation", "vertical");
+        await Expect(handle).ToHaveAttributeAsync("aria-valuemin", "40");
+        Assert.False(string.IsNullOrWhiteSpace(await handle.GetAttributeAsync("aria-label")));
+
+        var header = page.Locator("th").First;
+        var before = await WidthAsync(header);
+
+        await handle.FocusAsync();
+        await Expect(handle).ToBeFocusedAsync();
+        await page.Keyboard.PressAsync("ArrowRight");
+
+        var after = await WidthAsync(header);
+        Assert.True(after >= before + 7, $"Expected the column to grow by the 8px step, {before} -> {after}.");
+        Assert.Equal(after, await ValueAsync(handle), 1);
+    }
+
+    private static Task<double> WidthAsync(ILocator element) =>
+        element.EvaluateAsync<double>("el => el.getBoundingClientRect().width");
+
+    private static Task<double> ValueAsync(ILocator element) =>
+        element.EvaluateAsync<double>("el => Number(el.getAttribute('aria-valuenow'))");
+}

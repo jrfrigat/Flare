@@ -125,10 +125,15 @@ public sealed class VisualStudio2026MetricsTests(BrowserFixture fixture) : IClas
         var first = panel.Locator($".{Css.Classes.Menu.Item}").First;
         await Expect(first).ToHaveCSSAsync("height", "22px");
         await Expect(first).ToHaveCSSAsync("border-radius", "4px");
-        await Expect(first).ToHaveCSSAsync("padding-left", "12px");
+        // The first entry has no icon or check, so it reserves the 18px gutter: 12 + 16 + 2.
+        await Expect(first).ToHaveCSSAsync("padding-left", "30px");
         await Expect(first).ToHaveCSSAsync("padding-right", "8px");
         await Expect(first).ToHaveCSSAsync("color", "rgb(255, 255, 255)");
         await Expect(first.Locator($".{Css.Classes.Menu.ItemShortcut}")).ToHaveCSSAsync("color", "rgb(133, 133, 133)");
+
+        // An item that carries a check keeps the 12px content inset before its own slot.
+        var checkedRow = panel.Locator($".{Css.Classes.Menu.Item}[aria-checked='true']");
+        await Expect(checkedRow).ToHaveCSSAsync("padding-left", "12px");
 
         await first.HoverAsync();
         var pill = await first.EvaluateAsync<string>("el => getComputedStyle(el, '::before').backgroundColor");
@@ -161,6 +166,51 @@ public sealed class VisualStudio2026MetricsTests(BrowserFixture fixture) : IClas
             """);
         Assert.Equal(32, offsets[0], 0.5);
         Assert.Equal(10, offsets[1], 0.5);
+
+        // A plain command (no icon, no check) keeps the same column: the 18px gutter is reserved for
+        // it as well, so menus of different composition line up.
+        var plainOffset = await page.EvaluateAsync<double>("""
+            () => {
+              const panel = document.querySelector('.flare-menu__panel');
+              const row = panel.querySelector('.flare-menu-item');
+              const label = row.querySelector('.flare-menu-item__label');
+              return label.getBoundingClientRect().left - panel.getBoundingClientRect().left;
+            }
+            """);
+        Assert.Equal(32, plainOffset, 0.5);
+    }
+
+    [Fact]
+    public async Task Tree_IsReachableWithoutSelection_AndArrowsWalkTheHierarchy()
+    {
+        await using var context = await OpenDarkContextAsync();
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await WaitForThemeAsync(page);
+
+        var panel = page.Locator("#metric-tree");
+        var items = panel.Locator("[role=treeitem]");
+        var project = items.First;
+        var program = items.Nth(1);
+        await Expect(items).ToHaveCountAsync(2);
+
+        // One Tab entry even though nothing is selected.
+        await Expect(project).ToHaveAttributeAsync("tabindex", "0");
+        await Expect(panel.Locator("[role=treeitem][tabindex='0']")).ToHaveCountAsync(1);
+
+        await project.PressAsync("ArrowDown");
+        await Expect(program).ToBeFocusedAsync();
+        await program.PressAsync("ArrowUp");
+        await Expect(project).ToBeFocusedAsync();
+
+        // The expanded root walks into its child and the child walks back out.
+        await project.PressAsync("ArrowRight");
+        await Expect(program).ToBeFocusedAsync();
+        await program.PressAsync("ArrowLeft");
+        await Expect(project).ToBeFocusedAsync();
+
+        await project.PressAsync("ArrowLeft");
+        await Expect(items).ToHaveCountAsync(1);
     }
 
     [Fact]

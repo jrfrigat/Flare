@@ -75,6 +75,20 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
             "el => getComputedStyle(el, '::after').backgroundColor"));
     }
 
+    [Theory]
+    [InlineData("tabs-custom-light")]
+    [InlineData("tabs-custom-dark")]
+    public async Task ActiveTabKeepsAHostSuppliedIconColour(string scopeId)
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/tabs-theme-spec");
+
+        var icon = page.Locator($"#{scopeId} [role=tab][aria-selected=true] .{Css.Classes.Icon.Root}");
+        await Expect(icon).ToBeVisibleAsync();
+        await Expect(icon).ToHaveCSSAsync("color", "rgb(10, 122, 10)");
+    }
+
     // The gap and block padding are optional TabsTokens roles: a theme that states nothing keeps the
     // shared spacing steps, so only Fluent's own values may move.
     [Fact]

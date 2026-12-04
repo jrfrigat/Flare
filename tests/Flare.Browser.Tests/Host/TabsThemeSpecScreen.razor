@@ -22,6 +22,26 @@
             </FlareTabs>
         </div>
     </FlareThemeScope>
+    <FlareThemeScope Theme="fluent2" Palette="fluent-blue" Mode="ThemeMode.Light">
+        <div id="tabs-custom-light">
+            <FlareTabs>
+                <FlareTab Label="Status">
+                    <LeadingIcon><FlareIconView Value="@FlareIcons.Settings" Color="@CategoryColor" /></LeadingIcon>
+                    <ChildContent><p>Status</p></ChildContent>
+                </FlareTab>
+            </FlareTabs>
+        </div>
+    </FlareThemeScope>
+    <FlareThemeScope Theme="fluent2" Palette="fluent-blue" Mode="ThemeMode.Dark">
+        <div id="tabs-custom-dark">
+            <FlareTabs>
+                <FlareTab Label="Status">
+                    <LeadingIcon><FlareIconView Value="@FlareIcons.Settings" Color="@CategoryColor" /></LeadingIcon>
+                    <ChildContent><p>Status</p></ChildContent>
+                </FlareTab>
+            </FlareTabs>
+        </div>
+    </FlareThemeScope>
     <FlareThemeScope Theme="fluent2" Palette="fluent-excel" Mode="ThemeMode.Light">
         <div id="tabs-excel">
             <FlareTabs>
@@ -56,3 +76,8 @@
         </div>
     </FlareThemeScope>
 </FlareThemeProvider>
+
+@code {
+    // A host-supplied category colour, the value a document status marker carries.
+    private static readonly FlareColor CategoryColor = FlareColor.Custom("#0A7A0A");
+}

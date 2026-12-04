@@ -35,6 +35,19 @@ public sealed class CommandColorTests(BrowserFixture fixture) : IClassFixture<Br
             "token => Boolean(getComputedStyle(document.querySelector('.command-colors')).getPropertyValue(token).trim())",
             Css.Tokens.Button.TextContent);
 
+        // The toolbar has no edge of its own in any theme, and its outer block margin comes from the
+        // theme's spacing grid - the dense variant included.
+        foreach (var commandId in new[] { "#toolbar-text", "#toolbar-dense-text" })
+        {
+            var toolbar = root.Locator(commandId).Locator(
+                "xpath=ancestor::div[contains(concat(' ', normalize-space(@class), ' '), ' flare-toolbar ')][1]");
+            await Expect(toolbar).ToHaveCSSAsync("border-bottom-width", "0px");
+            var margins = await toolbar.EvaluateAsync<string[]>(
+                "el => { const s = getComputedStyle(el); return [s.marginTop, s.marginBottom]; }");
+            Assert.Equal(margins[0], margins[1]);
+            Assert.NotEqual("0px", margins[0]);
+        }
+
         var neutralText = await ResolveColorAsync(root, Var(Css.Tokens.Color.OnSurface));
         foreach (var command in new[] { "#menu-bar-command", "#menu-command", "#toolbar-text", "#toolbox-text", "#toolbar-filled", "#toolbox-filled" })
         {
