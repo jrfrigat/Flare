@@ -76,8 +76,10 @@ declare them: an application that wants the measured IDE surfaces sets those tok
 - **Buttons.** 24px square, 16px glyph, 4px corners.
 - **Focus.** A single 1px `#9184EE` accent line on fields, buttons, checkboxes and radios; no outer
   glow.
-- **Scrollbars.** A 2px square `#9D9D9D` thumb on the panel surface. Chromium and WebView2 draw this
-  from the WebKit scrollbar path, which the theme keeps enabled; Firefox keeps its native scrollbar.
+- **Scrollbars.** A 2px square `#9D9D9D` thumb on the panel surface, inside a 12px grab area. The
+  thumb widens to 8px while hovered, and the bar keeps its width so the content does not move.
+  Chromium and WebView2 draw this from the WebKit scrollbar path, which the theme keeps enabled;
+  Firefox keeps its native scrollbar.
 - **Panels.** 6px corners on dropdowns and popovers; a tool search field takes the same 6px through
   `--flare-vs-chrome-search-radius`.
 

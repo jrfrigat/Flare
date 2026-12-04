@@ -16,9 +16,15 @@ public static class Scrollbar
     /// <summary>CSS custom-property name for the standard <c>scrollbar-width</c> keyword
     /// (<c>auto</c> | <c>thin</c> | <c>none</c>).</summary>
     public const string Width = "--flare-scrollbar-width";
-    /// <summary>CSS custom-property name for the scrollbar thickness used by the WebKit pseudo-element
+    /// <summary>CSS custom-property name for the resting thumb thickness on the WebKit pseudo-element
     /// path, as a length.</summary>
     public const string Size = "--flare-scrollbar-size";
+    /// <summary>CSS custom-property name for the bar's width on the WebKit pseudo-element path - the
+    /// area a pointer can grab - as a length.</summary>
+    public const string HitSize = "--flare-scrollbar-hit-size";
+    /// <summary>CSS custom-property name for the thumb thickness while the pointer is over it, as a
+    /// length.</summary>
+    public const string ThumbHoverSize = "--flare-scrollbar-thumb-hover-size";
     /// <summary>CSS custom-property name for the thumb colour at rest.</summary>
     public const string Thumb = "--flare-scrollbar-thumb";
     /// <summary>CSS custom-property name for the thumb colour while the pointer is over the scroll

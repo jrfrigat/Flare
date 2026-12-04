@@ -333,12 +333,15 @@ internal class VisualStudioTokens
 
     internal static readonly ToggleButtonTokens ToggleButton = FluentUI2Tokens.Design.ToggleButton;
 
-    // VS 2026 scrollbars: a 2px square #9D9D9D thumb on the panel surface. The size is painted by the
-    // WebKit path; vs-base.css keeps the standard properties at auto so Chromium (WebView2) uses it.
+    // VS 2026 scrollbars: a 2px square #9D9D9D thumb on the panel surface. The bar keeps a 12px grab
+    // area and the thumb widens to 8px while hovered, without changing that width. The WebKit path
+    // paints it; vs-base.css keeps the standard properties at auto so Chromium (WebView2) uses it.
     internal static readonly ScrollbarTokens Scrollbar = new()
     {
         Width = "auto",
         Size = "2px",
+        HitSize = "12px",
+        ThumbHoverSize = "8px",
         Thumb = "#9D9D9D",
         ThumbHover = "#BDBDBD",
         Track = "var(--flare-vs-chrome-scrollbar-track)",
