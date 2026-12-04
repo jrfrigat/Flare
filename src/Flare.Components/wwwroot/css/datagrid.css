@@ -118,10 +118,6 @@
   vertical-align: middle;
 }
 
-.flare-datagrid__row:last-child .flare-datagrid__td {
-  border-bottom: none;
-}
-
 /* Selected row: the theme's selected layer, painted on the ROW for the same reason the hover moved
    there - a row has one background and one currentColor, while a cell has neither reliably. Mixing
    into transparent rather than into surface lets it composite over whatever the row actually sits

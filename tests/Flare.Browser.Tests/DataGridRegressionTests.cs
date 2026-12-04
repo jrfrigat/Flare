@@ -65,6 +65,30 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
     }
 
     [Fact]
+    public async Task LastBodyRow_KeepsTheSameBottomBorderAsEveryOtherRow()
+    {
+        var (context, page) = await OpenAsync("/datagrid-regressions");
+        await using var _ = context;
+
+        var grid = page.Locator($"#detail-grid .{DataGrid.Root}");
+        await Expect(grid.Locator($"tbody tr.{DataGrid.Row}").First).ToBeVisibleAsync();
+
+        // The theme injects its variables after the first render; the border is a var() and stays
+        // `none` until they land. Poll a computed declaration rather than the theme attribute.
+        await page.WaitForFunctionAsync(
+            "() => getComputedStyle(document.querySelector('td.flare-datagrid__td')).borderBottomStyle !== 'none'");
+
+        // The detail-toggle cell is outside the measured columns and carries no divider of its own;
+        // the row's first measured cell is what the rule paints.
+        var borders = await grid.Locator($"tbody tr.{DataGrid.Row}").EvaluateAllAsync<string[]>(
+            "rows => rows.map(r => getComputedStyle(r.querySelector('td.flare-datagrid__td')).borderBottomWidth)");
+
+        Assert.True(borders.Length > 1);
+        Assert.Equal(borders[0], borders[^1]);
+        Assert.NotEqual("0px", borders[^1]);
+    }
+
+    [Fact]
     public async Task CompositeColumn_KeepsTheTableAsWideAsTheWrapper()
     {
         var (context, page) = await OpenAsync("/datagrid-regressions");
