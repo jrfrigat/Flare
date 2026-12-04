@@ -10,11 +10,14 @@
     aria-expanded="@(HasChildren ? _expanded.ToString().ToLowerInvariant() : null)"
     aria-selected="@Selected.ToString().ToLowerInvariant()"
     aria-level="@Level"
-    tabindex="@(Selected ? 0 : -1)"
+    tabindex="@(_isTabStop ? 0 : -1)"
     style="@Style"
     data-flare-drag="@(Draggable ? _dragId : null)"
     data-flare-drag-group="@(Draggable ? FlareTreeView.DragGroup : null)"
+    @ref="_rowElement"
+    @onfocus="SetActive"
     @onkeydown="HandleKeyDownAsync"
+    @onkeydown:stopPropagation="true"
     @attributes="AdditionalAttributes">
     @* An expanded li is as tall as its whole subtree, so the thirds a drop resolves against have to be
        measured on the ROW; this marks it. Without it every point in a 300px branch is in its top third. *@
@@ -143,6 +146,9 @@
     /// <summary>The item this one is nested in, or null for a top-level item.</summary>
     [CascadingParameter] private FlareTreeItem? ParentItem { get; set; }
 
+    /// <summary>The rendered parent, exposed to the tree context without widening the parameter surface.</summary>
+    internal FlareTreeItem? Parent => ParentItem;
+
     private bool Draggable => TreeContext?.Draggable == true;
 
     protected override string ComponentCssClass => Css.Classes.TreeView.Item;
@@ -151,6 +157,19 @@
     private bool _lastExpanded;
     private readonly string _dragId = $"ft-{Guid.NewGuid():N}";
     private TreeDragRegistry? _registeredWith;
+    private ElementReference _rowElement;
+    private FlareTreeItem? _registeredParent;
+    private FlareTreeContext? _keyboardContext;
+
+    /// <summary>Children registered under this item, in markup order; the context walks them for the
+    /// visible row order and the ArrowRight/ArrowLeft hierarchy moves.</summary>
+    internal List<FlareTreeItem> Children { get; } = [];
+
+    internal bool IsExpanded => _expanded;
+
+    // One Tab stop per tree: the active item owns it, and the fallback keeps a tree reachable while an
+    // item is used without a FlareTreeView (where there is no context to arbitrate).
+    private bool _isTabStop => TreeContext is { } context ? ReferenceEquals(context.Active, this) : Selected;
 
     // Also the id of the drop zone this item's expanded branch declares: one node, one id, which is
     // what lets a refusal name a whole subtree.
@@ -171,11 +190,45 @@
             _expanded = Expanded;
         _lastExpanded = Expanded;
 
+        SyncKeyboardRegistration();
+
         var registry = Draggable ? TreeContext?.DragRegistry : null;
         if (ReferenceEquals(registry, _registeredWith)) return;
         _registeredWith?.Unregister(_dragId);
         registry?.Register(_dragId, ItemData ?? this, ParentItem?.DragId);
         _registeredWith = registry;
+    }
+
+    // The context's lists are also the tree's keyboard model, so registration follows the rendered
+    // parent: a re-parented item leaves the old siblings and joins the new ones instead of staying
+    // reachable where it no longer is.
+    private void SyncKeyboardRegistration()
+    {
+        if (TreeContext is null) return;
+        if (ReferenceEquals(TreeContext, _keyboardContext) && ReferenceEquals(ParentItem, _registeredParent)) return;
+        _keyboardContext?.ActiveChanged -= OnActiveChanged;
+        _keyboardContext?.Unregister(this, _registeredParent);
+        TreeContext.Register(this, ParentItem);
+        _keyboardContext = TreeContext;
+        _registeredParent = ParentItem;
+        TreeContext.ActiveChanged += OnActiveChanged;
+    }
+
+    // Only the two owners of a Tab-stop move repaint; every other row keeps the markup it already has.
+    private void OnActiveChanged(FlareTreeItem? previous, FlareTreeItem? next)
+    {
+        if (!ReferenceEquals(previous, this) && !ReferenceEquals(next, this)) return;
+        _ = InvokeAsync(() =>
+        {
+            try { StateHasChanged(); }
+            catch (ObjectDisposedException) { }
+        });
+    }
+
+    /// <summary>Makes this item the tree's Tab stop and the anchor for the next arrow key.</summary>
+    private void SetActive()
+    {
+        if (TreeContext is { } context && !ReferenceEquals(context.Active, this)) context.Active = this;
     }
 
     private async Task ToggleAsync()
@@ -186,6 +239,7 @@
 
     private async Task HandleRowClickAsync(MouseEventArgs e)
     {
+        SetActive();
         if (!Selected)
             await SelectedChanged.InvokeAsync(true);
         if (OnClick.HasDelegate) await OnClick.InvokeAsync();
@@ -213,22 +267,67 @@
     {
         if (await HandleKeyboardReorderAsync(e)) return;
 
+        // Modifier chords belong to the host and the browser; the tree's own moves are bare keys.
+        if (e.AltKey || e.CtrlKey || e.MetaKey) return;
+
         switch (e.Key)
         {
             case "Enter":
             case " ":
+                SetActive();
                 await SelectedChanged.InvokeAsync(!Selected);
                 if (HasChildren) await ToggleAsync();
                 break;
+            case "ArrowDown":
+                await FocusRelativeAsync(1);
+                break;
+            case "ArrowUp":
+                await FocusRelativeAsync(-1);
+                break;
+            case "Home":
+                await FocusItemAsync(TreeContext?.VisibleItems().FirstOrDefault());
+                break;
+            case "End":
+                await FocusItemAsync(TreeContext?.VisibleItems().LastOrDefault());
+                break;
             case "ArrowRight":
-                if (HasChildren && !_expanded)
-                    await ToggleAsync();
+                // Closed branch: open it in place. Open branch: step into its first child. A leaf has
+                // nothing to the right in either the hierarchy or the row order.
+                if (HasChildren && !_expanded) await ToggleAsync();
+                else if (_expanded) await FocusItemAsync(Children.FirstOrDefault());
                 break;
             case "ArrowLeft":
-                if (HasChildren && _expanded)
-                    await ToggleAsync();
+                // Open branch: close it in place. Closed node: step back out to its parent.
+                if (HasChildren && _expanded) await ToggleAsync();
+                else if (ParentItem is { } parent) await FocusItemAsync(parent);
                 break;
         }
+    }
+
+    // Moves the Tab stop (and the focus) one visible row up or down. The list is the tree's own
+    // registered order, so collapsed branches and not-yet-loaded children are skipped by construction.
+    private async Task FocusRelativeAsync(int offset)
+    {
+        if (TreeContext is not { } context) return;
+        var items = context.VisibleItems();
+        var index = items.IndexOf(this);
+        if (index < 0) return;
+        var next = index + offset;
+        if (next < 0 || next >= items.Count) return;
+        await FocusItemAsync(items[next]);
+    }
+
+    private async Task FocusItemAsync(FlareTreeItem? target)
+    {
+        if (target is null) return;
+        target.SetActive();
+        try
+        {
+            await target._rowElement.FocusAsync();
+        }
+        catch (InvalidOperationException) { }
+        catch (Microsoft.JSInterop.JSDisconnectedException) { }
+        catch (Microsoft.JSInterop.JSException) { }
     }
 
     // A tree item's plain Space/Enter and the arrows already select, expand and collapse, so its
@@ -253,10 +352,14 @@
         return true;
     }
 
-    /// <summary>Removes this item from its tree's drag registry.</summary>
+    /// <summary>Removes this item from its tree's drag registry and keyboard model.</summary>
     public override ValueTask DisposeAsync()
     {
         _registeredWith?.Unregister(_dragId);
+        _keyboardContext?.ActiveChanged -= OnActiveChanged;
+        _keyboardContext?.Unregister(this, _registeredParent);
+        _keyboardContext = null;
+        _registeredParent = null;
         return base.DisposeAsync();
     }
 }

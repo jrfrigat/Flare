@@ -12,9 +12,17 @@ namespace Flare.Components;
 /// The drop callback and the announcement travel here for the keyboard gesture: unlike a pointer drop,
 /// which the view resolves, a keyboard move starts on one item and has to reach its neighbours, so the
 /// item asks this context for the sibling and raises the same callback the pointer path uses.
+///
+/// The registry is also the tree's keyboard model. Items register in markup order - a parent before its
+/// children, siblings in the order they are written - so walking the registered roots and the children
+/// of expanded items gives the visible row order without asking the DOM. The active item owns the
+/// tree's single Tab stop, which is what makes the tree reachable before anything is selected.
 /// </summary>
 internal sealed class FlareTreeContext
 {
+    private readonly List<FlareTreeItem> _roots = [];
+    private FlareTreeItem? _active;
+
     /// <summary>Whether drag-and-drop reordering is enabled for the tree.</summary>
     public required bool Draggable { get; init; }
     /// <summary>Maps each item's drag id to the item it stands for.</summary>
@@ -27,4 +35,66 @@ internal sealed class FlareTreeContext
     /// <summary>Whether items offer the keyboard gesture: the tree is draggable and an owner listens
     /// for the move.</summary>
     public bool KeyboardReorder => Draggable && OnItemDrop.HasDelegate;
+
+    /// <summary>The item that owns the tree's single Tab stop. The first registered item takes it until
+    /// the user or the host moves it; a selected item wins the initial choice over an unselected one.</summary>
+    public FlareTreeItem? Active
+    {
+        get => _active ?? _roots.FirstOrDefault();
+        set
+        {
+            var next = value ?? _roots.FirstOrDefault();
+            var previous = Active;
+            if (ReferenceEquals(previous, next)) return;
+            _active = next;
+            ActiveChanged?.Invoke(previous, next);
+        }
+    }
+
+    /// <summary>Raised when the Tab stop moves, naming the old and the new owner. Only those two items
+    /// re-render for a move: the rest of the tree keeps the same markup.</summary>
+    public event Action<FlareTreeItem?, FlareTreeItem?>? ActiveChanged;
+
+    /// <summary>Registers an item under its parent (or at the root), in markup order. The first selected
+    /// item becomes the Tab stop so entering the tree lands on the current selection.</summary>
+    public void Register(FlareTreeItem item, FlareTreeItem? parent)
+    {
+        var items = parent is null ? _roots : parent.Children;
+        if (!items.Contains(item)) items.Add(item);
+        var active = Active;
+        if (active is null || (!active.Selected && item.Selected)) Active = item;
+    }
+
+    /// <summary>Removes an item that is no longer rendered. Losing the Tab stop hands it to the parent
+    /// that remains on screen, or to the first root; losing any other item changes nothing.</summary>
+    public void Unregister(FlareTreeItem item, FlareTreeItem? parent)
+    {
+        var items = parent is null ? _roots : parent.Children;
+        var wasActive = ReferenceEquals(Active, item);
+        items.Remove(item);
+        if (wasActive) Active = parent is not null && IsRegistered(parent) ? parent : null;
+    }
+
+    private bool IsRegistered(FlareTreeItem item)
+    {
+        var siblings = item.Parent is null ? _roots : item.Parent.Children;
+        return siblings.Contains(item);
+    }
+
+    /// <summary>Rows in visible order: every root, and the children of each expanded item below it.</summary>
+    public List<FlareTreeItem> VisibleItems()
+    {
+        var result = new List<FlareTreeItem>();
+        AddVisible(_roots, result);
+        return result;
+    }
+
+    private static void AddVisible(List<FlareTreeItem> items, List<FlareTreeItem> result)
+    {
+        foreach (var item in items)
+        {
+            result.Add(item);
+            if (item.IsExpanded) AddVisible(item.Children, result);
+        }
+    }
 }
