@@ -260,11 +260,13 @@ export function focusTab(canvas, id) {
 }
 
 // Arrow-key focus lands on a tab by id, so the browser's own scroll-into-view cannot be relied on:
-// the tab may have been laid out when it was outside the strip's scroll window. Move only the strip.
+// the tab may have been laid out when it was outside the strip's scroll window. Move only the strip,
+// and move it to the whole item so the tab's own action (its close button) comes along.
 function revealTab(tab) {
     const bar = tab.closest('[role="tablist"]');
     if (!bar) return;
-    const box = bar.getBoundingClientRect(), item = tab.getBoundingClientRect();
+    const target = tab.parentElement?.parentElement === bar ? tab.parentElement : tab;
+    const box = bar.getBoundingClientRect(), item = target.getBoundingClientRect();
     const horizontal = item.left < box.left ? item.left - box.left : item.right > box.right ? item.right - box.right : 0;
     if (horizontal) bar.scrollBy({ left: horizontal, behavior: 'auto' });
 }

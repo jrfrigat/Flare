@@ -168,7 +168,7 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await selected.ClickAsync();
         await Expect(selected).ToHaveAttributeAsync("aria-selected", "true");
 
-        await SetWidthAsync(page.Locator("#dock-adaptive-frame"), 120);
+        await SetWidthAsync(page.Locator("#dock-adaptive-frame"), 220);
 
         var bar = workspace.GetByRole(AriaRole.Tablist);
         await Expect(bar).ToBeVisibleAsync();
@@ -177,7 +177,9 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
               const bar = document.querySelector(selector + ' [role="tablist"]');
               const tab = document.querySelector(selector + ' [role="tab"][aria-selected="true"]');
               if (!bar || !tab) return false;
-              const b = bar.getBoundingClientRect(), t = tab.getBoundingClientRect();
+              // The wrapper carries the tab's own action; it has to be inside the visible strip too.
+              const item = tab.parentElement && tab.parentElement.parentElement === bar ? tab.parentElement : tab;
+              const b = bar.getBoundingClientRect(), t = item.getBoundingClientRect();
               return t.left >= b.left - 0.5 && t.right <= b.right + 0.5;
             }
             """, "#dock-adaptive");

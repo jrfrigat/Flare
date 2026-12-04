@@ -149,7 +149,10 @@ export function revealFocusedTab(bar) {
 }
 
 function revealTab(bar, tab) {
-    const box = bar.getBoundingClientRect(), item = tab.getBoundingClientRect();
+    // A tab can sit inside an item wrapper that also holds its actions (a dock tab's close button);
+    // revealing only the button would still clip the action at the edge.
+    const target = tab.parentElement?.parentElement === bar ? tab.parentElement : tab;
+    const box = bar.getBoundingClientRect(), item = target.getBoundingClientRect();
     const horizontal = item.left < box.left ? item.left - box.left : item.right > box.right ? item.right - box.right : 0;
     const vertical = item.top < box.top ? item.top - box.top : item.bottom > box.bottom ? item.bottom - box.bottom : 0;
     if (horizontal || vertical) bar.scrollBy({ left: horizontal, top: vertical, behavior: 'auto' });
