@@ -2797,6 +2797,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"CloseOnScrimClick", @"bool", @"true", @"Closes the dialog when the scrim backdrop is clicked.", null, false, false, false, @"FlareDialog"),
                 new ApiParameterInfo(@"Divider", @"bool", @"false", @"Shows a divider between the header and the content.", null, false, false, false, @"FlareDialog"),
                 new ApiParameterInfo(@"Draggable", @"bool", @"false", @"Lets the user move the dialog by dragging its header.", null, false, false, false, @"FlareDialog"),
+                new ApiParameterInfo(@"HeaderContent", @"RenderFragment?", null, @"Controls rendered at the end of the header row, next to the title - a close button, links or status indicators. A dialog with no title renders the header for this content alone, but stays labelled by AriaLabel. Null keeps the header exactly as before.", null, false, false, false, @"FlareDialog"),
                 new ApiParameterInfo(@"IconContent", @"RenderFragment?", null, @"Optional hero icon shown centered above the title.", null, false, false, false, @"FlareDialog"),
                 new ApiParameterInfo(@"PanelClass", @"string?", null, @"Extra CSS class(es) applied to the dialog panel.", null, false, false, false, @"FlareDialog"),
                 new ApiParameterInfo(@"Position", @"DialogPosition", @"DialogPosition.Center", @"Where the dialog is anchored. Bottom renders a slide-up bottom sheet.", null, false, false, false, @"FlareDialog"),

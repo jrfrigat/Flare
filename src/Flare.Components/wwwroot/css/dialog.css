@@ -114,6 +114,27 @@
 
 .flare-dialog__header--centered { text-align: center; }
 
+/* A host-provided control row sits beside the title. The header becomes a single flex row only when
+   such content exists, so a plain header keeps its block layout and its centered variant. */
+.flare-dialog__header--with-content {
+    display: flex;
+    align-items: center;
+    gap: var(--flare-spacing-4);
+}
+
+.flare-dialog__header--with-content .flare-dialog__title {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.flare-dialog__header-content {
+    display: flex;
+    align-items: center;
+    gap: var(--flare-spacing-4);
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+}
+
 .flare-dialog__divider {
     height: 1px;
     background: var(--flare-color-outline);

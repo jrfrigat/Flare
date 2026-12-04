@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Components;
+
 namespace Flare.Abstractions;
 
 /// <summary>
@@ -9,6 +11,12 @@ public sealed class DialogOptions
     /// <summary>Resolves the header on each render, for example from a live localizer. Overrides the
     /// title passed to Show. Return null for a header-less dialog; no network work should run here.</summary>
     public Func<string?>? TitleProvider { get; set; }
+
+    /// <summary>Controls rendered at the end of the dialog header, next to the title - a close
+    /// button, links or status indicators. The fragment is rendered inside the provider, so it can
+    /// read the cascaded <see cref="FlareDialogInstance"/> and close the dialog. Null keeps the
+    /// header exactly as before.</summary>
+    public RenderFragment? HeaderContent { get; set; }
     /// <summary>The maximum-width preset. Defaults to <see cref="DialogSize.Md"/>.</summary>
     public DialogSize Size { get; set; } = DialogSize.Md;
 

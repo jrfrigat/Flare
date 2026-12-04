@@ -285,6 +285,10 @@ export function registerDialogDrag(handle, panel) {
     };
     const off = startDrag(handle, {
         cursor: 'move',
+        // A control the host placed in the header (DialogOptions.HeaderContent) keeps its own
+        // pointerdown: the press must focus and activate it, not start a move.
+        filter: e => e.target === handle || !(e.target instanceof Element) ||
+            !e.target.closest('button, a[href], input, select, textarea, label, summary, [role="button"], [contenteditable="true"]'),
         onStart() { start = dialogPlacement(panel); },
         onMove(dx, dy) { if (start) moveTo(start, start.x + dx, start.y + dy); },
     });

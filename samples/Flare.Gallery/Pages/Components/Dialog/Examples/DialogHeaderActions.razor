@@ -1,0 +1,23 @@
+@inject ISnackbarService Snackbar
+
+@* Host controls for the dialog header, passed through DialogOptions.HeaderContent. The provider
+   cascades the open instance, so the close button resolves the same way the body does. *@
+<FlareStack Row Gap="FlareSpacing.XSmall" Align="FlareAlignItems.Center">
+    <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm"
+                 AriaLabel="@GalleryStrings.Dialog_HeaderInfo" OnClick="ShowInfo">
+        <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Info" /></LeadingIcon>
+    </FlareButton>
+    <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm"
+                 AriaLabel="@GalleryStrings.Dialog_HeaderClose" OnClick="Close">
+        <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Close" /></LeadingIcon>
+    </FlareButton>
+</FlareStack>
+
+@code {
+    [CascadingParameter] public FlareDialogInstance? Dialog { get; set; }
+
+    private void ShowInfo() =>
+        Snackbar.Show(GalleryStrings.Dialog_HeaderInfoMessage, SnackbarSeverity.Normal);
+
+    private Task Close() => Dialog?.CancelAsync() ?? Task.CompletedTask;
+}

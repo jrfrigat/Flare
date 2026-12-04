@@ -1251,6 +1251,15 @@
   <data name="Dialog_UnsavedBlocked" xml:space="preserve">
     <value>Blocked: you have unsaved changes</value>
   </data>
+  <data name="Dialog_HeaderInfo" xml:space="preserve">
+    <value>Header actions</value>
+  </data>
+  <data name="Dialog_HeaderInfoMessage" xml:space="preserve">
+    <value>This action sits in the dialog header.</value>
+  </data>
+  <data name="Dialog_HeaderClose" xml:space="preserve">
+    <value>Close dialog</value>
+  </data>
   <data name="Drawer_Title" xml:space="preserve">
     <value>Drawer</value>
   </data>

@@ -1251,6 +1251,15 @@
   <data name="Dialog_UnsavedBlocked" xml:space="preserve">
     <value>Заблокировано: есть несохраненные изменения</value>
   </data>
+  <data name="Dialog_HeaderInfo" xml:space="preserve">
+    <value>Действия в заголовке</value>
+  </data>
+  <data name="Dialog_HeaderInfoMessage" xml:space="preserve">
+    <value>Это действие находится в заголовке диалога.</value>
+  </data>
+  <data name="Dialog_HeaderClose" xml:space="preserve">
+    <value>Закрыть диалог</value>
+  </data>
   <data name="Drawer_Title" xml:space="preserve">
     <value>Боковая панель</value>
   </data>
