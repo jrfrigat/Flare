@@ -37,6 +37,13 @@
         --_flare-menu-item-padding-inline-end: 0.5rem;
     }
 
+    /* Every label starts in the same column: an item without an icon or a check still reserves the
+       18px leading gutter (16px icon + 2px gap), so plain-command menus line up with icon menus at
+       the measured 32px edge. Core applies the same rule to context menus only. */
+    .flare-menu-item:not(:has(> .flare-menu-item__icon, > .flare-menu-item__check)) {
+        --_flare-menu-item-padding-inline-start: calc(0.75rem + var(--flare-menu-item-icon-size) + var(--flare-menu-item-gap));
+    }
+
     .flare-menu-item:disabled,
     .flare-menu-item--disabled {
         color: var(--flare-vs-chrome-text-disabled);
