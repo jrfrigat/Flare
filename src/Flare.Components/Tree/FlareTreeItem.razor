@@ -206,8 +206,11 @@
     {
         if (TreeContext is null) return;
         if (ReferenceEquals(TreeContext, _keyboardContext) && ReferenceEquals(ParentItem, _registeredParent)) return;
-        _keyboardContext?.ActiveChanged -= OnActiveChanged;
-        _keyboardContext?.Unregister(this, _registeredParent);
+        if (_keyboardContext is { } previous)
+        {
+            previous.ActiveChanged -= OnActiveChanged;
+            previous.Unregister(this, _registeredParent);
+        }
         TreeContext.Register(this, ParentItem);
         _keyboardContext = TreeContext;
         _registeredParent = ParentItem;
@@ -356,8 +359,11 @@
     public override ValueTask DisposeAsync()
     {
         _registeredWith?.Unregister(_dragId);
-        _keyboardContext?.ActiveChanged -= OnActiveChanged;
-        _keyboardContext?.Unregister(this, _registeredParent);
+        if (_keyboardContext is { } context)
+        {
+            context.ActiveChanged -= OnActiveChanged;
+            context.Unregister(this, _registeredParent);
+        }
         _keyboardContext = null;
         _registeredParent = null;
         return base.DisposeAsync();
