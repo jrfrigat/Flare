@@ -89,6 +89,42 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
     }
 
     [Fact]
+    public async Task AltWheel_ScrollsTheGridBodyHorizontally_AndAPlainWheelStaysVertical()
+    {
+        var (context, page) = await OpenAsync("/datagrid-regressions");
+        await using var _ = context;
+
+        // Record what the document sees after the grid's own handler: a plain wheel must still be
+        // the browser's, and an Alt+wheel must have been claimed by the grid.
+        await page.EvaluateAsync("""
+            () => {
+                window.flareWheelSeen = {};
+                document.addEventListener('wheel', e => { window.flareWheelSeen[e.altKey ? 'alt' : 'plain'] = e.defaultPrevented; }, { passive: true });
+            }
+            """);
+
+        var wrapper = page.Locator($"#wide-grid .{DataGrid.Wrapper}");
+        await Expect(wrapper).ToBeVisibleAsync();
+        await page.Locator("#wide-grid table").HoverAsync();
+
+        await page.Mouse.WheelAsync(0, 120);
+        await page.WaitForFunctionAsync(
+            "() => document.querySelector('#wide-grid .flare-datagrid__wrapper').scrollTop > 0");
+        Assert.Equal(0, await wrapper.EvaluateAsync<double>("el => el.scrollLeft"));
+        Assert.False(await page.EvaluateAsync<bool>("() => !!window.flareWheelSeen.plain"));
+        Assert.False(await page.EvaluateAsync<bool>("() => !!window.flareWheelSeen.alt"));
+
+        await page.Locator("#wide-grid table").HoverAsync();
+        await page.Keyboard.DownAsync("Alt");
+        await page.Mouse.WheelAsync(0, 120);
+        await page.Keyboard.UpAsync("Alt");
+
+        await page.WaitForFunctionAsync(
+            "() => document.querySelector('#wide-grid .flare-datagrid__wrapper').scrollLeft > 0");
+        Assert.True(await page.EvaluateAsync<bool>("() => window.flareWheelSeen.alt"));
+    }
+
+    [Fact]
     public async Task CompositeColumn_KeepsTheTableAsWideAsTheWrapper()
     {
         var (context, page) = await OpenAsync("/datagrid-regressions");

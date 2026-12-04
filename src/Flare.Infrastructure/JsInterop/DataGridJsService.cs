@@ -21,6 +21,10 @@ public sealed class DataGridJsService : FlareJsModule, IDataGridJsService
         InvokeVoidAsync("FlareDataGrid.updateFrozenOffsets", table);
 
     /// <inheritdoc />
+    public ValueTask InitHorizontalWheelAsync(ElementReference wrapper) =>
+        InvokeVoidAsync("FlareDataGrid.initHorizontalWheel", wrapper);
+
+    /// <inheritdoc />
     public ValueTask InitInfiniteAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(ElementReference sentinel, ElementReference root,
         DotNetObjectReference<T> dotNetRef, string rootMargin) where T : class
         => InvokeVoidAsync("FlareDataGrid.initInfinite", sentinel, root, dotNetRef, rootMargin);
