@@ -41,6 +41,30 @@
         </FlareMenuBar>
     </FlareCard>
 
+    @* A plain button is the theme's ordinary command: neutral chrome, not an accent. An explicit
+       Color is the way to say a command is primary. *@
+    <FlareCard Variant="CardVariant.Outlined" Padding="FlareSpacing.None">
+        <FlareMenuBar>
+            <FlareMenu Anchor="MenuAnchor.BottomLeft" AriaLabel="Neutral command menu">
+                <Activator>
+                    <FlareButton Size="FlareSize.Sm" @attributes="context.Attributes">Neutral command</FlareButton>
+                </Activator>
+                <ChildContent>
+                    <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Settings" OnClick="@(() => Set("Settings"))">Settings</FlareMenuItem>
+                    <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help" OnClick="@(() => Set("Help"))">Help</FlareMenuItem>
+                </ChildContent>
+            </FlareMenu>
+            <FlareMenu Anchor="MenuAnchor.BottomLeft" AriaLabel="Accent command menu">
+                <Activator>
+                    <FlareButton Variant="ButtonVariant.Text" Color="FlareColor.Primary" Size="FlareSize.Sm" @attributes="context.Attributes">Accent command</FlareButton>
+                </Activator>
+                <ChildContent>
+                    <FlareMenuItem IconColor="FlareColor.Primary" Icon="@MaterialDesign3Icons.Regular.Bolt" OnClick="@(() => Set("Run"))">Run</FlareMenuItem>
+                </ChildContent>
+            </FlareMenu>
+        </FlareMenuBar>
+    </FlareCard>
+
     <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">
         Last command: <FlareText Element="strong" Inherit>@_status</FlareText>
     </FlareText>

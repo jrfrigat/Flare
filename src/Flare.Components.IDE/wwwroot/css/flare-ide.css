@@ -279,7 +279,7 @@
 @scope (.flare-menubar, [role="toolbar"], .flare-ribbon__commands, .flare-toolpanel,
         .flare-editor-breadcrumb-bar__actions, .flare-dock__header)
     to (.flare-dialog, .flare-popover__paper, .flare-menu__panel[role="group"]) {
-    :is(.flare-btn--text, .flare-btn--filled):where(:not(:disabled, [aria-disabled="true"], [aria-pressed])) {
+    :is(.flare-btn--text, .flare-btn--filled, .flare-btn--default):where(:not(:disabled, [aria-disabled="true"], [aria-pressed])) {
         --_flare-btn-command-content: var(--flare-ide-on-surface, var(--flare-color-on-surface));
         --_flare-btn-command-container: var(--flare-color-surface-container-high);
     }

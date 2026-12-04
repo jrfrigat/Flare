@@ -1,0 +1,65 @@
+@page "/ide-menu-colors/{ThemeId}/{ModeName}"
+@using Flare.Abstractions.Tokens
+@using Flare.Components.IDE
+@using Flare.Icons
+@inject IThemeService ThemeService
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareThemeScope Theme="@ThemeId" Palette="@Palette" Mode="@Mode" Class="ide-menu-colors">
+        <FlareMenuBar id="menubar">
+            <FlareMenu Anchor="MenuAnchor.BottomLeft" AriaLabel="Plain commands">
+                <Activator>
+                    <FlareButton id="plain-menu" Size="FlareSize.Sm" @attributes="context.Attributes">Plain menu</FlareButton>
+                </Activator>
+                <ChildContent>
+                    <FlareMenuItem id="plain-item" Icon="FlareIcons.Settings">Plain item</FlareMenuItem>
+                    <FlareMenuItem id="icon-item" Icon="FlareIcons.Settings" IconColor="FlareColor.Primary">Accent icon</FlareMenuItem>
+                    <FlareMenuItem id="disabled-item" Disabled="true" Icon="FlareIcons.Settings">Disabled item</FlareMenuItem>
+                    <FlareMenuItem id="checked-item" Checked="true">Checked item</FlareMenuItem>
+                    <FlareSubMenu Label="More" Icon="FlareIcons.MoreHoriz">
+                        <ChildContent>
+                            <FlareMenuItem id="submenu-item">Submenu item</FlareMenuItem>
+                        </ChildContent>
+                    </FlareSubMenu>
+                </ChildContent>
+            </FlareMenu>
+            <FlareMenu Anchor="MenuAnchor.BottomLeft" AriaLabel="Text commands">
+                <Activator>
+                    <FlareButton id="text-menu" Variant="ButtonVariant.Text" Size="FlareSize.Sm" @attributes="context.Attributes">Text menu</FlareButton>
+                </Activator>
+                <ChildContent>
+                    <FlareMenuItem>Text item</FlareMenuItem>
+                </ChildContent>
+            </FlareMenu>
+            <FlareMenu Anchor="MenuAnchor.BottomLeft" AriaLabel="Accent commands">
+                <Activator>
+                    <FlareButton id="accent-menu" Variant="ButtonVariant.Text" Color="FlareColor.Primary" Size="FlareSize.Sm" @attributes="context.Attributes">Accent menu</FlareButton>
+                </Activator>
+                <ChildContent>
+                    <FlareMenuItem>Accent item</FlareMenuItem>
+                </ChildContent>
+            </FlareMenu>
+        </FlareMenuBar>
+        <FlareToolbar id="toolbar">
+            <FlareButton id="toolbar-plain">Toolbar plain</FlareButton>
+            <FlareButton id="toolbar-text" Variant="ButtonVariant.Text">Toolbar text</FlareButton>
+            <FlareButton id="toolbar-accent" Color="FlareColor.Primary">Toolbar accent</FlareButton>
+        </FlareToolbar>
+        <FlareToolPanel Title="Tools" ShowToolbar="true">
+            <ToolbarContent>
+                <FlareButton id="panel-toolbar-plain">Panel command</FlareButton>
+            </ToolbarContent>
+            <ChildContent>
+                <FlareButton id="panel-plain">Panel body command</FlareButton>
+            </ChildContent>
+        </FlareToolPanel>
+    </FlareThemeScope>
+</FlareThemeProvider>
+
+@code {
+    [Parameter] public string ThemeId { get; set; } = string.Empty;
+    [Parameter] public string ModeName { get; set; } = string.Empty;
+
+    private string? Palette => ThemeService.Themes.FirstOrDefault(theme => theme.Id == ThemeId)?.DefaultPaletteId;
+    private ThemeMode Mode => ModeName == "dark" ? ThemeMode.Dark : ThemeMode.Light;
+}
