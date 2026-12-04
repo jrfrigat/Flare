@@ -9,11 +9,12 @@ namespace Flare.Components.Tests;
 /// </summary>
 public class FlareTreeViewKeyboardTests : FlareTestContext
 {
-    private static RenderFragment Item(string label, bool selected = false, params RenderFragment[] children) => builder =>
+    private static RenderFragment Item(string label, bool selected = false, bool expanded = false, params RenderFragment[] children) => builder =>
     {
         builder.OpenComponent<FlareTreeItem>(0);
         builder.AddAttribute(1, nameof(FlareTreeItem.Label), label);
         if (selected) builder.AddAttribute(2, nameof(FlareTreeItem.Selected), true);
+        if (expanded) builder.AddAttribute(4, nameof(FlareTreeItem.Expanded), true);
         if (children.Length > 0)
         {
             builder.AddAttribute(3, nameof(FlareTreeItem.ChildContent), (RenderFragment)(content =>
@@ -123,6 +124,20 @@ public class FlareTreeViewKeyboardTests : FlareTestContext
         cut.FindAll($".{Css.Classes.Tree.ItemRow}").Single(r => r.TextContent == "B").Click();
 
         Assert.Equal("B", TabStop(cut));
+    }
+
+    [Fact]
+    public void CollapsingABranch_HandsTheTabStopToTheParent()
+    {
+        var cut = Render<FlareTreeView>(p => p.AddChildContent(
+            Item("A", expanded: true, children: [Item("A1", selected: true)])));
+
+        Assert.Equal("A1", TabStop(cut));
+
+        cut.Find($".{Css.Classes.TreeView.Toggle}").Click();
+
+        cut.WaitForAssertion(() => Assert.DoesNotContain("A1", Rows(cut)));
+        Assert.Equal("A", TabStop(cut));
     }
 
     [Theory]

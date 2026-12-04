@@ -41,19 +41,19 @@ internal sealed class FlareTreeContext
     public FlareTreeItem? Active
     {
         get => _active ?? _roots.FirstOrDefault();
-        set
-        {
-            var next = value ?? _roots.FirstOrDefault();
-            var previous = Active;
-            if (ReferenceEquals(previous, next)) return;
-            _active = next;
-            ActiveChanged?.Invoke(previous, next);
-        }
+        set => MoveActive(Active, value ?? _roots.FirstOrDefault());
     }
 
     /// <summary>Raised when the Tab stop moves, naming the old and the new owner. Only those two items
     /// re-render for a move: the rest of the tree keeps the same markup.</summary>
     public event Action<FlareTreeItem?, FlareTreeItem?>? ActiveChanged;
+
+    private void MoveActive(FlareTreeItem? previous, FlareTreeItem? next)
+    {
+        if (ReferenceEquals(previous, next)) return;
+        _active = next;
+        ActiveChanged?.Invoke(previous, next);
+    }
 
     /// <summary>Registers an item under its parent (or at the root), in markup order. The first selected
     /// item becomes the Tab stop so entering the tree lands on the current selection.</summary>
@@ -72,7 +72,11 @@ internal sealed class FlareTreeContext
         var items = parent is null ? _roots : parent.Children;
         var wasActive = ReferenceEquals(Active, item);
         items.Remove(item);
-        if (wasActive) Active = parent is not null && IsRegistered(parent) ? parent : null;
+        if (!wasActive) return;
+        // The setter would compare against the post-removal fallback; the item being removed is the
+        // owner whose markup is going away, so name it as the previous owner explicitly. The next
+        // owner is the parent if it stays on screen, otherwise the first remaining root.
+        MoveActive(item, parent is not null && IsRegistered(parent) ? parent : _roots.FirstOrDefault());
     }
 
     private bool IsRegistered(FlareTreeItem item)
