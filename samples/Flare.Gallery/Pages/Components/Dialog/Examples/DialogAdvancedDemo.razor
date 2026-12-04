@@ -9,7 +9,15 @@
 <FlareText Typo="TypographyScale.BodySmall">@GalleryStrings.Dialog_EmptyFocusHint</FlareText>
 
 <FlareDialog @bind-Visible="_textVisible" AriaLabel="@GalleryStrings.Dialog_OpenTextOnly">
-    <FlareText>@GalleryStrings.Dialog_EmptyFocusHint</FlareText>
+    <ChildContent>
+        <FlareText>@GalleryStrings.Dialog_EmptyFocusHint</FlareText>
+    </ChildContent>
+    <HeaderContent>
+        <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm"
+                     AriaLabel="@GalleryStrings.Dialog_HeaderClose" OnClick="@(() => _textVisible = false)">
+            <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Close" /></LeadingIcon>
+        </FlareButton>
+    </HeaderContent>
 </FlareDialog>
 <FlareDialog @bind-Visible="_emptyVisible" Title="@GalleryStrings.Dialog_OpenEmpty" />
 

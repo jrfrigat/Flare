@@ -261,12 +261,14 @@ public sealed class VisualStudio2026ParityTests
     }
 
     [Fact]
-    public void Scrollbar_IsTwoPixelsSquareOnThePanelSurface()
+    public void Scrollbar_IsAThinThumbInAWideGrabAreaThatWidensOnHover()
     {
         var scrollbar = VisualStudio.DesignReference.Scrollbar;
 
         Assert.Equal("auto", scrollbar.Width);
         Assert.Equal("2px", scrollbar.Size);
+        Assert.Equal("12px", scrollbar.HitSize);
+        Assert.Equal("8px", scrollbar.ThumbHoverSize);
         Assert.Equal("#9D9D9D", scrollbar.Thumb);
         Assert.Equal("var(--flare-vs-chrome-scrollbar-track)", scrollbar.Track);
         Assert.Equal("0px", scrollbar.Radius);
@@ -300,6 +302,8 @@ public sealed class VisualStudio2026ParityTests
         Assert.Contains($"{Css.Tokens.Button.IconSize.Xs}:1rem;", css);
         Assert.Contains($"{Css.Tokens.InputField.HeightMd}:1.75rem;", css);
         Assert.Contains($"{Css.Tokens.Scrollbar.Size}:2px;", css);
+        Assert.Contains($"{Css.Tokens.Scrollbar.HitSize}:12px;", css);
+        Assert.Contains($"{Css.Tokens.Scrollbar.ThumbHoverSize}:8px;", css);
         Assert.Contains($"{Css.Tokens.Scrollbar.Radius}:0px;", css);
         Assert.Contains($"{Css.Tokens.MenuPanel.Radius}:var({Css.Tokens.Shape.Large});", css);
         Assert.Contains($"{Css.Tokens.Tree.IconSize}:1rem;", css);

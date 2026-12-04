@@ -33,21 +33,50 @@
    this half has to be written against every element. Engines that support both apply the standard
    properties above and ignore this block. */
 :where(*)::-webkit-scrollbar {
-    width: var(--flare-scrollbar-size);
-    height: var(--flare-scrollbar-size);
+    width: var(--flare-scrollbar-hit-size);
+    height: var(--flare-scrollbar-hit-size);
 }
 
 :where(*)::-webkit-scrollbar-track {
     background: var(--flare-scrollbar-track);
 }
 
+/* The thumb paints inside a transparent border, so a theme can keep it thin while the bar itself
+   stays a wide grab target: the border belongs to the thumb's box, and the background is clipped to
+   the padding box. A theme with no gap between the two tokens gets a zero border. */
 :where(*)::-webkit-scrollbar-thumb {
     background: var(--flare-scrollbar-thumb);
     border-radius: var(--flare-scrollbar-radius);
+    background-clip: padding-box;
+    border: 0 solid transparent;
+}
+
+/* Only the cross-axis edges are inset: an edge along the scroll direction would shorten the painted
+   thumb instead of thinning it. */
+:where(*)::-webkit-scrollbar-thumb:vertical {
+    border-left-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-size)) / 2);
+    border-right-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-size)) / 2);
+}
+
+:where(*)::-webkit-scrollbar-thumb:horizontal {
+    border-top-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-size)) / 2);
+    border-bottom-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-size)) / 2);
 }
 
 :where(*)::-webkit-scrollbar-thumb:hover {
     background: var(--flare-scrollbar-thumb-hover);
+}
+
+/* Hovering the thumb (its transparent border included) shrinks the inset and widens the paint. The
+   bar's width is unchanged, so the content beside it does not move. */
+:where(*)::-webkit-scrollbar-thumb:hover:vertical {
+    border-left-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-thumb-hover-size)) / 2);
+    border-right-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-thumb-hover-size)) / 2);
+}
+
+:where(*)::-webkit-scrollbar-thumb:hover:horizontal {
+    border-top-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-thumb-hover-size)) / 2);
+    border-bottom-width: calc((var(--flare-scrollbar-hit-size) - var(--flare-scrollbar-thumb-hover-size)) / 2);
 }
 
 /* The corner where two scrollbars meet defaults to an opaque UA grey, which is visible on any surface

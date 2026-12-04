@@ -35,7 +35,7 @@
             }
             @if (_showHeader)
             {
-                <div class="@Css.Classes.Dialog.Header @(IconContent is not null ? Css.Classes.Dialog.HeaderCentered : null) @(Draggable ? Css.Classes.Dialog.DragHandle : null)"
+                <div class="@Css.Classes.Dialog.Header @(IconContent is not null ? Css.Classes.Dialog.HeaderCentered : null) @(Draggable ? Css.Classes.Dialog.DragHandle : null) @(HeaderContent is not null ? Css.Classes.Dialog.HeaderWithContent : null)"
                      @ref="_headerEl"
                      tabindex="@(Draggable ? "0" : null)"
                      role="@(Draggable ? "group" : null)"
@@ -43,6 +43,10 @@
                     @if (!string.IsNullOrEmpty(Title))
                     {
                         <h2 class="@Css.Classes.Dialog.Title" id="@_titleId">@Title</h2>
+                    }
+                    @if (HeaderContent is not null)
+                    {
+                        <div class="@Css.Classes.Dialog.HeaderContent">@HeaderContent</div>
                     }
                 </div>
             }
@@ -81,6 +85,10 @@
     [Parameter] public EventCallback<bool> VisibleChanged { get; set; }
     /// <summary>Title text displayed in the dialog header.</summary>
     [Parameter] public string? Title { get; set; }
+    /// <summary>Controls rendered at the end of the header row, next to the title - a close button,
+    /// links or status indicators. A dialog with no title renders the header for this content alone,
+    /// but stays labelled by <see cref="AriaLabel"/>. Null keeps the header exactly as before.</summary>
+    [Parameter] public RenderFragment? HeaderContent { get; set; }
     /// <summary>Accessible name for a header-less dialog (rendered as <c>aria-label</c> when
     /// <see cref="Title"/> is empty). Ignored when a title is present, since the title labels the dialog.</summary>
     [Parameter] public string? AriaLabel { get; set; }
@@ -132,8 +140,9 @@
     // shared `flex: 1 1 0` would set the panel's flex-basis on the horizontal axis and take over its
     // width. Height is the only axis a dialog fills.
     private string _fillClass => FillHeight ? Css.Classes.Dialog.Fill : string.Empty;
-    // Render a header bar whenever there is a title or the dialog is draggable (the header is the drag handle).
-    private bool _showHeader => !string.IsNullOrEmpty(Title) || Draggable;
+    // Render a header bar whenever there is a title, the dialog is draggable (the header is the drag
+    // handle), or the host put its own controls in it.
+    private bool _showHeader => !string.IsNullOrEmpty(Title) || Draggable || HeaderContent is not null;
 
     // Scrim = base + (bottom-aligned when a sheet) + any caller scrim class.
     private string _scrimClass => string.Join(' ', new[]

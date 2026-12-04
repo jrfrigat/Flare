@@ -4125,6 +4125,33 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Header actions.
+        /// </summary>
+        public static string Dialog_HeaderInfo {
+            get {
+                return ResourceManager.GetString("Dialog_HeaderInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на This action sits in the dialog header..
+        /// </summary>
+        public static string Dialog_HeaderInfoMessage {
+            get {
+                return ResourceManager.GetString("Dialog_HeaderInfoMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Close dialog.
+        /// </summary>
+        public static string Dialog_HeaderClose {
+            get {
+                return ResourceManager.GetString("Dialog_HeaderClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Render any component as a modal via the dialog service, plus inline @bind-Visible, confirm and alert..
         /// </summary>
         public static string Dialog_Subtitle {

@@ -36,6 +36,25 @@ public class FlareDialogProviderComponentTests : FlareTestContext
     }
 
     [Fact]
+    public void Show_WithHeaderContent_RendersItInTheHeaderWithTheDialogInstance()
+    {
+        var service = Services.GetRequiredService<IDialogService>();
+        var cut = Render<FlareDialogProvider>();
+
+        service.Show<TestDialogBody>("Edit profile", null, new DialogOptions
+        {
+            HeaderContent = (RenderFragment)(b =>
+            {
+                b.OpenComponent<HeaderInstanceProbe>(0);
+                b.CloseComponent();
+            })
+        });
+        cut.WaitForState(() => cut.FindAll($".{Css.Classes.Dialog.HeaderContent}").Count > 0);
+
+        Assert.Contains("dialog", cut.Find("#header-instance").TextContent);
+    }
+
+    [Fact]
     public async Task ClickingBodyButton_ClosesDialog_AndResolvesResult()
     {
         var service = Services.GetRequiredService<IDialogService>();
@@ -127,5 +146,15 @@ public class FlareDialogProviderComponentTests : FlareTestContext
         Assert.True(second.IsCompleted);
         Assert.False(await second);
         cut.WaitForState(() => cut.FindAll($".{Css.Classes.Dialog.Scrim}").Count == 0);
+    }
+
+    // Proves the instance reaches a fragment rendered in the header, not only the dialog body.
+    private sealed class HeaderInstanceProbe : ComponentBase
+    {
+        [CascadingParameter] private FlareDialogInstance? Dialog { get; set; }
+
+        protected override void BuildRenderTree(RenderTreeBuilder builder) =>
+            builder.AddMarkupContent(0,
+                $"<span id=\"header-instance\">{(Dialog is null ? "none" : "dialog")}</span>");
     }
 }

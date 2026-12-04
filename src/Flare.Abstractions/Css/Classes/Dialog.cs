@@ -38,6 +38,12 @@ public static class Dialog
     public const string Divider = "flare-dialog__divider";
     /// <summary>The <c>flare-dialog__header--centered</c> CSS class.</summary>
     public const string HeaderCentered = "flare-dialog__header--centered";
+    /// <summary>The <c>flare-dialog__header--with-content</c> CSS class: the header lays the title and
+    /// the host's controls out in one row.</summary>
+    public const string HeaderWithContent = "flare-dialog__header--with-content";
+    /// <summary>The <c>flare-dialog__header-content</c> CSS class: the host's controls at the end of
+    /// the header row.</summary>
+    public const string HeaderContent = "flare-dialog__header-content";
     /// <summary>The <c>flare-dialog__icon</c> CSS class.</summary>
     public const string Icon = "flare-dialog__icon";
     /// <summary>The <c>flare-dialog--bottom</c> CSS class: bottom-sheet panel position.</summary>

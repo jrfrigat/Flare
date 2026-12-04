@@ -74,6 +74,34 @@ public sealed class DialogInteractionTests(BrowserFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    public async Task HeaderControlsKeepFocusAndDoNotStartADrag()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
+
+        var before = await RectAsync(page);
+        var action = page.Locator("#header-action");
+        await Expect(action).ToBeVisibleAsync();
+        await action.ClickAsync();
+
+        await Expect(page.Locator("#header-clicks")).ToHaveTextAsync("1");
+        await Expect(action).ToBeFocusedAsync();
+        var after = await RectAsync(page);
+        for (var i = 0; i < 4; i++)
+            Assert.True(Math.Abs(before[i] - after[i]) < 1,
+                $"clicking a header control moved the panel: {before[i]:0.#} -> {after[i]:0.#}");
+
+        // The host controls and the built-in close button share the corner without overlapping.
+        var actionBox = await action.BoundingBoxAsync();
+        var closeBox = await page.Locator($".{Css.Classes.Dialog.CloseButton}").BoundingBoxAsync();
+        Assert.NotNull(actionBox);
+        Assert.NotNull(closeBox);
+        Assert.True(actionBox!.X + actionBox.Width <= closeBox!.X + 0.5
+                || closeBox.X + closeBox.Width <= actionBox.X + 0.5,
+            "the header action overlaps the built-in close button");
+    }
+
+    [Fact]
     public async Task ANarrowDialogKeepsTheCloseAndActionsReachable()
     {
         await using var context = await fixture.Browser.NewContextAsync();

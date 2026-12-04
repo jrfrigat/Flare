@@ -206,6 +206,31 @@ export const FlareDataGrid = {
             }
         });
     },
+    // Alt+wheel is a horizontal gesture for the grid body. The wheel is claimed only while the
+    // container can actually move that way - at either edge, without horizontal overflow, or without
+    // Alt the browser keeps it. A Chromium Alt+wheel arrives as a horizontal delta on some systems,
+    // so either axis is accepted once Alt names the gesture.
+    initHorizontalWheel(wrapperEl) {
+        if (!wrapperEl || wrapperEl.dataset.flareAltWheel) return;
+        wrapperEl.dataset.flareAltWheel = '1'; // idempotent: attach once, and Blazor never rewrites it
+        wrapperEl.addEventListener('wheel', e => {
+            if (!e.altKey || e.ctrlKey || e.metaKey || !e.cancelable || e.defaultPrevented) return;
+            const delta = e.deltaY || e.deltaX;
+            if (!delta) return;
+            const extent = wrapperEl.scrollWidth - wrapperEl.clientWidth;
+            if (extent <= 1) return;
+
+            const style = getComputedStyle(wrapperEl);
+            const direction = style.direction === 'rtl' ? -1 : 1;
+            const offset = direction * wrapperEl.scrollLeft;
+            if (delta < 0 ? offset <= 1 : offset >= extent - 1) return;
+
+            const unit = e.deltaMode === 1 ? (parseFloat(style.lineHeight) || parseFloat(style.fontSize) || 16)
+                : e.deltaMode === 2 ? wrapperEl.clientWidth : 1;
+            e.preventDefault();
+            wrapperEl.scrollBy({ left: direction * delta * unit, behavior: 'auto' });
+        }, { passive: false });
+    },
     // Infinite scroll: observe a bottom sentinel within an optional scroll-root (the grid
     // wrapper) so it fires on inner scrolling, not just page scroll.
     _infObs: registry(),

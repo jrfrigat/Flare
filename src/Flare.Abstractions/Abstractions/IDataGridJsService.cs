@@ -17,6 +17,12 @@ public interface IDataGridJsService
     /// <summary>Recomputes the cumulative left/right offsets for frozen (sticky) columns in <paramref name="table"/>.</summary>
     ValueTask UpdateFrozenOffsetsAsync(ElementReference table);
 
+    /// <summary>Attaches the Alt+wheel horizontal-scroll gesture to the grid's scroll container. The
+    /// gesture claims the wheel only while the container can move in that direction; a plain wheel and
+    /// the keyboard are left alone.</summary>
+    /// <param name="wrapper">The grid's scroll container.</param>
+    ValueTask InitHorizontalWheelAsync(ElementReference wrapper);
+
     /// <summary>Observes <paramref name="sentinel"/> within <paramref name="root"/> and invokes <c>TriggerLoad</c> on view.</summary>
     /// <param name="sentinel">The bottom sentinel element.</param>
     /// <param name="root">The scroll container (grid wrapper) the sentinel scrolls within.</param>

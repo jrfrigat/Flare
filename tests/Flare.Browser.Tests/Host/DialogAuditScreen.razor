@@ -11,6 +11,11 @@
                 and none of those gestures may put the title or the actions out of reach.
             </p>
         </ChildContent>
+        <HeaderContent>
+            <FlareButton id="header-action" Variant="ButtonVariant.Text" Size="FlareSize.Sm"
+                         OnClick="() => _headerClicks++">Header action</FlareButton>
+            <span id="header-clicks">@_headerClicks</span>
+        </HeaderContent>
         <ActionsContent>
             <FlareButton id="dialog-cancel" OnClick="CloseDialog">Cancel with a rather long label</FlareButton>
             <FlareButton id="dialog-ok" OnClick="CloseDialog">Confirm with a rather long label</FlareButton>
@@ -20,6 +25,7 @@
 
 @code {
     private bool _open;
+    private int _headerClicks;
 
     private void CloseDialog() => _open = false;
     private const string _title =

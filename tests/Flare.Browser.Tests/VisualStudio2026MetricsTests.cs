@@ -235,6 +235,8 @@ public sealed class VisualStudio2026MetricsTests(BrowserFixture fixture) : IClas
                 const s = getComputedStyle(document.querySelector('#metric-scroller'));
                 return [
                     s.getPropertyValue('--flare-scrollbar-size').trim(),
+                    s.getPropertyValue('--flare-scrollbar-hit-size').trim(),
+                    s.getPropertyValue('--flare-scrollbar-thumb-hover-size').trim(),
                     s.getPropertyValue('--flare-scrollbar-thumb').trim(),
                     s.getPropertyValue('--flare-scrollbar-track').trim(),
                     s.getPropertyValue('--flare-scrollbar-radius').trim(),
@@ -242,9 +244,11 @@ public sealed class VisualStudio2026MetricsTests(BrowserFixture fixture) : IClas
             }
             """);
         Assert.Equal("2px", values[0]);
-        Assert.Equal("#9D9D9D", values[1]);
-        Assert.Equal("#282828", values[2]);
-        Assert.Equal("0px", values[3]);
+        Assert.Equal("12px", values[1]);
+        Assert.Equal("8px", values[2]);
+        Assert.Equal("#9D9D9D", values[3]);
+        Assert.Equal("#282828", values[4]);
+        Assert.Equal("0px", values[5]);
     }
 
     [Fact]

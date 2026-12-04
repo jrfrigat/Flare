@@ -184,6 +184,17 @@ public class TokensToCssTests
         Assert.Contains($"{Css.Tokens.ProgressField.TrackColor}:var({Css.Tokens.Color.SecondaryContainer});", css);
     }
 
+    // A theme that does not set the scrollbar dimensions keeps its bar exactly as wide as the thumb:
+    // the grab area and the hover thickness both default to the resting thickness.
+    [Fact]
+    public void ThemeCss_ScrollbarHitArea_DefaultsToTheRestingThickness()
+    {
+        var css = TokensToCss.ThemeCss(new Flare.Theme.MaterialDesign3.MaterialDesign3Theme());
+
+        Assert.Contains($"{Css.Tokens.Scrollbar.HitSize}:var({Css.Tokens.Scrollbar.Size});", css);
+        Assert.Contains($"{Css.Tokens.Scrollbar.ThumbHoverSize}:var({Css.Tokens.Scrollbar.Size});", css);
+    }
+
     // A theme that leaves the alert and snackbar intents alone paints them on the status containers; the
     // Material themes, which have no status roles, keep the accent containers they always drew.
     [Fact]

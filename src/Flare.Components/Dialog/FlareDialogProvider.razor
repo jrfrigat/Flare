@@ -37,31 +37,34 @@
    itself with a typed result. *@
 @foreach (var dialog in DialogService.OpenDialogs)
 {
-    <FlareDialog @key="dialog.Id"
-                 Visible="true"
-                 Title="@(dialog.Options.TitleProvider is { } title ? title() : dialog.Title)"
-                 AriaLabel="@dialog.Options.AriaLabel"
-                 Size="dialog.Options.Size"
-                 Position="dialog.Options.Position"
-                 ShowGrabber="dialog.Options.ShowGrabber"
-                 ShowCloseButton="dialog.Options.ShowCloseButton"
-                 Draggable="dialog.Options.Draggable"
-                 Resizable="dialog.Options.Resizable"
-                 BeforeClose="dialog.Options.BeforeClose"
-                 CloseContext="dialog.CloseContext"
-                 PanelClass="@dialog.Options.PanelClass"
-                 ScrimClass="@dialog.Options.ScrimClass"
-                 Divider="dialog.Options.Divider"
-                 CloseOnScrimClick="dialog.Options.CloseOnScrimClick"
-                 CloseOnEsc="dialog.Options.CloseOnEsc"
-                 CloseOnNavigation="dialog.Options.CloseOnNavigation"
-                 VisibleChanged="@(visible => HandleDialogVisibleChanged(dialog, visible))">
-        <ChildContent>
-            <CascadingValue Value="dialog" IsFixed="true">
+    @* The instance is cascaded around the whole dialog, not only its body, so a control passed
+       through DialogOptions.HeaderContent can close the dialog the same way the body does. The key
+       moves to the wrapper because that is now the top-level element of the loop iteration. *@
+    <CascadingValue @key="dialog.Id" Value="dialog" IsFixed="true">
+        <FlareDialog Visible="true"
+                     Title="@(dialog.Options.TitleProvider is { } title ? title() : dialog.Title)"
+                     AriaLabel="@dialog.Options.AriaLabel"
+                     HeaderContent="@dialog.Options.HeaderContent"
+                     Size="dialog.Options.Size"
+                     Position="dialog.Options.Position"
+                     ShowGrabber="dialog.Options.ShowGrabber"
+                     ShowCloseButton="dialog.Options.ShowCloseButton"
+                     Draggable="dialog.Options.Draggable"
+                     Resizable="dialog.Options.Resizable"
+                     BeforeClose="dialog.Options.BeforeClose"
+                     CloseContext="dialog.CloseContext"
+                     PanelClass="@dialog.Options.PanelClass"
+                     ScrimClass="@dialog.Options.ScrimClass"
+                     Divider="dialog.Options.Divider"
+                     CloseOnScrimClick="dialog.Options.CloseOnScrimClick"
+                     CloseOnEsc="dialog.Options.CloseOnEsc"
+                     CloseOnNavigation="dialog.Options.CloseOnNavigation"
+                     VisibleChanged="@(visible => HandleDialogVisibleChanged(dialog, visible))">
+            <ChildContent>
                 <DynamicComponent Type="dialog.ContentType" Parameters="dialog.ComponentParameters" />
-            </CascadingValue>
-        </ChildContent>
-    </FlareDialog>
+            </ChildContent>
+        </FlareDialog>
+    </CascadingValue>
 }
 
 @code {

@@ -18,6 +18,7 @@
 | `CloseOnScrimClick` | `bool` | `true` | Parameter |  | Closes the dialog when the scrim backdrop is clicked. |
 | `Divider` | `bool` | `false` | Parameter |  | Shows a divider between the header and the content. |
 | `Draggable` | `bool` | `false` | Parameter |  | Lets the user move the dialog by dragging its header. |
+| `HeaderContent` | `RenderFragment?` | `` | Parameter |  | Controls rendered at the end of the header row, next to the title - a close button, links or status indicators. A dialog with no title renders the header for this content alone, but stays labelled by AriaLabel. Null keeps the header exactly as before. |
 | `IconContent` | `RenderFragment?` | `` | Parameter |  | Optional hero icon shown centered above the title. |
 | `PanelClass` | `string?` | `` | Parameter |  | Extra CSS class(es) applied to the dialog panel. |
 | `Position` | `DialogPosition` | `DialogPosition.Center` | Parameter |  | Where the dialog is anchored. Bottom renders a slide-up bottom sheet. |

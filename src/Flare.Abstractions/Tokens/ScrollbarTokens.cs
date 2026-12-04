@@ -1,5 +1,6 @@
 using Flare.Css;
 using Flare.Css.Tokens;
+using static Flare.Css.Tokens.Vars;
 namespace Flare.Abstractions.Tokens;
 
 /// <summary>
@@ -11,6 +12,13 @@ namespace Flare.Abstractions.Tokens;
 /// <see cref="Thumb"/> and <see cref="Track"/> feed both the standard <c>scrollbar-color</c> pair and
 /// the WebKit pseudo-elements, so a theme states the intent once. A language that wants the browser's
 /// own scrollbar back sets <see cref="Width"/> to <c>auto</c> and the colours to <c>auto</c>.
+/// <para>
+/// On the WebKit path <see cref="HitSize"/> is the width of the bar itself - the area a pointer can
+/// grab - while <see cref="Size"/> is how thick the thumb paints at rest. A thumb thinner than its
+/// bar leaves a transparent border that stays part of the grab area; <see cref="ThumbHoverSize"/>
+/// shrinks that border while the pointer is over the thumb, so the thumb widens without moving the
+/// content beside it.
+/// </para>
 /// </remarks>
 public sealed record ScrollbarTokens
 {
@@ -18,11 +26,19 @@ public sealed record ScrollbarTokens
     /// length - the property does not take one.</summary>
     [CssVar(Scrollbar.Width)] public required string Width { get; init; }
 
-    /// <summary>Thickness for the WebKit pseudo-element path, as a length. It answers the same design
-    /// question as <see cref="Width"/> on the other mechanism, so the two have to agree - a thin
-    /// scrollbar on one engine and a chunky one on the next is that question answered twice,
-    /// differently.</summary>
+    /// <summary>Resting thickness of the painted thumb on the WebKit path, as a length. This is the
+    /// visible bar, not the grab target: a theme that wants a wider target sets <see cref="HitSize"/>
+    /// and keeps the thumb thin.</summary>
     [CssVar(Scrollbar.Size)] public required string Size { get; init; }
+
+    /// <summary>Width of the scrollbar on the WebKit path - the area a pointer can grab, on both the
+    /// vertical and horizontal axes. Defaults to <see cref="Size"/>, which leaves the bar exactly as
+    /// wide as its thumb.</summary>
+    [CssVar(Scrollbar.HitSize)] public string HitSize { get; init; } = Var(Css.Tokens.Scrollbar.Size);
+
+    /// <summary>Thickness the thumb paints while the pointer is over it. Defaults to
+    /// <see cref="Size"/>, so a theme that does not set it keeps the thumb from growing.</summary>
+    [CssVar(Scrollbar.ThumbHoverSize)] public string ThumbHoverSize { get; init; } = Var(Css.Tokens.Scrollbar.Size);
 
     /// <summary>Thumb colour at rest.</summary>
     [CssVar(Scrollbar.Thumb)] public required string Thumb { get; init; }

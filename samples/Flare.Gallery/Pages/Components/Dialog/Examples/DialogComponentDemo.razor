@@ -27,7 +27,12 @@
         var result = await DialogService.ShowAsync<PersonEditDialog>(
             GalleryStrings.Dialog_EditProfile,
             parameters,
-            new DialogOptions { Size = DialogSize.Sm });
+            new DialogOptions
+            {
+                Size = DialogSize.Sm,
+                // Rendered inside the provider, so the controls can close the open instance.
+                HeaderContent = @<DialogHeaderActions />,
+            });
 
         if (result.Cancelled)
         {

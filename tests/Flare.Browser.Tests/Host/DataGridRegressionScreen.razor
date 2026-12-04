@@ -52,6 +52,21 @@
                 </Columns>
             </FlareDataGrid>
         </div>
+
+        @* Wider and taller than its scroll container: the wheel test needs horizontal overflow for
+           the Alt gesture and vertical overflow for the plain one in the same box. *@
+        <div id="wide-grid" style="inline-size:640px">
+            <FlareDataGrid Items="@_people" PageSize="0" Height="220px" StickyHeader="true">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" Width="220px" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" Width="220px" />
+                    <FlareColumn Title="City" Field="@(p => p.City)" Width="220px" />
+                    <FlareColumn Title="Score" Field="@(p => p.Score)" Width="220px" />
+                    <FlareColumn Title="Name (2)" Field="@(p => p.Name)" Width="220px" />
+                    <FlareColumn Title="Role (2)" Field="@(p => p.Role)" Width="220px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
     </div>
     <div id="page-background" style="min-block-size:400px">Background</div>
 </FlareThemeProvider>

@@ -2,6 +2,7 @@ using Flare.Infrastructure;
 using Flare.Abstractions;
 using Flare.Components.Resources;
 using Flare.Theming;
+using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Flare.Components.Tests;
@@ -92,6 +93,55 @@ public class FlareDialogTests : FlareTestContext
         // No title -> must not point aria-labelledby at a non-existent element
         Assert.False(panel.HasAttribute("aria-labelledby"));
         Assert.Equal("Quick action", panel.GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void HeaderContent_RendersInsideTheHeaderAfterTheTitle()
+    {
+        var cut = Render<FlareDialog>(p => p
+            .Add(x => x.Visible, true)
+            .Add(x => x.Title, "Export")
+            .Add(x => x.HeaderContent, (RenderFragment)(b =>
+                b.AddMarkupContent(0, "<button id=\"header-action\">Help</button>"))));
+
+        var header = cut.Find($".{Css.Classes.Dialog.Header}");
+        Assert.Contains(Css.Classes.Dialog.HeaderWithContent, header.ClassName);
+
+        var content = header.QuerySelector($".{Css.Classes.Dialog.HeaderContent}");
+        Assert.NotNull(content);
+        Assert.Equal("header-action", content!.QuerySelector("button")!.Id);
+        Assert.NotNull(header.QuerySelector($".{Css.Classes.Dialog.Title}"));
+        // The title comes first, the host controls after it, in the same header row.
+        Assert.Same(content, header.Children[1]);
+    }
+
+    [Fact]
+    public void HeaderContent_WithoutTitle_RendersHeaderButKeepsAriaLabel()
+    {
+        var cut = Render<FlareDialog>(p => p
+            .Add(x => x.Visible, true)
+            .Add(x => x.AriaLabel, "Quick action")
+            .Add(x => x.HeaderContent, (RenderFragment)(b =>
+                b.AddMarkupContent(0, "<button id=\"header-action\">Help</button>"))));
+
+        Assert.NotEmpty(cut.FindAll($".{Css.Classes.Dialog.Header}"));
+        Assert.NotEmpty(cut.FindAll("#header-action"));
+
+        var panel = cut.Find("[role=dialog]");
+        Assert.False(panel.HasAttribute("aria-labelledby"));
+        Assert.Equal("Quick action", panel.GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void WithoutHeaderContent_TheHeaderKeepsItsPlainLayout()
+    {
+        var cut = Render<FlareDialog>(p => p
+            .Add(x => x.Visible, true)
+            .Add(x => x.Title, "Plain"));
+
+        var header = cut.Find($".{Css.Classes.Dialog.Header}");
+        Assert.DoesNotContain(Css.Classes.Dialog.HeaderWithContent, header.ClassName);
+        Assert.Empty(header.QuerySelectorAll($".{Css.Classes.Dialog.HeaderContent}"));
     }
 
     [Fact]

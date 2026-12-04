@@ -634,6 +634,15 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     /// <summary>Wires up JS interop (sticky headers, observers) after the first render.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        // The wrapper is a stable element across renders, so the Alt+wheel gesture is attached once.
+        if (firstRender)
+        {
+            try { await Grid.InitHorizontalWheelAsync(_wrapperRef); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
+
         // Resize handles and frozen-column offsets only change with the column layout (set, order,
         // visibility, width), so sync them when the layout signature changes - not on every render.
         if (_layoutSignature != _lastSyncedLayout)
