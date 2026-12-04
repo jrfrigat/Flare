@@ -126,6 +126,8 @@ export const FlareDataGrid = {
         if (!handle) return;
         // Focusable separator: the range the pointer drags by is also what the keyboard reports.
         const reflect = width => {
+            // A grid in a hidden pane has no layout yet; reporting 0 would contradict the 40px floor.
+            if (!width) return;
             const tableEl = thEl.closest('table');
             const max = Math.max(40, Math.round(Math.max(width, tableEl?.offsetWidth || 0)));
             handle.setAttribute('aria-valuemin', '40');
