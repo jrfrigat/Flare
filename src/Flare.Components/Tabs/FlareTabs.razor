@@ -3,8 +3,8 @@
 @implements IAsyncDisposable
 @inject Flare.Components.Services.IUiJsService Ui
 
-<div @ref="_rootRef" class="@BuildCssClass(_verticalClass, _placementClass, _variantClass, _rotatedClass, _fillClass, _overflowClass, _barOnlyClass)" style="@_rootStyle" @attributes="AdditionalAttributes">
-    <FlareScroller Class="@Css.Classes.Tabs.BarWrap" HeaderStart="@HeaderStart" HeaderEnd="@HeaderEnd" Vertical="@_vertical" HideArrows="@(Overflow != TabsOverflow.Scroll)">
+<div @ref="_rootRef" class="@BuildCssClass(_verticalClass, _placementClass, _variantClass, _rotatedClass, _fillClass, _overflowClass, _barOnlyClass, _barTrailingClass)" style="@_rootStyle" @attributes="AdditionalAttributes">
+    <FlareScroller Class="@Css.Classes.Tabs.BarWrap" HeaderStart="@HeaderStart" HeaderEnd="@HeaderEnd" TrailingContent="@BarTrailing" Vertical="@_vertical" HideArrows="@(Overflow != TabsOverflow.Scroll)">
     <div class="@Css.Classes.Tabs.Bar" role="tablist" tabindex="-1" aria-orientation="@(_vertical ? "vertical" : "horizontal")" @ref="_barRef"
          data-flare-keyboard-fallback="@(_jsKeyboardRegistered ? null : "true")"
          data-flare-tab-reorder="@(Reorderable ? "true" : null)"

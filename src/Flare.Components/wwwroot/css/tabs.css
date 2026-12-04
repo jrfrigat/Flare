@@ -32,6 +32,22 @@
   padding: var(--flare-spacing-2);
 }
 
+/* Content that belongs to the tab run itself (for example an add-view button) follows the last tab
+   inside the scrolling strip. It is outside role=tablist, so it is not a tab, and it scrolls with
+   the run instead of sitting at the far edge like the header-end zone. */
+.flare-tabs--bar-trailing .flare-tabs__bar {
+  /* The trailing content belongs to the tab run: the bar takes its content width instead of
+     growing to the far edge, and the trailing button follows the last tab. */
+  flex: 0 1 auto;
+}
+
+.flare-tabs__bar-trailing {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding-inline: var(--flare-spacing-1);
+}
+
 /* The bar and its scroll arrows share one item of the row. The arrows only appear once the tabs
    overflow, so when they were items of their own, showing them pushed the end zone onto the next line,
    the bar then fitted, the arrows went away and the zone came back - round and round. Inside the

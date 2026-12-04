@@ -42,6 +42,7 @@ public partial class FlareTabs
         _ => null,
     };
     private string? _barOnlyClass => BarOnly ? Css.Classes.Tabs.BarOnly : null;
+    private string? _barTrailingClass => BarTrailing is not null ? Css.Classes.Tabs.BarTrailingModifier : null;
 
     // When Typo is set, repoint the tab-label font tokens at the chosen type scale.
     private string? _typoVars => Typo is { } t

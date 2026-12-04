@@ -57,6 +57,10 @@ public static class Tabs
     public const string HeaderStart = "flare-tabs__header-start";
     /// <summary>The <c>flare-tabs__header-end</c> CSS class.</summary>
     public const string HeaderEnd = "flare-tabs__header-end";
+    /// <summary>The trailing content rendered inside the scrolling strip after the tabs.</summary>
+    public const string BarTrailing = "flare-tabs__bar-trailing";
+    /// <summary>The modifier applied when the tab set has bar-trailing content.</summary>
+    public const string BarTrailingModifier = "flare-tabs--bar-trailing";
     /// <summary>The <c>flare-tabs__scroll</c> CSS class.</summary>
     public const string Scroll = "flare-tabs__scroll";
     /// <summary>The <c>flare-tabs__scroll--prev</c> CSS class (marks the scroll-back button).</summary>

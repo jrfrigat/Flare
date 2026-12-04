@@ -1,0 +1,16 @@
+@page "/tabs-trailing"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main id="host" style="inline-size:600px;">
+        <FlareTabs>
+            <BarTrailing>
+                <button id="add-view" style="inline-size:2rem;" aria-label="Add view">+</button>
+            </BarTrailing>
+            <ChildContent>
+                <FlareTab Label="Overview" />
+                <FlareTab Label="Activity" />
+                <FlareTab Label="Settings" />
+            </ChildContent>
+        </FlareTabs>
+    </main>
+</FlareThemeProvider>

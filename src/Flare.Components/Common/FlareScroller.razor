@@ -20,7 +20,13 @@
                 <FlareIconView Value="FlareIcons.ChevronLeft" />
             </button>
         }
-        <div class="@Css.Classes.Scroller.Content" data-flare-scroller-bar>@ChildContent</div>
+        <div class="@Css.Classes.Scroller.Content" data-flare-scroller-bar>
+            @ChildContent
+            @if (TrailingContent is not null)
+            {
+                <div class="@Css.Classes.Tabs.BarTrailing">@TrailingContent</div>
+            }
+        </div>
         @if (_showArrows)
         {
             <button type="button" class="@Css.Classes.Tabs.Scroll @Css.Classes.Tabs.ScrollNext"
@@ -43,6 +49,8 @@
     [Parameter] public RenderFragment? HeaderStart { get; set; }
     /// <summary>Content rendered after the strip, at the end of the header row.</summary>
     [Parameter] public RenderFragment? HeaderEnd { get; set; }
+    /// <summary>Content rendered inside the scrolling strip, immediately after the child content.</summary>
+    [Parameter] public RenderFragment? TrailingContent { get; set; }
     /// <summary>A vertical strip has no arrows; the content keeps its own scrolling.</summary>
     [Parameter] public bool Vertical { get; set; }
     /// <summary>Hides the overflow arrows. The strip still measures its overflow and scrolls exactly as
