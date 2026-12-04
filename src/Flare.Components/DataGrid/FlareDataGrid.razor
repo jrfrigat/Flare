@@ -251,6 +251,7 @@
                                 : CombineStyle(GetTreeIndentStyle(col, item), styleFunc?.Invoke(item));
                             if (string.IsNullOrEmpty(cellStyle)) cellStyle = null;
                             <td role="gridcell" class="@cellClass"
+                                aria-selected="@(CellSelection ? (inRange ? "true" : "false") : null)"
                                 data-label="@(_stacked && !string.IsNullOrWhiteSpace(col.Title) ? col.Title : null)"
                                 style="@cellStyle"
                                 tabindex="@(isFocusCell ? "0" : "-1")"

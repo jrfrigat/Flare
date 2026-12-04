@@ -110,16 +110,28 @@ public partial class FlareDataGrid<TItem>
                 }
                 break;
             case "Escape":
-                // Cancel editing or deselect
+                // Cancel editing, or clear the selection: the cell range and the selected rows both
+                // disappear together so the grid's AX state matches what is painted.
                 if (_editingItem is not null)
                 {
                     await CancelRowAsync(_editingItem);
                     StateHasChanged();
                 }
-                else if (SelectionMode != SelectionMode.None)
+                else
                 {
-                    _selection.Clear();
-                    await SelectedItemsChanged.InvokeAsync(_selection);
+                    if (CellSelection)
+                    {
+                        _focusRow = -1;
+                        _focusCol = -1;
+                        _anchorRow = -1;
+                        _anchorCol = -1;
+                    }
+                    if (SelectionMode != SelectionMode.None)
+                    {
+                        _selection.Clear();
+                        await SelectedItemsChanged.InvokeAsync(_selection);
+                    }
+                    StateHasChanged();
                 }
                 break;
             case "a" when e.CtrlKey:

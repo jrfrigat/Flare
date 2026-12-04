@@ -57,6 +57,34 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
     }
 
     [Fact]
+    public void CellRange_IsExposedThroughAriaSelected()
+    {
+        var cut = RenderGrid();
+        Key(cut, "ArrowDown");                 // (0,0)
+        Key(cut, "ArrowRight", shift: true);   // (0,0)-(0,1)
+        Key(cut, "ArrowDown", shift: true);    // (0,0)-(1,1)
+
+        Assert.Equal(4, cut.FindAll("td[aria-selected='true']").Count);
+        Assert.Equal(5, cut.FindAll("td[aria-selected='false']").Count);
+        // Row selection keeps its own semantics: no row is selected in SelectionMode.None.
+        Assert.Empty(cut.FindAll("tr[aria-selected]"));
+    }
+
+    [Fact]
+    public void Escape_ClearsTheCellRange()
+    {
+        var cut = RenderGrid();
+        Key(cut, "ArrowDown");
+        Key(cut, "ArrowRight", shift: true);
+
+        Key(cut, "Escape");
+
+        Assert.Empty(cut.FindAll($"td.{Css.Classes.DataGrid.CellRange}"));
+        Assert.Empty(cut.FindAll("td[aria-selected='true']"));
+        Assert.Equal(9, cut.FindAll("td[aria-selected='false']").Count);
+    }
+
+    [Fact]
     public void CtrlC_CopiesRangeAsTsv()
     {
         var clip = new CapturingClipboard();
