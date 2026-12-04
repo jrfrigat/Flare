@@ -73,7 +73,9 @@
     }
 
     .flare-tabs:not(.flare-tabs--underline):not(.flare-tabs--primary):not(.flare-tabs--secondary):not(.flare-tabs--text):not(.flare-tabs--tonal):not(.flare-tabs--filled):not(.flare-tabs--outlined) .flare-tabs__tab--active .flare-icon {
-        color: var(--flare-color-primary);
+        /* A caller-supplied icon colour (--fc-main, e.g. a category marker) outlives selection; an
+           icon without one is still lit with the brand. */
+        color: var(--fc-main, var(--flare-color-primary));
     }
 
     /* createCustomFocusIndicatorStyle: shadow4 plus the 2px stroke colorStrokeFocus2. */
