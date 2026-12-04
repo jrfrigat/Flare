@@ -25,3 +25,12 @@
 }
 
 .flare-scroller__content::-webkit-scrollbar { display: none; }
+
+/* Optional content inside the scrolling row, after the child content. It keeps its own width; the
+   child content decides how much room is left. */
+.flare-scroller__trailing {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding-inline: var(--flare-spacing-1);
+}

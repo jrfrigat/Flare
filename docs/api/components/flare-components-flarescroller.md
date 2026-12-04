@@ -12,6 +12,7 @@
 | `HeaderEnd` | `RenderFragment?` | `` | Parameter |  | Content rendered after the strip, at the end of the header row. |
 | `HeaderStart` | `RenderFragment?` | `` | Parameter |  | Content rendered before the strip, at the start of the header row. |
 | `HideArrows` | `bool` | `false` | Parameter |  | Hides the overflow arrows. The strip still measures its overflow and scrolls exactly as before (wheel, keys, reveal), so a caller can supply its own navigation without changing behaviour. |
+| `TrailingContent` | `RenderFragment?` | `` | Parameter |  | Content rendered inside the scrolling strip, immediately after the child content. |
 | `Vertical` | `bool` | `false` | Parameter |  | A vertical strip has no arrows; the content keeps its own scrolling. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

@@ -9,7 +9,7 @@ public sealed class TabsTrailingTests(BrowserFixture fixture) : IClassFixture<Br
         const tabs = document.querySelector('.flare-tabs');
         const list = tabs.querySelector('[role=tablist]');
         const strip = tabs.querySelector('[data-flare-scroller-bar]');
-        const trailing = tabs.querySelector('.flare-tabs__bar-trailing');
+        const trailing = tabs.querySelector('.flare-scroller__trailing');
         const last = tabs.querySelectorAll('[role=tab]')[2];
         const l = last.getBoundingClientRect();
         const t = trailing.getBoundingClientRect();
@@ -44,6 +44,6 @@ public sealed class TabsTrailingTests(BrowserFixture fixture) : IClassFixture<Br
         await page.WaitForTimeoutAsync(250);
 
         Assert.Equal(1, await page.EvaluateAsync<int>(
-            "() => document.querySelector('[data-flare-scroller-bar]').contains(document.querySelector('.flare-tabs__bar-trailing')) ? 1 : 0"));
+            "() => document.querySelector('[data-flare-scroller-bar]').contains(document.querySelector('.flare-scroller__trailing')) ? 1 : 0"));
     }
 }

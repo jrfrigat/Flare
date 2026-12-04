@@ -7,4 +7,6 @@ public static class Scroller
     public const string BarWrap = "flare-scroller__bar-wrap";
     /// <summary>The <c>flare-scroller__content</c> CSS class - the row that scrolls.</summary>
     public const string Content = "flare-scroller__content";
+    /// <summary>The <c>flare-scroller__trailing</c> CSS class - content inside the scrolling row, after the child content.</summary>
+    public const string Trailing = "flare-scroller__trailing";
 }

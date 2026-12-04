@@ -33,19 +33,12 @@
 }
 
 /* Content that belongs to the tab run itself (for example an add-view button) follows the last tab
-   inside the scrolling strip. It is outside role=tablist, so it is not a tab, and it scrolls with
-   the run instead of sitting at the far edge like the header-end zone. */
+   inside the scrolling strip. It is outside role=tablist, so it is not a tab, and it belongs to the
+   run rather than to the header-end zone at the far edge. */
 .flare-tabs--bar-trailing .flare-tabs__bar {
   /* The trailing content belongs to the tab run: the bar takes its content width instead of
-     growing to the far edge, and the trailing button follows the last tab. */
+     growing to the far edge, and the trailing content follows it. */
   flex: 0 1 auto;
-}
-
-.flare-tabs__bar-trailing {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-  padding-inline: var(--flare-spacing-1);
 }
 
 /* The bar and its scroll arrows share one item of the row. The arrows only appear once the tabs
