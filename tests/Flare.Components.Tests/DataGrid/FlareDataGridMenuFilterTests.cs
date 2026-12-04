@@ -81,6 +81,22 @@ public class FlareDataGridMenuFilterTests : FlareTestContext
     }
 
     [Fact]
+    public void MenuOperator_HasALocalizedName_AndExposesItsOpenState()
+    {
+        var cut = Render(Grid());
+        cut.Find($"button.{Css.Classes.DataGrid.FilterTrigger}").Click();
+
+        var combo = cut.Find("[role=combobox]");
+        Assert.Equal(FlareStrings.DataGrid_FilterOperator, combo.GetAttribute("aria-label"));
+        Assert.Equal("false", combo.GetAttribute("aria-expanded"));
+
+        combo.KeyDown(new KeyboardEventArgs { Key = "ArrowDown" });
+
+        cut.WaitForAssertion(() => Assert.Equal("true",
+            cut.Find("[role=combobox]").GetAttribute("aria-expanded")));
+    }
+
+    [Fact]
     public void TypingInTheMenu_ReRendersOnlyThePopup_NotTheGridOrItsValues()
     {
         var headerRenders = 0;

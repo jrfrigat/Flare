@@ -43,6 +43,7 @@
   <data name="DataGrid_ApplyFilters" xml:space="preserve"><value>Apply</value></data>
   <data name="DataGrid_ClearFilters" xml:space="preserve"><value>Clear all</value></data>
   <data name="DataGrid_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="DataGrid_FilterOperator" xml:space="preserve"><value>Filter operator</value></data>
   <data name="DataGrid_ClearFilter" xml:space="preserve"><value>Clear</value></data>
   <data name="DataGrid_SelectAll" xml:space="preserve"><value>(Select all)</value></data>
   <data name="DataGrid_Search" xml:space="preserve"><value>Search</value></data>

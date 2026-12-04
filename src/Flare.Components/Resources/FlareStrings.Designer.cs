@@ -557,7 +557,16 @@ namespace Flare.Components.Resources {
                 return ResourceManager.GetString("DataGrid_Filter", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Filter operator.
+        /// </summary>
+        public static string DataGrid_FilterOperator {
+            get {
+                return ResourceManager.GetString("DataGrid_FilterOperator", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Filter….
         /// </summary>

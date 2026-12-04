@@ -88,6 +88,11 @@ public partial class DataGridFilterMenu
         ? FormattableString.Invariant($"width:{size.Width}px;height:{size.Height}px")
         : null;
 
+    // The operator select is a boxed combobox with no visible label, so the accessible name travels as
+    // an input attribute - the select forwards it to the element that carries role="combobox".
+    private IReadOnlyDictionary<string, object> OperatorAttributes =>
+        new Dictionary<string, object> { ["aria-label"] = CoreText["DataGrid_FilterOperator"].Value };
+
     private async Task ToggleAsync()
     {
         if (_open)

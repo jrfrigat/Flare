@@ -69,6 +69,7 @@
 
         <div class="@Css.Classes.DataGrid.FilterMenuField">
             <FlareSelect TValue="FilterOperator" Size="FlareSize.Sm"
+                         InputAttributes="OperatorAttributes"
                          Items="@DataGridFilterOperators.Menu"
                          ItemLabel="@(op => DataGridFilterOperators.Label(CoreText, op))"
                          Value="@_operator"
