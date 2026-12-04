@@ -37,6 +37,7 @@ public class FlareFileUploadButtonTests : FlareTestContext
     }
 
     [Theory]
+    [InlineData(ButtonVariant.Default, Css.Classes.Button.Default)]
     [InlineData(ButtonVariant.Filled, Css.Classes.Button.Filled)]
     [InlineData(ButtonVariant.Outlined, Css.Classes.Button.Outlined)]
     [InlineData(ButtonVariant.Text, Css.Classes.Button.Text)]

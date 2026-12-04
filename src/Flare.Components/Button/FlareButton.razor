@@ -84,8 +84,9 @@ else
     [Parameter] public RenderFragment? LeadingIcon { get; set; }
     /// <summary>Icon rendered after the button label.</summary>
     [Parameter] public RenderFragment? TrailingIcon { get; set; }
-    /// <summary>Visual style variant of the button.</summary>
-    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Filled;
+    /// <summary>Visual style variant of the button. The default is the theme's ordinary button; the
+    /// explicit variants choose a specific look regardless of the theme.</summary>
+    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
     /// <summary>Size of the button.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>

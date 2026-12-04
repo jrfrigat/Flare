@@ -6,6 +6,8 @@ public static class Button
     /// <summary>The <c>flare-btn</c> CSS class.</summary>
     public const string Root = "flare-btn";
 
+    /// <summary>The <c>flare-btn--default</c> CSS class.</summary>
+    public const string Default = "flare-btn--default";
     /// <summary>The <c>flare-btn--filled</c> CSS class.</summary>
     public const string Filled = "flare-btn--filled";
     /// <summary>The <c>flare-btn--outlined</c> CSS class.</summary>

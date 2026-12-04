@@ -23,13 +23,24 @@ public class FlareButtonTests : FlareTestContext
     }
 
     [Fact]
-    public void Renders_WithDefaultVariant_FilledCssClass()
+    public void Renders_WithDefaultVariant_DefaultCssClass()
     {
         var cut = Render<FlareButton>(p => p
             .AddChildContent("Click me"));
 
         var btn = cut.Find("button");
-        Assert.Contains(Css.Classes.Button.Filled, btn.ClassName);
+        Assert.Contains(Css.Classes.Button.Default, btn.ClassName);
+        Assert.DoesNotContain(Css.Classes.Button.Filled, btn.ClassName);
+    }
+
+    [Fact]
+    public void Renders_FilledVariant_FilledCssClass()
+    {
+        var cut = Render<FlareButton>(p => p
+            .Add(c => c.Variant, ButtonVariant.Filled)
+            .AddChildContent("Filled"));
+
+        Assert.Contains(Css.Classes.Button.Filled, cut.Find("button").ClassName);
     }
 
     [Fact]

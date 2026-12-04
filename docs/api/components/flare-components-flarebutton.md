@@ -30,7 +30,7 @@
 | `TrailingIcon` | `RenderFragment?` | `` | Parameter |  | Icon rendered after the button label. |
 | `Type` | `ButtonType` | `ButtonType.Button` | Parameter |  | HTML type attribute of the button element (Button, Submit, or Reset). |
 | `Typo` | `TypographyScale?` | `` | Parameter |  | Overrides the label's typography with a type-scale value (font family/size/weight/line-height). When null (default) the label uses the per-Size button label typography. |
-| `Variant` | `ButtonVariant` | `ButtonVariant.Filled` | Parameter |  | Visual style variant of the button. |
+| `Variant` | `ButtonVariant` | `ButtonVariant.Default` | Parameter |  | Visual style variant of the button. The default is the theme's ordinary button; the explicit variants choose a specific look regardless of the theme. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |

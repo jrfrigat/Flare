@@ -256,6 +256,11 @@ internal class VisualStudioTokens
         // A command that is truly primary asks for Color="Primary" and takes the accent through --fc-main.
         FilledContainer = "var(--flare-color-surface-container-high)",
         FilledContent = "var(--flare-vs-chrome-text)",
+        // The ordinary button is the same neutral command well; VS has no brand-filled default.
+        DefaultContainer = "var(--flare-color-surface-container-high)",
+        DefaultContent = "var(--flare-vs-chrome-text)",
+        DefaultBorderColor = "var(--flare-color-surface-container-high)",
+        DefaultHoverShadow = "none",
         // Toolbar and menu commands are neutral chrome text; the accent belongs to primary commands.
         TextContent = "var(--flare-vs-chrome-text)",
         FocusOutline = "1px solid var(--flare-color-primary)",

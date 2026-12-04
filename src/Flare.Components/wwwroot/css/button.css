@@ -141,6 +141,24 @@
         box-shadow: var(--flare-btn-filled-hover-shadow);
     }
 
+/* The theme's ordinary button. Its paint is a token pair of its own, so a theme can make the default a
+   neutral secondary button without touching the explicit variants. A Color still wins through --fc-*:
+   it repaints the fill and, through the same value, the reserved border. The command indirection is the
+   same one Filled and Text read, so an IDE scope can repaint ordinary toolbar buttons neutral. */
+.flare-btn--default {
+    --_flare-btn-container: var(--fc-main, var(--_flare-btn-command-container, var(--flare-btn-default-container)));
+    --_flare-btn-content: var(--fc-on, var(--_flare-btn-command-content, var(--flare-btn-default-content)));
+    --_flare-btn-stroke: var(--fc-main, var(--_flare-btn-command-container, var(--flare-btn-default-border-color)));
+    background-color: var(--_flare-btn-container);
+    color: var(--_flare-btn-content);
+    border-color: var(--_flare-btn-stroke);
+    box-shadow: var(--flare-elevation-0);
+}
+
+    .flare-btn--default:hover {
+        box-shadow: var(--flare-btn-default-hover-shadow);
+    }
+
 .flare-btn--outlined {
     /* Default (no colour) = the theme's outlined pair; role/custom = accent. */
     --_flare-btn-content: var(--fc-main, var(--flare-btn-outlined-color));
@@ -202,11 +220,13 @@
     color: color-mix(in srgb, var(--flare-btn-disabled-content) var(--flare-btn-disabled-repaint), var(--_flare-btn-content, currentColor));
 }
 .flare-btn--filled:where(:disabled, [disabled], [aria-disabled="true"]),
+.flare-btn--default:where(:disabled, [disabled], [aria-disabled="true"]),
 .flare-btn--tonal:where(:disabled, [disabled], [aria-disabled="true"]),
 .flare-btn--elevated:where(:disabled, [disabled], [aria-disabled="true"]) {
     background-color: color-mix(in srgb, var(--flare-btn-disabled-container) var(--flare-btn-disabled-repaint), var(--_flare-btn-container));
 }
-.flare-btn--outlined:where(:disabled, [disabled], [aria-disabled="true"]) {
+.flare-btn--outlined:where(:disabled, [disabled], [aria-disabled="true"]),
+.flare-btn--default:where(:disabled, [disabled], [aria-disabled="true"]) {
     border-color: color-mix(in srgb, var(--flare-btn-disabled-stroke) var(--flare-btn-disabled-repaint), var(--_flare-btn-stroke));
 }
 

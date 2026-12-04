@@ -26,7 +26,8 @@
         --flare-state-pressed-layer: transparent;
     }
 
-    .flare-btn--filled {
+    .flare-btn--filled,
+    .flare-btn--default {
         background-image: linear-gradient(
             to bottom,
             color-mix(in srgb, var(--_flare-btn-container) 78%, #ffffff) 0%,
@@ -34,7 +35,8 @@
             color-mix(in srgb, var(--_flare-btn-container) 86%, #000000) 100%);
         border-color: color-mix(in srgb, var(--_flare-btn-container) 55%, #000000);
     }
-    .flare-btn--filled:hover {
+    .flare-btn--filled:hover,
+    .flare-btn--default:hover {
         background-image: linear-gradient(
             to bottom,
             color-mix(in srgb, var(--_flare-btn-container) 62%, #ffffff) 0%,
@@ -42,7 +44,8 @@
             var(--_flare-btn-container) 100%);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 4px var(--flare-aero-glow);
     }
-    .flare-btn--filled:active {
+    .flare-btn--filled:active,
+    .flare-btn--default:active {
         background-image: linear-gradient(
             to bottom,
             color-mix(in srgb, var(--_flare-btn-container) 88%, #000000) 0%,

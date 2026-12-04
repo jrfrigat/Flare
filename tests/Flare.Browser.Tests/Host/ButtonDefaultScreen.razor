@@ -1,0 +1,27 @@
+@page "/button-default/{ThemeId}/{ModeName}"
+@using Flare.Abstractions.Tokens
+@using Flare.Icons
+@inject IThemeService ThemeService
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareThemeScope Theme="@ThemeId" Palette="@Palette" Mode="@Mode" Class="button-default">
+        <FlareButton id="plain">Plain</FlareButton>
+        <FlareButton id="plain-icon">
+            <LeadingIcon><FlareIconView Value="FlareIcons.Settings" /></LeadingIcon>
+            <ChildContent>With icon</ChildContent>
+        </FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" id="text">Text</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" Color="FlareColor.OnSurface" id="text-on-surface">Text on surface</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" Color="FlareColor.Primary" id="text-primary">Text primary</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" id="filled">Filled</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" Color="FlareColor.Primary" id="filled-primary">Filled primary</FlareButton>
+    </FlareThemeScope>
+</FlareThemeProvider>
+
+@code {
+    [Parameter] public string ThemeId { get; set; } = string.Empty;
+    [Parameter] public string ModeName { get; set; } = string.Empty;
+
+    private string? Palette => ThemeService.Themes.FirstOrDefault(theme => theme.Id == ThemeId)?.DefaultPaletteId;
+    private ThemeMode Mode => ModeName == "dark" ? ThemeMode.Dark : ThemeMode.Light;
+}

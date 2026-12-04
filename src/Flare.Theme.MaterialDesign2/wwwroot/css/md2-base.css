@@ -15,15 +15,18 @@
     /* MD2 contained buttons rest at 2dp and rise to 8dp on hover/focus; text and
        outlined buttons stay flat. */
     .flare-btn--filled,
+    .flare-btn--default,
     .flare-btn--elevated,
     .flare-btn--tonal {
         box-shadow: var(--flare-elevation-2);
     }
 
     .flare-btn--filled:hover,
+    .flare-btn--default:hover,
     .flare-btn--elevated:hover,
     .flare-btn--tonal:hover,
     .flare-btn--filled:focus-visible,
+    .flare-btn--default:focus-visible,
     .flare-btn--elevated:focus-visible,
     .flare-btn--tonal:focus-visible {
         box-shadow: var(--flare-elevation-4);

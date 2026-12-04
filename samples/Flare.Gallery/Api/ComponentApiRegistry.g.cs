@@ -651,7 +651,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"TrailingIcon", @"RenderFragment?", null, @"Icon rendered after the button label.", null, false, false, false, @"FlareButton"),
                 new ApiParameterInfo(@"Type", @"ButtonType", @"ButtonType.Button", @"HTML type attribute of the button element (Button, Submit, or Reset).", null, false, false, false, @"FlareButton"),
                 new ApiParameterInfo(@"Typo", @"TypographyScale?", null, @"Overrides the label's typography with a type-scale value (font family/size/weight/line-height). When null (default) the label uses the per-Size button label typography.", null, false, false, false, @"FlareButton"),
-                new ApiParameterInfo(@"Variant", @"ButtonVariant", @"ButtonVariant.Filled", @"Visual style variant of the button.", null, false, false, false, @"FlareButton"),
+                new ApiParameterInfo(@"Variant", @"ButtonVariant", @"ButtonVariant.Default", @"Visual style variant of the button. The default is the theme's ordinary button; the explicit variants choose a specific look regardless of the theme.", null, false, false, false, @"FlareButton"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -9299,11 +9299,12 @@ public static class ComponentApiRegistry
             null,
             new ApiEnumMember[]
             {
-                new ApiEnumMember(@"Filled", @"0", @"Filled."),
-                new ApiEnumMember(@"Outlined", @"1", @"Outlined."),
-                new ApiEnumMember(@"Text", @"2", @"Text."),
-                new ApiEnumMember(@"Elevated", @"3", @"Elevated."),
-                new ApiEnumMember(@"Tonal", @"4", @"Tonal."),
+                new ApiEnumMember(@"Default", @"0", @"The theme's ordinary button. Each theme decides whether that is filled, outlined or neutral; a plain FlareButton uses this variant."),
+                new ApiEnumMember(@"Filled", @"1", @"Filled."),
+                new ApiEnumMember(@"Outlined", @"2", @"Outlined."),
+                new ApiEnumMember(@"Text", @"3", @"Text."),
+                new ApiEnumMember(@"Elevated", @"4", @"Elevated."),
+                new ApiEnumMember(@"Tonal", @"5", @"Tonal."),
             },
             new string[]
             {

@@ -12,15 +12,16 @@ namespace Flare.Components;
 /// </remarks>
 public static class ButtonCssClasses
 {
-    /// <summary>Class for a <see cref="ButtonVariant"/>. Unknown values fall back to filled.</summary>
+    /// <summary>Class for a <see cref="ButtonVariant"/>. Unknown values fall back to the theme default.</summary>
     public static string Variant(ButtonVariant variant) => variant switch
     {
+        ButtonVariant.Default => Css.Classes.Button.Default,
         ButtonVariant.Filled => Css.Classes.Button.Filled,
         ButtonVariant.Outlined => Css.Classes.Button.Outlined,
         ButtonVariant.Text => Css.Classes.Button.Text,
         ButtonVariant.Elevated => Css.Classes.Button.Elevated,
         ButtonVariant.Tonal => Css.Classes.Button.Tonal,
-        _ => Css.Classes.Button.Filled,
+        _ => Css.Classes.Button.Default,
     };
 
     /// <summary>Class for a <see cref="FlareSize"/>. Unknown values fall back to medium.</summary>

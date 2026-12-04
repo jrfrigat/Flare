@@ -73,6 +73,17 @@
         --flare-state-focus-hover-layer: color-mix(in srgb, #000 13%, transparent);
     }
 
+    /* Secondary: the neutral stroke firms up on hover and press, while the fill uses the shared
+       neutral state wash. Focus is the double ring, not a fill, so it paints nothing and keeps the
+       hover fill when both are present. An explicit Color keeps its own fill as the stroke through
+       --fc-main. */
+    .flare-btn--default {
+        --flare-state-focus-layer: transparent;
+        --flare-state-focus-hover-layer: var(--flare-state-hover-layer);
+    }
+    .flare-btn--default:hover { border-color: var(--fc-main, var(--flare-fluent-stroke-hover)); }
+    .flare-btn--default:active { border-color: var(--fc-main, var(--flare-fluent-stroke-pressed)); }
+
     /*
        5. SUBTLE (--text): the neutral subtle greys [specs]
        colorSubtleBackgroundHover / ...Pressed are opaque, which is exactly why the core had to stop

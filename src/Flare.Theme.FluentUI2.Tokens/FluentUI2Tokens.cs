@@ -297,6 +297,15 @@ public class FluentUI2Tokens
         DisabledContent = "var(--flare-fluent-disabled-fg, #BDBDBD)",
         DisabledStroke = "var(--flare-fluent-disabled-border, #E0E0E0)",
 
+        // The ordinary button is Fluent's Secondary appearance: a neutral fill with a neutral stroke,
+        // not the brand primary. A Color on the button still wins through --fc-main.
+        DefaultContainer = "var(--flare-color-surface)",
+        DefaultContent = "var(--flare-color-on-surface)",
+        DefaultBorderColor = "var(--flare-color-outline)",
+        DefaultHoverShadow = "none",
+        // Explicit Text without a Color is the Subtle appearance: a neutral label, not the brand.
+        TextContent = "var(--flare-color-on-surface-variant)",
+
         // Compact Fluent icons (no MD3 gigantism at L/XL)
         IconSizeXs = "1rem",     // 16px
         IconSizeSm = "1rem",     // 16px

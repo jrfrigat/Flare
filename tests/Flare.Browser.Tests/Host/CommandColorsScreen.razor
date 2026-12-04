@@ -27,16 +27,16 @@
         </FlareMenu>
         <FlareToolbar>
             <FlareButton Variant="ButtonVariant.Text" id="toolbar-text">Default text</FlareButton>
-            <FlareButton id="toolbar-filled">Default filled</FlareButton>
+            <FlareButton Variant="ButtonVariant.Filled" id="toolbar-filled">Default filled</FlareButton>
             <FlareButton Variant="ButtonVariant.Text" Color="FlareColor.Primary" id="toolbar-primary-text">Primary text</FlareButton>
-            <FlareButton Color="FlareColor.Primary" id="toolbar-primary-filled">Primary filled</FlareButton>
+            <FlareButton Variant="ButtonVariant.Filled" Color="FlareColor.Primary" id="toolbar-primary-filled">Primary filled</FlareButton>
         </FlareToolbar>
         <FlareToolbar Dense="true">
             <FlareButton Variant="ButtonVariant.Text" id="toolbar-dense-text">Dense command</FlareButton>
         </FlareToolbar>
         <FlareToolPanel Title="Toolbox" ShowToolbar="true">
             <ToolbarContent>
-                <FlareButton id="toolbox-filled">Run</FlareButton>
+                <FlareButton Variant="ButtonVariant.Filled" id="toolbox-filled">Run</FlareButton>
             </ToolbarContent>
             <ChildContent>
                 <FlareButton Variant="ButtonVariant.Text" id="toolbox-text">Add tool</FlareButton>
@@ -49,8 +49,8 @@
             </ChildContent>
         </FlareToolPanel>
         <FlareButton Variant="ButtonVariant.Text" id="standalone-text">Standalone text</FlareButton>
-        <FlareButton id="standalone-filled">Standalone filled</FlareButton>
-        <FlareButton Style="--fc-main: var(--flare-color-surface-container-high)" id="neutral-fill-reference">Neutral fill reference</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" id="standalone-filled">Standalone filled</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" Style="--fc-main: var(--flare-color-surface-container-high)" id="neutral-fill-reference">Neutral fill reference</FlareButton>
     </FlareThemeScope>
 </FlareThemeProvider>
 

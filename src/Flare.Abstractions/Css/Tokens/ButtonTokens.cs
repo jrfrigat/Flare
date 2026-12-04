@@ -205,6 +205,14 @@ public static class Button
     public const string FilledContainer = "--flare-btn-filled-container";
     /// <summary>Label and icon colour of a Filled button with no Color set.</summary>
     public const string FilledContent = "--flare-btn-filled-content";
+    /// <summary>Fill of the theme's ordinary button (the Default variant) with no Color set.</summary>
+    public const string DefaultContainer = "--flare-btn-default-container";
+    /// <summary>Label and icon colour of the ordinary button with no Color set.</summary>
+    public const string DefaultContent = "--flare-btn-default-content";
+    /// <summary>Border colour of the ordinary button with no Color set.</summary>
+    public const string DefaultBorderColor = "--flare-btn-default-border-color";
+    /// <summary>Shadow the ordinary button lifts to on hover.</summary>
+    public const string DefaultHoverShadow = "--flare-btn-default-hover-shadow";
     /// <summary>Label and icon colour of a Text button with no Color set.</summary>
     public const string TextContent = "--flare-btn-text-content";
     /// <summary>Fill of a Tonal button with no Color set.</summary>

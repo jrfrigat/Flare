@@ -10,11 +10,12 @@ Visual style of a FlareButton.
 
 | Name | Value | Description |
 | --- | --- | --- |
-| `Filled` | `0` | Filled. |
-| `Outlined` | `1` | Outlined. |
-| `Text` | `2` | Text. |
-| `Elevated` | `3` | Elevated. |
-| `Tonal` | `4` | Tonal. |
+| `Default` | `0` | The theme's ordinary button. Each theme decides whether that is filled, outlined or neutral; a plain FlareButton uses this variant. |
+| `Filled` | `1` | Filled. |
+| `Outlined` | `2` | Outlined. |
+| `Text` | `3` | Text. |
+| `Elevated` | `4` | Elevated. |
+| `Tonal` | `5` | Tonal. |
 
 ## Used by components
 

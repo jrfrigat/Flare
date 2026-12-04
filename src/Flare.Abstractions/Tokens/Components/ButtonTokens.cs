@@ -250,6 +250,18 @@ public sealed record ButtonTokens
     [CssVar(Button.FilledContainer)] public string FilledContainer { get; init; } = Var(Css.Tokens.Color.Primary);
     /// <summary>Label and icon colour of a Filled button with no Color set.</summary>
     [CssVar(Button.FilledContent)] public string FilledContent { get; init; } = Var(Css.Tokens.Color.OnPrimary);
+    /// <summary>Fill of the theme's ordinary button (the Default variant) with no Color set. The default
+    /// keeps the established filled look; a theme with a different ordinary button - a neutral secondary,
+    /// for example - points it at its own pair.</summary>
+    [CssVar(Button.DefaultContainer)] public string DefaultContainer { get; init; } = Var(Css.Tokens.Color.Primary);
+    /// <summary>Label and icon colour of the ordinary button with no Color set.</summary>
+    [CssVar(Button.DefaultContent)] public string DefaultContent { get; init; } = Var(Css.Tokens.Color.OnPrimary);
+    /// <summary>Border colour of the ordinary button with no Color set. Defaulting to the container
+    /// keeps the border invisible on a filled default; a theme with a outlined ordinary button names
+    /// its stroke here.</summary>
+    [CssVar(Button.DefaultBorderColor)] public string DefaultBorderColor { get; init; } = Var(Css.Tokens.Color.Primary);
+    /// <summary>Shadow the ordinary button lifts to on hover. A flat theme parks this at zero elevation.</summary>
+    [CssVar(Button.DefaultHoverShadow)] public string DefaultHoverShadow { get; init; } = Var(Css.Tokens.Elevation.Level0);
     /// <summary>Label and icon colour of a Text button with no Color set. A language whose toolbar and
     /// menu commands are neutral chrome names its text colour here; a Color on the button still wins.</summary>
     [CssVar(Button.TextContent)] public string TextContent { get; init; } = Var(Css.Tokens.Color.Primary);

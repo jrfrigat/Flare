@@ -217,7 +217,7 @@ public class FlareButtonGroupTests : FlareTestContext
                 b.CloseComponent();
             }));
 
-        Assert.NotEmpty(cut.FindAll($".{Css.Classes.Button.Filled}"));
+        Assert.NotEmpty(cut.FindAll($".{Css.Classes.Button.Default}"));
     }
 
     [Fact]
