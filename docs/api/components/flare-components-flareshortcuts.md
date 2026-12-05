@@ -17,6 +17,11 @@ Keyboard-shortcut scope: the entries declared inside it register their key combi
 
 ## Methods
 
+### `CloseFromEsc()`
+
+Closes the help when it is the topmost layer owning Escape.
+Returns: `Task`.
+
 ### `HandleKeyDown(string keys)`
 
 Returns: `Task`.

@@ -7070,6 +7070,8 @@ public static class ComponentApiRegistry
             },
             new ApiMethodInfo[]
             {
+                new ApiMethodInfo(@"CloseFromEsc", @"CloseFromEsc()", @"Task", null, @"Closes the help when it is the topmost layer owning Escape.",
+                    System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"HandleKeyDown", @"HandleKeyDown(string keys)", @"Task", null, null,
                     new ApiMethodParameter[]
                     {
