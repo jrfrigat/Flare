@@ -9,7 +9,8 @@
     @ChildContent
     @if (_current is { } request)
     {
-        <div data-flare-backdrop class="@Css.Classes.Confirmdialog.Backdrop" @onclick="@(() => Respond(request, false))">
+        <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Confirmdialog.Backdrop"
+             @onclick="@(() => Respond(request, false))" @ref="_backdropEl">
             <div class="@Css.Classes.Confirmdialog.Root" @onclick:stopPropagation="true"
                  role="alertdialog" aria-modal="true"
                  aria-labelledby="@_titleId"
@@ -48,6 +49,7 @@
     private string _titleId => $"flare-cd-title-{_instanceId}";
     private string _bodyId  => $"flare-cd-body-{_instanceId}";
 
+    private ElementReference _backdropEl;
     private ElementReference _dialogEl;
     private readonly SemaphoreSlim _modalSync = new(1, 1);
     private DotNetObjectReference<FlareConfirmDialogProvider>? _selfRef;
@@ -88,6 +90,7 @@
                 _wasVisible = true;
                 _selfRef ??= DotNetObjectReference.Create(this);
                 _scrollLock ??= await Scroll.LockAsync();
+                await Overlay.RaiseToTopLayerAsync(_backdropEl);
                 await Overlay.RegisterDialogEscAsync(_instanceId, _selfRef);
                 await Overlay.TrapFocusAsync(_instanceId, _dialogEl);
             }

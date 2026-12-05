@@ -119,15 +119,38 @@ function _hitTest(drag, x, y) {
     return { zone, edge, index, overEl: itemEl, hitEl, row };
 }
 
+// The preview and the indicator join the top layer while the gesture runs: a modal dialog is in the
+// top layer too, and a reorder inside it must still show what is being dragged. The attribute is added
+// here rather than in CSS because an element carrying it is display:none until it is shown.
+function _raiseDragNode(node) {
+    if (typeof node.showPopover !== 'function') return;
+    node.setAttribute('popover', 'manual');
+    try { node.showPopover(); } catch { }
+}
+
 function _makePreview(sourceEl) {
     const r = sourceEl.getBoundingClientRect();
+    const cs = getComputedStyle(sourceEl);
     const node = sourceEl.cloneNode(true);
     node.removeAttribute('id');
     node.classList.add('flare-drag-preview');
     node.classList.remove('flare-draggable--dragging');
     node.style.width = r.width + 'px';
     node.style.height = r.height + 'px';
+    // The top-layer popover defaults would replace the source's look; keep the computed box and colours.
+    // The longhands survive a source whose sides differ, where the computed shorthands come back empty.
+    node.style.borderTop = cs.borderTop;
+    node.style.borderRight = cs.borderRight;
+    node.style.borderBottom = cs.borderBottom;
+    node.style.borderLeft = cs.borderLeft;
+    node.style.paddingTop = cs.paddingTop;
+    node.style.paddingRight = cs.paddingRight;
+    node.style.paddingBottom = cs.paddingBottom;
+    node.style.paddingLeft = cs.paddingLeft;
+    node.style.backgroundColor = cs.backgroundColor;
+    node.style.color = cs.color;
     document.body.appendChild(node);
+    _raiseDragNode(node);
     return { node, grabX: 0, grabY: 0, left: r.left, top: r.top };
 }
 
@@ -136,6 +159,7 @@ function _makeIndicator() {
     node.className = 'flare-drag-indicator';
     node.hidden = true;
     document.body.appendChild(node);
+    _raiseDragNode(node);
     return node;
 }
 

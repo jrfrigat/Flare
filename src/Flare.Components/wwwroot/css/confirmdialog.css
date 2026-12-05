@@ -12,6 +12,21 @@
 }
 .flare-confirmdialog__backdrop { z-index: var(--flare-z-modal); }
 
+/* Raised to the top layer with popover="manual" while open. The browser's [popover] defaults would
+   shrink the full-viewport scrim to fit-content, add a border and padding, and replace the inherited
+   text colour; the shared scrim owns all of those. */
+.flare-confirmdialog__backdrop[popover],
+.flare-msgbox-scrim[popover],
+.flare-shortcuts-help__scrim[popover] {
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+}
+
 .flare-confirmdialog {
     display: flex;
     flex-direction: column;

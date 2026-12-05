@@ -300,9 +300,23 @@ export function forgetRememberedFocus(id) {
 // dismiss and the Escape handling stay with the component, which already owns both.
 function promote(panel) {
     if (typeof panel.showPopover !== 'function') return;
+    const open = panel.matches(':popover-open');
     if (!panel.hasAttribute('popover')) panel.setAttribute('popover', 'manual');
     // Showing an already-shown popover throws, and a re-position on an open panel hits that every time.
-    try { if (!panel.matches(':popover-open')) panel.showPopover(); } catch { }
+    if (!open) {
+        try { panel.showPopover(); } catch { return; }
+        // A toast outranks a modal without being opened by it: one raised before the dialog opened has
+        // to stay readable above it. Re-showing an open popover moves it to the top of the top layer; a
+        // re-position of an already-open panel must not bounce it.
+        if (panel.dataset.flareTopLayer === 'modal') raiseOpenToasts();
+    }
+}
+
+function raiseOpenToasts() {
+    for (const toast of document.querySelectorAll('[data-flare-top-layer="toast"]')) {
+        if (!toast.matches(':popover-open')) continue;
+        try { toast.hidePopover(); toast.showPopover(); } catch { }
+    }
 }
 
 function demote(panel) {

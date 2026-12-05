@@ -8,6 +8,20 @@
     z-index: var(--flare-z-modal);
 }
 
+/* The scrim is raised to the browser's top layer with popover="manual" when the dialog opens, so no
+   ancestor's containment can clip it or become its containing block. The browser's [popover] defaults
+   (a fit-content box, auto margins, a border and padding) would shrink it away from the viewport; the
+   scrim owns all of those, and its background is already set above. */
+.flare-dialog-scrim[popover] {
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+}
+
 /* The panel never grows past the screen it is centred on. Without the cap it simply kept growing:
    measured at a viewport of 1274px, a dialog of eighty paragraphs came out 2862px tall with its top
    794px ABOVE the top of the window and its actions the same distance below - and nothing scrolled,
