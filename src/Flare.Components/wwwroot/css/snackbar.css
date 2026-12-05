@@ -1,5 +1,8 @@
 .flare-snackbar-provider {
   position: fixed;
+  /* The stack is raised to the top layer with popover="manual" while it has messages. This clears the
+     browser's [popover] inset:0; the placement modifiers below then set the two edges they own. */
+  inset: auto;
   display: flex;
   flex-direction: column-reverse;
   gap: var(--flare-spacing-4);
@@ -9,6 +12,17 @@
   /* The stack may not be wider than the screen it sits on. Without the cap a long line or a wide
      action row pushed a centred stack past both edges, where its text was unreachable. */
   max-width: calc(100vw - var(--flare-overlay-viewport-inset));
+}
+
+/* The other [popover] defaults: no border, padding or opaque Canvas background on the stack, and the
+   inherited text colour instead of CanvasText. */
+.flare-snackbar-provider[popover] {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
 }
 
 /* Default: bottom-center */

@@ -90,7 +90,9 @@
     outline-offset: calc(-1 * var(--flare-border-width-emphasis));
 }
 
-/* The top rung: a reorder inside a modal must still show what is being dragged. */
+/* The top rung: a reorder inside a modal must still show what is being dragged. The preview and the
+   indicator are raised to the top layer with popover="manual" while the gesture runs, because a modal
+   is itself in the top layer now. */
 .flare-drag-preview {
     position: fixed;
     inset-block-start: 0;
@@ -101,6 +103,19 @@
     pointer-events: none;
     opacity: var(--flare-drag-preview-opacity);
     box-shadow: var(--flare-drag-preview-elevation);
+}
+
+/* The browser's [popover] defaults. The preview keeps the source element's own border, padding and
+   colours, copied inline by the script; only the box the popover adds is cleared here. */
+.flare-drag-preview[popover],
+.flare-drag-indicator[popover] {
+    margin: 0;
+    overflow: visible;
+}
+
+.flare-drag-indicator[popover] {
+    border: 0;
+    padding: 0;
 }
 
 /* Where an ordered drop would land. Straddles the edge it marks rather than sitting after it, so the

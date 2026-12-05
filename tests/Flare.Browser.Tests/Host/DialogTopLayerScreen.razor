@@ -1,0 +1,37 @@
+@page "/dialog-top-layer"
+@inject IMessageBoxService MessageBox
+@inject ISnackbarService Snackbar
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main data-ready-theme="md3-expressive">
+        @* A query container outside the lazy wrapper reproduces the Gallery chain: both containment
+           sources are present, and a fixed dialog has to escape both. *@
+        <div class="@Css.Classes.QueryContainer.Root">
+            <FlareLazy MinHeight="200px">
+                <div id="lazy-content">
+                    <button id="open-dialog" @onclick="() => _dialogOpen = true">Open dialog</button>
+                    <button id="show-toast" @onclick="ShowToast">Show toast</button>
+                    <FlareDialog @bind-Visible="_dialogOpen" Title="Lazy dialog" AriaLabel="Lazy dialog">
+                        <ChildContent>
+                            <p>Inside the lazy wrapper.</p>
+                            <button id="dialog-toast" @onclick="ShowToast">Raise toast</button>
+                            <button id="dialog-box" @onclick="ShowBox">Show box</button>
+                        </ChildContent>
+                    </FlareDialog>
+                </div>
+            </FlareLazy>
+        </div>
+        <FlareSnackbarProvider />
+        <FlareMessageBoxProvider />
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private bool _dialogOpen;
+
+    // Persistent, so the stacking check does not race an auto-dismiss timer.
+    private void ShowToast() =>
+        Snackbar.Show(new SnackbarMessage(Guid.NewGuid(), "Toast text", SnackbarSeverity.Info, DurationMs: 0));
+
+    private async Task ShowBox() => await MessageBox.AlertAsync("Box", "Body");
+}

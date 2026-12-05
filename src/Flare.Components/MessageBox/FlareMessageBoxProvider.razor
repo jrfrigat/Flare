@@ -8,7 +8,8 @@
 
 @if (MessageBoxService.Current is { } req)
 {
-    <div data-flare-backdrop class="@Css.Classes.Msgbox.Scrim" @onclick="@(() => Respond(req, req.Kind == MessageBoxKind.Alert))">
+    <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Msgbox.Scrim"
+         @onclick="@(() => Respond(req, req.Kind == MessageBoxKind.Alert))" @ref="_scrimEl">
         <div class="@Css.Classes.Msgbox.Root" @onclick:stopPropagation="true"
              @onkeydown="@(e => OnKeyDown(req, e))"
              role="@(req.Kind == MessageBoxKind.Alert ? "alertdialog" : "dialog")"
@@ -62,6 +63,7 @@
     private string _contentId => $"flare-mb-content-{_instanceId}";
     private string _inputId  => $"flare-mb-input-{_instanceId}";
 
+    private ElementReference _scrimEl;
     private ElementReference _dialogEl;
     private MessageBoxRequest? _focusedRequest;
     private MessageBoxRequest? _valueRequest;
@@ -102,6 +104,7 @@
             else if (_focusedRequest is null)
             {
                 _scrollLock ??= await Scroll.LockAsync();
+                await Overlay.RaiseToTopLayerAsync(_scrimEl);
                 await Overlay.TrapFocusAsync(_instanceId, _dialogEl);
             }
             else

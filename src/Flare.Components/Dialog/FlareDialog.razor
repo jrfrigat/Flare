@@ -9,7 +9,8 @@
 @if (Visible)
 {
     <CascadingValue Value="ActiveCloseContext">
-    <div data-flare-backdrop class="@_scrimClass" @onclick="HandleScrimClick">
+    <div data-flare-backdrop data-flare-top-layer="modal" class="@_scrimClass" @onclick="HandleScrimClick"
+         @ref="_scrimEl">
         <div class="@BuildCssClass(_sizeClass, _positionClass, _draggableClass, _fillClass, _hasCloseClass, PanelClass)" style="@Style" @onclick:stopPropagation="true"
              @attributes="AdditionalAttributes"
              role="dialog" aria-modal="true" tabindex="-1"
@@ -156,6 +157,7 @@
     private string _titleId   => $"flare-dialog-title-{_id}";
     private string _contentId => $"flare-dialog-content-{_id}";
     private string? _sizeClass;
+    private ElementReference _scrimEl;
     private ElementReference _dialogEl;
     private ElementReference _headerEl;
     private ElementReference _resizerEl;
@@ -285,12 +287,15 @@
                     {
                         _dotNetRef ??= DotNetObjectReference.Create(this);
 
-                        // Escape and the trap go out together and first: a field in the body can take autofocus as soon
-                        // as the dialog renders, and the dialog has to own the keyboard by then. Awaiting one before
-                        // sending the other would leave a round trip in which Escape does nothing.
+                        // The layer raise, Escape and the trap go out together and first: the scrim has to leave any
+                        // ancestor containment before the first paint, and a field in the body can take autofocus as
+                        // soon as the dialog renders, so the dialog has to own the keyboard by then. Awaiting one
+                        // before sending the other would leave a round trip in which Escape does nothing.
+                        var raise = Overlay.RaiseToTopLayerAsync(_scrimEl);
                         var esc = CloseOnEsc ? Overlay.RegisterDialogEscAsync(_id, _dotNetRef) : ValueTask.CompletedTask;
                         _escRegistered = CloseOnEsc;
                         var trap = Overlay.TrapFocusAsync(_id, _dialogEl);
+                        await raise;
                         await esc;
                         await trap;
 

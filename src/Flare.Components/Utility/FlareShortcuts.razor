@@ -2,6 +2,7 @@
 @inherits FlareLocalizedComponentBase
 @implements IAsyncDisposable
 @inject Flare.Components.Services.IUiJsService Ui
+@inject Flare.Components.Services.IOverlayJsService Overlay
 
 <CascadingValue Value="this" IsFixed="true">
     @ChildContent
@@ -9,7 +10,8 @@
 
 @if (_showHelp)
 {
-    <div data-flare-backdrop class="@Css.Classes.Shortcuts.HelpScrim" @onclick="ToggleHelp">
+    <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Shortcuts.HelpScrim"
+         @onclick="ToggleHelp" @ref="_helpScrimEl">
         <div class="@Css.Classes.Shortcuts.Help" role="dialog" aria-label="@(CoreText["Shortcuts_Title"])" @onclick:stopPropagation="true">
             <div class="@Css.Classes.Shortcuts.HelpHeader">
                 <span class="@Css.Classes.Shortcuts.HelpTitle">@(CoreText["Shortcuts_Title"])</span>
@@ -39,6 +41,8 @@
     internal readonly List<FlareShortcutEntry> _entries = new();
 
     private bool _showHelp;
+    private bool _helpRaised;
+    private ElementReference _helpScrimEl;
     private readonly string _id = Guid.NewGuid().ToString("N");
     private bool _disposed;
     private DotNetObjectReference<FlareShortcuts>? _dotNetRef;
@@ -68,6 +72,26 @@
             catch (JSDisconnectedException) { }
             catch (JSException) { }
         }
+
+        // The help is a modal surface: it is raised to the top layer so no ancestor containment can clip
+        // it, and so it paints above a dialog that was already open. Closing removes the node, which
+        // leaves the top layer on its own.
+        if (_showHelp == _helpRaised) return;
+        try
+        {
+            if (_showHelp)
+            {
+                await Overlay.RaiseToTopLayerAsync(_helpScrimEl);
+                _helpRaised = true;
+            }
+            else
+            {
+                _helpRaised = false;
+            }
+        }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
     }
 
     [JSInvokable]
