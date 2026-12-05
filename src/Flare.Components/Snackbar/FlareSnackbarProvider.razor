@@ -79,29 +79,22 @@
 
     private readonly List<SnackbarMessage> _messages = [];
     private ElementReference _hostEl;
-    private bool _raised;
 
     protected override string ComponentCssClass => Css.Classes.Snackbar.Provider;
 
     // The stack is a top-layer surface while it has messages: a toast reports what a modal just did and
-    // has to stay above it. Raising on the first message puts it above a dialog that is already open;
-    // an empty host returns to the normal layer so it costs nothing between notifications.
+    // has to stay above it. Both calls are idempotent, so the state is derived from the current list on
+    // every render instead of a remembered flag - a render that lands while an interop call is in
+    // flight can then never leave the host in the opposite layer. The provider only renders when the
+    // message list changes.
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        var hasMessages = _messages.Count > 0;
-        if (hasMessages == _raised) return;
         try
         {
-            if (hasMessages)
-            {
+            if (_messages.Count > 0)
                 await Overlay.RaiseToTopLayerAsync(_hostEl);
-                _raised = true;
-            }
             else
-            {
                 await Overlay.DropFromTopLayerAsync(_hostEl);
-                _raised = false;
-            }
         }
         catch (InvalidOperationException) { }
         catch (JSDisconnectedException) { }
