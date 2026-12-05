@@ -12,7 +12,8 @@
 {
     <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Shortcuts.HelpScrim"
          @onclick="ToggleHelp" @ref="_helpScrimEl">
-        <div class="@Css.Classes.Shortcuts.Help" role="dialog" aria-label="@(CoreText["Shortcuts_Title"])" @onclick:stopPropagation="true">
+        <div class="@Css.Classes.Shortcuts.Help" role="dialog" aria-modal="true"
+             aria-label="@(CoreText["Shortcuts_Title"])" @onclick:stopPropagation="true" @ref="_helpPanelEl">
             <div class="@Css.Classes.Shortcuts.HelpHeader">
                 <span class="@Css.Classes.Shortcuts.HelpTitle">@(CoreText["Shortcuts_Title"])</span>
                 <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm" AriaLabel="@(CoreText["Dialog_Close"])" OnClick="ToggleHelp">
@@ -41,9 +42,12 @@
     internal readonly List<FlareShortcutEntry> _entries = new();
 
     private bool _showHelp;
-    private bool _helpRaised;
+    private bool _helpModalActive;
+    private readonly SemaphoreSlim _helpSync = new(1, 1);
     private ElementReference _helpScrimEl;
+    private ElementReference _helpPanelEl;
     private readonly string _id = Guid.NewGuid().ToString("N");
+    private string HelpLayerId => $"flare-shortcuts-help-{_id}";
     private bool _disposed;
     private DotNetObjectReference<FlareShortcuts>? _dotNetRef;
 
@@ -73,26 +77,52 @@
             catch (JSException) { }
         }
 
-        // The help is a modal surface: it is raised to the top layer so no ancestor containment can clip
-        // it, and so it paints above a dialog that was already open. Closing removes the node, which
-        // leaves the top layer on its own.
-        if (_showHelp == _helpRaised) return;
+        await SyncHelpLayerAsync();
+    }
+
+    // The help is a modal surface: raised to the top layer so no ancestor containment can clip it, and
+    // given its own focus trap and Escape layer so it owns the keyboard above a dialog that was already
+    // open. Closing removes the scrim node, which leaves the top layer on its own, and releases the
+    // trap and the Escape layer. The semaphore makes a render that arrives while one interop call is in
+    // flight wait for it, so the state cannot be left in the opposite layer.
+    private async Task SyncHelpLayerAsync()
+    {
+        await _helpSync.WaitAsync();
         try
         {
             if (_showHelp)
             {
                 await Overlay.RaiseToTopLayerAsync(_helpScrimEl);
-                _helpRaised = true;
+                if (!_helpModalActive && _dotNetRef is not null)
+                {
+                    await Overlay.RegisterDialogEscAsync(HelpLayerId, _dotNetRef);
+                    await Overlay.TrapFocusAsync(HelpLayerId, _helpPanelEl);
+                    _helpModalActive = true;
+                }
             }
-            else
+            else if (_helpModalActive)
             {
-                _helpRaised = false;
+                _helpModalActive = false;
+                await Overlay.ReleaseFocusTrapAsync(HelpLayerId);
+                await Overlay.RemoveDialogEscAsync(HelpLayerId);
             }
         }
         catch (InvalidOperationException) { }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
+        finally { _helpSync.Release(); }
     }
+
+    /// <summary>Closes the help when it is the topmost layer owning Escape.</summary>
+    [JSInvokable]
+    public Task CloseFromEsc() => InvokeAsync(() =>
+    {
+        if (!_disposed && _showHelp)
+        {
+            _showHelp = false;
+            StateHasChanged();
+        }
+    });
 
     [JSInvokable]
     public Task HandleKeyDown(string keys) => InvokeAsync(async () =>
@@ -107,6 +137,10 @@
     {
         _disposed = true;
         try { await Ui.RemoveShortcutsAsync(_id); }
+        catch { }
+        try { await Overlay.ReleaseFocusTrapAsync(HelpLayerId); }
+        catch { }
+        try { await Overlay.RemoveDialogEscAsync(HelpLayerId); }
         catch { }
         _dotNetRef?.Dispose();
         await base.DisposeAsync();

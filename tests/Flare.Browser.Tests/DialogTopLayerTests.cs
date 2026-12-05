@@ -17,13 +17,17 @@ public sealed class DialogTopLayerTests(BrowserFixture fixture) : IClassFixture<
     private static string ToastHost => "." + Css.Classes.Snackbar.Provider;
     private static string MsgBoxScrim => "." + Css.Classes.Msgbox.Scrim;
     private static string MsgBox => "." + Css.Classes.Msgbox.Root;
+    private static string Help => "." + Css.Classes.Shortcuts.Help;
+    private static string HelpScrim => "." + Css.Classes.Shortcuts.HelpScrim;
 
     [Fact]
     public async Task DialogInsideLazy_CoversViewport_AndIsInTopLayer()
     {
-        var page = await OpenAsync();
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
         await page.Locator("#open-dialog").ClickAsync();
         await Expect(page.Locator(Scrim)).ToBeVisibleAsync();
+        await WaitForTopLayerAsync(page, Scrim);
 
         var info = await page.EvaluateAsync<JsonElement>(@"({ scrimSelector, panelSelector }) => {
             const s = document.querySelector(scrimSelector);
@@ -43,20 +47,23 @@ public sealed class DialogTopLayerTests(BrowserFixture fixture) : IClassFixture<
         Assert.InRange(Math.Abs(info.GetProperty("width").GetDouble() - info.GetProperty("vw").GetDouble()), 0, 1);
         Assert.InRange(Math.Abs(info.GetProperty("height").GetDouble() - info.GetProperty("vh").GetDouble()), 0, 1);
 
+        var pw = info.GetProperty("pw").GetDouble();
+        var ph = info.GetProperty("ph").GetDouble();
+        Assert.True(pw > 0 && ph > 0, "the panel has to have a box, not just sit inside the viewport");
         Assert.True(info.GetProperty("px").GetDouble() >= -1);
         Assert.True(info.GetProperty("py").GetDouble() >= -1);
-        Assert.True(info.GetProperty("px").GetDouble() + info.GetProperty("pw").GetDouble()
-            <= info.GetProperty("vw").GetDouble() + 1);
-        Assert.True(info.GetProperty("py").GetDouble() + info.GetProperty("ph").GetDouble()
-            <= info.GetProperty("vh").GetDouble() + 1);
+        Assert.True(info.GetProperty("px").GetDouble() + pw <= info.GetProperty("vw").GetDouble() + 1);
+        Assert.True(info.GetProperty("py").GetDouble() + ph <= info.GetProperty("vh").GetDouble() + 1);
     }
 
     [Fact]
     public async Task ToastRaisedByOpenDialog_IsAboveIt()
     {
-        var page = await OpenAsync();
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
         await page.Locator("#open-dialog").ClickAsync();
         await Expect(page.Locator(Scrim)).ToBeVisibleAsync();
+        await WaitForTopLayerAsync(page, Scrim);
         await page.Locator("#dialog-toast").ClickAsync();
         var toast = page.Locator(Toast).First;
         await Expect(toast).ToBeVisibleAsync();
@@ -68,7 +75,8 @@ public sealed class DialogTopLayerTests(BrowserFixture fixture) : IClassFixture<
     [Fact]
     public async Task ToastShownBeforeDialog_IsRaisedAboveItWhenTheDialogOpens()
     {
-        var page = await OpenAsync();
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
         await page.Locator("#show-toast").ClickAsync();
         var toast = page.Locator(Toast).First;
         await Expect(toast).ToBeVisibleAsync();
@@ -84,9 +92,11 @@ public sealed class DialogTopLayerTests(BrowserFixture fixture) : IClassFixture<
     [Fact]
     public async Task MessageBoxOverInlineDialog_IsAboveIt()
     {
-        var page = await OpenAsync();
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
         await page.Locator("#open-dialog").ClickAsync();
         await Expect(page.Locator(Scrim)).ToBeVisibleAsync();
+        await WaitForTopLayerAsync(page, Scrim);
         await page.Locator("#dialog-box").ClickAsync();
         var box = page.GetByRole(AriaRole.Alertdialog, new() { Name = "Box", Exact = true });
         await Expect(box).ToBeVisibleAsync();
@@ -95,9 +105,29 @@ public sealed class DialogTopLayerTests(BrowserFixture fixture) : IClassFixture<
         Assert.True(await IsTopmostAsync(page, box, MsgBox));
     }
 
-    private async Task<IPage> OpenAsync()
+    [Fact]
+    public async Task HelpOverDialog_OwnsTheKeyboard_AndEscapeClosesOnlyHelp()
     {
-        var context = await fixture.Browser.NewContextAsync();
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
+        await page.Locator("#open-dialog").ClickAsync();
+        await Expect(page.Locator(Scrim)).ToBeVisibleAsync();
+        await WaitForTopLayerAsync(page, Scrim);
+
+        await page.Locator("#dialog-help").ClickAsync();
+        await Expect(page.Locator(HelpScrim)).ToBeVisibleAsync();
+        await WaitForTopLayerAsync(page, HelpScrim);
+        // The help's own focus trap has to take the keyboard from the dialog underneath it.
+        await page.WaitForFunctionAsync(
+            "(selector) => !!document.activeElement?.closest(selector)", Help);
+
+        await page.Keyboard.PressAsync("Escape");
+        await Expect(page.Locator(HelpScrim)).ToBeHiddenAsync();
+        await Expect(page.Locator(Scrim)).ToBeVisibleAsync();
+    }
+
+    private async Task<IPage> OpenAsync(IBrowserContext context)
+    {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dialog-top-layer");
         await Expect(page.Locator("#open-dialog")).ToBeVisibleAsync();
