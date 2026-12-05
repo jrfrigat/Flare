@@ -114,6 +114,9 @@
 }
 
 .flare-drag-indicator[popover] {
+    /* The browser's inset:0 would pin the fixed indicator to the right edge in RTL, where left is the
+       over-constrained side that loses; the script sets left and top inline. */
+    inset: auto;
     border: 0;
     padding: 0;
 }
