@@ -3,6 +3,13 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.66.1] - 2026-12-06
+
+### Fixed
+
+- A dialog inside `FlareLazy` or any ancestor with CSS containment no longer opens clipped to that ancestor: dialogs, message boxes, confirmations and the shortcuts help open in the browser's top layer, while snackbars and drag previews stay above them.
+- The shortcuts help keeps the keyboard while it is open, so Tab stays inside it and Escape closes only the help when a dialog is open underneath.
+
 ## [0.66.0] - 2026-12-04
 
 ### Added
