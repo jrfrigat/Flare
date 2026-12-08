@@ -1,0 +1,25 @@
+@* A chevron-only button has no visible text, so the component falls back to the localized
+   "More actions" name. A leading icon with no label needs an explicit name from the caller. *@
+<FlareStack Row Wrap Gap="FlareSpacing.Medium" Align="FlareAlignItems.Center">
+    <FlareMenuButton Variant="ButtonVariant.Outlined">
+        <MenuItems>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit">Edit</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete">Delete</FlareMenuItem>
+        </MenuItems>
+    </FlareMenuButton>
+
+    <FlareMenuButton Variant="ButtonVariant.Tonal" Color="FlareColor.Secondary" AriaLabel="@GalleryStrings.SplitButton_Export">
+        <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Download" /></LeadingIcon>
+        <MenuItems>
+            <FlareMenuItem>@GalleryStrings.SplitButton_Export</FlareMenuItem>
+            <FlareMenuItem>@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+        </MenuItems>
+    </FlareMenuButton>
+
+    <FlareMenuButton Variant="ButtonVariant.Filled" Disabled="true">
+        <ChildContent>Disabled</ChildContent>
+        <MenuItems>
+            <FlareMenuItem>Unavailable</FlareMenuItem>
+        </MenuItems>
+    </FlareMenuButton>
+</FlareStack>

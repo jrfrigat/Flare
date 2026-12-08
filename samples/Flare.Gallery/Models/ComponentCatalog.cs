@@ -120,6 +120,7 @@ public static class ComponentCatalog
         new ComponentEntry("components/fab-menu",          "FAB Menu",                "FabMenu_Title",         ComponentGroup.Buttons),
         new ComponentEntry("components/fab",               "Floating Action Button",  "Fab_Title",             ComponentGroup.Buttons),
         new ComponentEntry("components/icon-button",       "Icon Button",             "IconButton_Title",      ComponentGroup.Buttons),
+        new ComponentEntry("components/menu-button",       "Menu Button",             "MenuButton_Title",      ComponentGroup.Buttons),
         new ComponentEntry("components/split-button",      "Split Button",            "SplitButton_Title",     ComponentGroup.Buttons),
         new ComponentEntry("components/toggle-button",     "Toggle Button",           "ToggleButton_Title",    ComponentGroup.Buttons),
 

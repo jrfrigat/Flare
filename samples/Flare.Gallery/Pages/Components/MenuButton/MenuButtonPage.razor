@@ -1,0 +1,14 @@
+@page "/components/menu-button"
+@inherits LocalizedPage
+
+<PageTitle>@GalleryStrings.MenuButton_Title - Flare</PageTitle>
+
+<GalleryPageTitle Api="FlareMenuButton">
+    <FlareText Typo="TypographyScale.HeadlineMedium">@GalleryStrings.MenuButton_Title</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodyLarge">@GalleryStrings.MenuButton_Subtitle</FlareText>
+</GalleryPageTitle>
+
+<AutoDemoSection Title="@GalleryStrings.MenuButton_Variants" DemoType="typeof(Examples.MenuButtonDemo)" />
+<AutoDemoSection Title="@GalleryStrings.Buttons_Sizes" DemoType="typeof(Examples.MenuButtonSizesDemo)" />
+<AutoDemoSection Title="@GalleryStrings.MenuButton_IconOnly" DemoType="typeof(Examples.MenuButtonIconOnlyDemo)" />
+<AutoDemoSection Title="@GalleryStrings.MenuButton_Programmatic" DemoType="typeof(Examples.MenuButtonProgrammaticDemo)" />

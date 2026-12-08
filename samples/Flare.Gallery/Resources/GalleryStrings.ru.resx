@@ -3593,6 +3593,11 @@
   <data name="SplitButton_Subtitle" xml:space="preserve"><value>Основное действие вместе с триггером выпадающего меню для связанных действий.</value></data>
   <data name="SplitButton_VariantsColors" xml:space="preserve"><value>Варианты и цвета</value></data>
   <data name="SplitButton_FullWidthLoading" xml:space="preserve"><value>На всю ширину, загрузка и программное открытие</value></data>
+  <data name="MenuButton_Title" xml:space="preserve"><value>Кнопка меню</value></data>
+  <data name="MenuButton_Subtitle" xml:space="preserve"><value>Кнопка, открывающая меню: ARIA всплывающего окна стоит на самой кнопке, а шеврон поворачивается, пока меню открыто.</value></data>
+  <data name="MenuButton_Variants" xml:space="preserve"><value>Варианты и цвета</value></data>
+  <data name="MenuButton_IconOnly" xml:space="preserve"><value>Только значок и недоступное состояние</value></data>
+  <data name="MenuButton_Programmatic" xml:space="preserve"><value>Состояние и программное управление</value></data>
   <data name="Fab_Title" xml:space="preserve"><value>Плавающая кнопка действия</value></data>
   <data name="Fab_Subtitle" xml:space="preserve"><value>Заметная кнопка основного действия экрана: цветовые роли, размеры и расширенная форма с подписью.</value></data>
   <data name="Fab_ColorsExtended" xml:space="preserve"><value>Цвета и расширенная</value></data>

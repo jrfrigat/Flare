@@ -3593,6 +3593,11 @@ Read the card, check the tests, and report what is left.</value>
   <data name="SplitButton_Subtitle" xml:space="preserve"><value>A primary action paired with a dropdown trigger for related secondary actions.</value></data>
   <data name="SplitButton_VariantsColors" xml:space="preserve"><value>Variants &amp; colors</value></data>
   <data name="SplitButton_FullWidthLoading" xml:space="preserve"><value>Full width, loading &amp; programmatic open/close</value></data>
+  <data name="MenuButton_Title" xml:space="preserve"><value>Menu Button</value></data>
+  <data name="MenuButton_Subtitle" xml:space="preserve"><value>A button that opens a menu, with the popup ARIA on the button and a chevron that turns while the menu is open.</value></data>
+  <data name="MenuButton_Variants" xml:space="preserve"><value>Variants &amp; colors</value></data>
+  <data name="MenuButton_IconOnly" xml:space="preserve"><value>Icon only and disabled</value></data>
+  <data name="MenuButton_Programmatic" xml:space="preserve"><value>Open state and programmatic control</value></data>
   <data name="Fab_Title" xml:space="preserve"><value>Floating Action Button</value></data>
   <data name="Fab_Subtitle" xml:space="preserve"><value>A prominent button for the primary action of a screen, available in color roles, sizes and an extended form with a label.</value></data>
   <data name="Fab_ColorsExtended" xml:space="preserve"><value>Colors &amp; extended</value></data>

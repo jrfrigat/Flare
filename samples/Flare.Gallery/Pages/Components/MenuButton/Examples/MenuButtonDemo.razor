@@ -1,0 +1,42 @@
+@inject ISnackbarService Snackbar
+
+@* One component owns the chevron, the popup ARIA and the open state; the entries stay ordinary
+   FlareMenuItem children. *@
+<FlareStack Row Wrap Gap="FlareSpacing.Medium" Align="FlareAlignItems.Center">
+    <FlareMenuButton Variant="ButtonVariant.Filled">
+        <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Edit" /></LeadingIcon>
+        <ChildContent>Actions</ChildContent>
+        <MenuItems>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit" OnClick="@(() => Snackbar.Show("Edit clicked"))">Edit</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" OnClick="@(() => Snackbar.Show("Duplicated"))">Duplicate</FlareMenuItem>
+            <FlareMenuSeparator />
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete" OnClick="@(() => Snackbar.Show("Deleted!", SnackbarSeverity.Error))">Delete</FlareMenuItem>
+        </MenuItems>
+    </FlareMenuButton>
+
+    <FlareMenuButton Variant="ButtonVariant.Outlined" Color="FlareColor.Secondary">
+        <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Settings" /></LeadingIcon>
+        <ChildContent>Settings</ChildContent>
+        <MenuItems>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Settings">Preferences</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help">Keyboard shortcuts</FlareMenuItem>
+        </MenuItems>
+    </FlareMenuButton>
+
+    <FlareMenuButton Variant="ButtonVariant.Tonal" Color="FlareColor.Tertiary">
+        <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Download" /></LeadingIcon>
+        <ChildContent>Export</ChildContent>
+        <MenuItems>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download">@GalleryStrings.SplitButton_Export</FlareMenuItem>
+        </MenuItems>
+    </FlareMenuButton>
+
+    <FlareMenuButton Variant="ButtonVariant.Text">
+        <ChildContent>More</ChildContent>
+        <MenuItems>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help">Help</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Info">About</FlareMenuItem>
+        </MenuItems>
+    </FlareMenuButton>
+</FlareStack>

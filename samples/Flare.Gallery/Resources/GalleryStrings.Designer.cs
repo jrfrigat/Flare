@@ -10399,6 +10399,51 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Menu Button.
+        /// </summary>
+        public static string MenuButton_Title {
+            get {
+                return ResourceManager.GetString("MenuButton_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A button that opens a menu, with the popup ARIA on the button and a chevron that turns while the menu is open..
+        /// </summary>
+        public static string MenuButton_Subtitle {
+            get {
+                return ResourceManager.GetString("MenuButton_Subtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Variants &amp; colors.
+        /// </summary>
+        public static string MenuButton_Variants {
+            get {
+                return ResourceManager.GetString("MenuButton_Variants", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Icon only and disabled.
+        /// </summary>
+        public static string MenuButton_IconOnly {
+            get {
+                return ResourceManager.GetString("MenuButton_IconOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open state and programmatic control.
+        /// </summary>
+        public static string MenuButton_Programmatic {
+            get {
+                return ResourceManager.GetString("MenuButton_Programmatic", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Horizontal &amp; vertical, min/max.
         /// </summary>
         public static string Splitter_Basic {

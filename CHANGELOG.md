@@ -3,6 +3,17 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `FlareMenuButton` opens a `FlareMenu` from a button: the popup ARIA sits on the button itself, the chevron follows the button's size step and turns while the menu is open, and `ButtonClass`/`CaretClass` let a larger control style the two parts. `FlareSplitButton` builds its trigger from it.
+
+### Breaking changes
+
+- The `flare-split-btn--open` class is gone. While the menu is open the split trigger carries `flare-menu-button--open` instead.
+- `DesignTokens` has a new required `MenuButton` group. A theme built with `new DesignTokens { ... }` has to set it; a theme derived from a published baseline gets it automatically.
+
 ## [0.66.1] - 2026-12-06
 
 ### Fixed

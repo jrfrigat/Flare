@@ -1,0 +1,23 @@
+<FlareStack Row Wrap Gap="FlareSpacing.Large" Align="FlareAlignItems.Center">
+    @foreach (var (size, label) in _sizes)
+    {
+        <FlareMenuButton Variant="ButtonVariant.Filled" Size="size">
+            <ChildContent>@label</ChildContent>
+            <MenuItems>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download">@GalleryStrings.SplitButton_Export</FlareMenuItem>
+            </MenuItems>
+        </FlareMenuButton>
+    }
+</FlareStack>
+
+@code {
+    private readonly (FlareSize Size, string Label)[] _sizes =
+    [
+        (FlareSize.Xs, GalleryStrings.IconButton_AriaXSmall),
+        (FlareSize.Sm, GalleryStrings.ButtonExtras_AriaSmall),
+        (FlareSize.Md, GalleryStrings.ButtonExtras_AriaMedium),
+        (FlareSize.Lg, GalleryStrings.ButtonExtras_AriaLarge),
+        (FlareSize.Xl, GalleryStrings.IconButton_AriaXLarge),
+    ];
+}

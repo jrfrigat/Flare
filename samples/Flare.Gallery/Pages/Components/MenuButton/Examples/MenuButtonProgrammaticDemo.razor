@@ -1,0 +1,23 @@
+@* OpenAsync/CloseAsync drive the menu programmatically; OnToggle lets the host observe the state
+   without keeping a copy of it. *@
+<FlareStack Gap="FlareSpacing.Medium" MaxWidth="26rem">
+    <FlareMenuButton @ref="_menu" Variant="ButtonVariant.Filled" Color="FlareColor.Primary" OnToggle="OnToggle">
+        <ChildContent>Options</ChildContent>
+        <MenuItems>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Check">First</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Schedule">Second</FlareMenuItem>
+        </MenuItems>
+    </FlareMenuButton>
+    <FlareStack Row Wrap Gap="FlareSpacing.Small">
+        <FlareButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm" OnClick="@(() => _menu!.OpenAsync())">Open menu</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm" OnClick="@(() => _menu!.CloseAsync())">Close menu</FlareButton>
+    </FlareStack>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">Last toggle: @_state</FlareText>
+</FlareStack>
+
+@code {
+    private FlareMenuButton? _menu;
+    private string _state = "closed";
+
+    private void OnToggle(bool open) => _state = open ? "open" : "closed";
+}
