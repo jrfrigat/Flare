@@ -2,7 +2,7 @@
    The split button renders:
      .flare-split-btn(.flare-split-btn--{size})
        .flare-btn.flare-split-btn__main
-       .flare-split-btn__menu > .flare-menu__activator > .flare-btn.flare-split-btn__trigger
+       .flare-split-btn__menu > .flare-menu__activator > .flare-btn.flare-menu-button__button.flare-split-btn__trigger
    Defaults below are the Medium (MD) corner system; size modifiers override per size. */
 
 .flare-split-btn {
@@ -66,14 +66,19 @@
     transition: transform var(--flare-motion-duration-small-move) var(--flare-motion-easing-standard);
 }
 
-/* Open state: flip the caret to point up while the menu is shown. */
-.flare-split-btn--open .flare-split-btn__caret {
-    transform: rotate(180deg);
-}
-
 /* ==========================================================================
    SIZE MODIFIERS (XS / SM / MD / LG / XL)
    ========================================================================== */
+
+/* The trigger is a FlareMenuButton, so FlareButton treats it as an icon-only button and gives it the
+   icon-only side ramp. Half of a split control must sit on the labelled height instead: MD2's icon-only
+   md is 48dp against a 36dp labelled button, and a taller trigger would break the pair. The same
+   --_flare-btn-height is what MD3 Expressive reads for the trigger's circle radius. */
+.flare-split-btn--xs .flare-split-btn__trigger.flare-btn { --_flare-btn-height: var(--flare-btn-height-xs); }
+.flare-split-btn--sm .flare-split-btn__trigger.flare-btn { --_flare-btn-height: var(--flare-btn-height-sm); }
+.flare-split-btn--md .flare-split-btn__trigger.flare-btn { --_flare-btn-height: var(--flare-btn-height-md); }
+.flare-split-btn--lg .flare-split-btn__trigger.flare-btn { --_flare-btn-height: var(--flare-btn-height-lg); }
+.flare-split-btn--xl .flare-split-btn__trigger.flare-btn { --_flare-btn-height: var(--flare-btn-height-xl); }
 
 /* Extra Small */
 .flare-split-btn--xs { --_caret-size: var(--flare-split-btn-caret-size-xs); --_trigger-width: var(--flare-split-btn-trigger-width-xs); }

@@ -83,15 +83,19 @@ public class FlareSplitButtonG10Tests : FlareTestContext
         Assert.Contains(Css.Classes.Button.Spinner, cut.Markup);
     }
 
+    // The open state lives on the trigger, which is the button the menu talks to; the split root no
+    // longer mirrors it.
     [Fact]
-    public async Task OpenAndClose_TogglesMenuOpenState()
+    public async Task OpenAndClose_FlipsTheTriggersOpenClass()
     {
         var cut = Render<FlareSplitButton>(p => p.AddChildContent("Save"));
 
         await cut.InvokeAsync(() => cut.Instance.Open());
-        Assert.Contains(Css.Classes.SplitButton.Opened, cut.Find($".{Css.Classes.SplitButton.Root}").ClassName);
+        Assert.Contains(Css.Classes.MenuButton.Open,
+            cut.Find($"button.{Css.Classes.SplitButton.Trigger}").ClassName);
 
         await cut.InvokeAsync(() => cut.Instance.Close());
-        Assert.DoesNotContain(Css.Classes.SplitButton.Opened, cut.Find($".{Css.Classes.SplitButton.Root}").ClassName);
+        Assert.DoesNotContain(Css.Classes.MenuButton.Open,
+            cut.Find($"button.{Css.Classes.SplitButton.Trigger}").ClassName);
     }
 }

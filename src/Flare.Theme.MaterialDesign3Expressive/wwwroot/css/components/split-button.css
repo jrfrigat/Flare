@@ -40,7 +40,7 @@
         border-start-start-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
         border-end-start-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
     }
-    .flare-split-btn:not(.flare-split-btn--open) .flare-split-btn__trigger.flare-btn {
+    .flare-split-btn .flare-split-btn__trigger.flare-btn:not(.flare-menu-button--open) {
         border-start-end-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
         border-end-end-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
     }
@@ -53,7 +53,7 @@
        This only reads as a circle while the trigger is square, which is what the stylesheet's
        aspect-ratio guarantees; a trigger wider than it is tall renders a stadium no matter what
        radius is asked for here. */
-    .flare-split-btn--open .flare-split-btn__trigger.flare-btn {
+    .flare-split-btn .flare-split-btn__trigger.flare-menu-button--open.flare-btn {
         border-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
     }
 
@@ -72,7 +72,7 @@
 
     /* Trigger: the inner (inline-start) corners grow to the full capsule (except the open state -
        already a full circle). */
-    .flare-split-btn:not(.flare-split-btn--open) .flare-split-btn__trigger.flare-btn:hover {
+    .flare-split-btn .flare-split-btn__trigger.flare-btn:not(.flare-menu-button--open):hover {
         border-start-start-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
         border-end-start-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
     }

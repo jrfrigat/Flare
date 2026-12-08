@@ -2,7 +2,7 @@
 @inherits FlareLocalizedComponentBase
 @implements IFlareButton
 
-<div class="@BuildCssClass(_sizeClass, _openedClass, _fullClass)" style="@Style" @attributes="_wrapperAttributes">
+<div class="@BuildCssClass(_sizeClass, _fullClass)" style="@Style" @attributes="_wrapperAttributes">
     <FlareButton @ref="_main" Class="@Css.Classes.SplitButton.Main"
                  Variant="Variant" Color="Color" Size="Size"
                  Disabled="Disabled" Loading="Loading"
@@ -11,20 +11,17 @@
                  OnClick="OnClick">
         @ChildContent
     </FlareButton>
-    <FlareMenu @ref="_menu" Anchor="Placement" AriaLabel="@_menuAriaLabel" Class="@Css.Classes.SplitButton.Menu" OnToggle="ToggleMenuState">
-        <Activator>
-            @* The caret is the button a screen reader reaches, so the menu's ARIA rides on it. *@
-            <FlareButton Class="@Css.Classes.SplitButton.Trigger"
-                         Variant="Variant" Color="Color" Size="Size"
-                         Disabled="Disabled" AriaLabel="@_menuAriaLabel"
-                         @attributes="context.Attributes">
-                <FlareIconView Value="FlareIcons.ExpandMore" Class="@Css.Classes.SplitButton.Caret" />
-            </FlareButton>
-        </Activator>
-        <ChildContent>
-            @MenuItems
-        </ChildContent>
-    </FlareMenu>
+    @* The trigger is the menu's own button: it carries the popup ARIA, turns the caret while the menu
+       is open, and owns no separate open state here. *@
+    <FlareMenuButton @ref="_menu"
+                     Class="@Css.Classes.SplitButton.Menu"
+                     Anchor="Placement"
+                     AriaLabel="@_menuAriaLabel"
+                     Variant="Variant" Color="Color" Size="Size" Disabled="Disabled"
+                     ButtonClass="@Css.Classes.SplitButton.Trigger"
+                     CaretClass="@Css.Classes.SplitButton.Caret">
+        <MenuItems>@MenuItems</MenuItems>
+    </FlareMenuButton>
 </div>
 
 @code {
@@ -69,9 +66,8 @@
 
     protected override string ComponentCssClass => Css.Classes.SplitButton.Root;
 
-    private bool _menuOpen;
     private FlareButton? _main;
-    private FlareMenu? _menu;
+    private FlareMenuButton? _menu;
 
     /// <summary>Sets keyboard focus to the primary action button.</summary>
     public ValueTask FocusAsync() => _main?.FocusAsync() ?? ValueTask.CompletedTask;
@@ -109,11 +105,6 @@
         }
     }
 
-    private void ToggleMenuState(bool opened)
-    {
-        _menuOpen = opened;
-    }
-    
     // Size mapping for the split-button CSS isolation
     private string _sizeClass => Size switch
     {
@@ -124,6 +115,4 @@
         FlareSize.Xl => Css.Classes.SplitButton.SizeXl,
         _ => Css.Classes.SplitButton.SizeMd,
     };
-
-    private string _openedClass => _menuOpen ? Css.Classes.SplitButton.Opened : string.Empty;
 }
