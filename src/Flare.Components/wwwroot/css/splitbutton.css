@@ -71,9 +71,10 @@
    ========================================================================== */
 
 /* The trigger is a FlareMenuButton, so FlareButton treats it as an icon-only button and gives it the
-   icon-only side ramp. Half of a split control must sit on the labelled height instead: MD2's icon-only
-   md is 48dp against a 36dp labelled button, and a taller trigger would break the pair. The same
-   --_flare-btn-height is what MD3 Expressive reads for the trigger's circle radius. */
+   icon-only side ramp. Half of a split control must sit on the labelled height instead: a theme may
+   size a lone icon differently (one draws a 48dp icon-only square against a 36dp labelled md), and a
+   taller trigger would break the pair. The same --_flare-btn-height drives the trigger's open-state
+   circle radius in the themes that morph it. */
 .flare-split-btn--xs .flare-split-btn__trigger.flare-btn { --_flare-btn-height: var(--flare-btn-height-xs); }
 .flare-split-btn--sm .flare-split-btn__trigger.flare-btn { --_flare-btn-height: var(--flare-btn-height-sm); }
 .flare-split-btn--md .flare-split-btn__trigger.flare-btn { --_flare-btn-height: var(--flare-btn-height-md); }
