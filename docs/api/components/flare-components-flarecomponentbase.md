@@ -135,6 +135,7 @@ This component exposes no documented public methods.
 - `FlareMediaQuery`
 - `FlareMenu`
 - `FlareMenuBar`
+- `FlareMenuButton`
 - `FlareMenuGroup`
 - `FlareMenuItem`
 - `FlareMenuSeparator`

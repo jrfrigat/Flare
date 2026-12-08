@@ -404,6 +404,10 @@ public class MaterialDesign3Tokens
         TriggerRadiusXl = new() { TopLeft = "0.75rem", BottomLeft = "0.75rem", TopRight = "var(--flare-btn-radius-xl-top-right)", BottomRight = "var(--flare-btn-radius-xl-bottom-right)" },
     };
 
+    // The chevron keeps the default ramp: the button icon size of the same step, which is exactly what
+    // this theme's split caret uses.
+    internal static readonly MenuButtonTokens MenuButton = new();
+
     // MD3: round rest shape, morphs into a squircle on selection (values = record defaults).
     // Only the segmented container's own chrome: the buttons inside it are buttons and read the button
     // family for everything else.
@@ -1321,6 +1325,7 @@ public class MaterialDesign3Tokens
         Button = Button,
         ButtonGroup = ButtonGroup,
         SplitButton = SplitButton,
+        MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
         Menu = Menu,

@@ -335,6 +335,16 @@ internal class AeroTokens
         TriggerRadiusXl = new() { TopLeft = "0px", BottomLeft = "0px", TopRight = "var(--flare-btn-radius-xl-top-right)", BottomRight = "var(--flare-btn-radius-xl-bottom-right)" },
     };
 
+    internal static readonly MenuButtonTokens MenuButton = new()
+    {
+        // Aero draws the same small chevron on a menu button as on its split trigger.
+        CaretSizeXs = "0.75rem",
+        CaretSizeSm = "0.75rem",
+        CaretSizeMd = "0.75rem",
+        CaretSizeLg = "0.75rem",
+        CaretSizeXl = "0.75rem",
+    };
+
     internal static readonly ToggleButtonTokens ToggleButton = MaterialDesign3Tokens.Design.ToggleButton;
 
     internal static readonly FabTokens Fab = MaterialDesign3Tokens.Design.Fab with
@@ -529,6 +539,7 @@ internal class AeroTokens
         Button = Button,
         ButtonGroup = MaterialDesign3Tokens.Design.ButtonGroup,
         SplitButton = SplitButton,
+        MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
         Menu = Menu,

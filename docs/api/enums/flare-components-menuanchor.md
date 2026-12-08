@@ -22,4 +22,5 @@ Logical edge of the activator that the FlareMenu dropdown panel aligns to, and t
 ## Used by components
 
 - `FlareMenu`
+- `FlareMenuButton`
 - `FlareSplitButton`

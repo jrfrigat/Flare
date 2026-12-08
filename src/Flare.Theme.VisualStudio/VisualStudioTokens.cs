@@ -336,6 +336,16 @@ internal class VisualStudioTokens
         TriggerRadiusXl = new() { TopLeft = "0px", BottomLeft = "0px", TopRight = "var(--flare-btn-radius-xl-top-right)", BottomRight = "var(--flare-btn-radius-xl-bottom-right)" },
     };
 
+    internal static readonly MenuButtonTokens MenuButton = new()
+    {
+        // The command-bar chevron is a small 12px glyph, the same one the split trigger draws.
+        CaretSizeXs = "0.75rem",
+        CaretSizeSm = "0.75rem",
+        CaretSizeMd = "0.75rem",
+        CaretSizeLg = "0.75rem",
+        CaretSizeXl = "0.75rem",
+    };
+
     internal static readonly ToggleButtonTokens ToggleButton = FluentUI2Tokens.Design.ToggleButton;
 
     // VS 2026 scrollbars: a 2px square #9D9D9D thumb on the panel surface. The bar keeps a 12px grab
@@ -712,6 +722,7 @@ internal class VisualStudioTokens
         Button = Button,
         ButtonGroup = FluentUI2Tokens.Design.ButtonGroup,
         SplitButton = SplitButton,
+        MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
         Menu = Menu,

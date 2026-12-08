@@ -25,5 +25,6 @@ Visual style of a FlareButton.
 - `FlareColorPicker`
 - `FlareFileUploadButton`
 - `FlareIconButton`
+- `FlareMenuButton`
 - `FlareSplitButton`
 - `FlareToggleButton`

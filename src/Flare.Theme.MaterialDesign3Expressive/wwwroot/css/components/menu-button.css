@@ -1,0 +1,8 @@
+/* MD3 Expressive: the menu chevron turns over on the spatial spring, the same motion the split
+   trigger's caret uses. Wrapped in @scope so it does not leak into a nested scope of another theme. */
+@scope (.flare-theme-md3-expressive) to (.flare-root:not(.flare-theme-md3-expressive)) {
+
+    .flare-menu-button__caret {
+        transition: transform var(--flare-motion-duration-spring) var(--flare-motion-easing-spring);
+    }
+}

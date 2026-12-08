@@ -212,6 +212,16 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
             CaretSizeLg = "2.375rem",  // 38dp
             CaretSizeXl = "3.125rem",  // 50dp
         },
+        // The menu button's chevron follows the same expressive ramp as the split trigger's caret:
+        // the two are the same glyph and must not differ between a split button and a menu button.
+        MenuButton = MaterialDesign3Tokens.Design.MenuButton with
+        {
+            CaretSizeXs = "1.375rem",  // 22dp
+            CaretSizeSm = "1.375rem",  // 22dp
+            CaretSizeMd = "1.625rem",  // 26dp
+            CaretSizeLg = "2.375rem",  // 38dp
+            CaretSizeXl = "3.125rem",  // 50dp
+        },
         // Expressive's flexible navigation bar (md.comp.nav-bar) is shorter than the baseline one and its
         // vertical item's indicator narrower: 64dp and 56dp against 80dp and 64dp.
         BottomNav = MaterialDesign3Tokens.Design.BottomNav with

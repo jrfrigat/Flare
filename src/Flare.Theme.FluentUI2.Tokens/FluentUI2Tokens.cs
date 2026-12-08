@@ -402,6 +402,16 @@ public class FluentUI2Tokens
         TriggerRadiusXl = new() { TopLeft = "0px", BottomLeft = "0px", TopRight = "var(--flare-btn-radius-xl-top-right)", BottomRight = "var(--flare-btn-radius-xl-bottom-right)" },
     };
 
+    internal static readonly MenuButtonTokens MenuButton = new()
+    {
+        // Fluent's menu chevron is a small 12dp glyph at every size, the same one its split trigger draws.
+        CaretSizeXs = "0.75rem",
+        CaretSizeSm = "0.75rem",
+        CaretSizeMd = "0.75rem",
+        CaretSizeLg = "0.75rem",
+        CaretSizeXl = "0.75rem",
+    };
+
     // Toggle: currently = MD3 defaults (Fluent-specific sizes/shape - an open decision in the spec).
     // Fluent's segmented control: a subtle rounded rectangle around segments that are ordinary buttons.
     internal static readonly ToggleButtonTokens ToggleButton = new()
@@ -1496,6 +1506,7 @@ public class FluentUI2Tokens
         Button = Button,
         ButtonGroup = ButtonGroup,
         SplitButton = SplitButton,
+        MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
         Menu = Menu,

@@ -1,0 +1,174 @@
+@namespace Flare.Components
+@inherits FlareLocalizedComponentBase
+@implements IFlareButtonAppearance
+
+@* A button that opens a menu. The caret, the popup ARIA and the open-state class belong here, so a
+   caller does not repeat them around every FlareMenu. The menu keeps the open state: the button reads
+   it from the activator context and mirrors nothing. *@
+<FlareMenu @ref="_menu"
+           Class="@BuildCssClass()"
+           Anchor="Anchor"
+           AriaLabel="@_effectiveAriaLabel"
+           Dense="Dense"
+           MaxHeight="MaxHeight"
+           FreeContent="FreeContent"
+           OnToggle="OnToggle"
+           style="@Style"
+           @attributes="_rootAttributes">
+    <Activator Context="activator">
+        <FlareButton @ref="_button"
+                     Class="@_buttonClass(activator.Open)"
+                     Variant="Variant"
+                     Color="Color"
+                     OnColor="@OnColor"
+                     Size="Size"
+                     Disabled="Disabled"
+                     Loading="Loading"
+                     AriaLabel="@_effectiveAriaLabel"
+                     aria-labelledby="@_labelledBy"
+                     LeadingIcon="@_leadingIcon"
+                     ChildContent="@_labelContent"
+                     TrailingIcon="@_trailingIcon"
+                     @attributes="activator.Attributes" />
+    </Activator>
+    <ChildContent>@MenuItems</ChildContent>
+</FlareMenu>
+
+@code {
+    /// <summary>The button label. Menu entries belong in <see cref="MenuItems"/>; use
+    /// <see cref="ButtonContent"/> when the label needs more than text.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Icon rendered before the label, in the button's leading-icon slot.</summary>
+    [Parameter] public RenderFragment? LeadingIcon { get; set; }
+
+    /// <summary>Advanced: replaces the leading icon, the label and the chevron with arbitrary button
+    /// content. The component still opens the menu and applies the popup ARIA and the open class.</summary>
+    [Parameter] public RenderFragment? ButtonContent { get; set; }
+
+    /// <summary><see cref="FlareMenuItem"/> entries shown in the dropdown. The same slot name
+    /// <see cref="FlareSplitButton"/> uses.</summary>
+    [Parameter] public RenderFragment? MenuItems { get; set; }
+
+    /// <summary>Visual style variant of the button.</summary>
+    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
+
+    /// <summary>Size of the button. The chevron follows the same size step.</summary>
+    [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
+
+    /// <summary>Semantic color of the button. A custom color also needs <see cref="OnColor"/> for a
+    /// readable filled label.</summary>
+    [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
+
+    /// <summary>Foreground color for the filled variant when <see cref="Color"/> is a custom color.</summary>
+    [Parameter] public string? OnColor { get; set; }
+
+    /// <summary>Disables the button; a disabled button does not open the menu.</summary>
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>Shows a spinner and blocks activation while the menu trigger is busy.</summary>
+    [Parameter] public bool Loading { get; set; }
+
+    /// <summary>Accessible name of the button, forwarded as <c>aria-label</c>. It also names the menu
+    /// panel. An unmatched <c>aria-label</c> or <c>aria-labelledby</c> is forwarded to the button in the
+    /// same way; this parameter wins. A button with nothing but the chevron falls back to the localized
+    /// "More actions"; any other content needs a name from the caller.</summary>
+    [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>Logical activator edge the panel aligns to; see <see cref="FlareMenu.Anchor"/>.</summary>
+    [Parameter] public MenuAnchor Anchor { get; set; } = MenuAnchor.BottomStart;
+
+    /// <summary>Reduces item height and padding for a denser menu.</summary>
+    [Parameter] public bool Dense { get; set; }
+
+    /// <summary>Optional CSS max-height for the panel; a longer list scrolls instead of overflowing.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
+
+    /// <summary>Declares that the panel holds ordinary focusable content rather than menu items; see
+    /// <see cref="FlareMenu.FreeContent"/>.</summary>
+    [Parameter] public bool FreeContent { get; set; }
+
+    /// <summary>Raised whenever the menu opens or closes, so a host can observe the state without
+    /// mirroring it into a field of its own.</summary>
+    [Parameter] public EventCallback<bool> OnToggle { get; set; }
+
+    /// <summary>Extra CSS classes for the inner button, appended after the component's own class and
+    /// the open-state class. Use it when the button is a part of a larger control,
+    /// as <see cref="FlareSplitButton"/> does.</summary>
+    [Parameter] public string? ButtonClass { get; set; }
+
+    /// <summary>Extra CSS classes for the chevron, appended after <c>flare-menu-button__caret</c>.</summary>
+    [Parameter] public string? CaretClass { get; set; }
+
+    protected override string ComponentCssClass => Css.Classes.MenuButton.Root;
+
+    private FlareMenu? _menu;
+    private FlareButton? _button;
+
+    /// <summary>Opens the menu programmatically; no-op when it is already open.</summary>
+    public Task OpenAsync() => _menu?.OpenAsync() ?? Task.CompletedTask;
+
+    /// <summary>Closes the menu programmatically and returns the focus to the button.</summary>
+    public Task CloseAsync() => _menu?.CloseAsync() ?? Task.CompletedTask;
+
+    /// <summary>Sets keyboard focus to the button.</summary>
+    public ValueTask FocusAsync() => _button?.FocusAsync() ?? ValueTask.CompletedTask;
+
+    // An unmatched aria-label names the button, not the roleless wrapper; the explicit parameter wins.
+    private string? _unmatchedAttribute(string name) =>
+        AdditionalAttributes?.TryGetValue(name, out var value) == true ? value?.ToString() : null;
+
+    private string? _labelledBy => _unmatchedAttribute("aria-labelledby");
+
+    private string? _effectiveAriaLabel
+    {
+        get
+        {
+            if (AriaLabel is not null) return AriaLabel;
+            if (_unmatchedAttribute("aria-label") is { } unmatched) return unmatched;
+            return ChildContent is null && ButtonContent is null && LeadingIcon is null && _labelledBy is null
+                ? CoreText["Aria_MoreActions"].Value
+                : null;
+        }
+    }
+
+    // The attributes belong to the root, but the two ARIA name keys are the button's. Copying only when
+    // they are present keeps the common path allocation-free.
+    private IReadOnlyDictionary<string, object>? _rootAttributes
+    {
+        get
+        {
+            if (AdditionalAttributes is null) return null;
+            if (!AdditionalAttributes.ContainsKey("aria-label") &&
+                !AdditionalAttributes.ContainsKey("aria-labelledby"))
+                return AdditionalAttributes;
+
+            var copy = new Dictionary<string, object>(AdditionalAttributes);
+            copy.Remove("aria-label");
+            copy.Remove("aria-labelledby");
+            return copy;
+        }
+    }
+
+    private string _buttonClass(bool open) =>
+        open
+            ? Combine(Css.Classes.MenuButton.Button, Css.Classes.MenuButton.Open, ButtonClass)
+            : Combine(Css.Classes.MenuButton.Button, ButtonClass);
+
+    private static string Combine(string own, string? extra) =>
+        string.IsNullOrEmpty(extra) ? own : string.Concat(own, " ", extra);
+
+    private static string Combine(string own, string state, string? extra) =>
+        string.IsNullOrEmpty(extra) ? string.Concat(own, " ", state) : string.Concat(own, " ", state, " ", extra);
+
+    private string _caretClass => Combine(Css.Classes.MenuButton.Caret, CaretClass);
+
+    // FlareButton's named slots cannot be written inside @if - Razor matches only top-level child
+    // content tags - so the fragments travel as parameters instead. ButtonContent is the whole inner
+    // content: it takes the label slot and suppresses both icons, the chevron included.
+    private RenderFragment? _leadingIcon => ButtonContent is null ? LeadingIcon : null;
+    private RenderFragment? _labelContent => ButtonContent ?? ChildContent;
+    private RenderFragment? _trailingIcon => ButtonContent is null ? _caret : null;
+
+    private RenderFragment _caret => @<FlareIconView Value="FlareIcons.ExpandMore" Class="@_caretClass" />;
+}

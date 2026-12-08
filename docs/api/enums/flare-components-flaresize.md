@@ -40,6 +40,7 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareFileUploadButton`
 - `FlareIconButton`
 - `FlareMaskedField`
+- `FlareMenuButton`
 - `FlareMeter`
 - `FlareMonthPicker`
 - `FlareMultiDatePicker`

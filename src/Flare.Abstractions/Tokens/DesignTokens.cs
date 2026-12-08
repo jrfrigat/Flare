@@ -50,6 +50,8 @@ public sealed record DesignTokens
     public required ButtonGroupTokens ButtonGroup { get; init; }
     /// <summary>Split button token.</summary>
     public required SplitButtonTokens SplitButton { get; init; }
+    /// <summary>Menu button token.</summary>
+    public required MenuButtonTokens MenuButton { get; init; }
     /// <summary>Toggle button token.</summary>
     public required ToggleButtonTokens ToggleButton { get; init; }
     /// <summary>Fab token.</summary>

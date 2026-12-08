@@ -335,6 +335,16 @@ internal class LiquidGlassTokens
         TriggerRadiusXl = new() { TopLeft = "0px", BottomLeft = "0px", TopRight = "var(--flare-btn-radius-xl-top-right)", BottomRight = "var(--flare-btn-radius-xl-bottom-right)" },
     };
 
+    internal static readonly MenuButtonTokens MenuButton = new()
+    {
+        // The glass chevron matches the split trigger: a touch smaller than a button icon.
+        CaretSizeXs = "0.875rem",
+        CaretSizeSm = "0.875rem",
+        CaretSizeMd = "1rem",
+        CaretSizeLg = "1rem",
+        CaretSizeXl = "1rem",
+    };
+
     internal static readonly ToggleButtonTokens ToggleButton = MaterialDesign3Tokens.Design.ToggleButton;
 
     // FAB - fully round / pill.
@@ -565,6 +575,7 @@ internal class LiquidGlassTokens
         Button = Button,
         ButtonGroup = MaterialDesign3Tokens.Design.ButtonGroup,
         SplitButton = SplitButton,
+        MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
         Menu = Menu,

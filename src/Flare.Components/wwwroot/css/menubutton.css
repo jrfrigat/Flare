@@ -1,0 +1,35 @@
+/* Global bundle (not scoped): plain descendant selectors. FlareMenuButton renders:
+     .flare-menu.flare-menu-button
+       .flare-menu__activator > .flare-btn.flare-menu-button__button (with --open while open)
+       .flare-menu__panel
+
+   Everything except the chevron is button.css; this sheet sizes the chevron and turns it. */
+
+/* The chevron ramp follows the button's size step. The value is parked on the button, so the trailing
+   icon wrapper below reads it without a second set of selectors per size. */
+.flare-menu-button__button.flare-btn--xs { --_menu-button-caret-size: var(--flare-menu-button-caret-size-xs); }
+.flare-menu-button__button.flare-btn--sm { --_menu-button-caret-size: var(--flare-menu-button-caret-size-sm); }
+.flare-menu-button__button.flare-btn--md { --_menu-button-caret-size: var(--flare-menu-button-caret-size-md); }
+.flare-menu-button__button.flare-btn--lg { --_menu-button-caret-size: var(--flare-menu-button-caret-size-lg); }
+.flare-menu-button__button.flare-btn--xl { --_menu-button-caret-size: var(--flare-menu-button-caret-size-xl); }
+
+/* The trailing icon box and its glyph both take the chevron size. It travels as --_flare-icon-size
+   because .flare-icon sets font-size on itself, so a font-size written on the wrapper never reaches
+   the glyph; the wrapper's own width/height read the same variable. */
+.flare-menu-button__button .flare-btn__icon--trailing {
+    --_flare-icon-size: var(--_menu-button-caret-size, var(--flare-menu-button-caret-size-md));
+}
+
+.flare-menu-button__caret {
+    transition: transform var(--flare-motion-duration-small-move) var(--flare-motion-easing-standard);
+}
+
+/* Open: the chevron turns over. The class sits on the button, which is the element the menu's
+   activator context reaches. */
+.flare-menu-button--open .flare-menu-button__caret {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flare-menu-button__caret { transition: none; }
+}

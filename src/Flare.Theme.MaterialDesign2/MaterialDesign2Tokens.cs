@@ -399,6 +399,10 @@ internal static class MaterialDesign2Tokens
         TriggerRadiusXl = new() { TopLeft = "0.75rem", BottomLeft = "0.75rem", TopRight = "var(--flare-btn-radius-xl-top-right)", BottomRight = "var(--flare-btn-radius-xl-bottom-right)" },
     };
 
+    // The chevron keeps the default ramp: the button icon size of the same step, which is exactly what
+    // this theme's split caret uses.
+    internal static readonly MenuButtonTokens MenuButton = new();
+
     // Material 2 has no shape morph: the toggle keeps its corners and the values are the record defaults.
     // Only the segmented container's own chrome: the buttons inside it are buttons and read the button
     // family for everything else.
@@ -1353,6 +1357,7 @@ internal static class MaterialDesign2Tokens
         Button = Button,
         ButtonGroup = ButtonGroup,
         SplitButton = SplitButton,
+        MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
         Menu = Menu,

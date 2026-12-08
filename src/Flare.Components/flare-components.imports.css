@@ -26,6 +26,7 @@
 @import 'menu.css';
 @import 'menugroup.css';
 @import 'menuitem.css';
+@import 'menubutton.css';
 /* Content */
 @import 'tab.css';
 @import 'tabs.css';

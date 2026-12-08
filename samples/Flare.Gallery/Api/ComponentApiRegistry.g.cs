@@ -1983,6 +1983,7 @@ public static class ComponentApiRegistry
                 @"FlareMediaQuery",
                 @"FlareMenu",
                 @"FlareMenuBar",
+                @"FlareMenuButton",
                 @"FlareMenuGroup",
                 @"FlareMenuItem",
                 @"FlareMenuSeparator",
@@ -4708,6 +4709,55 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
+                @"FlareComponentBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
+        c[@"FlareMenuButton"] = new ApiComponentInfo(
+            @"FlareMenuButton",
+            @"Flare.Components.FlareMenuButton",
+            @"Flare.Components",
+            null,
+            null,
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"Anchor", @"MenuAnchor", @"MenuAnchor.BottomLeft", @"Logical activator edge the panel aligns to; see Anchor.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"AriaLabel", @"string?", null, @"Accessible name of the button, forwarded as aria-label. It also names the menu panel. An unmatched aria-label or aria-labelledby is forwarded to the button in the same way; this parameter wins. A button with nothing but the chevron falls back to the localized ""More actions""; any other content needs a name from the caller.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"ButtonClass", @"string?", null, @"Extra CSS classes for the inner button, appended after the component's own class and the open-state class. Use it when the button is a part of a larger control, as FlareSplitButton does.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"ButtonContent", @"RenderFragment?", null, @"Advanced: replaces the leading icon, the label and the chevron with arbitrary button content. The component still opens the menu and applies the popup ARIA and the open class.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"CaretClass", @"string?", null, @"Extra CSS classes for the chevron, appended after flare-menu-button__caret.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"The button label. Menu entries belong in MenuItems; use ButtonContent when the label needs more than text.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"Color", @"FlareColor", null, @"Semantic color of the button. A custom color also needs OnColor for a readable filled label.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"Dense", @"bool", @"false", @"Reduces item height and padding for a denser menu.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"Disabled", @"bool", @"false", @"Disables the button; a disabled button does not open the menu.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"FreeContent", @"bool", @"false", @"Declares that the panel holds ordinary focusable content rather than menu items; see FreeContent.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"LeadingIcon", @"RenderFragment?", null, @"Icon rendered before the label, in the button's leading-icon slot.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"Loading", @"bool", @"false", @"Shows a spinner and blocks activation while the menu trigger is busy.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Optional CSS max-height for the panel; a longer list scrolls instead of overflowing.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"MenuItems", @"RenderFragment?", null, @"FlareMenuItem entries shown in the dropdown. The same slot name FlareSplitButton uses.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"OnColor", @"string?", null, @"Foreground color for the filled variant when Color is a custom color.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"OnToggle", @"EventCallback<bool>", null, @"Raised whenever the menu opens or closes, so a host can observe the state without mirroring it into a field of its own.", null, false, true, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"Size", @"FlareSize", @"FlareSize.Md", @"Size of the button. The chevron follows the same size step.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"Variant", @"ButtonVariant", @"ButtonVariant.Default", @"Visual style variant of the button.", null, false, false, false, @"FlareMenuButton"),
+                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+            },
+            new ApiMethodInfo[]
+            {
+                new ApiMethodInfo(@"CloseAsync", @"CloseAsync()", @"Task", null, @"Closes the menu programmatically and returns the focus to the button.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"FocusAsync", @"FocusAsync()", @"ValueTask", null, @"Sets keyboard focus to the button.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"OpenAsync", @"OpenAsync()", @"Task", null, @"Opens the menu programmatically; no-op when it is already open.",
+                    System.Array.Empty<ApiMethodParameter>()),
+            },
+            new string[]
+            {
+                @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
                 @"object",
@@ -9317,6 +9367,7 @@ public static class ComponentApiRegistry
                 @"FlareColorPicker",
                 @"FlareFileUploadButton",
                 @"FlareIconButton",
+                @"FlareMenuButton",
                 @"FlareSplitButton",
                 @"FlareToggleButton",
             });
@@ -10369,6 +10420,7 @@ public static class ComponentApiRegistry
                 @"FlareFileUploadButton",
                 @"FlareIconButton",
                 @"FlareMaskedField",
+                @"FlareMenuButton",
                 @"FlareMeter",
                 @"FlareMonthPicker",
                 @"FlareMultiDatePicker",
@@ -10842,6 +10894,7 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareMenu",
+                @"FlareMenuButton",
                 @"FlareSplitButton",
             });
 
