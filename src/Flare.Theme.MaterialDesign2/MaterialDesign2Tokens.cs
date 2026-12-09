@@ -407,11 +407,16 @@ internal static class MaterialDesign2Tokens
     // this theme's split caret uses.
     internal static readonly MenuButtonTokens MenuButton = new();
 
-    // Material 2 has no shape morph: the toggle keeps its corners and the values are the record defaults.
-    // Only the segmented container's own chrome: the buttons inside it are buttons and read the button
-    // family for everything else.
+    // Material 2's toggle is the MaterialButtonToggleGroup: a run of outlined buttons with 4dp corners,
+    // square inner seams (MDC's innerCornerSize default is 0) and a 1dp on-surface-12% frame that each
+    // checked segment repaints primary - the checked paint itself lives in md2-base.css, because the
+    // core group reads the shared selected pair rather than a variant's toggle table.
     internal static readonly ToggleButtonTokens ToggleButton = new()
     {
+        GroupRadius = "var(--flare-shape-extra-small)",
+        GroupRadiusVertical = "var(--flare-shape-extra-small)",
+        GroupBorder = "var(--flare-border-width) var(--flare-border-style) var(--flare-color-outline-variant)",
+        GroupDivider = "var(--flare-color-outline-variant)",
     };
 
     // MD2 FABs are circular and use the accent (secondary) fill. Elevation: resting 6dp, hovered

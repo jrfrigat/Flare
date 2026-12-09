@@ -101,6 +101,22 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void Md2_ToggleGroupMatchesTheButtonToggleGroup()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        // MaterialButtonToggleGroup: 4dp outer corners, square inner seams (MDC's innerCornerSize is
+        // 0) and a 1dp on-surface-12% frame; the unchecked label is the group's neutral on-surface.
+        Assert.Equal($"var({Css.Tokens.Shape.ExtraSmall})", flat[Css.Tokens.ToggleButton.GroupRadius]);
+        Assert.Equal($"var({Css.Tokens.Shape.ExtraSmall})", flat[Css.Tokens.ToggleButton.GroupRadiusVertical]);
+        Assert.Equal($"var({Css.Tokens.Color.OutlineVariant})", flat[Css.Tokens.ToggleButton.GroupDivider]);
+        Assert.Equal(
+            $"var({Css.Tokens.Border.Width}) var({Css.Tokens.Border.Style}) var({Css.Tokens.Color.OutlineVariant})",
+            flat[Css.Tokens.ToggleButton.GroupBorder]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.ToggleButton.GroupLabel]);
+    }
+
+    [Fact]
     public void Md2_OutlinedTogglePaintsTheCheckedWash()
     {
         var flat = new MaterialDesign2Theme().Design.FlattenDesign();

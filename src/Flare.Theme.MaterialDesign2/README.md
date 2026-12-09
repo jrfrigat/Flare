@@ -71,6 +71,10 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   colour selectors do. That is the `Outlined` variant; the `Tonal` variant (Flare's default) and the
   other variants are Flare extensions. The 48dp redline belongs to the icon toggle
   (12 + 24 + 12), so a labelled toggle keeps the button's own height.
+- **The toggle group is the MaterialButtonToggleGroup.** Its segments share a 1px on-surface-12%
+  frame and dividers with 4px outer corners and square inner seams; the checked segment is the same
+  8% primary wash with a primary label and a primary share of the frame. The 48dp redline is the
+  icon toggle's, so a labelled segment keeps the button height too (Md = 36px).
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

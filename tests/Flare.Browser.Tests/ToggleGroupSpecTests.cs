@@ -149,5 +149,92 @@ public sealed class ToggleGroupSpecTests(BrowserFixture fixture) : IClassFixture
         Assert.InRange(double.Parse(values[6]), 39.4, 40.6); // the segmented button's 40dp at Md
     }
 
+    /// <summary>The MaterialButtonToggleGroup: 4dp outer corners with square inner seams, a 1dp
+    /// on-surface-12% frame and dividers, and a checked segment painted like the outlined toggle -
+    /// an 8% primary wash, a primary label and a primary share of the frame.</summary>
+    [Fact]
+    public async Task Md2ToggleGroupPaintsTheCheckedSegmentAsTheOutlinedToggle()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync(
+            "localStorage.setItem('flare-theme', 'md2'); localStorage.setItem('flare-palette', 'md2-purple');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/toggle-group-spec");
+        await page.WaitForSelectorAsync(
+            $".{Css.Classes.Theme.ForTheme("md2")}.{Css.Classes.Theme.ForPalette("md2-purple")} #tg-group .{Css.Classes.Button.Selected}");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        // Wait until the checked wash, its label and its frame share have settled.
+        await page.WaitForFunctionAsync("""
+            () => {
+              const segs = [...document.querySelectorAll('#tg-group > .flare-btn')];
+              const selected = segs[1];
+              const resolve = (name) => {
+                const p = document.createElement('span');
+                p.style.color = getComputedStyle(selected).getPropertyValue(name).trim();
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              const primary = resolve('--flare-color-primary');
+              const probe = document.createElement('span');
+              probe.style.color = 'color-mix(in srgb, ' + primary + ' 8%, transparent)';
+              document.body.appendChild(probe);
+              const wash = getComputedStyle(probe).color;
+              probe.remove();
+              const cs = getComputedStyle(selected);
+              return cs.backgroundColor === wash && cs.color === primary && cs.borderTopColor === primary;
+            }
+            """);
+
+        var values = await page.EvaluateAsync<string[]>("""
+            () => {
+              const resolve = (el, name) => {
+                const p = document.createElement('span');
+                p.style.color = getComputedStyle(el).getPropertyValue(name).trim();
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              const wash = (el) => {
+                const p = document.createElement('span');
+                p.style.color = 'color-mix(in srgb, '
+                  + getComputedStyle(el).getPropertyValue('--flare-color-primary').trim() + ' 8%, transparent)';
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              const group = document.querySelector('#tg-group');
+              const segs = [...group.querySelectorAll(':scope > .flare-btn')];
+              const first = getComputedStyle(segs[0]);
+              const last = getComputedStyle(segs[2]);
+              const selected = getComputedStyle(segs[1]);
+              return [
+                first.borderTopLeftRadius, first.borderTopRightRadius,
+                last.borderTopLeftRadius, last.borderTopRightRadius,
+                first.borderTopColor, resolve(segs[0], '--flare-color-outline-variant'),
+                first.borderRightColor,
+                selected.backgroundColor, wash(segs[1]),
+                selected.color, resolve(segs[1], '--flare-color-primary'),
+                selected.borderTopColor,
+                first.color, resolve(segs[0], '--flare-color-on-surface')
+              ];
+            }
+            """);
+
+        Assert.Equal("4px", values[0]);       // outer corner = the 4dp button shape
+        Assert.Equal("0px", values[1]);       // inner seam = MDC's innerCornerSize 0
+        Assert.Equal("0px", values[2]);
+        Assert.Equal("4px", values[3]);
+        Assert.Equal(values[5], values[4]);   // frame = on-surface 12%
+        Assert.Equal(values[5], values[6]);   // divider = on-surface 12%
+        Assert.Equal(values[8], values[7]);   // checked container = primary at 8%
+        Assert.Equal(values[10], values[9]);  // checked label = primary
+        Assert.Equal(values[10], values[11]); // checked frame share = primary
+        Assert.Equal(values[13], values[12]); // unchecked label = on-surface
+    }
+
     private static double ParsePx(string value) => double.Parse(value.Replace("px", ""));
 }

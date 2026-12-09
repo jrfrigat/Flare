@@ -45,6 +45,15 @@
         border-color: var(--fc-main, var(--flare-color-primary));
     }
 
+    /* The MaterialButtonToggleGroup's checked segment is that same checkable outlined button: an 8%
+       primary wash, a primary label and a primary share of the group's frame. The core group paints
+       the shared selected pair (a tonal container here), so the theme states the checked table. */
+    .flare-togglegroup > .flare-btn.flare-btn--selected {
+        background-color: var(--fc-container, var(--flare-btn-outlined-selected-bg));
+        color: var(--fc-on-container, var(--flare-btn-outlined-selected-color));
+        border-color: var(--fc-main, var(--flare-color-primary));
+    }
+
     /* MD2 tabs use UPPERCASE labels. */
     .flare-tabs__tab {
         text-transform: uppercase;
