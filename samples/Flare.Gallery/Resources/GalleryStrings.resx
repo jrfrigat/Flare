@@ -852,6 +852,9 @@
   <data name="ChipGroup_All" xml:space="preserve">
     <value>All</value>
   </data>
+  <data name="ChipGroup_AllRemoved" xml:space="preserve">
+    <value>All chips removed.</value>
+  </data>
   <data name="ChipGroup_Design" xml:space="preserve">
     <value>Design</value>
   </data>

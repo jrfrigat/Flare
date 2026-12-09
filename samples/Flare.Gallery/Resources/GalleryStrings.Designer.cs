@@ -2525,6 +2525,15 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на All chips removed..
+        /// </summary>
+        public static string ChipGroup_AllRemoved {
+            get {
+                return ResourceManager.GetString("ChipGroup_AllRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Archived.
         /// </summary>
         public static string ChipGroup_Archived {
