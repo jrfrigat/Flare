@@ -1,4 +1,5 @@
 using Flare.Abstractions;
+using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -42,5 +43,26 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Shape.None})", flat[Css.Tokens.Button.SquareRadius.Md]);
         Assert.StartsWith("calc(", flat[Css.Tokens.Button.IconOnlyNarrowSpace.Md]);
         Assert.StartsWith("calc(", flat[Css.Tokens.Button.IconOnlyWideSpace.Md]);
+    }
+
+    [Fact]
+    public void Fluent_MatchesTheOfficialButtonRamp()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // Official useButtonStyles: small 12/400, medium 14/600, large 16/600; icons 20/20/24; radius
+        // medium (4) at every size; min width 64/96/96; no optical icon tuck.
+        Assert.Equal("0.75rem", flat[Css.Tokens.Button.Label.Sm.Size]);
+        Assert.Equal("400", flat[Css.Tokens.Button.Label.Sm.Weight]);
+        Assert.Equal("1rem", flat[Css.Tokens.Button.Label.Lg.Size]);
+        Assert.Equal("600", flat[Css.Tokens.Button.Label.Lg.Weight]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Button.IconSize.Sm]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Button.IconSize.Lg]);
+        Assert.Equal("4rem", flat[Css.Tokens.Button.MinWidthBySize.Sm]);
+        Assert.Equal("6rem", flat[Css.Tokens.Button.MinWidthBySize.Md]);
+        Assert.Equal("6rem", flat[Css.Tokens.Button.MinWidthBySize.Lg]);
+        Assert.Equal("0", flat[Css.Tokens.Button.IconInset]);
+        Assert.Equal("0", flat[Css.Tokens.Button.TextIconInset]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.Radius.LgTopLeft]);
     }
 }

@@ -18,29 +18,11 @@
     */
 
     /*
-       2. ADAPTIVE PADDING FOR THE SUBTLE BUTTON VARIANT (--text) [specs]
-       The specification requires Subtle buttons to have shorter inline padding.
+       2. SUBTLE PADDING - no override.
+       The official useButtonStyles keeps a subtle button's dimension, typography and padding identical
+       to the contained one; only the paint changes. The shorter inline padding this file used to set
+       was not in the source and is now the normal size ladder from ButtonTokens.TextPaddingInline.
     */
-    .flare-btn--text.flare-btn--xs {
-        --_flare-btn-padding-inline: 0.25rem;
-    }
-    /* 4px */
-    .flare-btn--text.flare-btn--sm {
-        --_flare-btn-padding-inline: 0.375rem;
-    }
-    /* 6px */
-    .flare-btn--text.flare-btn--md {
-        --_flare-btn-padding-inline: 0.5rem;
-    }
-    /* 8px */
-    .flare-btn--text.flare-btn--lg {
-        --_flare-btn-padding-inline: 0.625rem;
-    }
-    /* 10px */
-    .flare-btn--text.flare-btn--xl {
-        --_flare-btn-padding-inline: 0.75rem;
-    }
-    /* 12px */
 
     /*
        3. WINDOWS 11 PRESS KINEMATICS (MODULE PRESSED EFFECT) [specs]

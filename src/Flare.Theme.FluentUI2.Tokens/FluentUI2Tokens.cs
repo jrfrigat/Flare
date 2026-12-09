@@ -230,6 +230,13 @@ public class FluentUI2Tokens
         TextPaddingInlineMd = "0.75rem",
         TextPaddingInlineLg = "1rem",
         TextPaddingInlineXl = "1.25rem",
+        // Redline minimum widths: the official useButtonStyles sets 64px at small and 96px at medium
+        // and large. Xs and Xl are Flare extensions and take the nearest spec value.
+        MinWidthXs = "4rem",   // 64px
+        MinWidthSm = "4rem",   // 64px
+        MinWidthMd = "6rem",   // 96px
+        MinWidthLg = "6rem",   // 96px
+        MinWidthXl = "6rem",   // 96px (extension)
         // Compact gaps (Gap) between text and the Microsoft icon
         GapXs = "0.125rem",        // 2px
         GapSm = "0.25rem",         // 4px
@@ -257,7 +264,8 @@ public class FluentUI2Tokens
         RadiusXs = CornerRadiusTokens.All("var(--flare-shape-extra-small)"), // 2px
         RadiusSm = CornerRadiusTokens.All("var(--flare-shape-small)"),       // 4px
         RadiusMd = CornerRadiusTokens.All("var(--flare-shape-small)"),       // 4px
-        RadiusLg = CornerRadiusTokens.All("var(--flare-shape-medium)"),      // 6px
+        // The official button root keeps borderRadiusMedium at every size; the 6px step was not the spec.
+        RadiusLg = CornerRadiusTokens.All("var(--flare-shape-small)"),       // 4px
         RadiusXl = CornerRadiusTokens.All("var(--flare-shape-large)"),       // 8px
 
         // Selection is a repaint here, not a reshape: Windows keeps its corners where they are and says
@@ -306,12 +314,13 @@ public class FluentUI2Tokens
         // Explicit Text without a Color is the Subtle appearance: a neutral label, not the brand.
         TextContent = "var(--flare-color-on-surface-variant)",
 
-        // Compact Fluent icons (no MD3 gigantism at L/XL)
-        IconSizeXs = "1rem",     // 16px
-        IconSizeSm = "1rem",     // 16px
+        // Compact Fluent icons (no MD3 gigantism at L/XL). The official sizes are 20px at small and
+        // medium and 24px at large; small used to draw 16.
+        IconSizeXs = "1rem",     // 16px (extension)
+        IconSizeSm = "1.25rem",  // 20px
         IconSizeMd = "1.25rem",  // 20px
-        IconSizeLg = "1.25rem",  // 20px
-        IconSizeXl = "1.5rem",   // 24px
+        IconSizeLg = "1.5rem",   // 24px
+        IconSizeXl = "1.5rem",   // 24px (extension)
         // A lone glyph takes the labelled size, and the icon side is tucked by one small step.
         IconOnlyIconSizeXs = "var(--flare-btn-icon-size-xs)",
         IconOnlyIconSizeSm = "var(--flare-btn-icon-size-sm)",
@@ -330,16 +339,18 @@ public class FluentUI2Tokens
         IconOnlyRadiusLg = "var(--flare-btn-radius-lg-top-left)",
         IconOnlyRadiusXl = "var(--flare-btn-radius-xl-top-left)",
 
-        IconInset = "var(--flare-spacing-2)",
-        TextIconInset = "var(--flare-spacing-2)",
+        // The official styles keep the icon-side padding equal to the label side and only change the
+        // vertical padding when an icon is present, so there is no optical tuck here.
+        IconInset = "0",
+        TextIconInset = "0",
         OutlinedColor = "var(--flare-color-on-surface-variant)",
         OutlinedBorderColor = "var(--flare-color-outline-variant)",
 
-        // Label typography: compact Fluent scale (text barely grows)
+        // Label typography: the official per-size ramp - 12/400 small, 14/600 medium, 16/600 large.
         LabelXs = Typography.LabelLarge,
-        LabelSm = Typography.LabelLarge,
+        LabelSm = Typography.BodySmall,
         LabelMd = Typography.LabelLarge,
-        LabelLg = Typography.TitleMedium,
+        LabelLg = Typography.TitleLarge,
         LabelXl = Typography.TitleLarge,
     };
 

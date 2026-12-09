@@ -20,6 +20,17 @@ public sealed record ButtonTokens
     /// inside composite controls are exempt, so the value never squeezes a pagination digit or a group
     /// segment. The default leaves the button content-sized; a theme with a redline minimum sets it.</summary>
     [CssVar(Button.MinWidth)] public string MinWidth { get; init; } = Var(Css.Tokens.Spacing.S0);
+    /// <summary>Minimum inline size at the xs size. Defaults to <see cref="MinWidth"/>; a language whose
+    /// redline minimum grows with the button overrides the sizes it names.</summary>
+    [CssVar(Button.MinWidthBySize.Xs)] public string MinWidthXs { get; init; } = Var(Css.Tokens.Button.MinWidth);
+    /// <summary>Minimum inline size at the sm size. Defaults to <see cref="MinWidth"/>.</summary>
+    [CssVar(Button.MinWidthBySize.Sm)] public string MinWidthSm { get; init; } = Var(Css.Tokens.Button.MinWidth);
+    /// <summary>Minimum inline size at the md size. Defaults to <see cref="MinWidth"/>.</summary>
+    [CssVar(Button.MinWidthBySize.Md)] public string MinWidthMd { get; init; } = Var(Css.Tokens.Button.MinWidth);
+    /// <summary>Minimum inline size at the lg size. Defaults to <see cref="MinWidth"/>.</summary>
+    [CssVar(Button.MinWidthBySize.Lg)] public string MinWidthLg { get; init; } = Var(Css.Tokens.Button.MinWidth);
+    /// <summary>Minimum inline size at the xl size. Defaults to <see cref="MinWidth"/>.</summary>
+    [CssVar(Button.MinWidthBySize.Xl)] public string MinWidthXl { get; init; } = Var(Css.Tokens.Button.MinWidth);
     // A text button has no container to sit inside, so a language usually hugs its label more tightly
     // than the contained variants do. It is a ladder rather than one value for the same reason
     // PaddingInline is: the tightening that reads right beside a small label is cramped beside a

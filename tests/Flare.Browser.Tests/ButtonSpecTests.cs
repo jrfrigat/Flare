@@ -42,6 +42,43 @@ public sealed class ButtonSpecTests(BrowserFixture fixture) : IClassFixture<Brow
         AssertClose(72, values[13]);  // wide = 24 glyph + 2 * 24
     }
 
+    [Fact]
+    public async Task Fluent_MatchesTheOfficialSizeRampAndKeepsSubtlePaddingEqual()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        await page.GotoAsync(fixture.BaseUrl);
+        await page.EvaluateAsync("() => localStorage.setItem('flare-theme', 'fluent2')");
+        await page.GotoAsync($"{fixture.BaseUrl}/button-spec");
+        await page.WaitForSelectorAsync(".flare-theme-fluent2 #btn-fluent-sm");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await page.WaitForFunctionAsync("""
+            () => {
+              const el = document.querySelector('#btn-fluent-lg');
+              return el && Math.abs(parseFloat(getComputedStyle(el).borderTopLeftRadius) - 4) < 0.6;
+            }
+            """);
+
+        var values = await page.EvaluateAsync<double[]>("""
+            () => ['#btn-fluent-sm', '#btn-fluent-sm-text', '#btn-fluent-lg']
+              .map(s => {
+                const cs = getComputedStyle(document.querySelector(s));
+                return [parseFloat(cs.minWidth), parseFloat(cs.fontSize), parseFloat(cs.fontWeight),
+                        parseFloat(cs.paddingLeft), parseFloat(cs.borderTopLeftRadius)];
+              })
+              .flat()
+            """);
+
+        Assert.InRange(values[0], 63.4, 64.6);   // small min width 64
+        Assert.InRange(values[1], 11.4, 12.6);   // small label 12
+        Assert.InRange(values[2], 399, 401);     // regular
+        Assert.InRange(values[8], values[3] - 0.2, values[3] + 0.2); // subtle keeps the size padding
+        Assert.InRange(values[10], 95.4, 96.6);  // large min width 96
+        Assert.InRange(values[11], 15.4, 16.6);  // large label 16
+        Assert.InRange(values[12], 599, 601);    // semibold
+        Assert.InRange(values[14], 3.4, 4.6);    // large radius medium (4)
+    }
+
     private static void AssertClose(double expected, double actual) =>
         Assert.InRange(actual, expected - 0.6, expected + 0.6);
 }

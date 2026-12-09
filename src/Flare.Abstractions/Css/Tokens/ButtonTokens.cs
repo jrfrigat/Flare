@@ -11,6 +11,23 @@ public static class Button
     public const string ContainerRadius = "--flare-btn-radius";
     /// <summary>Minimum inline size of a labelled standalone button; icon-only and composite controls ignore it.</summary>
     public const string MinWidth = "--flare-btn-min-width";
+
+    /// <summary>Per-size overrides of <see cref="MinWidth"/>, for a language whose redline minimum grows
+    /// with the button (Fluent: 64px small, 96px medium and large). Each defaults to
+    /// <see cref="MinWidth"/>, so a theme that names one value keeps it at every size.</summary>
+    public static class MinWidthBySize
+    {
+        /// <summary>CSS custom-property name for the xs token.</summary>
+        public const string Xs = "--flare-btn-min-width-xs";
+        /// <summary>CSS custom-property name for the sm token.</summary>
+        public const string Sm = "--flare-btn-min-width-sm";
+        /// <summary>CSS custom-property name for the md token.</summary>
+        public const string Md = "--flare-btn-min-width-md";
+        /// <summary>CSS custom-property name for the lg token.</summary>
+        public const string Lg = "--flare-btn-min-width-lg";
+        /// <summary>CSS custom-property name for the xl token.</summary>
+        public const string Xl = "--flare-btn-min-width-xl";
+    }
     /// <summary>Inline padding of a text button, per size. Separate from <see cref="PaddingInline"/>
     /// because a text button has no container to balance, so a language usually sets it tighter.</summary>
     public static class TextPaddingInline
