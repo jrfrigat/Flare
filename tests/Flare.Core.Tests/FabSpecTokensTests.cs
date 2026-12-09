@@ -5,6 +5,7 @@ using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 
 namespace Flare.Core.Tests;
@@ -165,6 +166,27 @@ public sealed class FabSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Gap]);
 
         // The sheen rests on the theme's elevation scale; a press settles back to it.
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
+        Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
+    }
+
+    [Fact]
+    public void VisualStudio_LocksTheDenseFabExtension()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        // The Fluent extension's glyphs and gap with the theme's dense 4/4/6 corners.
+        Assert.Equal("1.25rem", flat[Css.Tokens.Fab.IconSize.Sm]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Fab.IconSize.Md]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Lg]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Fab.Radius.Sm]);
+        Assert.Equal($"var({Css.Tokens.Shape.Medium})", flat[Css.Tokens.Fab.Radius.Md]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.Fab.Radius.Lg]);
+        Assert.Equal("1.75rem", flat[Css.Tokens.Fab.Padding.Lg]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S6})", flat[Css.Tokens.Fab.Gap]);
+
+        // Rest and hover follow the elevation scale; a press settles back to rest.
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
         Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
