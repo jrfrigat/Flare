@@ -4103,6 +4103,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"OnClick", @"EventCallback<MouseEventArgs>", null, @"Callback invoked when the button is clicked.", null, false, true, false, @"FlareIconButton"),
                 new ApiParameterInfo(@"OnColor", @"string?", null, @"Optional foreground color for the filled variant when Color is a custom color.", null, false, false, false, @"FlareIconButton"),
                 new ApiParameterInfo(@"Rel", @"string?", null, @"The link's rel attribute (link mode). Null + Target_blank defaults to noopener noreferrer.", null, false, false, false, @"FlareIconButton"),
+                new ApiParameterInfo(@"Selected", @"bool", @"false", @"Marks the icon button as selected - the on state of a toggle, usually set together with AriaPressed. A theme answers it with a paint (the standard variant turns its glyph primary and keeps no container), with a shape, or with both.", null, false, false, false, @"FlareIconButton"),
                 new ApiParameterInfo(@"Shape", @"ButtonShape", @"ButtonShape.Default", @"Corner shape of the button. Default keeps the theme's native (typically circular for icon buttons).", null, false, false, false, @"FlareIconButton"),
                 new ApiParameterInfo(@"Size", @"FlareSize", @"FlareSize.Md", @"Size of the button.", null, false, false, false, @"FlareIconButton"),
                 new ApiParameterInfo(@"Target", @"string?", null, @"Target for the link button (e.g. ""_blank""). Only used with Href.", null, false, false, false, @"FlareIconButton"),

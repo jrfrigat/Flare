@@ -29,6 +29,18 @@ public class FlareButtonFamilyAuditTests : FlareTestContext
     }
 
     [Fact]
+    public void IconButton_Selected_AddsTheSelectedClassAndKeepsAriaPressed()
+    {
+        var cut = Render<FlareIconButton>(p => p
+            .Add(x => x.Icon, FlareIcons.Add).Add(x => x.Selected, true)
+            .Add(x => x.AriaPressed, true).Add(x => x.AriaLabel, "add"));
+
+        var button = cut.Find("button");
+        Assert.Contains(Css.Classes.Button.Selected, button.ClassName);
+        Assert.Equal("true", button.GetAttribute("aria-pressed"));
+    }
+
+    [Fact]
     public void IconButton_DefaultWidth_AddsNoWidthClass()
     {
         var cut = Render<FlareIconButton>(p => p

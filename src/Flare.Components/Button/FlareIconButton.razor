@@ -15,6 +15,7 @@
              Loading="Loading"
              Type="Type"
              AriaPressed="AriaPressed"
+             Selected="Selected"
              AriaLabel="@AriaLabel"
              Tooltip="@Tooltip"
              Href="@Href"
@@ -68,6 +69,10 @@
     /// <summary>Toggle state, forwarded as <c>aria-pressed</c>. Null (the default) leaves the attribute off
     /// and the button reads as an ordinary command; <c>false</c> announces a toggle that is currently off.</summary>
     [Parameter] public bool? AriaPressed { get; set; }
+    /// <summary>Marks the icon button as selected - the on state of a toggle, usually set together with
+    /// <see cref="AriaPressed"/>. A theme answers it with a paint (the standard variant turns its glyph
+    /// primary and keeps no container), with a shape, or with both.</summary>
+    [Parameter] public bool Selected { get; set; }
     /// <summary>Accessible label for the button, forwarded as aria-label. Strongly recommended for icon-only buttons.</summary>
     [Parameter] public string? AriaLabel { get; set; }
     /// <summary>Hint shown on hover (native <c>title</c>) - an icon alone rarely says what the button does

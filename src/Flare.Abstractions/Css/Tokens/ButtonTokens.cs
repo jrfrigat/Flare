@@ -340,8 +340,7 @@ public static class Button
     public static class Toggle
     {
         /// <summary>CSS custom-property name for the selected elevated container.</summary>
-        public const string ElevatedSelectedBg = "--flare-btn-elevated-selected-bg";
-        /// <summary>CSS custom-property name for the selected elevated icon and label.</summary>
+        public const string ElevatedSelectedBg = "--flare-btn-elevated-selected-bg";        /// <summary>CSS custom-property name for the selected elevated icon and label.</summary>
         public const string ElevatedSelectedColor = "--flare-btn-elevated-selected-color";
         /// <summary>CSS custom-property name for the selected filled container.</summary>
         public const string FilledSelectedBg = "--flare-btn-filled-selected-bg";
@@ -355,6 +354,8 @@ public static class Button
         public const string OutlinedSelectedBg = "--flare-btn-outlined-selected-bg";
         /// <summary>CSS custom-property name for the selected outlined icon and label.</summary>
         public const string OutlinedSelectedColor = "--flare-btn-outlined-selected-color";
+        /// <summary>CSS custom-property name for the selected standard (text) button's icon and label.</summary>
+        public const string TextSelectedColor = "--flare-btn-text-selected-color";
         /// <summary>CSS custom-property name for the UNselected filled toggle container - the one place a
         /// toggle differs from its variant's default before anything is selected.</summary>
         public const string FilledUnselectedBg = "--flare-btn-filled-unselected-bg";

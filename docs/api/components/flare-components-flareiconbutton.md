@@ -20,6 +20,7 @@
 | `OnClick` | `EventCallback<MouseEventArgs>` | `` | Callback |  | Callback invoked when the button is clicked. |
 | `OnColor` | `string?` | `` | Parameter |  | Optional foreground color for the filled variant when Color is a custom color. |
 | `Rel` | `string?` | `` | Parameter |  | The link's rel attribute (link mode). Null + Target_blank defaults to noopener noreferrer. |
+| `Selected` | `bool` | `false` | Parameter |  | Marks the icon button as selected - the on state of a toggle, usually set together with AriaPressed. A theme answers it with a paint (the standard variant turns its glyph primary and keeps no container), with a shape, or with both. |
 | `Shape` | `ButtonShape` | `ButtonShape.Default` | Parameter |  | Corner shape of the button. Default keeps the theme's native (typically circular for icon buttons). |
 | `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the button. |
 | `Target` | `string?` | `` | Parameter |  | Target for the link button (e.g. "_blank"). Only used with Href. |

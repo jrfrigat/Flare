@@ -1,0 +1,13 @@
+@page "/icon-button-spec"
+@using Flare.Icons
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareStack Row Wrap Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+        <FlareIconButton id="icon-standard" Icon="@FlareIcons.Add" AriaLabel="Standard selected"
+                         AriaPressed="true" Selected="true" />
+        <FlareIconButton id="icon-filled" Icon="@FlareIcons.Add" Variant="ButtonVariant.Filled"
+                         AriaLabel="Filled selected" AriaPressed="true" Selected="true" />
+        <FlareIconButton id="icon-tonal" Icon="@FlareIcons.Add" Variant="ButtonVariant.Tonal"
+                         AriaLabel="Tonal selected" AriaPressed="true" Selected="true" />
+    </FlareStack>
+</FlareThemeProvider>

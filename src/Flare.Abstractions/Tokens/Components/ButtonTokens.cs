@@ -157,6 +157,9 @@ public sealed record ButtonTokens
     [CssVar(Button.Toggle.OutlinedSelectedBg)] public string OutlinedSelectedBg { get; init; } = Var(Css.Tokens.Color.InverseSurface);
     /// <summary>Icon and label of a selected Outlined button.</summary>
     [CssVar(Button.Toggle.OutlinedSelectedColor)] public string OutlinedSelectedColor { get; init; } = Var(Css.Tokens.Color.InverseOnSurface);
+    /// <summary>Icon and label of a selected standard (text) button. The standard icon button marks
+    /// selection with its glyph alone - it keeps no container - so this is the tone the glyph takes.</summary>
+    [CssVar(Button.Toggle.TextSelectedColor)] public string TextSelectedColor { get; init; } = Var(Css.Tokens.Color.Primary);
     /// <summary>Container of a Filled button that is a toggle and currently unselected - the one state
     /// where being a toggle changes a button before anything has been selected. A theme that draws no
     /// such distinction points this at its own filled container.</summary>

@@ -442,6 +442,14 @@
     color: var(--fc-on-container, var(--flare-btn-outlined-selected-color));
 }
 
+/* The standard (text) icon button marks selection with its glyph alone: the spec keeps no container
+   in the selected state and turns the icon primary. It is also the variant a text toggle would use,
+   so the paint must be transparent here rather than the shared selected container above. */
+.flare-btn--text.flare-btn--selected {
+    background-color: transparent;
+    color: var(--fc-main, var(--flare-btn-text-selected-color));
+}
+
 /* The filled toggle differs from its variant's default BEFORE anything is selected:
    a filled button is a primary fill, but a filled toggle sitting unselected is a neutral container, or
    the row would read as though every option were already chosen.
