@@ -109,7 +109,7 @@ public sealed class ButtonSpecTokensTests
         // mtrl_text_btn_text_color_selector): the checked container is colorPrimary at 8% and the checked
         // label is colorPrimary. The checked frame is colorPrimary too, painted by md2-base.css because
         // Material 3's outlined toggle drops its frame when checked.
-        Assert.Equal("color-mix(in srgb, var(--flare-color-primary) 8%, transparent)",
+        Assert.Equal($"color-mix(in srgb, var({Css.Tokens.Color.Primary}) 8%, transparent)",
             flat[Css.Tokens.Button.Toggle.OutlinedSelectedBg]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.OutlinedSelectedColor]);
         // Unchecked is the theme's outlined pair: on-surface-variant label on the on-surface-12% frame.
