@@ -236,5 +236,70 @@ public sealed class ToggleGroupSpecTests(BrowserFixture fixture) : IClassFixture
         Assert.Equal(values[13], values[12]); // unchecked label = on-surface
     }
 
+    /// <summary>Fluent has no ButtonGroup; the Flare group keeps the theme's 4px corners and the
+    /// secondary toggle paints - the neutral selected fill and label, with an on-surface unselected
+    /// label - inside the extension frame Fluent does not draw.</summary>
+    [Fact]
+    public async Task FluentToggleGroupKeepsTheNeutralTogglePaint()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync(
+            "localStorage.setItem('flare-theme', 'fluent2'); localStorage.setItem('flare-palette', 'fluent-blue');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/toggle-group-spec");
+        await page.WaitForSelectorAsync(
+            $".{Css.Classes.Theme.ForTheme("fluent2")}.{Css.Classes.Theme.ForPalette("fluent-blue")} #tg-group .{Css.Classes.Button.Selected}");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        // The theme lands after the first render, so the selected paint transitions into place.
+        await page.WaitForFunctionAsync("""
+            () => {
+              const selected = [...document.querySelectorAll('#tg-group > .flare-btn')][1];
+              const probe = document.createElement('span');
+              probe.style.color = getComputedStyle(selected).getPropertyValue('--flare-color-secondary-container').trim();
+              document.body.appendChild(probe);
+              const expected = getComputedStyle(probe).color;
+              probe.remove();
+              return getComputedStyle(selected).backgroundColor === expected;
+            }
+            """);
+
+        var values = await page.EvaluateAsync<string[]>("""
+            () => {
+              const resolve = (el, name) => {
+                const p = document.createElement('span');
+                p.style.color = getComputedStyle(el).getPropertyValue(name).trim();
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              const group = document.querySelector('#tg-group');
+              const segs = [...group.querySelectorAll(':scope > .flare-btn')];
+              const first = getComputedStyle(segs[0]);
+              const last = getComputedStyle(segs[2]);
+              const selected = getComputedStyle(segs[1]);
+              return [
+                first.borderTopLeftRadius, first.borderTopRightRadius,
+                last.borderTopLeftRadius, last.borderTopRightRadius,
+                first.borderTopColor, resolve(segs[0], '--flare-color-outline'),
+                first.borderRightColor,
+                selected.backgroundColor, resolve(segs[1], '--flare-color-secondary-container'),
+                selected.color, resolve(segs[1], '--flare-color-on-secondary-container'),
+                first.color, resolve(segs[0], '--flare-color-on-surface')
+              ];
+            }
+            """);
+
+        Assert.Equal("4px", values[0]);       // the theme's 4px button corner
+        Assert.Equal("0px", values[1]);       // the inner seams stay square
+        Assert.Equal("0px", values[2]);
+        Assert.Equal("4px", values[3]);
+        Assert.Equal(values[5], values[4]);   // frame = outline (colorNeutralStroke1)
+        Assert.Equal(values[5], values[6]);   // divider = outline
+        Assert.Equal(values[8], values[7]);   // checked container = secondary-container
+        Assert.Equal(values[10], values[9]);  // checked label = on-secondary-container
+        Assert.Equal(values[12], values[11]); // unchecked label = on-surface
+    }
+
     private static double ParsePx(string value) => double.Parse(value.Replace("px", ""));
 }

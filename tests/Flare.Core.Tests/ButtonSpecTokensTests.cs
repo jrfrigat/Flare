@@ -50,6 +50,21 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void Fluent_ToggleGroupKeepsTheButtonRadiusAndNeutralText()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // Fluent has no ButtonGroup; Flare's group keeps the theme's 4px corners and the neutral
+        // toggle paints (selected on the secondary pair, unselected on the group's on-surface label).
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.ToggleButton.GroupRadius]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.ToggleButton.GroupRadiusVertical]);
+        Assert.Equal($"var({Css.Tokens.Color.Outline})", flat[Css.Tokens.ToggleButton.GroupDivider]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.ToggleButton.GroupLabel]);
+        Assert.Equal($"var({Css.Tokens.Color.SecondaryContainer})", flat[Css.Tokens.Button.SelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSecondaryContainer})", flat[Css.Tokens.Button.SelectedColor]);
+    }
+
+    [Fact]
     public void Fluent_OutlinedToggleKeepsItsTransparentFillAndLabel()
     {
         var flat = new FluentUI2Theme().Design.FlattenDesign();

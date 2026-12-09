@@ -26,6 +26,7 @@ Fluent называет часть элементов иначе, чем Materia
 | Button (primary, secondary, outline, subtle, transparent) | `FlareButton` | `Variant="ButtonVariant.Filled\|Tonal\|Outlined\|Text"` - «primary» это `Filled`, «subtle» это `Text` |
 | Compound button | `FlareButton` | вторая строка содержимого внутри `ChildContent` |
 | Toggle button | `FlareToggleButton` | `Variant`: `Default` = secondary, `Filled` = primary, `Outlined` = outline, `Text` = subtle; `Tonal` - расширение Flare |
+| Сегментированный выбор | `FlareToggleGroup` | В Fluent v9 нет ButtonGroup: группировка - это `Toolbar`, а сегментированный выбор - радиогруппа toggle-кнопок панели; общая рамка - расширение Flare |
 | Split button | `FlareSplitButton` | |
 | Menu button | `FlareButton` + `FlareMenu` | |
 | Card | `FlareCard` | |
@@ -74,6 +75,12 @@ Fluent называет часть элементов иначе, чем Materia
   расширения Flare, причем tonal-checked совпадает с accessible brand checked из Fluent.
   Собственный checked primary во Fluent на одну ступень темнее (`colorBrandBackgroundSelected`);
   Flare сохраняет свою mode-aware брендовую заливку, темная ступень которой - инвертированная рампа.
+- **Группа переключателей - расширение Flare.** В Fluent v9 нет `ButtonGroup`: группировка - это
+  `Toolbar`, а сегментированный выбор - `ToolbarRadioGroup` из `ToolbarToggleButton`, где каждая
+  кнопка несет свою рамку. `FlareToggleGroup` рисует одну общую рамку 1px outline и разделители
+  вокруг тех же toggle с углами темы 4px; выбранный сегмент берет краску secondary appearance
+  (нейтральная selected-заливка и подпись), невыбранный - нейтральную подпись on-surface, так что
+  группа читается как кнопки темы в контейнере, которого у Fluent нет.
 - **Split button сохраняет анатомию Fluent из двух кнопок.** Основная кнопка и меню-кнопка 24px
   стоят вплотную с швом 1px, прямыми внутренними стыками и внешними углами 4px, на тех же
   высотах 24/32/40px, что и кнопки; chevron 12px соответствует меню-кнопке.

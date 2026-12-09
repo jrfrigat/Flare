@@ -26,6 +26,7 @@ Fluent rather than as Material.
 | Button (primary, secondary, outline, subtle, transparent) | `FlareButton` | `Variant="ButtonVariant.Filled\|Tonal\|Outlined\|Text"` - "primary" is `Filled`, "subtle" is `Text` |
 | Compound button | `FlareButton` | a second line of content inside `ChildContent` |
 | Toggle button | `FlareToggleButton` | `Variant`: `Default` = secondary, `Filled` = primary, `Outlined` = outline, `Text` = subtle; `Tonal` is a Flare extension |
+| Segmented selection | `FlareToggleGroup` | Fluent v9 has no ButtonGroup: grouping is a `Toolbar`, and a segmented choice is a radio group of toolbar toggles; the shared frame is a Flare extension |
 | Split button | `FlareSplitButton` | |
 | Menu button | `FlareButton` + `FlareMenu` | |
 | Card | `FlareCard` | |
@@ -74,6 +75,12 @@ Fluent rather than as Material.
   the tonal checked pair is Fluent's accessible brand checked state. Fluent's own checked primary is
   one brand step darker (`colorBrandBackgroundSelected`); Flare keeps its mode-aware brand fill, whose
   dark step is the inverted brand.
+- **The toggle group is a Flare extension.** Fluent v9 has no `ButtonGroup`: grouping is a
+  `Toolbar`, and a segmented choice is a `ToolbarRadioGroup` of `ToolbarToggleButton`s whose buttons
+  keep their own borders. `FlareToggleGroup` draws one shared 1px outline frame and dividers around
+  the same toggles, with the theme's 4px corners; a checked segment takes the secondary toggle paint
+  (the neutral selected fill and label) and an unselected one takes the neutral on-surface label, so
+  the group reads as the theme's own buttons inside a container Fluent does not draw.
 - **The split button keeps Fluent's two-button anatomy.** A primary action and a 24px menu button
   sit flush with a 1px seam, square inner joints and the 4px outer corners, at the same 24/32/40px
   heights as the buttons; the 12px chevron matches the menu button.
