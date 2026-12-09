@@ -3268,6 +3268,45 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Confirm_Basic" xml:space="preserve">
     <value>Awaitable confirm (title, message, labels)</value>
   </data>
+  <data name="Confirm_DeleteBody" xml:space="preserve">
+    <value>Are you sure you want to delete this item? This cannot be undone.</value>
+  </data>
+  <data name="Confirm_Keep" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="Confirm_Result" xml:space="preserve">
+    <value>Result: {0}</value>
+  </data>
+  <data name="Confirm_Confirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="Confirm_Dismissed" xml:space="preserve">
+    <value>Dismissed</value>
+  </data>
+  <data name="Confirm_Queue" xml:space="preserve">
+    <value>Queue three requests</value>
+  </data>
+  <data name="Confirm_QueueTitle" xml:space="preserve">
+    <value>Request {0}</value>
+  </data>
+  <data name="Confirm_QueueBody" xml:space="preserve">
+    <value>Answer the requests in the order they appear.</value>
+  </data>
+  <data name="Confirm_QueueDone" xml:space="preserve">
+    <value>Queue finished: {0} of 3 confirmed</value>
+  </data>
+  <data name="Dialog_PromptEmpty" xml:space="preserve">
+    <value>Prompt with empty value</value>
+  </data>
+  <data name="Dialog_PromptEmptyTitle" xml:space="preserve">
+    <value>Type a project name</value>
+  </data>
+  <data name="Dialog_PromptEmptyResult" xml:space="preserve">
+    <value>Result: {0}</value>
+  </data>
+  <data name="Dialog_PromptEmptyValue" xml:space="preserve">
+    <value>(empty)</value>
+  </data>
   <data name="Shortcuts_Title" xml:space="preserve">
     <value>Shortcuts</value>
   </data>

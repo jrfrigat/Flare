@@ -1,16 +1,28 @@
 <FlareStack Gap="FlareSpacing.Small" dir="@(_rtl ? "rtl" : "ltr")">
 <FlareSwitch @bind-Value="_rtl" Label="@GalleryStrings.ReviewDialog_Rtl" />
+<FlareStack Row="true" Wrap="true" Gap="FlareSpacing.Small">
 <FlareConfirmDialogProvider @ref="_provider">
-    <FlareButton Variant="ButtonVariant.Outlined" OnClick="ShowConfirm">Delete item</FlareButton>
+    <FlareButton Variant="ButtonVariant.Outlined" OnClick="ShowConfirm">@GalleryStrings.Dialog_DeleteTitle</FlareButton>
     <FlareButton Variant="ButtonVariant.Outlined" OnClick="ShowLongConfirm">@GalleryStrings.ReviewDialog_Long</FlareButton>
+    <FlareButton Variant="ButtonVariant.Tonal" OnClick="ShowQueue">@GalleryStrings.Confirm_Queue</FlareButton>
 </FlareConfirmDialogProvider>
 </FlareStack>
+</FlareStack>
 
-@if (_result.HasValue)
+@if (_result.HasValue || _dismissed)
 {
     <FlareStack MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.75rem">
-        <FlareAlert Severity="@(_result.Value ? AlertSeverity.Success : AlertSeverity.Info)">
-            Result: @(_result.Value ? "Confirmed" : "Cancelled")
+        <FlareAlert Severity="@(_result == true ? AlertSeverity.Success : AlertSeverity.Info)">
+            @string.Format(GalleryStrings.Confirm_Result, _result == true ? GalleryStrings.Confirm_Confirmed : _dismissed ? GalleryStrings.Confirm_Dismissed : GalleryStrings.Dialog_Cancelled)
+        </FlareAlert>
+    </FlareStack>
+}
+
+@if (_queueDone)
+{
+    <FlareStack MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.75rem">
+        <FlareAlert Severity="AlertSeverity.Info">
+            @string.Format(GalleryStrings.Confirm_QueueDone, _queueCount)
         </FlareAlert>
     </FlareStack>
 }
@@ -18,23 +30,48 @@
 @code {
     private FlareConfirmDialogProvider? _provider;
     private bool? _result;
+    private bool _dismissed;
     private bool _rtl;
+    private bool _queueDone;
+    private int _queueCount;
+
+    // Three requests started before any is awaited: the provider queues them and shows one at a
+    // time in the order they were requested.
+    private async Task ShowQueue()
+    {
+        if (_provider is null) return;
+        _queueDone = false;
+        var tasks = Enumerable.Range(1, 3)
+            .Select(i => _provider.ConfirmAsync(
+                string.Format(GalleryStrings.Confirm_QueueTitle, i),
+                GalleryStrings.Confirm_QueueBody,
+                GalleryStrings.Dialog_ConfirmButton,
+                GalleryStrings.Dialog_BodyCancel))
+            .ToArray();
+        var answers = await Task.WhenAll(tasks);
+        _queueCount = answers.Count(a => a == true);
+        _queueDone = true;
+    }
 
     private async Task ShowLongConfirm()
     {
         if (_provider is null) return;
-        _result = await _provider.ConfirmAsync(GalleryStrings.ReviewDialog_LongTitle,
+        var answer = await _provider.ConfirmAsync(GalleryStrings.ReviewDialog_LongTitle,
             string.Join("\n\n", Enumerable.Repeat(GalleryStrings.ReviewDialog_LongBody, 80)),
             GalleryStrings.ReviewDialog_LongYes, GalleryStrings.ReviewDialog_LongNo);
+        _dismissed = answer is null;
+        _result = answer;
     }
 
     private async Task ShowConfirm()
     {
-        if (_provider is not null)
-            _result = await _provider.ConfirmAsync(
-                "Delete item",
-                "Are you sure you want to delete this item? This cannot be undone.",
-                confirmLabel: "Delete",
-                cancelLabel: "Keep");
+        if (_provider is null) return;
+        var answer = await _provider.ConfirmAsync(
+            GalleryStrings.Dialog_DeleteTitle,
+            GalleryStrings.Confirm_DeleteBody,
+            confirmLabel: GalleryStrings.Dialog_Delete,
+            cancelLabel: GalleryStrings.Confirm_Keep);
+        _dismissed = answer is null;
+        _result = answer;
     }
 }

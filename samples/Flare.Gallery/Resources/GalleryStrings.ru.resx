@@ -3268,6 +3268,45 @@
   <data name="Confirm_Basic" xml:space="preserve">
     <value>Ожидаемое подтверждение (заголовок, текст, подписи)</value>
   </data>
+  <data name="Confirm_DeleteBody" xml:space="preserve">
+    <value>Вы уверены, что хотите удалить этот элемент? Это нельзя отменить.</value>
+  </data>
+  <data name="Confirm_Keep" xml:space="preserve">
+    <value>Оставить</value>
+  </data>
+  <data name="Confirm_Result" xml:space="preserve">
+    <value>Результат: {0}</value>
+  </data>
+  <data name="Confirm_Confirmed" xml:space="preserve">
+    <value>Подтверждено</value>
+  </data>
+  <data name="Confirm_Dismissed" xml:space="preserve">
+    <value>Закрыто</value>
+  </data>
+  <data name="Confirm_Queue" xml:space="preserve">
+    <value>Очередь из трех запросов</value>
+  </data>
+  <data name="Confirm_QueueTitle" xml:space="preserve">
+    <value>Запрос {0}</value>
+  </data>
+  <data name="Confirm_QueueBody" xml:space="preserve">
+    <value>Отвечайте на запросы в порядке появления.</value>
+  </data>
+  <data name="Confirm_QueueDone" xml:space="preserve">
+    <value>Очередь завершена: подтверждено {0} из 3</value>
+  </data>
+  <data name="Dialog_PromptEmpty" xml:space="preserve">
+    <value>Запрос с пустым значением</value>
+  </data>
+  <data name="Dialog_PromptEmptyTitle" xml:space="preserve">
+    <value>Введите имя проекта</value>
+  </data>
+  <data name="Dialog_PromptEmptyResult" xml:space="preserve">
+    <value>Результат: {0}</value>
+  </data>
+  <data name="Dialog_PromptEmptyValue" xml:space="preserve">
+    <value>(пусто)</value>
+  </data>
   <data name="Shortcuts_Title" xml:space="preserve">
     <value>Горячие клавиши (Shortcuts)</value>
   </data>

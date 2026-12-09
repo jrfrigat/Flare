@@ -2984,6 +2984,123 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Are you sure you want to delete this item? This cannot be undone..
+        /// </summary>
+        public static string Confirm_DeleteBody {
+            get {
+                return ResourceManager.GetString("Confirm_DeleteBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Keep.
+        /// </summary>
+        public static string Confirm_Keep {
+            get {
+                return ResourceManager.GetString("Confirm_Keep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Result: {0}.
+        /// </summary>
+        public static string Confirm_Result {
+            get {
+                return ResourceManager.GetString("Confirm_Result", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Confirmed.
+        /// </summary>
+        public static string Confirm_Confirmed {
+            get {
+                return ResourceManager.GetString("Confirm_Confirmed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Dismissed.
+        /// </summary>
+        public static string Confirm_Dismissed {
+            get {
+                return ResourceManager.GetString("Confirm_Dismissed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Queue three requests.
+        /// </summary>
+        public static string Confirm_Queue {
+            get {
+                return ResourceManager.GetString("Confirm_Queue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Request {0}.
+        /// </summary>
+        public static string Confirm_QueueTitle {
+            get {
+                return ResourceManager.GetString("Confirm_QueueTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Answer the requests in the order they appear..
+        /// </summary>
+        public static string Confirm_QueueBody {
+            get {
+                return ResourceManager.GetString("Confirm_QueueBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Queue finished: {0} of 3 confirmed.
+        /// </summary>
+        public static string Confirm_QueueDone {
+            get {
+                return ResourceManager.GetString("Confirm_QueueDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Prompt with empty value.
+        /// </summary>
+        public static string Dialog_PromptEmpty {
+            get {
+                return ResourceManager.GetString("Dialog_PromptEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Type a project name.
+        /// </summary>
+        public static string Dialog_PromptEmptyTitle {
+            get {
+                return ResourceManager.GetString("Dialog_PromptEmptyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Result: {0}.
+        /// </summary>
+        public static string Dialog_PromptEmptyResult {
+            get {
+                return ResourceManager.GetString("Dialog_PromptEmptyResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на (empty).
+        /// </summary>
+        public static string Dialog_PromptEmptyValue {
+            get {
+                return ResourceManager.GetString("Dialog_PromptEmptyValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на FlareConfirmDialogProvider - await a yes/no confirmation..
         /// </summary>
         public static string Confirm_Subtitle {

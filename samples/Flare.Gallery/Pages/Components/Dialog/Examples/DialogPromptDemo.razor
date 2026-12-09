@@ -2,7 +2,10 @@
 @inject IMessageBoxService MsgBox
 @inherits LocalizedPage
 
-<FlareButton Variant="ButtonVariant.Outlined" OnClick="ShowPrompt">@GalleryStrings.Dialog_ShowPrompt</FlareButton>
+<FlareStack Row="true" Wrap="true" Gap="FlareSpacing.Small">
+    <FlareButton Variant="ButtonVariant.Outlined" OnClick="ShowPrompt">@GalleryStrings.Dialog_ShowPrompt</FlareButton>
+    <FlareButton Variant="ButtonVariant.Outlined" OnClick="ShowEmptyPrompt">@GalleryStrings.Dialog_PromptEmpty</FlareButton>
+</FlareStack>
 
 @code {
 
@@ -13,5 +16,17 @@
             Snackbar.Show(string.Format(GalleryStrings.Dialog_Hello, result), SnackbarSeverity.Success);
         else
             Snackbar.Show(GalleryStrings.Dialog_Cancelled, SnackbarSeverity.Normal);
+    }
+
+    private async Task ShowEmptyPrompt()
+    {
+        var result = await MsgBox.PromptAsync(GalleryStrings.Dialog_PromptEmptyTitle, GalleryStrings.Dialog_Name, "");
+        if (result is null)
+            Snackbar.Show(GalleryStrings.Dialog_Cancelled, SnackbarSeverity.Normal);
+        else
+            Snackbar.Show(
+                string.Format(GalleryStrings.Dialog_PromptEmptyResult,
+                    result.Length == 0 ? GalleryStrings.Dialog_PromptEmptyValue : result),
+                SnackbarSeverity.Success);
     }
 }
