@@ -158,6 +158,19 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void VisualStudio_ToggleGroupKeepsTheCommandChrome()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        // The group is an extension over the Fluent record: VS's 4px command corners, the outline
+        // frame and the neutral on-surface label.
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.ToggleButton.GroupRadius]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.ToggleButton.GroupRadiusVertical]);
+        Assert.Equal($"var({Css.Tokens.Color.Outline})", flat[Css.Tokens.ToggleButton.GroupDivider]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.ToggleButton.GroupLabel]);
+    }
+
+    [Fact]
     public void VisualStudio_ToggleKeepsTheFourPixelCommandCornersWhenSelected()
     {
         var flat = new VisualStudioTheme().Design.FlattenDesign();

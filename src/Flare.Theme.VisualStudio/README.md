@@ -80,6 +80,10 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   outlined and elevated variants, a neutral surface-container on an unselected filled one, and the
   same 24/28px command heights, 16px glyph and 4px corners in both states. A selected step does not
   reshape - a command that changed shape under the click would read as a different control.
+- **The toggle group is a Flare extension.** Visual Studio has no segmented control of its own;
+  Flare's group keeps the command chrome - 4px corners, a 1px outline frame and dividers, the dense
+  button heights - and its checked segment takes the accent pair. A toggled command changes colour,
+  not shape, so the segments stay put.
 - **FAB.** A Flare extension (Visual Studio has no floating action button): the Fluent extension's
   20/20/24px glyphs and 12px extended gap with the theme's dense 4/4/6px corners, over the
   Material 3 size ladder (40/56/96px).
