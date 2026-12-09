@@ -83,6 +83,13 @@ Expressive - это не отдельный набор компонентов, �
   filled и elevated дают primary, tonal - secondary, outlined инвертируется, а standard делает
   глиф primary; unselected filled сидит на surface-container, unselected tonal сохраняет
   тональный контейнер.
+- **Группа переключателей остается segmented control из baseline.** Expressive заменил segmented
+  buttons на connected button group, и Flare реализует эту геометрию через `FlareButtonGroup` из
+  `FlareToggleButton` (`Connected="true"`). `FlareToggleGroup` остается segmented control, который
+  Flare выпускает с самого начала: капсула с рамкой 1px outline и разделителями, выбранный сегмент
+  залит `secondary-container`, - без зазора 2dp connected-группы, ее внутренних углов 8dp в покое и
+  pill-формы выбранного сегмента. Высоты следуют той же лестнице кнопок Xs..Xl (Md = 56px), а не
+  отдельному размеру segmented-кнопки.
 - **Явная `Shape="Square"` - скругленный квадрат** (12/12/16/28/28dp по размерам), квадратная форма
   контейнера из спеки; острые углы остаются другим темам. Иконочные кнопки также дают узкий и широкий
   контентные боксы спеки через `FlareIconButton.Width`.

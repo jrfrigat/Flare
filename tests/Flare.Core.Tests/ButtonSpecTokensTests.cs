@@ -255,6 +255,21 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void Expressive_ToggleGroupKeepsTheSegmentedControlContainer()
+    {
+        var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
+
+        // Expressive serves its connected button group with FlareButtonGroup; FlareToggleGroup keeps
+        // the baseline segmented-control chrome: a full capsule with a 1px outline frame and dividers.
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.ToggleButton.GroupRadius]);
+        Assert.Equal($"var({Css.Tokens.Shape.Medium})", flat[Css.Tokens.ToggleButton.GroupRadiusVertical]);
+        Assert.Equal($"var({Css.Tokens.Color.Outline})", flat[Css.Tokens.ToggleButton.GroupDivider]);
+        Assert.Equal(
+            $"var({Css.Tokens.Border.Width}) var({Css.Tokens.Border.Style}) var({Css.Tokens.Color.Outline})",
+            flat[Css.Tokens.ToggleButton.GroupBorder]);
+    }
+
+    [Fact]
     public void Expressive_SplitButtonMatchesTheComposeTable()
     {
         var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();

@@ -83,6 +83,13 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   and elevated go primary, tonal goes secondary, outlined inverts, and the standard style turns its
   glyph primary; unselected filled sits on surface-container and unselected tonal keeps the tonal
   container.
+- **The toggle group keeps the baseline segmented control.** Expressive replaced segmented buttons
+  with connected button groups, and Flare serves that geometry with `FlareButtonGroup` of
+  `FlareToggleButton` (`Connected="true"`). `FlareToggleGroup` stays the segmented control Flare has
+  always shipped - a full-radius capsule with a 1px outline frame and dividers, its selection painted
+  `secondary-container` - without the connected group's 2dp segment gap, its 8dp rest inner corners
+  and its pill-shaped checked segment. Its heights follow the same Xs..Xl button ramp (Md = 56px),
+  not a separate segmented-button size.
 - **The explicit `Shape="Square"` is a rounded square** (12/12/16/28/28dp by size), the spec's square
   container shape; sharp squares belong to the other themes. Icon-only buttons also expose the spec's
   narrow and wide content boxes through `FlareIconButton.Width`.
