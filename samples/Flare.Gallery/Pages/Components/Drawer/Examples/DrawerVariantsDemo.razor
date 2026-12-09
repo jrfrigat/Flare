@@ -1,0 +1,19 @@
+<FlareStack Row Gap="FlareSpacing.Medium" Align="FlareAlignItems.Start">
+    <FlareDrawer Variant="DrawerVariant.Permanent" Open="true" Width="16rem">
+        <HeaderContent>@GalleryStrings.Drawer_Permanent</HeaderContent>
+        <ChildContent>
+            <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodyMedium">
+                @GalleryStrings.Drawer_PersistentContent
+            </FlareText>
+        </ChildContent>
+    </FlareDrawer>
+
+    <FlareDrawer Variant="DrawerVariant.Mini" Width="16rem">
+        <HeaderContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Menu" /></HeaderContent>
+        <ChildContent>
+            <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => { })">
+                @GalleryStrings.Drawer_Close
+            </FlareButton>
+        </ChildContent>
+    </FlareDrawer>
+</FlareStack>

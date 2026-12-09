@@ -1317,6 +1317,15 @@
   <data name="Drawer_ResponsiveDesc" xml:space="preserve">
     <value>Постоянная панель от 960px и модальный оверлей ниже. Меняйте ширину окна через брейкпоинт при открытой панели: Escape, Tab и ловушка фокуса следуют за вьюпортом.</value>
   </data>
+  <data name="Drawer_Variants" xml:space="preserve">
+    <value>Постоянная и мини</value>
+  </data>
+  <data name="Drawer_Permanent" xml:space="preserve">
+    <value>Постоянная</value>
+  </data>
+  <data name="Drawer_Mini" xml:space="preserve">
+    <value>Мини (наведите или сфокусируйте)</value>
+  </data>
   <data name="EmptyState_Title" xml:space="preserve">
     <value>Пустое состояние</value>
   </data>

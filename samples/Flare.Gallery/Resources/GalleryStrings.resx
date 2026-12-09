@@ -1317,6 +1317,15 @@
   <data name="Drawer_ResponsiveDesc" xml:space="preserve">
     <value>Persistent at 960px and wider, a modal overlay below it. Resize across the breakpoint while it is open: Escape, Tab and the focus trap follow the viewport.</value>
   </data>
+  <data name="Drawer_Variants" xml:space="preserve">
+    <value>Permanent and mini</value>
+  </data>
+  <data name="Drawer_Permanent" xml:space="preserve">
+    <value>Permanent</value>
+  </data>
+  <data name="Drawer_Mini" xml:space="preserve">
+    <value>Mini (hover or focus to expand)</value>
+  </data>
   <data name="EmptyState_Title" xml:space="preserve">
     <value>Empty State</value>
   </data>

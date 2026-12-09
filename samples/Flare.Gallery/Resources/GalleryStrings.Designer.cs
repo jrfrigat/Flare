@@ -4395,6 +4395,33 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Permanent and mini.
+        /// </summary>
+        public static string Drawer_Variants {
+            get {
+                return ResourceManager.GetString("Drawer_Variants", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Permanent.
+        /// </summary>
+        public static string Drawer_Permanent {
+            get {
+                return ResourceManager.GetString("Drawer_Permanent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mini (hover or focus to expand).
+        /// </summary>
+        public static string Drawer_Mini {
+            get {
+                return ResourceManager.GetString("Drawer_Mini", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Toggle Persistent.
         /// </summary>
         public static string Drawer_TogglePersistent {
