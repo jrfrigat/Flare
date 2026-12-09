@@ -30,6 +30,10 @@
     border-start-end-radius: var(--flare-split-btn-main-radius-md-top-right) !important;
     border-end-end-radius: var(--flare-split-btn-main-radius-md-bottom-right) !important;
     border-end-start-radius: var(--flare-split-btn-main-radius-md-bottom-left) !important;
+    /* The seam side may be narrower than the outer side (12/10 at xs, 16/12 at sm), so the two
+       sides are stated apart from the button's symmetric inline padding. */
+    padding-inline-start: var(--flare-split-btn-main-padding-start-md);
+    padding-inline-end: var(--flare-split-btn-main-padding-end-md);
 }
 
 /* Dropdown trigger button (default = MD radii) */
@@ -88,6 +92,8 @@
     border-start-end-radius: var(--flare-split-btn-main-radius-xs-top-right) !important;
     border-end-end-radius: var(--flare-split-btn-main-radius-xs-bottom-right) !important;
     border-end-start-radius: var(--flare-split-btn-main-radius-xs-bottom-left) !important;
+    padding-inline-start: var(--flare-split-btn-main-padding-start-xs);
+    padding-inline-end: var(--flare-split-btn-main-padding-end-xs);
 }
 .flare-split-btn--xs .flare-split-btn__trigger.flare-btn {
     border-start-start-radius: var(--flare-split-btn-trigger-radius-xs-top-left) !important;
@@ -103,6 +109,8 @@
     border-start-end-radius: var(--flare-split-btn-main-radius-sm-top-right) !important;
     border-end-end-radius: var(--flare-split-btn-main-radius-sm-bottom-right) !important;
     border-end-start-radius: var(--flare-split-btn-main-radius-sm-bottom-left) !important;
+    padding-inline-start: var(--flare-split-btn-main-padding-start-sm);
+    padding-inline-end: var(--flare-split-btn-main-padding-end-sm);
 }
 .flare-split-btn--sm .flare-split-btn__trigger.flare-btn {
     border-start-start-radius: var(--flare-split-btn-trigger-radius-sm-top-left) !important;
@@ -121,6 +129,8 @@
     border-start-end-radius: var(--flare-split-btn-main-radius-lg-top-right) !important;
     border-end-end-radius: var(--flare-split-btn-main-radius-lg-bottom-right) !important;
     border-end-start-radius: var(--flare-split-btn-main-radius-lg-bottom-left) !important;
+    padding-inline-start: var(--flare-split-btn-main-padding-start-lg);
+    padding-inline-end: var(--flare-split-btn-main-padding-end-lg);
 }
 .flare-split-btn--lg .flare-split-btn__trigger.flare-btn {
     border-start-start-radius: var(--flare-split-btn-trigger-radius-lg-top-left) !important;
@@ -136,6 +146,8 @@
     border-start-end-radius: var(--flare-split-btn-main-radius-xl-top-right) !important;
     border-end-end-radius: var(--flare-split-btn-main-radius-xl-bottom-right) !important;
     border-end-start-radius: var(--flare-split-btn-main-radius-xl-bottom-left) !important;
+    padding-inline-start: var(--flare-split-btn-main-padding-start-xl);
+    padding-inline-end: var(--flare-split-btn-main-padding-end-xl);
 }
 .flare-split-btn--xl .flare-split-btn__trigger.flare-btn {
     border-start-start-radius: var(--flare-split-btn-trigger-radius-xl-top-left) !important;

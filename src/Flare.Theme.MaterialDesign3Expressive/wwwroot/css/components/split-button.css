@@ -58,45 +58,50 @@
     }
 
     /* ======================================================================
-       HOVER/PRESS MORPH: the hovered half rounds into a FULL capsule -- its inner (seam) corner grows
-       to height/2, so the whole half becomes a pill (the outer end is already circular). This mirrors the
-       connected button group's segment morph, so the two components behave identically. Radius comes from
-       the ACTUAL height (--_flare-btn-height set by the size class), so one rule covers xs..xl. The 8dp
-       rest -> full-capsule jump is a clearly visible morph (the previous 8->12dp step read as "no change").
-       (0,4,0) beats the scoped rest radius (0,3,0).
+       HOVER/PRESS MORPH: only the seam corners widen, on the spec's per-size ramp - 8/12/12/20/20dp.
+       The outer end keeps the height/2 pill from the rest rules, so a hovered or pressed half rounds
+       toward a capsule without leaving the container shape. Press repeats the hover values rather
+       than the button's own pressed corner, because the base sheet's !important seam radii would
+       swallow a non-important rule.
        ====================================================================== */
-    .flare-split-btn .flare-split-btn__main.flare-btn:hover {
-        border-start-end-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
-        border-end-end-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
+    .flare-split-btn .flare-split-btn__main.flare-btn--xs:hover,
+    .flare-split-btn .flare-split-btn__main.flare-btn--xs:active {
+        border-start-end-radius: 0.5rem !important;
+        border-end-end-radius: 0.5rem !important;
+    }
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--xs:not(.flare-menu-button--open):hover,
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--xs:not(.flare-menu-button--open):active {
+        border-start-start-radius: 0.5rem !important;
+        border-end-start-radius: 0.5rem !important;
     }
 
-    /* Trigger: the inner (inline-start) corners grow to the full capsule (except the open state -
-       already a full circle). */
-    .flare-split-btn .flare-split-btn__trigger.flare-btn:not(.flare-menu-button--open):hover {
-        border-start-start-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
-        border-end-start-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2) !important;
-    }
-
-    /* ======================================================================
-       PRESS: the half tightens to the button family's per-size pressed corner on all four sides,
-       the same ramp a single button uses (xs/sm 8dp, md 12dp, lg/xl 16dp).
-
-       Press used to be listed alongside hover above, aiming at the same capsule - so pressing a half
-       that was already hovered changed nothing, and the whole press morph was invisible on a pointer.
-       It also could not fall through to the button's own pressed rule, because the hover capsule
-       carries !important and outranks it whatever its specificity. These rules therefore repeat the
-       ramp rather than deferring to it, and sit last so they win the tie while both states apply.
-       ====================================================================== */
-    .flare-split-btn .flare-split-btn__main.flare-btn--xs:active,
+    .flare-split-btn .flare-split-btn__main.flare-btn--sm:hover,
     .flare-split-btn .flare-split-btn__main.flare-btn--sm:active,
-    .flare-split-btn .flare-split-btn__trigger.flare-btn--xs:active,
-    .flare-split-btn .flare-split-btn__trigger.flare-btn--sm:active { border-radius: 0.5rem !important; }
+    .flare-split-btn .flare-split-btn__main.flare-btn--md:hover,
+    .flare-split-btn .flare-split-btn__main.flare-btn--md:active {
+        border-start-end-radius: 0.75rem !important;
+        border-end-end-radius: 0.75rem !important;
+    }
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--sm:not(.flare-menu-button--open):hover,
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--sm:not(.flare-menu-button--open):active,
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--md:not(.flare-menu-button--open):hover,
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--md:not(.flare-menu-button--open):active {
+        border-start-start-radius: 0.75rem !important;
+        border-end-start-radius: 0.75rem !important;
+    }
 
-    .flare-split-btn .flare-split-btn__main.flare-btn--md:active,
-    .flare-split-btn .flare-split-btn__trigger.flare-btn--md:active { border-radius: 0.75rem !important; }
-
+    .flare-split-btn .flare-split-btn__main.flare-btn--lg:hover,
     .flare-split-btn .flare-split-btn__main.flare-btn--lg:active,
-    .flare-split-btn .flare-split-btn__main.flare-btn--xl:active,
-    .flare-split-btn .flare-split-btn__trigger.flare-btn--lg:active,
-    .flare-split-btn .flare-split-btn__trigger.flare-btn--xl:active { border-radius: 1rem !important; }
+    .flare-split-btn .flare-split-btn__main.flare-btn--xl:hover,
+    .flare-split-btn .flare-split-btn__main.flare-btn--xl:active {
+        border-start-end-radius: 1.25rem !important;
+        border-end-end-radius: 1.25rem !important;
+    }
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--lg:not(.flare-menu-button--open):hover,
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--lg:not(.flare-menu-button--open):active,
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--xl:not(.flare-menu-button--open):hover,
+    .flare-split-btn .flare-split-btn__trigger.flare-btn--xl:not(.flare-menu-button--open):active {
+        border-start-start-radius: 1.25rem !important;
+        border-end-start-radius: 1.25rem !important;
+    }
 }

@@ -84,6 +84,10 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   narrow and wide content boxes through `FlareIconButton.Width`.
 - **The button group trades width on press** - the pressed segment grows and its neighbours give up
   exactly as much, so the group's own width never changes.
+- **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
+  corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
+  stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed
+  at the two smallest steps (12/10 and 16/12).
 - **Wavy progress indicators** and the spring motion primitives (`MotionTokens.EasingSpring*`).
 
 Requires `Flare.Components`. Repository & docs: https://github.com/jrfrigat/Flare  -  MIT licensed.

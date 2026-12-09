@@ -231,6 +231,14 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
             CaretSizeMd = "1.625rem",  // 26dp
             CaretSizeLg = "2.375rem",  // 38dp
             CaretSizeXl = "3.125rem",  // 50dp
+            // `md.comp.split-button.<size>.leading-button.<leading|trailing>-space`: the main button's
+            // seam side is narrower at the two smallest steps (12/10 and 16/12) and symmetric from
+            // medium (24/24, 48/48, 64/64).
+            MainPaddingStartXs = "0.75rem", MainPaddingEndXs = "0.625rem",
+            MainPaddingStartSm = "1rem", MainPaddingEndSm = "0.75rem",
+            MainPaddingStartMd = "1.5rem", MainPaddingEndMd = "1.5rem",
+            MainPaddingStartLg = "3rem", MainPaddingEndLg = "3rem",
+            MainPaddingStartXl = "4rem", MainPaddingEndXl = "4rem",
         },
         // The menu button's chevron follows the same expressive ramp as the split trigger's caret:
         // the two are the same glyph and must not differ between a split button and a menu button.

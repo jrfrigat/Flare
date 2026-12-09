@@ -1,5 +1,6 @@
 using Flare.Css;
 using Flare.Css.Tokens;
+using static Flare.Css.Tokens.Vars;
 namespace Flare.Abstractions.Tokens.Components;
 
 /// <summary>Per-theme geometry and seam tokens for <c>FlareSplitButton</c>.</summary>
@@ -8,6 +9,33 @@ public sealed record SplitButtonTokens
     /// <summary>Width of the seam between the main button and the trigger. A theme that fuses the two into
     /// one container parks this at <c>0</c>; a theme with two separated pills opens it up.</summary>
     [CssVar(SplitButton.Gap)] public required string Gap { get; init; }
+
+    // The main button keeps its own inline padding unless a redline trims the seam side. The two
+    // smallest Material steps draw it narrower than the outer side (12/10 and 16/12), so the pair is
+    // stated per side rather than reusing the button's symmetric padding.
+    /// <summary>Inline-start padding of the main button at the xs size. Defaults to the button's own
+    /// inline padding.</summary>
+    [CssVar(SplitButton.MainPadding.Start.Xs)] public string MainPaddingStartXs { get; init; } = Var(Css.Tokens.Button.PaddingInline.Xs);
+    /// <summary>Inline-start padding of the main button at the sm size.</summary>
+    [CssVar(SplitButton.MainPadding.Start.Sm)] public string MainPaddingStartSm { get; init; } = Var(Css.Tokens.Button.PaddingInline.Sm);
+    /// <summary>Inline-start padding of the main button at the md size.</summary>
+    [CssVar(SplitButton.MainPadding.Start.Md)] public string MainPaddingStartMd { get; init; } = Var(Css.Tokens.Button.PaddingInline.Md);
+    /// <summary>Inline-start padding of the main button at the lg size.</summary>
+    [CssVar(SplitButton.MainPadding.Start.Lg)] public string MainPaddingStartLg { get; init; } = Var(Css.Tokens.Button.PaddingInline.Lg);
+    /// <summary>Inline-start padding of the main button at the xl size.</summary>
+    [CssVar(SplitButton.MainPadding.Start.Xl)] public string MainPaddingStartXl { get; init; } = Var(Css.Tokens.Button.PaddingInline.Xl);
+
+    /// <summary>Inline-end (seam-side) padding of the main button at the xs size. Defaults to the
+    /// button's own inline padding.</summary>
+    [CssVar(SplitButton.MainPadding.End.Xs)] public string MainPaddingEndXs { get; init; } = Var(Css.Tokens.Button.PaddingInline.Xs);
+    /// <summary>Inline-end (seam-side) padding of the main button at the sm size.</summary>
+    [CssVar(SplitButton.MainPadding.End.Sm)] public string MainPaddingEndSm { get; init; } = Var(Css.Tokens.Button.PaddingInline.Sm);
+    /// <summary>Inline-end (seam-side) padding of the main button at the md size.</summary>
+    [CssVar(SplitButton.MainPadding.End.Md)] public string MainPaddingEndMd { get; init; } = Var(Css.Tokens.Button.PaddingInline.Md);
+    /// <summary>Inline-end (seam-side) padding of the main button at the lg size.</summary>
+    [CssVar(SplitButton.MainPadding.End.Lg)] public string MainPaddingEndLg { get; init; } = Var(Css.Tokens.Button.PaddingInline.Lg);
+    /// <summary>Inline-end (seam-side) padding of the main button at the xl size.</summary>
+    [CssVar(SplitButton.MainPadding.End.Xl)] public string MainPaddingEndXl { get; init; } = Var(Css.Tokens.Button.PaddingInline.Xl);
 
     /// <summary>Width of the trigger button at the xs size. A length pins it; <c>auto</c> makes the
     /// trigger square, taking its width from the button height at that size.</summary>

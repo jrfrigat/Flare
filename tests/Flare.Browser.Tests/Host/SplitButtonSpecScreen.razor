@@ -1,0 +1,19 @@
+@page "/split-button-spec"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareStack Row Wrap Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+        <FlareSplitButton id="split-md" AriaLabel="Create" MenuAriaLabel="More actions">
+            <ChildContent>Create</ChildContent>
+            <MenuItems>
+                <FlareMenuItem>Duplicate</FlareMenuItem>
+                <FlareMenuItem>Archive</FlareMenuItem>
+            </MenuItems>
+        </FlareSplitButton>
+        <FlareSplitButton id="split-xs" Size="FlareSize.Xs" AriaLabel="New" MenuAriaLabel="More actions">
+            <ChildContent>New</ChildContent>
+            <MenuItems>
+                <FlareMenuItem>Duplicate</FlareMenuItem>
+            </MenuItems>
+        </FlareSplitButton>
+    </FlareStack>
+</FlareThemeProvider>

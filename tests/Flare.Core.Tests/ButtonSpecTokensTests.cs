@@ -181,4 +181,28 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("1rem", flat[Css.Tokens.Button.IconSize.Md]);
         Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.Button.IconOnlyRadius.Md]);
     }
+
+    [Fact]
+    public void Expressive_SplitButtonMatchesTheComposeTable()
+    {
+        var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
+
+        // Trigger = caret plus the trailing-button spaces: 48dp at xs/sm, square from md.
+        Assert.Equal("0.125rem", flat[Css.Tokens.SplitButton.Gap]);              // 2dp between
+        Assert.Equal("3rem", flat[Css.Tokens.SplitButton.TriggerWidth.Xs]);      // 48dp
+        Assert.Equal("3rem", flat[Css.Tokens.SplitButton.TriggerWidth.Sm]);
+        Assert.Equal("auto", flat[Css.Tokens.SplitButton.TriggerWidth.Md]);      // square
+        Assert.Equal("1.375rem", flat[Css.Tokens.SplitButton.CaretSize.Xs]);     // 22dp
+        Assert.Equal("1.625rem", flat[Css.Tokens.SplitButton.CaretSize.Md]);     // 26dp
+        Assert.Equal("2.375rem", flat[Css.Tokens.SplitButton.CaretSize.Lg]);     // 38dp
+        Assert.Equal("3.125rem", flat[Css.Tokens.SplitButton.CaretSize.Xl]);     // 50dp
+
+        // Main button spaces: 12/10 and 16/12, symmetric from md (24/24).
+        Assert.Equal("0.75rem", flat[Css.Tokens.SplitButton.MainPadding.Start.Xs]);
+        Assert.Equal("0.625rem", flat[Css.Tokens.SplitButton.MainPadding.End.Xs]);
+        Assert.Equal("1rem", flat[Css.Tokens.SplitButton.MainPadding.Start.Sm]);
+        Assert.Equal("0.75rem", flat[Css.Tokens.SplitButton.MainPadding.End.Sm]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.SplitButton.MainPadding.Start.Md]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.SplitButton.MainPadding.End.Md]);
+    }
 }

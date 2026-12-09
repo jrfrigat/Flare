@@ -6,6 +6,41 @@ public static class SplitButton
     /// <summary>CSS custom-property name for the gap token.</summary>
     public const string Gap = "--flare-split-btn-gap";
 
+    /// <summary>Inline padding of the main button, one value per side and size. The seam side may be
+    /// narrower than the outer side.</summary>
+    public static class MainPadding
+    {
+        /// <summary>The outer (inline-start) side of the main button.</summary>
+        public static class Start
+        {
+            /// <summary>CSS custom-property name for the xs inline-start padding.</summary>
+            public const string Xs = "--flare-split-btn-main-padding-start-xs";
+            /// <summary>CSS custom-property name for the sm inline-start padding.</summary>
+            public const string Sm = "--flare-split-btn-main-padding-start-sm";
+            /// <summary>CSS custom-property name for the md inline-start padding.</summary>
+            public const string Md = "--flare-split-btn-main-padding-start-md";
+            /// <summary>CSS custom-property name for the lg inline-start padding.</summary>
+            public const string Lg = "--flare-split-btn-main-padding-start-lg";
+            /// <summary>CSS custom-property name for the xl inline-start padding.</summary>
+            public const string Xl = "--flare-split-btn-main-padding-start-xl";
+        }
+
+        /// <summary>The seam (inline-end) side of the main button.</summary>
+        public static class End
+        {
+            /// <summary>CSS custom-property name for the xs inline-end padding.</summary>
+            public const string Xs = "--flare-split-btn-main-padding-end-xs";
+            /// <summary>CSS custom-property name for the sm inline-end padding.</summary>
+            public const string Sm = "--flare-split-btn-main-padding-end-sm";
+            /// <summary>CSS custom-property name for the md inline-end padding.</summary>
+            public const string Md = "--flare-split-btn-main-padding-end-md";
+            /// <summary>CSS custom-property name for the lg inline-end padding.</summary>
+            public const string Lg = "--flare-split-btn-main-padding-end-lg";
+            /// <summary>CSS custom-property name for the xl inline-end padding.</summary>
+            public const string Xl = "--flare-split-btn-main-padding-end-xl";
+        }
+    }
+
     /// <summary>Per-corner radii for the main (left) split button across all 5 sizes.</summary>
     public static class MainRadius
     {
