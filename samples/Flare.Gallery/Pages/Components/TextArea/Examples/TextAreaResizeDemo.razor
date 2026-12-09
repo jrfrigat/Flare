@@ -8,10 +8,14 @@
        real text lines (whatever the typography and field size are); the rest scrolls. *@
     <FlareTextArea @bind-Value="_grow" Label="@GalleryStrings.TextArea_ResizeAutoGrow"
                    Rows="2" AutoGrow="true" MaxLines="3" Resize="TextAreaResize.Both" />
+    @* The cap follows the real line height of the chosen typography, not a fixed em value. *@
+    <FlareTextArea @bind-Value="_headline" Label="@GalleryStrings.TextArea_ResizeAutoGrow"
+                   Typo="TypographyScale.HeadlineSmall" Rows="2" AutoGrow="true" MaxLines="2" />
 </FlareStack>
 
 @code {
     private string? _notes = "Drag the bottom edge to resize me.";
     private string? _code;
     private string? _grow;
+    private string? _headline;
 }
