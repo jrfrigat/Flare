@@ -10,6 +10,8 @@
     <FlareTextField @bind-Value="_live" Label="Immediate + debounce 300ms" Immediate="true" DebounceInterval="300" HelperText="@($"Live value: {_live}")" />
     <FlareTextField Label="Error example" Placeholder="Required field" ErrorText="This field is required." />
     <FlareTextField @bind-Value="_readonly" Label="Read-only" ReadOnly="true" />
+    <FlareTextField Label="@GalleryStrings.Forms_NameLabel" Required="true" HelperText="@GalleryStrings.Forms_NameHelper" />
+    <FlareTextField Label="@GalleryStrings.ButtonExtras_AriaDisabled" Value="@GalleryStrings.ButtonExtras_AriaDisabled" Disabled="true" />
     <FlareTextField @bind-Value="_bio" Label="Bio" Placeholder="Short bio…" Immediate="true"
                 MaxLength="80" ShowCharacterCount="true" HelperText="Keep it brief." />
 </FlareStack>
