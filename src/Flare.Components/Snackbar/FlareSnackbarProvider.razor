@@ -60,7 +60,8 @@
 </div>
 
 @code {
-    /// <summary>Maximum number of snackbar messages shown simultaneously.</summary>
+    /// <summary>Maximum number of snackbar messages shown simultaneously; the oldest is evicted first.
+    /// Zero or a negative value shows every message without a limit.</summary>
     [Parameter] public int MaxVisible { get; set; } = 5;
     /// <summary>Screen position where the snackbar stack appears.</summary>
     [Parameter] public SnackbarPosition Position { get; set; } = SnackbarPosition.BottomCenter;
@@ -149,10 +150,13 @@
             _messages.Any(m => m.Text == msg.Text && m.Severity == msg.Severity))
             return;
 
-        while (_messages.Count >= MaxVisible && _messages.Count > 0)
+        if (MaxVisible > 0)
         {
-            StopTimer(_messages[0].Id);
-            _messages.RemoveAt(0);
+            while (_messages.Count >= MaxVisible && _messages.Count > 0)
+            {
+                StopTimer(_messages[0].Id);
+                _messages.RemoveAt(0);
+            }
         }
         _messages.Add(msg);
         StateHasChanged();

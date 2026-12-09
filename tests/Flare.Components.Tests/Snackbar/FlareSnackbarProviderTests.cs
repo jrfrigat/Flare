@@ -35,6 +35,21 @@ public class FlareSnackbarProviderTests : FlareTestContext
     }
 
     [Fact]
+    public void MaxVisibleZero_ShowsEveryMessageInsteadOfEvicting()
+    {
+        var cut = Render<FlareSnackbarProvider>(p => p.Add(x => x.MaxVisible, 0));
+        var service = Services.GetRequiredService<ISnackbarService>();
+        var options = new SnackbarOptions { DurationMs = 0 };
+
+        service.Show("One", options);
+        service.Show("Two", options);
+        service.Show("Three", options);
+
+        cut.WaitForState(() => cut.FindAll($".{Css.Classes.Snackbar.Root}").Count == 3);
+        Assert.Equal(3, cut.FindAll($".{Css.Classes.Snackbar.Root}").Count);
+    }
+
+    [Fact]
     public void RendersProviderDiv()
     {
         var cut = Render<FlareSnackbarProvider>();
