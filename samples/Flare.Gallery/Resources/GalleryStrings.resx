@@ -3415,6 +3415,18 @@ Read the card, check the tests, and report what is left.</value>
   <data name="NumericField_Formats" xml:space="preserve">
     <value>Currency, percent, separators &amp; clamp</value>
   </data>
+  <data name="NumericField_LongPrecision" xml:space="preserve">
+    <value>Long precision (above 2^53)</value>
+  </data>
+  <data name="NumericField_DecimalPrecision" xml:space="preserve">
+    <value>Decimal precision</value>
+  </data>
+  <data name="NumericField_DebounceClamp" xml:space="preserve">
+    <value>Debounce and clamp</value>
+  </data>
+  <data name="NumericField_DebounceClampHelp" xml:space="preserve">
+    <value>Type 99, blur -&gt; 10</value>
+  </data>
   <data name="Markdown_Title" xml:space="preserve">
     <value>Markdown</value>
   </data>

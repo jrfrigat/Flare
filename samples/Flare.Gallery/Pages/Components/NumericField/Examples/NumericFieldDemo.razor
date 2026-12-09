@@ -17,6 +17,17 @@
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
         <FlareNumericField TValue="int" @bind-Value="_numLg" Label="Large (Xs..Xl grid)" Size="FlareSize.Lg" Min="0" Max="100" />
     </FlareStack>
+    <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
+        <FlareNumericField TValue="long" @bind-Value="_numLong" Label="@GalleryStrings.NumericField_LongPrecision" />
+    </FlareStack>
+    <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
+        <FlareNumericField TValue="decimal" @bind-Value="_numPrecise" Label="@GalleryStrings.NumericField_DecimalPrecision" Format="F18" />
+    </FlareStack>
+    <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
+        <FlareNumericField TValue="int" @bind-Value="_numBounded" Label="@GalleryStrings.NumericField_DebounceClamp"
+                           HelperText="@GalleryStrings.NumericField_DebounceClampHelp"
+                           Immediate="true" DebounceInterval="400" Min="0" Max="10" />
+    </FlareStack>
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">
     Live: @_numLive
@@ -29,4 +40,7 @@
     private int _numLive = 0;
     private int _numSm = 5;
     private int _numLg = 50;
+    private long _numLong = 9007199254740993;
+    private decimal _numPrecise = 0.123456789012345678m;
+    private int _numBounded = 5;
 }

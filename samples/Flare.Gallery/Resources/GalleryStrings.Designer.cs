@@ -7337,7 +7337,43 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("NumericField_Formats", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Long precision (above 2^53).
+        /// </summary>
+        public static string NumericField_LongPrecision {
+            get {
+                return ResourceManager.GetString("NumericField_LongPrecision", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Decimal precision.
+        /// </summary>
+        public static string NumericField_DecimalPrecision {
+            get {
+                return ResourceManager.GetString("NumericField_DecimalPrecision", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Debounce and clamp.
+        /// </summary>
+        public static string NumericField_DebounceClamp {
+            get {
+                return ResourceManager.GetString("NumericField_DebounceClamp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Type 99, blur -&gt; 10.
+        /// </summary>
+        public static string NumericField_DebounceClampHelp {
+            get {
+                return ResourceManager.GetString("NumericField_DebounceClampHelp", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Prefix &amp; Suffix + Arrow Key Increment.
         /// </summary>

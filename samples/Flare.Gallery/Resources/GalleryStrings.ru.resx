@@ -3415,6 +3415,18 @@
   <data name="NumericField_Formats" xml:space="preserve">
     <value>Валюта, проценты, разделители и ограничение</value>
   </data>
+  <data name="NumericField_LongPrecision" xml:space="preserve">
+    <value>Точность long (больше 2^53)</value>
+  </data>
+  <data name="NumericField_DecimalPrecision" xml:space="preserve">
+    <value>Точность decimal</value>
+  </data>
+  <data name="NumericField_DebounceClamp" xml:space="preserve">
+    <value>Задержка и ограничение</value>
+  </data>
+  <data name="NumericField_DebounceClampHelp" xml:space="preserve">
+    <value>Введите 99, потеря фокуса -&gt; 10</value>
+  </data>
   <data name="Markdown_Title" xml:space="preserve">
     <value>Markdown</value>
   </data>
