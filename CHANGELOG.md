@@ -9,6 +9,10 @@ All notable changes to Flare are documented here. This project adheres to
 
 - `FlareMenuButton` opens a `FlareMenu` from a button: the popup ARIA sits on the button itself, the chevron follows the button's size step and turns while the menu is open, and `ButtonClass`/`CaretClass` let a larger control style the two parts. `FlareSplitButton` builds its trigger from it.
 
+### Changed
+
+- The Material 3 theme's button groups follow the current M3 button-group spec: connected groups use a 2dp seam with the spec's inner-corner ramp and fully round ends and selected segments, and standard groups use the 18/12/8/8/8 per-size gaps. Aero and Liquid Glass keep their existing shared-border segmented look through their own group tokens.
+
 ### Breaking changes
 
 - The `flare-split-btn--open` class is gone. While the menu is open the split trigger carries `flare-menu-button--open` instead.

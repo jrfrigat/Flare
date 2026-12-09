@@ -26,7 +26,7 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
 | :-- | :-- | :-- |
 | Common buttons (elevated, filled, tonal, outlined, text) | `FlareButton` | `Variant="ButtonVariant.Elevated\|Filled\|Tonal\|Outlined\|Text"` |
 | Toggle button | `FlareToggleButton` | `@bind-Toggled` |
-| Segmented buttons | `FlareButtonGroup` of `FlareToggleButton` | `Connected="true"` |
+| Button groups | `FlareButtonGroup` | standard by default; `Connected="true"` for the connected model |
 | FAB, small/large FAB | `FlareFloatingActionButton` | `Size="FabSize.Sm\|Md\|Lg"` |
 | Extended FAB | `FlareFloatingActionButton` | a labelled FAB IS the extended one: set `Label` |
 | Icon buttons | `FlareIconButton` | `Variant` mirrors the button variants |

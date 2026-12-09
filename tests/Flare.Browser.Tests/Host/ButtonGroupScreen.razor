@@ -1,8 +1,14 @@
 @page "/button-group"
 @using Flare.Css
+@inject IThemeService ThemeService
 
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <main style="padding:16px">
+        <button id="md3" @onclick='@(() => ThemeService.SetThemeAsync("md3"))'>MD3</button>
+        <button id="md3-expressive" @onclick='@(() => ThemeService.SetThemeAsync("md3-expressive"))'>MD3E</button>
+        <button id="aero" @onclick='@(() => ThemeService.SetThemeAsync("aero"))'>Aero</button>
+        <button id="liquid-glass" @onclick='@(() => ThemeService.SetThemeAsync("liquid-glass"))'>LG</button>
+
         <div id="sizer" style="width:@(_wide ? "760px" : "240px")">
             <FlareButtonGroup Collapsible="true" AriaLabel="Formatting">
                 <span id="hint" class="@Css.Classes.Visually.Hidden">Formatting options</span>
@@ -15,12 +21,34 @@
             </FlareButtonGroup>
         </div>
 
+        @* Spec geometry: one connected group with a selected middle segment, and standard groups at
+           three size steps so the per-size gap ramp is readable. *@
+        <FlareButtonGroup id="connected" Connected="true" AriaLabel="View">
+            <FlareToggleButton id="seg-list" AriaLabel="List">List</FlareToggleButton>
+            <FlareToggleButton id="seg-grid" AriaLabel="Grid" Toggled="true">Grid</FlareToggleButton>
+            <FlareToggleButton id="seg-table" AriaLabel="Table">Table</FlareToggleButton>
+        </FlareButtonGroup>
+
+        <FlareButtonGroup id="standard-xs" Size="FlareSize.Xs" AriaLabel="XS">
+            <FlareButton>A</FlareButton>
+            <FlareButton>B</FlareButton>
+        </FlareButtonGroup>
+        <FlareButtonGroup id="standard-sm" Size="FlareSize.Sm" AriaLabel="SM">
+            <FlareButton>A</FlareButton>
+            <FlareButton>B</FlareButton>
+        </FlareButtonGroup>
+        <FlareButtonGroup id="standard-md" AriaLabel="MD">
+            <FlareButton>A</FlareButton>
+            <FlareButton>B</FlareButton>
+        </FlareButtonGroup>
+
         <button id="narrow" @onclick="() => _wide = false">Narrow</button>
         <button id="widen" @onclick="() => _wide = true">Widen</button>
         <span id="state">@(_under ? "on" : "off")</span>
         <span id="toggles">@_toggles</span>
     </main>
 </FlareThemeProvider>
+
 
 @code {
     private bool _wide = true;

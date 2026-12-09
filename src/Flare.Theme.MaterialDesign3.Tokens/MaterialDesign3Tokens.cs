@@ -353,18 +353,33 @@ public class MaterialDesign3Tokens
     // with the spec's per-size ramps.
     internal static readonly ButtonGroupTokens ButtonGroup = new()
     {
-        ConnectedGap = "0",
-        ConnectedOverlap = "-1px",
-        ConnectedInnerRadiusXs = "0",
-        ConnectedInnerRadiusSm = "0",
-        ConnectedInnerRadiusMd = "0",
-        ConnectedInnerRadiusLg = "0",
-        ConnectedInnerRadiusXl = "0",
-        ConnectedPressedRadiusXs = "0",
-        ConnectedPressedRadiusSm = "0",
-        ConnectedPressedRadiusMd = "0",
-        ConnectedPressedRadiusLg = "0",
-        ConnectedPressedRadiusXl = "0",
+        // Standard: the spec's between-space tightens as the buttons grow - 18/12/8/8/8dp, the
+        // `md.comp.button-group.standard.<size>.between-space` ramp. The group sizes come from the
+        // buttons inside it, so the values are stated per size step rather than computed.
+        StandardGapXs = "1.125rem", // 18dp
+        StandardGapSm = "0.75rem",  // 12dp
+        StandardGapMd = "0.5rem",   // 8dp
+        StandardGapLg = "0.5rem",   // 8dp
+        StandardGapXl = "0.5rem",   // 8dp
+
+        // Connected: the spec's 2dp seam, capsule ends, and interior corners that ramp with the size.
+        // A selected segment goes fully round - the spec's "selected inner corner size = 50%" - which is
+        // the same capsule arithmetic the ends use.
+        ConnectedGap = "0.125rem", // 2dp
+        ConnectedOverlap = "0",
+        ConnectedOuterRadius = "calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2)",
+        ConnectedSelectedRadius = "calc(var(--_flare-btn-height, var(--flare-btn-height-md, 3rem)) / 2)",
+        ConnectedInnerRadiusXs = "0.5rem",  // 8dp
+        ConnectedInnerRadiusSm = "0.5rem",  // 8dp
+        ConnectedInnerRadiusMd = "0.5rem",  // 8dp
+        ConnectedInnerRadiusLg = "1rem",    // 16dp
+        ConnectedInnerRadiusXl = "1.25rem", // 20dp
+        // A pressed segment tightens further, by the group's own numbers rather than the lone button's.
+        ConnectedPressedRadiusXs = "0.25rem", // 4dp
+        ConnectedPressedRadiusSm = "0.25rem", // 4dp
+        ConnectedPressedRadiusMd = "0.25rem", // 4dp
+        ConnectedPressedRadiusLg = "0.75rem", // 12dp
+        ConnectedPressedRadiusXl = "1rem",    // 16dp
         ZActive = "1",
     };
 

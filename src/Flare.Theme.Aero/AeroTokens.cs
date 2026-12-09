@@ -345,6 +345,28 @@ internal class AeroTokens
         CaretSizeXl = "0.75rem",
     };
 
+    // The shared-border segmented look Aero has always drawn: touching segments with a collapsed
+    // 1px seam, square interior corners, and ends rounded by the theme's small shape. Stated here
+    // because the Material 3 group tokens moved to the M3 button-group spec, which is not Aero's.
+    internal static readonly ButtonGroupTokens ButtonGroup = new()
+    {
+        ConnectedGap = "0",
+        ConnectedOverlap = "-1px",
+        ConnectedOuterRadius = "var(--flare-shape-small)",
+        ConnectedSelectedRadius = "var(--flare-shape-small)",
+        ConnectedInnerRadiusXs = "0",
+        ConnectedInnerRadiusSm = "0",
+        ConnectedInnerRadiusMd = "0",
+        ConnectedInnerRadiusLg = "0",
+        ConnectedInnerRadiusXl = "0",
+        ConnectedPressedRadiusXs = "0",
+        ConnectedPressedRadiusSm = "0",
+        ConnectedPressedRadiusMd = "0",
+        ConnectedPressedRadiusLg = "0",
+        ConnectedPressedRadiusXl = "0",
+        ZActive = "1",
+    };
+
     internal static readonly ToggleButtonTokens ToggleButton = MaterialDesign3Tokens.Design.ToggleButton;
 
     internal static readonly FabTokens Fab = MaterialDesign3Tokens.Design.Fab with
@@ -537,7 +559,7 @@ internal class AeroTokens
         Alert = Alert,
         EmptyState = EmptyState,
         Button = Button,
-        ButtonGroup = MaterialDesign3Tokens.Design.ButtonGroup,
+        ButtonGroup = ButtonGroup,
         SplitButton = SplitButton,
         MenuButton = MenuButton,
         ToggleButton = ToggleButton,

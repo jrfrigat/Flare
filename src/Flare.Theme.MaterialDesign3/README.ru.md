@@ -25,7 +25,7 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
 | :-- | :-- | :-- |
 | Обычные кнопки (elevated, filled, tonal, outlined, text) | `FlareButton` | `Variant="ButtonVariant.Elevated\|Filled\|Tonal\|Outlined\|Text"` |
 | Toggle-кнопка | `FlareToggleButton` | `@bind-Toggled` |
-| Segmented buttons | `FlareButtonGroup` из `FlareToggleButton` | `Connected="true"` |
+| Группы кнопок (button groups) | `FlareButtonGroup` | по умолчанию standard; `Connected="true"` для connected-модели |
 | FAB, малый и большой FAB | `FlareFloatingActionButton` | `Size="FabSize.Sm\|Md\|Lg"` |
 | Extended FAB | `FlareFloatingActionButton` | FAB с подписью И ЕСТЬ расширенный: задайте `Label` |
 | Иконочные кнопки | `FlareIconButton` | `Variant` повторяет варианты кнопки |
