@@ -62,6 +62,11 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   when selected. Selection is the accent fill on the tonal, outlined and elevated variants, with the
   sheen still over it; a filled toggle rests on the neutral surface-container. A connected
   `FlareButtonGroup` of `FlareToggleButton`s is the segmented control the mapping table names.
+- **The toggle group is a Flare extension.** `FlareToggleGroup` is Flare's own framed control rather
+  than the connected button group above; it keeps the glass capsule at both axes - a horizontal or
+  vertical run is a pill with a 1px outline frame and dividers - and its checked segment takes the
+  accent pair. The sheen belongs to the buttons' raised surfaces, so the segments stay flat inside
+  the frame.
 - **The split button is two glass halves.** A 2px seam separates the primary action from its 32px
   menu button; the inner joints are square, the outer ends keep the glass pill, and the chevron is
   14-16px.

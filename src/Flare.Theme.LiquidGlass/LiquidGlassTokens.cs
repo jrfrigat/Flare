@@ -367,7 +367,14 @@ internal class LiquidGlassTokens
         ZActive = "1",
     };
 
-    internal static readonly ToggleButtonTokens ToggleButton = MaterialDesign3Tokens.Design.ToggleButton;
+    // The mapping table's segmented control is the connected FlareButtonGroup; FlareToggleGroup is
+    // Flare's own framed control and keeps the glass capsule at both axes - a vertical group with the
+    // Material medium corner would be the only square-edged pill in a theme whose buttons are capsules.
+    internal static readonly ToggleButtonTokens ToggleButton = new()
+    {
+        GroupRadius = "var(--flare-shape-full)",
+        GroupRadiusVertical = "var(--flare-shape-full)",
+    };
 
     // FAB - fully round / pill: a circle at every square step and a capsule when extended, the same
     // shape language the theme gives its buttons.

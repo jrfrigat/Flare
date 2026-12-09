@@ -285,6 +285,19 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void LiquidGlass_ToggleGroupIsAGlassCapsule()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        // The framed group is a Flare extension in the theme's pill language: a capsule on both axes,
+        // with the neutral on-surface label.
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.ToggleButton.GroupRadius]);
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.ToggleButton.GroupRadiusVertical]);
+        Assert.Equal($"var({Css.Tokens.Color.Outline})", flat[Css.Tokens.ToggleButton.GroupDivider]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.ToggleButton.GroupLabel]);
+    }
+
+    [Fact]
     public void VisualStudio_IconOnlyButtonsKeepTheMeasuredCommandScale()
     {
         var flat = new VisualStudioTheme().Design.FlattenDesign();
