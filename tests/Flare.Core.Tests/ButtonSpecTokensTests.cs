@@ -1,4 +1,5 @@
 using Flare.Abstractions;
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
@@ -138,5 +139,18 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Button.IconSize.Lg})", flat[Css.Tokens.Button.IconOnlyIconSize.Lg]);
         Assert.Equal($"var({Css.Tokens.Button.Height.Sm})", flat[Css.Tokens.Button.IconOnlySize.Sm]);
         Assert.Equal($"var({Css.Tokens.Button.Height.Lg})", flat[Css.Tokens.Button.IconOnlySize.Lg]);
+    }
+
+    [Fact]
+    public void Aero_IconOnlyButtonsKeepTheCompactToolbarScale()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        // Win7 toolbar/command button heights with their small glyphs, on the theme's corners.
+        Assert.Equal("0.875rem", flat[Css.Tokens.Button.IconSize.Xs]);   // 14
+        Assert.Equal("1rem", flat[Css.Tokens.Button.IconSize.Md]);       // 16
+        Assert.Equal("1.25rem", flat[Css.Tokens.Button.IconSize.Xl]);    // 20
+        Assert.Equal($"var({Css.Tokens.Button.IconSize.Md})", flat[Css.Tokens.Button.IconOnlyIconSize.Md]);
+        Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.Button.IconOnlyRadius.Md]);
     }
 }

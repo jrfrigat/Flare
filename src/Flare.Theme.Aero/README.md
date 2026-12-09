@@ -53,6 +53,9 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
 - **The FAB is a glossy orb.** Aero has no floating action button of its own, so Flare's FAB is an
   extension: the theme's raised gloss with a 1px inset highlight, its constant 3/3/4px corners and
   the Material 3 size ladder (40/56/96dp, extended at 56dp).
+- **The icon button is a toolbar button.** It keeps the compact Win7/Office scale - 22/24/28/36/44px
+  containers with 14/16/16/18/20px glyphs and the theme's 3px corners - and the default Text variant
+  is the flat toolbar look; the gloss belongs to the raised surfaces.
 - All of it is built from theme tokens resolved through `color-mix`, so the gloss follows the palette
   and works in dark mode rather than being a fixed set of blues.
 
