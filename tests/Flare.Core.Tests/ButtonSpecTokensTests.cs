@@ -127,6 +127,20 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void VisualStudio_ToggleKeepsTheFourPixelCommandCornersWhenSelected()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        // "A toggled command changes colour and stays exactly where it is": every selected step keeps
+        // the 4px rest corner the README calls "4px corners throughout".
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.SelectedRadius.Xs]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.SelectedRadius.Sm]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.SelectedRadius.Md]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.SelectedRadius.Lg]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.SelectedRadius.Xl]);
+    }
+
+    [Fact]
     public void Md3_IconButtonTogglePaintsFollowTheTable()
     {
         var flat = new MaterialDesign3Theme().Design.FlattenDesign();

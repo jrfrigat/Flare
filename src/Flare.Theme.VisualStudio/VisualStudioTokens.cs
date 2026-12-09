@@ -231,12 +231,14 @@ internal class VisualStudioTokens
         RadiusXl = CornerRadiusTokens.All("var(--flare-shape-small)"),
 
         // A toggled tool-window button in Visual Studio changes colour and stays exactly where it is;
-        // reshaping on selection would read as a different control appearing.
+        // reshaping on selection would read as a different control appearing. Every size therefore
+        // selects into the same 4px corner the ramp rests on - the larger shape steps would move the
+        // Xl command away from the README's "4px corners throughout".
         SelectedRadiusXs = "var(--flare-shape-small)",
         SelectedRadiusSm = "var(--flare-shape-small)",
         SelectedRadiusMd = "var(--flare-shape-small)",
-        SelectedRadiusLg = "var(--flare-shape-medium)",
-        SelectedRadiusXl = "var(--flare-shape-large)",
+        SelectedRadiusLg = "var(--flare-shape-small)",
+        SelectedRadiusXl = "var(--flare-shape-small)",
         // Selection is the accent here, whatever the variant: this language does not send each variant
         // somewhere different the way Material does, it just says "on" in the accent colour. The one
         // thing it cannot do is repeat a variant s own resting colour - a selected tonal button painted
