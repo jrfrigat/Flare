@@ -1067,6 +1067,69 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Badge_Add", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Notifications.
+        /// </summary>
+        public static string Badge_Notifications {
+            get {
+                return ResourceManager.GetString("Badge_Notifications", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Overflow (Max=99).
+        /// </summary>
+        public static string Badge_Overflow {
+            get {
+                return ResourceManager.GetString("Badge_Overflow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Dot.
+        /// </summary>
+        public static string Badge_Dot {
+            get {
+                return ResourceManager.GetString("Badge_Dot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Small badge.
+        /// </summary>
+        public static string Badge_Small {
+            get {
+                return ResourceManager.GetString("Badge_Small", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на XL badge.
+        /// </summary>
+        public static string Badge_Xl {
+            get {
+                return ResourceManager.GetString("Badge_Xl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Hide badge.
+        /// </summary>
+        public static string Badge_HideBadge {
+            get {
+                return ResourceManager.GetString("Badge_HideBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Show badge.
+        /// </summary>
+        public static string Badge_ShowBadge {
+            get {
+                return ResourceManager.GetString("Badge_ShowBadge", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Ищет локализованную строку, похожую на Hidden (Visible=false).

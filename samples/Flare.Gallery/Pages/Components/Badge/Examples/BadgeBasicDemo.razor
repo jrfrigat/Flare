@@ -2,13 +2,13 @@
    Visible="false". One status line reports the live count - the badges themselves stay passive. *@
 <FlareVisuallyHidden Role="status" AriaLive="polite">@string.Format(GalleryStrings.Badge_UnreadStatus, _unread)</FlareVisuallyHidden>
 <FlareBadge Count="5">
-    <FlareButton Variant="ButtonVariant.Outlined" AriaLabel="@string.Format(GalleryStrings.Badge_NotificationsAria, 5)">Notifications</FlareButton>
+    <FlareButton Variant="ButtonVariant.Outlined" AriaLabel="@string.Format(GalleryStrings.Badge_NotificationsAria, 5)">@GalleryStrings.Badge_Notifications</FlareButton>
 </FlareBadge>
 <FlareBadge Count="150" Max="99">
-    <FlareButton Variant="ButtonVariant.Outlined">Overflow (Max=99)</FlareButton>
+    <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Badge_Overflow</FlareButton>
 </FlareBadge>
 <FlareBadge Dot="true">
-    <FlareButton Variant="ButtonVariant.Outlined">Dot</FlareButton>
+    <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Badge_Dot</FlareButton>
 </FlareBadge>
 <FlareBadge Count="0">
     <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Badge_ZeroVisible</FlareButton>
@@ -17,14 +17,14 @@
     <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Badge_Hidden</FlareButton>
 </FlareBadge>
 <FlareBadge Count="8" Size="FlareSize.Sm">
-    <FlareButton Variant="ButtonVariant.Outlined">Small badge</FlareButton>
+    <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Badge_Small</FlareButton>
 </FlareBadge>
 <FlareBadge Count="8" Size="FlareSize.Xl" Color="FlareColor.Primary">
-    <FlareButton Variant="ButtonVariant.Outlined">XL badge</FlareButton>
+    <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Badge_Xl</FlareButton>
 </FlareBadge>
 <FlareStack Row Wrap Gap="FlareSpacing.Medium" Align="FlareAlignItems.Center">
     <FlareBadge Count="@_unread">
-        <FlareButton Variant="ButtonVariant.Outlined" AriaLabel="@string.Format(GalleryStrings.Badge_NotificationsAria, _unread)">Notifications</FlareButton>
+        <FlareButton Variant="ButtonVariant.Outlined" AriaLabel="@string.Format(GalleryStrings.Badge_NotificationsAria, _unread)">@GalleryStrings.Badge_Notifications</FlareButton>
     </FlareBadge>
     <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => _unread++)">@GalleryStrings.Badge_Add</FlareButton>
 </FlareStack>

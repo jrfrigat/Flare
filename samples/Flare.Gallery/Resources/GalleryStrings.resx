@@ -381,6 +381,27 @@
   <data name="Badge_Add" xml:space="preserve">
     <value>Add notification</value>
   </data>
+  <data name="Badge_Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Badge_Overflow" xml:space="preserve">
+    <value>Overflow (Max=99)</value>
+  </data>
+  <data name="Badge_Dot" xml:space="preserve">
+    <value>Dot</value>
+  </data>
+  <data name="Badge_Small" xml:space="preserve">
+    <value>Small badge</value>
+  </data>
+  <data name="Badge_Xl" xml:space="preserve">
+    <value>XL badge</value>
+  </data>
+  <data name="Badge_HideBadge" xml:space="preserve">
+    <value>Hide badge</value>
+  </data>
+  <data name="Badge_ShowBadge" xml:space="preserve">
+    <value>Show badge</value>
+  </data>
   <data name="Chip_Title" xml:space="preserve">
     <value>Chip</value>
   </data>

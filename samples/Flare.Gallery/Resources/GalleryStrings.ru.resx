@@ -381,6 +381,27 @@
   <data name="Badge_Add" xml:space="preserve">
     <value>Добавить уведомление</value>
   </data>
+  <data name="Badge_Notifications" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="Badge_Overflow" xml:space="preserve">
+    <value>Переполнение (Max=99)</value>
+  </data>
+  <data name="Badge_Dot" xml:space="preserve">
+    <value>Точка</value>
+  </data>
+  <data name="Badge_Small" xml:space="preserve">
+    <value>Маленький бейдж</value>
+  </data>
+  <data name="Badge_Xl" xml:space="preserve">
+    <value>XL-бейдж</value>
+  </data>
+  <data name="Badge_HideBadge" xml:space="preserve">
+    <value>Скрыть бейдж</value>
+  </data>
+  <data name="Badge_ShowBadge" xml:space="preserve">
+    <value>Показать бейдж</value>
+  </data>
   <data name="Chip_Title" xml:space="preserve">
     <value>Чип (Chip)</value>
   </data>

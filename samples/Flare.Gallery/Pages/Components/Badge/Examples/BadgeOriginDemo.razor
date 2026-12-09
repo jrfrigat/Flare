@@ -16,10 +16,10 @@
 
     <FlareStack Row Wrap Gap="FlareSpacing.Medium" Align="FlareAlignItems.Center">
         <FlareBadge Count="7" Visible="_visible">
-            <FlareButton Variant="ButtonVariant.Outlined">Inbox</FlareButton>
+            <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Nav_Inbox</FlareButton>
         </FlareBadge>
         <FlareButton OnClick="@(() => _visible = !_visible)">
-            @(_visible ? "Hide" : "Show") badge
+            @(_visible ? GalleryStrings.Badge_HideBadge : GalleryStrings.Badge_ShowBadge)
         </FlareButton>
     </FlareStack>
 </FlareStack>
