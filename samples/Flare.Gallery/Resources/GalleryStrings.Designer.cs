@@ -10757,6 +10757,15 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Switch_Icons", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Error state.
+        /// </summary>
+        public static string Switch_Error {
+            get {
+                return ResourceManager.GetString("Switch_Error", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на FlareSwitch - on/off toggle..

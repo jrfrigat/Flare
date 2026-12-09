@@ -1627,6 +1627,9 @@
   <data name="Switch_Icons" xml:space="preserve">
     <value>С иконками</value>
   </data>
+  <data name="Switch_Error" xml:space="preserve">
+    <value>Состояние ошибки</value>
+  </data>
   <data name="Choice_Title" xml:space="preserve">
     <value>Карточка-опция (Choice Card)</value>
   </data>

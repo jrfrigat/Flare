@@ -10,6 +10,7 @@
         <FlareSwitch @bind-Value="_d" Size="FlareSize.Xl" Label="Xl" LabelPlacement="LabelPlacement.Start" />
     </FlareStack>
     <FlareSwitch @bind-Value="_e" Label="Label before (Start)" LabelPlacement="LabelPlacement.Start" />
+    <FlareSwitch @bind-Value="_error" Label="@GalleryStrings.Switch_Error" ErrorText="@GalleryStrings.Forms_Err_NameRequired" />
     <FlareSwitch Disabled="true" Label="Locked setting" />
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">
@@ -22,4 +23,5 @@
     private bool _c = true;
     private bool _d;
     private bool _e = true;
+    private bool _error;
 }
