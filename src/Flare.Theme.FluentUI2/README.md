@@ -67,6 +67,9 @@ Fluent rather than as Material.
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare
   extensions.
+- **The split button keeps Fluent's two-button anatomy.** A primary action and a 24px menu button
+  sit flush with a 1px seam, square inner joints and the 4px outer corners, at the same 24/32/40px
+  heights as the buttons; the 12px chevron matches the menu button.
 - **The FAB is a Flare extension.** Fluent v9 has no floating action button (actions live in a
   Toolbar or CommandBar), so Flare's FAB borrows the language's icon sizes (20/20/24px), its
   4/6/8px corners and its elevation scale, and fills it with the theme's primary container. Its

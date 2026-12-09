@@ -237,4 +237,20 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("0.25rem", flat[Css.Tokens.SplitButton.TriggerRadius.XlTopLeft]);
         Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
     }
+
+    [Fact]
+    public void Fluent_SplitButtonMatchesTheFluentAnatomy()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // Two buttons flush with a 1px seam: a fixed 24px menu button, a 12px chevron, square inner
+        // joints and the 4px outer corners.
+        Assert.Equal("1px", flat[Css.Tokens.SplitButton.Gap]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.SplitButton.TriggerWidth.Md]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.SplitButton.TriggerWidth.Xl]);
+        Assert.Equal("0.75rem", flat[Css.Tokens.SplitButton.CaretSize.Md]);
+        Assert.Equal("0px", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
+        Assert.Equal("0px", flat[Css.Tokens.SplitButton.TriggerRadius.MdTopLeft]);
+        Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
+    }
 }
