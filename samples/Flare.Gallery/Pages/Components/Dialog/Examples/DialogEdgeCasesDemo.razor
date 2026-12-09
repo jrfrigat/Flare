@@ -1,0 +1,37 @@
+@inherits LocalizedPage
+
+@* Narrow card plus a long title and four actions: the header close area must stay clear and the
+   action row must wrap inside the panel. The second dialog carries dir=rtl on the panel itself. *@
+<FlareCard MaxWidth="20rem">
+    <FlareStack Gap="FlareSpacing.Small">
+        <FlareButton OnClick="@(() => _long = true)">@GalleryStrings.Dialog_OpenLong</FlareButton>
+        <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => _rtl = true)">@GalleryStrings.Dialog_OpenRtl</FlareButton>
+    </FlareStack>
+</FlareCard>
+
+<FlareDialog @bind-Visible="_long" Title="@GalleryStrings.Dialog_LongTitle" ShowCloseButton="true">
+    <ChildContent>
+        <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Dialog_LongBody</FlareText>
+    </ChildContent>
+    <ActionsContent>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _long = false)">@GalleryStrings.Dialog_Later</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _long = false)">@GalleryStrings.Dialog_Review</FlareButton>
+        <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => _long = false)">@GalleryStrings.Dialog_Archive</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" OnClick="@(() => _long = false)">@GalleryStrings.Dialog_ConfirmButton</FlareButton>
+    </ActionsContent>
+</FlareDialog>
+
+<FlareDialog @bind-Visible="_rtl" Title="@GalleryStrings.Dialog_RtlTitle" dir="rtl" ShowCloseButton="true">
+    <ChildContent>
+        <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Dialog_RtlBody</FlareText>
+    </ChildContent>
+    <ActionsContent>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _rtl = false)">@GalleryStrings.Dialog_BodyCancel</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" OnClick="@(() => _rtl = false)">@GalleryStrings.Dialog_Continue</FlareButton>
+    </ActionsContent>
+</FlareDialog>
+
+@code {
+    private bool _long;
+    private bool _rtl;
+}

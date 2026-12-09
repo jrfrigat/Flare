@@ -4592,6 +4592,156 @@
   <data name="Dialog_FillHeight" xml:space="preserve">
     <value>Диалог во всю высоту</value>
   </data>
+  <data name="Dialog_Stack" xml:space="preserve">
+    <value>Вложенные диалоги</value>
+  </data>
+  <data name="Dialog_EdgeCases" xml:space="preserve">
+    <value>Много действий и RTL</value>
+  </data>
+  <data name="Dialog_InlineOpen" xml:space="preserve">
+    <value>Открыть встроенный диалог</value>
+  </data>
+  <data name="Dialog_InlineServiceConfirm" xml:space="preserve">
+    <value>Подтверждение через сервис</value>
+  </data>
+  <data name="Dialog_InlineServiceAlert" xml:space="preserve">
+    <value>Оповещение через сервис</value>
+  </data>
+  <data name="Dialog_InlineMessageBox" xml:space="preserve">
+    <value>Запрос через message box</value>
+  </data>
+  <data name="Dialog_InlineTitle" xml:space="preserve">
+    <value>Диалог Flare</value>
+  </data>
+  <data name="Dialog_InlineBody" xml:space="preserve">
+    <value>Этот диалог использует токены активной темы. Переключите тему, чтобы увидеть обновление сразу - без перезагрузки страницы.</value>
+  </data>
+  <data name="Dialog_ConfirmButton" xml:space="preserve">
+    <value>Подтвердить</value>
+  </data>
+  <data name="Dialog_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Dialog_Deleted" xml:space="preserve">
+    <value>Удалено!</value>
+  </data>
+  <data name="Dialog_DeleteTitle" xml:space="preserve">
+    <value>Удалить элемент</value>
+  </data>
+  <data name="Dialog_DeleteBody" xml:space="preserve">
+    <value>Вы уверены, что хотите удалить этот элемент? Это действие нельзя отменить.</value>
+  </data>
+  <data name="Dialog_Information" xml:space="preserve">
+    <value>Информация</value>
+  </data>
+  <data name="Dialog_AlertBody" xml:space="preserve">
+    <value>Это программный диалог оповещения.</value>
+  </data>
+  <data name="Dialog_PromptTitle" xml:space="preserve">
+    <value>Введите имя</value>
+  </data>
+  <data name="Dialog_PromptDefault" xml:space="preserve">
+    <value>Алиса</value>
+  </data>
+  <data name="Dialog_Hello" xml:space="preserve">
+    <value>Здравствуйте, {0}!</value>
+  </data>
+  <data name="Dialog_FillEvery" xml:space="preserve">
+    <value>FillHeight на диалоге и таблице</value>
+  </data>
+  <data name="Dialog_Open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Dialog_Invoices" xml:space="preserve">
+    <value>Счета</value>
+  </data>
+  <data name="Dialog_Invoice" xml:space="preserve">
+    <value>Счет</value>
+  </data>
+  <data name="Dialog_Customer" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="Dialog_Total" xml:space="preserve">
+    <value>Итого</value>
+  </data>
+  <data name="Dialog_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Dialog_OrderParams" xml:space="preserve">
+    <value>Параметры заказа</value>
+  </data>
+  <data name="Dialog_TakePromo" xml:space="preserve">
+    <value>Учитывать промо</value>
+  </data>
+  <data name="Dialog_PromoWindow" xml:space="preserve">
+    <value>Окно промо-продаж, дней</value>
+  </data>
+  <data name="Dialog_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="Dialog_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Dialog_OpenHero" xml:space="preserve">
+    <value>Открыть диалог с крупной иконкой</value>
+  </data>
+  <data name="Dialog_DeleteFile" xml:space="preserve">
+    <value>Удалить файл?</value>
+  </data>
+  <data name="Dialog_HeroBody" xml:space="preserve">
+    <value>Крупная иконка выровнена по центру и использует вторичный цвет; разделитель отделяет шапку от содержимого.</value>
+  </data>
+  <data name="Dialog_OpenFirst" xml:space="preserve">
+    <value>Открыть первый диалог</value>
+  </data>
+  <data name="Dialog_FirstTitle" xml:space="preserve">
+    <value>Первый диалог</value>
+  </data>
+  <data name="Dialog_FirstBody" xml:space="preserve">
+    <value>Фокус остается внутри этого диалога. Откройте второй, чтобы вложить его; Escape закрывает только верхний.</value>
+  </data>
+  <data name="Dialog_OpenSecond" xml:space="preserve">
+    <value>Открыть второй диалог</value>
+  </data>
+  <data name="Dialog_SecondTitle" xml:space="preserve">
+    <value>Второй диалог</value>
+  </data>
+  <data name="Dialog_SecondBody" xml:space="preserve">
+    <value>Закрытие этого диалога возвращает фокус в первый.</value>
+  </data>
+  <data name="Dialog_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Dialog_OpenLong" xml:space="preserve">
+    <value>Открыть диалог с длинным заголовком</value>
+  </data>
+  <data name="Dialog_LongTitle" xml:space="preserve">
+    <value>Архивировать этот проект и все его обсуждения?</value>
+  </data>
+  <data name="Dialog_LongBody" xml:space="preserve">
+    <value>Проект переместится в архив. Позже его можно восстановить из архива.</value>
+  </data>
+  <data name="Dialog_Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="Dialog_Review" xml:space="preserve">
+    <value>Просмотр</value>
+  </data>
+  <data name="Dialog_Archive" xml:space="preserve">
+    <value>В архив</value>
+  </data>
+  <data name="Dialog_OpenRtl" xml:space="preserve">
+    <value>Открыть RTL-диалог</value>
+  </data>
+  <data name="Dialog_RtlTitle" xml:space="preserve">
+    <value>Информация об аккаунте</value>
+  </data>
+  <data name="Dialog_RtlBody" xml:space="preserve">
+    <value>Диалог раскладывается справа налево: кнопка закрытия и ряд действий находятся в конце строки.</value>
+  </data>
+  <data name="Dialog_Continue" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
   <data name="DataGrid_AutoVirtualTitle" xml:space="preserve">
     <value>Переработка строк, решает грид</value>
   </data>

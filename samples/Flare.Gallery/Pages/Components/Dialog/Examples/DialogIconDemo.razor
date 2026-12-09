@@ -1,15 +1,15 @@
-<FlareButton OnClick="@(() => _visible = true)">Open dialog with hero icon</FlareButton>
+<FlareButton OnClick="@(() => _visible = true)">@GalleryStrings.Dialog_OpenHero</FlareButton>
 
-<FlareDialog @bind-Visible="_visible" Title="Delete file?" Divider="true">
+<FlareDialog @bind-Visible="_visible" Title="@GalleryStrings.Dialog_DeleteFile" Divider="true">
     <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Delete" /></IconContent>
     <ChildContent>
         <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodyMedium">
-            The hero icon is centered and uses the secondary color; a divider separates the header from the content.
+            @GalleryStrings.Dialog_HeroBody
         </FlareText>
     </ChildContent>
     <ActionsContent>
-        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _visible = false)">Cancel</FlareButton>
-        <FlareButton Variant="ButtonVariant.Filled" OnClick="@(() => _visible = false)">Delete</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _visible = false)">@GalleryStrings.Dialog_BodyCancel</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" OnClick="@(() => _visible = false)">@GalleryStrings.Dialog_Delete</FlareButton>
     </ActionsContent>
 </FlareDialog>
 

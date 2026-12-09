@@ -1,0 +1,31 @@
+@inherits LocalizedPage
+
+@* Two modal dialogs in one page. The second opens from inside the first, so the overlay stack must
+   keep only the top one Escape-closeable and return focus to the button that opened it. *@
+<FlareButton OnClick="@(() => _first = true)">@GalleryStrings.Dialog_OpenFirst</FlareButton>
+
+<FlareDialog @bind-Visible="_first" Title="@GalleryStrings.Dialog_FirstTitle">
+    <ChildContent>
+        <FlareStack Gap="FlareSpacing.Medium">
+            <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Dialog_FirstBody</FlareText>
+            <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => _second = true)">@GalleryStrings.Dialog_OpenSecond</FlareButton>
+        </FlareStack>
+    </ChildContent>
+    <ActionsContent>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _first = false)">@GalleryStrings.Dialog_Close</FlareButton>
+    </ActionsContent>
+</FlareDialog>
+
+<FlareDialog @bind-Visible="_second" Title="@GalleryStrings.Dialog_SecondTitle">
+    <ChildContent>
+        <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Dialog_SecondBody</FlareText>
+    </ChildContent>
+    <ActionsContent>
+        <FlareButton Variant="ButtonVariant.Filled" OnClick="@(() => _second = false)">@GalleryStrings.Dialog_Done</FlareButton>
+    </ActionsContent>
+</FlareDialog>
+
+@code {
+    private bool _first;
+    private bool _second;
+}

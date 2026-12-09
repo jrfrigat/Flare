@@ -4,23 +4,23 @@
    in the middle of an empty screen; with it the panel spends the whole height it has and the grid
    spends what the panel leaves. *@
 <FlareStack Row="true" Gap="FlareSpacing.Medium" Wrap="true">
-    <FlareSwitch @bind-Value="_fill" Label="FillHeight on the dialog and the grid" />
-    <FlareButton OnClick="@(() => _visible = true)">Open</FlareButton>
+    <FlareSwitch @bind-Value="_fill" Label="@GalleryStrings.Dialog_FillEvery" />
+    <FlareButton OnClick="@(() => _visible = true)">@GalleryStrings.Dialog_Open</FlareButton>
 </FlareStack>
 
-<FlareDialog @bind-Visible="_visible" Title="Invoices" Size="DialogSize.Lg" FillHeight="_fill">
+<FlareDialog @bind-Visible="_visible" Title="@GalleryStrings.Dialog_Invoices" Size="DialogSize.Lg" FillHeight="_fill">
     <ChildContent>
         <FlareDataGrid Items="@_invoices" FillHeight="_fill" Height="@(_fill ? null : "260px")"
                        Striped="true" Hoverable="true">
             <Columns>
-                <FlareColumn Title="Invoice" Field="@(i => i.Number)" Width="120px" />
-                <FlareColumn Title="Customer" Field="@(i => i.Customer)" Sortable="true" />
-                <FlareColumn Title="Total" Field="@(i => i.Total)" Type="ColumnDataType.Number" Format="N2" Sortable="true" Width="130px" />
+                <FlareColumn Title="@GalleryStrings.Dialog_Invoice" Field="@(i => i.Number)" Width="120px" />
+                <FlareColumn Title="@GalleryStrings.Dialog_Customer" Field="@(i => i.Customer)" Sortable="true" />
+                <FlareColumn Title="@GalleryStrings.Dialog_Total" Field="@(i => i.Total)" Type="ColumnDataType.Number" Format="N2" Sortable="true" Width="130px" />
             </Columns>
         </FlareDataGrid>
     </ChildContent>
     <ActionsContent>
-        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _visible = false)">Close</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _visible = false)">@GalleryStrings.Dialog_Close</FlareButton>
     </ActionsContent>
 </FlareDialog>
 

@@ -8,10 +8,10 @@
 
     private async Task ShowPrompt()
     {
-        var result = await MsgBox.PromptAsync("Enter your name", "Name", "Alice");
+        var result = await MsgBox.PromptAsync(GalleryStrings.Dialog_PromptTitle, GalleryStrings.Dialog_Name, GalleryStrings.Dialog_PromptDefault);
         if (result is not null)
-            Snackbar.Show($"Hello, {result}!", SnackbarSeverity.Success);
+            Snackbar.Show(string.Format(GalleryStrings.Dialog_Hello, result), SnackbarSeverity.Success);
         else
-            Snackbar.Show("Cancelled", SnackbarSeverity.Normal);
+            Snackbar.Show(GalleryStrings.Dialog_Cancelled, SnackbarSeverity.Normal);
     }
 }

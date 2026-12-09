@@ -4592,6 +4592,156 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Dialog_FillHeight" xml:space="preserve">
     <value>Full-height dialog</value>
   </data>
+  <data name="Dialog_Stack" xml:space="preserve">
+    <value>Stacked dialogs</value>
+  </data>
+  <data name="Dialog_EdgeCases" xml:space="preserve">
+    <value>Long actions &amp; RTL</value>
+  </data>
+  <data name="Dialog_InlineOpen" xml:space="preserve">
+    <value>Open inline dialog</value>
+  </data>
+  <data name="Dialog_InlineServiceConfirm" xml:space="preserve">
+    <value>Service confirm</value>
+  </data>
+  <data name="Dialog_InlineServiceAlert" xml:space="preserve">
+    <value>Service alert</value>
+  </data>
+  <data name="Dialog_InlineMessageBox" xml:space="preserve">
+    <value>Message box prompt</value>
+  </data>
+  <data name="Dialog_InlineTitle" xml:space="preserve">
+    <value>Flare dialog</value>
+  </data>
+  <data name="Dialog_InlineBody" xml:space="preserve">
+    <value>This dialog uses tokens from the active theme. Switch themes to see it update instantly - no page reload needed.</value>
+  </data>
+  <data name="Dialog_ConfirmButton" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Dialog_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Dialog_Deleted" xml:space="preserve">
+    <value>Deleted!</value>
+  </data>
+  <data name="Dialog_DeleteTitle" xml:space="preserve">
+    <value>Delete item</value>
+  </data>
+  <data name="Dialog_DeleteBody" xml:space="preserve">
+    <value>Are you sure you want to delete this item? This action cannot be undone.</value>
+  </data>
+  <data name="Dialog_Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="Dialog_AlertBody" xml:space="preserve">
+    <value>This is a programmatic alert dialog.</value>
+  </data>
+  <data name="Dialog_PromptTitle" xml:space="preserve">
+    <value>Enter your name</value>
+  </data>
+  <data name="Dialog_PromptDefault" xml:space="preserve">
+    <value>Alice</value>
+  </data>
+  <data name="Dialog_Hello" xml:space="preserve">
+    <value>Hello, {0}!</value>
+  </data>
+  <data name="Dialog_FillEvery" xml:space="preserve">
+    <value>FillHeight on the dialog and the grid</value>
+  </data>
+  <data name="Dialog_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Dialog_Invoices" xml:space="preserve">
+    <value>Invoices</value>
+  </data>
+  <data name="Dialog_Invoice" xml:space="preserve">
+    <value>Invoice</value>
+  </data>
+  <data name="Dialog_Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Dialog_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Dialog_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Dialog_OrderParams" xml:space="preserve">
+    <value>Order parameters</value>
+  </data>
+  <data name="Dialog_TakePromo" xml:space="preserve">
+    <value>Take promo into account</value>
+  </data>
+  <data name="Dialog_PromoWindow" xml:space="preserve">
+    <value>Promo sales window, days</value>
+  </data>
+  <data name="Dialog_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Dialog_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Dialog_OpenHero" xml:space="preserve">
+    <value>Open dialog with hero icon</value>
+  </data>
+  <data name="Dialog_DeleteFile" xml:space="preserve">
+    <value>Delete file?</value>
+  </data>
+  <data name="Dialog_HeroBody" xml:space="preserve">
+    <value>The hero icon is centered and uses the secondary color; a divider separates the header from the content.</value>
+  </data>
+  <data name="Dialog_OpenFirst" xml:space="preserve">
+    <value>Open first dialog</value>
+  </data>
+  <data name="Dialog_FirstTitle" xml:space="preserve">
+    <value>First dialog</value>
+  </data>
+  <data name="Dialog_FirstBody" xml:space="preserve">
+    <value>Focus stays inside this dialog. Open a second one to stack it; Escape closes only the top one.</value>
+  </data>
+  <data name="Dialog_OpenSecond" xml:space="preserve">
+    <value>Open second dialog</value>
+  </data>
+  <data name="Dialog_SecondTitle" xml:space="preserve">
+    <value>Second dialog</value>
+  </data>
+  <data name="Dialog_SecondBody" xml:space="preserve">
+    <value>Closing this dialog returns focus to the first one.</value>
+  </data>
+  <data name="Dialog_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Dialog_OpenLong" xml:space="preserve">
+    <value>Open long-title dialog</value>
+  </data>
+  <data name="Dialog_LongTitle" xml:space="preserve">
+    <value>Archive this project and all of its conversations?</value>
+  </data>
+  <data name="Dialog_LongBody" xml:space="preserve">
+    <value>The project will move to the archive. You can restore it later from the archive.</value>
+  </data>
+  <data name="Dialog_Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Dialog_Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Dialog_Archive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Dialog_OpenRtl" xml:space="preserve">
+    <value>Open RTL dialog</value>
+  </data>
+  <data name="Dialog_RtlTitle" xml:space="preserve">
+    <value>Account information</value>
+  </data>
+  <data name="Dialog_RtlBody" xml:space="preserve">
+    <value>The dialog lays out right to left: the close button and the action row sit at the inline end.</value>
+  </data>
+  <data name="Dialog_Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
   <data name="DataGrid_AutoVirtualTitle" xml:space="preserve">
     <value>Row recycling, decided by the grid</value>
   </data>

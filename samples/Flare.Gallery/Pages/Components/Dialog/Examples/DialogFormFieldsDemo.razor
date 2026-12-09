@@ -1,18 +1,18 @@
 @* A select and a numeric field inside a dialog: the popup list and the fields must keep mouse
    selection and focus inside the dialog. *@
-<FlareButton OnClick="@(() => _visible = true)">Order parameters</FlareButton>
+<FlareButton OnClick="@(() => _visible = true)">@GalleryStrings.Dialog_OrderParams</FlareButton>
 
-<FlareDialog @bind-Visible="_visible" Title="Order parameters">
+<FlareDialog @bind-Visible="_visible" Title="@GalleryStrings.Dialog_OrderParams">
     <ChildContent>
         <FlareStack Gap="FlareSpacing.Medium">
-            <FlareSelect TValue="bool?" @bind-Value="_promo" Label="Take promo into account"
-                         Items="_choices" ItemLabel="@(v => v == true ? "Yes" : "No")" />
-            <FlareNumericField TValue="int" @bind-Value="_days" Label="Promo sales window, days" Min="0" Max="100" />
+            <FlareSelect TValue="bool?" @bind-Value="_promo" Label="@GalleryStrings.Dialog_TakePromo"
+                         Items="_choices" ItemLabel="@(v => v == true ? GalleryStrings.Dialog_Yes : GalleryStrings.Dialog_No)" />
+            <FlareNumericField TValue="int" @bind-Value="_days" Label="@GalleryStrings.Dialog_PromoWindow" Min="0" Max="100" />
         </FlareStack>
     </ChildContent>
     <ActionsContent>
-        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _visible = false)">Cancel</FlareButton>
-        <FlareButton Variant="ButtonVariant.Filled" OnClick="@(() => _visible = false)">Save</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _visible = false)">@GalleryStrings.Dialog_BodyCancel</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" OnClick="@(() => _visible = false)">@GalleryStrings.Dialog_Save</FlareButton>
     </ActionsContent>
 </FlareDialog>
 
