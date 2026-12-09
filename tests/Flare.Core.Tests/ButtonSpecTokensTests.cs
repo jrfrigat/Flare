@@ -120,4 +120,23 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.TextSelectedColor]);
         Assert.Equal($"calc(var({Css.Tokens.Button.IconOnlySize.Md}) / 2)", flat[Css.Tokens.Button.IconOnlyRadius.Md]);
     }
+
+    [Fact]
+    public void Fluent_IconOnlyButtonsFollowTheControlHeights()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // Official icon-only ramp: small 24/20, medium 32/20, large 40/24.
+        Assert.Equal("1.5rem", flat[Css.Tokens.Button.Height.Sm]);
+        Assert.Equal("2rem", flat[Css.Tokens.Button.Height.Md]);
+        Assert.Equal("2.5rem", flat[Css.Tokens.Button.Height.Lg]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Button.IconSize.Sm]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Button.IconSize.Md]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Button.IconSize.Lg]);
+        Assert.Equal($"var({Css.Tokens.Button.IconSize.Sm})", flat[Css.Tokens.Button.IconOnlyIconSize.Sm]);
+        Assert.Equal($"var({Css.Tokens.Button.IconSize.Md})", flat[Css.Tokens.Button.IconOnlyIconSize.Md]);
+        Assert.Equal($"var({Css.Tokens.Button.IconSize.Lg})", flat[Css.Tokens.Button.IconOnlyIconSize.Lg]);
+        Assert.Equal($"var({Css.Tokens.Button.Height.Sm})", flat[Css.Tokens.Button.IconOnlySize.Sm]);
+        Assert.Equal($"var({Css.Tokens.Button.Height.Lg})", flat[Css.Tokens.Button.IconOnlySize.Lg]);
+    }
 }
