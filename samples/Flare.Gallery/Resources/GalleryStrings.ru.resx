@@ -1648,6 +1648,9 @@
   <data name="InputMask_Basic" xml:space="preserve">
     <value>Маски телефона, карты и даты</value>
   </data>
+  <data name="InputMask_Controlled" xml:space="preserve">
+    <value>Управляемое значение</value>
+  </data>
   <data name="Query_Title" xml:space="preserve">
     <value>Конструктор запросов</value>
   </data>

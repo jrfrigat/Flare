@@ -5986,7 +5986,16 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("InputMask_Basic", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Controlled value.
+        /// </summary>
+        public static string InputMask_Controlled {
+            get {
+                return ResourceManager.GetString("InputMask_Controlled", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на FlareMaskedField - fixed-format masked text input..
         /// </summary>

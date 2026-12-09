@@ -5,9 +5,14 @@
     <FlareMaskedField @bind-Value="_dateManual" Mask="##/##/####" Label="Date (AutoApply=false)" Placeholder="Type slashes yourself" AutoApply="false" />
     <FlareMaskedField @bind-Value="_ip" Preset="MaskPreset.IpAddress" Label="IP address (preset)" />
     <FlareMaskedField @bind-Value="_ssn" Preset="MaskPreset.Ssn" Label="SSN (preset)" />
+    <FlareMaskedField @bind-Value="_controlled" Mask="###-###" Label="@GalleryStrings.InputMask_Controlled" Placeholder="123-456" />
+    <FlareStack Row Gap="FlareSpacing.Small">
+        <FlareButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm" OnClick="@(() => _controlled = "123456")">@GalleryStrings.Services_DynamicLoad</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm" OnClick="@(() => _controlled = null)">@GalleryStrings.Forms_Reset</FlareButton>
+    </FlareStack>
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">
-    Phone: @_phone · Card: @_card · Date: @_date · Manual: @_dateManual · IP: @_ip · SSN: @_ssn
+    Phone: @_phone · Card: @_card · Date: @_date · Manual: @_dateManual · IP: @_ip · SSN: @_ssn · Controlled: @_controlled
 </FlareText>
 
 @code {
@@ -17,4 +22,5 @@
     private string? _dateManual;
     private string? _ip;
     private string? _ssn;
+    private string? _controlled;
 }

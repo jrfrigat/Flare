@@ -1648,6 +1648,9 @@ Read the card, check the tests, and report what is left.</value>
   <data name="InputMask_Basic" xml:space="preserve">
     <value>Phone, card &amp; date masks</value>
   </data>
+  <data name="InputMask_Controlled" xml:space="preserve">
+    <value>Controlled value</value>
+  </data>
   <data name="Query_Title" xml:space="preserve">
     <value>Query Builder</value>
   </data>
