@@ -1,0 +1,20 @@
+@* Several decorative placeholders belong to one loading region: the region owns role=status and the
+   bars stay aria-hidden. A stand-alone placeholder uses Announce so it is the single owner itself. *@
+<FlareStack Gap="FlareSpacing.Large">
+    <FlareStack Gap="FlareSpacing.Small">
+        <FlareCard Variant="CardVariant.Outlined" Padding="FlareSpacing.Medium"
+                   role="status" aria-busy="true" aria-label="@GalleryStrings.Skeleton_Loading">
+            <FlareStack Gap="FlareSpacing.Small">
+                <FlareSkeleton Variant="SkeletonVariant.Text" Width="60%" Height="1.25rem" />
+                <FlareSkeleton Variant="SkeletonVariant.Text" Height="0.875rem" />
+                <FlareSkeleton Variant="SkeletonVariant.Text" Width="80%" Height="0.875rem" />
+            </FlareStack>
+        </FlareCard>
+        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">@GalleryStrings.Skeleton_DecorativeDesc</FlareText>
+    </FlareStack>
+
+    <FlareStack Row="true" Wrap="true" Gap="FlareSpacing.Medium" Align="FlareAlignItems.Center">
+        <FlareSkeleton Announce="true" Variant="SkeletonVariant.Circle" Width="2rem" Height="2rem" />
+        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">@GalleryStrings.Skeleton_AnnounceDesc</FlareText>
+    </FlareStack>
+</FlareStack>

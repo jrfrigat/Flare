@@ -11083,6 +11083,42 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Announcement.
+        /// </summary>
+        public static string Skeleton_A11y {
+            get {
+                return ResourceManager.GetString("Skeleton_A11y", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Loading content.
+        /// </summary>
+        public static string Skeleton_Loading {
+            get {
+                return ResourceManager.GetString("Skeleton_Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Decorative placeholders are hidden from assistive technology; one status on the region announces the load..
+        /// </summary>
+        public static string Skeleton_DecorativeDesc {
+            get {
+                return ResourceManager.GetString("Skeleton_DecorativeDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на A single skeleton with Announce=true owns the status for an isolated placeholder..
+        /// </summary>
+        public static string Skeleton_AnnounceDesc {
+            get {
+                return ResourceManager.GetString("Skeleton_AnnounceDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на FlareSkeleton placeholders for loading states..
         /// </summary>
         public static string Skeleton_Subtitle {

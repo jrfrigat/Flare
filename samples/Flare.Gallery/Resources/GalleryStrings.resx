@@ -2725,6 +2725,18 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Skeleton_Animation" xml:space="preserve">
     <value>Animation (Wave / Pulse / None)</value>
   </data>
+  <data name="Skeleton_A11y" xml:space="preserve">
+    <value>Announcement</value>
+  </data>
+  <data name="Skeleton_Loading" xml:space="preserve">
+    <value>Loading content</value>
+  </data>
+  <data name="Skeleton_DecorativeDesc" xml:space="preserve">
+    <value>Decorative placeholders are hidden from assistive technology; one status on the region announces the load.</value>
+  </data>
+  <data name="Skeleton_AnnounceDesc" xml:space="preserve">
+    <value>A single skeleton with Announce=true owns the status for an isolated placeholder.</value>
+  </data>
   <data name="Progress_Buffer" xml:space="preserve">
     <value>Buffer</value>
   </data>

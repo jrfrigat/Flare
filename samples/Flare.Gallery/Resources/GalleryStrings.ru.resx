@@ -2725,6 +2725,18 @@
   <data name="Skeleton_Animation" xml:space="preserve">
     <value>Анимация (Wave / Pulse / None)</value>
   </data>
+  <data name="Skeleton_A11y" xml:space="preserve">
+    <value>Объявление</value>
+  </data>
+  <data name="Skeleton_Loading" xml:space="preserve">
+    <value>Загрузка содержимого</value>
+  </data>
+  <data name="Skeleton_DecorativeDesc" xml:space="preserve">
+    <value>Декоративные заглушки скрыты от скринридера; о загрузке сообщает один статус на области.</value>
+  </data>
+  <data name="Skeleton_AnnounceDesc" xml:space="preserve">
+    <value>Отдельная заглушка с Announce=true сама объявляет статус.</value>
+  </data>
   <data name="Progress_Buffer" xml:space="preserve">
     <value>Буферный</value>
   </data>
