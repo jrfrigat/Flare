@@ -222,12 +222,13 @@ internal class VisualStudioTokens
         PaddingInlineLg = "1.125rem",
         PaddingInlineXl = "1.375rem",
 
-        // Tight 4px corners on every size.
+        // Tight 4px corners on every size - the README's "square corners" claim covers the whole ramp,
+        // and the larger shape steps would read as a rounded control in an IDE chrome.
         RadiusXs = CornerRadiusTokens.All("var(--flare-shape-small)"),
         RadiusSm = CornerRadiusTokens.All("var(--flare-shape-small)"),
         RadiusMd = CornerRadiusTokens.All("var(--flare-shape-small)"),
-        RadiusLg = CornerRadiusTokens.All("var(--flare-shape-medium)"),
-        RadiusXl = CornerRadiusTokens.All("var(--flare-shape-large)"),
+        RadiusLg = CornerRadiusTokens.All("var(--flare-shape-small)"),
+        RadiusXl = CornerRadiusTokens.All("var(--flare-shape-small)"),
 
         // A toggled tool-window button in Visual Studio changes colour and stays exactly where it is;
         // reshaping on selection would read as a different control appearing.

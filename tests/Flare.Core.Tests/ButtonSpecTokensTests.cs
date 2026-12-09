@@ -1,7 +1,9 @@
 using Flare.Abstractions;
 using Flare.Theme.FluentUI2;
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 
 namespace Flare.Core.Tests;
@@ -64,5 +66,30 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("0", flat[Css.Tokens.Button.IconInset]);
         Assert.Equal("0", flat[Css.Tokens.Button.TextIconInset]);
         Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.Radius.LgTopLeft]);
+    }
+
+    [Fact]
+    public void Md3_SetsTheComposeMinWidthOnTheSpecSize()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        Assert.Equal("3.625rem", flat[Css.Tokens.Button.MinWidthBySize.Md]); // 58dp
+    }
+
+    [Fact]
+    public void Md2_KeepsTheSixTimesFourPixelRedline()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Spacing.S32})", flat[Css.Tokens.Button.MinWidth]);
+    }
+
+    [Fact]
+    public void VisualStudio_KeepsFourPixelCornersAtEverySize()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.Radius.LgTopLeft]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.Radius.XlTopLeft]);
     }
 }

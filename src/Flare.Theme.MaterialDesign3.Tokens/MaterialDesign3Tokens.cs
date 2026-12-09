@@ -247,6 +247,9 @@ public class MaterialDesign3Tokens
         SelectedRadiusLg = "calc(var(--flare-btn-height-lg) / 2)",
         SelectedRadiusXl = "calc(var(--flare-btn-height-xl) / 2)",
         LoadingOpacity = "0.8",
+        // Compose ButtonDefaults.MinWidth = 58.dp, the baseline redline for the spec size. Flare's
+        // extension steps around Md stay content-sized.
+        MinWidthMd = "3.625rem",
         // A text button takes half the contained padding: 12dp against 24dp at M (md.comp.text-button),
         // and the same halving across the rest of the ladder.
         TextPaddingInlineXs = "0.375rem",

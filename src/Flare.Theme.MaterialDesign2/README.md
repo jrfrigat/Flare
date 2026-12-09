@@ -60,5 +60,7 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
 - **Elevation carries the hierarchy** rather than tonal surface colour: M2 leans on shadows where M3
   leans on surface tints.
 - **Uppercase button labels**, which M3 abandoned.
+- **The spec's 36dp button is the default; the XS-XL ladder is a Flare extension.** Every step keeps
+  the 64dp minimum width and the 4dp corner the M2 redline names.
 
 Requires `Flare.Components`. Repository & docs: https://github.com/jrfrigat/Flare  -  MIT licensed.
