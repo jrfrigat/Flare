@@ -16,9 +16,11 @@
     <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Delete" Color="@Colors.Error" AriaLabel="@GalleryStrings.ButtonExtras_AriaDelete" />
 </FlareStack>
 
-<FlarePaper Outlined="true" Padding="FlareSpacing.Small" MarginBlockStart="FlareSpacing.Medium">
-    <FlareStack Row Justify="FlareJustifyContent.SpaceBetween" Align="FlareAlignItems.Center">
-        <FlareIconButton Icon="@MaterialDesign3Icons.Regular.ChevronLeft" Edge="ButtonEdge.Start" AriaLabel="@GalleryStrings.ButtonExtras_AriaSettings" />
-        <FlareIconButton Icon="@MaterialDesign3Icons.Regular.ChevronRight" Edge="ButtonEdge.End" AriaLabel="@GalleryStrings.ButtonExtras_AriaSettings" />
-    </FlareStack>
-</FlarePaper>
+<FlareStack MarginBlockStart="FlareSpacing.Medium">
+    <FlarePaper Outlined="true" Padding="FlareSpacing.Small">
+        <FlareStack Row Justify="FlareJustifyContent.SpaceBetween" Align="FlareAlignItems.Center">
+            <FlareIconButton Icon="@MaterialDesign3Icons.Regular.ChevronLeft" Edge="ButtonEdge.Start" AriaLabel="@GalleryStrings.ButtonExtras_AriaSettings" />
+            <FlareIconButton Icon="@MaterialDesign3Icons.Regular.ChevronRight" Edge="ButtonEdge.End" AriaLabel="@GalleryStrings.ButtonExtras_AriaSettings" />
+        </FlareStack>
+    </FlarePaper>
+</FlareStack>
