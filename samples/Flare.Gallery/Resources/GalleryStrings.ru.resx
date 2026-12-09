@@ -1398,6 +1398,18 @@
   <data name="EmptyState_Retry" xml:space="preserve">
     <value>Повторить</value>
   </data>
+  <data name="EmptyState_NoItems" xml:space="preserve">
+    <value>Нет элементов</value>
+  </data>
+  <data name="EmptyState_EmptyList" xml:space="preserve">
+    <value>Этот список пуст.</value>
+  </data>
+  <data name="EmptyState_NoNotifications" xml:space="preserve">
+    <value>Нет уведомлений</value>
+  </data>
+  <data name="EmptyState_AllCaughtUp" xml:space="preserve">
+    <value>Все прочитано!</value>
+  </data>
   <data name="EmptyState_Loading" xml:space="preserve">
     <value>Загрузка…</value>
   </data>

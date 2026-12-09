@@ -1398,6 +1398,18 @@
   <data name="EmptyState_Retry" xml:space="preserve">
     <value>Retry</value>
   </data>
+  <data name="EmptyState_NoItems" xml:space="preserve">
+    <value>No items</value>
+  </data>
+  <data name="EmptyState_EmptyList" xml:space="preserve">
+    <value>This list is empty.</value>
+  </data>
+  <data name="EmptyState_NoNotifications" xml:space="preserve">
+    <value>No notifications</value>
+  </data>
+  <data name="EmptyState_AllCaughtUp" xml:space="preserve">
+    <value>You're all caught up!</value>
+  </data>
   <data name="EmptyState_Loading" xml:space="preserve">
     <value>Loading…</value>
   </data>

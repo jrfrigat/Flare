@@ -4681,6 +4681,42 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("EmptyState_Retry", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на No items.
+        /// </summary>
+        public static string EmptyState_NoItems {
+            get {
+                return ResourceManager.GetString("EmptyState_NoItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на This list is empty..
+        /// </summary>
+        public static string EmptyState_EmptyList {
+            get {
+                return ResourceManager.GetString("EmptyState_EmptyList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на No notifications.
+        /// </summary>
+        public static string EmptyState_NoNotifications {
+            get {
+                return ResourceManager.GetString("EmptyState_NoNotifications", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на You're all caught up!.
+        /// </summary>
+        public static string EmptyState_AllCaughtUp {
+            get {
+                return ResourceManager.GetString("EmptyState_AllCaughtUp", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Ищет локализованную строку, похожую на Search the list.
