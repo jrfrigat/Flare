@@ -1,12 +1,11 @@
 <FlareStack Gap="FlareSpacing.Small">
     <FlareText Typo="TypographyScale.BodyMedium">
-        A fixed "back to top" button that appears once you scroll the content down past a configurable
-        threshold. Scroll this page down - it appears in the bottom-right corner; click it to glide back up.
+        @GalleryStrings.ScrollTop_Intro
     </FlareText>
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
-        Usage: <FlareCode>&lt;FlareScrollTop Threshold="200" /&gt;</FlareCode> watches the page (window). Pass
-        <FlareCode>Selector</FlareCode> to watch an app-shell scroll container instead - this Gallery scrolls its
-        <FlareCode>&lt;main&gt;</FlareCode>, so the demo uses <FlareCode>Selector=".flare-layout-content"</FlareCode>.
+        @GalleryStrings.ScrollTop_UsageIntro <FlareCode>&lt;FlareScrollTop Threshold="200" /&gt;</FlareCode> @GalleryStrings.ScrollTop_UsageWatches
+        <FlareCode>Selector</FlareCode> @GalleryStrings.ScrollTop_UsageSelector
+        <FlareCode>&lt;main&gt;</FlareCode>, @GalleryStrings.ScrollTop_UsageCode <FlareCode>Selector=".flare-layout-content"</FlareCode>.
     </FlareText>
 
     <FlareDivider />
@@ -16,8 +15,7 @@
     {
         var n = i;
         <FlareText Typo="TypographyScale.BodyMedium">
-            <FlareText Element="strong" Inherit>@n.</FlareText> Keep scrolling down. The back-to-top button fades in once you pass the
-            200px threshold, and clicking it smoothly returns you to the top of the content.
+            <FlareText Element="strong" Inherit>@n.</FlareText> @GalleryStrings.ScrollTop_FillerText
         </FlareText>
     }
 

@@ -1945,6 +1945,24 @@ Read the card, check the tests, and report what is left.</value>
   <data name="ScrollTop_Basic" xml:space="preserve">
     <value>Back to top (threshold)</value>
   </data>
+  <data name="ScrollTop_Intro" xml:space="preserve">
+    <value>A fixed back-to-top button that appears once you scroll the content down past a configurable threshold. Scroll this page down - it appears in the bottom-right corner; click it to glide back up.</value>
+  </data>
+  <data name="ScrollTop_UsageIntro" xml:space="preserve">
+    <value>Usage:</value>
+  </data>
+  <data name="ScrollTop_UsageWatches" xml:space="preserve">
+    <value>watches the page (window). Pass</value>
+  </data>
+  <data name="ScrollTop_UsageSelector" xml:space="preserve">
+    <value>to watch an app-shell scroll container instead - this Gallery scrolls its</value>
+  </data>
+  <data name="ScrollTop_UsageCode" xml:space="preserve">
+    <value>so the demo uses</value>
+  </data>
+  <data name="ScrollTop_FillerText" xml:space="preserve">
+    <value>Keep scrolling down. The back-to-top button fades in once you pass the 200px threshold, and clicking it smoothly returns you to the top of the content.</value>
+  </data>
   <data name="Layout_StackRow" xml:space="preserve">
     <value>Stack (Row)</value>
   </data>

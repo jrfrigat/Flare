@@ -9965,6 +9965,60 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("ScrollTop_Basic", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на A fixed back-to-top button that appears once you scroll the content down past a configurable threshold. Scroll this page down - it appears in the bottom-right corner; click it to glide back up.
+        /// </summary>
+        public static string ScrollTop_Intro {
+            get {
+                return ResourceManager.GetString("ScrollTop_Intro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Usage:.
+        /// </summary>
+        public static string ScrollTop_UsageIntro {
+            get {
+                return ResourceManager.GetString("ScrollTop_UsageIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на watches the page (window). Pass.
+        /// </summary>
+        public static string ScrollTop_UsageWatches {
+            get {
+                return ResourceManager.GetString("ScrollTop_UsageWatches", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на to watch an app-shell scroll container instead - this Gallery scrolls its.
+        /// </summary>
+        public static string ScrollTop_UsageSelector {
+            get {
+                return ResourceManager.GetString("ScrollTop_UsageSelector", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на so the demo uses.
+        /// </summary>
+        public static string ScrollTop_UsageCode {
+            get {
+                return ResourceManager.GetString("ScrollTop_UsageCode", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Keep scrolling down. The back-to-top button fades in once you pass the 200px threshold, and clicking it smoothly returns you to the top of the content.
+        /// </summary>
+        public static string ScrollTop_FillerText {
+            get {
+                return ResourceManager.GetString("ScrollTop_FillerText", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на FlareScrollTop - a back-to-top button shown past a scroll threshold..

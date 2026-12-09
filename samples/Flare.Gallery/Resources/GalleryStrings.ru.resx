@@ -1945,6 +1945,24 @@
   <data name="ScrollTop_Basic" xml:space="preserve">
     <value>Наверх (порог)</value>
   </data>
+  <data name="ScrollTop_Intro" xml:space="preserve">
+    <value>Фиксированная кнопка возврата наверх, которая появляется после прокрутки содержимого дальше настраиваемого порога. Прокрутите страницу вниз - кнопка появится в правом нижнем углу; нажмите ее, чтобы плавно вернуться наверх.</value>
+  </data>
+  <data name="ScrollTop_UsageIntro" xml:space="preserve">
+    <value>Использование:</value>
+  </data>
+  <data name="ScrollTop_UsageWatches" xml:space="preserve">
+    <value>следит за страницей (window). Передайте</value>
+  </data>
+  <data name="ScrollTop_UsageSelector" xml:space="preserve">
+    <value>чтобы вместо этого следить за контейнером прокрутки оболочки приложения - эта Gallery прокручивает свой</value>
+  </data>
+  <data name="ScrollTop_UsageCode" xml:space="preserve">
+    <value>поэтому демо использует</value>
+  </data>
+  <data name="ScrollTop_FillerText" xml:space="preserve">
+    <value>Прокручивайте вниз. Кнопка возврата наверх появляется после порога 200px, а нажатие плавно возвращает к началу содержимого.</value>
+  </data>
   <data name="Layout_StackRow" xml:space="preserve">
     <value>Стек (строка)</value>
   </data>
