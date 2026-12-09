@@ -37,6 +37,14 @@
         box-shadow: none;
     }
 
+    /* The M2 toggle is a checkable outlined button, and MDC's checked state repaints its 1dp frame
+       primary (mtrl_btn_stroke_color_selector). Material 3 - where Flare's toggle table comes from -
+       drops the outlined frame when checked, so the core selected paint leaves it transparent and this
+       language states its own. --fc-main keeps a Color set on the button in charge. */
+    .flare-btn--outlined.flare-btn--selected {
+        border-color: var(--fc-main, var(--flare-color-primary));
+    }
+
     /* MD2 tabs use UPPERCASE labels. */
     .flare-tabs__tab {
         text-transform: uppercase;

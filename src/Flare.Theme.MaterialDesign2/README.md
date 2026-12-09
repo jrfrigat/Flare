@@ -27,7 +27,7 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
 | Material 2 | Flare | How you select it |
 | :-- | :-- | :-- |
 | Buttons (contained, outlined, text) | `FlareButton` | `Variant="ButtonVariant.Filled\|Outlined\|Text"` - "contained" is `Filled` |
-| Toggle buttons | `FlareToggleButton`, `FlareButtonGroup` | |
+| Toggle buttons | `FlareToggleButton`, `FlareButtonGroup` | `Variant="ButtonVariant.Outlined"` is the M2 toggle; the other variants are Flare extensions |
 | Floating action button (regular, mini, extended) | `FlareFloatingActionButton` | `Size`; set `Label` for the extended one |
 | Icon buttons | `FlareIconButton` | |
 | Cards | `FlareCard` | M2 draws one card; `Variant` still offers M3's three |
@@ -65,6 +65,12 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   selection lands there; the filled/tonal/outlined icon variants are Flare extensions. The M2 48dp
   control has no exact step in Flare's 28/32/36/44/52 grid - the 2026-11-22 grid decision, which
   keeps a button and a field of the same size aligned, wins over the external spec.
+- **The toggle is the checkable outlined button.** M2 draws it as an outlined button: a transparent
+  container with a 1dp outline-variant frame and an on-surface-variant label at rest. Selection paints
+  an 8% primary wash on the container and turns the label and the frame primary, as MDC's checked
+  colour selectors do. That is the `Outlined` variant; the `Tonal` variant (Flare's default) and the
+  filled and elevated ones are Flare extensions. The 48dp redline belongs to the icon toggle
+  (12 + 24 + 12), so a labelled toggle keeps the button's own height.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

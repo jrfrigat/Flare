@@ -264,16 +264,18 @@ internal static class MaterialDesign2Tokens
         SelectedRadiusMd = "4px",
         SelectedRadiusLg = "4px",
         SelectedRadiusXl = "4px",
-        // Selection is the accent here, whatever the variant: this language does not send each variant
-        // somewhere different the way Material does, it just says "on" in the accent colour. The one
-        // thing it cannot do is repeat a variant s own resting colour - a selected tonal button painted
-        // secondary-container would be indistinguishable from an unselected one, which is exactly what
-        // happened when these four pairs were first filled in - so every variant travels to the accent,
-        // and the filled toggle starts from a neutral container rather than from the accent it ends on.
+        // M2's own toggle is the checkable outlined button. MDC paints the checked container with
+        // colorPrimary at 8%, and the checked label and 1dp frame with colorPrimary
+        // (mtrl_btn_text_btn_bg_color_selector, mtrl_text_btn_text_color_selector,
+        // mtrl_btn_stroke_color_selector); the frame is painted by md2-base.css because Material 3 - the
+        // language Flare's core toggle table comes from - drops the outlined frame when checked.
+        // The tonal, filled and elevated toggles are Flare extensions: they keep the simpler "selection
+        // is the accent" answer, and the filled toggle starts from a neutral container so it does not
+        // already look chosen.
         TonalSelectedBg = "var(--flare-color-primary)",
         TonalSelectedColor = "var(--flare-color-on-primary)",
-        OutlinedSelectedBg = "var(--flare-color-primary)",
-        OutlinedSelectedColor = "var(--flare-color-on-primary)",
+        OutlinedSelectedBg = "color-mix(in srgb, var(--flare-color-primary) 8%, transparent)",
+        OutlinedSelectedColor = "var(--flare-color-primary)",
         FilledUnselectedBg = "var(--flare-color-surface-container)",
         FilledUnselectedColor = "var(--flare-color-on-surface-variant)",
         // The tonal toggle keeps its variant's container until selected.

@@ -27,7 +27,7 @@ Flare, который обслуживает и понятие из M3. Там, 
 | Material 2 | Flare | Чем выбирается |
 | :-- | :-- | :-- |
 | Кнопки (contained, outlined, text) | `FlareButton` | `Variant="ButtonVariant.Filled\|Outlined\|Text"` - «contained» это `Filled` |
-| Toggle-кнопки | `FlareToggleButton`, `FlareButtonGroup` | |
+| Toggle-кнопки | `FlareToggleButton`, `FlareButtonGroup` | `Variant="ButtonVariant.Outlined"` - это toggle из M2; остальные варианты - расширения Flare |
 | Floating action button (обычный, mini, extended) | `FlareFloatingActionButton` | `Size`; для расширенного задайте `Label` |
 | Иконочные кнопки | `FlareIconButton` | |
 | Карточки | `FlareCard` | M2 рисует одну карточку; `Variant` все равно предлагает три из M3 |
@@ -66,6 +66,12 @@ Flare, который обслуживает и понятие из M3. Там, 
   варианты иконки - расширения Flare. Управление 48dp из M2 не имеет точной ступени в сетке
   Flare 28/32/36/44/52: решение о единой сетке (2026-11-22), которое держит кнопку и поле одного
   размера на одной высоте, важнее внешней спеки.
+- **Переключатель - это checkable outlined-кнопка.** M2 рисует его как outlined-кнопку: прозрачный
+  контейнер с рамкой 1dp outline-variant и подписью on-surface-variant в покое. При выборе контейнер
+  получает заливку primary 8%, а подпись и рамка становятся primary, как в checked-селекторах MDC.
+  Это вариант `Outlined`; `Tonal` (значение Flare по умолчанию), filled и elevated - расширения
+  Flare. Redline 48dp относится к иконочному переключателю (12 + 24 + 12), поэтому текстовый
+  переключатель сохраняет высоту кнопки.
 - **Split button - расширение Flare.** В M2 его нет, поэтому Flare соединяет две Material-кнопки
   швом 2dp: угол темы 4px на внешних краях и на шве, квадратный триггер по размеру caret и
   собственный inline padding кнопки.

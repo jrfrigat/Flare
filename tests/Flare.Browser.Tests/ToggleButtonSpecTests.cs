@@ -75,4 +75,67 @@ public sealed class ToggleButtonSpecTests(BrowserFixture fixture) : IClassFixtur
         Assert.Equal(colors[42], colors[40]);
         Assert.Equal(colors[43], colors[41]);
     }
+
+    [Fact]
+    public async Task Md2OutlinedTogglePaintsTheCheckedWashAndPrimaryFrame()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'md2');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/toggle-button-spec");
+        await page.WaitForSelectorAsync(".flare-theme-md2 #tg-outlined-on");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        // The theme applies after the first render, so the paint transitions into place.
+        await page.WaitForFunctionAsync("""
+            () => {
+              const el = document.querySelector('#tg-outlined-on');
+              const cs = getComputedStyle(el);
+              const probe = document.createElement('span');
+              probe.style.color = getComputedStyle(el).getPropertyValue('--flare-color-primary').trim();
+              document.body.appendChild(probe);
+              const primary = getComputedStyle(probe).color;
+              probe.remove();
+              return cs.color === primary && cs.borderTopColor === primary;
+            }
+            """);
+
+        var values = await page.EvaluateAsync<string[]>("""
+            () => {
+              const resolve = (el, name) => {
+                const probe = document.createElement('span');
+                probe.style.color = getComputedStyle(el).getPropertyValue(name).trim();
+                document.body.appendChild(probe);
+                const c = getComputedStyle(probe).color;
+                probe.remove();
+                return c;
+              };
+              const wash = (el) => {
+                const probe = document.createElement('span');
+                probe.style.color = 'color-mix(in srgb, '
+                  + getComputedStyle(el).getPropertyValue('--flare-color-primary').trim() + ' 8%, transparent)';
+                document.body.appendChild(probe);
+                const c = getComputedStyle(probe).color;
+                probe.remove();
+                return c;
+              };
+              const on = document.querySelector('#tg-outlined-on');
+              const off = document.querySelector('#tg-outlined-off');
+              return [
+                getComputedStyle(on).backgroundColor, wash(on),
+                getComputedStyle(on).color, resolve(on, '--flare-color-primary'),
+                getComputedStyle(on).borderTopColor,
+                getComputedStyle(off).backgroundColor,
+                getComputedStyle(off).color, resolve(off, '--flare-color-on-surface-variant'),
+                getComputedStyle(off).borderTopColor, resolve(off, '--flare-color-outline-variant')
+              ];
+            }
+            """);
+
+        Assert.Equal(values[1], values[0]);           // checked container: primary at 8%
+        Assert.Equal(values[3], values[2]);           // checked label: primary
+        Assert.Equal(values[3], values[4]);           // checked frame: primary (md2-base.css)
+        Assert.Equal("rgba(0, 0, 0, 0)", values[5]);  // unchecked container: transparent
+        Assert.Equal(values[7], values[6]);           // unchecked label: on-surface-variant
+        Assert.Equal(values[9], values[8]);           // unchecked frame: outline-variant
+    }
 }

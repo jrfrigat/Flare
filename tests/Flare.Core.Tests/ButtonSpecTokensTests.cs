@@ -87,6 +87,23 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void Md2_OutlinedTogglePaintsTheCheckedWash()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        // MDC's checkable outlined button (mtrl_btn_text_btn_bg_color_selector and
+        // mtrl_text_btn_text_color_selector): the checked container is colorPrimary at 8% and the checked
+        // label is colorPrimary. The checked frame is colorPrimary too, painted by md2-base.css because
+        // Material 3's outlined toggle drops its frame when checked.
+        Assert.Equal("color-mix(in srgb, var(--flare-color-primary) 8%, transparent)",
+            flat[Css.Tokens.Button.Toggle.OutlinedSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.OutlinedSelectedColor]);
+        // Unchecked is the theme's outlined pair: on-surface-variant label on the on-surface-12% frame.
+        Assert.Equal($"var({Css.Tokens.Color.OnSurfaceVariant})", flat[Css.Tokens.Button.OutlinedColor]);
+        Assert.Equal($"var({Css.Tokens.Color.OutlineVariant})", flat[Css.Tokens.Button.OutlinedBorderColor]);
+    }
+
+    [Fact]
     public void VisualStudio_KeepsFourPixelCornersAtEverySize()
     {
         var flat = new VisualStudioTheme().Design.FlattenDesign();
