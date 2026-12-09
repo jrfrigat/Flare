@@ -4273,6 +4273,18 @@ Read the card, check the tests, and report what is left.</value>
   <data name="SplitButton_Export" xml:space="preserve">
     <value>Export</value>
   </data>
+  <data name="SplitButton_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SplitButton_SaveAll" xml:space="preserve">
+    <value>Save all</value>
+  </data>
+  <data name="SplitButton_OpenMenu" xml:space="preserve">
+    <value>Open menu</value>
+  </data>
+  <data name="SplitButton_CloseMenu" xml:space="preserve">
+    <value>Close menu</value>
+  </data>
   <data name="Kanban_ReadOnly" xml:space="preserve">
     <value>Read-only board</value>
   </data>

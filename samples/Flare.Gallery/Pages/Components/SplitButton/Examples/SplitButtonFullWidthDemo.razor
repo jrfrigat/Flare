@@ -2,15 +2,15 @@
    drive the dropdown programmatically. *@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="26rem">
     <FlareSplitButton @ref="_split" FullWidth Loading="@_loading" Variant="ButtonVariant.Filled" Color="FlareColor.Primary" OnClick="@SaveAsync">
-        <ChildContent>Save</ChildContent>
+        <ChildContent>@GalleryStrings.SplitButton_Save</ChildContent>
         <MenuItems>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs" OnClick="@SaveAsync">Save as…</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download">Export…</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs" OnClick="@SaveAsync">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download">@GalleryStrings.SplitButton_Export</FlareMenuItem>
         </MenuItems>
     </FlareSplitButton>
     <FlareStack Row Wrap Gap="FlareSpacing.Small">
-        <FlareButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm" OnClick="@(() => _split!.Open())">Open menu</FlareButton>
-        <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm" OnClick="@(() => _split!.Close())">Close menu</FlareButton>
+        <FlareButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm" OnClick="@(() => _split!.Open())">@GalleryStrings.SplitButton_OpenMenu</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm" OnClick="@(() => _split!.Close())">@GalleryStrings.SplitButton_CloseMenu</FlareButton>
     </FlareStack>
 </FlareStack>
 

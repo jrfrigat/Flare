@@ -4273,6 +4273,18 @@
   <data name="SplitButton_Export" xml:space="preserve">
     <value>Экспорт</value>
   </data>
+  <data name="SplitButton_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="SplitButton_SaveAll" xml:space="preserve">
+    <value>Сохранить все</value>
+  </data>
+  <data name="SplitButton_OpenMenu" xml:space="preserve">
+    <value>Открыть меню</value>
+  </data>
+  <data name="SplitButton_CloseMenu" xml:space="preserve">
+    <value>Закрыть меню</value>
+  </data>
   <data name="Kanban_ReadOnly" xml:space="preserve">
     <value>Доска только для чтения</value>
   </data>

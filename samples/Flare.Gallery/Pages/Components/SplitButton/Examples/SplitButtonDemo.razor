@@ -1,18 +1,18 @@
 <FlareStack Row Gap="FlareSpacing.Large" Wrap Align="FlareAlignItems.Center">
-    <FlareSplitButton Variant="ButtonVariant.Filled" OnClick="@(() => _last = "Save")">
-        <ChildContent>Save</ChildContent>
+    <FlareSplitButton Variant="ButtonVariant.Filled" OnClick="@(() => _last = GalleryStrings.SplitButton_Save)">
+        <ChildContent>@GalleryStrings.SplitButton_Save</ChildContent>
         <MenuItems>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs" OnClick="@(() => _last = "Save as…")">Save as…</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.DoneAll" OnClick="@(() => _last = "Save all")">Save all</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download" OnClick="@(() => _last = "Export")">Export…</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs" OnClick="@(() => _last = GalleryStrings.SplitButton_SaveAs)">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.DoneAll" OnClick="@(() => _last = GalleryStrings.SplitButton_SaveAll)">@GalleryStrings.SplitButton_SaveAll</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download" OnClick="@(() => _last = GalleryStrings.SplitButton_Export)">@GalleryStrings.SplitButton_Export</FlareMenuItem>
         </MenuItems>
     </FlareSplitButton>
 
-    <FlareSplitButton Variant="ButtonVariant.Outlined" Color="FlareColor.Secondary" OnClick="@(() => _last = "Reply")">
-        <ChildContent>Reply</ChildContent>
+    <FlareSplitButton Variant="ButtonVariant.Outlined" Color="FlareColor.Secondary" OnClick="@(() => _last = GalleryStrings.SplitButton_Save)">
+        <ChildContent>@GalleryStrings.SplitButton_Save</ChildContent>
         <MenuItems>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ReplyAll" OnClick="@(() => _last = "Reply all")">Reply all</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Forward" OnClick="@(() => _last = "Forward")">Forward</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs" OnClick="@(() => _last = GalleryStrings.SplitButton_SaveAs)">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download" OnClick="@(() => _last = GalleryStrings.SplitButton_Export)">@GalleryStrings.SplitButton_Export</FlareMenuItem>
         </MenuItems>
     </FlareSplitButton>
 
@@ -26,15 +26,15 @@
         </MenuItems>
     </FlareSplitButton>
 
-    <FlareSplitButton Variant="ButtonVariant.Filled" Disabled="true" MenuAriaLabel="Disabled actions">
-        <ChildContent>Disabled</ChildContent>
+    <FlareSplitButton Variant="ButtonVariant.Filled" Disabled="true" MenuAriaLabel="@GalleryStrings.ButtonExtras_AriaDisabled">
+        <ChildContent>@GalleryStrings.ButtonExtras_AriaDisabled</ChildContent>
         <MenuItems>
-            <FlareMenuItem>Unavailable</FlareMenuItem>
+            <FlareMenuItem>@GalleryStrings.ButtonExtras_AriaDisabled</FlareMenuItem>
         </MenuItems>
     </FlareSplitButton>
 
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
-        Last action: @_last
+        @string.Format(GalleryStrings.Snackbar_LastAction, _last)
     </FlareText>
 </FlareStack>
 

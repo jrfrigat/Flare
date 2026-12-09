@@ -10370,7 +10370,43 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("SplitButton_Export", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Save.
+        /// </summary>
+        public static string SplitButton_Save {
+            get {
+                return ResourceManager.GetString("SplitButton_Save", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Save all.
+        /// </summary>
+        public static string SplitButton_SaveAll {
+            get {
+                return ResourceManager.GetString("SplitButton_SaveAll", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open menu.
+        /// </summary>
+        public static string SplitButton_OpenMenu {
+            get {
+                return ResourceManager.GetString("SplitButton_OpenMenu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Close menu.
+        /// </summary>
+        public static string SplitButton_CloseMenu {
+            get {
+                return ResourceManager.GetString("SplitButton_CloseMenu", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Split Button.
         /// </summary>
