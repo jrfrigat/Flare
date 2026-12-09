@@ -57,5 +57,8 @@ map, so the table below is the platform-control vocabulary the look belongs to.
 - **The icon button is a glass circle.** It takes the button's pill radius at every size (a circle
   around its lone glyph), the glyph sizes 16/18/20/22/24px, and the same sheen and 0.96 press
   squash as the other buttons.
+- **The split button is two glass halves.** A 2px seam separates the primary action from its 32px
+  menu button; the inner joints are square, the outer ends keep the glass pill, and the chevron is
+  14-16px.
 
 Requires `Flare.Components`. Repository & docs: https://github.com/jrfrigat/Flare  -  MIT licensed.

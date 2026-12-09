@@ -265,4 +265,16 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("0px", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
         Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
     }
+
+    [Fact]
+    public void LiquidGlass_SplitButtonJoinsTwoGlassHalves()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        Assert.Equal("2px", flat[Css.Tokens.SplitButton.Gap]);
+        Assert.Equal("2rem", flat[Css.Tokens.SplitButton.TriggerWidth.Md]);
+        Assert.Equal("1rem", flat[Css.Tokens.SplitButton.CaretSize.Md]);
+        Assert.Equal("0px", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
+        Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
+    }
 }
