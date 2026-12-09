@@ -205,4 +205,20 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("1.5rem", flat[Css.Tokens.SplitButton.MainPadding.Start.Md]);
         Assert.Equal("1.5rem", flat[Css.Tokens.SplitButton.MainPadding.End.Md]);
     }
+
+    [Fact]
+    public void Md3_SplitButtonFollowsTheButtonTokens()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        // The extension reuses the theme's buttons: 2dp seam, a square trigger, the button glyph as
+        // the caret, the inner 4/4/4/8/12 ramp and the button's own inline padding.
+        Assert.Equal("0.125rem", flat[Css.Tokens.SplitButton.Gap]);
+        Assert.Equal("auto", flat[Css.Tokens.SplitButton.TriggerWidth.Md]);
+        Assert.Equal($"var({Css.Tokens.Button.IconSize.Md})", flat[Css.Tokens.SplitButton.CaretSize.Md]);
+        Assert.Equal("0.25rem", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
+        Assert.Equal("0.5rem", flat[Css.Tokens.SplitButton.MainRadius.LgTopRight]);
+        Assert.Equal("0.75rem", flat[Css.Tokens.SplitButton.MainRadius.XlTopRight]);
+        Assert.Equal($"var({Css.Tokens.Button.PaddingInline.Md})", flat[Css.Tokens.SplitButton.MainPadding.End.Md]);
+    }
 }

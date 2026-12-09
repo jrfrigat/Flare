@@ -70,6 +70,10 @@ This package is M3 as specified before the Expressive update, and the difference
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,
   the narrow/wide content boxes are an Expressive feature, and selected icon toggles follow the
   Material paint table (a standard toggle turns its glyph primary and keeps no container).
+- **The split button is a Flare extension.** Baseline M3 has no split button, so Flare builds one
+  from two Material buttons: a 2dp seam, the theme's own heights and pill radii, a square trigger
+  sized by the caret, and inner corners ramping 4/4/4/8/12dp. The hover/press seam morph is an
+  Expressive behaviour and lives in that theme.
 - **No wavy progress** and no spring motion.
 
 If you want those, use `Flare.Theme.MaterialDesign3Expressive`; the palettes and the colour roles are
