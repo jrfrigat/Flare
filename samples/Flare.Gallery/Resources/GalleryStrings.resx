@@ -1960,6 +1960,24 @@ Read the card, check the tests, and report what is left.</value>
   <data name="DescriptionList_StripedNested" xml:space="preserve">
     <value>Striped, rich labels &amp; nested rows</value>
   </data>
+  <data name="DescriptionList_LabelName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="DescriptionList_LabelSchema" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="DescriptionList_LabelReturns" xml:space="preserve">
+    <value>Returns</value>
+  </data>
+  <data name="DescriptionList_LabelEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="DescriptionList_LabelProductId" xml:space="preserve">
+    <value>ProductId</value>
+  </data>
+  <data name="DescriptionList_LabelQty" xml:space="preserve">
+    <value>Qty</value>
+  </data>
   <data name="Divider_Subtitle" xml:space="preserve">
     <value>FlareDivider - horizontal/vertical rule with optional centered text.</value>
   </data>

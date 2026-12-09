@@ -4519,7 +4519,61 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("DescriptionList_StripedNested", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Name.
+        /// </summary>
+        public static string DescriptionList_LabelName {
+            get {
+                return ResourceManager.GetString("DescriptionList_LabelName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Schema.
+        /// </summary>
+        public static string DescriptionList_LabelSchema {
+            get {
+                return ResourceManager.GetString("DescriptionList_LabelSchema", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Returns.
+        /// </summary>
+        public static string DescriptionList_LabelReturns {
+            get {
+                return ResourceManager.GetString("DescriptionList_LabelReturns", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Endpoint.
+        /// </summary>
+        public static string DescriptionList_LabelEndpoint {
+            get {
+                return ResourceManager.GetString("DescriptionList_LabelEndpoint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на ProductId.
+        /// </summary>
+        public static string DescriptionList_LabelProductId {
+            get {
+                return ResourceManager.GetString("DescriptionList_LabelProductId", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Qty.
+        /// </summary>
+        public static string DescriptionList_LabelQty {
+            get {
+                return ResourceManager.GetString("DescriptionList_LabelQty", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Top/bottom, size &amp; close options.
         /// </summary>
