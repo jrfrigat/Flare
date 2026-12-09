@@ -5,7 +5,7 @@
                  RowsPerPageOptions="@(new[] { 10, 25, 50, 100 })" />
 
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.75rem">
-    @_pageSize rows per page · page @_page of @_totalPages
+    @string.Format(GalleryStrings.Pagination_RowsPerPage, _pageSize, _page, _totalPages)
 </FlareText>
 
 @code {

@@ -8714,6 +8714,114 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Pagination_PageSize", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Info display.
+        /// </summary>
+        public static string Pagination_Info {
+            get {
+                return ResourceManager.GetString("Pagination_Info", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Page {0} of {1} - last change event: {2}.
+        /// </summary>
+        public static string Pagination_PageOf {
+            get {
+                return ResourceManager.GetString("Pagination_PageOf", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на With info display.
+        /// </summary>
+        public static string Pagination_WithInfo {
+            get {
+                return ResourceManager.GetString("Pagination_WithInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Custom info template.
+        /// </summary>
+        public static string Pagination_CustomInfo {
+            get {
+                return ResourceManager.GetString("Pagination_CustomInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Showing {0}-{1} of {2} items (page {3} of {4}).
+        /// </summary>
+        public static string Pagination_Showing {
+            get {
+                return ResourceManager.GetString("Pagination_Showing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на With first/last buttons.
+        /// </summary>
+        public static string Pagination_FirstLast {
+            get {
+                return ResourceManager.GetString("Pagination_FirstLast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Compact size.
+        /// </summary>
+        public static string Pagination_Compact {
+            get {
+                return ResourceManager.GetString("Pagination_Compact", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на First/last + wider sibling/boundary count.
+        /// </summary>
+        public static string Pagination_WiderCounts {
+            get {
+                return ResourceManager.GetString("Pagination_WiderCounts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Small.
+        /// </summary>
+        public static string Pagination_Small {
+            get {
+                return ResourceManager.GetString("Pagination_Small", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Large + primary color.
+        /// </summary>
+        public static string Pagination_LargePrimary {
+            get {
+                return ResourceManager.GetString("Pagination_LargePrimary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Article pages.
+        /// </summary>
+        public static string Pagination_ArticlePages {
+            get {
+                return ResourceManager.GetString("Pagination_ArticlePages", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Rows per page: {0} · page {1} of {2}.
+        /// </summary>
+        public static string Pagination_RowsPerPage {
+            get {
+                return ResourceManager.GetString("Pagination_RowsPerPage", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на FlarePagination with sizing, colors and page-size selection..

@@ -477,6 +477,42 @@
   <data name="Pagination_PageSize" xml:space="preserve">
     <value>Rows per page</value>
   </data>
+  <data name="Pagination_Info" xml:space="preserve">
+    <value>Info display</value>
+  </data>
+  <data name="Pagination_PageOf" xml:space="preserve">
+    <value>Page {0} of {1} - last change event: {2}</value>
+  </data>
+  <data name="Pagination_WithInfo" xml:space="preserve">
+    <value>With info display</value>
+  </data>
+  <data name="Pagination_CustomInfo" xml:space="preserve">
+    <value>Custom info template</value>
+  </data>
+  <data name="Pagination_Showing" xml:space="preserve">
+    <value>Showing {0}-{1} of {2} items (page {3} of {4})</value>
+  </data>
+  <data name="Pagination_FirstLast" xml:space="preserve">
+    <value>With first/last buttons</value>
+  </data>
+  <data name="Pagination_Compact" xml:space="preserve">
+    <value>Compact size</value>
+  </data>
+  <data name="Pagination_WiderCounts" xml:space="preserve">
+    <value>First/last + wider sibling/boundary count</value>
+  </data>
+  <data name="Pagination_Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Pagination_LargePrimary" xml:space="preserve">
+    <value>Large + primary color</value>
+  </data>
+  <data name="Pagination_ArticlePages" xml:space="preserve">
+    <value>Article pages</value>
+  </data>
+  <data name="Pagination_RowsPerPage" xml:space="preserve">
+    <value>Rows per page: {0} · page {1} of {2}</value>
+  </data>
   <data name="ButtonExtras_AriaSettings" xml:space="preserve">
     <value>Settings (standard)</value>
   </data>

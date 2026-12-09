@@ -477,6 +477,42 @@
   <data name="Pagination_PageSize" xml:space="preserve">
     <value>Строк на странице</value>
   </data>
+  <data name="Pagination_Info" xml:space="preserve">
+    <value>Отображение сведений</value>
+  </data>
+  <data name="Pagination_PageOf" xml:space="preserve">
+    <value>Страница {0} из {1} - последнее событие: {2}</value>
+  </data>
+  <data name="Pagination_WithInfo" xml:space="preserve">
+    <value>Со сведениями</value>
+  </data>
+  <data name="Pagination_CustomInfo" xml:space="preserve">
+    <value>Свой шаблон сведений</value>
+  </data>
+  <data name="Pagination_Showing" xml:space="preserve">
+    <value>Показано {0}-{1} из {2} элементов (страница {3} из {4})</value>
+  </data>
+  <data name="Pagination_FirstLast" xml:space="preserve">
+    <value>С кнопками первой и последней страницы</value>
+  </data>
+  <data name="Pagination_Compact" xml:space="preserve">
+    <value>Компактный размер</value>
+  </data>
+  <data name="Pagination_WiderCounts" xml:space="preserve">
+    <value>Первая/последняя + широкий счетчик соседних и граничных</value>
+  </data>
+  <data name="Pagination_Small" xml:space="preserve">
+    <value>Маленький</value>
+  </data>
+  <data name="Pagination_LargePrimary" xml:space="preserve">
+    <value>Большой + основной цвет</value>
+  </data>
+  <data name="Pagination_ArticlePages" xml:space="preserve">
+    <value>Страницы статьи</value>
+  </data>
+  <data name="Pagination_RowsPerPage" xml:space="preserve">
+    <value>Строк на странице: {0} · страница {1} из {2}</value>
+  </data>
   <data name="ButtonExtras_AriaSettings" xml:space="preserve">
     <value>Настройки (стандарт)</value>
   </data>

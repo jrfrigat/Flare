@@ -1,17 +1,17 @@
 <FlareStack Gap="FlareSpacing.Large">
     <FlareStack Gap="FlareSpacing.XSmall">
-        <FlareText Typo="TypographyScale.LabelMedium">ShowFirstLast + wider sibling/boundary count</FlareText>
+        <FlareText Typo="TypographyScale.LabelMedium">@GalleryStrings.Pagination_WiderCounts</FlareText>
         <FlarePagination @bind-Current="_p1" TotalPages="30" ShowFirstLast="true"
-                         SiblingCount="1" BoundaryCount="2" AriaLabel="Article pages" />
+                         SiblingCount="1" BoundaryCount="2" AriaLabel="@GalleryStrings.Pagination_ArticlePages" />
     </FlareStack>
 
     <FlareStack Gap="FlareSpacing.XSmall">
-        <FlareText Typo="TypographyScale.LabelMedium">Small</FlareText>
+        <FlareText Typo="TypographyScale.LabelMedium">@GalleryStrings.Pagination_Small</FlareText>
         <FlarePagination @bind-Current="_p2" TotalPages="10" Size="FlareSize.Sm" />
     </FlareStack>
 
     <FlareStack Gap="FlareSpacing.XSmall">
-        <FlareText Typo="TypographyScale.LabelMedium">Large + primary color</FlareText>
+        <FlareText Typo="TypographyScale.LabelMedium">@GalleryStrings.Pagination_LargePrimary</FlareText>
         <FlarePagination @bind-Current="_p3" TotalPages="10" Size="FlareSize.Lg" Color="FlareColor.Primary" />
     </FlareStack>
 </FlareStack>
