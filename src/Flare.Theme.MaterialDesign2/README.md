@@ -69,7 +69,7 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   container with a 1dp outline-variant frame and an on-surface-variant label at rest. Selection paints
   an 8% primary wash on the container and turns the label and the frame primary, as MDC's checked
   colour selectors do. That is the `Outlined` variant; the `Tonal` variant (Flare's default) and the
-  filled and elevated ones are Flare extensions. The 48dp redline belongs to the icon toggle
+  other variants are Flare extensions. The 48dp redline belongs to the icon toggle
   (12 + 24 + 12), so a labelled toggle keeps the button's own height.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
