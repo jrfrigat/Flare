@@ -50,6 +50,9 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
 - **The gradient swap IS the hover** - the theme sets its state-layer tokens to `transparent` rather
   than letting a translucent wash sit on top of the gloss.
 - **A light-blue glow on hover** and a sunken inset on press, both from the era's chrome.
+- **The FAB is a glossy orb.** Aero has no floating action button of its own, so Flare's FAB is an
+  extension: the theme's raised gloss with a 1px inset highlight, its constant 3/3/4px corners and
+  the Material 3 size ladder (40/56/96dp, extended at 56dp).
 - All of it is built from theme tokens resolved through `color-mix`, so the gloss follows the palette
   and works in dark mode rather than being a fixed set of blues.
 

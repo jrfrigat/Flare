@@ -1,4 +1,5 @@
 using Flare.Abstractions;
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
@@ -122,6 +123,27 @@ public sealed class FabSpecTokensTests
         // It fills with the theme's primary container and uses the Fluent elevation scale.
         Assert.Equal($"var({Css.Tokens.Color.PrimaryContainer})", flat[Css.Tokens.Fab.Container]);
         Assert.Equal($"var({Css.Tokens.Color.OnPrimaryContainer})", flat[Css.Tokens.Fab.Content]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
+        Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
+    }
+
+    [Fact]
+    public void Aero_LocksTheDocumentedFabShape()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        // The theme's constant corners and the Material 3 ladder it extends.
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Fab.Radius.Sm]);
+        Assert.Equal($"var({Css.Tokens.Shape.Medium})", flat[Css.Tokens.Fab.Radius.Md]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.Fab.Radius.Lg]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Sm]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Md]);
+        Assert.Equal("2.25rem", flat[Css.Tokens.Fab.IconSize.Lg]);
+        Assert.Equal("1.875rem", flat[Css.Tokens.Fab.Padding.Lg]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Gap]);
+
+        // The raised gloss rests on the theme's elevation scale; a press settles back to it.
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
         Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
