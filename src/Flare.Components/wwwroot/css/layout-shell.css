@@ -60,15 +60,14 @@
     display: flex;
     align-items: center;
     gap: var(--flare-spacing-6);
-    /* The bar reaches under the notch/status bar: the safe-area insets grow the bar and become its
-       own padding, so the content row keeps the theme's token height and horizontal rhythm. The
-       physical left/right insets are used because a landscape notch is physical, not logical. */
-    box-sizing: border-box;
+    /* The bar reaches under the notch/status bar: the safe-area insets become the bar's own padding
+       while the token height stays the content row's height, as it was before. The physical left/right
+       insets are used because a landscape notch is physical, not logical. */
     padding-top: env(safe-area-inset-top, 0px);
     padding-right: max(var(--flare-spacing-8), env(safe-area-inset-right, 0px));
     padding-bottom: 0;
     padding-left: max(var(--flare-spacing-8), env(safe-area-inset-left, 0px));
-    height: calc(var(--flare-layout-appbar-height) + env(safe-area-inset-top, 0px));
+    height: var(--flare-layout-appbar-height);
     background: var(--flare-layout-appbar-bg);
     border-bottom: var(--flare-layout-appbar-border);
     box-shadow: var(--flare-layout-appbar-shadow);
