@@ -51,5 +51,8 @@ map, so the table below is the platform-control vocabulary the look belongs to.
 - **The sheen IS the feedback** - the theme sets its state-layer tokens to `transparent` and expresses
   hover and press with saturation and brightness instead of an overlay.
 - **A liquid squash on press** (`scale(0.96)`) on every button variant.
+- **The FAB is a fully round glass orb** - a circle at every square step and a capsule when extended,
+  with the theme's sheen, rim highlight and press squash (the one step that tightens further, to
+  0.94).
 
 Requires `Flare.Components`. Repository & docs: https://github.com/jrfrigat/Flare  -  MIT licensed.

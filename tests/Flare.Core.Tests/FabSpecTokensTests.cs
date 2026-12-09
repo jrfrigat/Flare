@@ -1,6 +1,7 @@
 using Flare.Abstractions;
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -144,6 +145,26 @@ public sealed class FabSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Gap]);
 
         // The raised gloss rests on the theme's elevation scale; a press settles back to it.
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
+        Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
+    }
+
+    [Fact]
+    public void LiquidGlass_LocksTheGlassFabShape()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        // Fully round at every square step, a capsule when extended.
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.Fab.Radius.Sm]);
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.Fab.Radius.Md]);
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.Fab.Radius.Lg]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Sm]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Md]);
+        Assert.Equal("2.25rem", flat[Css.Tokens.Fab.IconSize.Lg]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Gap]);
+
+        // The sheen rests on the theme's elevation scale; a press settles back to it.
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
         Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);

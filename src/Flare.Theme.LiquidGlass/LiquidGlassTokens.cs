@@ -369,10 +369,13 @@ internal class LiquidGlassTokens
 
     internal static readonly ToggleButtonTokens ToggleButton = MaterialDesign3Tokens.Design.ToggleButton;
 
-    // FAB - fully round / pill.
+    // FAB - fully round / pill: a circle at every square step and a capsule when extended, the same
+    // shape language the theme gives its buttons.
     internal static readonly FabTokens Fab = MaterialDesign3Tokens.Design.Fab with
     {
-        RadiusSm = "var(--flare-shape-large)",
+        RadiusSm = "var(--flare-shape-full)",
+        RadiusMd = "var(--flare-shape-full)",
+        RadiusLg = "var(--flare-shape-full)",
     };
 
     internal static readonly MenuTokens Menu = MaterialDesign3Tokens.Design.Menu with
