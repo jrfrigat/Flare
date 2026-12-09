@@ -2347,6 +2347,54 @@ Read the card, check the tests, and report what is left.</value>
   <data name="OnThisPage_Block" xml:space="preserve">
     <value>Table of contents block (manual links)</value>
   </data>
+  <data name="OnThisPage_Installation" xml:space="preserve">
+    <value>Installation</value>
+  </data>
+  <data name="OnThisPage_InstallationBody" xml:space="preserve">
+    <value>Add the NuGet package and register the theme provider. This heading carries its own id.</value>
+  </data>
+  <data name="OnThisPage_ScrollHint" xml:space="preserve">
+    <value>Scroll down to watch the active section track in the list on the right.</value>
+  </data>
+  <data name="OnThisPage_Prerequisites" xml:space="preserve">
+    <value>Prerequisites</value>
+  </data>
+  <data name="OnThisPage_NoIdBody" xml:space="preserve">
+    <value>No id here - FlareOnThisPage slugifies the text and assigns one automatically.</value>
+  </data>
+  <data name="OnThisPage_Usage" xml:space="preserve">
+    <value>Usage</value>
+  </data>
+  <data name="OnThisPage_UsageBody" xml:space="preserve">
+    <value>Drop the component beside your content; the scroll container is detected automatically.</value>
+  </data>
+  <data name="OnThisPage_Configuration" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="OnThisPage_ConfigurationBody" xml:space="preserve">
+    <value>Hover a heading with an id to reveal the hash sign; pressing it copies the link to that section.</value>
+  </data>
+  <data name="OnThisPage_Accessibility" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="OnThisPage_AccessibilityBody" xml:space="preserve">
+    <value>The active section is mirrored with aria-current as you scroll.</value>
+  </data>
+  <data name="OnThisPage_Refresh" xml:space="preserve">
+    <value>Dynamic content</value>
+  </data>
+  <data name="OnThisPage_AddSection" xml:space="preserve">
+    <value>Add section</value>
+  </data>
+  <data name="OnThisPage_RemoveSection" xml:space="preserve">
+    <value>Remove section</value>
+  </data>
+  <data name="OnThisPage_Section" xml:space="preserve">
+    <value>Section</value>
+  </data>
+  <data name="OnThisPage_RefreshHint" xml:space="preserve">
+    <value>Press Add section; the list rescans only because RefreshAsync is called after the new heading renders.</value>
+  </data>
   <data name="TocDemo_Contents" xml:space="preserve">
     <value>Contents</value>
   </data>

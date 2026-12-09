@@ -8266,6 +8266,150 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Installation.
+        /// </summary>
+        public static string OnThisPage_Installation {
+            get {
+                return ResourceManager.GetString("OnThisPage_Installation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Add the NuGet package and register the theme provider. This heading carries its own id.
+        /// </summary>
+        public static string OnThisPage_InstallationBody {
+            get {
+                return ResourceManager.GetString("OnThisPage_InstallationBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Scroll down to watch the active section track in the list on the right.
+        /// </summary>
+        public static string OnThisPage_ScrollHint {
+            get {
+                return ResourceManager.GetString("OnThisPage_ScrollHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Prerequisites.
+        /// </summary>
+        public static string OnThisPage_Prerequisites {
+            get {
+                return ResourceManager.GetString("OnThisPage_Prerequisites", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на No id here - FlareOnThisPage slugifies the text and assigns one automatically.
+        /// </summary>
+        public static string OnThisPage_NoIdBody {
+            get {
+                return ResourceManager.GetString("OnThisPage_NoIdBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Usage.
+        /// </summary>
+        public static string OnThisPage_Usage {
+            get {
+                return ResourceManager.GetString("OnThisPage_Usage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Drop the component beside your content; the scroll container is detected automatically.
+        /// </summary>
+        public static string OnThisPage_UsageBody {
+            get {
+                return ResourceManager.GetString("OnThisPage_UsageBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Configuration.
+        /// </summary>
+        public static string OnThisPage_Configuration {
+            get {
+                return ResourceManager.GetString("OnThisPage_Configuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Hover a heading with an id to reveal the hash sign; pressing it copies the link to that section.
+        /// </summary>
+        public static string OnThisPage_ConfigurationBody {
+            get {
+                return ResourceManager.GetString("OnThisPage_ConfigurationBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Accessibility.
+        /// </summary>
+        public static string OnThisPage_Accessibility {
+            get {
+                return ResourceManager.GetString("OnThisPage_Accessibility", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The active section is mirrored with aria-current as you scroll.
+        /// </summary>
+        public static string OnThisPage_AccessibilityBody {
+            get {
+                return ResourceManager.GetString("OnThisPage_AccessibilityBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Dynamic content.
+        /// </summary>
+        public static string OnThisPage_Refresh {
+            get {
+                return ResourceManager.GetString("OnThisPage_Refresh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Add section.
+        /// </summary>
+        public static string OnThisPage_AddSection {
+            get {
+                return ResourceManager.GetString("OnThisPage_AddSection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Remove section.
+        /// </summary>
+        public static string OnThisPage_RemoveSection {
+            get {
+                return ResourceManager.GetString("OnThisPage_RemoveSection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Section.
+        /// </summary>
+        public static string OnThisPage_Section {
+            get {
+                return ResourceManager.GetString("OnThisPage_Section", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Press Add section; the list rescans only because RefreshAsync is called after the new heading renders.
+        /// </summary>
+        public static string OnThisPage_RefreshHint {
+            get {
+                return ResourceManager.GetString("OnThisPage_RefreshHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на API reference.
         /// </summary>
         public static string TocDemo_Api {

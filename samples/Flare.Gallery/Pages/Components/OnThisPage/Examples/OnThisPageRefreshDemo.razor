@@ -1,0 +1,54 @@
+@* The list is scanned once per parameter set; headings added after that render are picked up only
+   by RefreshAsync, which the buttons below call after the new section is in the DOM. *@
+<FlareStack Gap="FlareSpacing.Large">
+    <FlareStack Row="true" Wrap="true" Gap="FlareSpacing.Small">
+        <FlareButton Variant="ButtonVariant.Outlined" OnClick="AddSection">@GalleryStrings.OnThisPage_AddSection</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="RemoveSection" Disabled="_count <= 2">@GalleryStrings.OnThisPage_RemoveSection</FlareButton>
+    </FlareStack>
+
+    <FlareGrid Columns="12" Gap="FlareSpacing.Large">
+        <FlareCol Span="12" Md="8">
+            <FlareStack class="toc-refresh-content" Gap="FlareSpacing.Medium">
+                <FlareText Typo="TypographyScale.HeadlineSmall">@GalleryStrings.OnThisPage_Section 1</FlareText>
+                <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.OnThisPage_RefreshHint</FlareText>
+                <FlareSpacer Height="FlareSpacing.Custom" HeightValue="4rem" />
+                @for (var i = 2; i <= _count; i++)
+                {
+                    var n = i;
+                    <FlareText Typo="TypographyScale.HeadlineSmall">@GalleryStrings.OnThisPage_Section @n</FlareText>
+                    <FlareSpacer Height="FlareSpacing.Custom" HeightValue="4rem" />
+                }
+            </FlareStack>
+        </FlareCol>
+        <FlareCol Span="12" Md="4">
+            <FlareStack Sticky="true" StickyTop="1rem">
+                <FlareOnThisPage @ref="_toc" Root=".toc-refresh-content" HeadingSelector="h4"
+                                 Title="@GalleryStrings.TocDemo_Contents" />
+            </FlareStack>
+        </FlareCol>
+    </FlareGrid>
+</FlareStack>
+
+@code {
+    private FlareOnThisPage? _toc;
+    private int _count = 2;
+
+    private async Task AddSection()
+    {
+        _count++;
+        await Task.Yield();
+        await RefreshAsync();
+    }
+
+    private async Task RemoveSection()
+    {
+        if (_count > 2) _count--;
+        await Task.Yield();
+        await RefreshAsync();
+    }
+
+    private async Task RefreshAsync()
+    {
+        if (_toc is not null) await _toc.RefreshAsync();
+    }
+}

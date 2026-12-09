@@ -2347,6 +2347,54 @@
   <data name="OnThisPage_Block" xml:space="preserve">
     <value>Блок оглавления (ручные ссылки)</value>
   </data>
+  <data name="OnThisPage_Installation" xml:space="preserve">
+    <value>Установка</value>
+  </data>
+  <data name="OnThisPage_InstallationBody" xml:space="preserve">
+    <value>Добавьте NuGet-пакет и зарегистрируйте провайдер темы. У этого заголовка есть собственный id.</value>
+  </data>
+  <data name="OnThisPage_ScrollHint" xml:space="preserve">
+    <value>Прокрутите вниз, чтобы увидеть, как активный раздел отмечается в списке справа.</value>
+  </data>
+  <data name="OnThisPage_Prerequisites" xml:space="preserve">
+    <value>Требования</value>
+  </data>
+  <data name="OnThisPage_NoIdBody" xml:space="preserve">
+    <value>Здесь нет id - FlareOnThisPage создает его из текста автоматически.</value>
+  </data>
+  <data name="OnThisPage_Usage" xml:space="preserve">
+    <value>Использование</value>
+  </data>
+  <data name="OnThisPage_UsageBody" xml:space="preserve">
+    <value>Разместите компонент рядом с контентом; контейнер прокрутки определяется автоматически.</value>
+  </data>
+  <data name="OnThisPage_Configuration" xml:space="preserve">
+    <value>Настройка</value>
+  </data>
+  <data name="OnThisPage_ConfigurationBody" xml:space="preserve">
+    <value>Наведите на заголовок с id, чтобы увидеть знак решетки; нажатие копирует ссылку на этот раздел.</value>
+  </data>
+  <data name="OnThisPage_Accessibility" xml:space="preserve">
+    <value>Доступность</value>
+  </data>
+  <data name="OnThisPage_AccessibilityBody" xml:space="preserve">
+    <value>Активный раздел отмечается через aria-current при прокрутке.</value>
+  </data>
+  <data name="OnThisPage_Refresh" xml:space="preserve">
+    <value>Динамический контент</value>
+  </data>
+  <data name="OnThisPage_AddSection" xml:space="preserve">
+    <value>Добавить раздел</value>
+  </data>
+  <data name="OnThisPage_RemoveSection" xml:space="preserve">
+    <value>Удалить раздел</value>
+  </data>
+  <data name="OnThisPage_Section" xml:space="preserve">
+    <value>Раздел</value>
+  </data>
+  <data name="OnThisPage_RefreshHint" xml:space="preserve">
+    <value>Нажмите «Добавить раздел»: список пересканируется только потому, что после появления заголовка вызывается RefreshAsync.</value>
+  </data>
   <data name="TocDemo_Contents" xml:space="preserve">
     <value>Содержание</value>
   </data>
