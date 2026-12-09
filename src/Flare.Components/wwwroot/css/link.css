@@ -2,6 +2,7 @@
     display: inline;
     cursor: pointer;
     text-decoration: none;
+    overflow-wrap: anywhere;
     font-family: inherit;
     font-size: inherit;
     line-height: inherit;

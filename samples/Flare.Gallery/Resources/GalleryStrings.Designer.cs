@@ -6735,6 +6735,51 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Error.
+        /// </summary>
+        public static string Link_ColorError {
+            get {
+                return ResourceManager.GetString("Link_ColorError", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Inherit.
+        /// </summary>
+        public static string Link_ColorInherit {
+            get {
+                return ResourceManager.GetString("Link_ColorInherit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Primary.
+        /// </summary>
+        public static string Link_ColorPrimary {
+            get {
+                return ResourceManager.GetString("Link_ColorPrimary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Secondary.
+        /// </summary>
+        public static string Link_ColorSecondary {
+            get {
+                return ResourceManager.GetString("Link_ColorSecondary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Tertiary.
+        /// </summary>
+        public static string Link_ColorTertiary {
+            get {
+                return ResourceManager.GetString("Link_ColorTertiary", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Colors.
         /// </summary>
         public static string Link_Colors {
@@ -6742,7 +6787,106 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Link_Colors", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Disabled link.
+        /// </summary>
+        public static string Link_Disabled {
+            get {
+                return ResourceManager.GetString("Link_Disabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на External (new tab).
+        /// </summary>
+        public static string Link_External {
+            get {
+                return ResourceManager.GetString("Link_External", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Opens in a new tab.
+        /// </summary>
+        public static string Link_ExternalTitle {
+            get {
+                return ResourceManager.GetString("Link_ExternalTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Press Tab to reach the link and see its focus ring.
+        /// </summary>
+        public static string Link_FocusHint {
+            get {
+                return ResourceManager.GetString("Link_FocusHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Blazor documentation.
+        /// </summary>
+        public static string Link_FocusLink {
+            get {
+                return ResourceManager.GetString("Link_FocusLink", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Read the.
+        /// </summary>
+        public static string Link_InlineIntro {
+            get {
+                return ResourceManager.GetString("Link_InlineIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Blazor documentation..
+        /// </summary>
+        public static string Link_InlineLink {
+            get {
+                return ResourceManager.GetString("Link_InlineLink", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Long links &amp; focus.
+        /// </summary>
+        public static string Link_Layout {
+            get {
+                return ResourceManager.GetString("Link_Layout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на https://example.com/docs/9f8c2e1b7a4d6f3c0b5a8e2d1f7c4b9a6e3d0f5c2a8b1e4d7f9a0c6b3e5d8f2a.
+        /// </summary>
+        public static string Link_LongUrl {
+            get {
+                return ResourceManager.GetString("Link_LongUrl", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Same tab.
+        /// </summary>
+        public static string Link_SameTab {
+            get {
+                return ResourceManager.GetString("Link_SameTab", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Same-tab navigation.
+        /// </summary>
+        public static string Link_SameTabTitle {
+            get {
+                return ResourceManager.GetString("Link_SameTabTitle", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Target, title &amp; disabled.
         /// </summary>
@@ -6778,7 +6922,43 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Link_Typo", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Body link.
+        /// </summary>
+        public static string Link_TypoBody {
+            get {
+                return ResourceManager.GetString("Link_TypoBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Headline link.
+        /// </summary>
+        public static string Link_TypoHeadline {
+            get {
+                return ResourceManager.GetString("Link_TypoHeadline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Label link.
+        /// </summary>
+        public static string Link_TypoLabel {
+            get {
+                return ResourceManager.GetString("Link_TypoLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Title link.
+        /// </summary>
+        public static string Link_TypoTitle {
+            get {
+                return ResourceManager.GetString("Link_TypoTitle", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Underline.
         /// </summary>
@@ -6787,7 +6967,43 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Link_Underline", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Always underlined.
+        /// </summary>
+        public static string Link_UnderlineAlways {
+            get {
+                return ResourceManager.GetString("Link_UnderlineAlways", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Underline on hover (default).
+        /// </summary>
+        public static string Link_UnderlineHover {
+            get {
+                return ResourceManager.GetString("Link_UnderlineHover", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на No underline.
+        /// </summary>
+        public static string Link_UnderlineNone {
+            get {
+                return ResourceManager.GetString("Link_UnderlineNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на A long URL breaks inside this narrow container instead of overflowing it..
+        /// </summary>
+        public static string Link_WrapHint {
+            get {
+                return ResourceManager.GetString("Link_WrapHint", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Leading/Trailing, selected &amp; disabled.
         /// </summary>

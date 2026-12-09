@@ -1,0 +1,14 @@
+@* A narrow container proves that an unbreakable URL wraps inside the available width, and a plain
+   link in normal flow shows the keyboard focus ring when the page is tabbed through. *@
+<FlareStack Gap="FlareSpacing.Large" Align="FlareAlignItems.Start">
+    <FlareStack MaxWidth="320px" Gap="FlareSpacing.XSmall">
+        <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Link_WrapHint</FlareText>
+        <FlareText Typo="TypographyScale.BodyMedium">
+            <FlareLink Href="#">@GalleryStrings.Link_LongUrl</FlareLink>
+        </FlareText>
+    </FlareStack>
+    <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Link_FocusHint</FlareText>
+    <FlareText Typo="TypographyScale.BodyMedium">
+        <FlareLink Href="https://learn.microsoft.com/aspnet/core/blazor">@GalleryStrings.Link_FocusLink</FlareLink>
+    </FlareText>
+</FlareStack>
