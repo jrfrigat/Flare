@@ -58,6 +58,9 @@ This package is M3 as specified before the Expressive update, and the difference
 
 - **One button size.** Material's own M3-vs-Expressive table lists a single 40dp button; the XS/M/L/XL
   ramp arrives with Expressive. Flare's `Size` still works here - the steps are simply gentler.
+- **The FAB is the baseline set.** Small, baseline and large are 40/56/96dp with 24/24/36dp glyphs and
+  12/16/28dp corners; the extended FAB is the 56dp one with 16dp insets and an 8dp icon-label gap.
+  Expressive's 80dp medium FAB and its larger extended sizes belong to the Expressive theme.
 - **Fields share the button grid.** By Flare decision (2026-11-22) every full-scale control uses one
   Xs..Xl height ladder: fields are 32/36/40/48/56, exactly the button heights, so a button and a field
   at the same `Size` match. Material's field spec is one 56dp field, so this is a deliberate Flare

@@ -51,4 +51,31 @@ public sealed class FabSpecTokensTests
 
         Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
     }
+
+    [Fact]
+    public void Md3_MatchesTheBaselineFabRedline()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        // Square steps: 40/56/96 containers, 24/24/36 glyphs and 12/16/28 corners.
+        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Padding.Sm]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.Padding.Md]);
+        Assert.Equal("1.875rem", flat[Css.Tokens.Fab.Padding.Lg]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Sm]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Md]);
+        Assert.Equal("2.25rem", flat[Css.Tokens.Fab.IconSize.Lg]);
+        Assert.Equal($"var({Css.Tokens.Shape.Medium})", flat[Css.Tokens.Fab.Radius.Sm]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.Fab.Radius.Md]);
+        Assert.Equal($"var({Css.Tokens.Shape.ExtraLarge})", flat[Css.Tokens.Fab.Radius.Lg]);
+
+        // Extended FAB: 16dp insets and the spec's 8dp icon-label gap around a 24dp glyph.
+        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Gap]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.ExtendedPaddingBlock]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.ExtendedPaddingInline]);
+
+        // Elevation: rest 3, hover 4, pressed back to rest.
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
+        Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
+    }
 }

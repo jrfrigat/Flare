@@ -437,6 +437,9 @@ public class MaterialDesign3Tokens
     internal static readonly FabTokens Fab = new()
     {
         PaddingLg = "1.875rem",
+        // The extended FAB's icon-label gap is the 8dp step (ExtendedFabSmallTokens.IconLabelSpace);
+        // the record's 12dp default is the neutral value for a theme without a Material redline.
+        Gap = "var(--flare-spacing-4)",
         // A FAB sizes itself as glyph plus padding on both sides, so the icon and the padding together
         // make the container. Lg is the large FAB - its 28dp corner says so - which is
         // md.comp.fab.large.*: a 36dp glyph in a 96dp container, hence 30dp of padding. Md is the
