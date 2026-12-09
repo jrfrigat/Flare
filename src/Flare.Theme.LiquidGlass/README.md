@@ -57,6 +57,11 @@ map, so the table below is the platform-control vocabulary the look belongs to.
 - **The icon button is a glass circle.** It takes the button's pill radius at every size (a circle
   around its lone glyph), the glyph sizes 16/18/20/22/24px, and the same sheen and 0.96 press
   squash as the other buttons.
+- **The toggle is the button family's glass capsule.** Liquid Glass has no toggle of its own: Flare's
+  toggle is a glass capsule with the theme's sheen, rim and 0.96 press squash, and it keeps its pill
+  when selected. Selection is the accent fill on the tonal, outlined and elevated variants, with the
+  sheen still over it; a filled toggle rests on the neutral surface-container. A connected
+  `FlareButtonGroup` of `FlareToggleButton`s is the segmented control the mapping table names.
 - **The split button is two glass halves.** A 2px seam separates the primary action from its 32px
   menu button; the inner joints are square, the outer ends keep the glass pill, and the chevron is
   14-16px.

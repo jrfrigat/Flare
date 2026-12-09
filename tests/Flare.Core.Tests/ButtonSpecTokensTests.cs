@@ -213,6 +213,20 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void LiquidGlass_ToggleIsAGlassCapsuleThatKeepsItsShape()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        // Liquid Glass has no toggle of its own: selection is the accent pair, the capsule stays a
+        // capsule at every size, and the filled toggle rests on the neutral container.
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.TonalSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.OutlinedSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.SurfaceContainer})", flat[Css.Tokens.Button.Toggle.FilledUnselectedBg]);
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.Button.SelectedRadius.Md]);
+        Assert.Equal(flat[Css.Tokens.Button.Radius.MdTopLeft], flat[Css.Tokens.Button.SelectedRadius.Md]);
+    }
+
+    [Fact]
     public void VisualStudio_IconOnlyButtonsKeepTheMeasuredCommandScale()
     {
         var flat = new VisualStudioTheme().Design.FlattenDesign();
