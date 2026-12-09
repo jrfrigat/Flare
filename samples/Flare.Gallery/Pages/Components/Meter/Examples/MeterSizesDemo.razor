@@ -7,19 +7,19 @@
         <FlareStack Gap="FlareSpacing.XSmall">
             <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@step.Label</FlareText>
             <FlareMeter Size="@step.Size">
-                <FlareMeterSegment Value="12.4" Color="FlareColor.Error" Label="DB" />
-                <FlareMeterSegment Value="3.4" Color="FlareColor.Warning" Label="Serialize" />
-                <FlareMeterSegment Value="3.1" Color="FlareColor.OnSurfaceVariant" Label="Other" />
+                <FlareMeterSegment Value="12.4" Color="FlareColor.Error" Label="@GalleryStrings.Meter_Db" />
+                <FlareMeterSegment Value="3.4" Color="FlareColor.Warning" Label="@GalleryStrings.Meter_Serialize" />
+                <FlareMeterSegment Value="3.1" Color="FlareColor.OnSurfaceVariant" Label="@GalleryStrings.Meter_Other" />
             </FlareMeter>
         </FlareStack>
     }
 
     @* Same step, both components: the pair lines up because they read one token, not two. *@
     <FlareStack Gap="FlareSpacing.XSmall">
-        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">Lg, next to a progress bar</FlareText>
+        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@GalleryStrings.Meter_LgWithProgress</FlareText>
         <FlareMeter Size="FlareSize.Lg">
-            <FlareMeterSegment Value="68" Color="FlareColor.Primary" Label="Used" />
-            <FlareMeterSegment Value="32" Color="FlareColor.OnSurfaceVariant" Label="Free" />
+            <FlareMeterSegment Value="68" Color="FlareColor.Primary" Label="@GalleryStrings.Meter_Used" />
+            <FlareMeterSegment Value="32" Color="FlareColor.OnSurfaceVariant" Label="@GalleryStrings.Meter_Free" />
         </FlareMeter>
         <FlareProgressLinear Size="FlareSize.Lg" Value="68" />
     </FlareStack>
@@ -30,7 +30,7 @@
     [
         (FlareSize.Xs, "Xs"),
         (FlareSize.Sm, "Sm"),
-        (FlareSize.Md, "Md (default)"),
+        (FlareSize.Md, GalleryStrings.Meter_MdDefault),
         (FlareSize.Lg, "Lg"),
         (FlareSize.Xl, "Xl"),
     ];

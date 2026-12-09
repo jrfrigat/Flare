@@ -11333,6 +11333,132 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Meter_Sizes", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Request timing (18.9 ms).
+        /// </summary>
+        public static string Meter_RequestTiming {
+            get {
+                return ResourceManager.GetString("Meter_RequestTiming", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на DB.
+        /// </summary>
+        public static string Meter_Db {
+            get {
+                return ResourceManager.GetString("Meter_Db", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Serialize.
+        /// </summary>
+        public static string Meter_Serialize {
+            get {
+                return ResourceManager.GetString("Meter_Serialize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Other.
+        /// </summary>
+        public static string Meter_Other {
+            get {
+                return ResourceManager.GetString("Meter_Other", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Test run.
+        /// </summary>
+        public static string Meter_TestRun {
+            get {
+                return ResourceManager.GetString("Meter_TestRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Passed.
+        /// </summary>
+        public static string Meter_Passed {
+            get {
+                return ResourceManager.GetString("Meter_Passed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Failed.
+        /// </summary>
+        public static string Meter_Failed {
+            get {
+                return ResourceManager.GetString("Meter_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Skipped.
+        /// </summary>
+        public static string Meter_Skipped {
+            get {
+                return ResourceManager.GetString("Meter_Skipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Fast call (0.4 ms total).
+        /// </summary>
+        public static string Meter_FastCall {
+            get {
+                return ResourceManager.GetString("Meter_FastCall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Storage.
+        /// </summary>
+        public static string Meter_Storage {
+            get {
+                return ResourceManager.GetString("Meter_Storage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Used.
+        /// </summary>
+        public static string Meter_Used {
+            get {
+                return ResourceManager.GetString("Meter_Used", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Free.
+        /// </summary>
+        public static string Meter_Free {
+            get {
+                return ResourceManager.GetString("Meter_Free", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Lg, next to a progress bar.
+        /// </summary>
+        public static string Meter_LgWithProgress {
+            get {
+                return ResourceManager.GetString("Meter_LgWithProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Md (default).
+        /// </summary>
+        public static string Meter_MdDefault {
+            get {
+                return ResourceManager.GetString("Meter_MdDefault", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Ищет локализованную строку, похожую на Range (two handles).

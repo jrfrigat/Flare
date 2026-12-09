@@ -2,40 +2,40 @@
     @* Request timing breakdown: how a total splits into parts. A meter owns no scale - the parts define
        the whole - so each part is a <FlareMeterSegment Value="..."> weight, not a Start/End range. *@
     <FlareStack Gap="FlareSpacing.Small">
-        <FlareText Typo="TypographyScale.LabelLarge">Request timing (18.9 ms)</FlareText>
+        <FlareText Typo="TypographyScale.LabelLarge">@GalleryStrings.Meter_RequestTiming</FlareText>
         <FlareMeter ShowLegend="true" ShowValues="true" Format="N1">
-            <FlareMeterSegment Value="12.4" Color="FlareColor.Error" Label="DB" />
-            <FlareMeterSegment Value="3.4" Color="FlareColor.Warning" Label="Serialize" />
-            <FlareMeterSegment Value="3.1" Color="FlareColor.OnSurfaceVariant" Label="Other" />
+            <FlareMeterSegment Value="12.4" Color="FlareColor.Error" Label="@GalleryStrings.Meter_Db" />
+            <FlareMeterSegment Value="3.4" Color="FlareColor.Warning" Label="@GalleryStrings.Meter_Serialize" />
+            <FlareMeterSegment Value="3.1" Color="FlareColor.OnSurfaceVariant" Label="@GalleryStrings.Meter_Other" />
         </FlareMeter>
     </FlareStack>
 
     @* Test run ribbon: pass / fail / skip. *@
     <FlareStack Gap="FlareSpacing.Small">
-        <FlareText Typo="TypographyScale.LabelLarge">Test run</FlareText>
+        <FlareText Typo="TypographyScale.LabelLarge">@GalleryStrings.Meter_TestRun</FlareText>
         <FlareMeter ShowLegend="true" ShowValues="true">
-            <FlareMeterSegment Value="182" Color="FlareColor.Success" Label="Passed" />
-            <FlareMeterSegment Value="7" Color="FlareColor.Error" Label="Failed" />
-            <FlareMeterSegment Value="11" Color="FlareColor.OnSurfaceVariant" Label="Skipped" />
+            <FlareMeterSegment Value="182" Color="FlareColor.Success" Label="@GalleryStrings.Meter_Passed" />
+            <FlareMeterSegment Value="7" Color="FlareColor.Error" Label="@GalleryStrings.Meter_Failed" />
+            <FlareMeterSegment Value="11" Color="FlareColor.OnSurfaceVariant" Label="@GalleryStrings.Meter_Skipped" />
         </FlareMeter>
     </FlareStack>
 
     @* Raw sub-millisecond values: the parts are scaled internally, so a total below 1 still fills the
        track and the values stay as measured. *@
     <FlareStack Gap="FlareSpacing.Small">
-        <FlareText Typo="TypographyScale.LabelLarge">Fast call (0.4 ms total)</FlareText>
+        <FlareText Typo="TypographyScale.LabelLarge">@GalleryStrings.Meter_FastCall</FlareText>
         <FlareMeter ShowLegend="true" ShowValues="true" Format="0.###">
-            <FlareMeterSegment Value="0.3155" Color="FlareColor.Error" Label="DB" />
-            <FlareMeterSegment Value="0.0797" Color="FlareColor.OnSurfaceVariant" Label="Other" />
+            <FlareMeterSegment Value="0.3155" Color="FlareColor.Error" Label="@GalleryStrings.Meter_Db" />
+            <FlareMeterSegment Value="0.0797" Color="FlareColor.OnSurfaceVariant" Label="@GalleryStrings.Meter_Other" />
         </FlareMeter>
     </FlareStack>
 
     @* Storage quota with a custom color. *@
     <FlareStack Gap="FlareSpacing.Small">
-        <FlareText Typo="TypographyScale.LabelLarge">Storage</FlareText>
+        <FlareText Typo="TypographyScale.LabelLarge">@GalleryStrings.Meter_Storage</FlareText>
         <FlareMeter>
-            <FlareMeterSegment Value="68" Color="FlareColor.Primary" Label="Used" />
-            <FlareMeterSegment Value="32" Color="_free" Label="Free" />
+            <FlareMeterSegment Value="68" Color="FlareColor.Primary" Label="@GalleryStrings.Meter_Used" />
+            <FlareMeterSegment Value="32" Color="_free" Label="@GalleryStrings.Meter_Free" />
         </FlareMeter>
     </FlareStack>
 </FlareStack>

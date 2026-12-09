@@ -2971,6 +2971,48 @@
   <data name="Meter_Sizes" xml:space="preserve">
     <value>Размеры</value>
   </data>
+  <data name="Meter_RequestTiming" xml:space="preserve">
+    <value>Время запроса (18,9 мс)</value>
+  </data>
+  <data name="Meter_Db" xml:space="preserve">
+    <value>БД</value>
+  </data>
+  <data name="Meter_Serialize" xml:space="preserve">
+    <value>Сериализация</value>
+  </data>
+  <data name="Meter_Other" xml:space="preserve">
+    <value>Прочее</value>
+  </data>
+  <data name="Meter_TestRun" xml:space="preserve">
+    <value>Тестовый прогон</value>
+  </data>
+  <data name="Meter_Passed" xml:space="preserve">
+    <value>Пройдено</value>
+  </data>
+  <data name="Meter_Failed" xml:space="preserve">
+    <value>Провалено</value>
+  </data>
+  <data name="Meter_Skipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Meter_FastCall" xml:space="preserve">
+    <value>Быстрый вызов (всего 0,4 мс)</value>
+  </data>
+  <data name="Meter_Storage" xml:space="preserve">
+    <value>Хранилище</value>
+  </data>
+  <data name="Meter_Used" xml:space="preserve">
+    <value>Занято</value>
+  </data>
+  <data name="Meter_Free" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
+  <data name="Meter_LgWithProgress" xml:space="preserve">
+    <value>Lg рядом с полосой прогресса</value>
+  </data>
+  <data name="Meter_MdDefault" xml:space="preserve">
+    <value>Md (по умолчанию)</value>
+  </data>
   <data name="SpeedDial_Title" xml:space="preserve">
     <value>Быстрый набор</value>
   </data>

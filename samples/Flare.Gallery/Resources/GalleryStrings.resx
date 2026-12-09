@@ -2971,6 +2971,48 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Meter_Sizes" xml:space="preserve">
     <value>Sizes</value>
   </data>
+  <data name="Meter_RequestTiming" xml:space="preserve">
+    <value>Request timing (18.9 ms)</value>
+  </data>
+  <data name="Meter_Db" xml:space="preserve">
+    <value>DB</value>
+  </data>
+  <data name="Meter_Serialize" xml:space="preserve">
+    <value>Serialize</value>
+  </data>
+  <data name="Meter_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Meter_TestRun" xml:space="preserve">
+    <value>Test run</value>
+  </data>
+  <data name="Meter_Passed" xml:space="preserve">
+    <value>Passed</value>
+  </data>
+  <data name="Meter_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Meter_Skipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="Meter_FastCall" xml:space="preserve">
+    <value>Fast call (0.4 ms total)</value>
+  </data>
+  <data name="Meter_Storage" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Meter_Used" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="Meter_Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Meter_LgWithProgress" xml:space="preserve">
+    <value>Lg, next to a progress bar</value>
+  </data>
+  <data name="Meter_MdDefault" xml:space="preserve">
+    <value>Md (default)</value>
+  </data>
   <data name="SpeedDial_Title" xml:space="preserve">
     <value>Speed Dial</value>
   </data>
