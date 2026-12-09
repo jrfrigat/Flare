@@ -336,6 +336,18 @@ public class MaterialDesign3Tokens
         IconInset = "0.5rem",
         TextIconInset = "0",
 
+        // The icon-button toggle table (md.comp.icon-button toggles): a filled toggle at rest sits on
+        // surface-container with an on-surface-variant glyph, and a tonal one keeps the tonal container
+        // while off and drops to the tone itself when selected. Without these the shared defaults would
+        // put an unselected filled toggle on surface-container-highest and a selected tonal one on the
+        // tonal container.
+        FilledUnselectedBg = "var(--flare-color-surface-container)",
+        FilledUnselectedColor = "var(--flare-color-on-surface-variant)",
+        TonalUnselectedBg = "var(--flare-color-secondary-container)",
+        TonalUnselectedColor = "var(--flare-color-on-secondary-container)",
+        TonalSelectedBg = "var(--flare-color-secondary)",
+        TonalSelectedColor = "var(--flare-color-on-secondary)",
+
         // Baseline M3 uses the one button type style at every size. Ramping the label up to
         // title-medium / headline-small / headline-large is an Expressive behaviour and lives in
         // the Expressive theme, which is what "Expressive overrides only what it needs" means.

@@ -92,4 +92,20 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.Radius.LgTopLeft]);
         Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.Radius.XlTopLeft]);
     }
+
+    [Fact]
+    public void Md3_IconButtonTogglePaintsFollowTheTable()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        // Filled off = surface-container/on-surface-variant; tonal off keeps the tonal container;
+        // tonal on = secondary/on-secondary; standard on = primary glyph with no container.
+        Assert.Equal($"var({Css.Tokens.Color.SurfaceContainer})", flat[Css.Tokens.Button.Toggle.FilledUnselectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurfaceVariant})", flat[Css.Tokens.Button.Toggle.FilledUnselectedColor]);
+        Assert.Equal($"var({Css.Tokens.Color.SecondaryContainer})", flat[Css.Tokens.Button.Toggle.TonalUnselectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSecondaryContainer})", flat[Css.Tokens.Button.Toggle.TonalUnselectedColor]);
+        Assert.Equal($"var({Css.Tokens.Color.Secondary})", flat[Css.Tokens.Button.Toggle.TonalSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSecondary})", flat[Css.Tokens.Button.Toggle.TonalSelectedColor]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.TextSelectedColor]);
+    }
 }

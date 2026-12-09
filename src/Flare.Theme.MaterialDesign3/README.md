@@ -66,6 +66,10 @@ This package is M3 as specified before the Expressive update, and the difference
   at the same `Size` match. Material's field spec is one 56dp field, so this is a deliberate Flare
   deviation rather than a spec value.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
+- **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
+  40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,
+  the narrow/wide content boxes are an Expressive feature, and selected icon toggles follow the
+  Material paint table (a standard toggle turns its glyph primary and keeps no container).
 - **No wavy progress** and no spring motion.
 
 If you want those, use `Flare.Theme.MaterialDesign3Expressive`; the palettes and the colour roles are
