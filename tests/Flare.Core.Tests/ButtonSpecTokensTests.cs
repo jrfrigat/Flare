@@ -232,6 +232,19 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void Aero_ToggleGroupUsesTheCommandShape()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        // Aero has no segmented control; the group is an extension in the theme's command shape: 3px
+        // corners with the outline frame and dividers the language draws on its controls.
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.ToggleButton.GroupRadius]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.ToggleButton.GroupRadiusVertical]);
+        Assert.Equal($"var({Css.Tokens.Color.Outline})", flat[Css.Tokens.ToggleButton.GroupDivider]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.ToggleButton.GroupLabel]);
+    }
+
+    [Fact]
     public void Aero_IconOnlyButtonsKeepTheCompactToolbarScale()
     {
         var flat = new AeroTheme().Design.FlattenDesign();

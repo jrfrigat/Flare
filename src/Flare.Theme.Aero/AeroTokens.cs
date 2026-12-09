@@ -367,7 +367,14 @@ internal class AeroTokens
         ZActive = "1",
     };
 
-    internal static readonly ToggleButtonTokens ToggleButton = MaterialDesign3Tokens.Design.ToggleButton;
+    // Aero has no segmented control; Flare's toggle group is an extension that keeps the theme's
+    // command-button shape - 3px corners rather than the Material capsule - and the buttons inside it
+    // read the button family for everything else.
+    internal static readonly ToggleButtonTokens ToggleButton = new()
+    {
+        GroupRadius = "var(--flare-shape-small)",
+        GroupRadiusVertical = "var(--flare-shape-small)",
+    };
 
     internal static readonly FabTokens Fab = MaterialDesign3Tokens.Design.Fab with
     {

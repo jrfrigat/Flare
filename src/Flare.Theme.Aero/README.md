@@ -61,6 +61,10 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   with its on-accent content when selected, a filled toggle rests on the neutral surface-container,
   and the corners do not travel - the gloss, not the shape, is how this language answers a state.
   `Tonal` (Flare's default) is the classic grey command button.
+- **The toggle group is a Flare extension.** Aero has no segmented control; Flare's group takes the
+  theme's command-button shape - 3px corners with a 1px outline frame and dividers - rather than the
+  Material capsule, and its checked segment is the accent pair the rest of the theme uses. The gloss
+  belongs to raised surfaces, so the segments stay flat inside the frame.
 - **The split button is the classic two-part command.** A 1px seam joins the primary action and a
   20px menu button with square inner joints and the theme's 3px outer corners; the 12px chevron
   matches the menu button.
