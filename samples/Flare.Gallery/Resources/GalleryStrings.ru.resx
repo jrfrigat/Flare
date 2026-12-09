@@ -2512,6 +2512,24 @@
   <data name="Overlay_LightActive" xml:space="preserve">
     <value>Невидимый слой теперь над этой карточкой - кликните, чтобы закрыть.</value>
   </data>
+  <data name="Overlay_ShowDark" xml:space="preserve">
+    <value>Показать темный оверлей</value>
+  </data>
+  <data name="Overlay_ShowLoading" xml:space="preserve">
+    <value>Показать оверлей загрузки</value>
+  </data>
+  <data name="Overlay_ScopedArea" xml:space="preserve">
+    <value>Область оверлея - нажмите кнопку выше, чтобы накрыть ее</value>
+  </data>
+  <data name="Overlay_Loading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="Overlay_DismissHint" xml:space="preserve">
+    <value>Нажмите на оверлей, чтобы закрыть.</value>
+  </data>
+  <data name="Overlay_ShowLight" xml:space="preserve">
+    <value>Показать светлый оверлей</value>
+  </data>
   <data name="Popover_Title" xml:space="preserve">
     <value>Popover</value>
   </data>

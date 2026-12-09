@@ -2,22 +2,22 @@
 
 <FlareStack Gap="FlareSpacing.None">
     <FlareStack Row Wrap Gap="FlareSpacing.Medium" MarginBlockEnd="FlareSpacing.Custom" MarginBlockEndValue="1rem">
-        <FlareButton @ref="_darkTrigger" OnClick="OpenDark">Show dark overlay</FlareButton>
-        <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => _loadingOpen = true)">Show loading overlay</FlareButton>
+        <FlareButton @ref="_darkTrigger" OnClick="OpenDark">@GalleryStrings.Overlay_ShowDark</FlareButton>
+        <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => _loadingOpen = true)">@GalleryStrings.Overlay_ShowLoading</FlareButton>
     </FlareStack>
     <FlareCard Variant="CardVariant.Text" Height="6rem" Padding="FlareSpacing.None"
                Background='FlareColor.Custom("var(--flare-color-surface-container-low)")'>
         <FlareStack Row Height="100%" Align="FlareAlignItems.Center" Justify="FlareJustifyContent.Center" Gap="FlareSpacing.None">
-            <FlareText Typo="TypographyScale.BodyMedium">Scoped overlay area - click button above to overlay it</FlareText>
+            <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Overlay_ScopedArea</FlareText>
         </FlareStack>
         <FlareOverlay Open="@_loadingOpen" Absolute="true" Opacity="0.7" OnBackdropClick="@(() => _loadingOpen = false)">
             <FlareStack Align="FlareAlignItems.Center" Gap="FlareSpacing.XSmall" Foreground='FlareColor.Custom("#fff")'>
                 <FlareProgressCircular />
-                <FlareText Typo="TypographyScale.LabelMedium">Loading…</FlareText>
+                <FlareText Typo="TypographyScale.LabelMedium">@GalleryStrings.Overlay_Loading</FlareText>
             </FlareStack>
         </FlareOverlay>
     </FlareCard>
-    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">Click the overlay to dismiss.</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">@GalleryStrings.Overlay_DismissHint</FlareText>
     @* The overlay is the backdrop only. The panel inside it wears the dialog role, closes on Escape and
        returns focus to the trigger; a focus trap and scroll lock are FlareDialog's job, not this one's. *@
     <FlareOverlay Open="@_darkOpen" OnBackdropClick="CloseDarkAsync">

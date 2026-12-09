@@ -8795,6 +8795,60 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Overlay_LightActive", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Show dark overlay.
+        /// </summary>
+        public static string Overlay_ShowDark {
+            get {
+                return ResourceManager.GetString("Overlay_ShowDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Show loading overlay.
+        /// </summary>
+        public static string Overlay_ShowLoading {
+            get {
+                return ResourceManager.GetString("Overlay_ShowLoading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Scoped overlay area - click the button above to overlay it.
+        /// </summary>
+        public static string Overlay_ScopedArea {
+            get {
+                return ResourceManager.GetString("Overlay_ScopedArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Loading….
+        /// </summary>
+        public static string Overlay_Loading {
+            get {
+                return ResourceManager.GetString("Overlay_Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Click the overlay to dismiss..
+        /// </summary>
+        public static string Overlay_DismissHint {
+            get {
+                return ResourceManager.GetString("Overlay_DismissHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Show light overlay.
+        /// </summary>
+        public static string Overlay_ShowLight {
+            get {
+                return ResourceManager.GetString("Overlay_ShowLight", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Ищет локализованную строку, похожую на Dark=false paints no scrim.
