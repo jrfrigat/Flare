@@ -7,12 +7,6 @@
     display: inline-flex;
 }
 
-/* Menu triggers are commands. The button's explicit Color still takes precedence. */
-:where(.flare-menu__activator) :is(.flare-btn--text, .flare-btn--filled, .flare-btn--default):where(:not(:disabled, [aria-disabled="true"], [aria-pressed])) {
-    --_flare-btn-command-content: var(--flare-color-on-surface);
-    --_flare-btn-command-container: var(--flare-color-surface-container-high);
-}
-
 .flare-menu__backdrop {
     position: fixed;
     inset: 0;

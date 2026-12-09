@@ -1,3 +1,4 @@
+using Flare.Css;
 using Microsoft.Playwright;
 
 namespace Flare.Browser.Tests;
@@ -66,6 +67,51 @@ public sealed class SplitButtonSpecTests(BrowserFixture fixture) : IClassFixture
         var xsHovered = await ReadCorners(page, XsMain);
         Assert.InRange(xsHovered[0], 7.4, 8.6);   // xs seam on hover = 8
         Assert.InRange(xsHovered[1], 15.4, 16.6); // outer end = height / 2
+    }
+
+    /// <summary>A composed button is a FlareButton: a menu button, a split button's trigger and the
+    /// split button's main action all take the variant's paint from the base button, in every theme.</summary>
+    [Fact]
+    public async Task ComposedButtonsInheritTheBaseButtonPaint()
+    {
+        await AssertInheritanceAsync("md3-expressive", "md3-violet");
+        await AssertInheritanceAsync("fluent2", "fluent-blue");
+    }
+
+    private async Task AssertInheritanceAsync(string theme, string palette)
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync(
+            $"localStorage.setItem('flare-theme', '{theme}'); localStorage.setItem('flare-palette', '{palette}');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/split-button-spec");
+        await page.WaitForSelectorAsync(
+            $".{Css.Classes.Theme.ForTheme(theme)}.{Css.Classes.Theme.ForPalette(palette)} #button-filled");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        // The theme applies after the first render, so the paint transitions into place. Wait until the
+        // plain filled button, the menu button and both split halves all carry the variant's own primary
+        // fill and on-primary content.
+        await page.WaitForFunctionAsync("""
+            () => {
+              const norm = (v) => {
+                const p = document.createElement('span');
+                p.style.color = v;
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              const css = (sel) => getComputedStyle(document.querySelector(sel));
+              const base = css('#button-filled');
+              const menu = css('#menu-filled .flare-menu-button__button');
+              const main = css('#split-md .flare-split-btn__main');
+              const trigger = css('#split-md .flare-split-btn__trigger');
+              const primary = norm(main.getPropertyValue('--flare-color-primary').trim());
+              const onPrimary = norm(main.getPropertyValue('--flare-color-on-primary').trim());
+              return [base, menu, main, trigger].every(s => norm(s.backgroundColor) === primary)
+                  && [base, menu, main, trigger].every(s => norm(s.color) === onPrimary);
+            }
+            """);
     }
 
     private static async Task<double[]> ReadCorners(IPage page, string selector) =>

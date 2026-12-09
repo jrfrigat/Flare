@@ -15,5 +15,14 @@
                 <FlareMenuItem>Duplicate</FlareMenuItem>
             </MenuItems>
         </FlareSplitButton>
+        @* A plain filled button and a filled menu button, to check that a composed button keeps the
+           base button's paint instead of receiving a menu-specific one. *@
+        <FlareButton id="button-filled" Variant="ButtonVariant.Filled">Filled button</FlareButton>
+        <FlareMenuButton id="menu-filled" Variant="ButtonVariant.Filled" AriaLabel="Filled menu">
+            <ChildContent>Filled menu</ChildContent>
+            <MenuItems>
+                <FlareMenuItem>Duplicate</FlareMenuItem>
+            </MenuItems>
+        </FlareMenuButton>
     </FlareStack>
 </FlareThemeProvider>
