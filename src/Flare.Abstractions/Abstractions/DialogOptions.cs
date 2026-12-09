@@ -17,6 +17,15 @@ public sealed class DialogOptions
     /// read the cascaded <see cref="FlareDialogInstance"/> and close the dialog. Null keeps the
     /// header exactly as before.</summary>
     public RenderFragment? HeaderContent { get; set; }
+
+    /// <summary>Markup rendered in a hero icon slot above the title, matching the inline
+    /// <c>FlareDialog.IconContent</c>. Null renders no icon slot.</summary>
+    public RenderFragment? IconContent { get; set; }
+
+    /// <summary>Makes the dialog body fill the available panel height, matching the inline
+    /// <c>FlareDialog.FillHeight</c> - the pattern for a dialog whose body manages its own scroll,
+    /// such as a data grid. Default <see langword="false"/>.</summary>
+    public bool FillHeight { get; set; }
     /// <summary>The maximum-width preset. Defaults to <see cref="DialogSize.Md"/>.</summary>
     public DialogSize Size { get; set; } = DialogSize.Md;
 

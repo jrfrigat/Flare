@@ -62,6 +62,24 @@ public class FlareDialogProviderComponentTests : FlareTestContext
     }
 
     [Fact]
+    public void Show_WithFillHeightAndIconContent_RendersBoth()
+    {
+        var service = Services.GetRequiredService<IDialogService>();
+        var cut = Render<FlareDialogProvider>();
+        var options = new DialogOptions
+        {
+            FillHeight = true,
+            IconContent = (RenderFragment)(b => b.AddMarkupContent(0, "<span id=\"dialog-hero\">hero</span>")),
+        };
+        service.Show<TestDialogBody>("Edit profile", options: options);
+
+        cut.WaitForState(() => cut.FindAll("#dialog-hero").Count > 0);
+
+        Assert.Contains("hero", cut.Find($".{Css.Classes.Dialog.Icon}").TextContent);
+        Assert.Contains(Css.Classes.Dialog.Fill, cut.Find($".{Css.Classes.Dialog.Root}").ClassName ?? string.Empty);
+    }
+
+    [Fact]
     public async Task ClickingBodyButton_ClosesDialog_AndResolvesResult()
     {
         var service = Services.GetRequiredService<IDialogService>();
