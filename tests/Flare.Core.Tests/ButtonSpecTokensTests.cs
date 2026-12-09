@@ -50,6 +50,20 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void Fluent_OutlinedToggleKeepsItsTransparentFillAndLabel()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // Fluent's checked outline ToggleButton keeps the appearance's transparent fill and its own
+        // label; only the frame changes (3px, painted in the theme's CSS). The checked secondary toggle
+        // is the shared neutral selected pair (colorNeutralBackground1Selected / Foreground1Selected).
+        Assert.Equal("transparent", flat[Css.Tokens.Button.Toggle.OutlinedSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Button.OutlinedColor})", flat[Css.Tokens.Button.Toggle.OutlinedSelectedColor]);
+        Assert.Equal($"var({Css.Tokens.Color.SecondaryContainer})", flat[Css.Tokens.Button.SelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSecondaryContainer})", flat[Css.Tokens.Button.SelectedColor]);
+    }
+
+    [Fact]
     public void Fluent_MatchesTheOfficialButtonRamp()
     {
         var flat = new FluentUI2Theme().Design.FlattenDesign();

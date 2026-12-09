@@ -25,7 +25,7 @@ Fluent rather than as Material.
 | :-- | :-- | :-- |
 | Button (primary, secondary, outline, subtle, transparent) | `FlareButton` | `Variant="ButtonVariant.Filled\|Tonal\|Outlined\|Text"` - "primary" is `Filled`, "subtle" is `Text` |
 | Compound button | `FlareButton` | a second line of content inside `ChildContent` |
-| Toggle button | `FlareToggleButton` | `@bind-Toggled` - Fluent changes colour rather than shape |
+| Toggle button | `FlareToggleButton` | `Variant`: `Default` = secondary, `Filled` = primary, `Outlined` = outline, `Text` = subtle; `Tonal` is a Flare extension |
 | Split button | `FlareSplitButton` | |
 | Menu button | `FlareButton` + `FlareMenu` | |
 | Card | `FlareCard` | |
@@ -67,6 +67,13 @@ Fluent rather than as Material.
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare
   extensions.
+- **The toggle marks the checked state per Fluent appearance.** A checked `Default` toggle takes the
+  neutral selected fill and keeps its 1px neutral stroke; `Outlined` keeps its transparent fill and
+  label and thickens its frame to 3px; a labelled `Text` toggle takes the subtle selected fill and the
+  selected neutral label; `Filled` is the brand fill. `Tonal` and `Elevated` are Flare extensions -
+  the tonal checked pair is Fluent's accessible brand checked state. Fluent's own checked primary is
+  one brand step darker (`colorBrandBackgroundSelected`); Flare keeps its mode-aware brand fill, whose
+  dark step is the inverted brand.
 - **The split button keeps Fluent's two-button anatomy.** A primary action and a 24px menu button
   sit flush with a 1px seam, square inner joints and the 4px outer corners, at the same 24/32/40px
   heights as the buttons; the 12px chevron matches the menu button.

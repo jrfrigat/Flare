@@ -276,16 +276,19 @@ public class FluentUI2Tokens
         SelectedRadiusMd = "var(--flare-shape-small)",
         SelectedRadiusLg = "var(--flare-shape-medium)",
         SelectedRadiusXl = "var(--flare-shape-large)",
-        // Selection is the accent here, whatever the variant: this language does not send each variant
-        // somewhere different the way Material does, it just says "on" in the accent colour. The one
-        // thing it cannot do is repeat a variant s own resting colour - a selected tonal button painted
-        // secondary-container would be indistinguishable from an unselected one, which is exactly what
-        // happened when these four pairs were first filled in - so every variant travels to the accent,
-        // and the filled toggle starts from a neutral container rather than from the accent it ends on.
+        // Fluent's ToggleButton keeps the appearance's paint and marks the checked state per appearance.
+        // The checked secondary toggle is the neutral selected pair the shared SelectedBg/SelectedColor
+        // already carry (colorNeutralBackground1Selected / Foreground1Selected); the checked outline
+        // toggle keeps its transparent fill and its own label, and only thickens its frame - that part
+        // lives in components/button.css because the core drops an outlined frame on selection. The
+        // checked filled toggle keeps the theme's brand fill: Fluent's own checked primary uses the
+        // one-step darker colorBrandBackgroundSelected, which Flare's mode-aware brand ramp does not
+        // expose (its dark fill is the inverted brand). Tonal and elevated are Flare extensions; the
+        // tonal checked pair equals Fluent's accessible brand checked state.
         TonalSelectedBg = "var(--flare-color-primary)",
         TonalSelectedColor = "var(--flare-color-on-primary)",
-        OutlinedSelectedBg = "var(--flare-color-primary)",
-        OutlinedSelectedColor = "var(--flare-color-on-primary)",
+        OutlinedSelectedBg = "transparent",
+        OutlinedSelectedColor = "var(--flare-btn-outlined-color)",
         FilledUnselectedBg = "var(--flare-color-surface-container)",
         FilledUnselectedColor = "var(--flare-color-on-surface-variant)",
         // The tonal toggle keeps its variant's container until selected.

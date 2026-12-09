@@ -25,7 +25,7 @@ Fluent называет часть элементов иначе, чем Materia
 | :-- | :-- | :-- |
 | Button (primary, secondary, outline, subtle, transparent) | `FlareButton` | `Variant="ButtonVariant.Filled\|Tonal\|Outlined\|Text"` - «primary» это `Filled`, «subtle» это `Text` |
 | Compound button | `FlareButton` | вторая строка содержимого внутри `ChildContent` |
-| Toggle button | `FlareToggleButton` | `@bind-Toggled` - Fluent меняет цвет, а не форму |
+| Toggle button | `FlareToggleButton` | `Variant`: `Default` = secondary, `Filled` = primary, `Outlined` = outline, `Text` = subtle; `Tonal` - расширение Flare |
 | Split button | `FlareSplitButton` | |
 | Menu button | `FlareButton` + `FlareMenu` | |
 | Card | `FlareCard` | |
@@ -67,6 +67,13 @@ Fluent называет часть элементов иначе, чем Materia
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.
+- **Переключатель отмечает checked-состояние по appearance Fluent.** Выбранный `Default` получает
+  нейтральную selected-заливку и сохраняет нейтральную рамку 1px; `Outlined` сохраняет прозрачный
+  фон и свою подпись, а рамку утолщает до 3px; текстовый `Text` с подписью получает subtle-selected
+  заливку и нейтральную selected-подпись; `Filled` - брендовая заливка. `Tonal` и `Elevated` -
+  расширения Flare, причем tonal-checked совпадает с accessible brand checked из Fluent.
+  Собственный checked primary во Fluent на одну ступень темнее (`colorBrandBackgroundSelected`);
+  Flare сохраняет свою mode-aware брендовую заливку, темная ступень которой - инвертированная рампа.
 - **Split button сохраняет анатомию Fluent из двух кнопок.** Основная кнопка и меню-кнопка 24px
   стоят вплотную с швом 1px, прямыми внутренними стыками и внешними углами 4px, на тех же
   высотах 24/32/40px, что и кнопки; chevron 12px соответствует меню-кнопке.

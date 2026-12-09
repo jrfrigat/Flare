@@ -88,6 +88,27 @@
     .flare-btn--outlined:hover  { border-color: var(--flare-fluent-stroke-hover); }
     .flare-btn--outlined:active { border-color: var(--flare-fluent-stroke-pressed); }
 
+    /*
+       6. TOGGLE CHECKED STATES (FLUENT UI 2)
+       Fluent's ToggleButton marks the checked state per appearance: secondary takes the neutral selected
+       fill and keeps its 1px stroke (colorNeutralStroke1); outline keeps its transparent fill and its own
+       label, and thickens the stroke from 1px to strokeWidthThicker (3px); subtle takes the subtle
+       selected fill and the neutral selected label. The core's selected rule clears the border and paints
+       the container, so these rules restore what this language keeps. The filled (primary) appearance is
+       the brand fill the variant already paints. A Color still wins through --fc-main / --fc-container.
+       One class of specificity (:where) so the theme's hover rules above keep winning their tie. */
+    .flare-btn--default:where(.flare-btn--selected) {
+        border-color: var(--fc-main, var(--flare-btn-default-border-color));
+    }
+    .flare-btn--outlined:where(.flare-btn--selected) {
+        border-color: var(--fc-main, var(--flare-btn-outlined-border-color));
+        border-width: 3px;
+    }
+    .flare-btn--text:not(.flare-btn--icon-only):where(.flare-btn--selected) {
+        background-color: var(--fc-container, var(--flare-color-secondary-container));
+        color: var(--fc-on-container, var(--flare-color-on-secondary-container));
+    }
+
     /* Disabled: Fluent's flat palette (colorNeutralBackgroundDisabled / ForegroundDisabled / StrokeDisabled)
        rather than a faded copy of the enabled look is entirely ButtonTokens now - DisabledOpacity 1 and a
        full DisabledRepaint into the disabled fill, foreground and stroke. */
