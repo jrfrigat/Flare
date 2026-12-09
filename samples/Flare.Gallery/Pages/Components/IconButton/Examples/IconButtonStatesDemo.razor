@@ -1,0 +1,24 @@
+@using Flare.Gallery.Resources
+
+<FlareStack Row Wrap Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Edit" Variant="ButtonVariant.Tonal" Loading AriaLabel="@GalleryStrings.ButtonExtras_AriaEdit" />
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Favorite" Variant="ButtonVariant.Filled" AriaPressed="true" AriaLabel="@GalleryStrings.ButtonExtras_AriaFavoriteSurface" />
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Favorite" Variant="ButtonVariant.Filled" AriaPressed="false" AriaLabel="@GalleryStrings.ButtonExtras_AriaFavoriteSurface" />
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Add" Variant="ButtonVariant.Filled"
+                     Href="https://github.com/jrfrigat/Flare" Target="_blank"
+                     AriaLabel="@GalleryStrings.ButtonExtras_AriaAdd" />
+</FlareStack>
+
+<FlareStack Row Wrap Gap="FlareSpacing.Small" Align="FlareAlignItems.Center" MarginBlockStart="FlareSpacing.Medium">
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Add" Color="@Colors.Primary" AriaLabel="@GalleryStrings.ButtonExtras_AriaAddPrimary" />
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Edit" Color="@Colors.Secondary" AriaLabel="@GalleryStrings.ButtonExtras_AriaEditSecondary" />
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Share" Color="@Colors.Tertiary" AriaLabel="@GalleryStrings.ButtonExtras_AriaShareTertiary" />
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Delete" Color="@Colors.Error" AriaLabel="@GalleryStrings.ButtonExtras_AriaDelete" />
+</FlareStack>
+
+<FlarePaper Outlined="true" Padding="FlareSpacing.Small" MarginBlockStart="FlareSpacing.Medium">
+    <FlareStack Row Justify="FlareJustifyContent.SpaceBetween" Align="FlareAlignItems.Center">
+        <FlareIconButton Icon="@MaterialDesign3Icons.Regular.ChevronLeft" Edge="ButtonEdge.Start" AriaLabel="@GalleryStrings.ButtonExtras_AriaSettings" />
+        <FlareIconButton Icon="@MaterialDesign3Icons.Regular.ChevronRight" Edge="ButtonEdge.End" AriaLabel="@GalleryStrings.ButtonExtras_AriaSettings" />
+    </FlareStack>
+</FlarePaper>
