@@ -50,6 +50,34 @@ public class FlareMessageBoxProviderComponentTests : FlareTestContext
         Assert.Null(await second);
     }
 
+    [Fact]
+    public void PromptWithoutALabel_NamesTheInputFromTheTitle()
+    {
+        var service = Services.GetRequiredService<IMessageBoxService>();
+        var cut = Render<FlareMessageBoxProvider>();
+        _ = service.PromptAsync("Rename");
+        cut.WaitForAssertion(() => Assert.Single(cut.FindAll("input")));
+
+        Assert.Equal("Rename", cut.Find("input").GetAttribute("aria-label"));
+
+        cut.Find($".{Css.Classes.Msgbox.BtnCancel}").Click();
+        cut.WaitForAssertion(() => Assert.Empty(cut.FindAll("input")));
+    }
+
+    [Fact]
+    public void PromptWithALabel_DoesNotAddAnAriaLabel()
+    {
+        var service = Services.GetRequiredService<IMessageBoxService>();
+        var cut = Render<FlareMessageBoxProvider>();
+        _ = service.PromptAsync("Rename", label: "New name");
+        cut.WaitForAssertion(() => Assert.Single(cut.FindAll("input")));
+
+        Assert.Null(cut.Find("input").GetAttribute("aria-label"));
+
+        cut.Find($".{Css.Classes.Msgbox.BtnCancel}").Click();
+        cut.WaitForAssertion(() => Assert.Empty(cut.FindAll("input")));
+    }
+
 #pragma warning disable BL0006
     private object CaptureHandler(int componentId, string cssClass, string eventName)
     {

@@ -32,6 +32,7 @@
                            class="@Css.Classes.Msgbox.Input"
                            type="text"
                            value="@_value"
+                           aria-label="@(string.IsNullOrEmpty(req.Label) ? req.Title : null)"
                            @oninput="@(e => SetValue(req, e))"
                            @onkeyup="@(e => OnInputKeyUp(req, e))"
                            placeholder="@req.DefaultValue" />
