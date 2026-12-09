@@ -1645,6 +1645,18 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Radio_Basic" xml:space="preserve">
     <value>Inline, stacked &amp; disabled</value>
   </data>
+  <data name="Radio_States" xml:space="preserve">
+    <value>Dynamic context and validation</value>
+  </data>
+  <data name="Radio_Dynamic" xml:space="preserve">
+    <value>Dynamic group</value>
+  </data>
+  <data name="Radio_DynamicSwitch" xml:space="preserve">
+    <value>Disable and shrink the group</value>
+  </data>
+  <data name="Radio_Error" xml:space="preserve">
+    <value>Required choice</value>
+  </data>
   <data name="InputMask_Title" xml:space="preserve">
     <value>Masked Field</value>
   </data>

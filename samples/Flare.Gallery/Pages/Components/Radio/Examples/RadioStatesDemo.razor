@@ -1,0 +1,23 @@
+<FlareStack Gap="FlareSpacing.Large">
+    <FlareStack Gap="FlareSpacing.Small">
+        <FlareRadioGroup TValue="string" @bind-Value="_dynamic" Label="@GalleryStrings.Radio_Dynamic"
+                         Disabled="@_disabled" Size="@(_disabled ? FlareSize.Sm : FlareSize.Lg)" Inline="true">
+            <FlareRadio TValue="string" Value="@("one")" Label="One" />
+            <FlareRadio TValue="string" Value="@("two")" Label="Two" />
+            <FlareRadio TValue="string" Value="@("three")" Label="Three" />
+        </FlareRadioGroup>
+        <FlareSwitch @bind-Value="_disabled" Label="@GalleryStrings.Radio_DynamicSwitch" />
+    </FlareStack>
+
+    <FlareRadioGroup TValue="string" @bind-Value="_choice" Label="@GalleryStrings.Radio_Error"
+                     ErrorText="@GalleryStrings.Forms_Err_NameRequired">
+        <FlareRadio TValue="string" Value="@("first")" Label="First" />
+        <FlareRadio TValue="string" Value="@("second")" Label="Second" />
+    </FlareRadioGroup>
+</FlareStack>
+
+@code {
+    private string? _dynamic = "one";
+    private string? _choice;
+    private bool _disabled;
+}

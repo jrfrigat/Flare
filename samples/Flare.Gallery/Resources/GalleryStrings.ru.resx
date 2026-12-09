@@ -1645,6 +1645,18 @@
   <data name="Radio_Basic" xml:space="preserve">
     <value>В строку, столбцом и отключение</value>
   </data>
+  <data name="Radio_States" xml:space="preserve">
+    <value>Динамический контекст и валидация</value>
+  </data>
+  <data name="Radio_Dynamic" xml:space="preserve">
+    <value>Динамическая группа</value>
+  </data>
+  <data name="Radio_DynamicSwitch" xml:space="preserve">
+    <value>Отключить и уменьшить группу</value>
+  </data>
+  <data name="Radio_Error" xml:space="preserve">
+    <value>Обязательный выбор</value>
+  </data>
   <data name="InputMask_Title" xml:space="preserve">
     <value>Поле с маской</value>
   </data>

@@ -8480,7 +8480,43 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Radio_Basic", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dynamic context and validation.
+        /// </summary>
+        public static string Radio_States {
+            get {
+                return ResourceManager.GetString("Radio_States", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dynamic group.
+        /// </summary>
+        public static string Radio_Dynamic {
+            get {
+                return ResourceManager.GetString("Radio_Dynamic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable and shrink the group.
+        /// </summary>
+        public static string Radio_DynamicSwitch {
+            get {
+                return ResourceManager.GetString("Radio_DynamicSwitch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Required choice.
+        /// </summary>
+        public static string Radio_Error {
+            get {
+                return ResourceManager.GetString("Radio_Error", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на FlareRadioGroup - single choice, inline or stacked..
         /// </summary>
