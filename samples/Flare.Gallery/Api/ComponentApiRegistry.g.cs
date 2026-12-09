@@ -3331,6 +3331,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"LabelFor", @"string?", null, @"The native control id for a label's for. When absent, renders a span caption; non-native controls reference its LabelId through aria-labelledby.", null, false, false, false, @"FlareFieldChrome"),
                 new ApiParameterInfo(@"LabelId", @"string?", null, @"The label element id (for aria-labelledby from a div trigger).", null, false, false, false, @"FlareFieldChrome"),
                 new ApiParameterInfo(@"ReadOnly", @"bool", @"false", @"Read-only state; forwarded by fields to their control (the frame draws no read-only chrome).", null, false, false, false, @"FlareFieldChrome"),
+                new ApiParameterInfo(@"Required", @"bool", @"false", @"Marks the field required: draws the shared label indicator. Fields that render one native control also pass required/aria-required to the control itself.", null, false, false, false, @"FlareFieldChrome"),
                 new ApiParameterInfo(@"Size", @"FlareSize", @"FlareSize.Md", @"Control size (Xs..Xl), emitted as the shared size modifier class.", null, false, false, false, @"FlareFieldChrome"),
                 new ApiParameterInfo(@"Variant", @"InputVariant", @"InputVariant.Default", @"Visual variant (Filled/Outlined/Bare), emitted as the shared variant modifier class.", null, false, false, false, @"FlareFieldChrome"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
@@ -7268,7 +7269,7 @@ public static class ComponentApiRegistry
             null,
             new ApiParameterInfo[]
             {
-                new ApiParameterInfo(@"MaxVisible", @"int", @"5", @"Maximum number of snackbar messages shown simultaneously.", null, false, false, false, @"FlareSnackbarProvider"),
+                new ApiParameterInfo(@"MaxVisible", @"int", @"5", @"Maximum number of snackbar messages shown simultaneously; the oldest is evicted first. Zero or a negative value shows every message without a limit.", null, false, false, false, @"FlareSnackbarProvider"),
                 new ApiParameterInfo(@"Position", @"SnackbarPosition", @"SnackbarPosition.BottomCenter", @"Screen position where the snackbar stack appears.", null, false, false, false, @"FlareSnackbarProvider"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),

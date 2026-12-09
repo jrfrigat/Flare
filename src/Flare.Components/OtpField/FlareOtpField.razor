@@ -10,7 +10,7 @@
 
 <FlareFieldChrome Variant="Variant" Size="Size"
                   Invalid="@_invalid"
-                  Disabled="Disabled" ReadOnly="ReadOnly"
+                  Disabled="Disabled" ReadOnly="ReadOnly" Required="Required"
                   Label="@Label" LabelContent="@LabelContent" LabelId="@_labelId"
                   HelperText="@HelperText" HelperId="@HelperId"
                   ErrorText="@DisplayedErrorText" ErrorId="@ErrorId"
@@ -32,6 +32,7 @@
                        value="@(_digits[idx])"
                        disabled="@Disabled"
                        readonly="@ReadOnly"
+                       required="@(Required ? true : null)"
                        autocomplete="@AutoComplete"
                        aria-label="@(string.Format(CoreText["OtpInput_CellLabel"], idx + 1, Length))"
                        @ref="_refs[idx]"

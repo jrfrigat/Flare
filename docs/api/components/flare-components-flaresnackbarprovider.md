@@ -8,7 +8,7 @@
 
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
-| `MaxVisible` | `int` | `5` | Parameter |  | Maximum number of snackbar messages shown simultaneously. |
+| `MaxVisible` | `int` | `5` | Parameter |  | Maximum number of snackbar messages shown simultaneously; the oldest is evicted first. Zero or a negative value shows every message without a limit. |
 | `Position` | `SnackbarPosition` | `SnackbarPosition.BottomCenter` | Parameter |  | Screen position where the snackbar stack appears. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

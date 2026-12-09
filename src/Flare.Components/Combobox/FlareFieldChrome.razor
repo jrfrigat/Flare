@@ -63,6 +63,10 @@
     /// <summary>Read-only state; forwarded by fields to their control (the frame draws no read-only chrome).</summary>
     [Parameter] public bool ReadOnly { get; set; }
 
+    /// <summary>Marks the field required: draws the shared label indicator. Fields that render one native
+    /// control also pass <c>required</c>/<c>aria-required</c> to the control itself.</summary>
+    [Parameter] public bool Required { get; set; }
+
     /// <summary>The field label text; omitted when null/empty or when <see cref="FloatingLabel"/> (the field
     /// renders its own floating label inside the well). Ignored when <see cref="LabelContent"/> is set.</summary>
     [Parameter] public string? Label { get; set; }
@@ -123,6 +127,7 @@
         var sb = new System.Text.StringBuilder(Css.Classes.Input.Root);
         Append(sb, ComponentClass);
         Append(sb, Disabled ? Css.Classes.Input.Disabled : Invalid ? Css.Classes.Input.Error : null);
+        Append(sb, Required ? Css.Classes.Input.Required : null);
         Append(sb, VariantClassOf());
         Append(sb, SizeClass());
         Append(sb, ExtraClass);

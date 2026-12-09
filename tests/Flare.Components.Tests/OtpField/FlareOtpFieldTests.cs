@@ -15,4 +15,25 @@ public class FlareOtpFieldTests : FlareTestContext
         Assert.NotEmpty(cut.FindAll($".{Css.Classes.Otp.Root}"));
         Assert.Equal(5, cut.FindAll("input").Count);
     }
+
+    [Fact]
+    public void Required_MarksEveryCellAndTheFieldLabel()
+    {
+        var cut = Render<FlareOtpField>(p => p
+            .Add(x => x.Length, 4)
+            .Add(x => x.Label, "Code")
+            .Add(x => x.Required, true));
+
+        Assert.All(cut.FindAll("input"), input => Assert.NotNull(input.GetAttribute("required")));
+        Assert.Contains(Css.Classes.Input.Required, cut.Find($".{Css.Classes.Input.Root}").ClassName ?? string.Empty);
+    }
+
+    [Fact]
+    public void NotRequired_LeavesTheCellsAndTheLabelPlain()
+    {
+        var cut = Render<FlareOtpField>(p => p.Add(x => x.Label, "Code"));
+
+        Assert.All(cut.FindAll("input"), input => Assert.Null(input.GetAttribute("required")));
+        Assert.DoesNotContain(Css.Classes.Input.Required, cut.Find($".{Css.Classes.Input.Root}").ClassName ?? string.Empty);
+    }
 }
