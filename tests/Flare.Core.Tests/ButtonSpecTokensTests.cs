@@ -167,4 +167,18 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.Button.IconOnlyRadius.Md]);
         Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.Button.Radius.MdTopLeft]);
     }
+
+    [Fact]
+    public void VisualStudio_IconOnlyButtonsKeepTheMeasuredCommandScale()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        // 24px toolbar command at Xs/Sm, 28px classic command at Md, 16px glyphs on the button corners.
+        Assert.Equal("1.5rem", flat[Css.Tokens.Button.Height.Xs]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Button.Height.Sm]);
+        Assert.Equal("1.75rem", flat[Css.Tokens.Button.Height.Md]);
+        Assert.Equal("1rem", flat[Css.Tokens.Button.IconSize.Xs]);
+        Assert.Equal("1rem", flat[Css.Tokens.Button.IconSize.Md]);
+        Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.Button.IconOnlyRadius.Md]);
+    }
 }
