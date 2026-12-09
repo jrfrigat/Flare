@@ -277,4 +277,16 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("0px", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
         Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
     }
+
+    [Fact]
+    public void VisualStudio_SplitButtonKeepsTheCommandBarPair()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        Assert.Equal("1px", flat[Css.Tokens.SplitButton.Gap]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.SplitButton.TriggerWidth.Md]);
+        Assert.Equal("0.75rem", flat[Css.Tokens.SplitButton.CaretSize.Md]);
+        Assert.Equal("0px", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
+        Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
+    }
 }

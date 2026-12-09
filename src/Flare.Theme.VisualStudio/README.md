@@ -78,6 +78,9 @@ declare them: an application that wants the measured IDE surfaces sets those tok
 - **FAB.** A Flare extension (Visual Studio has no floating action button): the Fluent extension's
   20/20/24px glyphs and 12px extended gap with the theme's dense 4/4/6px corners, over the
   Material 3 size ladder (40/56/96px).
+- **The split button is a command-bar pair.** A 1px seam joins the action and a 20px menu button
+  with square inner joints and the theme's 4px outer corners; the 12px chevron matches the menu
+  button.
 - **Focus.** A single 1px `#9184EE` accent line on fields, buttons, checkboxes and radios; no outer
   glow.
 - **Scrollbars.** A 2px square `#9D9D9D` thumb on the panel surface, inside a 12px grab area. The
