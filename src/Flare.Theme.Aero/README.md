@@ -56,6 +56,9 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
 - **The icon button is a toolbar button.** It keeps the compact Win7/Office scale - 22/24/28/36/44px
   containers with 14/16/16/18/20px glyphs and the theme's 3px corners - and the default Text variant
   is the flat toolbar look; the gloss belongs to the raised surfaces.
+- **The split button is the classic two-part command.** A 1px seam joins the primary action and a
+  20px menu button with square inner joints and the theme's 3px outer corners; the 12px chevron
+  matches the menu button.
 - All of it is built from theme tokens resolved through `color-mix`, so the gloss follows the palette
   and works in dark mode rather than being a fixed set of blues.
 
