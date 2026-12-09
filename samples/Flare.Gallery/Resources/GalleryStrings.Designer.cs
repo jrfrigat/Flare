@@ -13538,6 +13538,493 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Timeline_StatusProgress", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Order placed.
+        /// </summary>
+        public static string Timeline_OrderPlaced {
+            get {
+                return ResourceManager.GetString("Timeline_OrderPlaced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Today 09:14.
+        /// </summary>
+        public static string Timeline_OrderPlacedTime {
+            get {
+                return ResourceManager.GetString("Timeline_OrderPlacedTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Your order #4821 has been confirmed..
+        /// </summary>
+        public static string Timeline_OrderPlacedBody {
+            get {
+                return ResourceManager.GetString("Timeline_OrderPlacedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Processing.
+        /// </summary>
+        public static string Timeline_OrderProcessing {
+            get {
+                return ResourceManager.GetString("Timeline_OrderProcessing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Today 10:32.
+        /// </summary>
+        public static string Timeline_OrderProcessingTime {
+            get {
+                return ResourceManager.GetString("Timeline_OrderProcessingTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Items are being prepared for shipment..
+        /// </summary>
+        public static string Timeline_OrderProcessingBody {
+            get {
+                return ResourceManager.GetString("Timeline_OrderProcessingBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Shipped.
+        /// </summary>
+        public static string Timeline_OrderShipped {
+            get {
+                return ResourceManager.GetString("Timeline_OrderShipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Today 14:05.
+        /// </summary>
+        public static string Timeline_OrderShippedTime {
+            get {
+                return ResourceManager.GetString("Timeline_OrderShippedTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Package handed to courier. Tracking: XF928471..
+        /// </summary>
+        public static string Timeline_OrderShippedBody {
+            get {
+                return ResourceManager.GetString("Timeline_OrderShippedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Delivered.
+        /// </summary>
+        public static string Timeline_OrderDelivered {
+            get {
+                return ResourceManager.GetString("Timeline_OrderDelivered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Expected tomorrow.
+        /// </summary>
+        public static string Timeline_OrderDeliveredTime {
+            get {
+                return ResourceManager.GetString("Timeline_OrderDeliveredTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Estimated delivery between 9am and 1pm..
+        /// </summary>
+        public static string Timeline_OrderDeliveredBody {
+            get {
+                return ResourceManager.GetString("Timeline_OrderDeliveredBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Created.
+        /// </summary>
+        public static string Timeline_BranchCreated {
+            get {
+                return ResourceManager.GetString("Timeline_BranchCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Branch created..
+        /// </summary>
+        public static string Timeline_BranchCreatedBody {
+            get {
+                return ResourceManager.GetString("Timeline_BranchCreatedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Review.
+        /// </summary>
+        public static string Timeline_BranchReview {
+            get {
+                return ResourceManager.GetString("Timeline_BranchReview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Awaiting review..
+        /// </summary>
+        public static string Timeline_BranchReviewBody {
+            get {
+                return ResourceManager.GetString("Timeline_BranchReviewBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Merged.
+        /// </summary>
+        public static string Timeline_BranchMerged {
+            get {
+                return ResourceManager.GetString("Timeline_BranchMerged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Merged to main..
+        /// </summary>
+        public static string Timeline_BranchMergedBody {
+            get {
+                return ResourceManager.GetString("Timeline_BranchMergedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Company founded.
+        /// </summary>
+        public static string Timeline_Founded {
+            get {
+                return ResourceManager.GetString("Timeline_Founded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Started with a team of 5..
+        /// </summary>
+        public static string Timeline_FoundedBody {
+            get {
+                return ResourceManager.GetString("Timeline_FoundedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Series A.
+        /// </summary>
+        public static string Timeline_SeriesA {
+            get {
+                return ResourceManager.GetString("Timeline_SeriesA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Raised $4M seed funding..
+        /// </summary>
+        public static string Timeline_SeriesABody {
+            get {
+                return ResourceManager.GetString("Timeline_SeriesABody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Product launch.
+        /// </summary>
+        public static string Timeline_ProductLaunch {
+            get {
+                return ResourceManager.GetString("Timeline_ProductLaunch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на V1.0 shipped to 1 000 early adopters..
+        /// </summary>
+        public static string Timeline_ProductLaunchBody {
+            get {
+                return ResourceManager.GetString("Timeline_ProductLaunchBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Global expansion.
+        /// </summary>
+        public static string Timeline_GlobalExpansion {
+            get {
+                return ResourceManager.GetString("Timeline_GlobalExpansion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Opened offices in 3 countries..
+        /// </summary>
+        public static string Timeline_GlobalExpansionBody {
+            get {
+                return ResourceManager.GetString("Timeline_GlobalExpansionBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на IPO.
+        /// </summary>
+        public static string Timeline_Ipo {
+            get {
+                return ResourceManager.GetString("Timeline_Ipo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Listed on Nasdaq..
+        /// </summary>
+        public static string Timeline_IpoBody {
+            get {
+                return ResourceManager.GetString("Timeline_IpoBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Draft.
+        /// </summary>
+        public static string Timeline_DocDraft {
+            get {
+                return ResourceManager.GetString("Timeline_DocDraft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Mon 08:00.
+        /// </summary>
+        public static string Timeline_DocDraftTime {
+            get {
+                return ResourceManager.GetString("Timeline_DocDraftTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Document created as a draft..
+        /// </summary>
+        public static string Timeline_DocDraftBody {
+            get {
+                return ResourceManager.GetString("Timeline_DocDraftBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Review.
+        /// </summary>
+        public static string Timeline_DocReview {
+            get {
+                return ResourceManager.GetString("Timeline_DocReview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Mon 12:30.
+        /// </summary>
+        public static string Timeline_DocReviewTime {
+            get {
+                return ResourceManager.GetString("Timeline_DocReviewTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Sent for peer review..
+        /// </summary>
+        public static string Timeline_DocReviewBody {
+            get {
+                return ResourceManager.GetString("Timeline_DocReviewBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Approved.
+        /// </summary>
+        public static string Timeline_DocApproved {
+            get {
+                return ResourceManager.GetString("Timeline_DocApproved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Tue 09:15.
+        /// </summary>
+        public static string Timeline_DocApprovedTime {
+            get {
+                return ResourceManager.GetString("Timeline_DocApprovedTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Document approved and published..
+        /// </summary>
+        public static string Timeline_DocApprovedBody {
+            get {
+                return ResourceManager.GetString("Timeline_DocApprovedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Start.
+        /// </summary>
+        public static string Timeline_ProjectStart {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Jan 1.
+        /// </summary>
+        public static string Timeline_ProjectStartTime {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectStartTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Project kicked off..
+        /// </summary>
+        public static string Timeline_ProjectStartBody {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectStartBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Milestone.
+        /// </summary>
+        public static string Timeline_ProjectMilestone {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectMilestone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Mar 15.
+        /// </summary>
+        public static string Timeline_ProjectMilestoneTime {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectMilestoneTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на First milestone reached..
+        /// </summary>
+        public static string Timeline_ProjectMilestoneBody {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectMilestoneBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Launch.
+        /// </summary>
+        public static string Timeline_ProjectLaunch {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectLaunch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Jun 30.
+        /// </summary>
+        public static string Timeline_ProjectLaunchTime {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectLaunchTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Product shipped to customers..
+        /// </summary>
+        public static string Timeline_ProjectLaunchBody {
+            get {
+                return ResourceManager.GetString("Timeline_ProjectLaunchBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Nested, long text &amp; RTL.
+        /// </summary>
+        public static string Timeline_Nested {
+            get {
+                return ResourceManager.GetString("Timeline_Nested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Release 1.0.
+        /// </summary>
+        public static string Timeline_Release {
+            get {
+                return ResourceManager.GetString("Timeline_Release", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Yesterday 18:00.
+        /// </summary>
+        public static string Timeline_ReleaseTime {
+            get {
+                return ResourceManager.GetString("Timeline_ReleaseTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The pipeline ran the nested checks below..
+        /// </summary>
+        public static string Timeline_ReleaseBody {
+            get {
+                return ResourceManager.GetString("Timeline_ReleaseBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на A long entry title that wraps inside the timeline body instead of widening the list.
+        /// </summary>
+        public static string Timeline_LongEntryTitle {
+            get {
+                return ResourceManager.GetString("Timeline_LongEntryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Today 11:05.
+        /// </summary>
+        public static string Timeline_LongEntryTime {
+            get {
+                return ResourceManager.GetString("Timeline_LongEntryTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Long body text keeps the connector column fixed and wraps next to it..
+        /// </summary>
+        public static string Timeline_LongEntryBody {
+            get {
+                return ResourceManager.GetString("Timeline_LongEntryBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Right-to-left.
+        /// </summary>
+        public static string Timeline_Rtl {
+            get {
+                return ResourceManager.GetString("Timeline_Rtl", resourceCulture);
+            }
+        }
+
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на Alternating Layout.

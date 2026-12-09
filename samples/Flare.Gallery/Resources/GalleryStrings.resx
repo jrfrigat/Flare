@@ -3340,6 +3340,168 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Timeline_StatusProgress" xml:space="preserve">
     <value>{0} of {1} checks</value>
   </data>
+  <data name="Timeline_OrderPlaced" xml:space="preserve">
+    <value>Order placed</value>
+  </data>
+  <data name="Timeline_OrderPlacedTime" xml:space="preserve">
+    <value>Today 09:14</value>
+  </data>
+  <data name="Timeline_OrderPlacedBody" xml:space="preserve">
+    <value>Your order #4821 has been confirmed.</value>
+  </data>
+  <data name="Timeline_OrderProcessing" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="Timeline_OrderProcessingTime" xml:space="preserve">
+    <value>Today 10:32</value>
+  </data>
+  <data name="Timeline_OrderProcessingBody" xml:space="preserve">
+    <value>Items are being prepared for shipment.</value>
+  </data>
+  <data name="Timeline_OrderShipped" xml:space="preserve">
+    <value>Shipped</value>
+  </data>
+  <data name="Timeline_OrderShippedTime" xml:space="preserve">
+    <value>Today 14:05</value>
+  </data>
+  <data name="Timeline_OrderShippedBody" xml:space="preserve">
+    <value>Package handed to courier. Tracking: XF928471.</value>
+  </data>
+  <data name="Timeline_OrderDelivered" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="Timeline_OrderDeliveredTime" xml:space="preserve">
+    <value>Expected tomorrow</value>
+  </data>
+  <data name="Timeline_OrderDeliveredBody" xml:space="preserve">
+    <value>Estimated delivery between 9am and 1pm.</value>
+  </data>
+  <data name="Timeline_BranchCreated" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Timeline_BranchCreatedBody" xml:space="preserve">
+    <value>Branch created.</value>
+  </data>
+  <data name="Timeline_BranchReview" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Timeline_BranchReviewBody" xml:space="preserve">
+    <value>Awaiting review.</value>
+  </data>
+  <data name="Timeline_BranchMerged" xml:space="preserve">
+    <value>Merged</value>
+  </data>
+  <data name="Timeline_BranchMergedBody" xml:space="preserve">
+    <value>Merged to main.</value>
+  </data>
+  <data name="Timeline_Founded" xml:space="preserve">
+    <value>Company founded</value>
+  </data>
+  <data name="Timeline_FoundedBody" xml:space="preserve">
+    <value>Started with a team of 5.</value>
+  </data>
+  <data name="Timeline_SeriesA" xml:space="preserve">
+    <value>Series A</value>
+  </data>
+  <data name="Timeline_SeriesABody" xml:space="preserve">
+    <value>Raised $4M seed funding.</value>
+  </data>
+  <data name="Timeline_ProductLaunch" xml:space="preserve">
+    <value>Product launch</value>
+  </data>
+  <data name="Timeline_ProductLaunchBody" xml:space="preserve">
+    <value>V1.0 shipped to 1 000 early adopters.</value>
+  </data>
+  <data name="Timeline_GlobalExpansion" xml:space="preserve">
+    <value>Global expansion</value>
+  </data>
+  <data name="Timeline_GlobalExpansionBody" xml:space="preserve">
+    <value>Opened offices in 3 countries.</value>
+  </data>
+  <data name="Timeline_Ipo" xml:space="preserve">
+    <value>IPO</value>
+  </data>
+  <data name="Timeline_IpoBody" xml:space="preserve">
+    <value>Listed on Nasdaq.</value>
+  </data>
+  <data name="Timeline_DocDraft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Timeline_DocDraftTime" xml:space="preserve">
+    <value>Mon 08:00</value>
+  </data>
+  <data name="Timeline_DocDraftBody" xml:space="preserve">
+    <value>Document created as a draft.</value>
+  </data>
+  <data name="Timeline_DocReview" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Timeline_DocReviewTime" xml:space="preserve">
+    <value>Mon 12:30</value>
+  </data>
+  <data name="Timeline_DocReviewBody" xml:space="preserve">
+    <value>Sent for peer review.</value>
+  </data>
+  <data name="Timeline_DocApproved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Timeline_DocApprovedTime" xml:space="preserve">
+    <value>Tue 09:15</value>
+  </data>
+  <data name="Timeline_DocApprovedBody" xml:space="preserve">
+    <value>Document approved and published.</value>
+  </data>
+  <data name="Timeline_ProjectStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Timeline_ProjectStartTime" xml:space="preserve">
+    <value>Jan 1</value>
+  </data>
+  <data name="Timeline_ProjectStartBody" xml:space="preserve">
+    <value>Project kicked off.</value>
+  </data>
+  <data name="Timeline_ProjectMilestone" xml:space="preserve">
+    <value>Milestone</value>
+  </data>
+  <data name="Timeline_ProjectMilestoneTime" xml:space="preserve">
+    <value>Mar 15</value>
+  </data>
+  <data name="Timeline_ProjectMilestoneBody" xml:space="preserve">
+    <value>First milestone reached.</value>
+  </data>
+  <data name="Timeline_ProjectLaunch" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="Timeline_ProjectLaunchTime" xml:space="preserve">
+    <value>Jun 30</value>
+  </data>
+  <data name="Timeline_ProjectLaunchBody" xml:space="preserve">
+    <value>Product shipped to customers.</value>
+  </data>
+  <data name="Timeline_Nested" xml:space="preserve">
+    <value>Nested, long text &amp; RTL</value>
+  </data>
+  <data name="Timeline_Release" xml:space="preserve">
+    <value>Release 1.0</value>
+  </data>
+  <data name="Timeline_ReleaseTime" xml:space="preserve">
+    <value>Yesterday 18:00</value>
+  </data>
+  <data name="Timeline_ReleaseBody" xml:space="preserve">
+    <value>The pipeline ran the nested checks below.</value>
+  </data>
+  <data name="Timeline_LongEntryTitle" xml:space="preserve">
+    <value>A long entry title that wraps inside the timeline body instead of widening the list</value>
+  </data>
+  <data name="Timeline_LongEntryTime" xml:space="preserve">
+    <value>Today 11:05</value>
+  </data>
+  <data name="Timeline_LongEntryBody" xml:space="preserve">
+    <value>Long body text keeps the connector column fixed and wraps next to it.</value>
+  </data>
+  <data name="Timeline_Rtl" xml:space="preserve">
+    <value>Right-to-left</value>
+  </data>
   <data name="Tooltip_Title" xml:space="preserve">
     <value>Tooltip</value>
   </data>

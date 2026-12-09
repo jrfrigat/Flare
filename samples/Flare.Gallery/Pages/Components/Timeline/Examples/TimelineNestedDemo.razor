@@ -1,0 +1,35 @@
+@* A nested timeline keeps its own container, align and connector - the outer list only styles its own
+   items. Long entries wrap inside the body column, and the last list is right-to-left. *@
+<FlareStack Gap="FlareSpacing.Large">
+    <FlareStack MaxWidth="32rem">
+        <FlareTimeline Connector="ConnectorVariant.Dashed">
+            <FlareTimelineItem Title="@GalleryStrings.Timeline_Release" Time="@GalleryStrings.Timeline_ReleaseTime"
+                               Icon="@MaterialDesign3Icons.Regular.CheckCircle" Color="FlareColor.Success">
+                @GalleryStrings.Timeline_ReleaseBody
+                <FlareTimeline>
+                    <FlareTimelineItem Title="@GalleryStrings.Timeline_StatusBuild" Time="09:14"
+                                       Status="@GalleryStrings.Timeline_StatusCompleted" Color="FlareColor.Success" />
+                    <FlareTimelineItem Title="@GalleryStrings.Timeline_StatusTests" Time="09:21"
+                                       Status="@GalleryStrings.Timeline_StatusCompleted" Color="FlareColor.Success" />
+                </FlareTimeline>
+            </FlareTimelineItem>
+            <FlareTimelineItem Title="@GalleryStrings.Timeline_LongEntryTitle" Time="@GalleryStrings.Timeline_LongEntryTime"
+                               Icon="@MaterialDesign3Icons.Regular.Description" Color="FlareColor.Primary">
+                @GalleryStrings.Timeline_LongEntryBody
+            </FlareTimelineItem>
+        </FlareTimeline>
+    </FlareStack>
+    <FlareStack MaxWidth="32rem" dir="rtl" Gap="FlareSpacing.XSmall">
+        <FlareText Typo="TypographyScale.LabelMedium" Color="FlareColor.OnSurfaceVariant">@GalleryStrings.Timeline_Rtl</FlareText>
+        <FlareTimeline>
+            <FlareTimelineItem Title="@GalleryStrings.Timeline_OrderPlaced" Time="@GalleryStrings.Timeline_OrderPlacedTime"
+                               Icon="@MaterialDesign3Icons.Regular.ShoppingCart" Color="FlareColor.Primary">
+                @GalleryStrings.Timeline_OrderPlacedBody
+            </FlareTimelineItem>
+            <FlareTimelineItem Title="@GalleryStrings.Timeline_OrderProcessing" Time="@GalleryStrings.Timeline_OrderProcessingTime"
+                               Icon="@MaterialDesign3Icons.Regular.Autorenew" Color="FlareColor.Secondary">
+                @GalleryStrings.Timeline_OrderProcessingBody
+            </FlareTimelineItem>
+        </FlareTimeline>
+    </FlareStack>
+</FlareStack>
