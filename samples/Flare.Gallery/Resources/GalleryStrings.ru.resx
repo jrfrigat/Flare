@@ -2264,7 +2264,76 @@
     <value>Прокрутка со скрытым скроллбаром</value>
   </data>
   <data name="NavMenu_Rail" xml:space="preserve">
-    <value>Мини-рейл (только иконки)</value>
+    <value>Рейл: только иконки и с подписями</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Главная</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Nav_SettingsInPage" xml:space="preserve">
+    <value>Настройки (на странице)</value>
+  </data>
+  <data name="Nav_Buttons" xml:space="preserve">
+    <value>Кнопки</value>
+  </data>
+  <data name="Nav_Inputs" xml:space="preserve">
+    <value>Поля ввода</value>
+  </data>
+  <data name="Nav_Cards" xml:space="preserve">
+    <value>Карточки</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Еще</value>
+  </data>
+  <data name="Nav_DataGrid" xml:space="preserve">
+    <value>Таблица данных</value>
+  </data>
+  <data name="Nav_Dialog" xml:space="preserve">
+    <value>Диалог</value>
+  </data>
+  <data name="Nav_TextField" xml:space="preserve">
+    <value>Текстовое поле</value>
+  </data>
+  <data name="Nav_Select" xml:space="preserve">
+    <value>Выбор</value>
+  </data>
+  <data name="Nav_Slider" xml:space="preserve">
+    <value>Ползунок</value>
+  </data>
+  <data name="Nav_Layout" xml:space="preserve">
+    <value>Макет</value>
+  </data>
+  <data name="Nav_Stack" xml:space="preserve">
+    <value>Стек</value>
+  </data>
+  <data name="Nav_Grid" xml:space="preserve">
+    <value>Сетка</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Панель</value>
+  </data>
+  <data name="Nav_Inbox" xml:space="preserve">
+    <value>Входящие</value>
+  </data>
+  <data name="Nav_Reports" xml:space="preserve">
+    <value>Отчеты</value>
+  </data>
+  <data name="Nav_BadgeNew" xml:space="preserve">
+    <value>Новое</value>
+  </data>
+  <data name="Nav_Expand" xml:space="preserve">
+    <value>Развернуть</value>
+  </data>
+  <data name="Nav_CollapseToRail" xml:space="preserve">
+    <value>Свернуть в рейл</value>
+  </data>
+  <data name="Nav_Item" xml:space="preserve">
+    <value>Элемент</value>
+  </data>
+  <data name="Nav_LongLabel" xml:space="preserve">
+    <value>Уведомления и центр активности</value>
   </data>
   <data name="OnThisPage_Title" xml:space="preserve">
     <value>На этой странице</value>

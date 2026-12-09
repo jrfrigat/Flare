@@ -7833,11 +7833,218 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Mini-rail (icons only).
+        ///   Ищет локализованную строку, похожую на Rail: icons only and labeled.
         /// </summary>
         public static string NavMenu_Rail {
             get {
                 return ResourceManager.GetString("NavMenu_Rail", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Home.
+        /// </summary>
+        public static string Nav_Home {
+            get {
+                return ResourceManager.GetString("Nav_Home", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Settings.
+        /// </summary>
+        public static string Nav_Settings {
+            get {
+                return ResourceManager.GetString("Nav_Settings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Settings (in-page).
+        /// </summary>
+        public static string Nav_SettingsInPage {
+            get {
+                return ResourceManager.GetString("Nav_SettingsInPage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Buttons.
+        /// </summary>
+        public static string Nav_Buttons {
+            get {
+                return ResourceManager.GetString("Nav_Buttons", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Inputs.
+        /// </summary>
+        public static string Nav_Inputs {
+            get {
+                return ResourceManager.GetString("Nav_Inputs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Cards.
+        /// </summary>
+        public static string Nav_Cards {
+            get {
+                return ResourceManager.GetString("Nav_Cards", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на More.
+        /// </summary>
+        public static string Nav_More {
+            get {
+                return ResourceManager.GetString("Nav_More", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Data Grid.
+        /// </summary>
+        public static string Nav_DataGrid {
+            get {
+                return ResourceManager.GetString("Nav_DataGrid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Dialog.
+        /// </summary>
+        public static string Nav_Dialog {
+            get {
+                return ResourceManager.GetString("Nav_Dialog", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Text Field.
+        /// </summary>
+        public static string Nav_TextField {
+            get {
+                return ResourceManager.GetString("Nav_TextField", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Select.
+        /// </summary>
+        public static string Nav_Select {
+            get {
+                return ResourceManager.GetString("Nav_Select", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Slider.
+        /// </summary>
+        public static string Nav_Slider {
+            get {
+                return ResourceManager.GetString("Nav_Slider", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Layout.
+        /// </summary>
+        public static string Nav_Layout {
+            get {
+                return ResourceManager.GetString("Nav_Layout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Stack.
+        /// </summary>
+        public static string Nav_Stack {
+            get {
+                return ResourceManager.GetString("Nav_Stack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Grid.
+        /// </summary>
+        public static string Nav_Grid {
+            get {
+                return ResourceManager.GetString("Nav_Grid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Dashboard.
+        /// </summary>
+        public static string Nav_Dashboard {
+            get {
+                return ResourceManager.GetString("Nav_Dashboard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Inbox.
+        /// </summary>
+        public static string Nav_Inbox {
+            get {
+                return ResourceManager.GetString("Nav_Inbox", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Reports.
+        /// </summary>
+        public static string Nav_Reports {
+            get {
+                return ResourceManager.GetString("Nav_Reports", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на New.
+        /// </summary>
+        public static string Nav_BadgeNew {
+            get {
+                return ResourceManager.GetString("Nav_BadgeNew", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Expand.
+        /// </summary>
+        public static string Nav_Expand {
+            get {
+                return ResourceManager.GetString("Nav_Expand", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Collapse to rail.
+        /// </summary>
+        public static string Nav_CollapseToRail {
+            get {
+                return ResourceManager.GetString("Nav_CollapseToRail", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Item.
+        /// </summary>
+        public static string Nav_Item {
+            get {
+                return ResourceManager.GetString("Nav_Item", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Notifications and activity center.
+        /// </summary>
+        public static string Nav_LongLabel {
+            get {
+                return ResourceManager.GetString("Nav_LongLabel", resourceCulture);
             }
         }
         

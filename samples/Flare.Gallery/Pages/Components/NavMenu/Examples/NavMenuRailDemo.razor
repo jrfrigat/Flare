@@ -1,36 +1,55 @@
 @* Rail="true" trims every item to its icon (text, group titles, chevrons and badges hide and the
-   icons center). Tooltip supplies the hover label that replaces the hidden text. Inside a
-   FlareLayout with MiniRail this turns on automatically while the drawer is collapsed. *@
-<FlareStack Row="true" Gap="FlareSpacing.Medium" Align="FlareAlignItems.Start">
+   icons center). Tooltip supplies the hover label; the Settings link below deliberately has none and
+   is still named by its visually hidden text. NavMenuMode.RailLabeled keeps a caption under each icon. *@
+<FlareStack Row="true" Wrap="true" Gap="FlareSpacing.Medium" Align="FlareAlignItems.Start">
     <FlareCard Variant="CardVariant.Filled"
                Width="@(_rail ? "4rem" : "240px")"
                Padding="FlareSpacing.Custom" PaddingValue="0.75rem 0"
                Background="_railBackground">
         <FlareNavMenu Rail="_rail">
-            <FlareNavLink Href="" Match="NavMatchMode.Exact" Tooltip="Dashboard">
+            <FlareNavLink Href="" Match="NavMatchMode.Exact" Tooltip="@GalleryStrings.Nav_Dashboard">
                 <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Dashboard" /></IconContent>
-                <ChildContent>Dashboard</ChildContent>
+                <ChildContent>@GalleryStrings.Nav_Dashboard</ChildContent>
             </FlareNavLink>
-            <FlareNavLink Href="#inbox" Tooltip="Inbox" BadgeColor="FlareColor.Primary">
+            <FlareNavLink Href="#inbox" Tooltip="@GalleryStrings.Nav_Inbox" BadgeColor="FlareColor.Primary">
                 <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Inbox" /></IconContent>
-                <ChildContent>Inbox</ChildContent>
+                <ChildContent>@GalleryStrings.Nav_Inbox</ChildContent>
                 <BadgeContent>3</BadgeContent>
             </FlareNavLink>
-            <FlareNavLink Href="#reports" Tooltip="Reports" BadgeColor="FlareColor.Secondary">
+            <FlareNavLink Href="#reports" Tooltip="@GalleryStrings.Nav_Reports" BadgeColor="FlareColor.Secondary">
                 <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Analytics" /></IconContent>
-                <ChildContent>Reports</ChildContent>
-                <BadgeContent>New</BadgeContent>
+                <ChildContent>@GalleryStrings.Nav_Reports</ChildContent>
+                <BadgeContent>@GalleryStrings.Nav_BadgeNew</BadgeContent>
             </FlareNavLink>
-            <FlareNavLink Href="#settings" Tooltip="Settings">
+            <FlareNavLink Href="#settings">
                 <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Settings" /></IconContent>
-                <ChildContent>Settings</ChildContent>
+                <ChildContent>@GalleryStrings.Nav_Settings</ChildContent>
+            </FlareNavLink>
+        </FlareNavMenu>
+    </FlareCard>
+
+    <FlareCard Variant="CardVariant.Filled" Width="96px"
+               Padding="FlareSpacing.Custom" PaddingValue="0.75rem 0"
+               Background="_railBackground">
+        <FlareNavMenu Mode="NavMenuMode.RailLabeled">
+            <FlareNavLink Href="" Match="NavMatchMode.Exact">
+                <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Dashboard" /></IconContent>
+                <ChildContent>@GalleryStrings.Nav_Dashboard</ChildContent>
+            </FlareNavLink>
+            <FlareNavLink Href="#inbox-labeled">
+                <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Inbox" /></IconContent>
+                <ChildContent>@GalleryStrings.Nav_Inbox</ChildContent>
+            </FlareNavLink>
+            <FlareNavLink Href="#reports-labeled">
+                <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Analytics" /></IconContent>
+                <ChildContent>@GalleryStrings.Nav_Reports</ChildContent>
             </FlareNavLink>
         </FlareNavMenu>
     </FlareCard>
 
     <FlareButton Variant="ButtonVariant.Tonal" OnClick="() => _rail = !_rail">
         <FlareIconView Size="1.1rem" Value="@GalleryIcons.Resolve(_rail ? "menu_open" : "menu")" />
-        @(_rail ? "Expand" : "Collapse to rail")
+        @(_rail ? GalleryStrings.Nav_Expand : GalleryStrings.Nav_CollapseToRail)
     </FlareButton>
 </FlareStack>
 

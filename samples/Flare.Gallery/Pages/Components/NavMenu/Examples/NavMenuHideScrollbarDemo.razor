@@ -9,7 +9,7 @@
             var n = i;
             <FlareNavLink Href="@($"#item-{n}")">
                 <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Folder" /></IconContent>
-                <ChildContent>Item @n</ChildContent>
+                <ChildContent>@GalleryStrings.Nav_Item @n</ChildContent>
             </FlareNavLink>
         }
     </FlareNavMenu>

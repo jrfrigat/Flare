@@ -2264,7 +2264,76 @@ Read the card, check the tests, and report what is left.</value>
     <value>Scrollable with hidden scrollbar</value>
   </data>
   <data name="NavMenu_Rail" xml:space="preserve">
-    <value>Mini-rail (icons only)</value>
+    <value>Rail: icons only and labeled</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Nav_SettingsInPage" xml:space="preserve">
+    <value>Settings (in-page)</value>
+  </data>
+  <data name="Nav_Buttons" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="Nav_Inputs" xml:space="preserve">
+    <value>Inputs</value>
+  </data>
+  <data name="Nav_Cards" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Nav_DataGrid" xml:space="preserve">
+    <value>Data Grid</value>
+  </data>
+  <data name="Nav_Dialog" xml:space="preserve">
+    <value>Dialog</value>
+  </data>
+  <data name="Nav_TextField" xml:space="preserve">
+    <value>Text Field</value>
+  </data>
+  <data name="Nav_Select" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Nav_Slider" xml:space="preserve">
+    <value>Slider</value>
+  </data>
+  <data name="Nav_Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Nav_Stack" xml:space="preserve">
+    <value>Stack</value>
+  </data>
+  <data name="Nav_Grid" xml:space="preserve">
+    <value>Grid</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_Inbox" xml:space="preserve">
+    <value>Inbox</value>
+  </data>
+  <data name="Nav_Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Nav_BadgeNew" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Nav_Expand" xml:space="preserve">
+    <value>Expand</value>
+  </data>
+  <data name="Nav_CollapseToRail" xml:space="preserve">
+    <value>Collapse to rail</value>
+  </data>
+  <data name="Nav_Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Nav_LongLabel" xml:space="preserve">
+    <value>Notifications and activity center</value>
   </data>
   <data name="OnThisPage_Title" xml:space="preserve">
     <value>On This Page</value>

@@ -3,15 +3,19 @@
     <FlareNavMenu>
         <FlareNavLink Href="" Match="NavMatchMode.Exact">
             <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Home" /></IconContent>
-            <ChildContent>Home</ChildContent>
+            <ChildContent>@GalleryStrings.Nav_Home</ChildContent>
         </FlareNavLink>
         <FlareNavLink Href="getting-started">
             <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.RocketLaunch" /></IconContent>
-            <ChildContent>Getting Started</ChildContent>
+            <ChildContent>@GalleryStrings.Nav_GettingStarted</ChildContent>
         </FlareNavLink>
         <FlareNavLink Active="true" OnClick="() => { }">
             <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Settings" /></IconContent>
-            <ChildContent>Settings (in-page)</ChildContent>
+            <ChildContent>@GalleryStrings.Nav_SettingsInPage</ChildContent>
+        </FlareNavLink>
+        <FlareNavLink Href="notifications">
+            <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Notifications" /></IconContent>
+            <ChildContent>@GalleryStrings.Nav_LongLabel</ChildContent>
         </FlareNavLink>
     </FlareNavMenu>
 </FlareCard>

@@ -5,19 +5,19 @@
     <FlareNavMenu>
         <FlareNavLink Href="" Match="NavMatchMode.Exact">
             <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Home" /></IconContent>
-            <ChildContent>Home</ChildContent>
+            <ChildContent>@GalleryStrings.Nav_Home</ChildContent>
         </FlareNavLink>
-        <FlareNavGroup Label="Components" Icon="@MaterialDesign3Icons.Regular.Widgets">
-            <FlareNavLink Href="components/buttons">Buttons</FlareNavLink>
-            <FlareNavGroup Label="Inputs" Icon="@MaterialDesign3Icons.Regular.Edit">
-                <FlareNavLink Href="components/input">Text Field</FlareNavLink>
-                <FlareNavLink Href="components/select">Select</FlareNavLink>
+        <FlareNavGroup Label="@GalleryStrings.Nav_Components" Icon="@MaterialDesign3Icons.Regular.Widgets">
+            <FlareNavLink Href="components/buttons">@GalleryStrings.Nav_Buttons</FlareNavLink>
+            <FlareNavGroup Label="@GalleryStrings.Nav_Inputs" Icon="@MaterialDesign3Icons.Regular.Edit">
+                <FlareNavLink Href="components/input">@GalleryStrings.Nav_TextField</FlareNavLink>
+                <FlareNavLink Href="components/select">@GalleryStrings.Nav_Select</FlareNavLink>
                 @* Active forces this link active -> "Inputs" and "Components" auto-expand *@
-                <FlareNavLink Href="components/slider" Active="true">Slider</FlareNavLink>
+                <FlareNavLink Href="components/slider" Active="true">@GalleryStrings.Nav_Slider</FlareNavLink>
             </FlareNavGroup>
-            <FlareNavGroup Label="Layout" Icon="@MaterialDesign3Icons.Regular.Dashboard">
-                <FlareNavLink Href="components/stack">Stack</FlareNavLink>
-                <FlareNavLink Href="components/grid">Grid</FlareNavLink>
+            <FlareNavGroup Label="@GalleryStrings.Nav_Layout" Icon="@MaterialDesign3Icons.Regular.Dashboard">
+                <FlareNavLink Href="components/stack">@GalleryStrings.Nav_Stack</FlareNavLink>
+                <FlareNavLink Href="components/grid">@GalleryStrings.Nav_Grid</FlareNavLink>
             </FlareNavGroup>
         </FlareNavGroup>
     </FlareNavMenu>
