@@ -108,4 +108,16 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Color.OnSecondary})", flat[Css.Tokens.Button.Toggle.TonalSelectedColor]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.TextSelectedColor]);
     }
+
+    [Fact]
+    public void Md2_IconToggleUsesTheAccentGlyph()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        // A 24dp glyph on every step, a circle, and the accent glyph as the on state.
+        Assert.Equal("1.5rem", flat[Css.Tokens.Button.IconOnlyIconSize.Xs]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Button.IconOnlyIconSize.Xl]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.TextSelectedColor]);
+        Assert.Equal($"calc(var({Css.Tokens.Button.IconOnlySize.Md}) / 2)", flat[Css.Tokens.Button.IconOnlyRadius.Md]);
+    }
 }
