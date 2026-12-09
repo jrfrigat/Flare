@@ -1,4 +1,5 @@
 using Flare.Abstractions;
+using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -102,5 +103,27 @@ public sealed class FabSpecTokensTests
         Assert.StartsWith("0 3px 5px", flat[Css.Tokens.Fab.Shadow]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level5})", flat[Css.Tokens.Fab.PressedShadow]);
+    }
+
+    [Fact]
+    public void Fluent_LocksTheDocumentedFabExtension()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // Fluent has no FAB: the extension borrows its glyph sizes and 4/6/8 corners.
+        Assert.Equal("1.25rem", flat[Css.Tokens.Fab.IconSize.Sm]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Fab.IconSize.Md]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Lg]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Fab.Radius.Sm]);
+        Assert.Equal($"var({Css.Tokens.Shape.Medium})", flat[Css.Tokens.Fab.Radius.Md]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.Fab.Radius.Lg]);
+        Assert.Equal("1.75rem", flat[Css.Tokens.Fab.Padding.Lg]);
+
+        // It fills with the theme's primary container and uses the Fluent elevation scale.
+        Assert.Equal($"var({Css.Tokens.Color.PrimaryContainer})", flat[Css.Tokens.Fab.Container]);
+        Assert.Equal($"var({Css.Tokens.Color.OnPrimaryContainer})", flat[Css.Tokens.Fab.Content]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
+        Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
     }
 }

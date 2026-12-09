@@ -64,5 +64,9 @@ Fluent называет часть элементов иначе, чем Materia
 - **Фокус - это обводка, сосуществующая с наведением**, поэтому тема ставит
   `--flare-state-focus-hover-layer` в свою hover-заливку, а не в focus-заливку.
 - **Более прямые углы** и более плотная типографическая шкала, чем у обоих поколений Material.
+- **FAB - расширение Flare.** В Fluent v9 нет floating action button (действия живут в Toolbar
+  или CommandBar), поэтому FAB Flare берет размеры иконок языка (20/20/24px), его углы 4/6/8px и
+  шкалу elevation, а заливкой служит primary-container темы. Высоты 36/52/80px - это иконка плюс
+  отступы, выбор Flare, а не redline Fluent.
 
 Требуется `Flare.Components`. Репозиторий и документация: https://github.com/jrfrigat/Flare  -  лицензия MIT.
