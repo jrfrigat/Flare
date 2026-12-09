@@ -74,6 +74,10 @@ This package is M3 as specified before the Expressive update, and the difference
   from two Material buttons: a 2dp seam, the theme's own heights and pill radii, a square trigger
   sized by the caret, and inner corners ramping 4/4/4/8/12dp. The hover/press seam morph is an
   Expressive behaviour and lives in that theme.
+- **The toggle button is a Flare extension.** Baseline M3 has no standalone toggle; the nearest
+  spec is the segmented button. Flare's toggle keeps the button's shape when selected (no
+  round/square swap) and paints the Material toggle table: tonal selected on secondary,
+  unselected on the tonal container, filled selected on primary, unselected on surface-container.
 - **No wavy progress** and no spring motion.
 
 If you want those, use `Flare.Theme.MaterialDesign3Expressive`; the palettes and the colour roles are

@@ -289,4 +289,17 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("0px", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
         Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
     }
+
+    [Fact]
+    public void Md3_ToggleKeepsItsShapeAndUsesTheToggleTable()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        // No round/square swap in baseline: the selected radius is the button's own half height.
+        Assert.Equal($"calc(var({Css.Tokens.Button.Height.Md}) / 2)", flat[Css.Tokens.Button.SelectedRadius.Md]);
+        // The toggle paint table.
+        Assert.Equal($"var({Css.Tokens.Color.Secondary})", flat[Css.Tokens.Button.Toggle.TonalSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.SecondaryContainer})", flat[Css.Tokens.Button.Toggle.TonalUnselectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.SurfaceContainer})", flat[Css.Tokens.Button.Toggle.FilledUnselectedBg]);
+    }
 }

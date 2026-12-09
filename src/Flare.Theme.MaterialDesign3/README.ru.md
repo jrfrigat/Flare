@@ -73,6 +73,10 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   Material-кнопок: шов 2dp, собственные высоты и пилюльные радиусы темы, квадратный триггер по
   размеру caret и внутренние углы 4/4/4/8/12dp. Морф шва на hover/press - поведение Expressive и
   живет в той теме.
+- **Toggle-кнопка - расширение Flare.** В базовой M3 нет отдельного тоггла; ближайшая спека -
+  segmented buttons. Toggle Flare сохраняет форму кнопки при выборе (без обмена круг<->квадрат)
+  и красит по таблице тогглов Material: tonal selected на secondary, unselected на тональном
+  контейнере, filled selected на primary, unselected на surface-container.
 - **Нет волнистого прогресса** и пружинной анимации.
 
 Если все это нужно - берите `Flare.Theme.MaterialDesign3Expressive`; палитры и цветовые роли общие,
