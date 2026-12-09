@@ -174,6 +174,19 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void Aero_ToggleIsTheAccentSelectionExtension()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        // Aero documents no toggle of its own: selection is the accent pair on the raised variants,
+        // the filled toggle rests on the neutral container, and the corners never travel.
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.TonalSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Button.Toggle.OutlinedSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.SurfaceContainer})", flat[Css.Tokens.Button.Toggle.FilledUnselectedBg]);
+        Assert.Equal(flat[Css.Tokens.Button.Radius.MdTopLeft], flat[Css.Tokens.Button.SelectedRadius.Md]);
+    }
+
+    [Fact]
     public void Aero_IconOnlyButtonsKeepTheCompactToolbarScale()
     {
         var flat = new AeroTheme().Design.FlattenDesign();

@@ -56,6 +56,11 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
 - **The icon button is a toolbar button.** It keeps the compact Win7/Office scale - 22/24/28/36/44px
   containers with 14/16/16/18/20px glyphs and the theme's 3px corners - and the default Text variant
   is the flat toolbar look; the gloss belongs to the raised surfaces.
+- **The toggle is a Flare extension.** Aero has no toggle control of its own, so Flare's toggle
+  wears the button family's chrome: the tonal, outlined and elevated variants turn the accent fill
+  with its on-accent content when selected, a filled toggle rests on the neutral surface-container,
+  and the corners do not travel - the gloss, not the shape, is how this language answers a state.
+  `Tonal` (Flare's default) is the classic grey command button.
 - **The split button is the classic two-part command.** A 1px seam joins the primary action and a
   20px menu button with square inner joints and the theme's 3px outer corners; the 12px chevron
   matches the menu button.
