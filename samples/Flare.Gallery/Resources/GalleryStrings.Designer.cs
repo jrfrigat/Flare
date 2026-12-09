@@ -7266,6 +7266,303 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Actions.
+        /// </summary>
+        public static string Menu_Actions {
+            get {
+                return ResourceManager.GetString("Menu_Actions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Actions menu.
+        /// </summary>
+        public static string Menu_ActionsMenu {
+            get {
+                return ResourceManager.GetString("Menu_ActionsMenu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Edit.
+        /// </summary>
+        public static string Menu_Action_Edit {
+            get {
+                return ResourceManager.GetString("Menu_Action_Edit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Duplicate.
+        /// </summary>
+        public static string Menu_Action_Duplicate {
+            get {
+                return ResourceManager.GetString("Menu_Action_Duplicate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Delete.
+        /// </summary>
+        public static string Menu_Action_Delete {
+            get {
+                return ResourceManager.GetString("Menu_Action_Delete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Deleted!.
+        /// </summary>
+        public static string Menu_Action_Deleted {
+            get {
+                return ResourceManager.GetString("Menu_Action_Deleted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Locked action.
+        /// </summary>
+        public static string Menu_Action_Locked {
+            get {
+                return ResourceManager.GetString("Menu_Action_Locked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Undo.
+        /// </summary>
+        public static string Menu_Action_Undo {
+            get {
+                return ResourceManager.GetString("Menu_Action_Undo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Redo.
+        /// </summary>
+        public static string Menu_Action_Redo {
+            get {
+                return ResourceManager.GetString("Menu_Action_Redo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Open.
+        /// </summary>
+        public static string Menu_Action_Open {
+            get {
+                return ResourceManager.GetString("Menu_Action_Open", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Save.
+        /// </summary>
+        public static string Menu_Action_Save {
+            get {
+                return ResourceManager.GetString("Menu_Action_Save", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Archive.
+        /// </summary>
+        public static string Menu_Action_Archive {
+            get {
+                return ResourceManager.GetString("Menu_Action_Archive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Documentation.
+        /// </summary>
+        public static string Menu_Action_Documentation {
+            get {
+                return ResourceManager.GetString("Menu_Action_Documentation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Settings.
+        /// </summary>
+        public static string Menu_Settings {
+            get {
+                return ResourceManager.GetString("Menu_Settings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Help.
+        /// </summary>
+        public static string Menu_Help {
+            get {
+                return ResourceManager.GetString("Menu_Help", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Log out.
+        /// </summary>
+        public static string Menu_LogOut {
+            get {
+                return ResourceManager.GetString("Menu_LogOut", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Dense.
+        /// </summary>
+        public static string Menu_Dense {
+            get {
+                return ResourceManager.GetString("Menu_Dense", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Word wrap.
+        /// </summary>
+        public static string Menu_WordWrap {
+            get {
+                return ResourceManager.GetString("Menu_WordWrap", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Line numbers.
+        /// </summary>
+        public static string Menu_LineNumbers {
+            get {
+                return ResourceManager.GetString("Menu_LineNumbers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Full screen.
+        /// </summary>
+        public static string Menu_FullScreen {
+            get {
+                return ResourceManager.GetString("Menu_FullScreen", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Submenus.
+        /// </summary>
+        public static string Menu_Submenus {
+            get {
+                return ResourceManager.GetString("Menu_Submenus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Nested submenus with hover activation and keyboard navigation. Right or left arrow opens and closes a submenu; Enter or a tap activates the highlighted item..
+        /// </summary>
+        public static string Menu_SubmenusDesc {
+            get {
+                return ResourceManager.GetString("Menu_SubmenusDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Open menu with submenus.
+        /// </summary>
+        public static string Menu_OpenSubmenu {
+            get {
+                return ResourceManager.GetString("Menu_OpenSubmenu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Home.
+        /// </summary>
+        public static string Menu_Home {
+            get {
+                return ResourceManager.GetString("Menu_Home", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на More options.
+        /// </summary>
+        public static string Menu_MoreOptions {
+            get {
+                return ResourceManager.GetString("Menu_MoreOptions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Advanced.
+        /// </summary>
+        public static string Menu_Advanced {
+            get {
+                return ResourceManager.GetString("Menu_Advanced", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Last action:.
+        /// </summary>
+        public static string Menu_LastAction {
+            get {
+                return ResourceManager.GetString("Menu_LastAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Submenu with groups.
+        /// </summary>
+        public static string Menu_SubmenuGroups {
+            get {
+                return ResourceManager.GetString("Menu_SubmenuGroups", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на File.
+        /// </summary>
+        public static string Menu_Group_File {
+            get {
+                return ResourceManager.GetString("Menu_Group_File", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на About.
+        /// </summary>
+        public static string Menu_About {
+            get {
+                return ResourceManager.GetString("Menu_About", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Option.
+        /// </summary>
+        public static string Menu_Option {
+            get {
+                return ResourceManager.GetString("Menu_Option", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Open repository.
+        /// </summary>
+        public static string Menu_OpenRepository {
+            get {
+                return ResourceManager.GetString("Menu_OpenRepository", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Toggle the secondary navigation sidebar and the details pane.
+        /// </summary>
+        public static string Menu_ToggleSidebar {
+            get {
+                return ResourceManager.GetString("Menu_ToggleSidebar", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Basic.
         /// </summary>
         public static string MultiSelect_Basic {

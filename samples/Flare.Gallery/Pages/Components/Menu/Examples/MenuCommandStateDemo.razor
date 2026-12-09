@@ -5,32 +5,32 @@
 <FlareStack Row Wrap Gap="FlareSpacing.Small">
     <FlareMenu Anchor="MenuAnchor.BottomStart">
         <Activator>
-            <FlareButton Variant="ButtonVariant.Outlined" @attributes="context.Attributes">Edit ▾</FlareButton>
+            <FlareButton Variant="ButtonVariant.Outlined" @attributes="context.Attributes">@GalleryStrings.Menu_Action_Edit ▾</FlareButton>
         </Activator>
         <ChildContent>
             <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Undo" Shortcut="Ctrl+Z"
-                           OnClick="@(() => Snackbar.Show("Undo"))">Undo</FlareMenuItem>
+                           OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Undo))">@GalleryStrings.Menu_Action_Undo</FlareMenuItem>
             <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Redo" Shortcut="Ctrl+Shift+Z"
-                           OnClick="@(() => Snackbar.Show("Redo"))">Redo</FlareMenuItem>
+                           OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Redo))">@GalleryStrings.Menu_Action_Redo</FlareMenuItem>
             <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCut" Shortcut="Ctrl+X"
-                           OnClick="@(() => Snackbar.Show("Cut"))">Cut</FlareMenuItem>
+                           OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Cut))">@GalleryStrings.Menu_Action_Cut</FlareMenuItem>
             <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" Shortcut="Ctrl+C"
-                           OnClick="@(() => Snackbar.Show("Copy"))">Copy</FlareMenuItem>
+                           OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Copy))">@GalleryStrings.Menu_Action_Copy</FlareMenuItem>
         </ChildContent>
     </FlareMenu>
 
     <FlareMenu Anchor="MenuAnchor.BottomStart">
         <Activator>
-            <FlareButton Variant="ButtonVariant.Filled" @attributes="context.Attributes">View ▾</FlareButton>
+            <FlareButton Variant="ButtonVariant.Filled" @attributes="context.Attributes">@GalleryStrings.Menu_Group_View ▾</FlareButton>
         </Activator>
         <ChildContent>
             <FlareMenuItem Checked="_wordWrap" AutoClose="false" Shortcut="Alt+Z"
-                           OnClick="@(() => _wordWrap = !_wordWrap)">Word wrap</FlareMenuItem>
+                           OnClick="@(() => _wordWrap = !_wordWrap)">@GalleryStrings.Menu_WordWrap</FlareMenuItem>
             <FlareMenuItem Checked="_lineNumbers" AutoClose="false" Shortcut="Ctrl+L"
-                           OnClick="@(() => _lineNumbers = !_lineNumbers)">Line numbers</FlareMenuItem>
+                           OnClick="@(() => _lineNumbers = !_lineNumbers)">@GalleryStrings.Menu_LineNumbers</FlareMenuItem>
             @* Always false: the check slot is still reserved, so this label lines up with the two above. *@
             <FlareMenuItem Checked="false" AutoClose="false" Shortcut="F11"
-                           OnClick="@(() => Snackbar.Show("Full screen"))">Full screen</FlareMenuItem>
+                           OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_FullScreen))">@GalleryStrings.Menu_FullScreen</FlareMenuItem>
         </ChildContent>
     </FlareMenu>
 </FlareStack>

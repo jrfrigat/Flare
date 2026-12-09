@@ -2119,6 +2119,105 @@
   <data name="Menu_Subtitle" xml:space="preserve">
     <value>FlareMenu с иконками и выравниванием якоря.</value>
   </data>
+  <data name="Menu_Actions" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Menu_ActionsMenu" xml:space="preserve">
+    <value>Меню действий</value>
+  </data>
+  <data name="Menu_Action_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Menu_Action_Duplicate" xml:space="preserve">
+    <value>Дублировать</value>
+  </data>
+  <data name="Menu_Action_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Menu_Action_Deleted" xml:space="preserve">
+    <value>Удалено!</value>
+  </data>
+  <data name="Menu_Action_Locked" xml:space="preserve">
+    <value>Заблокированное действие</value>
+  </data>
+  <data name="Menu_Action_Undo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Menu_Action_Redo" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="Menu_Action_Open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Menu_Action_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Menu_Action_Archive" xml:space="preserve">
+    <value>Архивировать</value>
+  </data>
+  <data name="Menu_Action_Documentation" xml:space="preserve">
+    <value>Документация</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Справка</value>
+  </data>
+  <data name="Menu_LogOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="Menu_Dense" xml:space="preserve">
+    <value>Плотное</value>
+  </data>
+  <data name="Menu_WordWrap" xml:space="preserve">
+    <value>Перенос слов</value>
+  </data>
+  <data name="Menu_LineNumbers" xml:space="preserve">
+    <value>Номера строк</value>
+  </data>
+  <data name="Menu_FullScreen" xml:space="preserve">
+    <value>Полный экран</value>
+  </data>
+  <data name="Menu_Submenus" xml:space="preserve">
+    <value>Подменю</value>
+  </data>
+  <data name="Menu_SubmenusDesc" xml:space="preserve">
+    <value>Вложенные подменю с открытием при наведении и управлением с клавиатуры. Стрелки вправо и влево открывают и закрывают подменю, Enter или нажатие активируют выделенный пункт.</value>
+  </data>
+  <data name="Menu_OpenSubmenu" xml:space="preserve">
+    <value>Открыть меню с подменю</value>
+  </data>
+  <data name="Menu_Home" xml:space="preserve">
+    <value>Главная</value>
+  </data>
+  <data name="Menu_MoreOptions" xml:space="preserve">
+    <value>Другие параметры</value>
+  </data>
+  <data name="Menu_Advanced" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="Menu_LastAction" xml:space="preserve">
+    <value>Последнее действие:</value>
+  </data>
+  <data name="Menu_SubmenuGroups" xml:space="preserve">
+    <value>Подменю с группами</value>
+  </data>
+  <data name="Menu_Group_File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="Menu_Option" xml:space="preserve">
+    <value>Вариант</value>
+  </data>
+  <data name="Menu_OpenRepository" xml:space="preserve">
+    <value>Открыть репозиторий</value>
+  </data>
+  <data name="Menu_ToggleSidebar" xml:space="preserve">
+    <value>Показать или скрыть боковую панель навигации и панель подробностей</value>
+  </data>
   <data name="Menu_Items" xml:space="preserve">
     <value>Элементы</value>
   </data>

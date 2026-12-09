@@ -3,14 +3,16 @@
 <FlareStack Row Wrap Gap="FlareSpacing.Small">
     <FlareMenu Anchor="MenuAnchor.BottomStart">
         <Activator>
-            <FlareButton Variant="ButtonVariant.Outlined" @attributes="context.Attributes">Actions ▾</FlareButton>
+            <FlareButton Variant="ButtonVariant.Outlined" @attributes="context.Attributes">@GalleryStrings.Menu_Actions ▾</FlareButton>
         </Activator>
         <ChildContent>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit" OnClick="@(() => Snackbar.Show("Edit clicked"))">Edit</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" OnClick="@(() => Snackbar.Show("Duplicated"))">Duplicate</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Edit))">@GalleryStrings.Menu_Action_Edit</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Duplicate))">@GalleryStrings.Menu_Action_Duplicate</FlareMenuItem>
             <FlareMenuSeparator />
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete" OnClick="@(() => Snackbar.Show("Deleted!", SnackbarSeverity.Error))">Delete</FlareMenuItem>
-            <FlareMenuItem Disabled="true" Icon="@MaterialDesign3Icons.Regular.Lock">Locked action</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Deleted, SnackbarSeverity.Error))">@GalleryStrings.Menu_Action_Delete</FlareMenuItem>
+            <FlareMenuItem Disabled="true" Icon="@MaterialDesign3Icons.Regular.Lock">@GalleryStrings.Menu_Action_Locked</FlareMenuItem>
+            <FlareMenuSeparator />
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ViewSidebar" Shortcut="Ctrl+B" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_ToggleSidebar))">@GalleryStrings.Menu_ToggleSidebar</FlareMenuItem>
         </ChildContent>
     </FlareMenu>
 
@@ -19,20 +21,20 @@
             <FlareButton Variant="ButtonVariant.Filled" @attributes="context.Attributes">BottomEnd ▾</FlareButton>
         </Activator>
         <ChildContent>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Settings" OnClick="@(() => Snackbar.Show("Settings"))">Settings</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help" OnClick="@(() => Snackbar.Show("Help"))">Help</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Logout" OnClick="@(() => Snackbar.Show("Logged out", SnackbarSeverity.Warning))">Log out</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Settings" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Settings))">@GalleryStrings.Menu_Settings</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Help))">@GalleryStrings.Menu_Help</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Logout" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_LogOut, SnackbarSeverity.Warning))">@GalleryStrings.Menu_LogOut</FlareMenuItem>
         </ChildContent>
     </FlareMenu>
 
     <FlareMenu Anchor="MenuAnchor.BottomStart" Dense="true">
         <Activator>
-            <FlareButton Variant="ButtonVariant.Outlined" @attributes="context.Attributes">Dense ▾</FlareButton>
+            <FlareButton Variant="ButtonVariant.Outlined" @attributes="context.Attributes">@GalleryStrings.Menu_Dense ▾</FlareButton>
         </Activator>
         <ChildContent>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit" OnClick="@(() => Snackbar.Show("Edit"))">Edit</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" OnClick="@(() => Snackbar.Show("Duplicate"))">Duplicate</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete" OnClick="@(() => Snackbar.Show("Delete"))">Delete</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Edit))">@GalleryStrings.Menu_Action_Edit</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Duplicate))">@GalleryStrings.Menu_Action_Duplicate</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete" OnClick="@(() => Snackbar.Show(GalleryStrings.Menu_Action_Delete))">@GalleryStrings.Menu_Action_Delete</FlareMenuItem>
         </ChildContent>
     </FlareMenu>
 </FlareStack>

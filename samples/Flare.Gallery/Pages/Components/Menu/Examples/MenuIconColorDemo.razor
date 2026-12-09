@@ -4,16 +4,16 @@
         <Activator>
             <FlareButton Variant="ButtonVariant.Outlined" @attributes="context.Attributes">
                 <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.MoreVert" /></LeadingIcon>
-                <ChildContent>Actions</ChildContent>
+                <ChildContent>@GalleryStrings.Menu_Actions</ChildContent>
             </FlareButton>
         </Activator>
         <ChildContent>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit" IconColor="@Colors.Primary">Edit</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" IconColor="@Colors.Secondary">Duplicate</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Archive" IconColor="@Colors.Tertiary">Archive</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete" IconColor="@Colors.Error">Delete</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit" IconColor="@Colors.Primary">@GalleryStrings.Menu_Action_Edit</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" IconColor="@Colors.Secondary">@GalleryStrings.Menu_Action_Duplicate</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Archive" IconColor="@Colors.Tertiary">@GalleryStrings.Menu_Action_Archive</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete" IconColor="@Colors.Error">@GalleryStrings.Menu_Action_Delete</FlareMenuItem>
             <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.OpenInNew" IconColor="@Colors.Primary"
-                           Href="https://github.com/jrfrigat/Flare" Target="_blank">Open repository</FlareMenuItem>
+                           Href="https://github.com/jrfrigat/Flare" Target="_blank">@GalleryStrings.Menu_OpenRepository</FlareMenuItem>
         </ChildContent>
     </FlareMenu>
 </FlareStack>

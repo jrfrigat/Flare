@@ -1,58 +1,58 @@
 <FlareStack Gap="FlareSpacing.Large">
-    <FlareText Typo="TypographyScale.TitleMedium">Submenus</FlareText>
+    <FlareText Typo="TypographyScale.TitleMedium">@GalleryStrings.Menu_Submenus</FlareText>
     <FlareText Typo="TypographyScale.BodyMedium" Color="FlareColor.OnSurfaceVariant">
-        Nested submenus with hover activation and keyboard navigation.
+        @GalleryStrings.Menu_SubmenusDesc
     </FlareText>
-    
+
     <FlareMenu>
         <Activator>
-            <FlareButton @attributes="context.Attributes">Open Menu with Submenus</FlareButton>
+            <FlareButton @attributes="context.Attributes">@GalleryStrings.Menu_OpenSubmenu</FlareButton>
         </Activator>
         <ChildContent>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Home" OnClick="@(() => _lastAction = "Home")">Home</FlareMenuItem>
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Settings" OnClick="@(() => _lastAction = "Settings")">Settings</FlareMenuItem>
-            
-            <FlareSubMenu Label="More Options" Icon="@MaterialDesign3Icons.Regular.MoreHoriz">
-                <FlareMenuItem OnClick="@(() => _lastAction = "Option 1")">Option 1</FlareMenuItem>
-                <FlareMenuItem OnClick="@(() => _lastAction = "Option 2")">Option 2</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Home" OnClick="@(() => _lastAction = GalleryStrings.Menu_Home)">@GalleryStrings.Menu_Home</FlareMenuItem>
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Settings" OnClick="@(() => _lastAction = GalleryStrings.Menu_Settings)">@GalleryStrings.Menu_Settings</FlareMenuItem>
+
+            <FlareSubMenu Label="@GalleryStrings.Menu_MoreOptions" Icon="@MaterialDesign3Icons.Regular.MoreHoriz">
+                <FlareMenuItem OnClick="@(() => _lastAction = $"{GalleryStrings.Menu_Option} 1")">@GalleryStrings.Menu_Option 1</FlareMenuItem>
+                <FlareMenuItem OnClick="@(() => _lastAction = $"{GalleryStrings.Menu_Option} 2")">@GalleryStrings.Menu_Option 2</FlareMenuItem>
 
                 <FlareMenuSeparator />
 
-                <FlareSubMenu Label="Advanced">
-                    <FlareMenuItem OnClick="@(() => _lastAction = "Advanced 1")">Advanced 1</FlareMenuItem>
-                    <FlareMenuItem OnClick="@(() => _lastAction = "Advanced 2")">Advanced 2</FlareMenuItem>
+                <FlareSubMenu Label="@GalleryStrings.Menu_Advanced">
+                    <FlareMenuItem OnClick="@(() => _lastAction = $"{GalleryStrings.Menu_Advanced} 1")">@GalleryStrings.Menu_Advanced 1</FlareMenuItem>
+                    <FlareMenuItem OnClick="@(() => _lastAction = $"{GalleryStrings.Menu_Advanced} 2")">@GalleryStrings.Menu_Advanced 2</FlareMenuItem>
                 </FlareSubMenu>
             </FlareSubMenu>
-            
-            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help" OnClick="@(() => _lastAction = "Help")">Help</FlareMenuItem>
+
+            <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help" OnClick="@(() => _lastAction = GalleryStrings.Menu_Help)">@GalleryStrings.Menu_Help</FlareMenuItem>
         </ChildContent>
     </FlareMenu>
-    
+
     @if (!string.IsNullOrEmpty(_lastAction))
     {
-        <FlareText Color="FlareColor.Primary">Last action: @_lastAction</FlareText>
+        <FlareText Color="FlareColor.Primary">@GalleryStrings.Menu_LastAction @_lastAction</FlareText>
     }
-    
-    <FlareText Typo="TypographyScale.TitleMedium">Submenu with Groups</FlareText>
+
+    <FlareText Typo="TypographyScale.TitleMedium">@GalleryStrings.Menu_SubmenuGroups</FlareText>
     <FlareMenu>
         <Activator>
-            <FlareButton @attributes="context.Attributes">Actions Menu</FlareButton>
+            <FlareButton @attributes="context.Attributes">@GalleryStrings.Menu_ActionsMenu</FlareButton>
         </Activator>
         <ChildContent>
-            <FlareMenuGroup Label="File">
-                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.FileOpen">Open</FlareMenuItem>
-                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Save">Save</FlareMenuItem>
+            <FlareMenuGroup Label="@GalleryStrings.Menu_Group_File">
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.FileOpen" OnClick="@(() => _lastAction = GalleryStrings.Menu_Action_Open)">@GalleryStrings.Menu_Action_Open</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Save" OnClick="@(() => _lastAction = GalleryStrings.Menu_Action_Save)">@GalleryStrings.Menu_Action_Save</FlareMenuItem>
             </FlareMenuGroup>
-            
-            <FlareSubMenu Label="Edit" Icon="@MaterialDesign3Icons.Regular.Edit">
-                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy">Copy</FlareMenuItem>
-                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentPaste">Paste</FlareMenuItem>
-                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Undo">Undo</FlareMenuItem>
+
+            <FlareSubMenu Label="@GalleryStrings.Menu_Group_Edit" Icon="@MaterialDesign3Icons.Regular.Edit">
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" OnClick="@(() => _lastAction = GalleryStrings.Menu_Action_Copy)">@GalleryStrings.Menu_Action_Copy</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentPaste" OnClick="@(() => _lastAction = GalleryStrings.Menu_Action_Paste)">@GalleryStrings.Menu_Action_Paste</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Undo" OnClick="@(() => _lastAction = GalleryStrings.Menu_Action_Undo)">@GalleryStrings.Menu_Action_Undo</FlareMenuItem>
             </FlareSubMenu>
-            
-            <FlareMenuGroup Label="Help">
-                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help">Documentation</FlareMenuItem>
-                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Info">About</FlareMenuItem>
+
+            <FlareMenuGroup Label="@GalleryStrings.Menu_Help">
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Help" OnClick="@(() => _lastAction = GalleryStrings.Menu_Action_Documentation)">@GalleryStrings.Menu_Action_Documentation</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Info" OnClick="@(() => _lastAction = GalleryStrings.Menu_About)">@GalleryStrings.Menu_About</FlareMenuItem>
             </FlareMenuGroup>
         </ChildContent>
     </FlareMenu>

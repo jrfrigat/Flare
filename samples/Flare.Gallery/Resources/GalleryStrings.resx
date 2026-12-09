@@ -2119,6 +2119,105 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Menu_Subtitle" xml:space="preserve">
     <value>FlareMenu with icon items and anchor alignment.</value>
   </data>
+  <data name="Menu_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Menu_ActionsMenu" xml:space="preserve">
+    <value>Actions menu</value>
+  </data>
+  <data name="Menu_Action_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Menu_Action_Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Menu_Action_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Menu_Action_Deleted" xml:space="preserve">
+    <value>Deleted!</value>
+  </data>
+  <data name="Menu_Action_Locked" xml:space="preserve">
+    <value>Locked action</value>
+  </data>
+  <data name="Menu_Action_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Menu_Action_Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="Menu_Action_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Menu_Action_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Menu_Action_Archive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Menu_Action_Documentation" xml:space="preserve">
+    <value>Documentation</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Menu_LogOut" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="Menu_Dense" xml:space="preserve">
+    <value>Dense</value>
+  </data>
+  <data name="Menu_WordWrap" xml:space="preserve">
+    <value>Word wrap</value>
+  </data>
+  <data name="Menu_LineNumbers" xml:space="preserve">
+    <value>Line numbers</value>
+  </data>
+  <data name="Menu_FullScreen" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="Menu_Submenus" xml:space="preserve">
+    <value>Submenus</value>
+  </data>
+  <data name="Menu_SubmenusDesc" xml:space="preserve">
+    <value>Nested submenus with hover activation and keyboard navigation. Right or left arrow opens and closes a submenu; Enter or a tap activates the highlighted item.</value>
+  </data>
+  <data name="Menu_OpenSubmenu" xml:space="preserve">
+    <value>Open menu with submenus</value>
+  </data>
+  <data name="Menu_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Menu_MoreOptions" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="Menu_Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Menu_LastAction" xml:space="preserve">
+    <value>Last action:</value>
+  </data>
+  <data name="Menu_SubmenuGroups" xml:space="preserve">
+    <value>Submenu with groups</value>
+  </data>
+  <data name="Menu_Group_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Menu_Option" xml:space="preserve">
+    <value>Option</value>
+  </data>
+  <data name="Menu_OpenRepository" xml:space="preserve">
+    <value>Open repository</value>
+  </data>
+  <data name="Menu_ToggleSidebar" xml:space="preserve">
+    <value>Toggle the secondary navigation sidebar and the details pane</value>
+  </data>
   <data name="Menu_Items" xml:space="preserve">
     <value>Items</value>
   </data>
