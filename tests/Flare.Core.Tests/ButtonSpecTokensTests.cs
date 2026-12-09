@@ -1,6 +1,7 @@
 using Flare.Abstractions;
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -152,5 +153,18 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("1.25rem", flat[Css.Tokens.Button.IconSize.Xl]);    // 20
         Assert.Equal($"var({Css.Tokens.Button.IconSize.Md})", flat[Css.Tokens.Button.IconOnlyIconSize.Md]);
         Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.Button.IconOnlyRadius.Md]);
+    }
+
+    [Fact]
+    public void LiquidGlass_IconOnlyButtonsAreGlassCircles()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        // Compact glyphs, a pill radius from the button itself, and the theme's full corner.
+        Assert.Equal("1rem", flat[Css.Tokens.Button.IconSize.Xs]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Button.IconSize.Md]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Button.IconSize.Xl]);
+        Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.Button.IconOnlyRadius.Md]);
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.Button.Radius.MdTopLeft]);
     }
 }
