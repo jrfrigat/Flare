@@ -7,10 +7,13 @@
     <FlareCollapse @bind-Expanded="_open">
         <FlareStack MaxWidth="28rem">
             <FlarePaper Elevation="1" Padding="FlareSpacing.Medium">
-                <FlareText Typo="TypographyScale.BodyMedium">
-                    This region expands and collapses with a smooth height animation. It is driven entirely
-                    by the Expanded flag, so any button, switch or keyboard shortcut can control it.
-                </FlareText>
+                <FlareStack Gap="FlareSpacing.Small">
+                    <FlareText Typo="TypographyScale.BodyMedium">
+                        This region expands and collapses with a smooth height animation. It is driven entirely
+                        by the Expanded flag, so any button, switch or keyboard shortcut can control it.
+                    </FlareText>
+                    <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.AccordionDemo_FocusableAction</FlareButton>
+                </FlareStack>
             </FlarePaper>
         </FlareStack>
     </FlareCollapse>
