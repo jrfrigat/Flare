@@ -11198,6 +11198,105 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Progress_Zones", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Value=40%, Buffer=70%.
+        /// </summary>
+        public static string Progress_BufferValue1 {
+            get {
+                return ResourceManager.GetString("Progress_BufferValue1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Value=20%, Buffer=55%.
+        /// </summary>
+        public static string Progress_BufferValue2 {
+            get {
+                return ResourceManager.GetString("Progress_BufferValue2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Primary (default).
+        /// </summary>
+        public static string Progress_Primary {
+            get {
+                return ResourceManager.GetString("Progress_Primary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Secondary.
+        /// </summary>
+        public static string Progress_Secondary {
+            get {
+                return ResourceManager.GetString("Progress_Secondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Tertiary.
+        /// </summary>
+        public static string Progress_Tertiary {
+            get {
+                return ResourceManager.GetString("Progress_Tertiary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Success.
+        /// </summary>
+        public static string Progress_Success {
+            get {
+                return ResourceManager.GetString("Progress_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Error.
+        /// </summary>
+        public static string Progress_Error {
+            get {
+                return ResourceManager.GetString("Progress_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Free up.
+        /// </summary>
+        public static string Progress_FreeUp {
+            get {
+                return ResourceManager.GetString("Progress_FreeUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Fill up.
+        /// </summary>
+        public static string Progress_FillUp {
+            get {
+                return ResourceManager.GetString("Progress_FillUp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Disk usage: {0}%.
+        /// </summary>
+        public static string Progress_DiskUsage {
+            get {
+                return ResourceManager.GetString("Progress_DiskUsage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Custom #E91E63.
+        /// </summary>
+        public static string Progress_Custom {
+            get {
+                return ResourceManager.GetString("Progress_Custom", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Ищет локализованную строку, похожую на Meter.

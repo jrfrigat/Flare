@@ -2731,6 +2731,39 @@
   <data name="Progress_Zones" xml:space="preserve">
     <value>Цветные зоны</value>
   </data>
+  <data name="Progress_BufferValue1" xml:space="preserve">
+    <value>Значение=40%, буфер=70%</value>
+  </data>
+  <data name="Progress_BufferValue2" xml:space="preserve">
+    <value>Значение=20%, буфер=55%</value>
+  </data>
+  <data name="Progress_Primary" xml:space="preserve">
+    <value>Основной (по умолчанию)</value>
+  </data>
+  <data name="Progress_Secondary" xml:space="preserve">
+    <value>Вторичный</value>
+  </data>
+  <data name="Progress_Tertiary" xml:space="preserve">
+    <value>Третичный</value>
+  </data>
+  <data name="Progress_Success" xml:space="preserve">
+    <value>Успех</value>
+  </data>
+  <data name="Progress_Error" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Progress_FreeUp" xml:space="preserve">
+    <value>Освободить</value>
+  </data>
+  <data name="Progress_FillUp" xml:space="preserve">
+    <value>Заполнить</value>
+  </data>
+  <data name="Progress_DiskUsage" xml:space="preserve">
+    <value>Использование диска: {0}%</value>
+  </data>
+  <data name="Progress_Custom" xml:space="preserve">
+    <value>Свой #E91E63</value>
+  </data>
   <data name="Progress_Query" xml:space="preserve">
     <value>Запросный (обратная анимация)</value>
   </data>
