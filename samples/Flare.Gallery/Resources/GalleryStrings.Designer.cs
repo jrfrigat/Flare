@@ -7003,7 +7003,25 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("MultiSelect_ObjectItems", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Live selection cap.
+        /// </summary>
+        public static string MultiSelect_Dynamic {
+            get {
+                return ResourceManager.GetString("MultiSelect_Dynamic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Limit to 2 (off: 4).
+        /// </summary>
+        public static string MultiSelect_DynamicSwitch {
+            get {
+                return ResourceManager.GetString("MultiSelect_DynamicSwitch", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на FlareMultiSelect - a dropdown that allows selecting multiple values from a list..
         /// </summary>

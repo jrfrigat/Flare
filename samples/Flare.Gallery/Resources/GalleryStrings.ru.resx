@@ -2047,6 +2047,12 @@
   <data name="MultiSelect_ObjectItems" xml:space="preserve">
     <value>Объектные элементы</value>
   </data>
+  <data name="MultiSelect_Dynamic" xml:space="preserve">
+    <value>Живой лимит выбора</value>
+  </data>
+  <data name="MultiSelect_DynamicSwitch" xml:space="preserve">
+    <value>Ограничить до 2 (выкл: 4)</value>
+  </data>
   <data name="NavMenu_Title" xml:space="preserve">
     <value>Меню навигации</value>
   </data>

@@ -2047,6 +2047,12 @@ Read the card, check the tests, and report what is left.</value>
   <data name="MultiSelect_ObjectItems" xml:space="preserve">
     <value>Object Items</value>
   </data>
+  <data name="MultiSelect_Dynamic" xml:space="preserve">
+    <value>Live selection cap</value>
+  </data>
+  <data name="MultiSelect_DynamicSwitch" xml:space="preserve">
+    <value>Limit to 2 (off: 4)</value>
+  </data>
   <data name="NavMenu_Title" xml:space="preserve">
     <value>Nav Menu</value>
   </data>

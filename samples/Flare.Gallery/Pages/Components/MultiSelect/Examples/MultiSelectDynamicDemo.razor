@@ -1,0 +1,28 @@
+<FlareStack Gap="FlareSpacing.Medium" MaxWidth="24rem">
+    <FlareMultiSelect TValue="string"
+                      @bind-Values="_selected"
+                      Items="_langs"
+                      ItemLabel="x => x"
+                      Label="@GalleryStrings.MultiSelect_Dynamic"
+                      Chips="true"
+                      Searchable="true"
+                      ShowSelectAll="true"
+                      MaxSelections="@(_cap ? 2 : 4)" />
+
+    <FlareSwitch @bind-Value="_cap" Label="@GalleryStrings.MultiSelect_DynamicSwitch" />
+
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
+        @_selected.Count / @(_cap ? 2 : 4)
+    </FlareText>
+</FlareStack>
+
+@code {
+    private IReadOnlyList<string> _selected = [];
+    private bool _cap;
+
+    private static readonly string[] _langs =
+    [
+        "C#", "C++", "Go", "Java", "JavaScript", "Kotlin", "PHP", "Python",
+        "Ruby", "Rust", "Scala", "Swift", "TypeScript"
+    ];
+}
