@@ -2282,6 +2282,24 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Required consent.
+        /// </summary>
+        public static string Checkbox_Error {
+            get {
+                return ResourceManager.GetString("Checkbox_Error", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A long option label that wraps to a second line without losing the box.
+        /// </summary>
+        public static string Checkbox_LongLabel {
+            get {
+                return ResourceManager.GetString("Checkbox_LongLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на FlareCheckbox - tri-state checkbox (true/false/indeterminate)..
         /// </summary>
         public static string Checkbox_Subtitle {

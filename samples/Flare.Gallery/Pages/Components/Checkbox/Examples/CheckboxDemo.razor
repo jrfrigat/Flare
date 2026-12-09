@@ -5,6 +5,8 @@
     <FlareCheckbox Label="@GalleryStrings.Checkbox_PairBool" Value="_g" ValueChanged="@((bool v) => _g = v)" />
     <FlareCheckbox Label="@GalleryStrings.Checkbox_PairBoolNullable" Value="_h" ValueChanged="@((bool? v) => _h = v)" />
     <FlareCheckbox @bind-Value="_d" Label="Secondary color" Color="FlareColor.Secondary" />
+    <FlareCheckbox @bind-Value="_accept" Label="@GalleryStrings.Checkbox_Error" ErrorText="@GalleryStrings.Forms_Err_NameRequired" />
+    <FlareCheckbox @bind-Value="_long" Label="@GalleryStrings.Checkbox_LongLabel" />
     <FlareCheckbox @bind-Value="_e" Label="Label before (Start)" LabelPlacement="LabelPlacement.Start" />
     <FlareCheckbox @bind-Value="_f" Label="Custom icons (heart)">
         <CheckedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Favorite" /></CheckedIcon>
@@ -30,6 +32,8 @@
     private bool _g = true;    // explicit Value + ValueChanged, bool
     private bool? _h;          // explicit Value + ValueChanged, bool? (null -> indeterminate)
     private bool _d = true;
+    private bool _accept;
+    private bool _long;
     private bool _e = true;
     private bool _f = true;
 }

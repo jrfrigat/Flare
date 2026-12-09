@@ -1609,6 +1609,12 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Checkbox_PairBoolNullable" xml:space="preserve">
     <value>bool? - Value + ValueChanged</value>
   </data>
+  <data name="Checkbox_Error" xml:space="preserve">
+    <value>Required consent</value>
+  </data>
+  <data name="Checkbox_LongLabel" xml:space="preserve">
+    <value>A long option label that wraps to a second line without losing the box</value>
+  </data>
   <data name="Switch_Title" xml:space="preserve">
     <value>Switch</value>
   </data>
