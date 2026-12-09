@@ -378,6 +378,21 @@ public sealed class ButtonSpecTokensTests
     }
 
     [Fact]
+    public void Md3_ToggleGroupKeepsTheSegmentedButtonTable()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        // OutlinedSegmentedButtonTokens: CornerFull, 1px outline dividers, selected
+        // secondary-container / on-secondary-container; an unselected segment takes the group's
+        // neutral on-surface label rather than the segment variant's content colour.
+        Assert.Equal($"var({Css.Tokens.Shape.Full})", flat[Css.Tokens.ToggleButton.GroupRadius]);
+        Assert.Equal($"var({Css.Tokens.Color.Outline})", flat[Css.Tokens.ToggleButton.GroupDivider]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.ToggleButton.GroupLabel]);
+        Assert.Equal($"var({Css.Tokens.Color.SecondaryContainer})", flat[Css.Tokens.Button.SelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSecondaryContainer})", flat[Css.Tokens.Button.SelectedColor]);
+    }
+
+    [Fact]
     public void Md3_ToggleKeepsItsShapeAndUsesTheToggleTable()
     {
         var flat = new MaterialDesign3Theme().Design.FlattenDesign();

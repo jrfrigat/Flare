@@ -113,6 +113,14 @@
     border-radius: var(--flare-togglegroup-radius-vertical);
 }
 
+/* An unselected segment is a command, not a tonal button: the group clears its container, so its label
+   and icons take the group's neutral text rather than the variant's content colour - a tonal button's
+   content is the white it keeps for its dark container, and that container is not drawn here. The
+   selected rule below states the selected pair; a Color on a segment still tints that selection. */
+.flare-togglegroup > .flare-btn:not(.flare-btn--selected) {
+    color: var(--flare-togglegroup-label);
+}
+
 /* A selected segment takes the button family's selected paint but not its selected SHAPE: inside a
    segmented container the corners belong to the container, and a segment that rounded itself would break
    the seam it exists to form. Two classes plus the child combinator, so it outranks the shape rules in

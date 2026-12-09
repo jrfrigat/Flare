@@ -78,6 +78,12 @@ This package is M3 as specified before the Expressive update, and the difference
   spec is the segmented button. Flare's toggle keeps the button's shape when selected (no
   round/square swap) and paints the Material toggle table: tonal selected on secondary,
   unselected on the tonal container, filled selected on primary, unselected on surface-container.
+- **The toggle group is the segmented button table.** A segmented control is a full capsule with a
+  1px outline frame and dividers, `LabelLarge` content, and its Md segment is 40dp - the spec's
+  segmented button height. The selected segment is `secondary-container` with
+  `on-secondary-container` content; an unselected segment keeps a transparent container and the
+  neutral `on-surface` label, so the segment variant's tonal content colour never leaks onto a
+  surface it is not sitting on.
 - **No wavy progress** and no spring motion.
 
 If you want those, use `Flare.Theme.MaterialDesign3Expressive`; the palettes and the colour roles are

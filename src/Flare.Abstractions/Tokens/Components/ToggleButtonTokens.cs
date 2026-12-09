@@ -19,4 +19,9 @@ public sealed record ToggleButtonTokens
     [CssVar(ToggleButton.GroupRadiusVertical)] public string GroupRadiusVertical { get; init; } = Var(Css.Tokens.Shape.Medium);
     /// <summary>Colour of the rule between adjacent segments in a group.</summary>
     [CssVar(ToggleButton.GroupDivider)] public string GroupDivider { get; init; } = Var(Css.Tokens.Color.Outline);
+    /// <summary>Label and icon colour of a segment that is not selected. The group clears a segment's
+    /// container, so an unselected segment is a command rather than a tonal button: it takes the group's
+    /// neutral text instead of the variant's own content colour, which in a light theme is the white a
+    /// tonal button keeps for its dark container.</summary>
+    [CssVar(ToggleButton.GroupLabel)] public string GroupLabel { get; init; } = Var(Css.Tokens.Color.OnSurface);
 }

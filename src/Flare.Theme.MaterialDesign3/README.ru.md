@@ -77,6 +77,12 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   segmented buttons. Toggle Flare сохраняет форму кнопки при выборе (без обмена круг<->квадрат)
   и красит по таблице тогглов Material: tonal selected на secondary, unselected на тональном
   контейнере, filled selected на primary, unselected на surface-container.
+- **Группа переключателей - это таблица segmented buttons.** Сегментированный контрол - капсула с
+  рамкой 1px outline и разделителями, подписью `LabelLarge`, и его сегмент на Md равен 40dp -
+  ровно высота segmented-кнопки из спеки. Выбранный сегмент - `secondary-container` с подписью
+  `on-secondary-container`; невыбранный остается с прозрачным контейнером и нейтральной подписью
+  `on-surface`, поэтому тональный цвет контента варианта не протекает на поверхность, на которой
+  он не сидит.
 - **Нет волнистого прогресса** и пружинной анимации.
 
 Если все это нужно - берите `Flare.Theme.MaterialDesign3Expressive`; палитры и цветовые роли общие,

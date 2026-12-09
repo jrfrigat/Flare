@@ -13,4 +13,6 @@ public static class ToggleButton
     public const string GroupRadiusVertical = "--flare-togglegroup-radius-vertical";
     /// <summary>CSS custom-property name for the group divider token.</summary>
     public const string GroupDivider = "--flare-togglegroup-divider";
+    /// <summary>CSS custom-property name for the label and icon colour of an unselected segment.</summary>
+    public const string GroupLabel = "--flare-togglegroup-label";
 }
