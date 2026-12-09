@@ -285,6 +285,18 @@
   <data name="AccordionDemo_A3" xml:space="preserve">
     <value>Yes - Flare is MIT licensed and available on GitHub.</value>
   </data>
+  <data name="AccordionDemo_FocusableTitle" xml:space="preserve">
+    <value>Focusable content</value>
+  </data>
+  <data name="AccordionDemo_FocusableBody" xml:space="preserve">
+    <value>This panel contains a button. When the panel is closed, the button is hidden from Tab and the accessibility tree.</value>
+  </data>
+  <data name="AccordionDemo_FocusableAction" xml:space="preserve">
+    <value>Focus me</value>
+  </data>
+  <data name="AccordionDemo_Toggle" xml:space="preserve">
+    <value>Toggle externally</value>
+  </data>
   <data name="AccordionDemo_Shipping" xml:space="preserve">
     <value>Shipping</value>
   </data>

@@ -212,6 +212,42 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("AccordionDemo_Q1", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Focusable content.
+        /// </summary>
+        public static string AccordionDemo_FocusableTitle {
+            get {
+                return ResourceManager.GetString("AccordionDemo_FocusableTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This panel contains a button. When the panel is closed, the button is hidden from Tab and the accessibility tree..
+        /// </summary>
+        public static string AccordionDemo_FocusableBody {
+            get {
+                return ResourceManager.GetString("AccordionDemo_FocusableBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Focus me.
+        /// </summary>
+        public static string AccordionDemo_FocusableAction {
+            get {
+                return ResourceManager.GetString("AccordionDemo_FocusableAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle externally.
+        /// </summary>
+        public static string AccordionDemo_Toggle {
+            get {
+                return ResourceManager.GetString("AccordionDemo_Toggle", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на How does theme switching work?.

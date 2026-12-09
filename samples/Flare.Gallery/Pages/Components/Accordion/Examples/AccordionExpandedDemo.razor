@@ -9,9 +9,15 @@
     </FlareAccordionPanel>
 </FlareAccordion>
 
-<FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.75rem">
-    @(_open ? GalleryStrings.AccordionDemo_StateOpen : GalleryStrings.AccordionDemo_StateClosed)
-</FlareText>
+<FlareStack Row Gap="FlareSpacing.Small" Align="FlareAlignItems.Center"
+            MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.75rem">
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium">
+        @(_open ? GalleryStrings.AccordionDemo_StateOpen : GalleryStrings.AccordionDemo_StateClosed)
+    </FlareText>
+    <FlareButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm" OnClick="@(() => _open = !_open)">
+        @GalleryStrings.AccordionDemo_Toggle
+    </FlareButton>
+</FlareStack>
 
 @code {
     private bool _open;
