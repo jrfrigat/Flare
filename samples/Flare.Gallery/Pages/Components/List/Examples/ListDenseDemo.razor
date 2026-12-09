@@ -1,16 +1,16 @@
 @* Dense reduces the vertical padding of every list item. *@
 <FlareStack MaxWidth="22rem">
 <FlareList TItem="object" Dense="true">
-    <FlareListItem Primary="Inbox" Secondary="24 new messages">
+    <FlareListItem Primary="@GalleryStrings.List_Inbox" Secondary="@GalleryStrings.List_InboxSecondary">
         <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Inbox" /></Leading>
     </FlareListItem>
-    <FlareListItem Primary="Starred" Secondary="8 items">
+    <FlareListItem Primary="@GalleryStrings.List_Starred" Secondary="@GalleryStrings.List_StarredSecondary">
         <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Star" /></Leading>
     </FlareListItem>
-    <FlareListItem Primary="Sent" Secondary="Last sent today">
+    <FlareListItem Primary="@GalleryStrings.List_Sent" Secondary="@GalleryStrings.List_SentSecondary">
         <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Send" /></Leading>
     </FlareListItem>
-    <FlareListItem Primary="Trash">
+    <FlareListItem Primary="@GalleryStrings.List_Trash">
         <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Delete" /></Leading>
     </FlareListItem>
 </FlareList>

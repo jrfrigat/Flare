@@ -1,25 +1,25 @@
 @inject ISnackbarService Snackbar
 
 <FlareList TItem="object">
-    <FlareListItem Primary="Alice Johnson" Secondary="Senior Engineer"
-                   OnClick="@(() => Snackbar.Show("Alice clicked"))">
+    <FlareListItem Primary="Alice Johnson" Secondary="@GalleryStrings.List_SeniorEngineer"
+                   OnClick="@(() => Snackbar.Show(GalleryStrings.List_AliceClicked))">
         <Leading><FlareAvatar Text="Alice Johnson" Size="FlareSize.Sm" /></Leading>
         <Trailing><FlareIconView Value="@MaterialDesign3Icons.Regular.ChevronRight" /></Trailing>
     </FlareListItem>
-    <FlareListItem Primary="Bob Smith" Secondary="Designer"
-                   OnClick="@(() => Snackbar.Show("Bob clicked"))">
+    <FlareListItem Primary="Bob Smith" Secondary="@GalleryStrings.List_Designer"
+                   OnClick="@(() => Snackbar.Show(GalleryStrings.List_BobClicked))">
         <Leading><FlareAvatar Text="Bob Smith" Size="FlareSize.Sm" /></Leading>
         <Trailing><FlareIconView Value="@MaterialDesign3Icons.Regular.ChevronRight" /></Trailing>
     </FlareListItem>
-    <FlareListItem Primary="Carol Williams" Secondary="Manager" Selected="true">
+    <FlareListItem Primary="Carol Williams" Secondary="@GalleryStrings.List_Manager" Selected="true">
         <Leading><FlareAvatar Text="Carol Williams" Size="FlareSize.Sm" /></Leading>
-        <Trailing><FlareChip Label="Selected" /></Trailing>
+        <Trailing><FlareChip Label="@GalleryStrings.List_Selected" /></Trailing>
     </FlareListItem>
     <FlareListItem Primary="src/Flare.Components/List/FlareListItem.razor" Mono="true"
                    Secondary="sha-4f2a9c1">
         <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Description" /></Leading>
     </FlareListItem>
-    <FlareListItem Primary="Disabled item" Disabled="true">
+    <FlareListItem Primary="@GalleryStrings.List_DisabledItem" Disabled="true">
         <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Block" /></Leading>
     </FlareListItem>
 </FlareList>

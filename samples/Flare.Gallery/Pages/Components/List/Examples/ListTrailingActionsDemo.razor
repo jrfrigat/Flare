@@ -1,0 +1,32 @@
+@inject ISnackbarService Snackbar
+
+@* A trailing action keeps its own click: the row is clickable, while the trailing icon button sits
+   above the row action and opens its own command. The second list is right-to-left - slots and text
+   follow the direction. *@
+<FlareStack Gap="FlareSpacing.Large">
+    <FlareStack MaxWidth="26rem">
+        <FlareList TItem="object">
+            <FlareListItem Primary="@GalleryStrings.List_RowTitle" Secondary="@GalleryStrings.List_RowSecondary"
+                           OnClick="@(() => Snackbar.Show(GalleryStrings.List_RowClicked))">
+                <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Description" /></Leading>
+                <Trailing>
+                    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.MoreVert"
+                                     AriaLabel="@GalleryStrings.List_RowMenuAria"
+                                     OnClick="@(() => Snackbar.Show(GalleryStrings.List_RowMenuClicked))" />
+                </Trailing>
+            </FlareListItem>
+            <FlareListItem Primary="@GalleryStrings.List_LongPrimary" Secondary="@GalleryStrings.List_LongSecondary">
+                <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Notes" /></Leading>
+            </FlareListItem>
+        </FlareList>
+    </FlareStack>
+    <FlareStack MaxWidth="26rem" dir="rtl" Gap="FlareSpacing.XSmall">
+        <FlareText Typo="TypographyScale.LabelMedium" Color="FlareColor.OnSurfaceVariant">@GalleryStrings.List_Rtl</FlareText>
+        <FlareList TItem="object" Dense="true">
+            <FlareListItem Primary="@GalleryStrings.List_RowTitle" Secondary="@GalleryStrings.List_RowSecondary">
+                <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Description" /></Leading>
+                <Trailing><FlareIconView Value="@MaterialDesign3Icons.Regular.ChevronRight" /></Trailing>
+            </FlareListItem>
+        </FlareList>
+    </FlareStack>
+</FlareStack>

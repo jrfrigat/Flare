@@ -2173,6 +2173,75 @@
   <data name="List_Dense" xml:space="preserve">
     <value>Плотный режим</value>
   </data>
+  <data name="List_SeniorEngineer" xml:space="preserve">
+    <value>Старший инженер</value>
+  </data>
+  <data name="List_Designer" xml:space="preserve">
+    <value>Дизайнер</value>
+  </data>
+  <data name="List_Manager" xml:space="preserve">
+    <value>Менеджер</value>
+  </data>
+  <data name="List_Selected" xml:space="preserve">
+    <value>Выбран</value>
+  </data>
+  <data name="List_AliceClicked" xml:space="preserve">
+    <value>Нажато: Alice</value>
+  </data>
+  <data name="List_BobClicked" xml:space="preserve">
+    <value>Нажато: Bob</value>
+  </data>
+  <data name="List_DisabledItem" xml:space="preserve">
+    <value>Отключенный элемент</value>
+  </data>
+  <data name="List_Inbox" xml:space="preserve">
+    <value>Входящие</value>
+  </data>
+  <data name="List_InboxSecondary" xml:space="preserve">
+    <value>24 новых сообщения</value>
+  </data>
+  <data name="List_Starred" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="List_StarredSecondary" xml:space="preserve">
+    <value>8 элементов</value>
+  </data>
+  <data name="List_Sent" xml:space="preserve">
+    <value>Отправленные</value>
+  </data>
+  <data name="List_SentSecondary" xml:space="preserve">
+    <value>Последнее отправлено сегодня</value>
+  </data>
+  <data name="List_Trash" xml:space="preserve">
+    <value>Корзина</value>
+  </data>
+  <data name="List_Actions" xml:space="preserve">
+    <value>Действие в Trailing и длинный текст</value>
+  </data>
+  <data name="List_RowTitle" xml:space="preserve">
+    <value>Квартальный отчет.docx</value>
+  </data>
+  <data name="List_RowSecondary" xml:space="preserve">
+    <value>Изменен 2 минуты назад</value>
+  </data>
+  <data name="List_RowClicked" xml:space="preserve">
+    <value>Строка активирована</value>
+  </data>
+  <data name="List_RowMenuClicked" xml:space="preserve">
+    <value>Меню строки открыто, строка не активирована</value>
+  </data>
+  <data name="List_RowMenuAria" xml:space="preserve">
+    <value>Действия строки</value>
+  </data>
+  <data name="List_LongPrimary" xml:space="preserve">
+    <value>Длинная основная подпись переносится на вторую строку, а не растягивает строку шире контейнера</value>
+  </data>
+  <data name="List_LongSecondary" xml:space="preserve">
+    <value>Вспомогательная строка переносится так же и удерживает строку внутри списка</value>
+  </data>
+  <data name="List_Rtl" xml:space="preserve">
+    <value>Справа налево</value>
+  </data>
   <data name="Tree_Title" xml:space="preserve">
     <value>Дерево (Tree View)</value>
   </data>

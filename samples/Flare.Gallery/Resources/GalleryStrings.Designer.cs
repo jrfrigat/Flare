@@ -7300,7 +7300,214 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("List_Dense", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Senior Engineer.
+        /// </summary>
+        public static string List_SeniorEngineer {
+            get {
+                return ResourceManager.GetString("List_SeniorEngineer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Designer.
+        /// </summary>
+        public static string List_Designer {
+            get {
+                return ResourceManager.GetString("List_Designer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Manager.
+        /// </summary>
+        public static string List_Manager {
+            get {
+                return ResourceManager.GetString("List_Manager", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Selected.
+        /// </summary>
+        public static string List_Selected {
+            get {
+                return ResourceManager.GetString("List_Selected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Alice clicked.
+        /// </summary>
+        public static string List_AliceClicked {
+            get {
+                return ResourceManager.GetString("List_AliceClicked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Bob clicked.
+        /// </summary>
+        public static string List_BobClicked {
+            get {
+                return ResourceManager.GetString("List_BobClicked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Disabled item.
+        /// </summary>
+        public static string List_DisabledItem {
+            get {
+                return ResourceManager.GetString("List_DisabledItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Inbox.
+        /// </summary>
+        public static string List_Inbox {
+            get {
+                return ResourceManager.GetString("List_Inbox", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 24 new messages.
+        /// </summary>
+        public static string List_InboxSecondary {
+            get {
+                return ResourceManager.GetString("List_InboxSecondary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Starred.
+        /// </summary>
+        public static string List_Starred {
+            get {
+                return ResourceManager.GetString("List_Starred", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 8 items.
+        /// </summary>
+        public static string List_StarredSecondary {
+            get {
+                return ResourceManager.GetString("List_StarredSecondary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Sent.
+        /// </summary>
+        public static string List_Sent {
+            get {
+                return ResourceManager.GetString("List_Sent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Last sent today.
+        /// </summary>
+        public static string List_SentSecondary {
+            get {
+                return ResourceManager.GetString("List_SentSecondary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Trash.
+        /// </summary>
+        public static string List_Trash {
+            get {
+                return ResourceManager.GetString("List_Trash", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Trailing action &amp; long text.
+        /// </summary>
+        public static string List_Actions {
+            get {
+                return ResourceManager.GetString("List_Actions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Quarterly report.docx.
+        /// </summary>
+        public static string List_RowTitle {
+            get {
+                return ResourceManager.GetString("List_RowTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Edited 2 minutes ago.
+        /// </summary>
+        public static string List_RowSecondary {
+            get {
+                return ResourceManager.GetString("List_RowSecondary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Row activated.
+        /// </summary>
+        public static string List_RowClicked {
+            get {
+                return ResourceManager.GetString("List_RowClicked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Row menu opened without activating the row.
+        /// </summary>
+        public static string List_RowMenuClicked {
+            get {
+                return ResourceManager.GetString("List_RowMenuClicked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Row actions.
+        /// </summary>
+        public static string List_RowMenuAria {
+            get {
+                return ResourceManager.GetString("List_RowMenuAria", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на A long primary label that wraps onto a second line instead of pushing the row wider than its container.
+        /// </summary>
+        public static string List_LongPrimary {
+            get {
+                return ResourceManager.GetString("List_LongPrimary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The supporting line wraps the same way and keeps the row inside the list.
+        /// </summary>
+        public static string List_LongSecondary {
+            get {
+                return ResourceManager.GetString("List_LongSecondary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Right-to-left.
+        /// </summary>
+        public static string List_Rtl {
+            get {
+                return ResourceManager.GetString("List_Rtl", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на FlareList with Leading/Trailing slots, selection and a dense mode..
         /// </summary>

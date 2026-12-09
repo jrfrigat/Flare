@@ -2173,6 +2173,75 @@ Read the card, check the tests, and report what is left.</value>
   <data name="List_Dense" xml:space="preserve">
     <value>Dense</value>
   </data>
+  <data name="List_SeniorEngineer" xml:space="preserve">
+    <value>Senior Engineer</value>
+  </data>
+  <data name="List_Designer" xml:space="preserve">
+    <value>Designer</value>
+  </data>
+  <data name="List_Manager" xml:space="preserve">
+    <value>Manager</value>
+  </data>
+  <data name="List_Selected" xml:space="preserve">
+    <value>Selected</value>
+  </data>
+  <data name="List_AliceClicked" xml:space="preserve">
+    <value>Alice clicked</value>
+  </data>
+  <data name="List_BobClicked" xml:space="preserve">
+    <value>Bob clicked</value>
+  </data>
+  <data name="List_DisabledItem" xml:space="preserve">
+    <value>Disabled item</value>
+  </data>
+  <data name="List_Inbox" xml:space="preserve">
+    <value>Inbox</value>
+  </data>
+  <data name="List_InboxSecondary" xml:space="preserve">
+    <value>24 new messages</value>
+  </data>
+  <data name="List_Starred" xml:space="preserve">
+    <value>Starred</value>
+  </data>
+  <data name="List_StarredSecondary" xml:space="preserve">
+    <value>8 items</value>
+  </data>
+  <data name="List_Sent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="List_SentSecondary" xml:space="preserve">
+    <value>Last sent today</value>
+  </data>
+  <data name="List_Trash" xml:space="preserve">
+    <value>Trash</value>
+  </data>
+  <data name="List_Actions" xml:space="preserve">
+    <value>Trailing action &amp; long text</value>
+  </data>
+  <data name="List_RowTitle" xml:space="preserve">
+    <value>Quarterly report.docx</value>
+  </data>
+  <data name="List_RowSecondary" xml:space="preserve">
+    <value>Edited 2 minutes ago</value>
+  </data>
+  <data name="List_RowClicked" xml:space="preserve">
+    <value>Row activated</value>
+  </data>
+  <data name="List_RowMenuClicked" xml:space="preserve">
+    <value>Row menu opened without activating the row</value>
+  </data>
+  <data name="List_RowMenuAria" xml:space="preserve">
+    <value>Row actions</value>
+  </data>
+  <data name="List_LongPrimary" xml:space="preserve">
+    <value>A long primary label that wraps onto a second line instead of pushing the row wider than its container</value>
+  </data>
+  <data name="List_LongSecondary" xml:space="preserve">
+    <value>The supporting line wraps the same way and keeps the row inside the list</value>
+  </data>
+  <data name="List_Rtl" xml:space="preserve">
+    <value>Right-to-left</value>
+  </data>
   <data name="Tree_Title" xml:space="preserve">
     <value>Tree View</value>
   </data>
