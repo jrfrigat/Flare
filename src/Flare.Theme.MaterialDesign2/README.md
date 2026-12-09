@@ -65,6 +65,9 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   selection lands there; the filled/tonal/outlined icon variants are Flare extensions. The M2 48dp
   control has no exact step in Flare's 28/32/36/44/52 grid - the 2026-11-22 grid decision, which
   keeps a button and a field of the same size aligned, wins over the external spec.
+- **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
+  a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
+  the caret, and the button's own inline padding.
 - **The FAB is the M2 one**: a 24dp glyph on a 40dp mini or 56dp regular circular container, the
   extended FAB at 48dp with 20dp side padding and a 12dp icon-label gap, all in the theme's accent
   colour with the spec's 6/8/12dp elevation states. The 80dp `Size="FabSize.Lg"` step is a Flare

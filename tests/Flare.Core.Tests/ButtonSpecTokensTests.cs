@@ -221,4 +221,20 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("0.75rem", flat[Css.Tokens.SplitButton.MainRadius.XlTopRight]);
         Assert.Equal($"var({Css.Tokens.Button.PaddingInline.Md})", flat[Css.Tokens.SplitButton.MainPadding.End.Md]);
     }
+
+    [Fact]
+    public void Md2_SplitButtonKeepsFourPixelJoints()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        // The seam stays on the M2 4px corner at every size; the outer ends follow the button radius.
+        Assert.Equal("0.125rem", flat[Css.Tokens.SplitButton.Gap]);
+        Assert.Equal("auto", flat[Css.Tokens.SplitButton.TriggerWidth.Md]);
+        Assert.Equal("0.25rem", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
+        Assert.Equal("0.25rem", flat[Css.Tokens.SplitButton.MainRadius.LgTopRight]);
+        Assert.Equal("0.25rem", flat[Css.Tokens.SplitButton.MainRadius.XlTopRight]);
+        Assert.Equal("0.25rem", flat[Css.Tokens.SplitButton.TriggerRadius.LgTopLeft]);
+        Assert.Equal("0.25rem", flat[Css.Tokens.SplitButton.TriggerRadius.XlTopLeft]);
+        Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
+    }
 }
