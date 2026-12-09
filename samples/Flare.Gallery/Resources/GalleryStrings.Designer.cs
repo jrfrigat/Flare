@@ -833,7 +833,34 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Autocomplete_Fuzzy", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Live policy and open state.
+        /// </summary>
+        public static string Autocomplete_Dynamic {
+            get {
+                return ResourceManager.GetString("Autocomplete_Dynamic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to City (live fuzzy ranking).
+        /// </summary>
+        public static string Autocomplete_DynamicLabel {
+            get {
+                return ResourceManager.GetString("Autocomplete_DynamicLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open.
+        /// </summary>
+        public static string Autocomplete_DynamicOpen {
+            get {
+                return ResourceManager.GetString("Autocomplete_DynamicOpen", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Grouped items.
         /// </summary>

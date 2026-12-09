@@ -1,0 +1,26 @@
+@* Fuzzy can be toggled after the first render; the engine reconciles the policy without
+   losing the query. Open is a controlled parameter here, so the status line follows every
+   real open/close transition. *@
+<FlareStack Gap="FlareSpacing.Medium" MaxWidth="26rem">
+    <FlareCombobox TValue="string" @bind-Value="_city" @bind-Open="_open"
+                   Label="@GalleryStrings.Autocomplete_DynamicLabel"
+                   Items="_cities" MinChars="1" Fuzzy="@_fuzzy" />
+
+    <FlareSwitch @bind-Value="_fuzzy" Label="@GalleryStrings.Autocomplete_Fuzzy" />
+
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
+        @GalleryStrings.Autocomplete_DynamicOpen: @_open
+    </FlareText>
+</FlareStack>
+
+@code {
+    private string? _city;
+    private bool _fuzzy;
+    private bool _open;
+
+    private static readonly string[] _cities =
+    [
+        "London", "Los Angeles", "San Francisco", "San Diego", "Santiago de Chile",
+        "Paris", "Berlin", "Madrid", "Lisbon", "Tokyo", "Toronto", "Sydney", "Singapore",
+    ];
+}

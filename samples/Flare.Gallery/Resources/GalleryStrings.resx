@@ -2452,6 +2452,15 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Autocomplete_Fuzzy" xml:space="preserve">
     <value>Fuzzy search ranking</value>
   </data>
+  <data name="Autocomplete_Dynamic" xml:space="preserve">
+    <value>Live policy and open state</value>
+  </data>
+  <data name="Autocomplete_DynamicLabel" xml:space="preserve">
+    <value>City (live fuzzy ranking)</value>
+  </data>
+  <data name="Autocomplete_DynamicOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
   <data name="SignaturePad_Title" xml:space="preserve">
     <value>Signature Pad</value>
   </data>
