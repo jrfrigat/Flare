@@ -4109,6 +4109,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"Tooltip", @"string?", null, @"Hint shown on hover (native title) - an icon alone rarely says what the button does to a sighted reader. For a styled bubble, wrap the button in a FlareTooltip instead.", null, false, false, false, @"FlareIconButton"),
                 new ApiParameterInfo(@"Type", @"ButtonType", @"ButtonType.Button", @"HTML type attribute of the button element (Button, Submit, or Reset).", null, false, false, false, @"FlareIconButton"),
                 new ApiParameterInfo(@"Variant", @"ButtonVariant", @"ButtonVariant.Text", @"Visual style variant. Defaults to Text (a standard, chrome-less icon button).", null, false, false, false, @"FlareIconButton"),
+                new ApiParameterInfo(@"Width", @"IconButtonWidth", @"IconButtonWidth.Default", @"Content-box width of the icon-only button: the theme's square by default, or a narrower or wider box around the same glyph where the theme defines those spaces (Material 3 Expressive).", null, false, false, false, @"FlareIconButton"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -9317,7 +9318,7 @@ public static class ComponentApiRegistry
                 new ApiEnumMember(@"Default", @"0", @"The theme's own button shape, with no override. The default - keeps each theme's native button identity."),
                 new ApiEnumMember(@"Rounded", @"1", @"Rounded rectangle using the theme shape scale."),
                 new ApiEnumMember(@"Circular", @"2", @"Fully rounded (pill) corners - a circle for an icon-only button."),
-                new ApiEnumMember(@"Square", @"3", @"Sharp, non-rounded corners (zero radius)."),
+                new ApiEnumMember(@"Square", @"3", @"The theme's square shape. Sharp corners by default; a design language whose square is a rounded square (Material 3 Expressive) ramps the rounding per size."),
             },
             new string[]
             {
@@ -10680,6 +10681,23 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareGauge",
+            });
+
+        e[@"IconButtonWidth"] = new ApiEnumInfo(
+            @"IconButtonWidth",
+            @"Flare.Components.IconButtonWidth",
+            @"Flare.Components",
+            @"Content-box width of an icon-only button, orthogonal to its size. The default is the square the theme draws; narrow and wide trade it for a tighter or roomier box around the same glyph, using the theme's per-side spaces. A theme that names no spaces renders all three the same.",
+            null,
+            new ApiEnumMember[]
+            {
+                new ApiEnumMember(@"Default", @"0", @"The theme's square icon-only button - the size grid's height on both axes."),
+                new ApiEnumMember(@"Narrow", @"1", @"A narrower-than-square content box, for dense toolbars and inline actions."),
+                new ApiEnumMember(@"Wide", @"2", @"A wider-than-square content box, for a primary inline action that needs presence."),
+            },
+            new string[]
+            {
+                @"FlareIconButton",
             });
 
         e[@"IdeDiagnosticSeverity"] = new ApiEnumInfo(

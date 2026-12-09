@@ -18,6 +18,7 @@ public enum ButtonShape
     /// <summary>Fully rounded (pill) corners - a circle for an icon-only button.</summary>
     Circular,
 
-    /// <summary>Sharp, non-rounded corners (zero radius).</summary>
+    /// <summary>The theme's square shape. Sharp corners by default; a design language whose square is a
+    /// rounded square (Material 3 Expressive) ramps the rounding per size.</summary>
     Square,
 }

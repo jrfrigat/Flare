@@ -86,6 +86,28 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
             IconOnlyIconSizeMd = "1.5rem",  // 24dp
             IconOnlyIconSizeLg = "2rem",    // 32dp
             IconOnlyIconSizeXl = "2.5rem",  // 40dp
+            // md.comp.icon-button.<size>.narrow/default/wide.leading-space, read through the measurement
+            // scale (Space50 = 4, Space75 = 6, Space125 = 10, Space150 = 12, Space200 = 16, Space300 = 24,
+            // Space400 = 32, Space600 = 48): 4/4/12/16/32 narrow and 10/14/24/48/72 wide. The default
+            // (centred) space is what the square's own geometry already gives.
+            IconOnlyNarrowSpaceXs = "0.25rem",  // 4dp
+            IconOnlyNarrowSpaceSm = "0.25rem",  // 4dp
+            IconOnlyNarrowSpaceMd = "0.75rem",  // 12dp
+            IconOnlyNarrowSpaceLg = "1rem",     // 16dp
+            IconOnlyNarrowSpaceXl = "2rem",     // 32dp
+            IconOnlyWideSpaceXs = "0.625rem",   // 10dp
+            IconOnlyWideSpaceSm = "0.875rem",   // 14dp
+            IconOnlyWideSpaceMd = "1.5rem",     // 24dp
+            IconOnlyWideSpaceLg = "3rem",       // 48dp
+            IconOnlyWideSpaceXl = "4.5rem",     // 72dp
+            // The explicit square is a ROUNDED square in Expressive: its square container shape ramps
+            // 12/12/16/28/28dp, the same values a selected round button tightens to - the two halves of
+            // the "round <-> square" selection swap.
+            SquareRadiusXs = "0.75rem",  // 12dp
+            SquareRadiusSm = "0.75rem",  // 12dp
+            SquareRadiusMd = "1rem",     // 16dp
+            SquareRadiusLg = "1.75rem",  // 28dp
+            SquareRadiusXl = "1.75rem",  // 28dp
             // The size tables state one leading and one trailing space with no with-icon variant, so the
             // icon side is not tucked.
             IconInset = "0",

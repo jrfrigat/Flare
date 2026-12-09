@@ -222,6 +222,43 @@ public sealed record ButtonTokens
     [CssVar(Button.IconOnlySize.Lg)] public required string IconOnlySizeLg { get; init; }
     /// <summary>Side of an icon-only button at the xl size.</summary>
     [CssVar(Button.IconOnlySize.Xl)] public required string IconOnlySizeXl { get; init; }
+
+    // Narrow and wide trade the square content box for a tighter or roomier one, as the Expressive
+    // icon-button size table does with its narrow/default/wide leading space. The space is measured on
+    // EACH side of the glyph, so the width is glyph + 2 * space. Defaulting to the square's own centred
+    // space means the two widths change nothing until a theme names a value.
+    /// <summary>Space on each side of the glyph in the narrow icon-only width at the xs size.</summary>
+    [CssVar(Button.IconOnlyNarrowSpace.Xs)] public string IconOnlyNarrowSpaceXs { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Xs)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Xs)}) / 2)";
+    /// <summary>Space on each side of the glyph in the narrow icon-only width at the sm size.</summary>
+    [CssVar(Button.IconOnlyNarrowSpace.Sm)] public string IconOnlyNarrowSpaceSm { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Sm)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Sm)}) / 2)";
+    /// <summary>Space on each side of the glyph in the narrow icon-only width at the md size.</summary>
+    [CssVar(Button.IconOnlyNarrowSpace.Md)] public string IconOnlyNarrowSpaceMd { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Md)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Md)}) / 2)";
+    /// <summary>Space on each side of the glyph in the narrow icon-only width at the lg size.</summary>
+    [CssVar(Button.IconOnlyNarrowSpace.Lg)] public string IconOnlyNarrowSpaceLg { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Lg)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Lg)}) / 2)";
+    /// <summary>Space on each side of the glyph in the narrow icon-only width at the xl size.</summary>
+    [CssVar(Button.IconOnlyNarrowSpace.Xl)] public string IconOnlyNarrowSpaceXl { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Xl)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Xl)}) / 2)";
+    /// <summary>Space on each side of the glyph in the wide icon-only width at the xs size.</summary>
+    [CssVar(Button.IconOnlyWideSpace.Xs)] public string IconOnlyWideSpaceXs { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Xs)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Xs)}) / 2)";
+    /// <summary>Space on each side of the glyph in the wide icon-only width at the sm size.</summary>
+    [CssVar(Button.IconOnlyWideSpace.Sm)] public string IconOnlyWideSpaceSm { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Sm)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Sm)}) / 2)";
+    /// <summary>Space on each side of the glyph in the wide icon-only width at the md size.</summary>
+    [CssVar(Button.IconOnlyWideSpace.Md)] public string IconOnlyWideSpaceMd { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Md)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Md)}) / 2)";
+    /// <summary>Space on each side of the glyph in the wide icon-only width at the lg size.</summary>
+    [CssVar(Button.IconOnlyWideSpace.Lg)] public string IconOnlyWideSpaceLg { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Lg)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Lg)}) / 2)";
+    /// <summary>Space on each side of the glyph in the wide icon-only width at the xl size.</summary>
+    [CssVar(Button.IconOnlyWideSpace.Xl)] public string IconOnlyWideSpaceXl { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Xl)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Xl)}) / 2)";
+
+    /// <summary>Corner radius of the explicit square shape at the xs size. The default keeps sharp
+    /// corners; a language whose square is a rounded square ramps it.</summary>
+    [CssVar(Button.SquareRadius.Xs)] public string SquareRadiusXs { get; init; } = Var(Css.Tokens.Shape.None);
+    /// <summary>Corner radius of the explicit square shape at the sm size.</summary>
+    [CssVar(Button.SquareRadius.Sm)] public string SquareRadiusSm { get; init; } = Var(Css.Tokens.Shape.None);
+    /// <summary>Corner radius of the explicit square shape at the md size.</summary>
+    [CssVar(Button.SquareRadius.Md)] public string SquareRadiusMd { get; init; } = Var(Css.Tokens.Shape.None);
+    /// <summary>Corner radius of the explicit square shape at the lg size.</summary>
+    [CssVar(Button.SquareRadius.Lg)] public string SquareRadiusLg { get; init; } = Var(Css.Tokens.Shape.None);
+    /// <summary>Corner radius of the explicit square shape at the xl size.</summary>
+    [CssVar(Button.SquareRadius.Xl)] public string SquareRadiusXl { get; init; } = Var(Css.Tokens.Shape.None);
     /// <summary>Corner radius of an icon-only button at the xs size, in place of the labelled
     /// <see cref="RadiusXs"/>. Point it at the labelled radius to round both the same way. An explicit
     /// button shape or the selected state still decides the radius when one applies.</summary>

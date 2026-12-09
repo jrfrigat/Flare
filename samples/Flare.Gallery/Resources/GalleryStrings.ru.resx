@@ -4459,6 +4459,8 @@
   <data name="Buttons_CustomColor" xml:space="preserve"><value>Произвольный цвет (любой CSS-цвет)</value></data>
   <data name="IconButton_AriaXSmall" xml:space="preserve"><value>Очень маленькая</value></data>
   <data name="IconButton_AriaXLarge" xml:space="preserve"><value>Очень большая</value></data>
+  <data name="IconButton_WidthNarrow" xml:space="preserve"><value>Узкая иконочная кнопка</value></data>
+  <data name="IconButton_WidthWide" xml:space="preserve"><value>Широкая иконочная кнопка</value></data>
   <data name="Api_Parameters" xml:space="preserve"><value>Параметры</value></data>
   <data name="Api_Events" xml:space="preserve"><value>События</value></data>
   <data name="Api_Methods" xml:space="preserve"><value>Методы</value></data>

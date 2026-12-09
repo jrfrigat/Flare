@@ -17,6 +17,28 @@ public class FlareButtonFamilyAuditTests : FlareTestContext
         Assert.Contains(Css.Classes.Button.EdgeStart, cut.Find("button").ClassName);
     }
 
+    [Theory]
+    [InlineData(IconButtonWidth.Narrow, Css.Classes.Button.IconOnlyNarrow)]
+    [InlineData(IconButtonWidth.Wide, Css.Classes.Button.IconOnlyWide)]
+    public void IconButton_Width_AddsTheWidthClass(IconButtonWidth width, string expected)
+    {
+        var cut = Render<FlareIconButton>(p => p
+            .Add(x => x.Icon, FlareIcons.Add).Add(x => x.Width, width).Add(x => x.AriaLabel, "add"));
+
+        Assert.Contains(expected, cut.Find("button").ClassName);
+    }
+
+    [Fact]
+    public void IconButton_DefaultWidth_AddsNoWidthClass()
+    {
+        var cut = Render<FlareIconButton>(p => p
+            .Add(x => x.Icon, FlareIcons.Add).Add(x => x.AriaLabel, "add"));
+
+        var cls = cut.Find("button").ClassName ?? string.Empty;
+        Assert.DoesNotContain(Css.Classes.Button.IconOnlyNarrow, cls);
+        Assert.DoesNotContain(Css.Classes.Button.IconOnlyWide, cls);
+    }
+
     [Fact]
     public void IconButton_BlankTargetLink_DefaultsRelNoopener()
     {

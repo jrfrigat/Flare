@@ -7,3 +7,10 @@
     <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Delete" Size="FlareSize.Lg" Variant="ButtonVariant.Tonal" AriaLabel="@GalleryStrings.ButtonExtras_AriaLarge" />
     <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Delete" Size="FlareSize.Xl" Variant="ButtonVariant.Tonal" AriaLabel="@GalleryStrings.IconButton_AriaXLarge" />
 </FlareStack>
+
+@* Material 3 Expressive narrow/wide icon buttons: the same size height, a tighter or roomier content
+   box around the glyph. Other themes render both as their own square until they name the spaces. *@
+<FlareStack Row Wrap Align="FlareAlignItems.Center" Gap="FlareSpacing.Medium" MarginBlockStart="FlareSpacing.Medium">
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Delete" Width="IconButtonWidth.Narrow" Variant="ButtonVariant.Tonal" AriaLabel="@GalleryStrings.IconButton_WidthNarrow" />
+    <FlareIconButton Icon="@MaterialDesign3Icons.Regular.Delete" Width="IconButtonWidth.Wide" Variant="ButtonVariant.Tonal" AriaLabel="@GalleryStrings.IconButton_WidthWide" />
+</FlareStack>

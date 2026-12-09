@@ -381,7 +381,14 @@
    in its animated form. */
 .flare-btn--circular { border-radius: calc(var(--_flare-btn-height, var(--flare-btn-height-md)) / 2); }
 
-.flare-btn--square { border-radius: var(--flare-shape-none); }
+/* The explicit square keeps its theme-owned corner shape: sharp by default, a rounded square in a
+   language that ramps it (Expressive: 12/12/16/28/28dp per size). The per-size rules repeat the base
+   selector at equal specificity, so they win on source order. */
+.flare-btn--square { border-radius: var(--flare-btn-square-radius-md); }
+.flare-btn--square:where(.flare-btn--xs) { border-radius: var(--flare-btn-square-radius-xs); }
+.flare-btn--square:where(.flare-btn--sm) { border-radius: var(--flare-btn-square-radius-sm); }
+.flare-btn--square:where(.flare-btn--lg) { border-radius: var(--flare-btn-square-radius-lg); }
+.flare-btn--square:where(.flare-btn--xl) { border-radius: var(--flare-btn-square-radius-xl); }
 
 /* ==========================================================================
    SELECTED - the on state of a toggle. Material puts these tokens in the BUTTON table, not in a
@@ -535,6 +542,41 @@
 .flare-btn--icon-only.flare-btn--md { --_flare-icon-size: var(--flare-btn-icon-only-icon-size-md); }
 .flare-btn--icon-only.flare-btn--lg { --_flare-icon-size: var(--flare-btn-icon-only-icon-size-lg); }
 .flare-btn--icon-only.flare-btn--xl { --_flare-icon-size: var(--flare-btn-icon-only-icon-size-xl); }
+
+/* Narrow and wide icon-only buttons trade the square for a content box sized from the glyph plus the
+   theme's per-side space - the Expressive icon-button narrow/wide leading space. Both widths default to
+   the square's own space, so a theme that names no values renders exactly as before. Placed after the
+   square width above, so the variant wins on source order at equal specificity. */
+.flare-btn--icon-only--narrow {
+    width: calc(var(--flare-btn-icon-only-icon-size-md) + 2 * var(--flare-btn-icon-only-narrow-space-md));
+}
+.flare-btn--icon-only--narrow:where(.flare-btn--xs) {
+    width: calc(var(--flare-btn-icon-only-icon-size-xs) + 2 * var(--flare-btn-icon-only-narrow-space-xs));
+}
+.flare-btn--icon-only--narrow:where(.flare-btn--sm) {
+    width: calc(var(--flare-btn-icon-only-icon-size-sm) + 2 * var(--flare-btn-icon-only-narrow-space-sm));
+}
+.flare-btn--icon-only--narrow:where(.flare-btn--lg) {
+    width: calc(var(--flare-btn-icon-only-icon-size-lg) + 2 * var(--flare-btn-icon-only-narrow-space-lg));
+}
+.flare-btn--icon-only--narrow:where(.flare-btn--xl) {
+    width: calc(var(--flare-btn-icon-only-icon-size-xl) + 2 * var(--flare-btn-icon-only-narrow-space-xl));
+}
+.flare-btn--icon-only--wide {
+    width: calc(var(--flare-btn-icon-only-icon-size-md) + 2 * var(--flare-btn-icon-only-wide-space-md));
+}
+.flare-btn--icon-only--wide:where(.flare-btn--xs) {
+    width: calc(var(--flare-btn-icon-only-icon-size-xs) + 2 * var(--flare-btn-icon-only-wide-space-xs));
+}
+.flare-btn--icon-only--wide:where(.flare-btn--sm) {
+    width: calc(var(--flare-btn-icon-only-icon-size-sm) + 2 * var(--flare-btn-icon-only-wide-space-sm));
+}
+.flare-btn--icon-only--wide:where(.flare-btn--lg) {
+    width: calc(var(--flare-btn-icon-only-icon-size-lg) + 2 * var(--flare-btn-icon-only-wide-space-lg));
+}
+.flare-btn--icon-only--wide:where(.flare-btn--xl) {
+    width: calc(var(--flare-btn-icon-only-icon-size-xl) + 2 * var(--flare-btn-icon-only-wide-space-xl));
+}
 
 /* An icon-only button has no label for the leading/trailing optical tuck to balance against, so the
    lone glyph would sit ~2px off-center. Neutralize the tuck when there is no label. */

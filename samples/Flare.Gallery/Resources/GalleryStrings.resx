@@ -4459,6 +4459,8 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Buttons_CustomColor" xml:space="preserve"><value>Custom color (any CSS color)</value></data>
   <data name="IconButton_AriaXSmall" xml:space="preserve"><value>Extra small</value></data>
   <data name="IconButton_AriaXLarge" xml:space="preserve"><value>Extra large</value></data>
+  <data name="IconButton_WidthNarrow" xml:space="preserve"><value>Narrow icon button</value></data>
+  <data name="IconButton_WidthWide" xml:space="preserve"><value>Wide icon button</value></data>
   <data name="Api_Parameters" xml:space="preserve"><value>Parameters</value></data>
   <data name="Api_Events" xml:space="preserve"><value>Events</value></data>
   <data name="Api_Methods" xml:space="preserve"><value>Methods</value></data>

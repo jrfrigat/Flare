@@ -1,0 +1,12 @@
+@page "/button-spec"
+@using Flare.Icons
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareStack Row Wrap Gap="FlareSpacing.Small">
+        <FlareButton id="btn-square-xs" Shape="ButtonShape.Square" Size="FlareSize.Xs">XS</FlareButton>
+        <FlareButton id="btn-square-md" Shape="ButtonShape.Square" Size="FlareSize.Md">MD</FlareButton>
+        <FlareIconButton id="icon-default-md" Icon="@FlareIcons.Add" AriaLabel="Add" />
+        <FlareIconButton id="icon-narrow-md" Icon="@FlareIcons.Add" Width="IconButtonWidth.Narrow" AriaLabel="Add narrow" />
+        <FlareIconButton id="icon-wide-md" Icon="@FlareIcons.Add" Width="IconButtonWidth.Wide" AriaLabel="Add wide" />
+    </FlareStack>
+</FlareThemeProvider>

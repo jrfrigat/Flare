@@ -43,6 +43,10 @@ public static class Button
     public const string Loading = "flare-btn--loading";
     /// <summary>The <c>flare-btn--icon-only</c> CSS class.</summary>
     public const string IconOnly = "flare-btn--icon-only";
+    /// <summary>The <c>flare-btn--icon-only--narrow</c> CSS class: an icon-only button narrower than square.</summary>
+    public const string IconOnlyNarrow = "flare-btn--icon-only--narrow";
+    /// <summary>The <c>flare-btn--icon-only--wide</c> CSS class: an icon-only button wider than square.</summary>
+    public const string IconOnlyWide = "flare-btn--icon-only--wide";
     /// <summary>The <c>flare-btn--labelled</c> CSS class: a standalone button with text, which takes the themed minimum width.</summary>
     public const string Labelled = "flare-btn--labelled";
     /// <summary>The <c>flare-btn__label</c> CSS class.</summary>

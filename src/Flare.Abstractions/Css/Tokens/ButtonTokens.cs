@@ -168,6 +168,55 @@ public static class Button
         public const string Xl = "--flare-btn-icon-only-size-xl";
     }
 
+    /// <summary>Space on each side of the glyph in the NARROW icon-only width, per size. The default
+    /// square centres the glyph; a narrow button trades width for a tighter content box, as the
+    /// Expressive icon-button size table does with its narrow leading space.</summary>
+    public static class IconOnlyNarrowSpace
+    {
+        /// <summary>CSS custom-property name for the xs token.</summary>
+        public const string Xs = "--flare-btn-icon-only-narrow-space-xs";
+        /// <summary>CSS custom-property name for the sm token.</summary>
+        public const string Sm = "--flare-btn-icon-only-narrow-space-sm";
+        /// <summary>CSS custom-property name for the md token.</summary>
+        public const string Md = "--flare-btn-icon-only-narrow-space-md";
+        /// <summary>CSS custom-property name for the lg token.</summary>
+        public const string Lg = "--flare-btn-icon-only-narrow-space-lg";
+        /// <summary>CSS custom-property name for the xl token.</summary>
+        public const string Xl = "--flare-btn-icon-only-narrow-space-xl";
+    }
+
+    /// <summary>Space on each side of the glyph in the WIDE icon-only width, per size.</summary>
+    public static class IconOnlyWideSpace
+    {
+        /// <summary>CSS custom-property name for the xs token.</summary>
+        public const string Xs = "--flare-btn-icon-only-wide-space-xs";
+        /// <summary>CSS custom-property name for the sm token.</summary>
+        public const string Sm = "--flare-btn-icon-only-wide-space-sm";
+        /// <summary>CSS custom-property name for the md token.</summary>
+        public const string Md = "--flare-btn-icon-only-wide-space-md";
+        /// <summary>CSS custom-property name for the lg token.</summary>
+        public const string Lg = "--flare-btn-icon-only-wide-space-lg";
+        /// <summary>CSS custom-property name for the xl token.</summary>
+        public const string Xl = "--flare-btn-icon-only-wide-space-xl";
+    }
+
+    /// <summary>Corner radius of the explicit square shape, per size. A language whose square is a
+    /// rounded square - Expressive - ramps this; the default points at the sharp shape none token, so
+    /// every other theme keeps the square corners it had.</summary>
+    public static class SquareRadius
+    {
+        /// <summary>CSS custom-property name for the xs token.</summary>
+        public const string Xs = "--flare-btn-square-radius-xs";
+        /// <summary>CSS custom-property name for the sm token.</summary>
+        public const string Sm = "--flare-btn-square-radius-sm";
+        /// <summary>CSS custom-property name for the md token.</summary>
+        public const string Md = "--flare-btn-square-radius-md";
+        /// <summary>CSS custom-property name for the lg token.</summary>
+        public const string Lg = "--flare-btn-square-radius-lg";
+        /// <summary>CSS custom-property name for the xl token.</summary>
+        public const string Xl = "--flare-btn-square-radius-xl";
+    }
+
     /// <summary>Corner radius of an icon-only button, per size. Separate from the labelled radii because a
     /// design language may round a lone icon differently from a button with a label of the same size.</summary>
     public static class IconOnlyRadius

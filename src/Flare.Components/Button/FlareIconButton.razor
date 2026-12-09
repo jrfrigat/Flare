@@ -54,6 +54,9 @@
     /// <summary>Optical edge alignment - a negative inline margin pulling the button toward the container
     /// edge so its icon lines up in app bars/toolbars/list slots.</summary>
     [Parameter] public ButtonEdge Edge { get; set; } = ButtonEdge.None;
+    /// <summary>Content-box width of the icon-only button: the theme's square by default, or a narrower
+    /// or wider box around the same glyph where the theme defines those spaces (Material 3 Expressive).</summary>
+    [Parameter] public IconButtonWidth Width { get; set; } = IconButtonWidth.Default;
     /// <summary>Corner shape of the button. Default keeps the theme's native (typically circular for icon buttons).</summary>
     [Parameter] public ButtonShape Shape { get; set; } = ButtonShape.Default;
     /// <summary>Disables the button when true.</summary>
@@ -92,13 +95,20 @@
         _ => string.Empty,
     };
 
+    private string _widthClass => Width switch
+    {
+        IconButtonWidth.Narrow => Css.Classes.Button.IconOnlyNarrow,
+        IconButtonWidth.Wide => Css.Classes.Button.IconOnlyWide,
+        _ => string.Empty,
+    };
+
     private string _composedClass
     {
         get
         {
-            var edge = _edgeClass;
-            if (edge.Length == 0) return Class ?? string.Empty;
-            return string.IsNullOrEmpty(Class) ? edge : string.Concat(edge, " ", Class);
+            var extra = string.Join(' ', new[] { _edgeClass, _widthClass }.Where(c => c.Length > 0));
+            if (extra.Length == 0) return Class ?? string.Empty;
+            return string.IsNullOrEmpty(Class) ? extra : string.Concat(extra, " ", Class);
         }
     }
 

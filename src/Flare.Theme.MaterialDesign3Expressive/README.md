@@ -75,6 +75,9 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   deviation (2026-11-22) so a button and a field at the same `Size` never jump.
 - **Shape reacts to interaction**: a pressed button squares off, and a selected toggle swaps to the
   opposite shape, both on a spring rather than a linear ease.
+- **The explicit `Shape="Square"` is a rounded square** (12/12/16/28/28dp by size), the spec's square
+  container shape; sharp squares belong to the other themes. Icon-only buttons also expose the spec's
+  narrow and wide content boxes through `FlareIconButton.Width`.
 - **The button group trades width on press** - the pressed segment grows and its neighbours give up
   exactly as much, so the group's own width never changes.
 - **Wavy progress indicators** and the spring motion primitives (`MotionTokens.EasingSpring*`).

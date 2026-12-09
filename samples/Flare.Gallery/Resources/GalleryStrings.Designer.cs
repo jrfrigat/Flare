@@ -5932,7 +5932,25 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("IconButton_AriaXLarge", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Narrow icon button.
+        /// </summary>
+        public static string IconButton_WidthNarrow {
+            get {
+                return ResourceManager.GetString("IconButton_WidthNarrow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Wide icon button.
+        /// </summary>
+        public static string IconButton_WidthWide {
+            get {
+                return ResourceManager.GetString("IconButton_WidthWide", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Extra small.
         /// </summary>

@@ -26,6 +26,7 @@
 | `Tooltip` | `string?` | `` | Parameter |  | Hint shown on hover (native title) - an icon alone rarely says what the button does to a sighted reader. For a styled bubble, wrap the button in a FlareTooltip instead. |
 | `Type` | `ButtonType` | `ButtonType.Button` | Parameter |  | HTML type attribute of the button element (Button, Submit, or Reset). |
 | `Variant` | `ButtonVariant` | `ButtonVariant.Text` | Parameter |  | Visual style variant. Defaults to Text (a standard, chrome-less icon button). |
+| `Width` | `IconButtonWidth` | `IconButtonWidth.Default` | Parameter |  | Content-box width of the icon-only button: the theme's square by default, or a narrower or wider box around the same glyph where the theme defines those spaces (Material 3 Expressive). |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |

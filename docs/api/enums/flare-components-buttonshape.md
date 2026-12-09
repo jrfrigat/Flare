@@ -13,7 +13,7 @@ Corner shape of a button, orthogonal to its variant. Every value resolves to per
 | `Default` | `0` | The theme's own button shape, with no override. The default - keeps each theme's native button identity. |
 | `Rounded` | `1` | Rounded rectangle using the theme shape scale. |
 | `Circular` | `2` | Fully rounded (pill) corners - a circle for an icon-only button. |
-| `Square` | `3` | Sharp, non-rounded corners (zero radius). |
+| `Square` | `3` | The theme's square shape. Sharp corners by default; a design language whose square is a rounded square (Material 3 Expressive) ramps the rounding per size. |
 
 ## Used by components
 
