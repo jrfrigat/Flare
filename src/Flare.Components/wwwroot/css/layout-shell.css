@@ -60,8 +60,15 @@
     display: flex;
     align-items: center;
     gap: var(--flare-spacing-6);
-    padding: 0 var(--flare-spacing-8);
-    height: var(--flare-layout-appbar-height);
+    /* The bar reaches under the notch/status bar: the safe-area insets grow the bar and become its
+       own padding, so the content row keeps the theme's token height and horizontal rhythm. The
+       physical left/right insets are used because a landscape notch is physical, not logical. */
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: max(var(--flare-spacing-8), env(safe-area-inset-right, 0px));
+    padding-bottom: 0;
+    padding-left: max(var(--flare-spacing-8), env(safe-area-inset-left, 0px));
+    height: calc(var(--flare-layout-appbar-height) + env(safe-area-inset-top, 0px));
     background: var(--flare-layout-appbar-bg);
     border-bottom: var(--flare-layout-appbar-border);
     box-shadow: var(--flare-layout-appbar-shadow);
@@ -278,7 +285,7 @@
 .flare-layout-drawer--floating,
 .flare-layout-drawer--temporary {
     position: fixed;
-    top: var(--flare-layout-appbar-height);
+    top: calc(var(--flare-layout-appbar-height) + env(safe-area-inset-top, 0px));
     bottom: 0;
     inset-inline-start: 0;
     width: var(--fld-w, var(--flare-layout-drawer-width));
@@ -312,6 +319,8 @@
 .flare-layout-drawer--floating .flare-layout-drawer__inner,
 .flare-layout-drawer--temporary .flare-layout-drawer__inner {
     width: 100%;
+    /* Clear the home indicator while the surface still reaches the screen edge. */
+    padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* --- Rail hover-expand: a collapsed rail expands to full width as a floating overlay while the
@@ -425,7 +434,7 @@
 .flare-layout--scrim-open .flare-layout__scrim {
     display: block;
     position: fixed;
-    inset: var(--flare-layout-appbar-height) 0 0 0;
+    inset: calc(var(--flare-layout-appbar-height) + env(safe-area-inset-top, 0px)) 0 0 0;
     z-index: var(--flare-z-drawer);
     background: var(--flare-color-scrim);
     opacity: 0.45;
