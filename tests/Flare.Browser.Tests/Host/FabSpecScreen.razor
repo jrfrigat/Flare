@@ -1,0 +1,22 @@
+@page "/fab-spec"
+@using Flare.Icons
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareStack Row Wrap Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+        <FlareFloatingActionButton id="fab-square-sm" Position="FabPosition.Static" Size="FabSize.Sm" AriaLabel="Small">
+            <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
+        </FlareFloatingActionButton>
+        <FlareFloatingActionButton id="fab-square-md" Position="FabPosition.Static" Size="FabSize.Md" AriaLabel="Medium">
+            <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
+        </FlareFloatingActionButton>
+        <FlareFloatingActionButton id="fab-square-lg" Position="FabPosition.Static" Size="FabSize.Lg" AriaLabel="Large">
+            <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
+        </FlareFloatingActionButton>
+        <FlareFloatingActionButton id="fab-ext-md" Position="FabPosition.Static" Size="FabSize.Md" Label="Edit" AriaLabel="Edit">
+            <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
+        </FlareFloatingActionButton>
+        <FlareFloatingActionButton id="fab-ext-lg" Position="FabPosition.Static" Size="FabSize.Lg" Label="Edit" AriaLabel="Edit large">
+            <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
+        </FlareFloatingActionButton>
+    </FlareStack>
+</FlareThemeProvider>

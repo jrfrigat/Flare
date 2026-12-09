@@ -137,6 +137,41 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
             FilledUnselectedBg = "var(--flare-color-surface-container)",
             FilledUnselectedColor = "var(--flare-color-on-surface-variant)",
         },
+        // The Expressive FAB ramp is the baseline one at the small and large steps - 40/56/96dp with
+        // 24/24/36dp glyphs - and the extended FAB ramps with it. The baseline extended FAB's 8dp
+        // icon-label gap applies from the small step; the large extended FAB draws a 36dp glyph in a
+        // 96dp container, so 30dp above and below, 28dp side insets and a 16dp gap. Its label takes
+        // headline-small where the small and medium steps take title-medium.
+        //
+        // Expressive adds a fourth container, the 80dp medium FAB. FabSize is a three-step ramp
+        // (small/baseline/large) that predates it; exposing the step would either rename the ramp or
+        // silently move existing Lg call sites, and Material Web's own FAB offers the same three
+        // sizes. The step is therefore not exposed and this deviation is recorded in the README.
+        Fab = MaterialDesign3Tokens.Design.Fab with
+        {
+            Gap = "0.5rem",                      // 8dp, extended small/baseline
+            GapLg = "1rem",                      // 16dp, extended large
+            ExtendedPaddingBlockLg = "1.875rem", // 30dp, extended large
+            ExtendedPaddingInlineLg = "1.75rem", // 28dp, extended large
+
+            LabelFontSm = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontFamily,
+            LabelWeightSm = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontWeight,
+            LabelSizeSm = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontSize,
+            LabelHeightSm = MaterialDesign3Tokens.Design.Typography.TitleMedium.LineHeight,
+            LabelSpacingSm = MaterialDesign3Tokens.Design.Typography.TitleMedium.LetterSpacing,
+
+            LabelFontMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontFamily,
+            LabelWeightMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontWeight,
+            LabelSizeMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontSize,
+            LabelHeightMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.LineHeight,
+            LabelSpacingMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.LetterSpacing,
+
+            LabelFontLg = MaterialDesign3Tokens.Design.Typography.HeadlineSmall.FontFamily,
+            LabelWeightLg = MaterialDesign3Tokens.Design.Typography.HeadlineSmall.FontWeight,
+            LabelSizeLg = MaterialDesign3Tokens.Design.Typography.HeadlineSmall.FontSize,
+            LabelHeightLg = MaterialDesign3Tokens.Design.Typography.HeadlineSmall.LineHeight,
+            LabelSpacingLg = MaterialDesign3Tokens.Design.Typography.HeadlineSmall.LetterSpacing,
+        },
         // The field family follows the Expressive button ramp step for step (owner decision 2026-11-22):
         // 32/40/56/96/136. The Material spec defines one 56dp field; the larger steps are Flare's
         // deliberate alignment with the buttons and are recorded in the README.

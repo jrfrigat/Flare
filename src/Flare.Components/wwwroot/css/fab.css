@@ -29,6 +29,13 @@
         box-shadow: var(--flare-fab-hover-shadow);
     }
 
+/* A press settles back onto the resting shadow in the Material redline; a theme whose redline lifts
+   the pressed FAB higher overrides --flare-fab-pressed-shadow. Written after :hover so it wins the
+   equal-specificity tie while both states apply. */
+.flare-fab:active {
+    box-shadow: var(--flare-fab-pressed-shadow);
+}
+
 /* The medium step, stated rather than assumed. It was the absence of a class, so nothing in the
    DOM said what size the control was and no selector could name it. The base rule still resolves md
    for markup written by hand; this makes the class describe the size rather than mark it. */
@@ -57,6 +64,20 @@
     padding: var(--flare-fab-extended-padding-block) var(--flare-fab-extended-padding-inline);
 }
 
+/* The large extended FAB is its own redline: a 96dp container with wider insets and a larger gap
+   around its 36dp glyph. The small and medium steps share the extended padding above. */
+.flare-fab--lg.flare-fab--extended {
+    gap: var(--flare-fab-gap-lg);
+    padding: var(--flare-fab-extended-padding-block-lg) var(--flare-fab-extended-padding-inline-lg);
+}
+
+/* An extended FAB at the small step is still the 56dp extended container (the shared padding around
+   a 24dp glyph), not the 40dp small square FAB, so it draws the baseline corner rather than the
+   small step's tighter one. */
+.flare-fab--sm.flare-fab--extended {
+    border-radius: var(--flare-fab-radius-md);
+}
+
 /* Surface variant: used by the small action FABs inside a FAB menu. */
 .flare-fab--surface {
     --_flare-btn-container: var(--flare-fab-surface-container);
@@ -80,8 +101,33 @@
     align-items: center;
 }
 
+/* The label carries its own type style because an extended FAB ramps it with the container: a
+   language may name a different role at the baseline and large steps. The defaults resolve the
+   theme's label-large, so a theme that only tunes FAB geometry keeps the shared label style. The
+   base rule states the medium step so hand-written markup without a size class still resolves it. */
 .flare-fab__label {
+    font-family: var(--flare-fab-label-md-font);
+    font-size: var(--flare-fab-label-md-size);
+    font-weight: var(--flare-fab-label-md-weight);
+    line-height: var(--flare-fab-label-md-height);
+    letter-spacing: var(--flare-fab-label-md-spacing);
     white-space: nowrap;
+}
+
+.flare-fab--sm .flare-fab__label {
+    font-family: var(--flare-fab-label-sm-font);
+    font-size: var(--flare-fab-label-sm-size);
+    font-weight: var(--flare-fab-label-sm-weight);
+    line-height: var(--flare-fab-label-sm-height);
+    letter-spacing: var(--flare-fab-label-sm-spacing);
+}
+
+.flare-fab--lg .flare-fab__label {
+    font-family: var(--flare-fab-label-lg-font);
+    font-size: var(--flare-fab-label-lg-size);
+    font-weight: var(--flare-fab-label-lg-weight);
+    line-height: var(--flare-fab-label-lg-height);
+    letter-spacing: var(--flare-fab-label-lg-spacing);
 }
 
 /* Positioning */

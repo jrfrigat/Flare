@@ -1,0 +1,54 @@
+using Flare.Abstractions;
+using Flare.Theme.MaterialDesign3;
+using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theming;
+
+namespace Flare.Core.Tests;
+
+/// <summary>Verifies the FAB tokens the Expressive specification audit added: the extended large
+/// redline, the label ramp of the extended FAB, and the label-large defaults that leave a theme
+/// without its own FAB redline unchanged.</summary>
+public sealed class FabSpecTokensTests
+{
+    [Fact]
+    public void Expressive_ExtendedFabRampsToTheLargeRedline()
+    {
+        var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
+
+        Assert.Equal("0.5rem", flat[Css.Tokens.Fab.Gap]);                       // 8dp, small/baseline
+        Assert.Equal("1rem", flat[Css.Tokens.Fab.GapLg]);                       // 16dp
+        Assert.Equal("1.875rem", flat[Css.Tokens.Fab.ExtendedPaddingBlockLg]);   // 30dp
+        Assert.Equal("1.75rem", flat[Css.Tokens.Fab.ExtendedPaddingInlineLg]);   // 28dp
+    }
+
+    [Fact]
+    public void Expressive_ExtendedFabLabelsRampWithTheSize()
+    {
+        var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
+
+        // Small/baseline extended label: title-medium, 16dp/500.
+        Assert.Equal("1rem", flat[Css.Tokens.Fab.Label.Md.Size]);
+        Assert.Equal("500", flat[Css.Tokens.Fab.Label.Md.Weight]);
+        // Large extended label: headline-small, 24dp/400.
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.Label.Lg.Size]);
+        Assert.Equal("400", flat[Css.Tokens.Fab.Label.Lg.Weight]);
+    }
+
+    [Fact]
+    public void FabLabel_DefaultsToTheThemeLabelLarge()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Typography.LabelLarge.Size})", flat[Css.Tokens.Fab.Label.Md.Size]);
+        Assert.Equal($"var({Css.Tokens.Typography.LabelLarge.Weight})", flat[Css.Tokens.Fab.Label.Lg.Weight]);
+        Assert.Equal($"var({Css.Tokens.Typography.LabelLarge.Spacing})", flat[Css.Tokens.Fab.Label.Sm.Spacing]);
+    }
+
+    [Fact]
+    public void FabPressedShadow_DefaultsToTheRestingShadow()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
+    }
+}

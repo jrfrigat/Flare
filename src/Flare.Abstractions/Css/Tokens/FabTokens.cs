@@ -27,14 +27,73 @@ public static class Fab
 
     /// <summary>CSS custom-property name for the gap token.</summary>
     public const string Gap = "--flare-fab-gap";
+    /// <summary>CSS custom-property name for the large extended FAB's gap token.</summary>
+    public const string GapLg = "--flare-fab-gap-lg";
     /// <summary>CSS custom-property name for the extended FAB's block padding.</summary>
     public const string ExtendedPaddingBlock = "--flare-fab-extended-padding-block";
     /// <summary>CSS custom-property name for the extended FAB's inline padding.</summary>
     public const string ExtendedPaddingInline = "--flare-fab-extended-padding-inline";
+    /// <summary>CSS custom-property name for the large extended FAB's block padding.</summary>
+    public const string ExtendedPaddingBlockLg = "--flare-fab-extended-padding-block-lg";
+    /// <summary>CSS custom-property name for the large extended FAB's inline padding.</summary>
+    public const string ExtendedPaddingInlineLg = "--flare-fab-extended-padding-inline-lg";
     /// <summary>CSS custom-property name for the shadow token.</summary>
     public const string Shadow = "--flare-fab-shadow";
     /// <summary>CSS custom-property name for the hover shadow token.</summary>
     public const string HoverShadow = "--flare-fab-hover-shadow";
+    /// <summary>CSS custom-property name for the pressed shadow token.</summary>
+    public const string PressedShadow = "--flare-fab-pressed-shadow";
+
+    /// <summary>Label typography of a FAB carrying a label, one set per size step because the
+    /// extended FAB ramps its label with the container.</summary>
+    public static class Label
+    {
+        /// <summary>The small step's label typography.</summary>
+        public static class Sm
+        {
+            /// <summary>CSS custom-property name for the sm label family.</summary>
+            public const string Font = "--flare-fab-label-sm-font";
+            /// <summary>CSS custom-property name for the sm label weight.</summary>
+            public const string Weight = "--flare-fab-label-sm-weight";
+            /// <summary>CSS custom-property name for the sm label size.</summary>
+            public const string Size = "--flare-fab-label-sm-size";
+            /// <summary>CSS custom-property name for the sm label line height.</summary>
+            public const string Height = "--flare-fab-label-sm-height";
+            /// <summary>CSS custom-property name for the sm label letter spacing.</summary>
+            public const string Spacing = "--flare-fab-label-sm-spacing";
+        }
+
+        /// <summary>The medium (baseline) step's label typography.</summary>
+        public static class Md
+        {
+            /// <summary>CSS custom-property name for the md label family.</summary>
+            public const string Font = "--flare-fab-label-md-font";
+            /// <summary>CSS custom-property name for the md label weight.</summary>
+            public const string Weight = "--flare-fab-label-md-weight";
+            /// <summary>CSS custom-property name for the md label size.</summary>
+            public const string Size = "--flare-fab-label-md-size";
+            /// <summary>CSS custom-property name for the md label line height.</summary>
+            public const string Height = "--flare-fab-label-md-height";
+            /// <summary>CSS custom-property name for the md label letter spacing.</summary>
+            public const string Spacing = "--flare-fab-label-md-spacing";
+        }
+
+        /// <summary>The large step's label typography.</summary>
+        public static class Lg
+        {
+            /// <summary>CSS custom-property name for the lg label family.</summary>
+            public const string Font = "--flare-fab-label-lg-font";
+            /// <summary>CSS custom-property name for the lg label weight.</summary>
+            public const string Weight = "--flare-fab-label-lg-weight";
+            /// <summary>CSS custom-property name for the lg label size.</summary>
+            public const string Size = "--flare-fab-label-lg-size";
+            /// <summary>CSS custom-property name for the lg label line height.</summary>
+            public const string Height = "--flare-fab-label-lg-height";
+            /// <summary>CSS custom-property name for the lg label letter spacing.</summary>
+            public const string Spacing = "--flare-fab-label-lg-spacing";
+        }
+    }
+
     /// <summary>CSS custom-property name for the anchor offset token.</summary>
     public const string AnchorOffset = "--flare-fab-anchor-offset";
     /// <summary>CSS custom-property name for the distance between the FAB trigger and its menu.</summary>

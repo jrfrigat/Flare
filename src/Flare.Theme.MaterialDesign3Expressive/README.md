@@ -70,6 +70,10 @@ shape from the same tokens and simply have no Material counterpart to compare ag
 ## What this theme changes beyond colour
 
 - **The size ramp is the spec's**, 32/40/56/96/136dp for buttons, not a gentler five steps.
+- **The FAB ramp is the spec's small/baseline/large** (40/56/96dp, glyphs 24/24/36dp), and the
+  extended FAB ramps with it: the 96dp step draws 28dp side insets, a 16dp icon-label gap and a
+  headline-small label. Expressive's new 80dp medium FAB is the one size `FabSize` does not expose -
+  the three steps predate it, and Material Web's own FAB also offers only small/medium/large.
 - **Fields follow the same ramp.** The Xs..Xl field heights are the Expressive button heights
   (32/40/56/96/136), not the single 56dp field of the Material spec; this is a deliberate Flare
   deviation (2026-11-22) so a button and a field at the same `Size` never jump.
