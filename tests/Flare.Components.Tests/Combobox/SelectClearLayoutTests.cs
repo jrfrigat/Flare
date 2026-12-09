@@ -100,4 +100,48 @@ public class SelectClearLayoutTests : FlareTestContext
 
         Assert.Empty(cut.FindAll(ClearButton));
     }
+
+    [Fact]
+    public void Delete_ClearsAClearableSelect()
+    {
+        var values = new List<string?>();
+        var cut = Render<FlareSelect<string>>(p => p
+            .Add(x => x.Items, Items)
+            .Add(x => x.Value, "a")
+            .Add(x => x.Clearable, true)
+            .Add(x => x.ValueChanged, EventCallback.Factory.Create<string?>(this, values.Add)));
+
+        cut.Find($".{Css.Classes.Select.Control}").KeyDown(new KeyboardEventArgs { Key = "Delete" });
+
+        Assert.Null(values[^1]);
+    }
+
+    [Fact]
+    public void Delete_DoesNothingWithoutClearable()
+    {
+        var values = new List<string?>();
+        var cut = Render<FlareSelect<string>>(p => p
+            .Add(x => x.Items, Items)
+            .Add(x => x.Value, "a")
+            .Add(x => x.ValueChanged, EventCallback.Factory.Create<string?>(this, values.Add)));
+
+        cut.Find($".{Css.Classes.Select.Control}").KeyDown(new KeyboardEventArgs { Key = "Delete" });
+
+        Assert.Empty(values);
+    }
+
+    [Fact]
+    public void Delete_ClearsEveryValueOfAClearableMultiselect()
+    {
+        var values = new List<IReadOnlyList<string>>();
+        var cut = Render<FlareMultiSelect<string>>(p => p
+            .Add(x => x.Items, Items)
+            .Add(x => x.Values, new[] { "a", "b" })
+            .Add(x => x.Clearable, true)
+            .Add(x => x.ValuesChanged, EventCallback.Factory.Create<IReadOnlyList<string>>(this, values.Add)));
+
+        cut.Find($".{Css.Classes.Multiselect.Control}").KeyDown(new KeyboardEventArgs { Key = "Delete" });
+
+        Assert.Empty(values[^1]);
+    }
 }

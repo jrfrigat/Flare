@@ -450,6 +450,13 @@
                 ResetTypeaheadNow();
                 if (_state.IsOpen) { _state.Close(); _editing = false; await NotifyOpenAsync(); }
                 break;
+            case "Delete":
+                // Keyboard clear for a Clearable select. In the searchable mode Delete with text in the
+                // input edits that text, so only an empty input clears the selection.
+                if (!_state.IsOpen && Clearable && Current is not null
+                    && (!Searchable || string.IsNullOrEmpty(_state.Input)))
+                    await HandleClearAsync();
+                break;
             default:
                 if (!Searchable && e.Key.Length == 1 && !char.IsControl(e.Key[0]))
                 {

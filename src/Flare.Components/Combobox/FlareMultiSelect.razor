@@ -492,6 +492,14 @@
                 ResetTypeaheadNow();
                 if (_state.IsOpen) { _state.Close(); await NotifyOpenAsync(); }
                 break;
+            case "Delete":
+                // Keyboard clear for a Clearable multiselect: Delete drops every value at once; Backspace
+                // above still removes one chip. In the searchable mode Delete with text in the input edits
+                // that text, so only an empty input clears the selection.
+                if (!_state.IsOpen && Clearable && _selected.Count > 0
+                    && (!Searchable || string.IsNullOrEmpty(_state.Input)))
+                    await HandleClearAsync();
+                break;
             default:
                 if (!Searchable && e.Key.Length == 1 && !char.IsControl(e.Key[0]))
                 {
