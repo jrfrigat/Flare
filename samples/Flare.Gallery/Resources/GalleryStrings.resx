@@ -3723,6 +3723,9 @@ Read the card, check the tests, and report what is left.</value>
   <data name="OtpField_ErrorState" xml:space="preserve"><value>Error State</value></data>
   <data name="OtpField_Disabled" xml:space="preserve"><value>Disabled</value></data>
   <data name="OtpField_Alphanumeric" xml:space="preserve"><value>Alphanumeric (8-char)</value></data>
+  <data name="OtpField_ReadOnly" xml:space="preserve"><value>Read only</value></data>
+  <data name="OtpField_Paste" xml:space="preserve"><value>Paste and middle edit</value></data>
+  <data name="OtpField_PasteHelp" xml:space="preserve"><value>Paste a full code or delete a middle digit; the hole stays.</value></data>
   <data name="Responsive_Title" xml:space="preserve"><value>Responsive &amp; Adaptivity</value></data>
   <data name="Responsive_Subtitle" xml:space="preserve"><value>Resize the window to see Flare adapt. Breakpoints: xs &lt;600 · sm ≥600 · md ≥960 · lg ≥1280 · xl ≥1920 · xxl ≥2560.</value></data>
   <data name="Responsive_GridTitle" xml:space="preserve"><value>Responsive grid (FlareGrid / FlareCol)</value></data>

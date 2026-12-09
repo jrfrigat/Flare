@@ -7517,7 +7517,34 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("OtpField_Alphanumeric", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Read only.
+        /// </summary>
+        public static string OtpField_ReadOnly {
+            get {
+                return ResourceManager.GetString("OtpField_ReadOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Paste and middle edit.
+        /// </summary>
+        public static string OtpField_Paste {
+            get {
+                return ResourceManager.GetString("OtpField_Paste", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Paste a full code or delete a middle digit; the hole stays..
+        /// </summary>
+        public static string OtpField_PasteHelp {
+            get {
+                return ResourceManager.GetString("OtpField_PasteHelp", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Basic.
         /// </summary>

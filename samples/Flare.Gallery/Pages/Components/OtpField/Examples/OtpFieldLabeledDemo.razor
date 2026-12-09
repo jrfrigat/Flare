@@ -8,6 +8,12 @@
                    Label="Confirm code (try anything but 123456)"
                    Required="true"
                    ErrorText="@(_confirm.Length == 6 && _confirm != "123456" ? "That code is incorrect." : null)" />
+
+    <FlareOtpField Value="123456" ReadOnly="true" Label="@GalleryStrings.OtpField_ReadOnly"
+                   AutoComplete="one-time-code" />
+
+    <FlareOtpField @bind-Value="_editable" Length="6" Label="@GalleryStrings.OtpField_Paste"
+                   HelperText="@GalleryStrings.OtpField_PasteHelp" AutoComplete="one-time-code" />
 </FlareStack>
 
 @code {
@@ -15,4 +21,5 @@
     // an ErrorText that both shows the message and reddens the cells - the cells themselves are unchanged.
     private string _code = string.Empty;
     private string _confirm = string.Empty;
+    private string _editable = string.Empty;
 }
