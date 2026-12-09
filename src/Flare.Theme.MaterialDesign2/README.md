@@ -60,6 +60,10 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
 - **Elevation carries the hierarchy** rather than tonal surface colour: M2 leans on shadows where M3
   leans on surface tints.
 - **Uppercase button labels**, which M3 abandoned.
+- **The FAB is the M2 one**: a 24dp glyph on a 40dp mini or 56dp regular circular container, the
+  extended FAB at 48dp with 20dp side padding and a 12dp icon-label gap, all in the theme's accent
+  colour with the spec's 6/8/12dp elevation states. The 80dp `Size="FabSize.Lg"` step is a Flare
+  extension; M2 specifies no large FAB.
 - **The spec's 36dp button is the default; the XS-XL ladder is a Flare extension.** Every step keeps
   the 64dp minimum width and the 4dp corner the M2 redline names.
 

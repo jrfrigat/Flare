@@ -410,9 +410,10 @@ internal static class MaterialDesign2Tokens
     {
     };
 
-    // MD2 FABs are circular; resting 6dp, pressed 12dp. 6dp has no level in the shared six-step
-    // scale (it runs 0/1/2/4/8/12), so the resting shadow is written out from the same umbra /
-    // penumbra / ambient family the levels above are built from.
+    // MD2 FABs are circular and use the accent (secondary) fill. Elevation: resting 6dp, hovered
+    // 8dp, pressed 12dp. 6dp has no level in the shared six-step scale (it runs 0/1/2/4/8/12), so
+    // the resting shadow is written out from the same umbra / penumbra / ambient family the levels
+    // above are built from.
     // FAB: padding-based sizing, large/medium/extra-large rounding.
     internal static readonly FabTokens Fab = new()
     {
@@ -420,15 +421,22 @@ internal static class MaterialDesign2Tokens
         IconSizeSm = "1.5rem",
         IconSizeMd = "1.5rem",
         IconSizeLg = "1.5rem",
-        // Extended FAB redline: 12dp block and 20dp inline padding, so 12 + 24 + 12 = 48dp tall.
+        // Extended FAB redline: 12dp block and 20dp inline padding, so 12 + 24 + 12 = 48dp tall,
+        // with 12dp between the glyph and the label.
+        Gap = "var(--flare-spacing-6)",
         ExtendedPaddingBlock = "var(--flare-spacing-6)",
         ExtendedPaddingInline = "var(--flare-spacing-10)",
         PaddingLg = "1.75rem",
         RadiusSm = "9999px",
         RadiusMd = "9999px",
         RadiusLg = "9999px",
+        // M2 fills the FAB with the accent colour (colorSecondary) and paints the glyph and label
+        // on it (colorOnSecondary).
+        Container = "var(--flare-color-secondary)",
+        Content = "var(--flare-color-on-secondary)",
         Shadow = Dp6,
-        HoverShadow = "var(--flare-elevation-5)",
+        HoverShadow = "var(--flare-elevation-4)",
+        PressedShadow = "var(--flare-elevation-5)",
     };
 
     // The guideline redline "Checkboxes" measures 24dp, but that is the icon's bounds: the box drawn

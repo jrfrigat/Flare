@@ -1,4 +1,5 @@
 using Flare.Abstractions;
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -77,5 +78,29 @@ public sealed class FabSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
         Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
+    }
+
+    [Fact]
+    public void Md2_MatchesTheMiniRegularAndExtendedFabs()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        // Mini 40 and regular 56 around a 24dp glyph, drawn as a circle.
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Sm]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Md]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Lg]);
+        Assert.Equal("9999px", flat[Css.Tokens.Fab.Radius.Md]);
+
+        // Extended: 12dp block and 20dp inline padding, 12dp icon-label gap.
+        Assert.Equal($"var({Css.Tokens.Spacing.S6})", flat[Css.Tokens.Fab.ExtendedPaddingBlock]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S10})", flat[Css.Tokens.Fab.ExtendedPaddingInline]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S6})", flat[Css.Tokens.Fab.Gap]);
+
+        // Accent fill and the 6/8/12 elevation states.
+        Assert.Equal($"var({Css.Tokens.Color.Secondary})", flat[Css.Tokens.Fab.Container]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSecondary})", flat[Css.Tokens.Fab.Content]);
+        Assert.StartsWith("0 3px 5px", flat[Css.Tokens.Fab.Shadow]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level5})", flat[Css.Tokens.Fab.PressedShadow]);
     }
 }
