@@ -2455,6 +2455,15 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Select_Validation" xml:space="preserve">
     <value>Helper text &amp; error</value>
   </data>
+  <data name="Select_Dynamic" xml:space="preserve">
+    <value>Live policy and typeahead</value>
+  </data>
+  <data name="Select_DynamicSwitch" xml:space="preserve">
+    <value>Fuzzy matching</value>
+  </data>
+  <data name="Select_TypeaheadHelp" xml:space="preserve">
+    <value>Open the list, type b, pause, then p: after the reset the second search starts from p.</value>
+  </data>
   <data name="Autocomplete_Title" xml:space="preserve">
     <value>Autocomplete</value>
   </data>

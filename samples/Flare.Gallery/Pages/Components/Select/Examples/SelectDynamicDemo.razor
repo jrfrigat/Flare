@@ -1,0 +1,26 @@
+<FlareStack Gap="FlareSpacing.Medium" MaxWidth="26rem">
+    <FlareSelect TValue="string" @bind-Value="_city" @bind-Open="_open"
+                 Label="@GalleryStrings.Select_Dynamic" Items="_cities" Fuzzy="@_fuzzy" />
+
+    <FlareSwitch @bind-Value="_fuzzy" Label="@GalleryStrings.Select_DynamicSwitch" />
+
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
+        @GalleryStrings.Autocomplete_DynamicOpen: @_open
+    </FlareText>
+
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
+        @GalleryStrings.Select_TypeaheadHelp
+    </FlareText>
+</FlareStack>
+
+@code {
+    private string? _city;
+    private bool _fuzzy;
+    private bool _open;
+
+    private static readonly string[] _cities =
+    [
+        "London", "Los Angeles", "San Francisco", "San Diego", "Santiago de Chile",
+        "Paris", "Berlin", "Madrid", "Lisbon", "Tokyo", "Toronto", "Sydney", "Singapore",
+    ];
+}

@@ -9047,7 +9047,34 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Select_Validation", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Live policy and typeahead.
+        /// </summary>
+        public static string Select_Dynamic {
+            get {
+                return ResourceManager.GetString("Select_Dynamic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fuzzy matching.
+        /// </summary>
+        public static string Select_DynamicSwitch {
+            get {
+                return ResourceManager.GetString("Select_DynamicSwitch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open the list, type b, pause, then p: after the reset the second search starts from p..
+        /// </summary>
+        public static string Select_TypeaheadHelp {
+            get {
+                return ResourceManager.GetString("Select_TypeaheadHelp", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Alert.
         /// </summary>
