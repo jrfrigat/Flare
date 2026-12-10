@@ -25,6 +25,7 @@
     {
         <div id="@_panelId"
              class="@Css.Classes.Menu.SubmenuPanel @_placementClass"
+             style="@_panelStyle"
              role="menu"
              tabindex="-1"
              aria-activedescendant="@_focusedItem?.ItemId"
@@ -58,6 +59,22 @@
     [Parameter] public int HideDelay { get; set; } = 150;
     /// <summary>Disables the submenu trigger; it is skipped by keyboard navigation and does not open.</summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>Optional CSS max-height for the submenu panel; a longer list scrolls instead of
+    /// overflowing the viewport.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
+
+    private string? _panelStyle
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(MaxHeight)) return null;
+            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+            return string.IsNullOrWhiteSpace(safe)
+                ? null
+                : $"max-height:{safe.Trim()};overflow-y:auto";
+        }
+    }
 
     // The parent menu's context: this submenu registers itself there so arrows and Home/End can land
     // on the trigger. The submenu then cascades its OWN context to its children.

@@ -64,6 +64,7 @@
         <FlareMenu @ref="_overflowMenu" Class="@Css.Classes.Tabs.More" FreeContent
                    Anchor="@(_vertical ? MenuAnchor.BottomLeft : MenuAnchor.BottomRight)"
                    AriaLabel="@_overflowLabel"
+                   MaxHeight="@OverflowMenuMaxHeight"
                    data-flare-tabs-hidden="@(_hiddenCount == 0 ? "" : null)">
             <Activator>
                 <FlareButton AriaLabel="@_overflowLabel" Variant="ButtonVariant.Text" @attributes="context.Attributes">

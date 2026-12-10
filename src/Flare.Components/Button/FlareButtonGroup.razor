@@ -35,6 +35,7 @@
                        FreeContent
                        Anchor="@(Vertical ? MenuAnchor.BottomLeft : MenuAnchor.BottomRight)"
                        AriaLabel="@_overflowLabel"
+                       MaxHeight="@MaxHeight"
                        data-flare-bg-hidden="@(_hiddenCount == 0 ? "" : null)">
                 <Activator>
                     @* Size/Variant/Color come from the group's own cascade, the same way every other
@@ -102,6 +103,10 @@
 
     /// <summary>Accessible label for the overflow button. Defaults to Flare's localized "More actions".</summary>
     [Parameter] public string? OverflowLabel { get; set; }
+
+    /// <summary>Optional CSS max-height for the overflow menu; a longer list scrolls instead of
+    /// overflowing the viewport.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
 
     /// <summary>Visual style variant applied to all buttons in the group. Null keeps each button's own Variant.</summary>
     [Parameter] public ButtonVariant? Variant { get; set; }

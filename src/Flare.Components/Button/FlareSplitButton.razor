@@ -17,6 +17,7 @@
                      Class="@Css.Classes.SplitButton.Menu"
                      Anchor="Placement"
                      AriaLabel="@_menuAriaLabel"
+                     MaxHeight="@MaxHeight"
                      Variant="Variant" Color="Color" Size="Size" Disabled="Disabled"
                      ButtonClass="@Css.Classes.SplitButton.Trigger"
                      CaretClass="@Css.Classes.SplitButton.Caret">
@@ -63,6 +64,9 @@
     /// <summary>Accessible label for the dropdown trigger and menu. Null uses the localized default.
     /// It does not name the primary action - use <see cref="AriaLabel"/> for that.</summary>
     [Parameter] public string? MenuAriaLabel { get; set; }
+    /// <summary>Optional CSS max-height for the dropdown panel; a longer list scrolls instead of
+    /// overflowing the viewport.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
 
     protected override string ComponentCssClass => Css.Classes.SplitButton.Root;
 

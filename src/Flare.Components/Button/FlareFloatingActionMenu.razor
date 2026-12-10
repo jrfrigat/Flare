@@ -5,7 +5,7 @@
 
 <div @ref="_list"
      class="@BuildCssClass(_sideClass, _alignClass, _open ? Css.Classes.FabMenu.ListOpen : null)"
-     style="@Style"
+     style="@_listStyle"
      @attributes="AdditionalAttributes"
      id="@FabContext?.MenuId"
      role="menu"
@@ -30,6 +30,22 @@
     /// </para>
     /// </summary>
     [Parameter] public Placement Placement { get; set; } = Placement.Top;
+
+    /// <summary>Optional CSS max-height for the action list; a longer list scrolls instead of
+    /// overflowing the viewport.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
+
+    private string? _listStyle
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(MaxHeight)) return Style;
+            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+            if (string.IsNullOrWhiteSpace(safe)) return Style;
+            var cap = $"max-height:{safe.Trim()};overflow-y:auto";
+            return string.IsNullOrWhiteSpace(Style) ? cap : $"{Style};{cap}";
+        }
+    }
 
     [CascadingParameter] private FabMenuContext? FabContext { get; set; }
     private bool Open => FabContext?.Open == true;

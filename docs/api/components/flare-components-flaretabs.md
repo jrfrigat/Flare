@@ -25,6 +25,7 @@ CSS modifiers derived from the presentation parameters of the tab set.
 | `OnTabClose` | `EventCallback<string>` | `` | Callback |  | Callback fired with the label of a closed tab. |
 | `Overflow` | `TabsOverflow` | `TabsOverflow.Scroll` | Parameter |  | How the bar handles tabs that do not fit its width. Default Scroll keeps the scrolling bar with its arrows; Fold folds them into a trailing overflow menu; Fit shares the width and compacts narrow tabs. |
 | `OverflowLabel` | `string?` | `` | Parameter |  | Accessible label of the overflow button. Null uses the built-in localized label. |
+| `OverflowMenuMaxHeight` | `string?` | `` | Parameter |  | Optional CSS max-height for the folded-tabs overflow menu; a longer list scrolls instead of overflowing the viewport. |
 | `Placement` | `TabsPlacement` | `TabsPlacement.Top` | Parameter |  | Side the tab bar is placed on (Top/Bottom/Left/Right). Left/Right render a vertical bar. Default Top. |
 | `Reorderable` | `bool` | `false` | Parameter |  | Enables dragging a tab to a new position and pressing Alt+ArrowLeft/Right while it is focused. The active tab stays selected and keyboard focus follows the moved tab. |
 | `TabOrder` | `IReadOnlyList<string>?` | `` | Parameter |  | Controlled order of tab keys (see Key). Unlisted tabs follow in declaration order. Null keeps the order inside the component. |

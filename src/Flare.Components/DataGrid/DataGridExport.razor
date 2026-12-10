@@ -11,7 +11,8 @@
         var primary = Exporters[0];
         <FlareSplitButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm"
                           OnClick="@(_ => ExportAsync(primary))"
-                          MenuAriaLabel="@CoreText["DataGrid_MoreExports"]">
+                          MenuAriaLabel="@CoreText["DataGrid_MoreExports"]"
+                          MaxHeight="@MenuMaxHeight">
             <ChildContent>
                 @if (primary.Icon is not null)
                 {
@@ -59,6 +60,10 @@
     /// exporter is the primary action and the remaining exporters open in the dropdown menu. When
     /// false (the default) every exporter is rendered as its own button.</summary>
     [Parameter] public bool Split { get; set; }
+
+    /// <summary>Optional CSS max-height for the split button's exporter menu; a longer list scrolls
+    /// instead of overflowing the viewport. Ignored when <see cref="Split"/> is false.</summary>
+    [Parameter] public string? MenuMaxHeight { get; set; }
 
     /// <summary>Callback raised when an export is completed. The parameter is the exporter ID.</summary>
     [Parameter] public EventCallback<string> OnExported { get; set; }

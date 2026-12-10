@@ -13,6 +13,7 @@
 | `HideDelay` | `int` | `150` | Parameter |  | Delay in milliseconds before hiding the submenu when mouse leaves. |
 | `Icon` | `FlareIcon?` | `` | Parameter |  | Icon displayed before the label - any provider (a bare string is a Material Symbols name). |
 | `Label` | `string?` | `` | Parameter |  | Label text for the submenu trigger item. |
+| `MaxHeight` | `string?` | `` | Parameter |  | Optional CSS max-height for the submenu panel; a longer list scrolls instead of overflowing the viewport. |
 | `Placement` | `SubmenuPlacement` | `SubmenuPlacement.End` | Parameter |  | Submenu opens to this side relative to the parent item. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

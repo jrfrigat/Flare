@@ -13,6 +13,7 @@ Toolbar buttons that export the grid's filtered and sorted rows, one per exporte
 | `DataProvider` | `Func<Task<DataGridExportData<TItem>>>?` | `` | Parameter |  | Advanced override: supply the export data directly instead of reading it from the bound grid. When set it takes precedence. |
 | `Exporters` | `IReadOnlyList<IDataGridExporter<TItem>>?` | `` | Parameter |  | List of pluggable exporters rendered as toolbar buttons. |
 | `FileName` | `string` | `"export"` | Parameter |  | File name used when exporting data (without extension). |
+| `MenuMaxHeight` | `string?` | `` | Parameter |  | Optional CSS max-height for the split button's exporter menu; a longer list scrolls instead of overflowing the viewport. Ignored when Split is false. |
 | `OnExported` | `EventCallback<string>` | `` | Callback |  | Callback raised when an export is completed. The parameter is the exporter ID. |
 | `Split` | `bool` | `false` | Parameter |  | When true (and there is more than one exporter), renders a split button: the first exporter is the primary action and the remaining exporters open in the dropdown menu. When false (the default) every exporter is rendered as its own button. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |

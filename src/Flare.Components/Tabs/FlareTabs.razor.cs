@@ -88,6 +88,10 @@ public partial class FlareTabs : FlareContainerBase
     /// <summary>Accessible label of the overflow button. Null uses the built-in localized label.</summary>
     [Parameter] public string? OverflowLabel { get; set; }
 
+    /// <summary>Optional CSS max-height for the folded-tabs overflow menu; a longer list scrolls
+    /// instead of overflowing the viewport.</summary>
+    [Parameter] public string? OverflowMenuMaxHeight { get; set; }
+
     /// <inheritdoc />
     protected override string ComponentCssClass => Css.Classes.Tabs.Root;
 

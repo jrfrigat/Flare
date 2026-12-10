@@ -12,6 +12,7 @@
 | `Icon` | `FlareIcon?` | `` | Parameter |  | Icon displayed in the button - any provider (a bare string is a Material Symbols name). |
 | `IsLarge` | `bool` | `false` | Parameter |  | Large mode shows icon + label vertically; small mode is icon-only. |
 | `Label` | `string?` | `` | Parameter |  | Label text shown next to / below the icon. |
+| `MaxHeight` | `string?` | `` | Parameter |  | Optional CSS max-height for the dropdown panel; a longer list scrolls instead of overflowing the viewport. |
 | `MenuContent` | `RenderFragment?` | `` | Parameter |  | The dropdown menu items, typically FlareMenuItem entries. |
 | `Tooltip` | `string?` | `` | Parameter |  | Tooltip and accessible label for the dropdown. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |

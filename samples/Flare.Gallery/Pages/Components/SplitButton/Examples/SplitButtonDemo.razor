@@ -1,5 +1,6 @@
 <FlareStack Row Gap="FlareSpacing.Large" Wrap Align="FlareAlignItems.Center">
-    <FlareSplitButton Variant="ButtonVariant.Filled" OnClick="@(() => _last = GalleryStrings.SplitButton_Save)">
+    <FlareSplitButton Variant="ButtonVariant.Filled" MaxHeight="7rem"
+                      OnClick="@(() => _last = GalleryStrings.SplitButton_Save)">
         <ChildContent>@GalleryStrings.SplitButton_Save</ChildContent>
         <MenuItems>
             <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs" OnClick="@(() => _last = GalleryStrings.SplitButton_SaveAs)">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>

@@ -17,6 +17,10 @@ All notable changes to Flare are documented here. This project adheres to
 
 - The Material 3 theme's button groups follow the current M3 button-group spec: connected groups use a 2dp seam with the spec's inner-corner ramp and fully round ends and selected segments, and standard groups use the 18/12/8/8/8 per-size gaps. Aero and Liquid Glass keep their existing shared-border segmented look through their own group tokens.
 
+### Fixed
+
+- `FlareMenuButton` passes its `MaxHeight` value to the menu instead of the literal string "MaxHeight".
+
 ### Breaking changes
 
 - The `flare-split-btn--open` class is gone. While the menu is open the split trigger carries `flare-menu-button--open` instead.
