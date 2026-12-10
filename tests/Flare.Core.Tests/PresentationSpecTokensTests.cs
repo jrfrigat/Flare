@@ -1,3 +1,4 @@
+using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -78,6 +79,27 @@ public sealed class PresentationSpecTokensTests
         Assert.Equal("2", flat[Css.Tokens.Chart.BarRadius]);
         Assert.Equal("0.35", flat[Css.Tokens.Chart.AreaOpacity]);
         Assert.Equal("1.125rem", flat[Css.Tokens.DataGridField.SortIconSize]);
+    }
+
+    [Fact]
+    public void Fluent2_PresentationMatchesTheFluentSpec()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        Assert.Equal("3.5rem", flat[Css.Tokens.ListField.ItemHeight]);
+        Assert.Equal("4.5rem", flat[Css.Tokens.ListField.ItemHeightTwoLine]);
+        Assert.Equal("0", flat[Css.Tokens.ListField.ItemRadius]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.ListField.ItemIconSize]);
+        Assert.Equal("var(--flare-fluent-selected-bg, #EBEBEB)", flat[Css.Tokens.ListField.ItemSelectedBg]);
+        Assert.Equal("var(--flare-fluent-selected-fg, #242424)", flat[Css.Tokens.ListField.ItemSelectedColor]);
+
+        Assert.Equal("1.125rem", flat[Css.Tokens.DataGridField.SortIconSize]);
+        Assert.Equal("4px", flat[Css.Tokens.DataGridField.ResizeHandleWidth]);
+        // Fluent draws thinner and squarer than Material.
+        Assert.Equal("1.5", flat[Css.Tokens.Chart.LineWidth]);
+        Assert.Equal("2", flat[Css.Tokens.Chart.PointRadius]);
+        Assert.Equal("1", flat[Css.Tokens.Chart.BarRadius]);
+        Assert.Equal("butt", flat[Css.Tokens.Chart.LineCap]);
     }
 
     [Fact]

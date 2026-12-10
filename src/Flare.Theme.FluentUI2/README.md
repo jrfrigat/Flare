@@ -98,6 +98,13 @@ Fluent rather than as Material.
   in every state, as MD3 does. Pagination page buttons follow the 24/24/32/40/48 button ladder.
   Breadcrumb is a transparent navigation line whose chevron divider is 12/16/20px by size (16px at
   the medium default) in neutralForeground4, with item text on the Button typography of its size.
+- **Presentation is the Fluent list and table set.** The row surfaces are Flare's: list rows at
+  56/72px with the neutral selected pair (#EBEBEB/#242424 light, #1F1F1F/#FFFFFF dark), tree rows
+  and grid cells washing with Fluent's state fills through the same tokens, and the table and grid
+  keeping Flare's compact geometry (18px sort glyphs, a 4px resize rail, a 3px filter rail).
+  Fluent's own List primitive is unstyled by design, so the row look is the theme's statement over
+  Fluent's neutral palette; the data grid, table, tree, timeline and stepper are Flare extensions,
+  and charts are Flare-native with the theme's thinner, squarer marks on its palette.
 - **Feedback is the Fluent overlay set.** Dialog and toast sit on colorNeutralBackground1
   (#FFFFFF/#292929) - the same neutral plane as the app bar - with the 8px dialog corner and
   shadow64, a 600px default width and the subtitle1 title, and the backdrop takes the shell's
