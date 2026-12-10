@@ -30,4 +30,7 @@ public static class Listbox
     /// <summary>The <c>flare-listbox--uncapped</c> CSS class: drops the theme's height cap while keeping
     /// the room under the field as the only limit.</summary>
     public const string Uncapped = "flare-listbox--uncapped";
+    /// <summary>The <c>flare-listbox__resizer</c> CSS class: the focusable corner grip that lets a user
+    /// resize the popup.</summary>
+    public const string Resizer = "flare-listbox__resizer";
 }

@@ -8,6 +8,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Added
 
 - `FlareSelect`, `FlareMultiSelect`, `FlareCombobox` and `FlareTagField` take `MaxHeight` for the dropdown list: a CSS length overrides the theme's cap, and `none` removes it while the list still shrinks to the room under the field.
+- The same fields take `Resizable`: a focusable corner grip lets the user change the dropdown size, and the list stays the scroller.
 - `FlareMenuButton` opens a `FlareMenu` from a button: the popup ARIA sits on the button itself, the chevron follows the button's size step and turns while the menu is open, and `ButtonClass`/`CaretClass` let a larger control style the two parts. `FlareSplitButton` builds its trigger from it.
 
 ### Changed

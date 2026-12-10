@@ -116,7 +116,7 @@
         {
             <FlarePopup @ref="_popup" Open="_state.IsOpen" Anchor="_controlEl" DismissRoot="_chrome.Root"
                         OnDismiss="HandleDismissAsync" Class="@Css.Classes.Multiselect.Dropdown"
-                        Style="@DropdownPopupStyle">
+                        Style="@DropdownPopupStyle" Resizable="@Resizable">
                 <FlareOptionList TItem="TValue"
                                  Id="@_listboxId"
                                  Class="@DropdownListClass"

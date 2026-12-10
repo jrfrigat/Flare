@@ -1,5 +1,5 @@
 @namespace Flare.Components
-@inherits FlareComponentBase
+@inherits FlareLocalizedComponentBase
 
 @* The anchored dropdown panel for the select family and the family's ONLY JS-interop site. Positions the
    panel as a fixed popup under its anchor (escaping any Card overflow:hidden) and owns the single unified
@@ -11,5 +11,10 @@
     <div class="@Class" style="@Style" data-flare-popup-pending="@(!_ready ? "" : null)"
          data-flare-popup-layer="@_id" @attributes="AdditionalAttributes" @ref="_panel">
         @ChildContent
+        @if (Resizable)
+        {
+            <div class="@Css.Classes.Listbox.Resizer" @ref="_resizerRef" role="separator"
+                 tabindex="0" aria-label="@CoreText["Dialog_Resize"]"></div>
+        }
     </div>
 }

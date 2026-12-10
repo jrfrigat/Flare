@@ -16,6 +16,12 @@ public abstract class FlareDropdownFieldBase : FlareFieldBase
     [Parameter] public string? MaxHeight { get; set; }
 
     /// <summary>
+    /// Lets the user resize the dropdown panel from a focusable corner grip. The chosen size wins over
+    /// <see cref="MaxHeight"/> and the theme token while the panel stays open; it is not persisted.
+    /// </summary>
+    [Parameter] public bool Resizable { get; set; }
+
+    /// <summary>
     /// Inline style for the popup panel. Only the theme-token override rides here; the list keeps the
     /// shared min(theme cap, anchored room) rule.
     /// </summary>

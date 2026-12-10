@@ -18,6 +18,10 @@
             <FlareSelect TValue="string" Label="No height cap" MaxHeight="none"
                          Items="_manyRoles" ItemLabel="RoleLabel" />
         </FlareStack>
+        <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
+            <FlareSelect TValue="string" Label="Resizable" Resizable="true"
+                         Items="_manyRoles" ItemLabel="RoleLabel" />
+        </FlareStack>
     </FlareStack>
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">Selected role: @_role</FlareText>
 </FlareStack>

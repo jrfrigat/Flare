@@ -12,6 +12,7 @@ namespace Flare.Components;
 public partial class FlarePopup
 {
     [Inject] private IOverlayJsService Overlay { get; set; } = default!;
+    [Inject] private IPanelResizeJsService PanelResize { get; set; } = default!;
 
     /// <inheritdoc />
     protected override string ComponentCssClass => string.Empty;
@@ -35,12 +36,20 @@ public partial class FlarePopup
     /// </summary>
     [Parameter] public bool MatchWidth { get; set; } = true;
 
+    /// <summary>Lets the user resize the panel from a focusable bottom-right grip. The chosen size
+    /// wins over the theme or <c>MaxHeight</c> cap for the time the panel stays open; the placement
+    /// engine still keeps it inside the visible room.</summary>
+    [Parameter] public bool Resizable { get; set; }
+
     // The panel CSS class is the inherited FlareComponentBase.Class.
 
     /// <summary>The panel content (typically a <c>FlareOptionList</c>).</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     private ElementReference _panel;
+    private ElementReference _resizerRef;
+    private bool _resizeRegistered;
+    private bool _requestedResizable;
     private readonly string _id = $"flare-popup-{Guid.NewGuid():N}";
     // Placement is the shared anchored layer's; this component adds only the dismissal around it.
     private readonly AnchoredLayer _layer = new();
@@ -71,9 +80,10 @@ public partial class FlarePopup
         var open = Open;
         var matchWidth = MatchWidth;
         var anchorId = Anchor.Id;
-        // Placement inputs are not part of the open/close state: MatchWidth or the anchor can change
-        // while the panel stays open, and the panel has to follow without a close and a reopen.
-        var optionsChanged = matchWidth != _requestedMatchWidth || anchorId != _requestedAnchorId;
+        // Placement inputs are not part of the open/close state: MatchWidth, the anchor or the resize
+        // switch can change while the panel stays open, and the panel has to follow without a reopen.
+        var optionsChanged = matchWidth != _requestedMatchWidth || anchorId != _requestedAnchorId
+            || Resizable != _requestedResizable;
         if (_pendingSync is not { IsCompleted: false } && open == _requestedOpen && open == _registered
             && !optionsChanged)
             return Task.CompletedTask;
@@ -81,6 +91,7 @@ public partial class FlarePopup
         _requestedOpen = open;
         _requestedMatchWidth = matchWidth;
         _requestedAnchorId = anchorId;
+        _requestedResizable = Resizable;
         var generation = _syncGeneration;
         // Focus and parameter changes can render again while placement or dismissal is awaiting JS.
         // Queue the complete lifecycle, keeping the element belonging to each opening.
@@ -103,6 +114,9 @@ public partial class FlarePopup
         if (_disposed || (open && generation != _syncGeneration)) return;
         // The layer itself re-places when its options changed, so it decides whether this is a no-op.
         await _layer.SyncAsync(Overlay, open, anchor, panel, new AnchoredPanelOptions { MatchWidth = matchWidth });
+        // The grip exists only while the panel is placed; registering it before placement would hand
+        // the gesture an element the engine has not positioned yet.
+        await SyncResizeAsync();
         if (_disposed || (open && generation != _syncGeneration) || open == _registered) return;
         try
         {
@@ -143,12 +157,47 @@ public partial class FlarePopup
     [JSInvokable]
     public Task DismissFromJs() => OnDismiss.InvokeAsync();
 
+    // Reconciles the shared resize gesture with the current parameters: the grip exists only while the
+    // panel is open, placed and Resizable, and a parameter change while it stays open must follow.
+    private async Task SyncResizeAsync()
+    {
+        if (_disposed) return;
+        if (!Open || !Resizable || !_layer.Placed)
+        {
+            if (!_resizeRegistered) return;
+            _resizeRegistered = false;
+            try { await PanelResize.RemoveAsync(_resizerRef); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+            return;
+        }
+
+        if (_resizeRegistered) return;
+        try
+        {
+            await PanelResize.RegisterAsync(_resizerRef, _panel);
+            _resizeRegistered = true;
+        }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+    }
+
     /// <inheritdoc />
     public override async ValueTask DisposeAsync()
     {
         if (_disposed) return;
         _disposed = true;
         if (_pendingSync is { IsCompleted: false } pending) await pending;
+        if (_resizeRegistered)
+        {
+            _resizeRegistered = false;
+            try { await PanelResize.RemoveAsync(_resizerRef); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
         if (_registered)
         {
             try { await Overlay.RemovePopupLayerAsync(_id); }

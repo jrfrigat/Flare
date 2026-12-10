@@ -16,6 +16,7 @@ The anchored dropdown panel for the select family (see the markup partial for th
 | `MatchWidth` | `bool` | `true` | Parameter |  | Keeps the panel at least as wide as the anchor (default true). It still grows past that when an option needs the room, since a list that clipped its own values would hide the very thing being chosen; it never grows past the viewport. |
 | `OnDismiss` | `EventCallback` | `` | Callback |  | Invoked when a pointer-down outside the widget or a focus-out escaping it should dismiss. |
 | `Open` | `bool` | `false` | Parameter |  | Whether the panel is open (rendered + positioned). |
+| `Resizable` | `bool` | `false` | Parameter |  | Lets the user resize the panel from a focusable bottom-right grip. The chosen size wins over the theme or MaxHeight cap for the time the panel stays open; the placement engine still keeps it inside the visible room. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |
@@ -39,6 +40,7 @@ Returns: `ValueTask`.
 
 ## Inheritance
 
+- `FlareLocalizedComponentBase`
 - `FlareComponentBase`
 - `ComponentBase`
 - `object`

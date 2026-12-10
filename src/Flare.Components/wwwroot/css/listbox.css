@@ -33,6 +33,37 @@
     max-height: var(--flare-anchored-room, none);
 }
 
+/* Resizable: a user-sized popup gives its height to the list, which stays the scroller so the
+   virtualized window keeps measuring the same element. The placement engine still caps the panel
+   to the room on screen. */
+[data-flare-user-sized] .flare-listbox {
+    max-height: none;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* The focusable corner grip. Physical bottom-right matches the pointer axes, which a logical edge
+   would mirror away under RTL. */
+.flare-listbox__resizer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    inline-size: var(--flare-spacing-8);
+    block-size: var(--flare-spacing-8);
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, var(--flare-color-outline) 50%);
+    opacity: 0.6;
+    touch-action: none;
+    border-bottom-right-radius: var(--flare-menu-panel-radius);
+}
+
+/* Keep the grip from collapsing the popup below a readable list. */
+.flare-select__dropdown[data-flare-user-sized],
+.flare-multiselect__dropdown[data-flare-user-sized] {
+    min-height: calc(var(--flare-menu-item-height) * 2);
+}
+
 /* Shared anchoring: absolutely position the popup just under the field. Carried alongside
    .flare-listbox by Autocomplete/MultiSelect/TagField (via DropdownClass). */
 .flare-listbox__dropdown {
