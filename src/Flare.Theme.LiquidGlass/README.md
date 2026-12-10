@@ -94,6 +94,13 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   surface (#FFFFFF) at 10px, the count chip on outline-variant and tags on the neutral container
   pair (#E9E9EB/#1C1C1E). Cards lift to the shared level-2 hover shadow; the rim and sheen layers
   stay with the components that paint them.
+- **The Gantt chart is a Flare extension.** Liquid Glass has no Gantt view, so Flare's chart wears
+  the theme's glass surface: the axis and side panel on surface (#FFFFFF), headers and cells on
+  surface-container-low (#FBFBFD), grid and row lines on outline-variant (#E5E5EA), work bars on
+  primary/on-primary (#007AFF) at the 10px corner, summary bars in on-surface-variant (#6C6C70) on
+  the 6px corner, the critical path in error (#FF3B30), suggestions and drop feedback in primary,
+  and the selection ring in tertiary (#AF52DE). The chart is flat glass; the rim and sheen layers
+  stay with the components that paint them.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule

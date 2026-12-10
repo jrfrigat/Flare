@@ -92,6 +92,13 @@ Liquid Glass - это эстетика, а не каталог компонен�
   (#FFFFFF) с углом 10px, счетчик на outline-variant, теги на нейтральной паре контейнеров
   (#E9E9EB/#1C1C1E). Карточка поднимается на общую тень level-2; слои rim и sheen остаются у
   компонентов, которые их рисуют.
+- **Gantt-диаграмма - расширение Flare.** В Liquid Glass Gantt-вида нет, поэтому диаграмма Flare
+  несет стеклянную поверхность темы: ось и боковая панель на surface (#FFFFFF), шапки и клетки
+  на surface-container-low (#FBFBFD), сетка и линии строк на outline-variant (#E5E5EA), рабочие
+  полосы на primary/on-primary (#007AFF) с углом 10px, summary - on-surface-variant (#6C6C70) на
+  угле 6px, критический путь - error (#FF3B30), suggested и drop - primary, кольцо выбора -
+  tertiary (#AF52DE). Диаграмма - плоское стекло; слои rim и sheen остаются у компонентов,
+  которые их рисуют.
 - **Обратная связь - стеклянный оверлей.** Диалог - стеклянная панель на content-tint: тинт,
   sheen, кромка 1px и тень rim-plus-float, крупный угол 28px; snackbar - более темная стеклянная
   капсула с углом 20px и рантом; alert - капсула 20px без рамки с тем же sheen и inset-рантом.

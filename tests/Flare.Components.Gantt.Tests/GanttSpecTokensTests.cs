@@ -4,6 +4,7 @@ using Flare.Css.Tokens.Gantt;
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -142,6 +143,45 @@ public sealed class GanttSpecTokensTests
         Assert.Equal("3px", flat[Flare.Css.Tokens.Shape.Medium]);
         Assert.Equal("3px", flat[Flare.Css.Tokens.Shape.Small]);
         Assert.Equal("2px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+    }
+
+    [Fact]
+    public void LiquidGlass_ChartUsesTheGlassRoleMap()
+    {
+        var theme = new LiquidGlassTheme();
+        var flat = theme.Design.FlattenDesign();
+        var colors = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId).Light;
+        var chart = new GanttTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), chart[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), chart[Vars.HeaderBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), chart[Vars.CellBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), chart[Vars.HoverBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), chart[Vars.Line]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), chart[Vars.BarBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimary), chart[Vars.BarFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), chart[Vars.SummaryBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), chart[Vars.SummaryFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Tertiary), chart[Vars.Selected]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Error), chart[Vars.Critical]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnError), chart[Vars.MarkerFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), chart[Vars.Radius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), chart[Vars.BarRadius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), chart[Vars.SummaryRadius]);
+
+        // The iOS palette with the continuous corners: 14px root, 10px bars, 6px summaries.
+        Assert.Equal("#FFFFFF", colors.Surface);
+        Assert.Equal("#FBFBFD", colors.SurfaceContainerLow);
+        Assert.Equal("#F2F2F7", colors.SurfaceContainer);
+        Assert.Equal("#E5E5EA", colors.OutlineVariant);
+        Assert.Equal("#007AFF", colors.Primary);
+        Assert.Equal("#FFFFFF", colors.OnPrimary);
+        Assert.Equal("#6C6C70", colors.OnSurfaceVariant);
+        Assert.Equal("#AF52DE", colors.Tertiary);
+        Assert.Equal("#FF3B30", colors.Error);
+        Assert.Equal("14px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("10px", flat[Flare.Css.Tokens.Shape.Small]);
+        Assert.Equal("6px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
     }
 
     private static void AssertMaterialChart(ITheme theme)
