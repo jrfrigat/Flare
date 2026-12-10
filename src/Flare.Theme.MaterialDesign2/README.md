@@ -116,6 +116,9 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   the status container pairs - M2 draws banners rather than alerts, so the alert is a Flare
   extension. Progress runs the M2 4dp linear and 40dp circular ramp, a skeleton is the
   surface-variant placeholder, and the empty state is a Flare extension.
+- **The carousel is a Flare extension.** M2 has no carousel, so Flare builds one on the M2 roles:
+  the viewport sits on `surface` with the theme's 4px corner, the selected dot takes the primary
+  accent, and the arrows keep the flat M2 chrome with no backdrop blur.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

@@ -1,3 +1,4 @@
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -34,6 +35,19 @@ public sealed class CarouselSpecTokensTests
         // only its motion tokens differ.
         Assert.Equal($"var({Css.Tokens.Shape.ExtraLarge})", flat[Css.Tokens.CarouselField.Radius]);
         Assert.Equal("28px", flat[Css.Tokens.Shape.ExtraLarge]);
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
+        Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
+    }
+
+    [Fact]
+    public void Md2_CarouselIsTheFlatM2Surface()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        // M2 has no carousel: Flare's extension sits on the plain surface with the theme's 4px
+        // small/medium shape and flat arrows.
+        Assert.Equal($"var({Css.Tokens.Shape.Medium})", flat[Css.Tokens.CarouselField.Radius]);
+        Assert.Equal("4px", flat[Css.Tokens.Shape.Medium]);
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
         Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
     }

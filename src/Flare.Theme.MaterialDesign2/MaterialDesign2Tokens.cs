@@ -1407,7 +1407,13 @@ internal static class MaterialDesign2Tokens
         Radio = Radio,
         Chip = Chip,
         Tabs = Tabs,
-        Carousel = new() { ArrowBlur = "4px" },
+        // M2 has no carousel; Flare's extension sits on the plain surface with the theme's 4px
+        // small/medium shape (the record's default radius already resolves to it) and flat arrows.
+        Carousel = new()
+        {
+            Background = "var(--flare-color-surface)",
+            ArrowBlur = "0",
+        },
         // M2 cards: a raised card rests at 1dp and lifts to the spec's 4dp hover; the 8dp step is the
         // picked-up (dragged) card, which Flare does not model. Outlined cards stay at 0dp on a 1px
         // 12% on-surface stroke; 16px inner padding on raw-content cards. Variant bg roles come from
