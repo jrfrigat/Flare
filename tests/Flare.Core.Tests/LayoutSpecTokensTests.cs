@@ -1,4 +1,5 @@
 using Flare.Theme.FluentUI2;
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -28,6 +29,16 @@ public sealed class LayoutSpecTokensTests
         // have put it at 6dp if someone had made the value match the wording.
         Assert.Equal($"var({Css.Tokens.Elevation.Level2})", flat[Css.Tokens.CardField.ElevationHover]);
         Assert.Equal($"var({Css.Tokens.State.PressedLayer})", flat[Css.Tokens.CardField.PressedStateLayer]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.DividerField.InsetStart]);
+    }
+
+    [Fact]
+    public void Md2_ElevatedCardHoversAtFourDpAndDividerInsetFollowsTheSpacingStep()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        // 4dp is the spec's desktop hover; 8dp belongs to the picked-up card, which Flare does not model.
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.CardField.ElevationHover]);
         Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.DividerField.InsetStart]);
     }
 

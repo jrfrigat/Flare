@@ -85,6 +85,16 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   theme's fields, and their open list is the M2 menu - a 4dp panel with elevation and 48dp rows. The
   selected row paints the MDC selected pair: a 12% on-surface wash with the primary label. Trigger
   heights stay on the shared Xs..Xl grid.
+- **Layout surfaces are the M2 ones.** A raised card rests at 1dp and lifts to 4dp on hover - the
+  8dp step is the picked-up card, which Flare does not model - and keeps the 4dp corner and 16dp
+  padding; an outlined card sits flat on a 1px 12% on-surface stroke. `FlareLayout` is a Flare shell
+  with no M2 counterpart: its 64px bar carries the M2 top app bar's 4dp shadow, its 256px drawer
+  matches the M2 navigation drawer width, its toggle is the 48dp M2 icon button, and a floating
+  drawer dims the page with the theme's 32% scrim. The 48px dense bar is the M2 dense app bar; a
+  56dp mobile bar and the 56px rail are Flare extensions. Dividers draw the M2 1dp 12% line; their
+  16px inset is a Flare extension because the M2 divider page states no measurement. Splitter and
+  resizable handles are Flare extensions - M2 has no pane handle - drawn as an 8dp gutter with a
+  2x28dp grip.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

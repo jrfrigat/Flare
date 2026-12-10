@@ -1403,13 +1403,13 @@ internal static class MaterialDesign2Tokens
         Chip = Chip,
         Tabs = Tabs,
         Carousel = new() { ArrowBlur = "4px" },
-        // MD3 cards: elevated hover = level 3 (spec), outlined border = full outline role (spec),
-        // 16px inner padding on raw-content cards. Variant bg roles come from the base CardTokens.
+        // M2 cards: a raised card rests at 1dp and lifts to the spec's 4dp hover; the 8dp step is the
+        // picked-up (dragged) card, which Flare does not model. Outlined cards stay at 0dp on a 1px
+        // 12% on-surface stroke; 16px inner padding on raw-content cards. Variant bg roles come from
+        // the base CardTokens.
         Card = new()
         {
-            // A card rests at 1dp and rises to 8dp when it is picked up, not to the 4dp the Material 3
-            // baseline steps to (spec "Default elevation values").
-            ElevationHover = "var(--flare-elevation-4)",
+            ElevationHover = "var(--flare-elevation-3)",
             OutlinedBorder = "1px solid var(--flare-color-outline-variant)",
             PaddingTop = "16px",
             PaddingRight = "16px",
