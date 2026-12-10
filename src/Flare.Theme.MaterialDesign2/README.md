@@ -101,6 +101,13 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   active destination turns primary with no pill, and the rail and breadcrumbs are Flare extensions.
   Tabs keep the M2 redline - 48px tall, a 90px minimum and 24px side padding with a 2px indicator.
   Pagination page buttons take the same Xs..Xl ladder as buttons and fields (28/32/36/44/52px).
+- **Presentation is the M2 list and table set.** Lists are M2's rows - 48px single-line, 64px
+  two-line, 40/60 dense - with a 24px graphic, square containers and the 12% on-surface selected
+  wash under a primary label; a two-line row with a graphic does not get a separate 72dp step.
+  The data grid, table, tree, timeline and stepper are Flare extensions on the M2 colour roles and
+  typography; the grid keeps Flare's content-sized row (its 52/56dp row and header heights are not
+  tokenized yet) with 18px sort glyphs, a 4px resize rail and a 3px filter rail. Charts are
+  Flare-native with the baseline mark set.
 - **Feedback is the M2 set.** A dialog is the surface panel with the 4dp corner and the 24dp
   elevation shadow, at the spec's 280px minimum and 560px maximum width and the headline6 title;
   the full-screen preset stays Flare's nearly-full dialog rather than M2's edge-to-edge one. A

@@ -1,3 +1,4 @@
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -57,6 +58,26 @@ public sealed class PresentationSpecTokensTests
         Assert.Equal("2", flat[Css.Tokens.Chart.CellRadius]);
         Assert.Equal("0.35", flat[Css.Tokens.Chart.AreaOpacity]);
         Assert.Equal("0.625rem", flat[Css.Tokens.Chart.LegendDotSize]);
+    }
+
+    [Fact]
+    public void Md2_PresentationMatchesTheM2Spec()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        Assert.Equal("48px", flat[Css.Tokens.ListField.ItemHeight]);
+        Assert.Equal("64px", flat[Css.Tokens.ListField.ItemHeightTwoLine]);
+        Assert.Equal("2.5rem", flat[Css.Tokens.ListField.ItemHeightDense]);
+        Assert.Equal("3.75rem", flat[Css.Tokens.ListField.ItemHeightTwoLineDense]);
+        Assert.Equal("0", flat[Css.Tokens.ListField.ItemRadius]);
+        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 12%, transparent)", flat[Css.Tokens.ListField.ItemSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.ListField.ItemSelectedColor]);
+
+        Assert.Equal("2", flat[Css.Tokens.Chart.LineWidth]);
+        Assert.Equal("2.5", flat[Css.Tokens.Chart.PointRadius]);
+        Assert.Equal("2", flat[Css.Tokens.Chart.BarRadius]);
+        Assert.Equal("0.35", flat[Css.Tokens.Chart.AreaOpacity]);
+        Assert.Equal("1.125rem", flat[Css.Tokens.DataGridField.SortIconSize]);
     }
 
     [Fact]
