@@ -80,6 +80,12 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   accent on the selected item and no Material pill; the safe area is reserved beneath it. Breadcrumb
   and pagination are Flare extensions: page buttons take the theme's own ramp (28/36/44/52/60, Md is
   the 44px tap target) on glass tiles, and the breadcrumb hover takes the accent.
+- **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
+  sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
+  darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule
+  carrying the same sheen and an inset rim. Progress bars are the 6px glossy tracks, and the ring
+  keeps the 4px stroke with a flat butt cap. A skeleton is the surface-variant placeholder and the
+  empty state is a Flare extension; severity snackbars are one too.
 - **The FAB is a fully round glass orb** - a circle at every square step and a capsule when extended,
   with the theme's sheen, rim highlight and press squash (the one step that tightens further, to
   0.94).

@@ -1,6 +1,7 @@
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -153,6 +154,28 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal("0.75rem", flat[Css.Tokens.ProgressField.LinearHeight.Md]);
         Assert.Equal("4px", flat[Css.Tokens.ProgressField.CircularWidth.Lg]);
         Assert.Equal("butt", flat[Css.Tokens.ProgressField.CircularCap]);
+        Assert.Equal("0.32", flat[Css.Tokens.ScrimField.Opacity]);
+    }
+
+    [Fact]
+    public void LiquidGlass_FeedbackMatchesTheGlassLanguage()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        // The dialog and snackbar are glass panels at the theme's own large and small corners.
+        Assert.Equal($"var({Css.Tokens.Shape.ExtraLarge})", flat[Css.Tokens.DialogPanel.Radius]);
+        Assert.Equal("28px", flat[Css.Tokens.Shape.ExtraLarge]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.SnackbarPanel.Radius]);
+
+        // The alert is a borderless capsule with the sheen and the inset rim.
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.Alert.Radius]);
+        Assert.Equal("20px", flat[Css.Tokens.Shape.Large]);
+        Assert.Equal("0px", flat[Css.Tokens.Alert.BorderWidth]);
+
+        Assert.Equal("0.375rem", flat[Css.Tokens.ProgressField.LinearHeight.Md]);
+        Assert.Equal("4px", flat[Css.Tokens.ProgressField.CircularWidth.Lg]);
+        Assert.Equal("butt", flat[Css.Tokens.ProgressField.CircularCap]);
+        Assert.Equal("0", flat[Css.Tokens.ProgressField.CircularGap]);
         Assert.Equal("0.32", flat[Css.Tokens.ScrimField.Opacity]);
     }
 
