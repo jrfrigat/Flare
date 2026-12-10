@@ -1,3 +1,5 @@
+using Flare.Theme.FluentUI2;
+using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -92,6 +94,44 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal("40px", flat[Css.Tokens.ProgressField.CircularSize.Md]);
         Assert.Equal("4px", flat[Css.Tokens.ProgressField.CircularWidth.Md]);
         Assert.Equal("0.32", flat[Css.Tokens.ScrimField.Opacity]);
+    }
+
+    [Fact]
+    public void Fluent2_FeedbackMatchesTheFluentSpec()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // Dialog and toast sit on colorNeutralBackground1, the same neutral plane as the app bar.
+        Assert.Equal($"var({FluentCssVars.NeutralBg1}, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.DialogPanel.Bg]);
+        Assert.Equal($"var({FluentCssVars.NeutralBg1}, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.SnackbarPanel.Bg]);
+        Assert.Equal("0.75rem", flat[Css.Tokens.SnackbarPanel.PaddingBlock]);
+        Assert.Equal("0.75rem", flat[Css.Tokens.SnackbarPanel.PaddingInline]);
+        Assert.Equal($"8px", flat[Css.Tokens.Shape.Large]);
+
+        // The MessageBar intent carries its own icon colour.
+        Assert.Equal($"var({FluentCssVars.MessageBarInfoBg}, var({Css.Tokens.Color.InfoContainer}))", flat[Css.Tokens.Alert.InfoBg]);
+        Assert.Equal($"var({FluentCssVars.MessageBarInfoIcon}, var({Css.Tokens.Color.OnSurface}))", flat[Css.Tokens.Alert.InfoIconColor]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.Alert.InfoColor]);
+
+        // colorBackgroundOverlay: 0.4 light, 0.5 dark.
+        Assert.Equal($"var({FluentCssVars.OverlayOpacity}, 0.32)", flat[Css.Tokens.ScrimField.Opacity]);
+        Assert.Equal("0.4", FluentUI2Tokens.Extended[FluentCssVars.OverlayOpacity]);
+        Assert.Equal("0.5", FluentUI2Tokens.DarkExtended[FluentCssVars.OverlayOpacity]);
+        Assert.Equal("#FFFFFF", FluentUI2Tokens.Extended[FluentCssVars.NeutralBg1]);
+        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.NeutralBg1]);
+        Assert.Equal("#D1D1D1", FluentUI2Tokens.Extended[FluentCssVars.MessageBarInfoBorder]);
+        Assert.Equal("#3B0509", FluentUI2Tokens.DarkExtended[FluentCssVars.MessageBarErrorBg]);
+
+        // The spinner ramp: the five largest Fluent steps, medium default, with the spec strokes.
+        Assert.Equal("24px", flat[Css.Tokens.ProgressField.CircularSize.Xs]);
+        Assert.Equal("28px", flat[Css.Tokens.ProgressField.CircularSize.Sm]);
+        Assert.Equal("32px", flat[Css.Tokens.ProgressField.CircularSize.Md]);
+        Assert.Equal("36px", flat[Css.Tokens.ProgressField.CircularSize.Lg]);
+        Assert.Equal("44px", flat[Css.Tokens.ProgressField.CircularSize.Xl]);
+        Assert.Equal("2px", flat[Css.Tokens.ProgressField.CircularWidth.Xs]);
+        Assert.Equal("2px", flat[Css.Tokens.ProgressField.CircularWidth.Sm]);
+        Assert.Equal("3px", flat[Css.Tokens.ProgressField.CircularWidth.Md]);
+        Assert.Equal("4px", flat[Css.Tokens.ProgressField.CircularWidth.Xl]);
     }
 
     [Fact]

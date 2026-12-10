@@ -95,6 +95,12 @@
   flex-shrink: 0;
 }
 
+/* The status icon may carry its own colour; by default every theme points it at the text colour. */
+.flare-alert--info .flare-alert__icon { color: var(--flare-alert-info-icon-color); }
+.flare-alert--success .flare-alert__icon { color: var(--flare-alert-success-icon-color); }
+.flare-alert--warning .flare-alert__icon { color: var(--flare-alert-warning-icon-color); }
+.flare-alert--error .flare-alert__icon { color: var(--flare-alert-error-icon-color); }
+
 .flare-alert__content {
   flex: 1;
   /* A long unbroken phrase or URL has to wrap inside the card. Without this its min-content width

@@ -98,6 +98,16 @@ Fluent rather than as Material.
   in every state, as MD3 does. Pagination page buttons follow the 24/24/32/40/48 button ladder.
   Breadcrumb is a transparent navigation line whose chevron divider is 12/16/20px by size (16px at
   the medium default) in neutralForeground4, with item text on the Button typography of its size.
+- **Feedback is the Fluent overlay set.** Dialog and toast sit on colorNeutralBackground1
+  (#FFFFFF/#292929) - the same neutral plane as the app bar - with the 8px dialog corner and
+  shadow64, a 600px default width and the subtitle1 title, and the backdrop takes the shell's
+  overlay opacity (0.4 light, 0.5 dark). The toast pads 12px, takes the 4px corner and shadow8, and
+  tints its action with the brand; severity snackbars, like the alert, are Flare extensions. The
+  alert is the MessageBar: each intent paints a status fill, its frame and its icon (info on
+  neutralBackground3, error/warning/success on their statusBackground1), while the text stays
+  foreground1. Spinners follow the Fluent ramp - 24/28/32/36/44px with 2/3/4px strokes and the
+  32px medium as Md. A skeleton is the surface-variant placeholder and the empty state is a Flare
+  extension.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

@@ -98,6 +98,15 @@ Fluent называет часть элементов иначе, чем Materia
   24/24/32/40/48. Breadcrumb - прозрачная навигационная строка: шеврон-разделитель 12/16/20px по
   размеру (medium по умолчанию - 16px) в neutralForeground4, текст элемента - типографика Button
   своего размера.
+- **Обратная связь - оверлейный набор Fluent.** Диалог и toast стоят на colorNeutralBackground1
+  (#FFFFFF/#292929) - той же нейтральной плоскости, что и панель приложения, - с углом диалога
+  8px и shadow64, шириной 600px по умолчанию и заголовком subtitle1, а подложка берет прозрачность
+  оболочки (0.4 свет, 0.5 тьма). Toast держит padding 12px, угол 4px и shadow8, а действие красит
+  брендом; severity-варианты snackbar, как и alert, - расширения Flare. Alert - это MessageBar:
+  каждый intent красит статусный фон, рамку и иконку (info на neutralBackground3, error/warning/
+  success на своих statusBackground1), а текст остается foreground1. Спиннеры идут по шкале
+  Fluent - 24/28/32/36/44px со штрихами 2/3/4px и medium 32px как Md. Skeleton - заглушка на
+  surface-variant, empty state - расширение Flare.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.

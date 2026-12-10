@@ -58,6 +58,35 @@ public static class FluentCssVars
     public const string TabSelectedFg = "--flare-fluent-tab-selected-fg";
     /// <summary>App bar container (colorNeutralBackground1).</summary>
     public const string AppBarBg = "--flare-fluent-appbar-bg";
+    /// <summary>Neutral background1, the dialog and toast surface (colorNeutralBackground1).</summary>
+    public const string NeutralBg1 = "--flare-fluent-neutral-bg1";
+    /// <summary>Overlay backdrop opacity (colorBackgroundOverlay).</summary>
+    public const string OverlayOpacity = "--flare-fluent-overlay-opacity";
+
+    /// <summary>MessageBar info fill (colorNeutralBackground3).</summary>
+    public const string MessageBarInfoBg = "--flare-fluent-messagebar-info-bg";
+    /// <summary>MessageBar info frame (colorNeutralStroke1).</summary>
+    public const string MessageBarInfoBorder = "--flare-fluent-messagebar-info-border";
+    /// <summary>MessageBar info icon (colorNeutralForeground3).</summary>
+    public const string MessageBarInfoIcon = "--flare-fluent-messagebar-info-icon";
+    /// <summary>MessageBar error fill (colorStatusDangerBackground1).</summary>
+    public const string MessageBarErrorBg = "--flare-fluent-messagebar-error-bg";
+    /// <summary>MessageBar error frame (colorStatusDangerBorder1).</summary>
+    public const string MessageBarErrorBorder = "--flare-fluent-messagebar-error-border";
+    /// <summary>MessageBar error icon (colorStatusDangerForeground1).</summary>
+    public const string MessageBarErrorIcon = "--flare-fluent-messagebar-error-icon";
+    /// <summary>MessageBar warning fill (colorStatusWarningBackground1).</summary>
+    public const string MessageBarWarningBg = "--flare-fluent-messagebar-warning-bg";
+    /// <summary>MessageBar warning frame (colorStatusWarningBorder1).</summary>
+    public const string MessageBarWarningBorder = "--flare-fluent-messagebar-warning-border";
+    /// <summary>MessageBar warning icon (colorStatusWarningForeground3).</summary>
+    public const string MessageBarWarningIcon = "--flare-fluent-messagebar-warning-icon";
+    /// <summary>MessageBar success fill (colorStatusSuccessBackground1).</summary>
+    public const string MessageBarSuccessBg = "--flare-fluent-messagebar-success-bg";
+    /// <summary>MessageBar success frame (colorStatusSuccessBorder1).</summary>
+    public const string MessageBarSuccessBorder = "--flare-fluent-messagebar-success-border";
+    /// <summary>MessageBar success icon (colorStatusSuccessForeground1).</summary>
+    public const string MessageBarSuccessIcon = "--flare-fluent-messagebar-success-icon";
     /// <summary>Fluent shadow4, used by the tab focus indicator.</summary>
     public const string Shadow4 = "--flare-fluent-shadow-4";
 }

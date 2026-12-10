@@ -200,19 +200,24 @@ public class FluentUI2Tokens
         BorderWidth = "1px",
         Padding = "0.875rem 1rem",
         Gap = "0.75rem",
-        // Fluent's status containers, as its snackbar draws them; error keeps the error container.
-        InfoBg = "var(--flare-color-info-container)",
-        InfoColor = "var(--flare-color-on-info-container)",
-        InfoBorder = "var(--flare-color-info-container)",
-        SuccessBg = "var(--flare-color-success-container)",
-        SuccessColor = "var(--flare-color-on-success-container)",
-        SuccessBorder = "var(--flare-color-success-container)",
-        WarningBg = "var(--flare-color-warning-container)",
-        WarningColor = "var(--flare-color-on-warning-container)",
-        WarningBorder = "var(--flare-color-warning-container)",
-        ErrorBg = "var(--flare-color-error-container)",
-        ErrorColor = "var(--flare-color-on-error-container)",
-        ErrorBorder = "var(--flare-color-error-container)",
+        // MessageBar intents: Flare's alert is the inline message bar - the intent lives in the fill,
+        // the frame and the icon, while the text stays the neutral foreground.
+        InfoBg = "var(--flare-fluent-messagebar-info-bg, var(--flare-color-info-container))",
+        InfoColor = "var(--flare-color-on-surface)",
+        InfoIconColor = "var(--flare-fluent-messagebar-info-icon, var(--flare-color-on-surface))",
+        InfoBorder = "var(--flare-fluent-messagebar-info-border, var(--flare-color-info-container))",
+        SuccessBg = "var(--flare-fluent-messagebar-success-bg, var(--flare-color-success-container))",
+        SuccessColor = "var(--flare-color-on-surface)",
+        SuccessIconColor = "var(--flare-fluent-messagebar-success-icon, var(--flare-color-on-surface))",
+        SuccessBorder = "var(--flare-fluent-messagebar-success-border, var(--flare-color-success-container))",
+        WarningBg = "var(--flare-fluent-messagebar-warning-bg, var(--flare-color-warning-container))",
+        WarningColor = "var(--flare-color-on-surface)",
+        WarningIconColor = "var(--flare-fluent-messagebar-warning-icon, var(--flare-color-on-surface))",
+        WarningBorder = "var(--flare-fluent-messagebar-warning-border, var(--flare-color-warning-container))",
+        ErrorBg = "var(--flare-fluent-messagebar-error-bg, var(--flare-color-error-container))",
+        ErrorColor = "var(--flare-color-on-surface)",
+        ErrorIconColor = "var(--flare-fluent-messagebar-error-icon, var(--flare-color-on-surface))",
+        ErrorBorder = "var(--flare-fluent-messagebar-error-border, var(--flare-color-error-container))",
     };
 
     internal static readonly EmptyStateTokens EmptyState = new()
@@ -889,22 +894,19 @@ public class FluentUI2Tokens
         StopInset = "0px",
         StopColor = "var(--fc-main, var(--flare-color-primary))",
         BufferOpacity = "30%",
-        // Fluent's spinner scale runs 16..44px in eight steps, so four of these five land on it exactly.
-        // Md stays 40px - the value this theme has always declared - rather than dropping to Fluent's own
-        // 32px "medium" default, which would silently resize every existing spinner. That this theme sits a
-        // step above its spec default is a pre-existing fidelity question, tracked separately; it is not
-        // something to settle under a sizing refactor.
+        // Fluent's spinner scale runs 16..44px in eight steps; Flare's five steps take the five largest
+        // of them, so Md is the spec's medium default (32px).
         CircularSizeXs = "24px",  // spec: spinner (extra-small)
-        CircularSizeSm = "32px",  // spec: spinner (medium)
-        CircularSizeMd = "40px",  // spec: spinner (extra-large)
-        CircularSizeLg = "44px",  // spec: spinner (huge)
-        CircularSizeXl = "56px",
-        // Spec: 2px stroke up to the small spinner, 3px from medium up.
+        CircularSizeSm = "28px",  // spec: spinner (small)
+        CircularSizeMd = "32px",  // spec: spinner (medium, the default)
+        CircularSizeLg = "36px",  // spec: spinner (large)
+        CircularSizeXl = "44px",  // spec: spinner (huge)
+        // Spec: 2px stroke up to the small spinner, 3px from medium up, 4px for huge.
         CircularWidthXs = "2px",  // spec: strokeWidthThick
-        CircularWidthSm = "3px",  // spec: strokeWidthThicker
-        CircularWidthMd = "3px",
+        CircularWidthSm = "2px",
+        CircularWidthMd = "3px",  // spec: strokeWidthThicker
         CircularWidthLg = "3px",
-        CircularWidthXl = "4px",
+        CircularWidthXl = "4px",  // spec: strokeWidthThickest
         CircularCap = "butt",
         CircularGap = "0px",
         CircularIndeterminateRotationDuration = "1400ms",
@@ -1015,9 +1017,25 @@ public class FluentUI2Tokens
         [FluentCssVars.TabFg] = "#424242",
         [FluentCssVars.TabFgHover] = "#242424",
         [FluentCssVars.TabSelectedFg] = "#242424",
-        // colorNeutralBackground1. The app bar is background1 in Fluent, which is not the theme's
-        // surface role in every mode (dark surface is #1A1A1A, background1 is #292929).
+        // colorNeutralBackground1. The app bar, dialog and toast are background1 in Fluent, which is
+        // not the theme's surface role in every mode (dark surface is #1A1A1A, background1 is #292929).
         [FluentCssVars.AppBarBg] = "#FFFFFF",
+        [FluentCssVars.NeutralBg1] = "#FFFFFF",
+        // colorBackgroundOverlay: the dialog and drawer backdrop.
+        [FluentCssVars.OverlayOpacity] = "0.4",
+        // MessageBar intents: fill, frame and icon, as the FlareAlert severity maps onto them.
+        [FluentCssVars.MessageBarInfoBg] = "#F5F5F5",
+        [FluentCssVars.MessageBarInfoBorder] = "#D1D1D1",
+        [FluentCssVars.MessageBarInfoIcon] = "#616161",
+        [FluentCssVars.MessageBarErrorBg] = "#FDF3F4",
+        [FluentCssVars.MessageBarErrorBorder] = "#EEACB2",
+        [FluentCssVars.MessageBarErrorIcon] = "#B10E1C",
+        [FluentCssVars.MessageBarWarningBg] = "#FFF9F5",
+        [FluentCssVars.MessageBarWarningBorder] = "#FDCFB4",
+        [FluentCssVars.MessageBarWarningIcon] = "#BC4B09",
+        [FluentCssVars.MessageBarSuccessBg] = "#F1FAF1",
+        [FluentCssVars.MessageBarSuccessBorder] = "#9FD89F",
+        [FluentCssVars.MessageBarSuccessIcon] = "#0E700E",
         [FluentCssVars.Shadow4] = "0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14)",
 
         // Switch - Fluent UI 2: 1px border, white thumb, hover track fill, double focus ring.
@@ -1277,13 +1295,15 @@ public class FluentUI2Tokens
     {
         Radius = "var(--flare-shape-small)",
         MinHeight = "3rem",
-        PaddingBlock = "0.875rem",
+        // The Toast reset's 12px padding on all sides.
+        PaddingBlock = "0.75rem",
+        PaddingInline = "0.75rem",
         CloseOpacity = "0.75",
         MinWidth = "20rem",
         MaxWidth = "36rem",
         ProviderOffset = "0px",
         // Fluent toast: colorNeutralBackground1 / colorNeutralForeground1, the action in colorBrandForeground1, shadow8. Intents use the theme's status containers rather than Material's accent containers.
-        Bg = "var(--flare-color-surface)",
+        Bg = "var(--flare-fluent-neutral-bg1, var(--flare-color-surface))",
         Color = "var(--flare-color-on-surface)",
         ActionColor = "var(--flare-color-primary)",
         Shadow = "0 0 2px var(--flare-shadow-penumbra), 0 4px 8px var(--flare-shadow-umbra)",
@@ -1303,7 +1323,7 @@ public class FluentUI2Tokens
         Radius = "var(--flare-shape-large)",
         IconSize = "1.5rem",
         // Fluent dialog surface: colorNeutralBackground1 / colorNeutralForeground1 at shadow64.
-        Bg = "var(--flare-color-surface)",
+        Bg = "var(--flare-fluent-neutral-bg1, var(--flare-color-surface))",
         Shadow = "0 0 8px var(--flare-shadow-penumbra), 0 32px 64px var(--flare-shadow-umbra)",
         // Fluent's dialog is 600px wide at its default size, with a 20px/28px title.
         MinWidth = "17.5rem",
@@ -1438,7 +1458,8 @@ public class FluentUI2Tokens
 
     internal static readonly ScrimTokens Scrim = new()
     {
-        Opacity = "0.32",
+        // colorBackgroundOverlay: 0.4 in the light shell, 0.5 in the dark one.
+        Opacity = "var(--flare-fluent-overlay-opacity, 0.32)",
     };
 
     // Fluent's touch guidance is 44px, not Material's 48dp. The control keeps its drawn size and the
@@ -1809,6 +1830,21 @@ public class FluentUI2Tokens
             [FluentCssVars.TabFgHover] = "#FFFFFF",
             [FluentCssVars.TabSelectedFg] = "#FFFFFF",
             [FluentCssVars.AppBarBg] = "#292929",
+            [FluentCssVars.NeutralBg1] = "#292929",
+            // colorBackgroundOverlay is darker in the dark mode.
+            [FluentCssVars.OverlayOpacity] = "0.5",
+            [FluentCssVars.MessageBarInfoBg] = "#141414",
+            [FluentCssVars.MessageBarInfoBorder] = "#666666",
+            [FluentCssVars.MessageBarInfoIcon] = "#ADADAD",
+            [FluentCssVars.MessageBarErrorBg] = "#3B0509",
+            [FluentCssVars.MessageBarErrorBorder] = "#C50F1F",
+            [FluentCssVars.MessageBarErrorIcon] = "#DC626D",
+            [FluentCssVars.MessageBarWarningBg] = "#4A1E04",
+            [FluentCssVars.MessageBarWarningBorder] = "#F7630C",
+            [FluentCssVars.MessageBarWarningIcon] = "#F98845",
+            [FluentCssVars.MessageBarSuccessBg] = "#052505",
+            [FluentCssVars.MessageBarSuccessBorder] = "#107C10",
+            [FluentCssVars.MessageBarSuccessIcon] = "#54B054",
             [FluentCssVars.Shadow4] = "0 0 2px rgba(0,0,0,0.24), 0 2px 4px rgba(0,0,0,0.28)",
         };
         return dict;

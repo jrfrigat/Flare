@@ -24,26 +24,34 @@ public static class Alert
 
     /// <summary>Fill of an info alert.</summary>
     public const string InfoBg = "--flare-alert-info-bg";
-    /// <summary>Text and icon colour of an info alert.</summary>
+    /// <summary>Text colour of an info alert.</summary>
     public const string InfoColor = "--flare-alert-info-color";
+    /// <summary>Icon colour of an info alert.</summary>
+    public const string InfoIconColor = "--flare-alert-info-icon-color";
     /// <summary>Outline of an outlined info alert.</summary>
     public const string InfoBorder = "--flare-alert-info-border";
     /// <summary>Fill of a success alert.</summary>
     public const string SuccessBg = "--flare-alert-success-bg";
-    /// <summary>Text and icon colour of a success alert.</summary>
+    /// <summary>Text colour of a success alert.</summary>
     public const string SuccessColor = "--flare-alert-success-color";
+    /// <summary>Icon colour of a success alert.</summary>
+    public const string SuccessIconColor = "--flare-alert-success-icon-color";
     /// <summary>Outline of an outlined success alert.</summary>
     public const string SuccessBorder = "--flare-alert-success-border";
     /// <summary>Fill of a warning alert.</summary>
     public const string WarningBg = "--flare-alert-warning-bg";
-    /// <summary>Text and icon colour of a warning alert.</summary>
+    /// <summary>Text colour of a warning alert.</summary>
     public const string WarningColor = "--flare-alert-warning-color";
+    /// <summary>Icon colour of a warning alert.</summary>
+    public const string WarningIconColor = "--flare-alert-warning-icon-color";
     /// <summary>Outline of an outlined warning alert.</summary>
     public const string WarningBorder = "--flare-alert-warning-border";
     /// <summary>Fill of an error alert.</summary>
     public const string ErrorBg = "--flare-alert-error-bg";
-    /// <summary>Text and icon colour of an error alert.</summary>
+    /// <summary>Text colour of an error alert.</summary>
     public const string ErrorColor = "--flare-alert-error-color";
+    /// <summary>Icon colour of an error alert.</summary>
+    public const string ErrorIconColor = "--flare-alert-error-icon-color";
     /// <summary>Outline of an outlined error alert.</summary>
     public const string ErrorBorder = "--flare-alert-error-border";
 }
