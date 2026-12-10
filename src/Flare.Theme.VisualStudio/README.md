@@ -113,6 +113,11 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   the drawer and breadcrumb follow Fluent and belong to the host's tool-window chrome, and the
   bottom bar is a Flare extension. Pagination is a Flare extension on the theme's control grid
   (24/24/28/36/44), the same as buttons and fields.
+- **Presentation is the IDE's list view.** The grid and table keep Flare's compact geometry on the
+  IDE's neutral chrome; list rows take the accent selection pair, the listbox keeps the measured
+  22px rows on a 24px pitch, and the tree keeps its 24px target around a 16px glyph. Timeline,
+  stepper and charts inherit the Fluent records - the chart marks are the theme's thin, square set
+  on the IDE palette.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style
