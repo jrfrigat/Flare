@@ -1,5 +1,7 @@
 using Flare.Abstractions;
 using Flare.Components.Scheduler;
+using Flare.Theme.FluentUI2;
+using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -55,6 +57,43 @@ public sealed class SchedulerSpecTokensTests
         Assert.Equal("#B00020", colors.Error);
         Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Medium]);
         Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+    }
+
+    [Fact]
+    public void Fluent2_SchedulerUsesTheNeutralRoleMap()
+    {
+        var theme = new FluentUI2Theme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var scheduler = new SchedulerTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), scheduler[SchedulerNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), scheduler[SchedulerNames.HeaderSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), scheduler[SchedulerNames.AllDaySurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.PrimaryContainer), scheduler[SchedulerNames.EventSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimaryContainer), scheduler[SchedulerNames.EventColor]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), scheduler[SchedulerNames.EventHoverSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), scheduler[SchedulerNames.TodaySurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), scheduler[SchedulerNames.SlotLine]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Outline), scheduler[SchedulerNames.MajorLine]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Error), scheduler[SchedulerNames.NowColor]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), scheduler[SchedulerNames.Radius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), scheduler[SchedulerNames.EventRadius]);
+
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#F5F5F5", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#EBEBEB", palette.Light.SurfaceContainer);
+        Assert.Equal("#CFE4F7", palette.Light.PrimaryContainer);
+        Assert.Equal("#003966", palette.Light.OnPrimaryContainer);
+        Assert.Equal("#EBEBEB", palette.Light.SecondaryContainer);
+        Assert.Equal("#E0E0E0", palette.Light.OutlineVariant);
+        Assert.Equal("#B10E1C", palette.Light.Error);
+        Assert.Equal("6px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+
+        // Fluent's own panels are background1; the dark surface is darker than it.
+        Assert.Equal("#1A1A1A", palette.Dark.Surface);
+        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.NeutralBg1]);
     }
 
     private static void AssertMaterialScheduler(ITheme theme)

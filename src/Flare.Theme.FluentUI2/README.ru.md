@@ -136,6 +136,14 @@ Fluent называет часть элементов иначе, чем Materia
   Собственные панели Fluent живут на colorNeutralBackground1 (темный фон #292929, а не surface
   #1A1A1A); token-запись add-on не входит в тему - приложение, которому нужна диаграмма на
   background1, мапит `GanttTokens`.
+- **Планировщик - расширение Flare.** В Fluent v9 планировщика нет, поэтому календарь Flare берет
+  роли темы: доска на surface с углом 6px, шапки на surface-container-low (#F5F5F5), полоса
+  all-day и фон выходных на surface-container (#EBEBEB), события на primary-container (#CFE4F7)
+  с углом 4px и текстом on-primary-container (#003966), hover - secondary-container (#EBEBEB),
+  today - secondary-container, линия now - error (#B10E1C), сетка - outline-variant и outline.
+  Hover нейтрально сереет событие под указателем, а собственные панели Fluent живут на
+  colorNeutralBackground1 (#292929 в темной, не surface #1A1A1A); token-запись планировщика не
+  входит в тему - приложение мапит `SchedulerTokens`.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.

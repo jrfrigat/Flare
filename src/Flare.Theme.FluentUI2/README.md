@@ -137,6 +137,15 @@ Fluent rather than as Material.
   in tertiary (#8764B8). Fluent's own panels sit on colorNeutralBackground1 (the dark background is
   #292929, not the #1A1A1A surface); the add-on token record is not part of a theme, so an app
   that wants the chart on background1 maps `GanttTokens`.
+- **The scheduler is a Flare extension.** Fluent v9 has no scheduler, so Flare's calendar takes
+  the theme's roles: the board on surface with the 6px corner, headers on surface-container-low
+  (#F5F5F5), the all-day band and weekend shading on surface-container (#EBEBEB), events on
+  primary-container (#CFE4F7) at the 4px corner with on-primary-container (#003966) text, a
+  secondary-container (#EBEBEB) hover, today on secondary-container, the now line in error
+  (#B10E1C), and the grid on outline-variant and outline. The hover neutrally tones an event grey
+  under the pointer, and Fluent's own panels sit on colorNeutralBackground1 (#292929 in dark, not
+  the #1A1A1A surface); the scheduler token record is not part of a theme, so apps map
+  `SchedulerTokens`.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare
