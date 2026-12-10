@@ -164,6 +164,12 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   frame, and body-small time and rate labels. The signature pad is a surface canvas in an outline
   frame at the 8px corner with an on-surface stroke. The control icons and the volume slider are
   package tokens that fall back to the spacing scale.
+- **The barcode is a Flare extension.** Material has no linear barcode, so Flare draws it
+  scan-safe: the bars and their caption in black on a white ground whatever the theme, because a
+  recolored symbol may stop scanning. The invalid fallback is the Material quiet surface -
+  surface-container at the 8px corner with on-surface-variant body-small text - and the caption is
+  label-medium with the wider barcode tracking. The bar/ground pair is a package token an app can
+  override, but the default is deliberately literal.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed
