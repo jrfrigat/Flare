@@ -127,6 +127,14 @@ Liquid Glass - это эстетика, а не каталог компонен�
   dark-on-light, задает пару явно. Fallback-надпись держит ту же пару размером body-small, а
   плашка иконки - surface со своим радиусом; оба размера - пакетные токены. Символ остается
   плоским: rim и sheen остаются у компонентов, которые их рисуют.
+- **Редактор форматированного текста - расширение Flare.** В Liquid Glass WYSIWYG-редактора нет,
+  поэтому редактор Flare берет роли темы: рамка на surface с границей outline-variant 1px и углом
+  14px, при фокусе - рамка primary с focus-ring; тулбар на surface-container-low с разделителями
+  outline-variant и тулами на on-surface, которые на hover дают 12%, а активные - 16% primary с
+  иконкой primary; контент - body-large на on-surface с placeholder on-surface-variant; input
+  ссылки - body-small на surface в рамке outline, при фокусе - primary. Рамка остается плоской:
+  rim и sheen остаются у компонентов, которые их рисуют; коробки тулов и подписи заголовков -
+  пакетные токены.
 - **Обратная связь - стеклянный оверлей.** Диалог - стеклянная панель на content-tint: тинт,
   sheen, кромка 1px и тень rim-plus-float, крупный угол 28px; snackbar - более темная стеклянная
   капсула с углом 20px и рантом; alert - капсула 20px без рамки с тем же sheen и inset-рантом.

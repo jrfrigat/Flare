@@ -129,6 +129,14 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
   pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
   package tokens. The symbol stays flat - rim and sheen stay with the components that paint them.
+- **The rich text editor is a Flare extension.** Liquid Glass has no WYSIWYG editor, so Flare's
+  editor takes the theme's roles: the frame on surface with an outline-variant 1px border at the
+  14px corner and a primary frame with the focus ring while focused, the toolbar on
+  surface-container-low with outline-variant separators and on-surface tools that hover at 12% and
+  turn primary-16% with a primary icon when active, the content in body-large on-surface with an
+  on-surface-variant placeholder, and the link input in body-small on surface inside an outline
+  frame that turns primary on focus. The frame stays flat - rim and sheen stay with the components
+  that paint them - and the tool boxes and heading labels are package tokens.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule

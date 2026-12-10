@@ -2,6 +2,7 @@ using Flare.Abstractions;
 using Flare.Components.RichTextEditor;
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -155,6 +156,51 @@ public sealed class RichTextEditorSpecTokensTests
         Assert.Equal("#56616C", palette.Dark.Outline);
         Assert.Equal("#3A434D", palette.Dark.OutlineVariant);
         Assert.Equal("#5B9BE0", palette.Dark.Primary);
+    }
+
+    [Fact]
+    public void LiquidGlass_RichTextEditorUsesTheGlassRoleMap()
+    {
+        var theme = new LiquidGlassTheme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var rte = new RichTextEditorTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), rte[RteNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), rte[RteNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), rte[RteNames.OnSurfaceVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), rte[RteNames.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Outline), rte[RteNames.Outline]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), rte[RteNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), rte[RteNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), rte[RteNames.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), rte[RteNames.ShapeExtraSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyLarge.Size), rte[RteNames.TypescaleBodyLargeSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyLarge.Weight), rte[RteNames.TypescaleBodyLargeWeight]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Size), rte[RteNames.TypescaleBodySmallSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Weight), rte[RteNames.TypescaleBodySmallWeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S20)} * 4)", rte[RteNames.LinkInputMinWidth]);
+
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#1C1C1E", palette.Light.OnSurface);
+        Assert.Equal("#6C6C70", palette.Light.OnSurfaceVariant);
+        Assert.Equal("#FBFBFD", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#C6C6C8", palette.Light.Outline);
+        Assert.Equal("#E5E5EA", palette.Light.OutlineVariant);
+        Assert.Equal("#007AFF", palette.Light.Primary);
+        Assert.Equal("14px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("6px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+        Assert.Equal("0.9375rem", flat[Flare.Css.Tokens.Typography.BodyLarge.Size]);
+        Assert.Equal("0.8125rem", flat[Flare.Css.Tokens.Typography.BodySmall.Size]);
+
+        // The dark glass scheme flips the on-surface pair.
+        Assert.Equal("#1C1C1E", palette.Dark.Surface);
+        Assert.Equal("#FFFFFF", palette.Dark.OnSurface);
+        Assert.Equal("#AEAEB2", palette.Dark.OnSurfaceVariant);
+        Assert.Equal("#161618", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#48484A", palette.Dark.Outline);
+        Assert.Equal("#38383A", palette.Dark.OutlineVariant);
+        Assert.Equal("#0A84FF", palette.Dark.Primary);
     }
 
     private static void AssertMaterialRichTextEditor(ITheme theme)
