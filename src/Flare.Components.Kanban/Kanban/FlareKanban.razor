@@ -21,7 +21,7 @@
                                role="region"
                                aria-label="@col.Title">
                     <div class="@Css.Classes.Kanban.ColumnHeader"
-                         style="@(col.Color != null ? $"border-top:3px solid {col.Color}" : "")">
+                         style="@(col.Color != null ? $"--_kanban-column-accent: {col.Color}" : "")">
                         @if (ColumnTemplate is not null)
                         {
                             @ColumnTemplate(new KanbanColumnTemplateContext(col, colCards))
@@ -187,8 +187,7 @@
             <FlareText Typo="TypographyScale.BodyMedium">@c.Title</FlareText>
             @if (c.Description is not null)
             {
-                <FlareText Typo="TypographyScale.BodySmall"
-                           Style="color:var(--flare-color-on-surface-variant);margin-top:0.25rem;">@c.Description</FlareText>
+                <FlareText Typo="TypographyScale.BodySmall" Class="@Css.Classes.Kanban.Description">@c.Description</FlareText>
             }
         }
     </text>;

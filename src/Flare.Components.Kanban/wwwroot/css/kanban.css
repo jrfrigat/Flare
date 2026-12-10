@@ -24,6 +24,9 @@
     padding: var(--flare-kanban-spacing-5, var(--flare-spacing-5)) var(--flare-kanban-spacing-6, var(--flare-spacing-6));
     border-bottom: var(--flare-kanban-border-width, var(--flare-border-width)) var(--flare-kanban-border-style, var(--flare-border-style)) var(--flare-kanban-outline-variant, var(--flare-color-outline-variant));
     background: var(--flare-kanban-surface-container, var(--flare-color-surface-container));
+    /* The column's colour is an inset stripe, so an uncoloured column keeps its height and the
+       stripe width stays a token. --_kanban-column-accent is set by the component per column. */
+    box-shadow: inset 0 var(--flare-kanban-column-accent-width, calc(var(--flare-border-width) * 3)) 0 0 var(--_kanban-column-accent, transparent);
 }
 
 .flare-kanban__count {
@@ -87,7 +90,12 @@
 /* Keyboard focus ring (owned here since Kanban is its own package). */
 .flare-kanban__card:focus-visible {
     outline: var(--flare-kanban-focus-ring, var(--flare-focus-ring));
-    outline-offset: 2px;
+    outline-offset: var(--flare-kanban-focus-ring-offset, var(--flare-spacing-1));
+}
+
+.flare-kanban__card-description {
+    color: var(--flare-kanban-on-surface-variant, var(--flare-color-on-surface-variant));
+    margin-top: var(--flare-kanban-spacing-2, var(--flare-spacing-2));
 }
 
 .flare-kanban__tag {

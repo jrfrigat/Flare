@@ -20,4 +20,6 @@ public static class Kanban
     public const string Virtual = "flare-kanban--virtual";
     /// <summary>The <c>flare-kanban__tag</c> CSS class.</summary>
     public const string Tag = "flare-kanban__tag";
+    /// <summary>The <c>flare-kanban__card-description</c> CSS class.</summary>
+    public const string Description = "flare-kanban__card-description";
 }

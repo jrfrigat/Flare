@@ -7,6 +7,10 @@ public static class Vars
     public const string Elevation2 = "--flare-kanban-elevation-2";
     /// <summary>Keyboard focus outline of a card.</summary>
     public const string FocusRing = "--flare-kanban-focus-ring";
+    /// <summary>Distance between a focused card and its focus ring.</summary>
+    public const string FocusRingOffset = "--flare-kanban-focus-ring-offset";
+    /// <summary>Height of the colored stripe at the top of a column header.</summary>
+    public const string ColumnAccentWidth = "--flare-kanban-column-accent-width";
     /// <summary>CSS custom property <c>--flare-kanban-spacing-6</c>.</summary>
     public const string Spacing6 = "--flare-kanban-spacing-6";
     /// <summary>CSS custom property <c>--flare-kanban-spacing-4</c>.</summary>

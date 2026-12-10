@@ -11,6 +11,10 @@ public sealed record KanbanTokens
     [CssVar(Names.Elevation2)] public string Elevation2 { get; init; } = Var(Css.Tokens.Elevation.Level2);
     /// <summary>Keyboard focus outline of a card.</summary>
     [CssVar(Names.FocusRing)] public string FocusRing { get; init; } = Var(Css.Tokens.Vars.FocusRing);
+    /// <summary>Distance between a focused card and its focus ring.</summary>
+    [CssVar(Names.FocusRingOffset)] public string FocusRingOffset { get; init; } = Var(Css.Tokens.Spacing.S1);
+    /// <summary>Height of the colored stripe at the top of a column header.</summary>
+    [CssVar(Names.ColumnAccentWidth)] public string ColumnAccentWidth { get; init; } = $"calc({Var(Css.Tokens.Border.Width)} * 3)";
     /// <summary>Design override for <c>--flare-kanban-spacing-6</c>.</summary>
     [CssVar(Names.Spacing6)] public string Spacing6 { get; init; } = Var(Css.Tokens.Spacing.S6);
     /// <summary>Design override for <c>--flare-kanban-spacing-4</c>.</summary>
