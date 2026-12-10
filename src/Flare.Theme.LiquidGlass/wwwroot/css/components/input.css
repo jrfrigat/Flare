@@ -21,6 +21,19 @@
         box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 4px var(--flare-liquid-glow);
     }
 
+    /* The borderless well has no hover line and no hover wash: the sheen and the field's own fill
+       carry the feedback. Explicit outlined/filled variants keep their own states. */
+    .flare-input:not(.flare-input-variant--outlined):not(.flare-input-variant--filled) .flare-input__field:hover {
+        border-bottom-color: transparent;
+        background-image: none;
+    }
+
+    /* A disabled field keeps the translucent fill and drops the underline the shared rule draws. */
+    .flare-input:not(.flare-input-variant--outlined):not(.flare-input-variant--filled).flare-input--disabled .flare-input__field {
+        background: var(--flare-input-bg);
+        border-bottom-color: transparent;
+    }
+
     .flare-checkbox__indicator,
     .flare-radio__indicator {
         background-color: var(--flare-liquid-tint-strong);

@@ -171,6 +171,49 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         await WaitForFrameAsync(page, outlinedFrame, AeroCssVars.Glow);
     }
 
+    [Fact]
+    public async Task LiquidGlassFieldKeepsTheBorderlessWell()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'liquid-glass');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/field-spec");
+        var defaultFrame = $"#field-md .{Css.Classes.Input.Field}";
+        var disabledFrame = $"#field-md-disabled .{Css.Classes.Input.Field}";
+        await page.WaitForSelectorAsync(
+            $".{Css.Classes.Theme.ForTheme("liquid-glass")} {defaultFrame}");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+
+        // Hover adds neither a line nor a wash - the sheen and the fill carry the feedback.
+        await page.Locator(defaultFrame).HoverAsync();
+        await page.WaitForFunctionAsync(
+            """
+            sel => {
+              const s = getComputedStyle(document.querySelector(sel));
+              return s.borderBottomColor === 'rgba(0, 0, 0, 0)' && s.backgroundImage === 'none';
+            }
+            """,
+            defaultFrame);
+
+        // Disabled keeps the translucent fill and draws no underline.
+        var disabled = await page.EvaluateAsync<string[]>(
+            """
+            ([sel, fillName]) => {
+              const el = document.querySelector(sel);
+              const s = getComputedStyle(el);
+              const probe = document.createElement('span');
+              probe.style.color = getComputedStyle(el).getPropertyValue(fillName).trim();
+              document.body.appendChild(probe);
+              const fill = getComputedStyle(probe).color;
+              probe.remove();
+              return [s.backgroundColor, s.borderBottomColor, fill];
+            }
+            """,
+            new[] { disabledFrame, Css.Tokens.InputField.FilledBg });
+        Assert.Equal(disabled[2], disabled[0]);
+        Assert.Equal("rgba(0, 0, 0, 0)", disabled[1]);
+    }
+
     private static Task WaitForFrameAsync(IPage page, string selector, string token) =>
         page.WaitForFunctionAsync(
             """

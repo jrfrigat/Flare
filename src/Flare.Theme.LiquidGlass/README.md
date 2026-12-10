@@ -51,6 +51,13 @@ map, so the table below is the platform-control vocabulary the look belongs to.
 - **The sheen IS the feedback** - the theme sets its state-layer tokens to `transparent` and expresses
   hover and press with saturation and brightness instead of an overlay.
 - **A liquid squash on press** (`scale(0.96)`) on every button variant.
+- **Fields are translucent borderless wells.** A soft inner shadow and the theme's rounded field radius
+  sit on the iOS-style translucent fill (12% light, 24% dark), and focus answers with a 1px accent
+  border and the wide blue liquid glow. Hover adds neither a line nor a wash - the fill is the
+  feedback - and a disabled field keeps the same translucent fill without an underline. The height
+  ramp is the Flare grid (28/36/44/52/60; Md is the 44px iOS tap target), the text follows it, and a
+  label sits above the well unless `FloatingLabel="true"` is set. The explicit filled and outlined
+  variants keep their own frames as Flare extensions.
 - **The FAB is a fully round glass orb** - a circle at every square step and a capsule when extended,
   with the theme's sheen, rim highlight and press squash (the one step that tightens further, to
   0.94).

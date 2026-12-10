@@ -528,6 +528,9 @@ internal class LiquidGlassTokens
         // Stated here rather than taken from the Material record, whose focus indicator follows its own spec.
         FocusRing = "inset 0 -3px 0 0 var(--fc-main, var(--flare-color-primary))",
         FocusBorderBottomColor = "var(--flare-input-border-bottom-color)",
+        // The glass look answers with its sheen, not a hover wash; the state-layer tokens are transparent
+        // theme-wide and the field follows them.
+        HoverStateLayer = "none",
         ErrorHoverIndicator = "color-mix(in srgb, var(--flare-color-on-surface) 8%, var(--flare-color-error))",
         OutlinedRadius = "var(--flare-shape-medium)",
         BorderColor = "transparent",
