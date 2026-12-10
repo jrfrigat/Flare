@@ -4,6 +4,7 @@ using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 
 namespace Flare.Core.Tests;
@@ -112,5 +113,22 @@ public sealed class CarouselSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
         Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.CarouselField.DotActiveBackground]);
+    }
+
+    [Fact]
+    public void VisualStudio_CarouselUsesTheToolWindowChrome()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        // The panel is the measured tool-window surface; arrows are compact chrome controls in the
+        // chrome outline and text, and the selected dot takes the accent.
+        Assert.Equal("var(--flare-shape-large)", flat[Css.Tokens.CarouselField.Radius]);
+        Assert.Equal("6px", flat[Css.Tokens.Shape.Large]);
+        Assert.Equal("var(--flare-vs-chrome-tool-window)", flat[Css.Tokens.CarouselField.Background]);
+        Assert.Equal("var(--flare-spacing-16)", flat[Css.Tokens.CarouselField.ArrowSize]);
+        Assert.Equal("var(--flare-vs-chrome-text)", flat[Css.Tokens.CarouselField.ArrowColor]);
+        Assert.Equal("1px solid var(--flare-vs-chrome-outline)", flat[Css.Tokens.CarouselField.ArrowBorder]);
+        Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
+        Assert.Equal("var(--flare-color-primary)", flat[Css.Tokens.CarouselField.DotActiveBackground]);
     }
 }

@@ -792,6 +792,22 @@ internal class VisualStudioTokens
         Dialog = FluentUI2Tokens.Design.Dialog with { Radius = "var(--flare-shape-large)", Bg = "var(--flare-vs-chrome-tool-window)" },
         Popover = FluentUI2Tokens.Design.Popover with { Radius = "var(--flare-shape-large)", Shadow = "var(--flare-elevation-3)" },
         Snackbar = FluentUI2Tokens.Design.Snackbar with { Radius = "var(--flare-shape-small)", Bg = "var(--flare-vs-chrome-tool-window)" },
+        // The carousel is a Flare extension on the tool-window chrome: a measured IDE panel with a
+        // ChromeOutline frame on the arrows and the accent on the selected dot. It overrides the
+        // Fluent record, whose foreground variable this theme does not declare.
+        Carousel = FluentUI2Tokens.Design.Carousel with
+        {
+            Radius = "var(--flare-shape-large)",
+            Background = "var(--flare-vs-chrome-tool-window)",
+            ArrowSize = "var(--flare-spacing-16)",
+            ArrowBackground = "var(--flare-vs-chrome-tool-window)",
+            ArrowBackgroundHover = "var(--flare-vs-chrome-hover)",
+            ArrowColor = "var(--flare-vs-chrome-text)",
+            ArrowBorder = "1px solid var(--flare-vs-chrome-outline)",
+            ArrowBlur = "0",
+            DotsGap = "var(--flare-spacing-4)",
+            DotActiveBackground = "var(--flare-color-primary)",
+        },
         // The drawer toggle keeps the burger this theme drew before the Fluent record took the Hamburger's size and shape.
         Layout = FluentUI2Tokens.Design.Layout with { AppBarToggleSize = "36px", AppBarToggleGlyphWidth = "18px", AppBarToggleGlyphHeight = "14px", AppBarToggleBarThickness = "2px", AppBarToggleRadius = "var(--flare-shape-full)", AppBarBg = "var(--flare-color-surface)" },
         // The Fluent bar names a Fluent-only background variable this theme does not declare; the IDE

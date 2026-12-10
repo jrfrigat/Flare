@@ -118,6 +118,11 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   22px rows on a 24px pitch, and the tree keeps its 24px target around a 16px glyph. Timeline,
   stepper and charts inherit the Fluent records - the chart marks are the theme's thin, square set
   on the IDE palette.
+- **The carousel is a Flare extension.** Visual Studio has no carousel, so Flare's sits on the
+  tool-window panel: the 6px panel corner, the chrome surface, compact 32px arrows framed in the
+  chrome outline and painted in the chrome text (hovering on the chrome hover surface), and the
+  accent on the selected dot. The dots keep the Fluent state washes and the 4px selected corner;
+  the overlaid placement is Flare's.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style
