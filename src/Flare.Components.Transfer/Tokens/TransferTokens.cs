@@ -49,4 +49,6 @@ public sealed record TransferTokens
     [CssVar(Names.Spacing2)] public string Spacing2 { get; init; } = Var(Css.Tokens.Spacing.S2);
     /// <summary>Design override for <c>--flare-transfer-touch-target-min</c>.</summary>
     [CssVar(Names.TouchTargetMin)] public string TouchTargetMin { get; init; } = Var(Css.Tokens.TouchField.TargetMin);
+    /// <summary>Design override for <c>--flare-transfer-list-max-height</c>.</summary>
+    [CssVar(Names.ListMaxHeight)] public string ListMaxHeight { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 3.75)";
 }

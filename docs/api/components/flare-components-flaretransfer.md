@@ -9,6 +9,7 @@
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
 | `ItemLabel` | `Func<TItem, string>?` | `` | Parameter |  | Function that returns the display text for an item. |
+| `ListMaxHeight` | `string?` | `` | Parameter |  | Maximum height of each list as a CSS length. Null uses the Transfer token. |
 | `SourceItems` | `IReadOnlyList<TItem>?` | `` | Parameter |  | Items available in the source (left) panel. |
 | `SourceTitle` | `string?` | `` | Parameter |  | Header label shown above the source panel; when null, the localized default is used. |
 | `TargetItems` | `IReadOnlyList<TItem>?` | `` | Parameter |  | Items already placed in the target (right) panel. |

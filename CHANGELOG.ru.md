@@ -13,6 +13,7 @@
 - `FlareDataGrid.FilterMenuMaxHeight` ограничивает высоту списка значений в меню фильтра колонки; значение по умолчанию перенесено в токен DataGrid `--flare-datagrid-filter-menu-list-max-height`.
 - `FlareDataGrid.ColumnPickerMaxHeight` и `DataGridFilterBuilder.MaxHeight` ограничивают выбор колонок и дерево конструктора фильтров; значения по умолчанию живут в токенах DataGrid.
 - `FlareTextArea.MaxHeight` ограничивает высоту контрола CSS-длиной и имеет приоритет над ограничением по строкам `MaxLines`.
+- Список подсказок CodeBlock и списки Transfer берут предел высоты из `--flare-codeblock-suggestions-max-height` и `--flare-transfer-list-max-height`, с переопределением `MaxHeight`/`ListMaxHeight`.
 - `FlareMenuButton` открывает `FlareMenu` с кнопки: ARIA всплывающего окна стоит на самой кнопке, шеврон следует размеру кнопки и поворачивается, пока меню открыто, а `ButtonClass`/`CaretClass` позволяют более крупному контролу оформить обе части. `FlareSplitButton` собирает из него свой триггер.
 
 ### Изменено

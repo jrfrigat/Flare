@@ -10,6 +10,11 @@
         <FlareCodeBlock @bind-Value="_codeJson" Language="json" Rows="6" ReadOnly="false" />
     </FlareStack>
     <FlareStack Gap="FlareSpacing.None">
+        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockEnd="FlareSpacing.Custom" MarginBlockEndValue="0.5rem">C# - suggestions capped at 8rem</FlareText>
+        <FlareCodeBlock @bind-Value="_codeSuggest" Language="csharp" Rows="6" ReadOnly="false"
+                        SuggestionProvider="SuggestAsync" MaxSuggestions="20" MaxHeight="8rem" />
+    </FlareStack>
+    <FlareStack Gap="FlareSpacing.None">
         <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockEnd="FlareSpacing.Custom" MarginBlockEndValue="0.5rem">Read-only</FlareText>
         <FlareCodeBlock Value="@_codeReadOnly" Language="csharp" />
     </FlareStack>
@@ -31,6 +36,21 @@
           "stable": true
         }
         """;
+
+    private string _codeSuggest = "// Type a letter to see suggestions.\n";
+
+    private static readonly string[] _suggestionWords =
+    [
+        "alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa",
+        "lambda", "mu", "nu", "xi", "omicron", "pi", "rho", "sigma", "tau", "upsilon",
+    ];
+
+    private static ValueTask<IReadOnlyList<FlareCodeSuggestion>> SuggestAsync(FlareCodeContext context)
+    {
+        var list = new List<FlareCodeSuggestion>(_suggestionWords.Length);
+        foreach (var word in _suggestionWords) list.Add(new(word, word));
+        return ValueTask.FromResult<IReadOnlyList<FlareCodeSuggestion>>(list);
+    }
 
     private const string _codeReadOnly = "// Read-only mode - editing is disabled.\npublic static void Main() { }";
 }

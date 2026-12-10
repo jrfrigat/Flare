@@ -12,6 +12,7 @@
 | `Language` | `string` | `"csharp"` | Parameter |  | highlight.js language hint (e.g. "csharp", "javascript"). |
 | `LineNumbers` | `bool` | `false` | Parameter |  | Shows line numbers in the left gutter when true. |
 | `Markers` | `IReadOnlyList<FlareCodeMarker>?` | `` | Parameter |  | Spans worth drawing attention to, such as anything that does not parse. Drawn under the text they cover, with the message shown when the pointer rests on one. |
+| `MaxHeight` | `string?` | `` | Parameter |  | Maximum height of the suggestion popup as a CSS length. Null uses the code block's --flare-codeblock-suggestions-max-height. |
 | `MaxLength` | `int` | `0` | Parameter |  | Maximum characters accepted/displayed. 0 = unlimited. |
 | `MaxSuggestions` | `int` | `8` | Parameter |  | Longest list of suggestions shown at once. Defaults to 8. |
 | `ReadOnly` | `bool` | `true` | Parameter |  | Renders a static, non-editable highlighted block when true. Default true. |

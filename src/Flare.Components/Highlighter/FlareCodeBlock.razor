@@ -110,6 +110,10 @@
     /// <summary>Longest list of suggestions shown at once. Defaults to 8.</summary>
     [Parameter] public int MaxSuggestions { get; set; } = 8;
 
+    /// <summary>Maximum height of the suggestion popup as a CSS length. Null uses the code block's
+    /// <c>--flare-codeblock-suggestions-max-height</c>.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
+
     /// <summary>
     /// Wraps long lines instead of scrolling sideways. Off by default, since code is usually easier
     /// to follow when a line stays a line; turn it on for generated output that has to be read
@@ -139,6 +143,16 @@
     private string _seedText = string.Empty;
     private bool _seeded;
     private string _domValue = string.Empty;
+
+    private string? _maxHeightValue
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(MaxHeight)) return null;
+            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+            return string.IsNullOrWhiteSpace(safe) ? null : safe.Trim();
+        }
+    }
 
     private IReadOnlyList<FlareCodeSuggestion> _suggestions = [];
     private List<(string Text, FlareCodeMarker? Marker)> _marked = [];
@@ -291,10 +305,13 @@
             // the engine as an offset inside the textarea.
             _caretLeft = caret.Left;
             _caretTop = caret.Top + caret.LineHeight;
+            var cap = _maxHeightValue is { } maxHeight
+                ? $";{Css.Tokens.CodeBlock.SuggestionsMaxHeight}:{maxHeight}"
+                : string.Empty;
             _suggestionsStyle = _open
                 ? string.Create(
                     System.Globalization.CultureInfo.InvariantCulture,
-                    $"left:{_caretLeft:0.##}px;top:{_caretTop:0.##}px")
+                    $"left:{_caretLeft:0.##}px;top:{_caretTop:0.##}px{cap}")
                 : string.Empty;
         }
         catch

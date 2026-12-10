@@ -25,7 +25,7 @@
     flex: 1;
     overflow-y: auto;
     min-height: calc(var(--flare-transfer-spacing-32, var(--flare-spacing-32)) * 1.875);
-    max-height: calc(var(--flare-transfer-spacing-32, var(--flare-spacing-32)) * 3.75);
+    max-height: var(--flare-transfer-list-max-height, calc(var(--flare-transfer-spacing-32, var(--flare-spacing-32)) * 3.75));
 }
 
 .flare-transfer__item {

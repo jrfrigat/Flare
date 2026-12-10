@@ -1420,6 +1420,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"Language", @"string", @"""csharp""", @"highlight.js language hint (e.g. ""csharp"", ""javascript"").", null, false, false, false, @"FlareCodeBlock"),
                 new ApiParameterInfo(@"LineNumbers", @"bool", @"false", @"Shows line numbers in the left gutter when true.", null, false, false, false, @"FlareCodeBlock"),
                 new ApiParameterInfo(@"Markers", @"IReadOnlyList<FlareCodeMarker>?", null, @"Spans worth drawing attention to, such as anything that does not parse. Drawn under the text they cover, with the message shown when the pointer rests on one.", null, false, false, false, @"FlareCodeBlock"),
+                new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Maximum height of the suggestion popup as a CSS length. Null uses the code block's --flare-codeblock-suggestions-max-height.", null, false, false, false, @"FlareCodeBlock"),
                 new ApiParameterInfo(@"MaxLength", @"int", @"0", @"Maximum characters accepted/displayed. 0 = unlimited.", null, false, false, false, @"FlareCodeBlock"),
                 new ApiParameterInfo(@"MaxSuggestions", @"int", @"8", @"Longest list of suggestions shown at once. Defaults to 8.", null, false, false, false, @"FlareCodeBlock"),
                 new ApiParameterInfo(@"ReadOnly", @"bool", @"true", @"Renders a static, non-editable highlighted block when true. Default true.", null, false, false, false, @"FlareCodeBlock"),
@@ -8740,6 +8741,7 @@ public static class ComponentApiRegistry
             new ApiParameterInfo[]
             {
                 new ApiParameterInfo(@"ItemLabel", @"Func<TItem, string>?", null, @"Function that returns the display text for an item.", null, false, false, false, @"FlareTransfer"),
+                new ApiParameterInfo(@"ListMaxHeight", @"string?", null, @"Maximum height of each list as a CSS length. Null uses the Transfer token.", null, false, false, false, @"FlareTransfer"),
                 new ApiParameterInfo(@"SourceItems", @"IReadOnlyList<TItem>?", null, @"Items available in the source (left) panel.", null, false, false, false, @"FlareTransfer"),
                 new ApiParameterInfo(@"SourceTitle", @"string?", null, @"Header label shown above the source panel; when null, the localized default is used.", null, false, false, false, @"FlareTransfer"),
                 new ApiParameterInfo(@"TargetItems", @"IReadOnlyList<TItem>?", null, @"Items already placed in the target (right) panel.", null, false, false, false, @"FlareTransfer"),

@@ -45,4 +45,6 @@ public static class Vars
     public const string Spacing2 = "--flare-transfer-spacing-2";
     /// <summary>CSS custom property <c>--flare-transfer-touch-target-min</c>.</summary>
     public const string TouchTargetMin = "--flare-transfer-touch-target-min";
+    /// <summary>CSS custom property <c>--flare-transfer-list-max-height</c>.</summary>
+    public const string ListMaxHeight = "--flare-transfer-list-max-height";
 }

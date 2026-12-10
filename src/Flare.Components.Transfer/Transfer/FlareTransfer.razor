@@ -13,7 +13,7 @@
         <div class="@Css.Classes.Transfer.PanelHeader">
             <FlareText Typo="TypographyScale.LabelLarge">@ResolvedSourceTitle (@_source.Count)</FlareText>
         </div>
-        <div class="@Css.Classes.Transfer.List"
+        <div class="@Css.Classes.Transfer.List" style="@_listStyle"
              role="listbox"
              aria-label="@ResolvedSourceTitle"
              aria-multiselectable="true"
@@ -62,7 +62,7 @@
         <div class="@Css.Classes.Transfer.PanelHeader">
             <FlareText Typo="TypographyScale.LabelLarge">@ResolvedTargetTitle (@_target.Count)</FlareText>
         </div>
-        <div class="@Css.Classes.Transfer.List"
+        <div class="@Css.Classes.Transfer.List" style="@_listStyle"
              role="listbox"
              aria-label="@ResolvedTargetTitle"
              aria-multiselectable="true"
@@ -100,8 +100,24 @@
     [Parameter] public string? SourceTitle { get; set; }
     /// <summary>Header label shown above the target panel; when null, the localized default is used.</summary>
     [Parameter] public string? TargetTitle { get; set; }
+    /// <summary>Maximum height of each list as a CSS length. Null uses the Transfer token.</summary>
+    [Parameter] public string? ListMaxHeight { get; set; }
 
     protected override string ComponentCssClass => Css.Classes.Transfer.Root;
+
+    // The Transfer package is a separate assembly and cannot reach the core's internal CSS
+    // validator. The value is a custom-property value, so rejecting declaration separators is enough
+    // to keep it from smuggling a second declaration into the style attribute.
+    private string? _listStyle
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(ListMaxHeight)) return null;
+            var value = ListMaxHeight.Trim();
+            if (value.IndexOfAny([';', '{', '}', '<', '>', '"', '\'']) >= 0) return null;
+            return $"{Css.Tokens.Transfer.Vars.ListMaxHeight}:{value}";
+        }
+    }
 
     private List<TItem> _source = [];
     private List<TItem> _target = [];
