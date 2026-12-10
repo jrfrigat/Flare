@@ -73,6 +73,16 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   открытый список - меню baseline M3: панель surface-container с углом 4dp, строки 48dp с прямыми
   углами, подписи LabelLarge и elevation 2. Выбранная строка берет пару selected из списка темы
   (secondary-container/on-secondary-container), а высоты триггеров остаются на общей сетке Xs..Xl.
+- **Плоскости layout следуют ролям M3.** Карточки сохраняют роли контейнеров M3, радиус 12dp и
+  elevation покоя, наведения и нажатия, а интерактивная карточка рисует hover-слой 8% и pressed-слой
+  10%. `FlareLayout` - оболочка Flare без аналога в M3: ее панель 64dp на surface, drawer на
+  surface-container-low без разделителя, а плавающий drawer затемняет страницу scrim темы (32%).
+  Ширины оболочки - drawer 260px, рейл 56px, dense-панель 48px - уже, чем 360dp drawer и 80dp rail
+  в M3, и задаются у экземпляра. Разделители получают inset 16dp, как inset divider в M3. У карточки
+  нет собственных dragged и disabled состояний и нет слота иконки: drag принадлежит перетаскиваемому
+  содержимому, disabled - контролам внутри, иконка - header-action или avatar. Ручки splitter и
+  resizable - расширения Flare на геометрии M3 drag handle (gutter 24dp, grip 4x48dp, 12x52dp при
+  нажатии).
 - **Нет морфинга формы.** Нажатая кнопка не становится квадратнее, выбранная toggle-кнопка не меняет форму.
 - **Иконочная кнопка - это кнопка 40dp из спеки.** Ступень Md по умолчанию - контейнер Material:
   круг 40dp с глифом 24dp. Остальные ступени - та же сетка Xs..Xl, что у всех элементов, узкие и

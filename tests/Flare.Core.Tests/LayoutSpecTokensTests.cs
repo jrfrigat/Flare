@@ -1,4 +1,5 @@
 using Flare.Theme.FluentUI2;
+using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 
@@ -16,6 +17,18 @@ public sealed class LayoutSpecTokensTests
 
         Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.DividerField.InsetStart]);
         Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.DividerField.InsetEnd]);
+    }
+
+    [Fact]
+    public void Md3_ElevatedHoverIsTheThreeDpLevelAndPressedFollowsTheSharedLayer()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        // The spec's 3dp hover is the scale's Level2; the old comment called it "level 3", which would
+        // have put it at 6dp if someone had made the value match the wording.
+        Assert.Equal($"var({Css.Tokens.Elevation.Level2})", flat[Css.Tokens.CardField.ElevationHover]);
+        Assert.Equal($"var({Css.Tokens.State.PressedLayer})", flat[Css.Tokens.CardField.PressedStateLayer]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.DividerField.InsetStart]);
     }
 
     [Fact]

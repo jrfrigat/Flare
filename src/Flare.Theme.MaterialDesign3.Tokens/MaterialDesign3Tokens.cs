@@ -1373,7 +1373,8 @@ public class MaterialDesign3Tokens
         Chip = Chip,
         Tabs = Tabs,
         Carousel = new() { ArrowBlur = "4px" },
-        // MD3 cards: elevated hover = level 3 (spec), outlined border = full outline role (spec),
+        // MD3 cards: elevated hover = 3dp, which is level 2 on Flare's elevation scale, not level 3;
+        // the outlined card's stroke is outline-variant (the card token table's outline.color);
         // 16px inner padding on raw-content cards. Variant bg roles come from the base CardTokens.
         Card = new()
         {

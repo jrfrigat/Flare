@@ -74,6 +74,16 @@ This package is M3 as specified before the Expressive update, and the difference
   48dp square rows, LabelLarge labels and elevation 2. The selected row takes the theme's selected
   list pair (secondary-container/on-secondary-container), and the trigger heights stay on the shared
   Xs..Xl grid.
+- **Layout surfaces use the M3 roles.** Cards keep the M3 container roles, the 12dp corner and the
+  rest/hover/pressed elevations, and an interactive card draws the 8% hover wash and the 10% pressed
+  wash. `FlareLayout` is a Flare shell with no M3 counterpart: its 64dp bar is on surface, its drawer
+  on surface-container-low without a divider, and a floating drawer dims the page with the theme's 32%
+  scrim. The shell's 260px drawer, 56px rail and 48px dense bar are narrower than the M3 360dp drawer
+  and 80dp rail and are settable per instance. Dividers inset 16dp, as the M3 inset divider does.
+  Cards have no dragged or disabled state of their own and no icon slot: dragging belongs to
+  draggable content, disabled styling to the controls inside the card, and icons to the header action
+  or avatar. The splitter and resizable handles are Flare extensions built on the M3 drag-handle
+  geometry (24dp gutter, 4x48dp grip, 12x52dp while pressed).
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,
