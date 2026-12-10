@@ -123,6 +123,15 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   secondary indicator; a tab with an icon and a label keeps Flare's inline layout at 48px instead
   of M3's stacked 64px. Pagination page buttons take the same Xs..Xl ladder as buttons and fields
   (32/40/56/96/136px), and breadcrumbs are a Flare extension.
+- **Presentation follows the list and table roles, with Flare's own data surfaces.** Lists are the
+  M3 rows - 56px single-line, 72px two-line, 48px dense - with the 24px leading icon; an
+  Expressive row rests at a 4px corner and rounds to 12px under the pointer and 16px when focused,
+  pressed or selected. The data grid, table, tree, timeline and stepper are Flare extensions: they take
+  the M3 colour roles, the theme's corners and typographic ramp, and state their own geometry
+  (18px sort glyphs, a 4px resize rail, a 3px filter rail; a 32px stepper circle over a 2px
+  connector; a 20px timeline dot on a 32px column; 24/20px tree controls). Charts are Flare-native
+  and carry the Expressive treatment: a 3-unit line, 3.5-unit points, 6-unit bar caps, 4-unit cells
+  and the 0.75rem legend dot.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed
