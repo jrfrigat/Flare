@@ -128,6 +128,14 @@ Fluent называет часть элементов иначе, чем Materia
   карточки - level 2 Flare. Собственные карточки Fluent живут на colorNeutralBackground1
   (темный фон #292929, а не surface #1A1A1A), а token-запись add-on не входит в тему -
   приложение, которому нужна доска на background1, мапит `KanbanTokens`.
+- **Gantt-диаграмма - расширение Flare.** В Fluent v9 Gantt-вида нет, поэтому диаграмма Flare
+  берет роли темы: ось и боковая панель на surface, шапки и клетки на surface-container-low
+  (#F5F5F5), сетка и линии строк на outline-variant (#E0E0E0), рабочие полосы на primary/
+  on-primary (#0F6CBD) с углом 4px, summary - on-surface-variant (#616161), критический путь и
+  маркеры - error (#B10E1C), suggested и drop - primary, кольцо выбора - tertiary (#8764B8).
+  Собственные панели Fluent живут на colorNeutralBackground1 (темный фон #292929, а не surface
+  #1A1A1A); token-запись add-on не входит в тему - приложение, которому нужна диаграмма на
+  background1, мапит `GanttTokens`.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.

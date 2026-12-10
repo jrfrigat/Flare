@@ -129,6 +129,14 @@ Fluent rather than as Material.
   card's hover shadow is Flare's level 2. Fluent's own cards sit on colorNeutralBackground1 (the
   dark background is #292929, not the #1A1A1A surface), and the add-on's token record is not part
   of a theme - an app that wants the board on background1 maps `KanbanTokens`.
+- **The Gantt chart is a Flare extension.** Fluent v9 has no Gantt view, so Flare's chart takes the
+  theme's roles: the axis and side panel on surface, headers and cells on surface-container-low
+  (#F5F5F5), grid and row lines on outline-variant (#E0E0E0), work bars on primary/on-primary
+  (#0F6CBD) at the 4px corner, summary bars in on-surface-variant (#616161), the critical path and
+  milestones in error (#B10E1C), suggestions and drop feedback in primary, and the selection ring
+  in tertiary (#8764B8). Fluent's own panels sit on colorNeutralBackground1 (the dark background is
+  #292929, not the #1A1A1A surface); the add-on token record is not part of a theme, so an app
+  that wants the chart on background1 maps `GanttTokens`.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare
