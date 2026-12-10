@@ -107,6 +107,12 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   ролей M3: колонки на surface-container-low с углом 12px, шапки на surface-container, карточки
   на surface с углом 8px и рамкой outline-variant, счетчик на outline-variant, теги на паре
   secondary-container. Карточка поднимается на elevation 2 под указателем; форма доски статична.
+- **Gantt-диаграмма - расширение Flare.** В Material Gantt-вида нет, поэтому диаграмма Flare
+  берет роли M3: ось и боковая панель на surface, шапки и клетки на surface-container-low, сетка
+  и линии строк на outline-variant, рабочие полосы на primary/on-primary с углом 8px, summary -
+  on-surface-variant на угле 4px, критический путь и маркеры - error/on-error, suggested и
+  drop-подсветки - primary, кольцо выбора - tertiary. Каждое Gantt-переопределение падает на эти
+  роли в точке использования; теме Gantt-значения не нужны.
 - **Нет морфинга формы.** Нажатая кнопка не становится квадратнее, выбранная toggle-кнопка не меняет форму.
 - **Иконочная кнопка - это кнопка 40dp из спеки.** Ступень Md по умолчанию - контейнер Material:
   круг 40dp с глифом 24dp. Остальные ступени - та же сетка Xs..Xl, что у всех элементов, узкие и

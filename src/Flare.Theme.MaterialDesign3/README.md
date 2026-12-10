@@ -109,6 +109,12 @@ This package is M3 as specified before the Expressive update, and the difference
   cards on surface with the 8px corner and the outline-variant frame, the count chip on
   outline-variant, tags on the secondary-container pair. Cards lift to elevation 2 under the
   pointer; the board's shapes stay put.
+- **The Gantt chart is a Flare extension.** Material has no Gantt view, so Flare's chart takes the
+  M3 role map: the axis and side panel on surface, headers and cells on surface-container-low,
+  grid and row lines on outline-variant, work bars on primary/on-primary at the 8px corner, summary
+  bars in on-surface-variant on the 4px corner, the critical path and milestones in error/on-error,
+  suggestions and drop feedback in primary, and the selection ring in tertiary. Every Gantt
+  override falls back to these roles at its point of use; a theme needs no Gantt values.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

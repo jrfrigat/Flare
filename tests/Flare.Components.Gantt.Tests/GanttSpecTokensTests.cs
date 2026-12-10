@@ -1,6 +1,7 @@
 using Flare.Abstractions;
 using Flare.Components.Gantt;
 using Flare.Css.Tokens.Gantt;
+using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 using static Flare.Css.Tokens.Vars;
@@ -15,6 +16,9 @@ public sealed class GanttSpecTokensTests
 {
     [Fact]
     public void Md3Expressive_ChartUsesTheExpressiveRoleMap() => AssertMaterialChart(new MaterialDesign3ExpressiveTheme());
+
+    [Fact]
+    public void Md3_ChartUsesTheMaterialRoleMap() => AssertMaterialChart(new MaterialDesign3Theme());
 
     private static void AssertMaterialChart(ITheme theme)
     {
