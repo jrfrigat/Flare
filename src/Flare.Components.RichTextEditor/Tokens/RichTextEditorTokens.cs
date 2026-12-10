@@ -69,4 +69,14 @@ public sealed record RichTextEditorTokens
     [CssVar(Names.TypescaleBodySmallHeight)] public string TypescaleBodySmallHeight { get; init; } = Var(Css.Tokens.Typography.BodySmall.Height);
     /// <summary>Design override for <c>--flare-rte-typescale-body-small-spacing</c>.</summary>
     [CssVar(Names.TypescaleBodySmallSpacing)] public string TypescaleBodySmallSpacing { get; init; } = Var(Css.Tokens.Typography.BodySmall.Spacing);
+    /// <summary>Design override for <c>--flare-rte-link-input-min-width</c>.</summary>
+    [CssVar(Names.LinkInputMinWidth)] public string LinkInputMinWidth { get; init; } = $"calc({Var(Css.Tokens.Spacing.S20)} * 4)";
+    /// <summary>Design override for <c>--flare-rte-separator-width</c>.</summary>
+    [CssVar(Names.SeparatorWidth)] public string SeparatorWidth { get; init; } = Var(Css.Tokens.Border.Width);
+    /// <summary>Design override for <c>--flare-rte-focus-ring-offset</c>.</summary>
+    [CssVar(Names.FocusRingOffset)] public string FocusRingOffset { get; init; } = Var(Css.Tokens.Spacing.S1);
+    /// <summary>Design override for <c>--flare-rte-heading-label-size</c>.</summary>
+    [CssVar(Names.HeadingLabelSize)] public string HeadingLabelSize { get; init; } = Var(Css.Tokens.Typography.LabelLarge.Size);
+    /// <summary>Design override for <c>--flare-rte-heading-label-weight</c>.</summary>
+    [CssVar(Names.HeadingLabelWeight)] public string HeadingLabelWeight { get; init; } = Var(Css.Tokens.Typography.WeightBold);
 }

@@ -8,13 +8,13 @@
         @if (ShowHeadings)
         {
             <button type="button" class="@Css.Classes.Rte.Tool" @onclick="@(() => ExecAsync("formatBlock", "H1"))" title="@CoreText["RTE_Heading1"].Value" aria-label="@CoreText["RTE_Heading1"].Value" disabled="@ReadOnly">
-                <span style="font-size:.85rem;font-weight:700;">H1</span>
+                <span class="@Css.Classes.Rte.HeadingLabel">H1</span>
             </button>
             <button type="button" class="@Css.Classes.Rte.Tool" @onclick="@(() => ExecAsync("formatBlock", "H2"))" title="@CoreText["RTE_Heading2"].Value" aria-label="@CoreText["RTE_Heading2"].Value" disabled="@ReadOnly">
-                <span style="font-size:.85rem;font-weight:700;">H2</span>
+                <span class="@Css.Classes.Rte.HeadingLabel">H2</span>
             </button>
             <button type="button" class="@Css.Classes.Rte.Tool" @onclick="@(() => ExecAsync("formatBlock", "H3"))" title="@CoreText["RTE_Heading3"].Value" aria-label="@CoreText["RTE_Heading3"].Value" disabled="@ReadOnly">
-                <span style="font-size:.85rem;font-weight:700;">H3</span>
+                <span class="@Css.Classes.Rte.HeadingLabel">H3</span>
             </button>
             <div class="@Css.Classes.Rte.Separator"></div>
         }

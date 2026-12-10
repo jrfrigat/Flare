@@ -43,7 +43,7 @@
 }
 
 .flare-rte__separator {
-    width: 1px;
+    width: var(--flare-rte-separator-width, var(--flare-border-width));
     height: var(--flare-rte-spacing-10, var(--flare-spacing-10));
     background: var(--flare-rte-outline-variant, var(--flare-color-outline-variant));
     margin: 0 var(--flare-rte-spacing-2, var(--flare-spacing-2));
@@ -78,6 +78,11 @@
     gap: var(--flare-rte-spacing-2, var(--flare-spacing-2));
 }
 
+.flare-rte__heading-label {
+    font-size: var(--flare-rte-heading-label-size, var(--flare-typescale-label-large-size));
+    font-weight: var(--flare-rte-heading-label-weight, var(--flare-font-weight-bold));
+}
+
 .flare-rte__link-input {
     height: var(--flare-rte-spacing-16, var(--flare-spacing-16));
     padding: 0 var(--flare-rte-spacing-4, var(--flare-spacing-4));
@@ -87,7 +92,7 @@
     color: var(--flare-rte-on-surface, var(--flare-color-on-surface));
     font-size: var(--flare-rte-typescale-body-small-size, var(--flare-typescale-body-small-size));
     outline: none;
-    min-width: 10rem;
+    min-width: var(--flare-rte-link-input-min-width, calc(var(--flare-spacing-20) * 4));
     font-family: var(--flare-rte-typescale-body-small-font, var(--flare-typescale-body-small-font));
     font-weight: var(--flare-rte-typescale-body-small-weight, var(--flare-typescale-body-small-weight));
     line-height: var(--flare-rte-typescale-body-small-height, var(--flare-typescale-body-small-height));
@@ -104,5 +109,5 @@
 */
 .flare-rte__tool:focus-visible {
     outline: var(--flare-rte-focus-ring, var(--flare-focus-ring));
-    outline-offset: 2px;
+    outline-offset: var(--flare-rte-focus-ring-offset, var(--flare-spacing-1));
 }

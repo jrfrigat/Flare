@@ -65,4 +65,14 @@ public static class Vars
     public const string TypescaleBodySmallHeight = "--flare-rte-typescale-body-small-height";
     /// <summary>CSS custom property <c>--flare-rte-typescale-body-small-spacing</c>.</summary>
     public const string TypescaleBodySmallSpacing = "--flare-rte-typescale-body-small-spacing";
+    /// <summary>CSS custom property <c>--flare-rte-link-input-min-width</c>.</summary>
+    public const string LinkInputMinWidth = "--flare-rte-link-input-min-width";
+    /// <summary>CSS custom property <c>--flare-rte-separator-width</c>.</summary>
+    public const string SeparatorWidth = "--flare-rte-separator-width";
+    /// <summary>CSS custom property <c>--flare-rte-focus-ring-offset</c>.</summary>
+    public const string FocusRingOffset = "--flare-rte-focus-ring-offset";
+    /// <summary>CSS custom property <c>--flare-rte-heading-label-size</c>.</summary>
+    public const string HeadingLabelSize = "--flare-rte-heading-label-size";
+    /// <summary>CSS custom property <c>--flare-rte-heading-label-weight</c>.</summary>
+    public const string HeadingLabelWeight = "--flare-rte-heading-label-weight";
 }
