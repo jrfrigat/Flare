@@ -12,6 +12,7 @@ An editor for the grid's advanced filter: a tree of conditions joined by And or 
 | --- | --- | --- | --- | --- | --- |
 | `AvailableColumns` | `IReadOnlyList<string>?` | `` | Parameter |  | Optional explicit filter fields (column keys). When null, the bound grid's FilterableColumns are offered. |
 | `Label` | `string?` | `` | Parameter |  | Label shown on the builder button. Defaults to a localized "Configure filters". |
+| `MaxHeight` | `string?` | `` | Parameter |  | Maximum height of the condition tree as a CSS length. Null uses the grid's --flare-datagrid-filter-builder-max-height. |
 | `OnApply` | `EventCallback<DataGridFilterGroup>` | `` | Callback |  | Optional notification raised with the built filter tree when the user applies. The bound grid is updated automatically; use this only to observe the change. |
 | `OnCleared` | `EventCallback` | `` | Callback |  | Optional notification raised when the user clears the filter. The bound grid is updated automatically; use this only to observe the change. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |

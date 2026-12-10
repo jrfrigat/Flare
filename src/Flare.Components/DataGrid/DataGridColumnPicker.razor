@@ -11,7 +11,8 @@
     </FlareButton>
     @if (_open)
     {
-        <div class="@Css.Classes.DataGrid.ColumnPicker @Css.Classes.DataGrid.ColumnPickerOpen" role="menu" @ref="_panelRef">
+        <div class="@Css.Classes.DataGrid.ColumnPicker @Css.Classes.DataGrid.ColumnPickerOpen" role="menu"
+             style="@_panelStyle" @ref="_panelRef">
             @foreach (var col in _columns)
             {
                 var key = col.Key;
@@ -37,6 +38,10 @@
     /// <summary>Optional explicit set of hidden column keys. When null, the bound grid's
     /// <see cref="DataGridContext{TItem}.HiddenColumnKeys"/> are used.</summary>
     [Parameter] public IReadOnlyCollection<string>? Hidden { get; set; }
+
+    /// <summary>Maximum height of the picker panel as a CSS length. Null uses the grid's
+    /// <c>--flare-datagrid-column-picker-max-height</c>.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
 
     /// <summary>Optional notification raised with a column key when its visibility is toggled. The
     /// bound grid is updated automatically; use this only to observe the change.</summary>
@@ -138,6 +143,18 @@
         }
         _selfRef?.Dispose();
         await _layer.ReleaseAsync(Overlay);
+    }
+
+    private string? _panelStyle
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(MaxHeight)) return null;
+            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+            return string.IsNullOrWhiteSpace(safe)
+                ? null
+                : $"{Css.Tokens.DataGridField.ColumnPickerMaxHeight}:{safe.Trim()}";
+        }
     }
 
     private IReadOnlyList<(string Key, string Title)> _columns =>

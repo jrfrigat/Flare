@@ -13,6 +13,7 @@ A button with a menu of the grid's columns, where each column is shown or hidden
 | `Columns` | `IReadOnlyList<ValueTuple<string, string>>?` | `` | Parameter |  | Optional explicit pickable columns as (Key, Title) pairs. When null, the bound grid's non-composite columns are used. |
 | `Hidden` | `IReadOnlyCollection<string>?` | `` | Parameter |  | Optional explicit set of hidden column keys. When null, the bound grid's HiddenColumnKeys are used. |
 | `Label` | `string?` | `` | Parameter |  | Label shown on the picker button. Defaults to a localized "Columns". |
+| `MaxHeight` | `string?` | `` | Parameter |  | Maximum height of the picker panel as a CSS length. Null uses the grid's --flare-datagrid-column-picker-max-height. |
 | `OnToggle` | `EventCallback<string>` | `` | Callback |  | Optional notification raised with a column key when its visibility is toggled. The bound grid is updated automatically; use this only to observe the change. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

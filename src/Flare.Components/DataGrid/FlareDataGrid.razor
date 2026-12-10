@@ -44,7 +44,8 @@
             </CascadingValue>
             @if (ShowColumnPicker)
             {
-                <DataGridColumnPicker TItem="TItem" Label="@ColumnsButtonLabel" Grid="@this" />
+                <DataGridColumnPicker TItem="TItem" Label="@ColumnsButtonLabel" Grid="@this"
+                                      MaxHeight="@ColumnPickerMaxHeight" />
             }
             @if (_batchEditingItems.Count > 0)
             {

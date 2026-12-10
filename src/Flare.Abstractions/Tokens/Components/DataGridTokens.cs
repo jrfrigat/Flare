@@ -64,6 +64,16 @@ public sealed record DataGridTokens
     [CssVar(DataGridField.FilterMenuListMaxHeight)]
     public string FilterMenuListMaxHeight { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 2.75)";
 
+    /// <summary>Tallest the column picker grows before it scrolls. The default is <c>none</c>: the
+    /// placement engine still keeps the panel on screen, and a theme or parameter may add a cap.</summary>
+    [CssVar(DataGridField.ColumnPickerMaxHeight)]
+    public string ColumnPickerMaxHeight { get; init; } = "none";
+
+    /// <summary>Tallest the filter builder tree grows before it scrolls. Defaults to the shared
+    /// overlay panel cap, so the builder keeps the height it had before this token existed.</summary>
+    [CssVar(DataGridField.FilterBuilderMaxHeight)]
+    public string FilterBuilderMaxHeight { get; init; } = Var(Css.Tokens.Overlay.PanelMaxBlockSize);
+
     /// <summary>
     /// Paint for a cell inside an Excel-style selected range (full background value incl. alpha).
     /// </summary>

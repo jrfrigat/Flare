@@ -19,7 +19,8 @@
     @if (_open)
     {
         @* Outlined variant, same as the simple filter row - see FlareDataGrid.razor. *@
-        <div class="@Css.Classes.DataGrid.FilterBuilderPanel @Css.Classes.Input.VariantOutlined" @ref="_panelRef">
+        <div class="@Css.Classes.DataGrid.FilterBuilderPanel @Css.Classes.Input.VariantOutlined"
+             style="@_panelStyle" @ref="_panelRef">
             <div class="@Css.Classes.DataGrid.FilterBuilderTree">
                 @RenderGroup((_root, null))
             </div>
@@ -50,6 +51,22 @@
     /// <summary>Optional notification raised when the user clears the filter. The bound grid is
     /// updated automatically; use this only to observe the change.</summary>
     [Parameter] public EventCallback OnCleared { get; set; }
+
+    /// <summary>Maximum height of the condition tree as a CSS length. Null uses the grid's
+    /// <c>--flare-datagrid-filter-builder-max-height</c>.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
+
+    private string? _panelStyle
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(MaxHeight)) return null;
+            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+            return string.IsNullOrWhiteSpace(safe)
+                ? null
+                : $"{Css.Tokens.DataGridField.FilterBuilderMaxHeight}:{safe.Trim()}";
+        }
+    }
 
     private bool _open;
     private FilterGroupNode _root = new() { Conditions = { new() } };
