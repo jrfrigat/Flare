@@ -179,6 +179,13 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   selected, and the keyboard cursor and focus rings in accent. The chrome stays flat - it draws
   no shadows - the moving buttons are the theme's small buttons, and the list heights and focus
   offsets are package tokens.
+- **The IDE chrome is a Flare extension.** Visual Studio has no Flare IDE package by itself, so
+  the ribbon, tool panels, docking workspace, breadcrumb bar, formula bar, property grid, status
+  bar and backstage take the IDE roles: surfaces on surface and surface-variant, text on
+  on-surface and on-surface-variant, selection and active items on primary/on-primary, borders on
+  outline-variant, the 2px extra-small corner, and the compact body-small/body-medium/label-small
+  type. The theme names no `--flare-ide-*` variable - the chrome's geometry is a per-instance
+  layer with its own live defaults.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style

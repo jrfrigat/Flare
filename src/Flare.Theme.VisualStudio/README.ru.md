@@ -174,6 +174,13 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
   on-surface, которые на hover дают 8%, а выбранные - 16% accent с текстом accent;
   клавиатурный курсор и кольца фокуса - accent. Хром остается плоским: теней нет; кнопки
   перемещения - small кнопки темы, высоты списков и отступы фокуса - пакетные токены.
+- **IDE-хром - расширение Flare.** Сам по себе Visual Studio не содержит пакета IDE, поэтому
+  лента, tool panels, докинг, breadcrumb bar, formula bar, property grid, status bar и backstage
+  берут роли IDE: поверхности на surface и surface-variant, текст на on-surface и
+  on-surface-variant, выбор и активные элементы на primary/on-primary, границы на
+  outline-variant, угол extra-small 2px и компактная типографика
+  body-small/body-medium/label-small. Тема не называет ни одной переменной `--flare-ide-*`:
+  геометрия хрома - per-instance слой с собственными живыми дефолтами.
 - **Обратная связь стоит на chrome панелей tool window.** Диалог - измеренная панель: угол 6px,
   поверхность tool window (#282828 в темной оболочке, плоскость surface в светлой) и тень уровня 3;
   snackbar - та же панель с углом 4px. Alert - полоса в духе InfoBar: рамка 1px, отступы 10/14,
