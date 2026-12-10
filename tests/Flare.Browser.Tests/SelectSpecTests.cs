@@ -1,4 +1,5 @@
 using Flare.Css;
+using Flare.Theme.LiquidGlass;
 using Microsoft.Playwright;
 
 namespace Flare.Browser.Tests;
@@ -9,13 +10,17 @@ namespace Flare.Browser.Tests;
 public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
     [Theory]
-    [InlineData("md3-expressive", "16px", "44px", "4px", 56)]
-    [InlineData("md3", "4px", "48px", "0px", 40)]
-    [InlineData("md2", "4px", "48px", "0px", 36)]
-    [InlineData("fluent2", "4px", "0px", "0px", 32)]
-    [InlineData("aero", "2px", "48px", "0px", 28)]
+    [InlineData("md3-expressive", "16px", "44px", "4px", 56, Css.Tokens.MenuPanel.Bg, Css.Tokens.MenuPanel.Shadow)]
+    [InlineData("md3", "4px", "48px", "0px", 40, Css.Tokens.MenuPanel.Bg, Css.Tokens.MenuPanel.Shadow)]
+    [InlineData("md2", "4px", "48px", "0px", 36, Css.Tokens.MenuPanel.Bg, Css.Tokens.MenuPanel.Shadow)]
+    [InlineData("fluent2", "4px", "0px", "0px", 32, Css.Tokens.MenuPanel.Bg, Css.Tokens.MenuPanel.Shadow)]
+    [InlineData("aero", "2px", "48px", "0px", 28, Css.Tokens.MenuPanel.Bg, Css.Tokens.MenuPanel.Shadow)]
+    // Liquid Glass draws its popup with a composite glass frame (tint + rim + float shadow), so the
+    // shadow is not one menu token; the panel fill is the theme's content tint.
+    [InlineData("liquid-glass", "6px", "48px", "0px", 44, LiquidGlassCssVars.ContentTint, "")]
     public async Task SelectPopupUsesTheThemeMenuSurface(
-        string theme, string panelRadius, string itemHeight, string itemRadius, int triggerHeight)
+        string theme, string panelRadius, string itemHeight, string itemRadius, int triggerHeight,
+        string panelBgToken, string panelShadowToken)
     {
         await using var context = await fixture.Browser.NewContextAsync();
         await context.AddInitScriptAsync($"localStorage.setItem('flare-theme', '{theme}');");
@@ -97,14 +102,17 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
             new[]
             {
                 panel, option, selected, trigger,
-                Css.Tokens.MenuPanel.Radius, Css.Tokens.MenuPanel.Bg, Css.Tokens.MenuPanel.Shadow,
+                Css.Tokens.MenuPanel.Radius, panelBgToken, panelShadowToken,
                 Css.Tokens.MenuPanel.ItemHeight, Css.Tokens.MenuPanel.ItemRadius,
                 Css.Tokens.ListField.ItemSelectedBg, Css.Tokens.ListField.ItemSelectedColor,
             });
 
         Assert.Equal(values[1], values[0]);   // panel radius = the theme's menu panel radius
         Assert.Equal(values[3], values[2]);   // panel fill = the theme's menu panel fill
-        Assert.Equal(values[5], values[4]);   // panel shadow = the theme's menu panel shadow
+        if (!string.IsNullOrEmpty(panelShadowToken))
+        {
+            Assert.Equal(values[5], values[4]); // panel shadow = the theme's menu panel shadow
+        }
         Assert.Equal(values[7], values[6]);   // row height = the theme's menu item height
         Assert.Equal(values[9], values[8]);   // row radius = the theme's menu item radius
         Assert.Equal(values[11], values[10]); // selected fill = the theme's selected list row

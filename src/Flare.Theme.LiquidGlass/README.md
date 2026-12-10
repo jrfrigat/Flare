@@ -58,6 +58,11 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   ramp is the Flare grid (28/36/44/52/60; Md is the 44px iOS tap target), the text follows it, and a
   label sits above the well unless `FloatingLabel="true"` is set. The explicit filled and outlined
   variants keep their own frames as Flare extensions.
+- **Selection popups are the Liquid Glass menu.** The Select, MultiSelect and Combobox triggers are
+  the theme's borderless wells, and the open list is the theme's menu surface - a 6px panel on the
+  glass content tint with 48px rows. The selected row takes the accent tint and the accent label, and
+  the trigger heights stay on
+  the 28/36/44/52/60 grid.
 - **The FAB is a fully round glass orb** - a circle at every square step and a capsule when extended,
   with the theme's sheen, rim highlight and press squash (the one step that tightens further, to
   0.94).

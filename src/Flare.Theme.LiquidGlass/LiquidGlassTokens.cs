@@ -385,6 +385,13 @@ internal class LiquidGlassTokens
         RadiusLg = "var(--flare-shape-full)",
     };
 
+    // The selected row and the selected option in a popup take the accent tint of the theme.
+    internal static readonly ListTokens List = MaterialDesign3Tokens.Design.List with
+    {
+        ItemSelectedBg = "var(--flare-state-selected-layer)",
+        ItemSelectedColor = "var(--flare-color-primary)",
+    };
+
     internal static readonly MenuTokens Menu = MaterialDesign3Tokens.Design.Menu with
     {
         // This panel keeps its own lift and a 2dp inset; the Material record states the baseline menu's.
@@ -613,6 +620,7 @@ internal class LiquidGlassTokens
         MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
+        List = List,
         Menu = Menu,
         Checkbox = Checkbox,
         Radio = Radio,
