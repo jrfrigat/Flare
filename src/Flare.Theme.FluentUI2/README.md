@@ -167,6 +167,14 @@ Fluent rather than as Material.
   that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
   pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
   package tokens.
+- **The rich text editor is a Flare extension.** Fluent v9 has no WYSIWYG editor, so Flare's editor
+  takes the neutral Fluent roles: the frame on surface with an outline-variant 1px border at the
+  6px corner and a brand frame with the focus ring while focused, the toolbar on
+  surface-container-low with outline-variant separators and on-surface tools that hover at 12% and
+  turn brand-16% with a brand icon when active, the content in body-large on-surface with an
+  on-surface-variant placeholder, and the link input in body-small on surface inside an outline
+  frame that turns brand on focus. The tool boxes and the heading labels are package tokens on the
+  shape and typography scales.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

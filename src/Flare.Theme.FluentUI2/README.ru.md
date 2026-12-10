@@ -164,6 +164,14 @@ Fluent называет часть элементов иначе, чем Materia
   фоне в светлой теме и инверсная пара в темной - приложение, которому нужен строгий
   dark-on-light, задает пару явно. Fallback-надпись держит ту же пару размером body-small, а
   плашка иконки - surface со своим радиусом; оба размера - пакетные токены.
+- **Редактор форматированного текста - расширение Flare.** В Fluent v9 WYSIWYG-редактора нет,
+  поэтому редактор Flare берет нейтральные роли Fluent: рамка на surface с границей
+  outline-variant 1px и углом 6px, при фокусе - рамка brand с focus-ring; тулбар на
+  surface-container-low с разделителями outline-variant и тулами на on-surface, которые на hover
+  дают 12%, а активные - 16% brand с иконкой brand; контент - body-large на on-surface с
+  placeholder on-surface-variant; input ссылки - body-small на surface в рамке outline, при
+  фокусе - brand. Коробки тулов и подписи заголовков - пакетные токены на шкалах формы и
+  типографики.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.
