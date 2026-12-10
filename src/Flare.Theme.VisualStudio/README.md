@@ -70,9 +70,12 @@ declare them: an application that wants the measured IDE surfaces sets those tok
 
 ## VS 2026 component metrics
 
-- **Fields.** A `#353535` well with a 1px `#454545` stroke, 4px corners and an 8px text inset. The
+- **Fields.** A `#353535` well with a 1px `#454545` stroke, 4px corners and the measured 8px text
+  inset at the Xs step (the larger grid steps scale the inset; Md uses 16px). Hovering firms the whole
+  stroke toward the shell's text colour, and a disabled field dims all four sides to the divider. The
   Xs..Xl ramp is 24/24/28/36/44px - the same as the buttons, a Flare decision (2026-11-22) that
-  replaces the measured 20/22/23/26/30px ladder.
+  replaces the measured 20/22/23/26/30px ladder; the text follows the same grid, and a label sits
+  above the well unless `FloatingLabel="true"` is set.
 - **Buttons.** 24px square at Xs/Sm - the measured toolbar command button - and 28px at Md, the
   classic command button; a 16px glyph and 4px corners throughout.
 - **The toggle is a Flare extension.** Visual Studio has no toggle button of its own, so Flare's

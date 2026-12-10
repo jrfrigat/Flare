@@ -560,7 +560,8 @@ internal class VisualStudioTokens
         DisabledBg = "var(--flare-color-surface-container)",
         DisabledIndicator = "var(--flare-vs-chrome-divider)",
         // Hovering a VS field firms the neutral stroke; the Fluent hover wash is not part of this shell.
-        HoverBorderBottomColor = "var(--flare-vs-chrome-outline)",
+        // The resting outline is the shell's own stroke, so the hover lifts it toward on-surface.
+        HoverBorderBottomColor = "color-mix(in srgb, var(--flare-vs-chrome-outline) 70%, var(--flare-color-on-surface))",
         OutlinedRadius = "var(--flare-shape-small)",
         BorderColor = "var(--flare-color-outline)",
         BorderBottomColor = "var(--flare-color-outline)",

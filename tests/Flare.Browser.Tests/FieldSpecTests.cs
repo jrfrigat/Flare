@@ -214,6 +214,35 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         Assert.Equal("rgba(0, 0, 0, 0)", disabled[1]);
     }
 
+    [Fact]
+    public async Task VisualStudioFieldFirmsTheWholeStroke()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("""
+            localStorage.setItem('flare-theme', 'visualstudio');
+            localStorage.setItem('flare-palette', 'vs-blue');
+            localStorage.setItem('flare-mode', 'dark');
+            """);
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/field-spec");
+        var frame = $"#field-md .{Css.Classes.Input.Field}";
+        var disabledFrame = $"#field-md-disabled .{Css.Classes.Input.Field}";
+        await page.WaitForSelectorAsync(
+            $".{Css.Classes.Theme.ForTheme("visualstudio")} {frame}");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+
+        // Hover firms the whole boxed stroke, not just the bottom edge.
+        await page.Locator(frame).HoverAsync();
+        await WaitForFrameAsync(page, frame, Css.Tokens.InputField.HoverBorderBottomColor);
+        var hovered = await ReadFrameAsync(page, frame, Css.Tokens.InputField.HoverBorderBottomColor);
+        Assert.All(hovered[..4], color => Assert.Equal(hovered[4], color));
+
+        // A disabled well takes the shell's divider on all four sides.
+        await WaitForFrameAsync(page, disabledFrame, Css.Tokens.InputField.DisabledIndicator);
+        var disabled = await ReadFrameAsync(page, disabledFrame, Css.Tokens.InputField.DisabledIndicator);
+        Assert.All(disabled[..4], color => Assert.Equal(disabled[4], color));
+    }
+
     private static Task WaitForFrameAsync(IPage page, string selector, string token) =>
         page.WaitForFunctionAsync(
             """

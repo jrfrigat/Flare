@@ -83,6 +83,11 @@
         border-color: var(--flare-vs-chrome-divider);
     }
 
+    /* Hover firms the whole boxed stroke; the shared rule only moves the bottom edge. */
+    .flare-input:not(.flare-input-variant--bare) .flare-input__field:hover:not(:focus-within) {
+        border-color: var(--flare-input-hover-border-bottom-color);
+    }
+
     /* The measured Solution Explorer row is 24px high. The row itself is the click target; the
        expander keeps its own 24px box and only the glyph shrinks to 16px (Tree tokens), so the row
        needs no block padding of its own. */
