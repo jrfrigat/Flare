@@ -95,6 +95,14 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   sidebar): the selected item takes the accent colour and no Material pill. Breadcrumb and
   pagination are Flare extensions; page buttons take the compact control ramp
   (22/24/28/36/44), and the breadcrumb keeps the default 0.8 hover and 0.5 separator fades.
+- **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
+  surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
+  glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
+  keeps its 1px frame, compact 10/14 padding and the same glass sheen, with the status intents on
+  the theme's accent containers. Progress bars are the chunky glossy capsules (12px at Md, round
+  ends, the blue highlight) and the spinner keeps the 4px ring grade. A skeleton is the
+  surface-variant placeholder and the empty state is a Flare extension; severity snackbars are one
+  too.
 - All of it is built from theme tokens resolved through `color-mix`, so the gloss follows the palette
   and works in dark mode rather than being a fixed set of blues.
 

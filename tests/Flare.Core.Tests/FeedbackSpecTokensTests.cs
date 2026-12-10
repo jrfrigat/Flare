@@ -1,3 +1,4 @@
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
@@ -132,6 +133,27 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal("2px", flat[Css.Tokens.ProgressField.CircularWidth.Sm]);
         Assert.Equal("3px", flat[Css.Tokens.ProgressField.CircularWidth.Md]);
         Assert.Equal("4px", flat[Css.Tokens.ProgressField.CircularWidth.Xl]);
+    }
+
+    [Fact]
+    public void Aero_FeedbackMatchesTheThemeLanguage()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        // The dialog is the theme's raised panel: the palette's container tone, the compact glass
+        // corner and the soft level-3 shadow.
+        Assert.Equal($"var({Css.Tokens.Color.SurfaceContainerHigh})", flat[Css.Tokens.DialogPanel.Bg]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.DialogPanel.Radius]);
+        Assert.Equal("4px", flat[Css.Tokens.Shape.Large]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.DialogPanel.Shadow]);
+        Assert.Equal("2px", flat[Css.Tokens.Shape.ExtraSmall]);
+
+        Assert.Equal("1px", flat[Css.Tokens.Alert.BorderWidth]);
+        Assert.Equal("0.625rem 0.875rem", flat[Css.Tokens.Alert.Padding]);
+        Assert.Equal("0.75rem", flat[Css.Tokens.ProgressField.LinearHeight.Md]);
+        Assert.Equal("4px", flat[Css.Tokens.ProgressField.CircularWidth.Lg]);
+        Assert.Equal("butt", flat[Css.Tokens.ProgressField.CircularCap]);
+        Assert.Equal("0.32", flat[Css.Tokens.ScrimField.Opacity]);
     }
 
     [Fact]
