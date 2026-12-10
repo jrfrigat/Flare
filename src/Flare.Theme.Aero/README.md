@@ -153,6 +153,13 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   on-surface with an on-surface-variant placeholder, and the link input in body-small on surface
   inside an outline frame that turns accent on focus. The frame stays flat - the gloss belongs to
   raised surfaces - and the tool boxes and heading labels are package tokens.
+- **The transfer is a Flare extension.** Aero has no dual list box, so Flare's transfer takes the
+  theme's roles: both panels on surface with an outline-variant 1px border at the compact 3px
+  corner, the headers on surface-container-low under an outline-variant divider, rows in the
+  compact body-medium on-surface that hover at 8% and turn accent-16% with accent text when
+  selected, and the keyboard cursor and focus rings in accent. The panels stay flat - the gloss
+  belongs to raised surfaces - the moving buttons are the theme's small buttons, and the list
+  heights and focus offsets are package tokens.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert

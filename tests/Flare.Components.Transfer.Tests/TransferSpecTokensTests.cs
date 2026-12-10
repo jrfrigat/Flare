@@ -1,5 +1,6 @@
 using Flare.Abstractions;
 using Flare.Components.Transfer;
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
@@ -93,6 +94,43 @@ public sealed class TransferSpecTokensTests
         Assert.Equal("#222222", palette.Dark.SurfaceContainerLow);
         Assert.Equal("#3D3D3D", palette.Dark.OutlineVariant);
         Assert.Equal("#479EF5", palette.Dark.Primary);
+    }
+
+    [Fact]
+    public void Aero_TransferUsesTheGlassRoleMap()
+    {
+        var theme = new AeroTheme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var transfer = new TransferTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), transfer[TransferNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), transfer[TransferNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), transfer[TransferNames.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), transfer[TransferNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), transfer[TransferNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), transfer[TransferNames.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Size), transfer[TransferNames.TypescaleBodyMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Weight), transfer[TransferNames.TypescaleBodyMediumWeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 1.875)", transfer[TransferNames.ListMinHeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 3.75)", transfer[TransferNames.ListMaxHeight]);
+        Assert.Equal($"calc(-1 * {Var(Flare.Css.Tokens.Spacing.S1)})", transfer[TransferNames.ActiveOutlineOffset]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S1), transfer[TransferNames.FocusRingOffset]);
+
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#1F1F1F", palette.Light.OnSurface);
+        Assert.Equal("#F4F7FB", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#BCC7D2", palette.Light.OutlineVariant);
+        Assert.Equal("#2A72C9", palette.Light.Primary);
+        Assert.Equal("3px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("0.75rem", flat[Flare.Css.Tokens.Typography.BodyMedium.Size]);
+
+        // The dark glass scheme keeps the same roles on the deep chrome.
+        Assert.Equal("#1E242B", palette.Dark.Surface);
+        Assert.Equal("#E6EBF0", palette.Dark.OnSurface);
+        Assert.Equal("#222A31", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#3A434D", palette.Dark.OutlineVariant);
+        Assert.Equal("#5B9BE0", palette.Dark.Primary);
     }
 
     private static void AssertMaterialTransfer(ITheme theme)
