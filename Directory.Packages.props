@@ -11,6 +11,10 @@
   -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- A PackageVersion entry also pins the package where it appears TRANSITIVELY. This is how a
+         vulnerable transitive version is lifted without adding a PackageReference to every project
+         that happens to pull it; the pins below state which ones. -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <!-- Build/versioning/pack tooling needed by every project (replaces the MinVer + SourceLink
        PackageReferences that used to be injected via Directory.Build.props and then re-pinned in
@@ -18,7 +22,7 @@
   <ItemGroup>
     <PackageVersion Include="Ical.Net" Version="5.2.4" />
     <GlobalPackageReference Include="MinVer" Version="8.0.0" />
-    <GlobalPackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.402" />
+    <GlobalPackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
   </ItemGroup>
   <ItemGroup>
     <!-- Roslyn source generator (samples/Flare.Gallery.Generators). These two are CEILINGED by the
@@ -26,23 +30,31 @@
          loads it. Exceed it and the SDK drops the analyzer with CS9057 - only a WARNING - so the
          generated code silently disappears and the build fails somewhere else entirely, with CS0103
          on the generated types. Keep them at or below the Roslyn shipped by the SDK floor in
-         global.json (11.0.100 -> 5.1200.26.53018); raising them means raising that floor first. -->
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.9.0" />
-    <!-- Library dependencies use a stable minimum, so pack does not turn the newest installed
-         patch into a requirement for every consumer. Applications can select newer patches. -->
-    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="8.0.0" Condition="'$(TargetFramework)' == 'net8.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="9.0.0" Condition="'$(TargetFramework)' == 'net9.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="10.0.0" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+         global.json (11.0.100 -> 5.1200.26.53018); raising them means raising that floor first.
+         5.12.0 is that ceiling, so the pair moves only together with the SDK floor. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
+    <!-- Framework references are latest-patched per TFM (owner priority: net11 first, then net10,
+         then net9/net8). A framework patch is a security fix, not an optional upgrade: it raises
+         the minimum a consumer of the matching Flare asset needs. A package that stopped shipping a
+         TFM asset would be dropped from that TFM rather than hold net11 back; none does today. -->
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="8.0.34" Condition="'$(TargetFramework)' == 'net8.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="9.0.23" Condition="'$(TargetFramework)' == 'net9.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
     <!-- Gallery-only dependencies do not flow into the published libraries. The Gallery targets
-         net11.0, so its WebAssembly runtime is the .NET 11 one. -->
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Localization" Version="10.0.0" Condition="'$(TargetFramework)' != 'net11.0'" />
-    <PackageVersion Include="Microsoft.Extensions.Localization" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.0" Condition="'$(TargetFramework)' != 'net11.0'" />
-    <PackageVersion Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+         net11.0, so its WebAssembly runtime is the .NET 11 one. The same per-TFM ladder is repeated
+         here because transitive pinning applies a PackageVersion also where bunit pulls
+         WebAssembly into the net8/net9 test graphs - one 11.x pin would break those restores. -->
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.34" Condition="'$(TargetFramework)' == 'net8.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.23" Condition="'$(TargetFramework)' == 'net9.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Localization" Version="10.0.16" Condition="'$(TargetFramework)' != 'net11.0'" />
+    <PackageVersion Include="Microsoft.Extensions.Localization" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.16" Condition="'$(TargetFramework)' != 'net11.0'" />
+    <PackageVersion Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
     <!-- Querio: the query model the visual designer is built on. It lives in its own repository and
          ships from NuGet, so Flare consumes it the way any other consumer does. Only the model and
          its text language are needed by the designer; the Gallery adds two renderers to demo one
@@ -52,20 +64,26 @@
     <PackageVersion Include="Querio.Language" Version="0.2.0" />
     <PackageVersion Include="Querio.Sql" Version="0.2.0" />
     <PackageVersion Include="Querio.OneC" Version="0.2.0" />
-    <!-- Test stack (tests/Flare.*.Tests). xunit.v3 4.0.2 makes the test projects
+    <!-- Test stack (tests/Flare.*.Tests). xunit.v3 4.x makes the test projects
          Microsoft.Testing.Platform applications, which global.json selects as the "dotnet test"
          runner. Under MTP a TRX report is an opt-in extension rather than a built-in logger, so it
          takes a package: without it the report flag in ci.yml is just an unknown option and CI
          uploads no test results. Keep it on the MTP version the platform itself resolves to. -->
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
-    <PackageVersion Include="xunit.v3" Version="4.0.2" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
-    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.1" />
-    <PackageVersion Include="bunit" Version="2.11.3" />
-    <PackageVersion Include="Microsoft.Playwright" Version="1.63.0" />
-    <PackageVersion Include="coverlet.MTP" Version="10.1.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
+    <PackageVersion Include="bunit" Version="2.15.2" />
+    <PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
+    <PackageVersion Include="coverlet.MTP" Version="10.1.1" />
+    <!-- Security pin, not a feature upgrade: GHSA-jhxf-6qff-p2jg covers System.Text.Json
+         >= 10.0.0, <= 10.0.15. The test stack still floors it at 10.0.14 (coverlet.MTP ->
+         Microsoft.Extensions.Configuration.Json -> System.Text.Json) in the net8/net9 graphs.
+         net10/net11 resolve System.Text.Json from the shared framework, so the pin names only the
+         two TFMs whose test graphs carry the package. -->
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'" />
     <!-- Build-time only: the FluentIconGen tool reads real Fluent UI System Icons SVG data from this package
          and generates a curated FluentUIIcons catalog. Not referenced by any shipped package. -->
-    <PackageVersion Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="5.0.1" />
+    <PackageVersion Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="5.1.0" />
   </ItemGroup>
 </Project>
