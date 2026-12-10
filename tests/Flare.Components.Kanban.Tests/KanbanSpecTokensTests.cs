@@ -9,6 +9,7 @@ using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
+using Flare.Theme.VisualStudio;
 using static Flare.Css.Tokens.Vars;
 
 namespace Flare.Components.Tests;
@@ -136,6 +137,38 @@ public sealed class KanbanSpecTokensTests
         Assert.Equal("#1C1C1E", colors.OnSecondaryContainer);
         Assert.Equal("14px", flat[Flare.Css.Tokens.Shape.Medium]);
         Assert.Equal("10px", flat[Flare.Css.Tokens.Shape.Small]);
+    }
+
+    [Fact]
+    public void VisualStudio_BoardUsesTheIDERoleMap()
+    {
+        var theme = new VisualStudioTheme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var board = new KanbanTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), board[Vars.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), board[Vars.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), board[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), board[Vars.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), board[Vars.SecondaryContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), board[Vars.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), board[Vars.ShapeSmall]);
+
+        // The light IDE: the neutral container ladder and the 4px chrome corner.
+        Assert.Equal("#F5F5F7", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#EEEEF2", palette.Light.SurfaceContainer);
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#E4E4E8", palette.Light.OutlineVariant);
+        Assert.Equal("#E9E9EC", palette.Light.SecondaryContainer);
+        Assert.Equal("#1E1E1E", palette.Light.OnSecondaryContainer);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+
+        // The dark shell keeps the same ladder one step off the tool-window chrome.
+        Assert.Equal("#1E1E1E", palette.Dark.Surface);
+        Assert.Equal("#262626", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#2C2C2C", palette.Dark.SurfaceContainer);
     }
 
     private static void AssertMaterialBoard(ITheme theme)

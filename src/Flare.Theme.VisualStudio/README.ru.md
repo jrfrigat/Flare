@@ -121,6 +121,12 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
   chrome outline и в цвете chrome text (hover на chrome hover поверхности), выбранная точка
   берет акцент. Точки сохраняют Fluent-состояния и угол выбранной точки 4px; оверлейное
   размещение - прием Flare.
+- **Kanban-доска - расширение Flare.** В Visual Studio kanban нет, поэтому доска Flare берет
+  нейтральные роли IDE: колонки на surface-container-low (#F5F5F7) с углом 4px и рамкой
+  outline-variant, шапки на surface-container (#EEEEF2), карточки на surface (#FFFFFF) с углом
+  4px, счетчик на outline-variant, теги на нейтральной паре контейнеров (#E9E9EC/#1E1E1E).
+  Карточка поднимается на общую тень level-2 над плоским хромом IDE; в темной оболочке доска
+  стоит на лестнице контейнеров #262626/#2C2C2C, на шаг от панели tool window #282828.
 - **Обратная связь стоит на chrome панелей tool window.** Диалог - измеренная панель: угол 6px,
   поверхность tool window (#282828 в темной оболочке, плоскость surface в светлой) и тень уровня 3;
   snackbar - та же панель с углом 4px. Alert - полоса в духе InfoBar: рамка 1px, отступы 10/14,

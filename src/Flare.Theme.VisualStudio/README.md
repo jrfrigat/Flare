@@ -123,6 +123,12 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   chrome outline and painted in the chrome text (hovering on the chrome hover surface), and the
   accent on the selected dot. The dots keep the Fluent state washes and the 4px selected corner;
   the overlaid placement is Flare's.
+- **The kanban board is a Flare extension.** Visual Studio has no kanban, so Flare's board takes
+  the IDE's neutral roles: columns on surface-container-low (#F5F5F7) with the 4px corner and the
+  outline-variant frame, headers on surface-container (#EEEEF2), cards on surface (#FFFFFF) at
+  4px, the count chip on outline-variant and tags on the neutral container pair (#E9E9EC/#1E1E1E).
+  Cards lift to the shared level-2 hover shadow over the flat IDE chrome; in the dark shell the
+  board sits on the #262626/#2C2C2C container ladder, one step off the #282828 tool-window chrome.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style
