@@ -23,6 +23,7 @@ FlareDataGrid partial: column-band (grouped header) layout logic.
 | `EmptyStateContent` | `RenderFragment?` | `` | Parameter |  | Custom content displayed when no data rows are available. Defaults to FlareEmptyState. |
 | `ExpandedItems` | `HashSet<TItem>?` | `` | Parameter |  | Controlled set of expanded tree rows. When null, expansion stays inside the grid and is seeded from Tree.InitiallyExpanded. When set, the grid is controlled: update this value from ExpandedItemsChanged. |
 | `ExpandedItemsChanged` | `EventCallback<HashSet<TItem>>` | `` | Callback |  | Raised when the user expands or collapses a tree row, with the new expanded set. |
+| `FilterMenuMaxHeight` | `string?` | `` | Parameter |  | Maximum height of a menu filter's value checklist as a CSS length. Null uses the grid's --flare-datagrid-filter-menu-list-max-height; the user can still resize an open menu larger. |
 | `FilterMode` | `DataGridFilterMode` | `DataGridFilterMode.Simple` | Parameter |  | Controls how column filters are displayed: Simple (text inputs), Menu (dropdowns), or Both. |
 | `FilterPlaceholder` | `string?` | `` | Parameter |  | Overrides the placeholder text shown in filter inputs. |
 | `FooterContent` | `RenderFragment?` | `` | Parameter |  | Custom content rendered in the footer area below the table (the toolbar's counterpart at the bottom). Like ToolbarContent, child components placed here resolve the grid automatically via the cascade. Use it to position grid controls (e.g. a FlareDataGridPager) below the data. |

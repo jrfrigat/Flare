@@ -9,7 +9,8 @@
         <FlareSwitch @bind-Value="_showBuilder" Label="Расширенный фильтр" />
     </FlareStack>
 
-    <FlareDataGrid Items="@DatagridData._people" PageSize="10" FilterMode="_filterMode">
+    <FlareDataGrid Items="@DatagridData._people" PageSize="10" FilterMode="_filterMode"
+                   FilterMenuMaxHeight="12rem">
         <Columns>
             <FlareColumn Title="Name" Field="@(p => p.Name)" Sortable="true" Filterable="true" />
             <FlareColumn Title="Role" Field="@(p => p.Role)" Sortable="true" Filterable="true"

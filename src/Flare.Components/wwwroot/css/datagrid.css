@@ -1095,7 +1095,7 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   flex-direction: column;
   gap: var(--flare-spacing-1);
   min-height: 0;
-  max-height: 11rem;
+  max-height: var(--flare-datagrid-filter-menu-list-max-height);
   padding: var(--flare-spacing-1);
   border: var(--flare-border-divider);
   border-radius: var(--flare-shape-extra-small);

@@ -687,6 +687,7 @@
                                     Filter="@FilterForMenu(col.Key)"
                                     Active="@_typedFilters.ContainsKey(col.Key)"
                                     SizeStorageKey="@_filterMenuSizeStorageKey"
+                                    MaxHeight="@FilterMenuMaxHeight"
                                     Applied="@(filter => ApplyFilterMenu(col.Key, filter))" />
             }
         </span>

@@ -58,6 +58,12 @@ public sealed record DataGridTokens
     /// <summary>Minimum width of the column-picker dropdown.</summary>
     [CssVar(DataGridField.ColumnPickerMinWidth)] public required string ColumnPickerMinWidth { get; init; }
 
+    /// <summary>Tallest the filter menu's value checklist grows before it scrolls. Defaults to 2.75
+    /// steps of the grid's 32 spacing step - 11rem where that step is 4rem - so a theme controls it
+    /// through the spacing scale rather than through a literal.</summary>
+    [CssVar(DataGridField.FilterMenuListMaxHeight)]
+    public string FilterMenuListMaxHeight { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 2.75)";
+
     /// <summary>
     /// Paint for a cell inside an Excel-style selected range (full background value incl. alpha).
     /// </summary>

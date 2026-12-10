@@ -276,6 +276,11 @@ public partial class FlareDataGrid<TItem>
     /// <summary>Controls how column filters are displayed: Simple (text inputs), Menu (dropdowns), or Both.</summary>
     [Parameter] public DataGridFilterMode FilterMode { get; set; } = DataGridFilterMode.Simple;
 
+    /// <summary>Maximum height of a menu filter's value checklist as a CSS length. Null uses the
+    /// grid's <c>--flare-datagrid-filter-menu-list-max-height</c>; the user can still resize an open
+    /// menu larger.</summary>
+    [Parameter] public string? FilterMenuMaxHeight { get; set; }
+
 
     /// <summary>Shows a built-in "Columns" button in the toolbar that opens a checklist to show/hide
     /// individual columns. Hidden columns are tracked by their key (<see cref="FlareColumn{TItem}.Id"/> /

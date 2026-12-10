@@ -19,6 +19,7 @@ The component is mounted with the header, so its drafts are seeded from Filter e
 | `ColumnKey` | `string` | `""` | Parameter | Yes | Column key recorded on the filter this menu applies. |
 | `DistinctValues` | `Func<IReadOnlyList<string>>?` | `` | Parameter | Yes | Returns the column's distinct values; called each time the popup opens. |
 | `Filter` | `DataGridFilter?` | `` | Parameter |  | The filter currently applied to the column, used to seed the drafts on open. |
+| `MaxHeight` | `string?` | `` | Parameter |  | Maximum height of the value checklist as a CSS length. Null uses the grid's --flare-datagrid-filter-menu-list-max-height; a user-resized panel stays stronger. |
 | `SizeStorageKey` | `string` | `""` | Parameter | Yes | Browser-storage key the popup size is remembered under. |
 | `Title` | `string` | `""` | Parameter | Yes | Column title shown at the top of the popup. |
 | `TitleContent` | `RenderFragment?` | `` | Parameter |  | Markup for the popup title, when the column title needs more than text; falls back to Title. |

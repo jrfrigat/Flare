@@ -47,6 +47,10 @@ public partial class DataGridFilterMenu
     /// <summary>Browser-storage key the popup size is remembered under.</summary>
     [Parameter, EditorRequired] public string SizeStorageKey { get; set; } = "";
 
+    /// <summary>Maximum height of the value checklist as a CSS length. Null uses the grid's
+    /// <c>--flare-datagrid-filter-menu-list-max-height</c>; a user-resized panel stays stronger.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
+
     /// <summary>Invoked with the filter to apply; <c>null</c> clears the column's filter.</summary>
     [Parameter] public EventCallback<DataGridFilter?> Applied { get; set; }
 
@@ -84,9 +88,21 @@ public partial class DataGridFilterMenu
     /// <inheritdoc />
     protected override string ComponentCssClass => Css.Classes.DataGrid.FilterWidget;
 
-    private string? MenuStyle => _size is { Width: > 0, Height: > 0 } size
-        ? FormattableString.Invariant($"width:{size.Width}px;height:{size.Height}px")
-        : null;
+    private string? MenuStyle
+    {
+        get
+        {
+            // A user-chosen size wins: the --sized class removes the list cap and the inline height
+            // already says how tall the panel is.
+            if (_size is { Width: > 0, Height: > 0 } size)
+                return FormattableString.Invariant($"width:{size.Width}px;height:{size.Height}px");
+            if (string.IsNullOrWhiteSpace(MaxHeight)) return null;
+            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+            return string.IsNullOrWhiteSpace(safe)
+                ? null
+                : $"{Css.Tokens.DataGridField.FilterMenuListMaxHeight}:{safe.Trim()}";
+        }
+    }
 
     // The operator select is a boxed combobox with no visible label, so the accessible name travels as
     // an input attribute - the select forwards it to the element that carries role="combobox".
