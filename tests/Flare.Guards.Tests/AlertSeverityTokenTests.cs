@@ -35,13 +35,30 @@ public class AlertSeverityTokenTests
     {
         var alert = FluentUI2Tokens.Design.Alert;
 
-        Assert.Equal($"var({Color.SuccessContainer})", alert.SuccessBg);
-        Assert.Equal($"var({Color.OnSuccessContainer})", alert.SuccessColor);
-        Assert.Equal($"var({Color.WarningContainer})", alert.WarningBg);
-        Assert.Equal($"var({Color.OnWarningContainer})", alert.WarningColor);
-        Assert.Equal($"var({Color.InfoContainer})", alert.InfoBg);
-        Assert.Equal($"var({Color.OnInfoContainer})", alert.InfoColor);
-        Assert.Equal($"var({Color.ErrorContainer})", alert.ErrorBg);
+        // Fluent's alert is the MessageBar: the intent lives in the fill, frame and icon through the
+        // theme's messagebar variables, falling back to the Material status containers; the text is
+        // the neutral foreground.
+        AssertIntent(alert.SuccessBg, alert.SuccessBorder, alert.SuccessIconColor, alert.SuccessColor,
+            FluentCssVars.MessageBarSuccessBg, FluentCssVars.MessageBarSuccessBorder,
+            FluentCssVars.MessageBarSuccessIcon, Color.SuccessContainer);
+        AssertIntent(alert.WarningBg, alert.WarningBorder, alert.WarningIconColor, alert.WarningColor,
+            FluentCssVars.MessageBarWarningBg, FluentCssVars.MessageBarWarningBorder,
+            FluentCssVars.MessageBarWarningIcon, Color.WarningContainer);
+        AssertIntent(alert.InfoBg, alert.InfoBorder, alert.InfoIconColor, alert.InfoColor,
+            FluentCssVars.MessageBarInfoBg, FluentCssVars.MessageBarInfoBorder,
+            FluentCssVars.MessageBarInfoIcon, Color.InfoContainer);
+        AssertIntent(alert.ErrorBg, alert.ErrorBorder, alert.ErrorIconColor, alert.ErrorColor,
+            FluentCssVars.MessageBarErrorBg, FluentCssVars.MessageBarErrorBorder,
+            FluentCssVars.MessageBarErrorIcon, Color.ErrorContainer);
+    }
+
+    private static void AssertIntent(string bg, string border, string icon, string color,
+        string messageBarBg, string messageBarBorder, string messageBarIcon, string container)
+    {
+        Assert.Equal($"var({messageBarBg}, var({container}))", bg);
+        Assert.Equal($"var({messageBarBorder}, var({container}))", border);
+        Assert.Equal($"var({messageBarIcon}, var({Color.OnSurface}))", icon);
+        Assert.Equal($"var({Color.OnSurface})", color);
     }
 
     [Fact]
