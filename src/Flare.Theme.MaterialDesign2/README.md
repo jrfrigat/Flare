@@ -164,6 +164,12 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   placeholder, and the link input in body-small on surface inside an outline frame that turns
   primary on focus. The tool boxes and the heading labels are package tokens on the shape and
   typography scales.
+- **The transfer is a Flare extension.** M2 has no dual list box, so Flare's transfer takes the M2
+  roles: both panels on surface with an outline-variant 1px border at the 4px corner, the headers
+  on surface-container-low under an outline-variant divider, rows in body-medium on-surface that
+  hover at 8% and turn primary-16% with primary text when selected, and the keyboard cursor and
+  focus rings in primary. The moving buttons are the theme's small buttons, and the list heights
+  and focus offsets are package tokens.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

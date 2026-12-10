@@ -1,5 +1,6 @@
 using Flare.Abstractions;
 using Flare.Components.Transfer;
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -19,6 +20,43 @@ public sealed class TransferSpecTokensTests
 
     [Fact]
     public void Md3_TransferUsesTheMaterialRoleMap() => AssertMaterialTransfer(new MaterialDesign3Theme());
+
+    [Fact]
+    public void Md2_TransferUsesTheM2RoleMap()
+    {
+        var theme = new MaterialDesign2Theme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var transfer = new TransferTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), transfer[TransferNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), transfer[TransferNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), transfer[TransferNames.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), transfer[TransferNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), transfer[TransferNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), transfer[TransferNames.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Size), transfer[TransferNames.TypescaleBodyMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Weight), transfer[TransferNames.TypescaleBodyMediumWeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 1.875)", transfer[TransferNames.ListMinHeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 3.75)", transfer[TransferNames.ListMaxHeight]);
+        Assert.Equal($"calc(-1 * {Var(Flare.Css.Tokens.Spacing.S1)})", transfer[TransferNames.ActiveOutlineOffset]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S1), transfer[TransferNames.FocusRingOffset]);
+
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#212121", palette.Light.OnSurface);
+        Assert.Equal("#FAFAFA", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#E0E0E0", palette.Light.OutlineVariant);
+        Assert.Equal("#6200EE", palette.Light.Primary);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("0.875rem", flat[Flare.Css.Tokens.Typography.BodyMedium.Size]);
+
+        // The dark M2 scheme keeps the flat palette and swaps in the dark tones.
+        Assert.Equal("#121212", palette.Dark.Surface);
+        Assert.Equal("#E0E0E0", palette.Dark.OnSurface);
+        Assert.Equal("#1E1E1E", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#3A3A3A", palette.Dark.OutlineVariant);
+        Assert.Equal("#BB86FC", palette.Dark.Primary);
+    }
 
     private static void AssertMaterialTransfer(ITheme theme)
     {

@@ -161,6 +161,12 @@ Flare, который обслуживает и понятие из M3. Там, 
   иконкой primary; контент - body-large на on-surface с placeholder on-surface-variant; input
   ссылки - body-small на surface в рамке outline, при фокусе - primary. Коробки тулов и подписи
   заголовков - пакетные токены на шкалах формы и типографики.
+- **Transfer - расширение Flare.** В M2 dual list box нет, поэтому transfer Flare берет роли M2:
+  обе панели на surface с границей outline-variant 1px и углом 4px, шапки на
+  surface-container-low под разделителем outline-variant, строки - body-medium на on-surface,
+  которые на hover дают 8%, а выбранные - 16% primary с текстом primary; клавиатурный курсор и
+  кольца фокуса - primary. Кнопки перемещения - small кнопки темы, высоты списков и отступы
+  фокуса - пакетные токены.
 - **Split button - расширение Flare.** В M2 его нет, поэтому Flare соединяет две Material-кнопки
   швом 2dp: угол темы 4px на внешних краях и на шве, квадратный триггер по размеру caret и
   собственный inline padding кнопки.
