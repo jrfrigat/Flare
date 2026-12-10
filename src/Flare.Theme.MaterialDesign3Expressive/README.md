@@ -176,6 +176,14 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
   pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
   package tokens.
+- **The rich text editor is a Flare extension.** Material has no WYSIWYG editor, so Flare's
+  editor takes the theme's roles: the frame on surface with an outline-variant 1px border at the
+  12px corner and a primary frame with the focus ring while focused, the toolbar on
+  surface-container-low with outline-variant separators and on-surface tools that hover at 12%
+  and turn primary-16% with a primary icon when active, the content in body-large on-surface with
+  an on-surface-variant placeholder, and the link input in body-small on surface inside an outline
+  frame that turns primary on focus. The tool boxes and the heading labels are package tokens on
+  the shape and typography scales.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed
