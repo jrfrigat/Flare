@@ -123,6 +123,13 @@ Flare, который обслуживает и понятие из M3. Там, 
   карточки на surface (#FFFFFF) с рамкой 1px outline-variant (#E0E0E0), счетчик на
   outline-variant, теги на паре secondaryVariant (#018786 с белым текстом). Карточка поднимается
   на тень level-2 темы под указателем.
+- **Gantt-диаграмма - расширение Flare.** В M2 Gantt-вида нет, поэтому диаграмма Flare берет роли
+  M2: ось и боковая панель на surface (#FFFFFF), шапки и клетки на surface-container-low
+  (#FAFAFA), сетка и линии строк на outline-variant (#E0E0E0), рабочие полосы на primary/
+  on-primary (#6200EE) с углом 4px, summary - on-surface-variant (#616161) на surface,
+  критический путь и маркеры - error (#B00020), suggested и drop - primary, кольцо выбора -
+  tertiary (#018786), тон secondaryVariant M2, а не акцент. Приложение, которому нужен выбор в
+  акценте, мапит `GanttTokens`.
 - **Split button - расширение Flare.** В M2 его нет, поэтому Flare соединяет две Material-кнопки
   швом 2dp: угол темы 4px на внешних краях и на шве, квадратный триггер по размеру caret и
   собственный inline padding кнопки.

@@ -124,6 +124,13 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   (#F5F5F5), cards on surface (#FFFFFF) with the 1px outline-variant frame (#E0E0E0), the count
   chip on outline-variant and tags on the secondaryVariant pair (#018786 with white text). Cards
   lift to the theme's level-2 shadow under the pointer.
+- **The Gantt chart is a Flare extension.** M2 has no Gantt view, so Flare's chart takes the M2
+  roles: the axis and side panel on surface (#FFFFFF), headers and cells on surface-container-low
+  (#FAFAFA), grid and row lines on outline-variant (#E0E0E0), work bars on primary/on-primary
+  (#6200EE) at the 4px corner, summary bars in on-surface-variant (#616161) on surface, the
+  critical path and milestones in error (#B00020), suggestions and drop feedback in primary, and
+  the selection ring in tertiary (#018786) - the M2 secondaryVariant tone rather than the accent.
+  An app that wants the selection in the accent maps `GanttTokens`.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.
