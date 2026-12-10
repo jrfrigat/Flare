@@ -158,6 +158,12 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   surface-container (#EEEEF2) at the 4px corner with on-surface-variant (#6B6B6B) body-small
   text - and the caption is label-medium with the wider barcode tracking. The bar/ground pair is a
   package token an app can override, but the default is deliberately literal.
+- **The QR code is a Flare extension.** Visual Studio has no QR generator, so Flare's symbol takes
+  the IDE's on-surface and surface pair through its `ForeColor` and `BackColor` parameters: dark
+  modules on a white ground in the light shell, and the inverted pair in the dark one - an app
+  that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
+  pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
+  package tokens. The symbol is a flat IDE surface; it draws no shadows.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style
