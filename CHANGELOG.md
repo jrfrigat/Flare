@@ -3,30 +3,53 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.67.0] - 2026-12-11
 
 ### Added
 
 - `FlareSelect`, `FlareMultiSelect`, `FlareCombobox` and `FlareTagField` take `MaxHeight` for the dropdown list: a CSS length overrides the theme's cap, and `none` removes it while the list still shrinks to the room under the field.
-- The same fields take `Resizable`: a focusable corner grip lets the user change the dropdown size, and the list stays the scroller.
+- The same fields take `Resizable`: a focusable corner grip lets the user change the dropdown size, and the list stays the scroller. `FlarePopup.Resizable` gives a popover the same grip.
 - `FlareDataGrid.FilterMenuMaxHeight` caps a column filter's value checklist; its default moves to the DataGrid token `--flare-datagrid-filter-menu-list-max-height`.
 - `FlareDataGrid.ColumnPickerMaxHeight` and `DataGridFilterBuilder.MaxHeight` cap the column picker and the filter builder tree; both defaults live in DataGrid tokens.
 - `FlareTextArea.MaxHeight` caps the control's height as a CSS length and wins over the line-based `MaxLines` cap.
 - The code block's suggestion popup and the Transfer lists read their height caps from `--flare-codeblock-suggestions-max-height` and `--flare-transfer-list-max-height`, with `MaxHeight`/`ListMaxHeight` overrides.
+- The menu-bearing controls take a height cap of their own: `FlareMenuButton.MaxHeight` and `FlareSplitButton.MaxHeight` for the menu, `FlareButtonGroup.MaxHeight` and `FlareFloatingActionMenu.MaxHeight` for the overflow list, `FlareSubMenu.MaxHeight` and `FlareRibbonDropdown.MaxHeight` for the panels, `FlareTabs.OverflowMenuMaxHeight` for the folded-tab menu and `DataGridExport.MenuMaxHeight` for the exporter menu.
 - `FlareMenuButton` opens a `FlareMenu` from a button: the popup ARIA sits on the button itself, the chevron follows the button's size step and turns while the menu is open, and `ButtonClass`/`CaretClass` let a larger control style the two parts. `FlareSplitButton` builds its trigger from it.
+- `FlareIconButton.Width` takes an `IconButtonWidth` value: `Narrow` and `Wide` trade the theme's square content box for a tighter or roomier one around the same glyph. `FlareIconButton.Selected` carries the on state of a toggle, and `ButtonShape` gains `Square` for the theme's square corner.
+- `FlareFieldChrome.Required` draws the shared required indicator, and `FlareOtpField` forwards it to its form and native input.
+- `DialogOptions.IconContent` and `DialogOptions.FillHeight` give a service dialog the inline dialog's hero icon and a body that fills the panel.
+- The token surface grew family by family: `MenuButton`, `Divider` and `CodeBlock` are new token groups, and existing records expose per-size button minimum widths and icon-only side spaces, square radii, card pressed elevations and radii, FAB large extended padding and gap with per-size label typography, carousel dot states, DataGrid menu caps, alert icon colours, the app bar background, tab and toggle roles. Every new role defaults to a base token, so an existing theme keeps its look.
+- The barcode, QR code, media, scheduler, Gantt, Kanban, rich text editor, transfer and IDE packages expose their remaining literals as package tokens that default to base tokens: the barcode placeholder and caption, Gantt drop rings, the Kanban focus ring and column accent, media control and volume sizes, the QR fallback and icon plate, rich text editor separators and heading label, scheduler focus ring and year panel, transfer list sizes, and IDE ribbon icons and tool-panel tracking.
 
 ### Changed
 
 - The Material 3 theme's button groups follow the current M3 button-group spec: connected groups use a 2dp seam with the spec's inner-corner ramp and fully round ends and selected segments, and standard groups use the 18/12/8/8/8 per-size gaps. Aero and Liquid Glass keep their existing shared-border segmented look through their own group tokens.
+- The button family follows each theme's own spec: Fluent UI 2 keeps its size ramp, Material 3 and Visual Studio their button redlines, and Material 3 Expressive its shape and icon widths. The FAB ramps its large extended padding, gap and label typography per size and gains a pressed shadow; Material 2 fills it with the accent, Liquid Glass rounds it fully and Material 3 Expressive uses its 8px extended gap. Split-button seams and toggle checked states follow the same per-theme tables.
+- The field family takes the theme's own look in every state: Material 3 outlined sizes and focus, Material 2's filled wash and lines, Fluent UI 2's v9 outline, Aero's glow and full disabled frame, Liquid Glass without a hover border, and the Visual Studio hover stroke.
+- Menus and selection popups take the theme's menu surface, and a selected row or option takes the theme's own pair: the accent in Material 2, Aero, Liquid Glass and Visual Studio, the neutral pair in Fluent UI 2, and the Material 3 baseline menu.
+- Cards, dividers and the shell scrim follow the theme: Material 3 elevation, Material 2's hover rise, Fluent UI 2's card and divider spec, Aero's glass highlight and Liquid Glass's material; a selected card keeps its ring under the pointer.
+- Navigation follows the theme's scale: the top app bar rests flat and pagination follows the control ladder; Material 3's tab hover and pagination, Material 2's bottom navigation and pagination, Fluent UI 2's v9 navigation, Aero's compact chrome, the Liquid Glass iOS scale and the Visual Studio control grid now match their sources.
+- Alerts, snackbars, dialogs, progress and the spinner take their theme's spec colours and chrome, including the Visual Studio tool-window dialog.
+- The carousel takes the theme's surface and shape: the Material 3 28dp corner, Material 2's surface, Fluent UI 2's neutral dots and alpha arrows, Aero's glass panel, the Liquid Glass card shape and the Visual Studio tool-window chrome.
+- Every theme README now records, family by family, the specification it was checked against, the Flare token that plays each role and the deliberate deviations, so a consumer can see where a theme follows its design language and where Flare's own grid wins.
+- Dependencies moved to the latest version each target framework supports, starting with .NET 11: the ASP.NET Core framework packages, Roslyn 5.12 and the test stack. The package graph closes the known advisories, and the net8/net9 test graphs pin System.Text.Json 10.0.16.
 
 ### Fixed
 
 - `FlareMenuButton` passes its `MaxHeight` value to the menu instead of the literal string "MaxHeight".
+- `FlareSnackbarProvider` with `MaxVisible` set to zero or a negative value shows every message instead of evicting each one as it arrives.
+- A service dialog's prompt input without a label is named by the dialog title, so the field is announced.
+- A clearable `FlareSelect` or `FlareMultiSelect` clears with Delete when the list is closed and the search box is empty; Backspace still removes one chip in the multiselect.
+- `FlareOtpField` honors `Required`: the shared indicator shows and the native input carries `required` and `aria-required`.
+- The app bar reaches under the notch without changing its content row's height, and the floating drawer keeps clear of the home indicator.
+- The Visual Studio splitter paints its hover with the chrome, and an unselected toggle-group label keeps readable contrast in every theme.
 
 ### Breaking changes
 
 - The `flare-split-btn--open` class is gone. While the menu is open the split trigger carries `flare-menu-button--open` instead.
-- `DesignTokens` has a new required `MenuButton` group. A theme built with `new DesignTokens { ... }` has to set it; a theme derived from a published baseline gets it automatically.
+- `DesignTokens` has three new required groups: `MenuButton`, `Divider` and `CodeBlock`. A theme built with `new DesignTokens { ... }` has to set them; a theme derived from a published baseline gets them automatically.
+- `DataGridTokens.ColumnPickerMaxHeight` is a new required member. A theme that constructs `DataGridTokens` directly has to set it; the published baselines already do.
+- `FlareAppBar.Elevation` defaults to 0 instead of 4, so a top app bar rests flat. Set `Elevation="4"` or another level to keep the old shadow.
 
 ## [0.66.1] - 2026-12-06
 
