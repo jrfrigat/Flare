@@ -5,6 +5,7 @@ using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 
 namespace Flare.Core.Tests;
@@ -177,6 +178,27 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal("butt", flat[Css.Tokens.ProgressField.CircularCap]);
         Assert.Equal("0", flat[Css.Tokens.ProgressField.CircularGap]);
         Assert.Equal("0.32", flat[Css.Tokens.ScrimField.Opacity]);
+    }
+
+    [Fact]
+    public void VisualStudio_FeedbackUsesTheChromePanels()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        // Dialog and snackbar are tool-window panels, not the editor surface Fluent's fallback lands on.
+        Assert.Equal($"var({VisualStudioCssVars.ChromeToolWindow})", flat[Css.Tokens.DialogPanel.Bg]);
+        Assert.Equal($"var({VisualStudioCssVars.ChromeToolWindow})", flat[Css.Tokens.SnackbarPanel.Bg]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.DialogPanel.Radius]);
+        Assert.Equal("6px", flat[Css.Tokens.Shape.Large]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.SnackbarPanel.Radius]);
+        Assert.Equal("4px", flat[Css.Tokens.Shape.Small]);
+
+        // The alert keeps the IDE frame, and the scrim falls back to the family default in this theme.
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Alert.Radius]);
+        Assert.Equal("1px", flat[Css.Tokens.Alert.BorderWidth]);
+        Assert.Equal($"var({FluentCssVars.OverlayOpacity}, 0.32)", flat[Css.Tokens.ScrimField.Opacity]);
+
+        Assert.Equal("0.375rem", flat[Css.Tokens.ProgressField.LinearHeight.Md]);
     }
 
     [Fact]

@@ -787,9 +787,11 @@ internal class VisualStudioTokens
         Nav = Nav,
         Pagination = Pagination,
         Tree = Tree,
-        Dialog = FluentUI2Tokens.Design.Dialog with { Radius = "var(--flare-shape-large)" },
+        // The dialog and the snackbar are tool-window panels on the measured chrome surface; the
+        // Fluent record's background points at a Fluent-only variable this theme does not declare.
+        Dialog = FluentUI2Tokens.Design.Dialog with { Radius = "var(--flare-shape-large)", Bg = "var(--flare-vs-chrome-tool-window)" },
         Popover = FluentUI2Tokens.Design.Popover with { Radius = "var(--flare-shape-large)", Shadow = "var(--flare-elevation-3)" },
-        Snackbar = FluentUI2Tokens.Design.Snackbar with { Radius = "var(--flare-shape-small)" },
+        Snackbar = FluentUI2Tokens.Design.Snackbar with { Radius = "var(--flare-shape-small)", Bg = "var(--flare-vs-chrome-tool-window)" },
         // The drawer toggle keeps the burger this theme drew before the Fluent record took the Hamburger's size and shape.
         Layout = FluentUI2Tokens.Design.Layout with { AppBarToggleSize = "36px", AppBarToggleGlyphWidth = "18px", AppBarToggleGlyphHeight = "14px", AppBarToggleBarThickness = "2px", AppBarToggleRadius = "var(--flare-shape-full)", AppBarBg = "var(--flare-color-surface)" },
         // The Fluent bar names a Fluent-only background variable this theme does not declare; the IDE

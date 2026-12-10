@@ -113,6 +113,12 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   the drawer and breadcrumb follow Fluent and belong to the host's tool-window chrome, and the
   bottom bar is a Flare extension. Pagination is a Flare extension on the theme's control grid
   (24/24/28/36/44), the same as buttons and fields.
+- **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
+  tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
+  level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style
+  bar - a 1px frame, 10/14 padding, the 4px corner and the IDE palette's status containers - and
+  progress follows the theme's thin bars and three-pixel rings on the Fluent spinner ramp. A
+  skeleton is the surface-variant placeholder, and the empty state is a Flare extension.
 - **Focus.** A single 1px `#9184EE` accent line on fields, buttons, checkboxes and radios; no outer
   glow.
 - **Scrollbars.** A 2px square `#9D9D9D` thumb on the panel surface, inside a 12px grab area. The
