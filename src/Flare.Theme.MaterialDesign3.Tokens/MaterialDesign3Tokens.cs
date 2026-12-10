@@ -517,6 +517,9 @@ public class MaterialDesign3Tokens
         // Secondary navigation tab: 2dp indicator, active label on-surface (spec md.comp
         // .secondary-navigation-tab.active-indicator.height / .label-text.color).
         SecondaryIndicatorThickness = "2px",
+        // md.comp.primary-navigation-tab.inactive.hover.label-text.color: an inactive tab's label
+        // rises from on-surface-variant to on-surface under the pointer.
+        InactiveHoverColor = "var(--flare-color-on-surface)",
         TrackBg = "transparent",
         // The label and its padding decide the height here; no minimum width.
         TabHeight = "3rem",                          // md.comp.primary-navigation-tab.container.height 48dp
@@ -1056,12 +1059,13 @@ public class MaterialDesign3Tokens
     // border, primary active fill (the Color parameter overrides via --fc-main).
     internal static readonly PaginationTokens Pagination = new()
     {
-        // Button square ramp: 1.5 / 1.75 / 2.25 / 2.75 / 3.25rem.
-        SizeXs = "1.5rem",
-        SizeSm = "1.75rem",
-        SizeMd = "2.25rem",
-        SizeLg = "2.75rem",
-        SizeXl = "3.25rem",
+        // Page buttons are controls, so they take the same Xs..Xl ladder as the buttons and fields:
+        // 32/36/40/48/56.
+        SizeXs = "2rem",
+        SizeSm = "2.25rem",
+        SizeMd = "2.5rem",
+        SizeLg = "3rem",
+        SizeXl = "3.5rem",
     };
 
     // Switch (MD3 baseline geometry: 52x32 track, 24 thumb, elevation-1 lift). Carried explicitly

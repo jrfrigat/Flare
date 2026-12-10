@@ -1,3 +1,4 @@
+using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 
@@ -18,6 +19,26 @@ public sealed class NavigationSpecTokensTests
         Assert.Equal("3.5rem", flat[Css.Tokens.Pagination.Size.Md]);
         Assert.Equal("6rem", flat[Css.Tokens.Pagination.Size.Lg]);
         Assert.Equal("8.5rem", flat[Css.Tokens.Pagination.Size.Xl]);
+    }
+
+    [Fact]
+    public void Md3_PaginationSquaresFollowTheBaselineButtonLadder()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        Assert.Equal("2rem", flat[Css.Tokens.Pagination.Size.Xs]);
+        Assert.Equal("2.25rem", flat[Css.Tokens.Pagination.Size.Sm]);
+        Assert.Equal("2.5rem", flat[Css.Tokens.Pagination.Size.Md]);
+        Assert.Equal("3rem", flat[Css.Tokens.Pagination.Size.Lg]);
+        Assert.Equal("3.5rem", flat[Css.Tokens.Pagination.Size.Xl]);
+    }
+
+    [Fact]
+    public void Md3_InactiveTabRisesToOnSurfaceUnderThePointer()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.Tabs.InactiveHoverColor]);
     }
 
     [Fact]

@@ -210,16 +210,16 @@ public class TokensToCssTests
         Assert.Contains($"{Css.Tokens.SnackbarPanel.SuccessBg}:var({Css.Tokens.Color.SecondaryContainer});", material);
     }
 
-    // MD3 Expressive raises an inactive tab's label to on-surface under the pointer; a theme that does not
-    // set the hover color keeps the resting inactive one.
+    // Both Material 3 themes raise an inactive tab's label to on-surface under the pointer
+    // (md.comp.primary-navigation-tab.with-label-text.inactive.hover.label-text.color).
     [Fact]
-    public void ThemeCss_InactiveTabHover_IsOnSurfaceInExpressive_AndTheRestingColorElsewhere()
+    public void ThemeCss_InactiveTabHover_IsOnSurfaceInBothMaterialThemes()
     {
         var expressive = TokensToCss.ThemeCss(new Flare.Theme.MaterialDesign3Expressive.MaterialDesign3ExpressiveTheme());
         Assert.Contains($"{Css.Tokens.Tabs.InactiveHoverColor}:var({Css.Tokens.Color.OnSurface});", expressive);
 
         var baseline = TokensToCss.ThemeCss(new Flare.Theme.MaterialDesign3.MaterialDesign3Theme());
-        Assert.Contains($"{Css.Tokens.Tabs.InactiveHoverColor}:var({Css.Tokens.Tabs.InactiveColor});", baseline);
+        Assert.Contains($"{Css.Tokens.Tabs.InactiveHoverColor}:var({Css.Tokens.Color.OnSurface});", baseline);
     }
 
     // Outlined tabs keep their look unless a theme opts in: the line inside the active tab takes the tab's

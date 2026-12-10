@@ -84,6 +84,13 @@ This package is M3 as specified before the Expressive update, and the difference
   draggable content, disabled styling to the controls inside the card, and icons to the header action
   or avatar. The splitter and resizable handles are Flare extensions built on the M3 drag-handle
   geometry (24dp gutter, 4x48dp grip, 12x52dp while pressed).
+- **Navigation is the baseline M3 set.** The top app bar is the 64px small bar resting at elevation 0
+  (the host raises it to 3 as content scrolls under it); the dense 48px bar is a Flare extension and
+  the medium 112px and large 152px bars are not modeled. The drawer is 360px with 56px items, the
+  navigation bar is 80px with the 64x32 indicator, and the rail is Flare's collapsed drawer rather
+  than M3's 80dp rail. Tabs are 48px with a 3px primary and a 2px secondary indicator, and an
+  inactive tab's label rises to on-surface under the pointer. Pagination page buttons take the same
+  Xs..Xl ladder as buttons and fields (32/36/40/48/56px), and breadcrumbs are a Flare extension.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,
