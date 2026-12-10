@@ -115,6 +115,12 @@ This package is M3 as specified before the Expressive update, and the difference
   bars in on-surface-variant on the 4px corner, the critical path and milestones in error/on-error,
   suggestions and drop feedback in primary, and the selection ring in tertiary. Every Gantt
   override falls back to these roles at its point of use; a theme needs no Gantt values.
+- **The scheduler is a Flare extension.** Material has no scheduler, so Flare's calendar projects
+  the M3 roles: the board on surface with the 12px corner, headers and resource columns on
+  surface-container-low, the all-day band and weekend/outside-hours shading on surface-container,
+  events on primary-container at the 8px corner with on-primary-container text and a
+  secondary-container hover, today on secondary-container, the now line in error, and the grid on
+  outline-variant and outline.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

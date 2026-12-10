@@ -1,5 +1,6 @@
 using Flare.Abstractions;
 using Flare.Components.Scheduler;
+using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 using SchedulerNames = Flare.Css.Tokens.Scheduler;
@@ -15,6 +16,9 @@ public sealed class SchedulerSpecTokensTests
 {
     [Fact]
     public void Md3Expressive_SchedulerUsesTheExpressiveRoleMap() => AssertMaterialScheduler(new MaterialDesign3ExpressiveTheme());
+
+    [Fact]
+    public void Md3_SchedulerUsesTheMaterialRoleMap() => AssertMaterialScheduler(new MaterialDesign3Theme());
 
     private static void AssertMaterialScheduler(ITheme theme)
     {

@@ -113,6 +113,12 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   on-surface-variant на угле 4px, критический путь и маркеры - error/on-error, suggested и
   drop-подсветки - primary, кольцо выбора - tertiary. Каждое Gantt-переопределение падает на эти
   роли в точке использования; теме Gantt-значения не нужны.
+- **Планировщик - расширение Flare.** В Material планировщика нет, поэтому календарь Flare
+  проецирует роли M3: доска на surface с углом 12px, шапки и ресурсные колонки на
+  surface-container-low, полоса all-day и фон выходных/неприемных часов на surface-container,
+  события на primary-container с углом 8px и текстом on-primary-container, hover -
+  secondary-container, today - secondary-container, линия now - error, сетка - outline-variant и
+  outline.
 - **Нет морфинга формы.** Нажатая кнопка не становится квадратнее, выбранная toggle-кнопка не меняет форму.
 - **Иконочная кнопка - это кнопка 40dp из спеки.** Ступень Md по умолчанию - контейнер Material:
   круг 40dp с глифом 24dp. Остальные ступени - та же сетка Xs..Xl, что у всех элементов, узкие и
