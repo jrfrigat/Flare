@@ -145,6 +145,14 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
   pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
   package tokens. The symbol stays flat - the gloss belongs to raised surfaces.
+- **The rich text editor is a Flare extension.** Aero has no WYSIWYG editor, so Flare's editor
+  takes the theme's roles: the frame on surface with an outline-variant 1px border at the compact
+  3px corner and an accent frame with the focus ring while focused, the toolbar on
+  surface-container-low with outline-variant separators and on-surface tools that hover at 12%
+  and turn accent-16% with an accent icon when active, the content in the compact body-large
+  on-surface with an on-surface-variant placeholder, and the link input in body-small on surface
+  inside an outline frame that turns accent on focus. The frame stays flat - the gloss belongs to
+  raised surfaces - and the tool boxes and heading labels are package tokens.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
