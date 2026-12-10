@@ -156,6 +156,14 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   a white ground in the light theme, and the inverted pair in the dark one - an app that needs
   strict dark-on-light passes the pair explicitly. The fallback notice keeps the same pair at the
   body-small size, and the icon plate is surface at its own radius; both sizes are package tokens.
+- **The rich text editor is a Flare extension.** M2 has no WYSIWYG editor, so Flare's editor takes
+  the M2 roles: the frame on surface with an outline-variant 1px border at the 4px corner and a
+  primary frame with the focus ring while focused, the toolbar on surface-container-low with
+  outline-variant separators and on-surface tools that hover at 12% and turn primary-16% with a
+  primary icon when active, the content in body-large on-surface with an on-surface-variant
+  placeholder, and the link input in body-small on surface inside an outline frame that turns
+  primary on focus. The tool boxes and the heading labels are package tokens on the shape and
+  typography scales.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.
