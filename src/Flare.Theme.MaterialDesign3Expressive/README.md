@@ -132,6 +132,12 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   connector; a 20px timeline dot on a 32px column; 24/20px tree controls). Charts are Flare-native
   and carry the Expressive treatment: a 3-unit line, 3.5-unit points, 6-unit bar caps, 4-unit cells
   and the 0.75rem legend dot.
+- **The carousel is the M3 item at full-page size.** Flare's carousel shows one slide per page, so
+  the item's `surface` container and 28dp corner land on the outer viewport; the slide transition
+  rides the Expressive motion tokens, and the arrows, dots and auto-play are Flare extensions - the
+  Material carousel navigates by swipe and has no dot row. The focus ring is the theme's primary 3px
+  one (the carousel item spec names a secondary indicator), and item state layers, outlines and
+  pressed elevation belong to interactive items the one-slide Flare carousel does not model.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed

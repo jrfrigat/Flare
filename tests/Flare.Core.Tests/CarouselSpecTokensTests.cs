@@ -1,4 +1,5 @@
 using Flare.Theme.MaterialDesign3;
+using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 
 namespace Flare.Core.Tests;
@@ -21,6 +22,19 @@ public sealed class CarouselSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
 
         // Arrows are a Flare extension and stay flat like M3 surfaces.
+        Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
+    }
+
+    [Fact]
+    public void Md3Expressive_CarouselKeepsTheSameSurfaceItem()
+    {
+        var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
+
+        // The carousel item table is the same in Expressive; the theme inherits the MD3 record and
+        // only its motion tokens differ.
+        Assert.Equal($"var({Css.Tokens.Shape.ExtraLarge})", flat[Css.Tokens.CarouselField.Radius]);
+        Assert.Equal("28px", flat[Css.Tokens.Shape.ExtraLarge]);
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
         Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
     }
 }
