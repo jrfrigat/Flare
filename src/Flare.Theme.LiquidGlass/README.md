@@ -123,6 +123,12 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   text - and the caption is label-medium with the wider barcode tracking; rim and sheen stay with
   the components that paint them. The bar/ground pair is a package token an app can override, but
   the default is deliberately literal.
+- **The QR code is a Flare extension.** Liquid Glass has no QR generator, so Flare's symbol takes
+  the theme's on-surface and surface pair through its `ForeColor` and `BackColor` parameters: dark
+  modules on a white ground in the light theme, and the inverted pair in the dark one - an app
+  that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
+  pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
+  package tokens. The symbol stays flat - rim and sheen stay with the components that paint them.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule
