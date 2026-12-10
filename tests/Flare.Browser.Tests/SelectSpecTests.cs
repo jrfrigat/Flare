@@ -12,6 +12,7 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     [InlineData("md3-expressive", "16px", "44px", "4px", 56)]
     [InlineData("md3", "4px", "48px", "0px", 40)]
     [InlineData("md2", "4px", "48px", "0px", 36)]
+    [InlineData("fluent2", "4px", "0px", "0px", 32)]
     public async Task SelectPopupUsesTheThemeMenuSurface(
         string theme, string panelRadius, string itemHeight, string itemRadius, int triggerHeight)
     {
@@ -31,6 +32,24 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
         var panel = $".{Css.Classes.Listbox.Root}";
         var option = $".{Css.Classes.Listbox.Option}";
         var selected = $".{Css.Classes.Listbox.OptionSelected}";
+        // The selected row's fill transitions in after the popup mounts; read it once it has landed.
+        await page.WaitForFunctionAsync(
+            """
+            ([sel, token]) => {
+              const el = document.querySelector(sel);
+              const probe = (v) => {
+                const p = document.createElement('span');
+                p.style.color = v;
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              const expected = probe(getComputedStyle(el).getPropertyValue(token).trim());
+              return probe(getComputedStyle(el).backgroundColor) === expected;
+            }
+            """,
+            new[] { selected, Css.Tokens.ListField.ItemSelectedBg });
         var values = await page.EvaluateAsync<string[]>(
             """
             ([panelSel, optionSel, selectedSel, triggerSel, radiusName, bgName, shadowName,

@@ -73,6 +73,10 @@ Fluent называет часть элементов иначе, чем Materia
   следует caption1/body1/body2 (12/14/16px), а подпись стоит над полем, как в Field из Fluent;
   `FloatingLabel` - расширение Flare. Иконку поля Flare рисует одним размером 20px (medium redline),
   а не 16/20/24 по шагам.
+- **Панели выбора - поверхность меню v9.** Триггеры Dropdown/Combobox - это input'ы темы, а
+  открытый список - меню Fluent: панель 4px на surface-container с плотными нейтральными строками
+  и подписями body-large. Выбранная строка берет нейтральную selected-пару Fluent
+  (#EBEBEB/#242424 свет, #1F1F1F/#FFFFFF тьма), а высоты триггеров - 24/32/40 с расширениями Xs/Xl.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.

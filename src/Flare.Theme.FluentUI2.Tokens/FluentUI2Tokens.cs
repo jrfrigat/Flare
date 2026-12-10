@@ -459,6 +459,9 @@ public class FluentUI2Tokens
         ItemRadius = "0",
         ItemDisabledOpacity = "1",
         ItemIconSize = "1.25rem", // Fluent's regular icon size; the List spec names none
+        // Selected rows use the neutral selected pair, in the selection popup as well as FlareList.
+        ItemSelectedBg = "var(--flare-fluent-selected-bg, #EBEBEB)",
+        ItemSelectedColor = "var(--flare-fluent-selected-fg, #242424)",
     };
 
     /// <summary>Accordion container, header and body tokens.</summary>
@@ -993,6 +996,9 @@ public class FluentUI2Tokens
         [FluentCssVars.StrokePressed] = "#B3B3B3",
         // The darker bottom stroke's hover step (colorNeutralStrokeAccessibleHover).
         [FluentCssVars.StrokeAccessibleHover] = "#575757",
+        // Selected list row (colorNeutralBackground1Selected / ...Foreground1Selected).
+        [FluentCssVars.SelectedBg] = "#EBEBEB",
+        [FluentCssVars.SelectedFg] = "#242424",
         // Fluent tabs (react-tabs v9): only the palette-independent neutral roles live here.
         // The brand indicator follows --flare-color-primary, so every palette keeps its own colour.
         [FluentCssVars.TabFg] = "#424242",
@@ -1746,6 +1752,8 @@ public class FluentUI2Tokens
             [FluentCssVars.StrokeHover] = "#757575",
             [FluentCssVars.StrokePressed] = "#6B6B6B",
             [FluentCssVars.StrokeAccessibleHover] = "#C7C7C7",
+            [FluentCssVars.SelectedBg] = "#1F1F1F",
+            [FluentCssVars.SelectedFg] = "#FFFFFF",
             // Fluent dark tabs (palette-independent neutrals only).
             [FluentCssVars.TabFg] = "#D6D6D6",
             [FluentCssVars.TabFgHover] = "#FFFFFF",

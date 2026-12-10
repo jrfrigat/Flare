@@ -72,6 +72,11 @@ Fluent rather than as Material.
   extensions), the text follows caption1/body1/body2 (12/14/16px), and a label sits above the field as
   Fluent's Field does - `FloatingLabel` is a Flare extension. Flare draws the field icon at one 20px
   size (the medium redline) rather than 16/20/24 per step.
+- **Selection popups are the v9 menu surface.** The Dropdown/Combobox triggers are the theme's inputs,
+  and the open list is the Fluent menu - a 4px surface-container panel with dense neutral rows and
+  body-large labels. The selected row takes Fluent's neutral selected pair (#EBEBEB/#242424 light,
+  #1F1F1F/#FFFFFF dark), and the trigger heights are the 24/32/40 control heights with the Xs/Xl
+  extensions.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

@@ -31,6 +31,10 @@ public static class FluentCssVars
     public const string StrokeHover = "--flare-fluent-stroke-hover";
     /// <summary>Accessible bottom stroke on hover (colorNeutralStrokeAccessibleHover).</summary>
     public const string StrokeAccessibleHover = "--flare-fluent-stroke-accessible-hover";
+    /// <summary>Selected list row fill (colorNeutralBackground1Selected).</summary>
+    public const string SelectedBg = "--flare-fluent-selected-bg";
+    /// <summary>Selected list row foreground (colorNeutralForeground1Selected).</summary>
+    public const string SelectedFg = "--flare-fluent-selected-fg";
     /// <summary>Neutral stroke on press (colorNeutralStroke1Pressed).</summary>
     public const string StrokePressed = "--flare-fluent-stroke-pressed";
 
