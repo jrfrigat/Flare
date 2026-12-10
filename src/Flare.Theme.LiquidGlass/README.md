@@ -116,6 +116,13 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   is a surface canvas in an outline frame at the 10px corner with an on-surface stroke. Player and
   pad are flat glass; rim and sheen stay with the components that paint them. The control icons
   and the volume slider are package tokens that fall back to the spacing scale.
+- **The barcode is a Flare extension.** Liquid Glass has no linear barcode, so Flare draws it
+  scan-safe: the bars and their caption in black on a white ground whatever the theme, because a
+  recolored symbol may stop scanning. The invalid fallback is the flat glass surface -
+  surface-container (#F2F2F7) at the 10px corner with on-surface-variant (#6C6C70) body-small
+  text - and the caption is label-medium with the wider barcode tracking; rim and sheen stay with
+  the components that paint them. The bar/ground pair is a package token an app can override, but
+  the default is deliberately literal.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule
