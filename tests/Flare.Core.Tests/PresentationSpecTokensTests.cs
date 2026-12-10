@@ -1,3 +1,4 @@
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
@@ -100,6 +101,24 @@ public sealed class PresentationSpecTokensTests
         Assert.Equal("2", flat[Css.Tokens.Chart.PointRadius]);
         Assert.Equal("1", flat[Css.Tokens.Chart.BarRadius]);
         Assert.Equal("butt", flat[Css.Tokens.Chart.LineCap]);
+    }
+
+    [Fact]
+    public void Aero_PresentationMatchesTheThemeLanguage()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        // The selected row is the accent pair; the list geometry is the inherited M3 row.
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.ListField.ItemSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.OnPrimary})", flat[Css.Tokens.ListField.ItemSelectedColor]);
+        Assert.Equal("3.5rem", flat[Css.Tokens.ListField.ItemHeight]);
+
+        Assert.Equal("1.125rem", flat[Css.Tokens.DataGridField.SortIconSize]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Tree.ToggleSize]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Tree.IconSize]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Timeline.DotSize]);
+        Assert.Equal("2rem", flat[Css.Tokens.Stepper.CircleSize]);
+        Assert.Equal("2", flat[Css.Tokens.Chart.LineWidth]);
     }
 
     [Fact]

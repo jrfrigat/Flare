@@ -95,6 +95,11 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   sidebar): the selected item takes the accent colour and no Material pill. Breadcrumb and
   pagination are Flare extensions; page buttons take the compact control ramp
   (22/24/28/36/44), and the breadcrumb keeps the default 0.8 hover and 0.5 separator fades.
+- **Presentation is the era's list view.** Table and grid headers are the glossy command chrome
+  bands, rows answer the pointer with the blue gradient wash and selection with the accent pair
+  (primary/on-primary), and the tree keeps the compact 24/20px controls. The list restates the M3
+  row geometry in the theme's chrome with that accent selection; the timeline, stepper and chart
+  are Flare extensions on the theme's palette.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
