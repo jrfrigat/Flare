@@ -808,12 +808,15 @@ internal static class MaterialDesign2Tokens
 
     internal static readonly BottomNavTokens BottomNav = new()
     {
-        BarHeight = "5rem",
+        // M2's bottom navigation is a 56dp bar; the active destination is tinted primary, with no pill.
+        BarHeight = "3.5rem",
         BorderColor = "var(--flare-color-surface-variant)",
         SafeAreaPadding = "env(safe-area-inset-bottom, 0px)",
         IconSize = "1.5rem",
         IndicatorSize = "2rem",
         IndicatorWidth = "0",
+        IndicatorBg = "transparent",
+        ActiveColor = "var(--flare-color-primary)",
         ItemGap = "var(--flare-spacing-1)",
     };
 
@@ -1072,9 +1075,9 @@ internal static class MaterialDesign2Tokens
     // border, primary active fill (the Color parameter overrides via --fc-main).
     internal static readonly PaginationTokens Pagination = new()
     {
-        // Button square ramp: 1.5 / 1.75 / 2.25 / 2.75 / 3.25rem.
-        SizeXs = "1.5rem",
-        SizeSm = "1.75rem",
+        // Page buttons are controls, so they take the M2 button ladder: 28/32/36/44/52.
+        SizeXs = "1.75rem",
+        SizeSm = "2rem",
         SizeMd = "2.25rem",
         SizeLg = "2.75rem",
         SizeXl = "3.25rem",

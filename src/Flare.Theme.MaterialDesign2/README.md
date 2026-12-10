@@ -95,6 +95,12 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   16px inset is a Flare extension because the M2 divider page states no measurement. Splitter and
   resizable handles are Flare extensions - M2 has no pane handle - drawn as an 8dp gutter with a
   2x28dp grip.
+- **Navigation is the M2 set.** The top app bar is the 64px desktop bar (M2's 56px mobile bar is not
+  modeled) and takes M2's 4dp elevation from the host through `Elevation`; the dense 48px bar is a
+  Flare extension. The drawer is 256px with 40px rows, the bottom navigation is M2's 56px bar whose
+  active destination turns primary with no pill, and the rail and breadcrumbs are Flare extensions.
+  Tabs keep the M2 redline - 48px tall, a 90px minimum and 24px side padding with a 2px indicator.
+  Pagination page buttons take the same Xs..Xl ladder as buttons and fields (28/32/36/44/52px).
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

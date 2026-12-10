@@ -31,6 +31,7 @@ public sealed class SizeGridTests(BrowserFixture fixture) : IClassFixture<Browse
     [Theory]
     [InlineData("md3e", 32, 40, 56, 96, 136)]
     [InlineData("md3", 32, 36, 40, 48, 56)]
+    [InlineData("md2", 28, 32, 36, 44, 52)]
     public async Task PaginationMatchesButtonsStepForStep(string theme, int xs, int sm, int md, int lg, int xl)
     {
         await using var context = await fixture.Browser.NewContextAsync();
