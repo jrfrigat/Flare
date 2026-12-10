@@ -47,4 +47,10 @@ public static class Vars
     public const string TouchTargetMin = "--flare-transfer-touch-target-min";
     /// <summary>CSS custom property <c>--flare-transfer-list-max-height</c>.</summary>
     public const string ListMaxHeight = "--flare-transfer-list-max-height";
+    /// <summary>CSS custom property <c>--flare-transfer-list-min-height</c>.</summary>
+    public const string ListMinHeight = "--flare-transfer-list-min-height";
+    /// <summary>CSS custom property <c>--flare-transfer-active-outline-offset</c>.</summary>
+    public const string ActiveOutlineOffset = "--flare-transfer-active-outline-offset";
+    /// <summary>CSS custom property <c>--flare-transfer-focus-ring-offset</c>.</summary>
+    public const string FocusRingOffset = "--flare-transfer-focus-ring-offset";
 }

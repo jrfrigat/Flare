@@ -51,4 +51,10 @@ public sealed record TransferTokens
     [CssVar(Names.TouchTargetMin)] public string TouchTargetMin { get; init; } = Var(Css.Tokens.TouchField.TargetMin);
     /// <summary>Design override for <c>--flare-transfer-list-max-height</c>.</summary>
     [CssVar(Names.ListMaxHeight)] public string ListMaxHeight { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 3.75)";
+    /// <summary>Design override for <c>--flare-transfer-list-min-height</c>.</summary>
+    [CssVar(Names.ListMinHeight)] public string ListMinHeight { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 1.875)";
+    /// <summary>Design override for <c>--flare-transfer-active-outline-offset</c>.</summary>
+    [CssVar(Names.ActiveOutlineOffset)] public string ActiveOutlineOffset { get; init; } = $"calc(-1 * {Var(Css.Tokens.Spacing.S1)})";
+    /// <summary>Design override for <c>--flare-transfer-focus-ring-offset</c>.</summary>
+    [CssVar(Names.FocusRingOffset)] public string FocusRingOffset { get; init; } = Var(Css.Tokens.Spacing.S1);
 }

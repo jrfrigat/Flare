@@ -4,6 +4,10 @@ Transfer / dual-list-box component for moving items between two lists, for the
 [Flare](https://github.com/jrfrigat/Flare) Blazor component library. Add-on package that extends
 `Flare.Components`.
 
+Design values are tokens with base-theme defaults: an app overrides them with
+`TransferTokens` and `CssVarMap.FlattenTokens`, so the panels, headers, rows and focus offsets
+follow any theme without touching the component.
+
 ```sh
 dotnet add package Flare.Components.Transfer
 ```

@@ -24,7 +24,7 @@
 .flare-transfer__list {
     flex: 1;
     overflow-y: auto;
-    min-height: calc(var(--flare-transfer-spacing-32, var(--flare-spacing-32)) * 1.875);
+    min-height: var(--flare-transfer-list-min-height, calc(var(--flare-transfer-spacing-32, var(--flare-spacing-32)) * 1.875));
     max-height: var(--flare-transfer-list-max-height, calc(var(--flare-transfer-spacing-32, var(--flare-spacing-32)) * 3.75));
 }
 
@@ -51,7 +51,7 @@
 
 .flare-transfer__list:focus .flare-transfer__item--active {
     outline: var(--flare-transfer-focus-ring, var(--flare-focus-ring));
-    outline-offset: -2px;
+    outline-offset: var(--flare-transfer-active-outline-offset, calc(-1 * var(--flare-spacing-1)));
 }
 
 .flare-transfer__item--selected {
@@ -74,7 +74,7 @@
 */
 .flare-transfer__item:focus-visible {
     outline: var(--flare-transfer-focus-ring, var(--flare-focus-ring));
-    outline-offset: 2px;
+    outline-offset: var(--flare-transfer-focus-ring-offset, var(--flare-spacing-1));
 }
 
 @media (pointer: coarse) {
