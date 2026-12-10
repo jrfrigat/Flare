@@ -159,6 +159,8 @@ public static class CardField
     public const string SelectedBg = "--flare-card-selected-bg";
     /// <summary>CSS custom-property name for the state layer token.</summary>
     public const string StateLayer = "--flare-card-state-layer";
+    /// <summary>CSS custom-property name for the pressed state layer token.</summary>
+    public const string PressedStateLayer = "--flare-card-pressed-state-layer";
     /// <summary>CSS custom-property name for the padding top token.</summary>
     public const string PaddingTop = "--flare-card-padding-top";
     /// <summary>CSS custom-property name for the padding right token.</summary>

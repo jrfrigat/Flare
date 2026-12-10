@@ -25,6 +25,25 @@ public sealed class LayoutRtlTests(BrowserFixture fixture) : IClassFixture<Brows
     }
 
     [Fact]
+    public async Task TheShellScrimDimsWithTheThemesScrimOpacity()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
+
+        // The scrim is visible because both temporary drawers start open; wait for the theme to emit
+        // its tokens before reading, or the unset custom property leaves the opacity at 1.
+        await page.WaitForFunctionAsync(
+            $"() => getComputedStyle(document.querySelector('.{Css.Classes.Layout.Scrim}')).display === 'block'"
+            + $" && getComputedStyle(document.documentElement).getPropertyValue('{Css.Tokens.ScrimField.Opacity}').trim() !== ''");
+        var opacity = await page.EvaluateAsync<string>(
+            $"() => getComputedStyle(document.querySelector('.{Css.Classes.Layout.Scrim}')).opacity");
+
+        // The default theme in this host is MD3 Expressive, whose scrim dims to 32%; the shell used to
+        // bake 45% into its own rule and ignore the theme.
+        Assert.Equal("0.32", opacity);
+    }
+
+    [Fact]
     public async Task FloatingDrawersSwapEdgesWithTheWritingDirection()
     {
         await using var context = await fixture.Browser.NewContextAsync();

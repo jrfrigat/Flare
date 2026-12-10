@@ -29,18 +29,19 @@
   background: var(--flare-color-outline-variant);
 }
 
-.flare-divider--text-left::before { flex: 0 0 1rem; }
-.flare-divider--text-right::after { flex: 0 0 1rem; }
+.flare-divider--text-left::before { flex: 0 0 var(--flare-spacing-8); }
+.flare-divider--text-right::after { flex: 0 0 var(--flare-spacing-8); }
 
-/* Inset divider - indents from the leading edge */
+/* Inset divider - indents from the leading edge. Material insets 16dp, Fluent 12px; the theme
+   states its value through DividerTokens. */
 .flare-divider--inset {
-  margin-inline-start: var(--flare-spacing-32);
+  margin-inline-start: var(--flare-divider-inset-start);
 }
 
 /* Middle-inset divider - indents from both edges */
 .flare-divider--middle-inset {
-  margin-inline-start: var(--flare-spacing-32);
-  margin-inline-end: var(--flare-spacing-32);
+  margin-inline-start: var(--flare-divider-inset-start);
+  margin-inline-end: var(--flare-divider-inset-end);
 }
 
 .flare-divider__text {

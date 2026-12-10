@@ -2035,6 +2035,9 @@
   <data name="Layout_Divider" xml:space="preserve">
     <value>Разделитель</value>
   </data>
+  <data name="Layout_DividerInset" xml:space="preserve">
+    <value>Разделители с отступом</value>
+  </data>
   <data name="Layout_DividerWithText" xml:space="preserve">
     <value>Разделитель с текстом</value>
   </data>

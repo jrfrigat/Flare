@@ -1,6 +1,6 @@
 .flare-resizable { position: relative; overflow: hidden; }
 .flare-resizable__handle { position: absolute; z-index: var(--flare-z-chrome); display: flex; align-items: center; justify-content: center; background: transparent; transition: background var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard); }
-.flare-resizable__handle:hover { background: var(--flare-color-primary-container); }
+.flare-resizable__handle:hover { background: var(--flare-splitter-hover-color); }
 /* The grip is always visible, like the splitter's: a transparent handle is no target at all on a
    touch screen, where there is no hover to reveal it. Geometry and colour are the splitter's tokens. */
 .flare-resizable__handle::after {

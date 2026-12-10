@@ -83,6 +83,11 @@ public sealed record CardTokens
     /// its own value to make a card the exception.</summary>
     [CssVar(CardField.StateLayer)] public string StateLayer { get; init; } = Var(Css.Tokens.State.HoverLayer);
 
+    /// <summary>Whole pressed state layer for interactive cards. It replaces the hover layer while the
+    /// pointer or Space is down instead of stacking on it; Material draws it at the pressed opacity
+    /// (10%), above the 8% hover wash.</summary>
+    [CssVar(CardField.PressedStateLayer)] public string PressedStateLayer { get; init; } = Var(Css.Tokens.State.PressedLayer);
+
     /// <summary>Inner padding at the top of the card root (raw-content cards). Default 0.</summary>
     [CssVar(CardField.PaddingTop)] public required string PaddingTop { get; init; }
 

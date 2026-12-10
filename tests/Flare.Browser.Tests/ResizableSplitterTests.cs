@@ -34,6 +34,36 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
     }
 
     [Fact]
+    public async Task ResizableHandle_HoversWithTheSplitterTokens()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 900, Height = 700 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/resizable-splitter");
+        await page.WaitForFunctionAsync(
+            "() => document.querySelector('#resizable-box [role=separator]')?.hasAttribute('aria-valuenow')");
+
+        var splitter = page.Locator("#splitter-row [role='separator']");
+        await splitter.HoverAsync();
+        await page.WaitForFunctionAsync(
+            "() => getComputedStyle(document.querySelector('#splitter-row [role=separator]')).backgroundColor !== 'rgba(0, 0, 0, 0)'");
+        var splitterHover = await page.EvaluateAsync<string>(
+            "() => getComputedStyle(document.querySelector('#splitter-row [role=separator]')).backgroundColor");
+
+        var handle = page.Locator("#resizable-box [role='separator']");
+        await handle.HoverAsync();
+        await page.WaitForFunctionAsync(
+            "expected => getComputedStyle(document.querySelector('#resizable-box [role=separator]')).backgroundColor === expected",
+            splitterHover);
+
+        var handleHover = await page.EvaluateAsync<string>(
+            "() => getComputedStyle(document.querySelector('#resizable-box [role=separator]')).backgroundColor");
+        Assert.Equal(splitterHover, handleHover);
+    }
+
+    [Fact]
     public async Task Splitter_ValueWithoutVariable_StaysInValueMode()
     {
         await using var context = await fixture.Browser.NewContextAsync(new()

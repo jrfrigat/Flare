@@ -104,6 +104,17 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   4px-cornered rows and the menu's label role - so a dropdown reads like the menu it belongs to.
   The selected row paints the theme's selected list pair (secondary-container/on-secondary-container),
   and the trigger heights stay on the same Xs..Xl grid as the buttons and fields.
+- **Layout surfaces follow the M3 roles.** Cards keep the M3 container roles, 12dp corners and the
+  rest/hover elevations, and an interactive card also draws Material's pressed layer and drops back
+  to its resting elevation while pressed. `FlareLayout` is a Flare shell with no M3 counterpart: its
+  bar is the 64dp surface bar, its drawer is the surface-container-low plane with no divider, and a
+  floating drawer dims the page with the theme's 32% scrim. The shell's 260px drawer, 56px rail and
+  48px dense bar are deliberately narrower than the M3 360dp drawer and 80dp rail; each is settable
+  per instance. Dividers inset 16dp, as the M3 inset divider does. Cards have no dragged or disabled
+  state of their own and no icon slot: dragging belongs to draggable content, disabled styling to the
+  controls inside the card, and icons to the header action or avatar. The splitter and resizable
+  handles are Flare extensions built on the M3 drag-handle geometry (24dp gutter, 4x48dp grip,
+  12x52dp while pressed).
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed

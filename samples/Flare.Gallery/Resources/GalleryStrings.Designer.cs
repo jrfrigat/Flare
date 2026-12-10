@@ -6814,7 +6814,16 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Layout_Divider", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Inset dividers.
+        /// </summary>
+        public static string Layout_DividerInset {
+            get {
+                return ResourceManager.GetString("Layout_DividerInset", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Divider with Text.
         /// </summary>

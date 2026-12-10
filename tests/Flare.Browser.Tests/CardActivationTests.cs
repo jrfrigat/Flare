@@ -55,6 +55,36 @@ public sealed class CardActivationTests(BrowserFixture fixture) : IClassFixture<
     }
 
     [Fact]
+    public async Task AnInteractiveCard_PaintsThePressedLayerAndDropsTheHoverLift()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
+
+        const string layer = "() => getComputedStyle(document.querySelector('#selectable-card'), '::after').backgroundColor";
+        var card = page.Locator("#selectable-card");
+
+        await card.HoverAsync();
+        await page.WaitForFunctionAsync(
+            "() => getComputedStyle(document.querySelector('#selectable-card'), '::after').backgroundColor !== 'rgba(0, 0, 0, 0)'");
+        var hoverLayer = await page.EvaluateAsync<string>(layer);
+
+        var box = await card.BoundingBoxAsync();
+        await page.Mouse.MoveAsync(box!.X + box.Width / 2, box.Y + box.Height / 2);
+        await page.Mouse.DownAsync();
+        try
+        {
+            // The outlined card rests at level 0, so its hover lift is gone while the card is pressed.
+            await Expect(card).ToHaveCSSAsync("box-shadow", "none");
+            var pressedLayer = await page.EvaluateAsync<string>(layer);
+            Assert.NotEqual(hoverLayer, pressedLayer);
+        }
+        finally
+        {
+            await page.Mouse.UpAsync();
+        }
+    }
+
+    [Fact]
     public async Task BothCards_AreInTheTabOrder()
     {
         await using var context = await fixture.Browser.NewContextAsync();

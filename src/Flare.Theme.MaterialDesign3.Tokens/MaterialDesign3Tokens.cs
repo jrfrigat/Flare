@@ -1398,6 +1398,9 @@ public class MaterialDesign3Tokens
             ActionsGap = "8px",
             MediaRadius = "0",
         },
+        // Material insets a divider 16dp from the leading edge and a middle-inset one 16dp from both;
+        // the group's default is the theme's 16px spacing step, so nothing needs restating here.
+        Divider = new(),
         Input = Input,
         Chart = Chart,
         Gauge = Gauge,

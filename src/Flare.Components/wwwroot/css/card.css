@@ -78,15 +78,27 @@
     display: block;
     -webkit-tap-highlight-color: transparent;
 }
-.flare-card--clickable:hover::after {
+/* The layer exists on every interactive card and is merely transparent at rest, so the pressed rule
+   below can paint it without also matching :hover - a card activated from the keyboard never hovers. */
+.flare-card--clickable::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
+    background: transparent;
+}
+.flare-card--clickable:hover::after {
     /* The token holds the whole layer now, not just a colour core then mixed at a fixed 8%. A card
        that should hover unlike everything else still says so in one token; a card that should hover
        like everything else points it at the shared layer, which is what all six themes do. */
     background: var(--flare-card-state-layer);
+}
+/* Pressed replaces the hover wash with the pressed one (Material draws it at 10%). Scoped to the
+   card's own activation control through :has(), not to the card's :active: :active also matches the
+   ancestors of a pressed element, and pressing a button that sits IN the card must not paint the
+   whole card. */
+.flare-card--clickable:has(> .flare-card__hit:active)::after {
+    background: var(--flare-card-pressed-state-layer);
 }
 /* Whole-surface activation. The card's own control is EMPTY and stretched over the surface, so a
    nested control is never its descendant: a button inside the card answers its own click, and
@@ -148,6 +160,18 @@
 }
 .flare-card--tonal.flare-card--clickable:hover {
     box-shadow: var(--flare-card-tonal-elevation-hover);
+}
+/* Pressed drops the hover lift back to the variant's resting level: the card spec keeps the pressed
+   elevation at rest for elevated/filled/outlined. The selection is tied to the card's own activation
+   control for the reason stated above the pressed state layer. */
+.flare-card--elevated.flare-card--clickable:has(> .flare-card__hit:active) {
+    box-shadow: var(--flare-card-elevation);
+}
+.flare-card--filled.flare-card--clickable:has(> .flare-card__hit:active) {
+    box-shadow: var(--flare-card-filled-elevation);
+}
+.flare-card--outlined.flare-card--clickable:has(> .flare-card__hit:active) {
+    box-shadow: var(--flare-card-outlined-elevation);
 }
 
 .flare-card--selectable { cursor: pointer; }

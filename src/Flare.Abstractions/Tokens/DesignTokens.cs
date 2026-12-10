@@ -115,6 +115,9 @@ public sealed record DesignTokens
     /// <summary>Card tokens.</summary>
     public required CardTokens Card { get; init; }
 
+    /// <summary>Divider tokens: the indents of the inset variants.</summary>
+    public required DividerTokens Divider { get; init; }
+
     /// <summary>Carousel tokens.</summary>
     public required CarouselTokens Carousel { get; init; }
 

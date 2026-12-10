@@ -1577,6 +1577,8 @@ public class FluentUI2Tokens
             ActionsGap = "8px",
             MediaRadius = "0",
         },
+        // `insetSpacing` in @fluentui/react-divider is a 12px literal, against Material's 16dp.
+        Divider = new() { InsetStart = "12px", InsetEnd = "12px" },
         Input = Input,
         Chart = Chart,
         Gauge = Gauge,

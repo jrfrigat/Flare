@@ -2035,6 +2035,9 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Layout_Divider" xml:space="preserve">
     <value>Divider</value>
   </data>
+  <data name="Layout_DividerInset" xml:space="preserve">
+    <value>Inset dividers</value>
+  </data>
   <data name="Layout_DividerWithText" xml:space="preserve">
     <value>Divider with Text</value>
   </data>

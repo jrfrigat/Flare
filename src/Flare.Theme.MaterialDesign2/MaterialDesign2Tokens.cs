@@ -1432,6 +1432,9 @@ internal static class MaterialDesign2Tokens
             ActionsGap = "8px",
             MediaRadius = "0",
         },
+        // The Material 2 divider page states no inset value; the group's 16px default applies until the
+        // theme's own fidelity task finds a spec value that differs.
+        Divider = new(),
         Input = Input,
         Chart = Chart,
         Gauge = Gauge,

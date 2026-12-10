@@ -436,5 +436,7 @@
     inset: calc(var(--flare-layout-appbar-height) + env(safe-area-inset-top, 0px)) 0 0 0;
     z-index: var(--flare-z-drawer);
     background: var(--flare-color-scrim);
-    opacity: 0.45;
+    /* The shell dims like every other modal surface in the theme; a literal here made the one scrim
+       in the library that the theme could not set. */
+    opacity: var(--flare-scrim-opacity);
 }
