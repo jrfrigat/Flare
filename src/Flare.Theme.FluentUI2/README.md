@@ -161,6 +161,12 @@ Fluent rather than as Material.
   surface-container (#EBEBEB) at the 4px corner with on-surface-variant (#616161) body-small text -
   and the caption is label-medium with the wider barcode tracking. The bar/ground pair is a
   package token an app can override, but the default is deliberately literal.
+- **The QR code is a Flare extension.** Fluent v9 has no QR generator, so Flare's symbol takes the
+  theme's on-surface and surface pair through its `ForeColor` and `BackColor` parameters: dark
+  modules on a white ground in the light theme, and the inverted pair in the dark one - an app
+  that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
+  pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
+  package tokens.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

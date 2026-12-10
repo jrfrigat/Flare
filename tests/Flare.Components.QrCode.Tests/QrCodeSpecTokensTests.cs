@@ -2,6 +2,7 @@ using Flare.Abstractions;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theme.MaterialDesign2;
+using Flare.Theme.FluentUI2;
 using Flare.Theming;
 
 namespace Flare.Components.Tests;
@@ -31,6 +32,19 @@ public sealed class QrCodeSpecTokensTests
         // The dark M2 scheme flips the pair; an app that needs dark-on-light passes the colors itself.
         Assert.Equal("#E0E0E0", palette.Dark.OnSurface);
         Assert.Equal("#121212", palette.Dark.Surface);
+    }
+
+    [Fact]
+    public void Fluent2_QrCodeUsesTheNeutralRoleMap()
+    {
+        var theme = new FluentUI2Theme();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+
+        Assert.Equal("#242424", palette.Light.OnSurface);
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+
+        Assert.Equal("#F0F0F0", palette.Dark.OnSurface);
+        Assert.Equal("#1A1A1A", palette.Dark.Surface);
     }
 
     private static void AssertMaterialQrCode(ITheme theme)
