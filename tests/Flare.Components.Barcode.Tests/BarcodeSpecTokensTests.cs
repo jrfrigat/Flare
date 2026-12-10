@@ -2,6 +2,7 @@ using Flare.Abstractions;
 using Flare.Components.Barcode;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.MaterialDesign2;
 using Flare.Theming;
 using BarcodeNames = Flare.Css.Tokens.Barcode.Vars;
 using BarcodeSurface = Flare.Css.Tokens.Barcode.Surface;
@@ -20,6 +21,34 @@ public sealed class BarcodeSpecTokensTests
 
     [Fact]
     public void Md3_BarcodeUsesTheMaterialRoleMap() => AssertMaterialBarcode(new MaterialDesign3Theme());
+
+    [Fact]
+    public void Md2_BarcodeUsesTheM2RoleMap()
+    {
+        var theme = new MaterialDesign2Theme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var barcode = new BarcodeTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), barcode[BarcodeNames.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), barcode[BarcodeNames.OnSurfaceVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), barcode[BarcodeNames.ShapeSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S2), barcode[BarcodeNames.Spacing2]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S4), barcode[BarcodeNames.Spacing4]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelMedium.Size), barcode[BarcodeNames.TypescaleLabelMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Size), barcode[BarcodeNames.TypescaleBodySmallSize]);
+
+        Assert.Equal("#000", barcode[BarcodeSurface.Bar]);
+        Assert.Equal("#fff", barcode[BarcodeSurface.Ground]);
+
+        Assert.Equal("#F5F5F5", palette.Light.SurfaceContainer);
+        Assert.Equal("#616161", palette.Light.OnSurfaceVariant);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+
+        // The dark M2 scheme keeps the flat palette.
+        Assert.Equal("#242424", palette.Dark.SurfaceContainer);
+        Assert.Equal("#BDBDBD", palette.Dark.OnSurfaceVariant);
+    }
 
     private static void AssertMaterialBarcode(ITheme theme)
     {

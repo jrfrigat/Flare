@@ -145,6 +145,12 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   outline-variant frame, and body-small time and rate labels. The signature pad is a surface
   canvas in an outline frame at the 4px corner with an on-surface stroke. The control icons and
   the volume slider are package tokens that fall back to the spacing scale.
+- **The barcode is a Flare extension.** M2 has no linear barcode, so Flare draws it scan-safe: the
+  bars and their caption in black on a white ground whatever the theme, because a recolored symbol
+  may stop scanning. The invalid fallback is the flat M2 surface - surface-container (#F5F5F5) at
+  the 4px corner with on-surface-variant (#616161) body-small text - and the caption is
+  label-medium with the wider barcode tracking. The bar/ground pair is a package token an app can
+  override, but the default is deliberately literal.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.
