@@ -1,0 +1,53 @@
+using Flare.Abstractions;
+using Flare.Components.Transfer;
+using Flare.Theme.MaterialDesign3;
+using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theming;
+using TransferNames = Flare.Css.Tokens.Transfer.Vars;
+using static Flare.Css.Tokens.Vars;
+
+namespace Flare.Components.Tests;
+
+/// <summary>
+/// The transfer's per-theme contracts: the package defaults name the theme's base roles, and each
+/// theme gives those roles the values the dual-list-box language expects.
+/// </summary>
+public sealed class TransferSpecTokensTests
+{
+    [Fact]
+    public void Md3Expressive_TransferUsesTheExpressiveRoleMap() => AssertMaterialTransfer(new MaterialDesign3ExpressiveTheme());
+
+    private static void AssertMaterialTransfer(ITheme theme)
+    {
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var transfer = new TransferTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), transfer[TransferNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), transfer[TransferNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), transfer[TransferNames.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), transfer[TransferNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), transfer[TransferNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), transfer[TransferNames.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Size), transfer[TransferNames.TypescaleBodyMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Weight), transfer[TransferNames.TypescaleBodyMediumWeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 1.875)", transfer[TransferNames.ListMinHeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 3.75)", transfer[TransferNames.ListMaxHeight]);
+        Assert.Equal($"calc(-1 * {Var(Flare.Css.Tokens.Spacing.S1)})", transfer[TransferNames.ActiveOutlineOffset]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S1), transfer[TransferNames.FocusRingOffset]);
+
+        Assert.Equal("#FEF7FF", palette.Light.Surface);
+        Assert.Equal("#1D1B20", palette.Light.OnSurface);
+        Assert.Equal("#F7F2FA", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#CAC4D0", palette.Light.OutlineVariant);
+        Assert.Equal("#6750A4", palette.Light.Primary);
+        Assert.Equal("12px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("0.875rem", flat[Flare.Css.Tokens.Typography.BodyMedium.Size]);
+
+        Assert.Equal("#141218", palette.Dark.Surface);
+        Assert.Equal("#E6E0E9", palette.Dark.OnSurface);
+        Assert.Equal("#1D1B20", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#49454F", palette.Dark.OutlineVariant);
+        Assert.Equal("#D0BCFF", palette.Dark.Primary);
+    }
+}

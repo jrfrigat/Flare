@@ -184,6 +184,12 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   an on-surface-variant placeholder, and the link input in body-small on surface inside an outline
   frame that turns primary on focus. The tool boxes and the heading labels are package tokens on
   the shape and typography scales.
+- **The transfer is a Flare extension.** Material has no dual list box, so Flare's transfer takes
+  the theme's roles: both panels on surface with an outline-variant 1px border at the 12px corner,
+  the headers on surface-container-low under an outline-variant divider, rows in body-medium
+  on-surface that hover at 8% and turn primary-16% with primary text when selected, and the
+  keyboard cursor and focus rings in primary. The moving buttons are the theme's outlined small
+  buttons, and the list heights and focus offsets are package tokens.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed
