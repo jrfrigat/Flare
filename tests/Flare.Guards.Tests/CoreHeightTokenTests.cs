@@ -12,7 +12,7 @@ public sealed class CoreHeightTokenTests
     {
         var css = File.ReadAllText(Path.Combine(FindRepoRoot(), "src", "Flare.Components", "wwwroot", "css", "codeblock.css"));
 
-        Assert.Contains("var(--flare-codeblock-suggestions-max-height", css);
+        Assert.Contains($"var({Css.Tokens.CodeBlock.SuggestionsMaxHeight}", css);
         Assert.DoesNotContain("max-height: 16rem", css);
     }
 

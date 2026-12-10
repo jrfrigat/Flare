@@ -200,7 +200,7 @@
     position: absolute;
     z-index: 3;
     min-width: 12rem;
-    max-height: var(--flare-codeblock-suggestions-max-height, calc(var(--flare-spacing-32) * 4));
+    max-height: var(--flare-codeblock-suggestions-max-height);
     overflow-y: auto;
     padding: var(--flare-spacing-4) 0;
     border: var(--flare-border-divider);

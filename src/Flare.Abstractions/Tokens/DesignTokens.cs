@@ -208,6 +208,9 @@ public sealed record DesignTokens
     /// <summary>icon motion tokens (the glyph-swap transition).</summary>
     public required IconTokens Icon { get; init; }
 
+    /// <summary>Code block tokens.</summary>
+    public required CodeBlockTokens CodeBlock { get; init; }
+
     /// <summary>alternating-row stripe, shared by table, data grid and description list.</summary>
     public required StripeTokens Stripe { get; init; }
 

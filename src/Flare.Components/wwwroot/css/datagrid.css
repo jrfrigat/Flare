@@ -496,7 +496,7 @@
   flex-direction: column;
   /* dvh: the cap exists so the tree fits the SCREEN, and on a phone  counts the space behind the
      browser chrome - the one place the cap is needed is the one place it would be too generous. */
-  max-block-size: var(--flare-datagrid-filter-builder-max-height, var(--flare-overlay-panel-max-block-size));
+  max-block-size: var(--flare-datagrid-filter-builder-max-height);
   overflow: auto;
 }
 
@@ -938,7 +938,7 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   z-index: 10;
   display: none;
   box-shadow: var(--flare-elevation-2);
-  max-height: var(--flare-datagrid-column-picker-max-height, none);
+  max-height: var(--flare-datagrid-column-picker-max-height);
   overflow-y: auto;
 }
 
