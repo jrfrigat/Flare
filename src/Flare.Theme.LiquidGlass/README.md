@@ -101,6 +101,13 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   the 6px corner, the critical path in error (#FF3B30), suggestions and drop feedback in primary,
   and the selection ring in tertiary (#AF52DE). The chart is flat glass; the rim and sheen layers
   stay with the components that paint them.
+- **The scheduler is a Flare extension.** Liquid Glass has no scheduler, so Flare's calendar wears
+  the theme's glass surface: the board on surface (#FFFFFF) with the continuous 14px corner,
+  headers on surface-container-low (#FBFBFD), the all-day band and weekend shading on
+  surface-container (#F2F2F7), events on primary-container (#D6E9FF) at the 10px corner with
+  on-primary-container (#003E80) text and a secondary-container (#E9E9EB) hover, today on
+  secondary-container, the now line in error (#FF3B30), and the grid on outline-variant (#E5E5EA)
+  and outline. The calendar is flat glass; rim and sheen stay with the components that paint them.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule

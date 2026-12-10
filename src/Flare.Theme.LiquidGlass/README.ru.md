@@ -99,6 +99,13 @@ Liquid Glass - это эстетика, а не каталог компонен�
   угле 6px, критический путь - error (#FF3B30), suggested и drop - primary, кольцо выбора -
   tertiary (#AF52DE). Диаграмма - плоское стекло; слои rim и sheen остаются у компонентов,
   которые их рисуют.
+- **Планировщик - расширение Flare.** В Liquid Glass планировщика нет, поэтому календарь Flare
+  несет стеклянную поверхность темы: доска на surface (#FFFFFF) с непрерывным углом 14px, шапки
+  на surface-container-low (#FBFBFD), полоса all-day и фон выходных на surface-container
+  (#F2F2F7), события на primary-container (#D6E9FF) с углом 10px и текстом on-primary-container
+  (#003E80), hover - secondary-container (#E9E9EB), today - secondary-container, линия now -
+  error (#FF3B30), сетка - outline-variant (#E5E5EA) и outline. Календарь - плоское стекло; rim
+  и sheen остаются у компонентов, которые их рисуют.
 - **Обратная связь - стеклянный оверлей.** Диалог - стеклянная панель на content-tint: тинт,
   sheen, кромка 1px и тень rim-plus-float, крупный угол 28px; snackbar - более темная стеклянная
   капсула с углом 20px и рантом; alert - капсула 20px без рамки с тем же sheen и inset-рантом.
