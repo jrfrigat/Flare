@@ -138,6 +138,11 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   Material carousel navigates by swipe and has no dot row. The focus ring is the theme's primary 3px
   one (the carousel item spec names a secondary indicator), and item state layers, outlines and
   pressed elevation belong to interactive items the one-slide Flare carousel does not model.
+- **The kanban board is a Flare extension.** Material has no kanban, so Flare's board takes the
+  theme's role map: columns rest on surface-container-low with the 12px corner, headers on
+  surface-container, cards on surface with the 8px corner and the outline-variant frame, the count
+  chip on outline-variant and tags on the secondary-container pair. Cards lift to elevation 2 under
+  the pointer; the board keeps its shapes through states, unlike the Expressive controls that morph.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed

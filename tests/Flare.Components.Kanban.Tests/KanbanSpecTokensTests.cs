@@ -1,0 +1,41 @@
+using Flare.Components.Kanban;
+using Flare.Css.Tokens.Kanban;
+using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theming;
+using static Flare.Css.Tokens.Vars;
+
+namespace Flare.Components.Tests;
+
+/// <summary>
+/// The kanban's per-theme contracts: the package defaults name the theme's base roles, and each
+/// theme gives those roles the values the board's language expects.
+/// </summary>
+public sealed class KanbanSpecTokensTests
+{
+    [Fact]
+    public void Md3Expressive_BoardUsesTheExpressiveRoleMap()
+    {
+        var theme = new MaterialDesign3ExpressiveTheme();
+        var flat = theme.Design.FlattenDesign();
+        var colors = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId).Light;
+        var board = new KanbanTokens().FlattenTokens();
+
+        // The board's own defaults are the base roles themselves.
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), board[Vars.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), board[Vars.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), board[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), board[Vars.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), board[Vars.SecondaryContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), board[Vars.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), board[Vars.ShapeSmall]);
+
+        // The Expressive values those roles resolve to.
+        Assert.Equal("#F7F2FA", colors.SurfaceContainerLow);
+        Assert.Equal("#F3EDF7", colors.SurfaceContainer);
+        Assert.Equal("#FEF7FF", colors.Surface);
+        Assert.Equal("#CAC4D0", colors.OutlineVariant);
+        Assert.Equal("#E8DEF8", colors.SecondaryContainer);
+        Assert.Equal("12px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("8px", flat[Flare.Css.Tokens.Shape.Small]);
+    }
+}
