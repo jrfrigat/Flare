@@ -131,6 +131,13 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   critical path and milestones in error (#B00020), suggestions and drop feedback in primary, and
   the selection ring in tertiary (#018786) - the M2 secondaryVariant tone rather than the accent.
   An app that wants the selection in the accent maps `GanttTokens`.
+- **The scheduler is a Flare extension.** M2 has no scheduler, so Flare's calendar takes the M2
+  roles: the board on surface (#FFFFFF) with the 4px corner, headers on surface-container-low
+  (#FAFAFA), the all-day band and weekend shading on surface-container (#F5F5F5), events on
+  primary-container (#3700B3) with on-primary-container text and a secondary-container (#018786)
+  hover, today on secondary-container, the now line in error (#B00020), and the grid on
+  outline-variant (#E0E0E0) and outline. The secondaryVariant hover tones the event teal under the
+  pointer; an app that wants a neutral hover maps the scheduler tokens.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

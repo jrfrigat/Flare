@@ -130,6 +130,13 @@ Flare, который обслуживает и понятие из M3. Там, 
   критический путь и маркеры - error (#B00020), suggested и drop - primary, кольцо выбора -
   tertiary (#018786), тон secondaryVariant M2, а не акцент. Приложение, которому нужен выбор в
   акценте, мапит `GanttTokens`.
+- **Планировщик - расширение Flare.** В M2 планировщика нет, поэтому календарь Flare берет роли
+  M2: доска на surface (#FFFFFF) с углом 4px, шапки на surface-container-low (#FAFAFA), полоса
+  all-day и фон выходных на surface-container (#F5F5F5), события на primary-container (#3700B3)
+  с текстом on-primary-container и hover secondary-container (#018786), today -
+  secondary-container, линия now - error (#B00020), сетка - outline-variant (#E0E0E0) и outline.
+  Hover в тоне secondaryVariant окрашивает событие в бирюзу под указателем; приложение, которому
+  нужен нейтральный hover, мапит токены планировщика.
 - **Split button - расширение Flare.** В M2 его нет, поэтому Flare соединяет две Material-кнопки
   швом 2dp: угол темы 4px на внешних краях и на шве, квадратный триггер по размеру caret и
   собственный inline padding кнопки.
