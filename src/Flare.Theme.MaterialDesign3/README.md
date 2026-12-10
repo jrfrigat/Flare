@@ -121,6 +121,13 @@ This package is M3 as specified before the Expressive update, and the difference
   events on primary-container at the 8px corner with on-primary-container text and a
   secondary-container hover, today on secondary-container, the now line in error, and the grid on
   outline-variant and outline.
+- **The video player and the signature pad are Flare extensions.** Material has no media
+  components, so Flare's player wears the inverse pair: the frame on inverse-surface (#322F35 in
+  the light theme) at the 12px corner with inverse-on-surface text and icons, the progress bar and
+  its accent in primary, the playback-rate select on surface-container with an outline-variant
+  frame, and body-small time and rate labels. The signature pad is a surface canvas in an outline
+  frame at the 8px corner with an on-surface stroke. The control icons and the volume slider are
+  package tokens that fall back to the spacing scale.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

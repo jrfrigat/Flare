@@ -17,6 +17,9 @@ public sealed class MediaSpecTokensTests
     [Fact]
     public void Md3Expressive_MediaUsesTheExpressiveRoleMap() => AssertMaterialMedia(new MaterialDesign3ExpressiveTheme());
 
+    [Fact]
+    public void Md3_MediaUsesTheMaterialRoleMap() => AssertMaterialMedia(new MaterialDesign3Theme());
+
     private static void AssertMaterialMedia(ITheme theme)
     {
         var flat = theme.Design.FlattenDesign();

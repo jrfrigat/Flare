@@ -119,6 +119,12 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   события на primary-container с углом 8px и текстом on-primary-container, hover -
   secondary-container, today - secondary-container, линия now - error, сетка - outline-variant и
   outline.
+- **Видеоплеер и подпись - расширения Flare.** В Material медиа-компонентов нет, поэтому плеер
+  Flare носит инверсную пару: корень на inverse-surface (#322F35 в светлой теме) с углом 12px,
+  текст и иконки inverse-on-surface, прогресс и его акцент в primary, select скорости на
+  surface-container с рамкой outline-variant, время и скорость - body-small. Канвас подписи -
+  поверхность surface в рамке outline с углом 8px и штрихом on-surface. Иконки контролов и
+  слайдер громкости - пакетные токены с fallback на шкалу отступов.
 - **Нет морфинга формы.** Нажатая кнопка не становится квадратнее, выбранная toggle-кнопка не меняет форму.
 - **Иконочная кнопка - это кнопка 40dp из спеки.** Ступень Md по умолчанию - контейнер Material:
   круг 40dp с глифом 24dp. Остальные ступени - та же сетка Xs..Xl, что у всех элементов, узкие и
