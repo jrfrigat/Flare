@@ -148,6 +148,12 @@ This package is M3 as specified before the Expressive update, and the difference
   an on-surface-variant placeholder, and the link input in body-small on surface inside an outline
   frame that turns primary on focus. The tool boxes and the heading labels are package tokens on
   the shape and typography scales.
+- **The transfer is a Flare extension.** Material has no dual list box, so Flare's transfer takes
+  the M3 roles: both panels on surface with an outline-variant 1px border at the 12px corner, the
+  headers on surface-container-low under an outline-variant divider, rows in body-medium
+  on-surface that hover at 8% and turn primary-16% with primary text when selected, and the
+  keyboard cursor and focus rings in primary. The moving buttons are the theme's outlined small
+  buttons, and the list heights and focus offsets are package tokens.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

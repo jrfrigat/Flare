@@ -17,6 +17,9 @@ public sealed class TransferSpecTokensTests
     [Fact]
     public void Md3Expressive_TransferUsesTheExpressiveRoleMap() => AssertMaterialTransfer(new MaterialDesign3ExpressiveTheme());
 
+    [Fact]
+    public void Md3_TransferUsesTheMaterialRoleMap() => AssertMaterialTransfer(new MaterialDesign3Theme());
+
     private static void AssertMaterialTransfer(ITheme theme)
     {
         var flat = theme.Design.FlattenDesign();

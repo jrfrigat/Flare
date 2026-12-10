@@ -143,6 +143,12 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   иконкой primary; контент - body-large на on-surface с placeholder on-surface-variant; input
   ссылки - body-small на surface в рамке outline, при фокусе - primary. Коробки тулов и подписи
   заголовков - пакетные токены на шкалах формы и типографики.
+- **Transfer - расширение Flare.** В Material dual list box нет, поэтому transfer Flare берет роли
+  M3: обе панели на surface с границей outline-variant 1px и углом 12px, шапки на
+  surface-container-low под разделителем outline-variant, строки - body-medium на on-surface,
+  которые на hover дают 8%, а выбранные - 16% primary с текстом primary; клавиатурный курсор и
+  кольца фокуса - primary. Кнопки перемещения - outlined small кнопки темы, высоты списков и
+  отступы фокуса - пакетные токены.
 - **Нет морфинга формы.** Нажатая кнопка не становится квадратнее, выбранная toggle-кнопка не меняет форму.
 - **Иконочная кнопка - это кнопка 40dp из спеки.** Ступень Md по умолчанию - контейнер Material:
   круг 40dp с глифом 24dp. Остальные ступени - та же сетка Xs..Xl, что у всех элементов, узкие и
