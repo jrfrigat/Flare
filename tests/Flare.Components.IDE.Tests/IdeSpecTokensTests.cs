@@ -17,6 +17,9 @@ public sealed class IdeSpecTokensTests
     [Fact]
     public void Md3Expressive_IdeChromeUsesTheExpressiveRoleMap() => AssertMaterialIde(new MaterialDesign3ExpressiveTheme());
 
+    [Fact]
+    public void Md3_IdeChromeUsesTheMaterialRoleMap() => AssertMaterialIde(new MaterialDesign3Theme());
+
     private static void AssertMaterialIde(ITheme theme)
     {
         var flat = theme.Design.FlattenDesign();

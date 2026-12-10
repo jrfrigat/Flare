@@ -154,6 +154,13 @@ This package is M3 as specified before the Expressive update, and the difference
   on-surface that hover at 8% and turn primary-16% with primary text when selected, and the
   keyboard cursor and focus rings in primary. The moving buttons are the theme's outlined small
   buttons, and the list heights and focus offsets are package tokens.
+- **The IDE chrome is a Flare extension.** Material has no IDE, so the ribbon, tool panels,
+  docking workspace, breadcrumb bar, formula bar, property grid, status bar and backstage take
+  the M3 roles: surfaces on surface and surface-variant, text on on-surface and on-surface-variant,
+  selection and active items on primary/on-primary, borders on outline-variant, the 4px
+  extra-small corner, and body-small/body-medium/label-small type. The theme names no
+  `--flare-ide-*` variable - the chrome's geometry is a per-instance layer with its own live
+  defaults.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,
