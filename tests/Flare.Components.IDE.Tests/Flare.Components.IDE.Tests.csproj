@@ -39,6 +39,14 @@
     <ProjectReference Include="..\..\src\Flare.Components\Flare.Components.csproj" />
     <ProjectReference Include="..\..\src\Flare.Infrastructure\Flare.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Flare.Components.IDE\Flare.Components.IDE.csproj" />
+    <!-- Story infrastructure: the cross-theme role facts read every theme's design and palettes. -->
+    <ProjectReference Include="..\..\src\Flare.Theme.MaterialDesign3Expressive\Flare.Theme.MaterialDesign3Expressive.csproj" />
+    <ProjectReference Include="..\..\src\Flare.Theme.MaterialDesign3\Flare.Theme.MaterialDesign3.csproj" />
+    <ProjectReference Include="..\..\src\Flare.Theme.MaterialDesign2\Flare.Theme.MaterialDesign2.csproj" />
+    <ProjectReference Include="..\..\src\Flare.Theme.FluentUI2\Flare.Theme.FluentUI2.csproj" />
+    <ProjectReference Include="..\..\src\Flare.Theme.Aero\Flare.Theme.Aero.csproj" />
+    <ProjectReference Include="..\..\src\Flare.Theme.LiquidGlass\Flare.Theme.LiquidGlass.csproj" />
+    <ProjectReference Include="..\..\src\Flare.Theme.VisualStudio\Flare.Theme.VisualStudio.csproj" />
   </ItemGroup>
 
 </Project>

@@ -184,6 +184,12 @@ Expressive - это не отдельный набор компонентов, �
   которые на hover дают 8%, а выбранные - 16% primary с текстом primary; клавиатурный курсор и
   кольца фокуса - primary. Кнопки перемещения - outlined small кнопки темы, высоты списков и
   отступы фокуса - пакетные токены.
+- **IDE-хром - расширение Flare.** В Material IDE нет, поэтому лента, tool panels, докинг,
+  breadcrumb bar, formula bar, property grid, status bar и backstage берут роли темы:
+  поверхности на surface и surface-variant, текст на on-surface и on-surface-variant, выбор и
+  активные элементы на primary/on-primary, границы на outline-variant, угол extra-small 4px,
+  типографика body-small/body-medium/label-small. Тема не называет ни одной переменной
+  `--flare-ide-*`: геометрия хрома - per-instance слой с собственными живыми дефолтами.
 - **Углы шва split-кнопки следуют шкале спеки.** Половинки стоят через 2dp; углы шва в покое
   4/4/4/8/12dp, на hover и press растут до 8/12/12/20/20dp, а внешний край остается круглым;
   открытый триггер становится полным кругом. Внутренний отступ основной кнопки подрезан на двух

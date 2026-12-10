@@ -190,6 +190,13 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   on-surface that hover at 8% and turn primary-16% with primary text when selected, and the
   keyboard cursor and focus rings in primary. The moving buttons are the theme's outlined small
   buttons, and the list heights and focus offsets are package tokens.
+- **The IDE chrome is a Flare extension.** Material has no IDE, so the ribbon, tool panels,
+  docking workspace, breadcrumb bar, formula bar, property grid, status bar and backstage take
+  the theme's roles: surfaces on surface and surface-variant, text on on-surface and
+  on-surface-variant, selection and active items on primary/on-primary, borders on
+  outline-variant, the 4px extra-small corner, and body-small/body-medium/label-small type.
+  The theme names no `--flare-ide-*` variable - the chrome's geometry is a per-instance layer
+  with its own live defaults.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed

@@ -1,0 +1,60 @@
+using Flare.Abstractions;
+using Flare.Components.IDE;
+using Flare.Theme.MaterialDesign3;
+using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theming;
+using IdeNames = Flare.Css.Tokens.Ide.Vars;
+using static Flare.Css.Tokens.Vars;
+
+namespace Flare.Components.Tests;
+
+/// <summary>
+/// The IDE chrome's per-theme contracts: the package defaults name the theme's base roles, and each
+/// theme gives those roles the values the chrome's language expects.
+/// </summary>
+public sealed class IdeSpecTokensTests
+{
+    [Fact]
+    public void Md3Expressive_IdeChromeUsesTheExpressiveRoleMap() => AssertMaterialIde(new MaterialDesign3ExpressiveTheme());
+
+    private static void AssertMaterialIde(ITheme theme)
+    {
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var ide = new IdeTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), ide[IdeNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceVariant), ide[IdeNames.SurfaceVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), ide[IdeNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), ide[IdeNames.OnSurfaceVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), ide[IdeNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimary), ide[IdeNames.OnPrimary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), ide[IdeNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), ide[IdeNames.ShapeExtraSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Size), ide[IdeNames.TypescaleBodySmallSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Size), ide[IdeNames.TypescaleBodyMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelSmall.Size), ide[IdeNames.TypescaleLabelSmallSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelSmall.Weight), ide[IdeNames.TypescaleLabelSmallWeight]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelLarge.Weight), ide[IdeNames.TypescaleLabelLargeWeight]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S10), ide[IdeNames.RibbonIconSize]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Typography.BodySmall.Size)} * 0.02)", ide[IdeNames.ToolPanelTitleTracking]);
+
+        Assert.Equal("#FEF7FF", palette.Light.Surface);
+        Assert.Equal("#E7E0EC", palette.Light.SurfaceVariant);
+        Assert.Equal("#1D1B20", palette.Light.OnSurface);
+        Assert.Equal("#49454F", palette.Light.OnSurfaceVariant);
+        Assert.Equal("#6750A4", palette.Light.Primary);
+        Assert.Equal("#FFFFFF", palette.Light.OnPrimary);
+        Assert.Equal("#CAC4D0", palette.Light.OutlineVariant);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+        Assert.Equal("0.75rem", flat[Flare.Css.Tokens.Typography.BodySmall.Size]);
+
+        Assert.Equal("#141218", palette.Dark.Surface);
+        Assert.Equal("#49454F", palette.Dark.SurfaceVariant);
+        Assert.Equal("#E6E0E9", palette.Dark.OnSurface);
+        Assert.Equal("#CAC4D0", palette.Dark.OnSurfaceVariant);
+        Assert.Equal("#D0BCFF", palette.Dark.Primary);
+        Assert.Equal("#381E72", palette.Dark.OnPrimary);
+        Assert.Equal("#49454F", palette.Dark.OutlineVariant);
+    }
+}
