@@ -27,4 +27,7 @@ public static class Listbox
     public const string Checkbox = "flare-listbox__checkbox";
     /// <summary>The <c>flare-listbox__empty</c> CSS class: the "no results" row shown when a query matches nothing.</summary>
     public const string Empty = "flare-listbox__empty";
+    /// <summary>The <c>flare-listbox--uncapped</c> CSS class: drops the theme's height cap while keeping
+    /// the room under the field as the only limit.</summary>
+    public const string Uncapped = "flare-listbox--uncapped";
 }

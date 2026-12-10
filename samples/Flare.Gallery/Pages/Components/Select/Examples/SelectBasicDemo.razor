@@ -9,6 +9,16 @@
                          Items="_roles" NullOption="Not available" />
         </FlareStack>
     </FlareStack>
+    <FlareStack Row Wrap Gap="FlareSpacing.Medium" MaxWidth="32rem">
+        <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
+            <FlareSelect TValue="string" Label="Limited height" MaxHeight="9rem"
+                         Items="_manyRoles" ItemLabel="RoleLabel" />
+        </FlareStack>
+        <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
+            <FlareSelect TValue="string" Label="No height cap" MaxHeight="none"
+                         Items="_manyRoles" ItemLabel="RoleLabel" />
+        </FlareStack>
+    </FlareStack>
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">Selected role: @_role</FlareText>
 </FlareStack>
 
@@ -16,6 +26,14 @@
     private string? _role;
 
     private static readonly string[] _roles = ["dev", "design", "qa", "devops"];
+    private static readonly string[] _manyRoles = BuildManyRoles();
+
+    private static string[] BuildManyRoles()
+    {
+        var roles = new string[20];
+        for (var i = 0; i < roles.Length; i++) roles[i] = $"Role {i + 1:00}";
+        return roles;
+    }
 
     private static string RoleLabel(string role) => role switch
     {

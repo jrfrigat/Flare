@@ -1,5 +1,5 @@
 @namespace Flare.Components
-@inherits FlareFieldBase
+@inherits FlareDropdownFieldBase
 @implements IFlareMultiField<TValue>
 @typeparam TValue
 @using Flare.Components.Combobox
@@ -115,9 +115,11 @@
         @if (_chrome is not null)
         {
             <FlarePopup @ref="_popup" Open="_state.IsOpen" Anchor="_controlEl" DismissRoot="_chrome.Root"
-                        OnDismiss="HandleDismissAsync" Class="@Css.Classes.Multiselect.Dropdown">
+                        OnDismiss="HandleDismissAsync" Class="@Css.Classes.Multiselect.Dropdown"
+                        Style="@DropdownPopupStyle">
                 <FlareOptionList TItem="TValue"
                                  Id="@_listboxId"
+                                 Class="@DropdownListClass"
                                  Rows="_state.Collection.Rows"
                                  HighlightedIndex="_state.HighlightedIndex"
                                  IsSelected="_state.Selection.IsSelected"

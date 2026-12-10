@@ -1833,6 +1833,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"InputAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Attributes splatted onto the field's inner control - the <input>, <textarea> or combobox element the user interacts with - rather than onto the wrapper. This is where data-testid, name, form, autofocus, tabindex and extra aria-* belong: an unmatched attribute written directly on the component lands on the field's root element, following the same rule as every other Flare component, and a test that targets it would be pointing at the wrapper. A field built from several equal inputs - the OTP field - has no single control and ignores this.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"Label", @"string?", null, @"Label text shown for the field. Ignored when LabelContent is set.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"LabelContent", @"RenderFragment?", null, @"Markup rendered as the field label instead of Label - a unit, a help affordance, a link in a consent line. Named rather than ChildContent because a field's content is its control, not its label.", null, false, false, false, @"FlareFieldBase"),
+                new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Maximum height of the dropdown list, as a CSS length. Null keeps the active theme's --flare-input-dropdown-max-height; none removes that theme cap while the list still shrinks to the room under the field. The field's own height is set by Size.", null, false, false, false, @"FlareDropdownFieldBase"),
                 new ApiParameterInfo(@"Placeholder", @"string?", null, @"Placeholder text shown when the field is empty. Not every field renders it (e.g. toggles).", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"ReadOnly", @"bool", @"false", @"Makes the field read-only (value shown but not editable). Not every field renders it.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"Required", @"bool", @"false", @"Marks the field as required (visual indicator + native required where applicable).", null, false, false, false, @"FlareFieldBase"),
@@ -1844,6 +1845,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
+                @"FlareDropdownFieldBase",
                 @"FlareFieldBase",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
@@ -5184,6 +5186,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"InputAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Attributes splatted onto the field's inner control - the <input>, <textarea> or combobox element the user interacts with - rather than onto the wrapper. This is where data-testid, name, form, autofocus, tabindex and extra aria-* belong: an unmatched attribute written directly on the component lands on the field's root element, following the same rule as every other Flare component, and a test that targets it would be pointing at the wrapper. A field built from several equal inputs - the OTP field - has no single control and ignores this.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"Label", @"string?", null, @"Label text shown for the field. Ignored when LabelContent is set.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"LabelContent", @"RenderFragment?", null, @"Markup rendered as the field label instead of Label - a unit, a help affordance, a link in a consent line. Named rather than ChildContent because a field's content is its control, not its label.", null, false, false, false, @"FlareFieldBase"),
+                new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Maximum height of the dropdown list, as a CSS length. Null keeps the active theme's --flare-input-dropdown-max-height; none removes that theme cap while the list still shrinks to the room under the field. The field's own height is set by Size.", null, false, false, false, @"FlareDropdownFieldBase"),
                 new ApiParameterInfo(@"Placeholder", @"string?", null, @"Placeholder text shown when the field is empty. Not every field renders it (e.g. toggles).", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"ReadOnly", @"bool", @"false", @"Makes the field read-only (value shown but not editable). Not every field renders it.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"Required", @"bool", @"false", @"Marks the field as required (visual indicator + native required where applicable).", null, false, false, false, @"FlareFieldBase"),
@@ -5195,6 +5198,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
+                @"FlareDropdownFieldBase",
                 @"FlareFieldBase",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
@@ -7003,6 +7007,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"InputAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Attributes splatted onto the field's inner control - the <input>, <textarea> or combobox element the user interacts with - rather than onto the wrapper. This is where data-testid, name, form, autofocus, tabindex and extra aria-* belong: an unmatched attribute written directly on the component lands on the field's root element, following the same rule as every other Flare component, and a test that targets it would be pointing at the wrapper. A field built from several equal inputs - the OTP field - has no single control and ignores this.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"Label", @"string?", null, @"Label text shown for the field. Ignored when LabelContent is set.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"LabelContent", @"RenderFragment?", null, @"Markup rendered as the field label instead of Label - a unit, a help affordance, a link in a consent line. Named rather than ChildContent because a field's content is its control, not its label.", null, false, false, false, @"FlareFieldBase"),
+                new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Maximum height of the dropdown list, as a CSS length. Null keeps the active theme's --flare-input-dropdown-max-height; none removes that theme cap while the list still shrinks to the room under the field. The field's own height is set by Size.", null, false, false, false, @"FlareDropdownFieldBase"),
                 new ApiParameterInfo(@"Placeholder", @"string?", null, @"Placeholder text shown when the field is empty. Not every field renders it (e.g. toggles).", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"ReadOnly", @"bool", @"false", @"Makes the field read-only (value shown but not editable). Not every field renders it.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"Required", @"bool", @"false", @"Marks the field as required (visual indicator + native required where applicable).", null, false, false, false, @"FlareFieldBase"),
@@ -7014,6 +7019,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
+                @"FlareDropdownFieldBase",
                 @"FlareFieldBase",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
@@ -7932,6 +7938,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"InputAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Attributes splatted onto the field's inner control - the <input>, <textarea> or combobox element the user interacts with - rather than onto the wrapper. This is where data-testid, name, form, autofocus, tabindex and extra aria-* belong: an unmatched attribute written directly on the component lands on the field's root element, following the same rule as every other Flare component, and a test that targets it would be pointing at the wrapper. A field built from several equal inputs - the OTP field - has no single control and ignores this.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"Label", @"string?", null, @"Label text shown for the field. Ignored when LabelContent is set.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"LabelContent", @"RenderFragment?", null, @"Markup rendered as the field label instead of Label - a unit, a help affordance, a link in a consent line. Named rather than ChildContent because a field's content is its control, not its label.", null, false, false, false, @"FlareFieldBase"),
+                new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Maximum height of the dropdown list, as a CSS length. Null keeps the active theme's --flare-input-dropdown-max-height; none removes that theme cap while the list still shrinks to the room under the field. The field's own height is set by Size.", null, false, false, false, @"FlareDropdownFieldBase"),
                 new ApiParameterInfo(@"Placeholder", @"string?", null, @"Placeholder text shown when the field is empty. Not every field renders it (e.g. toggles).", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"ReadOnly", @"bool", @"false", @"Makes the field read-only (value shown but not editable). Not every field renders it.", null, false, false, false, @"FlareFieldBase"),
                 new ApiParameterInfo(@"Required", @"bool", @"false", @"Marks the field as required (visual indicator + native required where applicable).", null, false, false, false, @"FlareFieldBase"),
@@ -7943,6 +7950,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
+                @"FlareDropdownFieldBase",
                 @"FlareFieldBase",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",

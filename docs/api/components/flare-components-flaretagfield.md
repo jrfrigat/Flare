@@ -35,6 +35,7 @@
 | `InputAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Attributes splatted onto the field's inner control - the <input>, <textarea> or combobox element the user interacts with - rather than onto the wrapper. This is where data-testid, name, form, autofocus, tabindex and extra aria-* belong: an unmatched attribute written directly on the component lands on the field's root element, following the same rule as every other Flare component, and a test that targets it would be pointing at the wrapper. A field built from several equal inputs - the OTP field - has no single control and ignores this. Inherited from `FlareFieldBase`. |
 | `Label` | `string?` | `` | Parameter |  | Label text shown for the field. Ignored when LabelContent is set. Inherited from `FlareFieldBase`. |
 | `LabelContent` | `RenderFragment?` | `` | Parameter |  | Markup rendered as the field label instead of Label - a unit, a help affordance, a link in a consent line. Named rather than ChildContent because a field's content is its control, not its label. Inherited from `FlareFieldBase`. |
+| `MaxHeight` | `string?` | `` | Parameter |  | Maximum height of the dropdown list, as a CSS length. Null keeps the active theme's --flare-input-dropdown-max-height; none removes that theme cap while the list still shrinks to the room under the field. The field's own height is set by Size. Inherited from `FlareDropdownFieldBase`. |
 | `Placeholder` | `string?` | `` | Parameter |  | Placeholder text shown when the field is empty. Not every field renders it (e.g. toggles). Inherited from `FlareFieldBase`. |
 | `ReadOnly` | `bool` | `false` | Parameter |  | Makes the field read-only (value shown but not editable). Not every field renders it. Inherited from `FlareFieldBase`. |
 | `Required` | `bool` | `false` | Parameter |  | Marks the field as required (visual indicator + native required where applicable). Inherited from `FlareFieldBase`. |
@@ -49,6 +50,7 @@ This component exposes no documented public methods.
 
 ## Inheritance
 
+- `FlareDropdownFieldBase`
 - `FlareFieldBase`
 - `FlareLocalizedComponentBase`
 - `FlareComponentBase`

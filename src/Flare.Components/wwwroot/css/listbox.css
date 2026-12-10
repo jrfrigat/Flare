@@ -28,6 +28,11 @@
 /* In a popup the engine had to cap, the room counts the list's padding and border too. */
 [data-flare-capped] .flare-listbox { box-sizing: border-box; }
 
+/* MaxHeight="none": the theme cap is gone, and the room under the field is the only limit left. */
+.flare-listbox--uncapped {
+    max-height: var(--flare-anchored-room, none);
+}
+
 /* Shared anchoring: absolutely position the popup just under the field. Carried alongside
    .flare-listbox by Autocomplete/MultiSelect/TagField (via DropdownClass). */
 .flare-listbox__dropdown {
