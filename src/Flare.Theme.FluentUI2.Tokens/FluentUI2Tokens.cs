@@ -1546,7 +1546,6 @@ public class FluentUI2Tokens
         PageHeader = PageHeader,
         Skeleton = Skeleton,
         Icon = Icon,
-        CodeBlock = new(),
         Stripe = Stripe,
         Splitter = Splitter,
         Table = Table,

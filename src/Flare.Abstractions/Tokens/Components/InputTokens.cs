@@ -194,6 +194,7 @@ public sealed record InputTokens
     [CssVar(InputField.Outlined.DisabledBorderColor)] public string OutlinedVariantDisabledBorderColor { get; init; } = Var(Css.Tokens.InputField.DisabledIndicator);
 
     /// <summary>Tallest the option list under a select, combobox or tag field grows before it scrolls, as a
-    /// CSS length. In a popup that has less room on screen the list shrinks below it.</summary>
+    /// CSS length. In a popup that has less room on screen the list shrinks below it. The code block's
+    /// suggestion popup uses the same cap unless its own token overrides it.</summary>
     [CssVar(InputField.DropdownMaxHeight)] public required string DropdownMaxHeight { get; init; }
 }

@@ -7,9 +7,10 @@ namespace Flare.Abstractions.Tokens.Components;
 public sealed record CodeBlockTokens
 {
     /// <summary>
-    /// Tallest the suggestion popup grows before its list scrolls. A theme raises it for larger screens
-    /// or lowers it to keep the popup clear of a compact layout.
+    /// Tallest the suggestion popup grows before its list scrolls. Defaults to the select dropdown's cap,
+    /// so every anchored option list in a theme follows one height; a theme whose code suggestions need
+    /// a different height overrides it, and <c>FlareCodeBlock.MaxHeight</c> overrides it for one instance.
     /// </summary>
     [CssVar(CodeBlock.SuggestionsMaxHeight)]
-    public string SuggestionsMaxHeight { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 4)";
+    public string SuggestionsMaxHeight { get; init; } = Var(Css.Tokens.InputField.DropdownMaxHeight);
 }

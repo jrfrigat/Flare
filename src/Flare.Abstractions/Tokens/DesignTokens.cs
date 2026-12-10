@@ -208,8 +208,9 @@ public sealed record DesignTokens
     /// <summary>icon motion tokens (the glyph-swap transition).</summary>
     public required IconTokens Icon { get; init; }
 
-    /// <summary>Code block tokens.</summary>
-    public required CodeBlockTokens CodeBlock { get; init; }
+    /// <summary>Code block tokens. Optional: its suggestion cap defaults to the select dropdown's cap,
+    /// so a theme that does not distinguish code suggestions inherits the field family's height.</summary>
+    public CodeBlockTokens CodeBlock { get; init; } = new();
 
     /// <summary>alternating-row stripe, shared by table, data grid and description list.</summary>
     public required StripeTokens Stripe { get; init; }
