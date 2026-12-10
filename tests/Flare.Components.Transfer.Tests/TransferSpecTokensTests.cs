@@ -6,6 +6,7 @@ using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 using TransferNames = Flare.Css.Tokens.Transfer.Vars;
 using static Flare.Css.Tokens.Vars;
@@ -169,6 +170,43 @@ public sealed class TransferSpecTokensTests
         Assert.Equal("#161618", palette.Dark.SurfaceContainerLow);
         Assert.Equal("#38383A", palette.Dark.OutlineVariant);
         Assert.Equal("#0A84FF", palette.Dark.Primary);
+    }
+
+    [Fact]
+    public void VisualStudio_TransferUsesTheIDERoleMap()
+    {
+        var theme = new VisualStudioTheme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var transfer = new TransferTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), transfer[TransferNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), transfer[TransferNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), transfer[TransferNames.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), transfer[TransferNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), transfer[TransferNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), transfer[TransferNames.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Size), transfer[TransferNames.TypescaleBodyMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Weight), transfer[TransferNames.TypescaleBodyMediumWeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 1.875)", transfer[TransferNames.ListMinHeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 3.75)", transfer[TransferNames.ListMaxHeight]);
+        Assert.Equal($"calc(-1 * {Var(Flare.Css.Tokens.Spacing.S1)})", transfer[TransferNames.ActiveOutlineOffset]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S1), transfer[TransferNames.FocusRingOffset]);
+
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#1E1E1E", palette.Light.OnSurface);
+        Assert.Equal("#F5F5F7", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#E4E4E8", palette.Light.OutlineVariant);
+        Assert.Equal("#005FB8", palette.Light.Primary);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("0.75rem", flat[Flare.Css.Tokens.Typography.BodyMedium.Size]);
+
+        // The dark shell keeps the same role ladder on the IDE chrome.
+        Assert.Equal("#1E1E1E", palette.Dark.Surface);
+        Assert.Equal("#FFFFFF", palette.Dark.OnSurface);
+        Assert.Equal("#262626", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#3D3D3D", palette.Dark.OutlineVariant);
+        Assert.Equal("#9184EE", palette.Dark.Primary);
     }
 
     private static void AssertMaterialTransfer(ITheme theme)

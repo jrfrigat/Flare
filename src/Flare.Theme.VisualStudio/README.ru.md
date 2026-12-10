@@ -168,6 +168,12 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
   иконкой accent; контент - body-large на on-surface с placeholder on-surface-variant; input
   ссылки - body-small на surface в рамке outline, при фокусе - accent. Хром остается плоским:
   теней нет; коробки тулов и подписи заголовков - пакетные токены.
+- **Transfer - расширение Flare.** В Visual Studio dual list box нет, поэтому transfer Flare
+  берет роли IDE: обе панели на surface с границей outline-variant 1px и углом 4px, шапки на
+  surface-container-low под разделителем outline-variant, строки - компактный body-medium на
+  on-surface, которые на hover дают 8%, а выбранные - 16% accent с текстом accent;
+  клавиатурный курсор и кольца фокуса - accent. Хром остается плоским: теней нет; кнопки
+  перемещения - small кнопки темы, высоты списков и отступы фокуса - пакетные токены.
 - **Обратная связь стоит на chrome панелей tool window.** Диалог - измеренная панель: угол 6px,
   поверхность tool window (#282828 в темной оболочке, плоскость surface в светлой) и тень уровня 3;
   snackbar - та же панель с углом 4px. Alert - полоса в духе InfoBar: рамка 1px, отступы 10/14,
