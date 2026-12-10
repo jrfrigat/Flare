@@ -124,6 +124,14 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   text and a secondary-container (#EAEAEA) hover, today on secondary-container, the now line in
   error (#C42B1C), and the grid on outline-variant (#BCC7D2) and outline. The calendar stays flat -
   the gloss belongs to raised surfaces.
+- **The video player and the signature pad are Flare extensions.** Aero has no media components,
+  so Flare's player takes the theme's glass roles: the frame on inverse-surface (#2A2F35 in the
+  light theme) at the compact 3px corner with inverse-on-surface text and icons, the progress bar
+  and its accent in primary (#2A72C9), the playback-rate select on surface-container (#E9EFF5)
+  with an outline-variant frame, and body-small time and rate labels. The signature pad is a
+  surface canvas in an outline frame at the 3px corner with an on-surface stroke. Player and pad
+  stay flat - the gloss belongs to raised surfaces. The control icons and the volume slider are
+  package tokens that fall back to the spacing scale.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
