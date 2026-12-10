@@ -29,6 +29,7 @@ public sealed class SizeGridTests(BrowserFixture fixture) : IClassFixture<Browse
     }
 
     [Theory]
+    [InlineData("fluent2", 24, 24, 32, 40, 48)]
     [InlineData("md3e", 32, 40, 56, 96, 136)]
     [InlineData("md3", 32, 36, 40, 48, 56)]
     [InlineData("md2", 28, 32, 36, 44, 52)]
@@ -60,7 +61,7 @@ public sealed class SizeGridTests(BrowserFixture fixture) : IClassFixture<Browse
                     break;
                 }
 
-                await Task.Delay(50);
+                await Task.Delay(50, TestContext.Current.CancellationToken);
             }
 
             Assert.InRange(pageHeight, buttonHeight - 0.5, buttonHeight + 0.5);

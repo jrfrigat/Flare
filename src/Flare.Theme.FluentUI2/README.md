@@ -89,6 +89,15 @@ Fluent rather than as Material.
   double focus ring becomes Flare's single 2px brand ring, and the theme draws no disabled or
   selected card of its own (the `Disabled` parameter and the selected ring are Flare extensions);
   card text keeps the on-surface role.
+- **The app bar, tabs and breadcrumb are the v9 navigation surfaces.** The app bar is background1
+  (#FFFFFF/#292929) with the theme's 1px chrome stroke, and the layout shell's bar region sits on the
+  same plane. Tab labels are neutralForeground2 at rest (#424242/#D6D6D6) and foreground1 when
+  selected, while the selection indicator alone takes the brand stroke (#0F6CBD/#479EF5); the strip
+  draws no divider and tabs carry 20px icons. Fluent's hovered and pressed selected-indicator steps
+  (`colorCompoundBrandStrokeHover`/`Pressed`) are not modelled - the indicator keeps the brand stroke
+  in every state, as MD3 does. Pagination page buttons follow the 24/24/32/40/48 button ladder.
+  Breadcrumb is a transparent navigation line whose chevron divider is 12/16/20px by size (16px at
+  the medium default) in neutralForeground4, with item text on the Button typography of its size.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

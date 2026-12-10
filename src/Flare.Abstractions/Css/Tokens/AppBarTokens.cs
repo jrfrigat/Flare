@@ -17,4 +17,6 @@ public static class AppBarField
     /// line is a language decision, not a structural one - a theme that separates the bar by elevation or
     /// by surface tone sets this to <c>none</c>.</summary>
     public const string Border = "--flare-appbar-border";
+    /// <summary>CSS custom-property name for the bar background token.</summary>
+    public const string Bg = "--flare-appbar-bg";
 }

@@ -205,7 +205,7 @@
 /* Active-tab color. */
 .flare-tabs__tab--active {
   color: var(--flare-tabs-active-color);
-  border-bottom-color: var(--flare-tabs-active-color);
+  border-bottom-color: var(--flare-tabs-indicator-color);
 }
 
 /* Underline variant: active tab marked by a bottom indicator. The base already looks like
@@ -214,7 +214,7 @@
   border-bottom: var(--flare-tabs-indicator-thickness) solid transparent;
 }
 .flare-tabs--underline .flare-tabs__tab--active {
-  border-bottom-color: var(--flare-tabs-active-color);
+  border-bottom-color: var(--flare-tabs-indicator-color);
 }
 
 /* Primary tabs: content-hugging active indicator with rounded top corners.
@@ -228,7 +228,7 @@
   right: var(--flare-tabs-primary-indicator-inset);
   bottom: 0;
   height: var(--flare-tabs-indicator-thickness);
-  background: var(--flare-tabs-active-color);
+  background: var(--flare-tabs-indicator-color);
   border-radius: var(--flare-shape-extra-small) var(--flare-shape-extra-small) 0 0;
 }
 
@@ -242,7 +242,7 @@
 }
 .flare-tabs--secondary:not(.flare-tabs--vertical) .flare-tabs__tab--active {
   color: var(--flare-tabs-secondary-active-color);
-  border-bottom-color: var(--flare-tabs-active-color);
+  border-bottom-color: var(--flare-tabs-indicator-color);
 }
 
 /* ============================ Variants ====================================
@@ -432,7 +432,7 @@
 }
 
 .flare-tabs--vertical .flare-tabs__tab--active {
-  border-right-color: var(--flare-tabs-active-color);
+  border-right-color: var(--flare-tabs-indicator-color);
   background-color: var(--flare-state-selected-layer);
 }
 
@@ -452,7 +452,7 @@
   border-top: var(--flare-tabs-indicator-thickness) solid transparent;
 }
 .flare-tabs--bottom .flare-tabs__tab--active {
-  border-top-color: var(--flare-tabs-active-color);
+  border-top-color: var(--flare-tabs-indicator-color);
 }
 .flare-tabs--bottom .flare-tabs__panels { padding-top: 0; padding-bottom: var(--flare-spacing-8); }
 
@@ -467,7 +467,7 @@
   border-radius: 0 var(--flare-shape-small) var(--flare-shape-small) 0;
 }
 .flare-tabs--vertical.flare-tabs--right .flare-tabs__tab--active {
-  border-left-color: var(--flare-tabs-active-color);
+  border-left-color: var(--flare-tabs-indicator-color);
 }
 .flare-tabs--vertical.flare-tabs--right .flare-tabs__panels {
   padding-left: 0;

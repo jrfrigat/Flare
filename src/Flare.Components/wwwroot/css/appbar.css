@@ -4,7 +4,7 @@
     gap: var(--flare-appbar-gap);
     padding: 0 var(--flare-appbar-padding-x);
     min-height: var(--flare-appbar-height);
-    background-color: var(--flare-color-surface);
+    background-color: var(--flare-appbar-bg);
     color: var(--flare-color-on-surface);
     box-shadow: var(--flare-elevation-0);
     border-bottom: var(--flare-appbar-border);

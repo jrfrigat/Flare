@@ -1,6 +1,9 @@
+using Flare.Theme.FluentUI2;
+using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 
 namespace Flare.Core.Tests;
@@ -57,6 +60,47 @@ public sealed class NavigationSpecTokensTests
         Assert.Equal("3.5rem", flat[Css.Tokens.BottomNavField.BarHeight]);
         Assert.Equal("transparent", flat[Css.Tokens.BottomNavField.IndicatorBg]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.BottomNavField.ActiveColor]);
+    }
+
+    [Fact]
+    public void Fluent2_PaginationSquaresFollowTheCompactButtonLadder()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        Assert.Equal("1.5rem", flat[Css.Tokens.Pagination.Size.Xs]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Pagination.Size.Sm]);
+        Assert.Equal("2rem", flat[Css.Tokens.Pagination.Size.Md]);
+        Assert.Equal("2.5rem", flat[Css.Tokens.Pagination.Size.Lg]);
+        Assert.Equal("3rem", flat[Css.Tokens.Pagination.Size.Xl]);
+    }
+
+    [Fact]
+    public void Fluent2_TabIndicatorIsTheBrandStrokeWhileTheLabelStaysNeutral()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        Assert.Equal("var(--flare-fluent-tab-selected-fg, var(--flare-color-on-surface))", flat[Css.Tokens.Tabs.ActiveColor]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Tabs.IndicatorColor]);
+    }
+
+    [Fact]
+    public void Fluent2_AppBarAndItsShellRegionSitOnBackground1()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        Assert.Equal("var(--flare-fluent-appbar-bg, var(--flare-color-surface))", flat[Css.Tokens.AppBarField.Bg]);
+        Assert.Equal("var(--flare-fluent-appbar-bg, var(--flare-color-surface))", flat[Css.Tokens.LayoutField.AppBarBg]);
+        Assert.Equal("#FFFFFF", FluentUI2Tokens.Extended[FluentCssVars.AppBarBg]);
+        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.AppBarBg]);
+    }
+
+    [Fact]
+    public void VisualStudio_AppBarDoesNotReadAFluentPrivateVariable()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.AppBarField.Bg]);
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.LayoutField.AppBarBg]);
     }
 
     [Fact]

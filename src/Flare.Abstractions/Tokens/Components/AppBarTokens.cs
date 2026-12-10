@@ -15,6 +15,10 @@ public sealed record AppBarTokens
     /// <summary>Height Dense.</summary>
     [CssVar(AppBarField.HeightDense)] public required string HeightDense { get; init; }
 
+    /// <summary>Background of the bar. Defaults to the theme's surface; a language whose app bar sits on
+    /// a different neutral plane (a raised chrome surface) names it here.</summary>
+    [CssVar(AppBarField.Bg)] public string Bg { get; init; } = Var(Css.Tokens.Color.Surface);
+
     /// <summary>Padding X.</summary>
     [CssVar(AppBarField.PaddingX)] public string PaddingX { get; init; } = Var(Css.Tokens.Spacing.S2);
 

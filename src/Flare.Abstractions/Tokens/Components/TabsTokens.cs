@@ -34,8 +34,12 @@ public sealed record TabsTokens
     /// <summary>Active-indicator thickness.</summary>
     [CssVar(Tabs.IndicatorThickness)] public required string IndicatorThickness { get; init; }
 
-    /// <summary>Active-indicator and active-tab color.</summary>
+    /// <summary>Active-tab label and icon color.</summary>
     [CssVar(Tabs.ActiveColor)] public string ActiveColor { get; init; } = Var(Css.Tokens.Color.Primary);
+
+    /// <summary>Color of the active indicator. Defaults to <see cref="ActiveColor"/>; a language whose
+    /// selected label and indicator differ (a neutral label over a brand bar) states the bar here.</summary>
+    [CssVar(Tabs.IndicatorColor)] public string IndicatorColor { get; init; } = Var(Tabs.ActiveColor);
 
     /// <summary>Active-indicator thickness for the <c>Secondary</c> variant. Separate from
     /// <see cref="IndicatorThickness"/> because the two tab levels are meant to be told apart at a

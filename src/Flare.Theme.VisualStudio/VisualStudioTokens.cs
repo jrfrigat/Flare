@@ -779,7 +779,10 @@ internal class VisualStudioTokens
         Popover = FluentUI2Tokens.Design.Popover with { Radius = "var(--flare-shape-large)", Shadow = "var(--flare-elevation-3)" },
         Snackbar = FluentUI2Tokens.Design.Snackbar with { Radius = "var(--flare-shape-small)" },
         // The drawer toggle keeps the burger this theme drew before the Fluent record took the Hamburger's size and shape.
-        Layout = FluentUI2Tokens.Design.Layout with { AppBarToggleSize = "36px", AppBarToggleGlyphWidth = "18px", AppBarToggleGlyphHeight = "14px", AppBarToggleBarThickness = "2px", AppBarToggleRadius = "var(--flare-shape-full)" },
+        Layout = FluentUI2Tokens.Design.Layout with { AppBarToggleSize = "36px", AppBarToggleGlyphWidth = "18px", AppBarToggleGlyphHeight = "14px", AppBarToggleBarThickness = "2px", AppBarToggleRadius = "var(--flare-shape-full)", AppBarBg = "var(--flare-color-surface)" },
+        // The Fluent bar names a Fluent-only background variable this theme does not declare; the IDE
+        // chrome sits on the surface role instead.
+        AppBar = FluentUI2Tokens.Design.AppBar with { Bg = "var(--flare-color-surface)" },
         // The Fluent record darkens the pressed grip through a Fluent-only variable this theme does not
         // declare. Hover is the IDE's neutral chrome hover, not the Fluent accent wash; the resizable
         // handle reads the same token.

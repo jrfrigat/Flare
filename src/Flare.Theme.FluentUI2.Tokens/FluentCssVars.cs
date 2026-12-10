@@ -56,6 +56,8 @@ public static class FluentCssVars
     public const string TabFgHover = "--flare-fluent-tab-fg-hover";
     /// <summary>Selected tab label color (colorNeutralForeground1).</summary>
     public const string TabSelectedFg = "--flare-fluent-tab-selected-fg";
+    /// <summary>App bar container (colorNeutralBackground1).</summary>
+    public const string AppBarBg = "--flare-fluent-appbar-bg";
     /// <summary>Fluent shadow4, used by the tab focus indicator.</summary>
     public const string Shadow4 = "--flare-fluent-shadow-4";
 }

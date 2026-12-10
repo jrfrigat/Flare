@@ -27,8 +27,10 @@ public static class Tabs
     public const string ScrollShadowBlur = "--flare-tabs-scroll-shadow-blur";
     /// <summary>CSS custom-property name for the indicator thickness token.</summary>
     public const string IndicatorThickness = "--flare-tabs-indicator-thickness";
-    /// <summary>CSS custom-property name for the active color token.</summary>
+    /// <summary>CSS custom-property name for the active-tab label and icon color token.</summary>
     public const string ActiveColor = "--flare-tabs-active-color";
+    /// <summary>CSS custom-property name for the active-indicator color token.</summary>
+    public const string IndicatorColor = "--flare-tabs-indicator-color";
     /// <summary>CSS custom-property name for the secondary-variant indicator thickness token.</summary>
     public const string SecondaryIndicatorThickness = "--flare-tabs-secondary-indicator-thickness";
     /// <summary>CSS custom-property name for the secondary-variant active label color token.</summary>

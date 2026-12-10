@@ -596,6 +596,8 @@ public class FluentUI2Tokens
         // The selected label is foreground1 (#FFFFFF in dark, not the Flare dark on-surface #F0F0F0);
         // the brand belongs to the icon and the indicator, which use the base primary role.
         ActiveColor = "var(--flare-fluent-tab-selected-fg, var(--flare-color-on-surface))",
+        // The selected label is neutral; the brand stroke belongs to the indicator alone.
+        IndicatorColor = "var(--flare-color-primary)",
         // Fluent v9 draws no divider under the whole strip.
         DividerColor = "transparent",
         TrackBg = "transparent",
@@ -1013,6 +1015,9 @@ public class FluentUI2Tokens
         [FluentCssVars.TabFg] = "#424242",
         [FluentCssVars.TabFgHover] = "#242424",
         [FluentCssVars.TabSelectedFg] = "#242424",
+        // colorNeutralBackground1. The app bar is background1 in Fluent, which is not the theme's
+        // surface role in every mode (dark surface is #1A1A1A, background1 is #292929).
+        [FluentCssVars.AppBarBg] = "#FFFFFF",
         [FluentCssVars.Shadow4] = "0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14)",
 
         // Switch - Fluent UI 2: 1px border, white thumb, hover track fill, double focus ring.
@@ -1122,12 +1127,12 @@ public class FluentUI2Tokens
     // Pagination: same neutral baseline (Size defers to the size classes; primary active fill).
     internal static readonly PaginationTokens Pagination = new()
     {
-        // Button square ramp: 1.5 / 1.75 / 2.25 / 2.75 / 3.25rem.
+        // Button square ramp: 24 / 24 / 32 / 40 / 48px.
         SizeXs = "1.5rem",
-        SizeSm = "1.75rem",
-        SizeMd = "2.25rem",
-        SizeLg = "2.75rem",
-        SizeXl = "3.25rem",
+        SizeSm = "1.5rem",
+        SizeMd = "2rem",
+        SizeLg = "2.5rem",
+        SizeXl = "3rem",
         BtnDisabledOpacity = "1",
     };
 
@@ -1320,6 +1325,8 @@ public class FluentUI2Tokens
         // Fluent separates chrome surfaces with a thin stroke rather than with elevation, so the bar keeps
         // its rule where M3 drops it.
         Border = "1px solid var(--flare-color-outline-variant)",
+        // The bar sits on colorNeutralBackground1, one neutral step above the canvas.
+        Bg = "var(--flare-fluent-appbar-bg, var(--flare-color-surface))",
     };
 
     internal static readonly BreadcrumbTokens Breadcrumb = new()
@@ -1370,6 +1377,8 @@ public class FluentUI2Tokens
         // The shell's three planes, named by the theme rather than picked in core CSS. These values
         // reproduce what core chose before, so nothing moves until a theme says otherwise.
         ContentBg = "transparent",
+        // The shell's bar region is the same background1 plane as FlareAppBar.
+        AppBarBg = "var(--flare-fluent-appbar-bg, var(--flare-color-surface))",
         // No in-box language separates the drawer from the canvas by depth; they use DrawerBorder.
         DrawerShadowOffset = "0px",
         DrawerShadowBlur = "0px",
@@ -1799,6 +1808,7 @@ public class FluentUI2Tokens
             [FluentCssVars.TabFg] = "#D6D6D6",
             [FluentCssVars.TabFgHover] = "#FFFFFF",
             [FluentCssVars.TabSelectedFg] = "#FFFFFF",
+            [FluentCssVars.AppBarBg] = "#292929",
             [FluentCssVars.Shadow4] = "0 0 2px rgba(0,0,0,0.24), 0 2px 4px rgba(0,0,0,0.28)",
         };
         return dict;
