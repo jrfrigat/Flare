@@ -1,11 +1,12 @@
+using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 
 namespace Flare.Core.Tests;
 
 /// <summary>
-/// The feedback family's M3 Expressive contracts: the overlay surfaces and typography the spec
-/// names, the status containers the theme's extensions borrow, and the progress ramp with its
+/// The feedback family's M3 contracts: the overlay surfaces and typography the spec names, the
+/// status containers the themes' extensions borrow, and the progress ramp with its baseline and
 /// Expressive timings. Pinned so a token edit cannot drift them silently.
 /// </summary>
 public sealed class FeedbackSpecTokensTests
@@ -55,6 +56,20 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal("1750ms", flat[Css.Tokens.ProgressField.LinearIndeterminateDuration]);
         Assert.Equal("1500ms", flat[Css.Tokens.ProgressField.CircularIndeterminateRotationDuration]);
         Assert.Equal("6000ms", flat[Css.Tokens.ProgressField.CircularIndeterminateProgressDuration]);
+    }
+
+    [Fact]
+    public void Md3_FeedbackKeepsTheBaselineRampAndTimings()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        Assert.Equal("4px", flat[Css.Tokens.ProgressField.LinearHeight.Md]);
+        Assert.Equal("4px", flat[Css.Tokens.ProgressField.CircularWidth.Md]);
+        Assert.Equal("40px", flat[Css.Tokens.ProgressField.CircularSize.Md]);
+        // The baseline theme does not ride the Expressive timings; the wave belongs to MD3E alone.
+        Assert.Equal("1500ms", flat[Css.Tokens.ProgressField.LinearIndeterminateDuration]);
+        Assert.Equal("1400ms", flat[Css.Tokens.ProgressField.CircularIndeterminateRotationDuration]);
+        Assert.Equal("1400ms", flat[Css.Tokens.ProgressField.CircularIndeterminateProgressDuration]);
     }
 
     [Fact]

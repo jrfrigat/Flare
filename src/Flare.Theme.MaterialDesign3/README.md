@@ -110,6 +110,14 @@ This package is M3 as specified before the Expressive update, and the difference
   `on-secondary-container` content; an unselected segment keeps a transparent container and the
   neutral `on-surface` label, so the segment variant's tonal content colour never leaks onto a
   surface it is not sitting on.
+- **Feedback is the M3 overlay family.** A dialog is the surface-container-high panel at the 28dp
+  corner and the level-3 shadow, with a headline-small title, body-medium text and an outline
+  divider; the full-screen preset stays Flare's nearly-full dialog rather than M3's edge-to-edge
+  container. A snackbar is the inverse-surface bar at the 4dp corner with the inverse-primary
+  action and body-medium/label-large type, and severity snackbars, like the alert, take the status
+  container pairs - the alert has no M3 component and is a Flare extension. Progress runs the M3
+  4dp linear and 40dp circular ramp at the baseline timings; a skeleton is the surface-variant
+  placeholder with a 12% wave, and the empty state is a Flare extension.
 - **No wavy progress** and no spring motion.
 
 If you want those, use `Flare.Theme.MaterialDesign3Expressive`; the palettes and the colour roles are

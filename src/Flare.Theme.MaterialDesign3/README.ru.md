@@ -109,6 +109,14 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   `on-secondary-container`; невыбранный остается с прозрачным контейнером и нейтральной подписью
   `on-surface`, поэтому тональный цвет контента варианта не протекает на поверхность, на которой
   он не сидит.
+- **Обратная связь - оверлейная семья M3.** Диалог - панель surface-container-high с углом 28dp и
+  тенью уровня 3, заголовком headline-small, текстом body-medium и разделителем outline;
+  полноэкранный пресет остается "почти на весь viewport" диалогом Flare, а не edge-to-edge
+  контейнером M3. Snackbar - полоса inverse-surface с углом 4dp, действием inverse-primary и
+  типографикой body-medium/label-large; severity-варианты, как и alert, берут статусные
+  контейнеры - alert в M3 не существует и является расширением Flare. Прогресс идет по шкале M3
+  4dp/40dp с baseline-таймингами; skeleton - заглушка на surface-variant с волной 12%, empty
+  state - расширение Flare.
 - **Нет волнистого прогресса** и пружинной анимации.
 
 Если все это нужно - берите `Flare.Theme.MaterialDesign3Expressive`; палитры и цветовые роли общие,
