@@ -15,6 +15,9 @@ public sealed class QrCodeSpecTokensTests
     [Fact]
     public void Md3Expressive_QrCodeUsesTheExpressiveRoleMap() => AssertMaterialQrCode(new MaterialDesign3ExpressiveTheme());
 
+    [Fact]
+    public void Md3_QrCodeUsesTheMaterialRoleMap() => AssertMaterialQrCode(new MaterialDesign3Theme());
+
     private static void AssertMaterialQrCode(ITheme theme)
     {
         var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);

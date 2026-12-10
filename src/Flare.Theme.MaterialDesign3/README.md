@@ -134,6 +134,12 @@ This package is M3 as specified before the Expressive update, and the difference
   surface-container at the 8px corner with on-surface-variant body-small text - and the caption is
   label-medium with the wider barcode tracking. The bar/ground pair is a package token an app can
   override, but the default is deliberately literal.
+- **The QR code is a Flare extension.** Material has no QR generator, so Flare's symbol takes the
+  theme's on-surface and surface pair through its `ForeColor` and `BackColor` parameters: dark
+  modules on a light ground in the light theme, and the inverted pair in the dark one - an app
+  that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
+  pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
+  package tokens.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,
