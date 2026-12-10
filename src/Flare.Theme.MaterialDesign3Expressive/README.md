@@ -143,6 +143,13 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   surface-container, cards on surface with the 8px corner and the outline-variant frame, the count
   chip on outline-variant and tags on the secondary-container pair. Cards lift to elevation 2 under
   the pointer; the board keeps its shapes through states, unlike the Expressive controls that morph.
+- **The Gantt chart is a Flare extension.** Material has no Gantt view, so Flare's chart takes the
+  theme's roles: the axis and side panel on surface, headers and cells on surface-container-low,
+  grid and row lines on outline-variant, work bars on primary/on-primary at the 8px corner, summary
+  bars in on-surface-variant on the 4px corner, the critical path and milestone markers in
+  error/on-error, suggestions and drop feedback in primary, and the selection ring in tertiary
+  (#7D5260). Every Gantt override falls back to these roles at its point of use; a theme needs no
+  Gantt values.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed

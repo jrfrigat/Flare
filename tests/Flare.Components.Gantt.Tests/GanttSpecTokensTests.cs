@@ -1,0 +1,56 @@
+using Flare.Abstractions;
+using Flare.Components.Gantt;
+using Flare.Css.Tokens.Gantt;
+using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theming;
+using static Flare.Css.Tokens.Vars;
+
+namespace Flare.Components.Tests;
+
+/// <summary>
+/// The Gantt's per-theme contracts: the package defaults name the theme's base roles, and each
+/// theme gives those roles the values the chart's language expects.
+/// </summary>
+public sealed class GanttSpecTokensTests
+{
+    [Fact]
+    public void Md3Expressive_ChartUsesTheExpressiveRoleMap() => AssertMaterialChart(new MaterialDesign3ExpressiveTheme());
+
+    private static void AssertMaterialChart(ITheme theme)
+    {
+        var flat = theme.Design.FlattenDesign();
+        var colors = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId).Light;
+        var chart = new GanttTokens().FlattenTokens();
+
+        // The chart's own defaults are the base roles themselves.
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), chart[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), chart[Vars.HeaderBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), chart[Vars.CellBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), chart[Vars.HoverBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), chart[Vars.Line]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), chart[Vars.BarBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimary), chart[Vars.BarFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), chart[Vars.SummaryBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), chart[Vars.SummaryFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Tertiary), chart[Vars.Selected]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Error), chart[Vars.Critical]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnError), chart[Vars.MarkerFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), chart[Vars.Radius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), chart[Vars.BarRadius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), chart[Vars.SummaryRadius]);
+
+        // The Material values those roles resolve to.
+        Assert.Equal("#FEF7FF", colors.Surface);
+        Assert.Equal("#F7F2FA", colors.SurfaceContainerLow);
+        Assert.Equal("#F3EDF7", colors.SurfaceContainer);
+        Assert.Equal("#CAC4D0", colors.OutlineVariant);
+        Assert.Equal("#6750A4", colors.Primary);
+        Assert.Equal("#FFFFFF", colors.OnPrimary);
+        Assert.Equal("#49454F", colors.OnSurfaceVariant);
+        Assert.Equal("#7D5260", colors.Tertiary);
+        Assert.Equal("#B3261E", colors.Error);
+        Assert.Equal("12px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("8px", flat[Flare.Css.Tokens.Shape.Small]);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+    }
+}
