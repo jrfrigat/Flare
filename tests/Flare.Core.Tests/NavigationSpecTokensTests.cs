@@ -81,7 +81,7 @@ public sealed class NavigationSpecTokensTests
     {
         var flat = new FluentUI2Theme().Design.FlattenDesign();
 
-        Assert.Equal("var(--flare-fluent-tab-selected-fg, var(--flare-color-on-surface))", flat[Css.Tokens.Tabs.ActiveColor]);
+        Assert.Equal($"var(--flare-fluent-tab-selected-fg, var({Css.Tokens.Color.OnSurface}))", flat[Css.Tokens.Tabs.ActiveColor]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.Tabs.IndicatorColor]);
     }
 
@@ -90,8 +90,8 @@ public sealed class NavigationSpecTokensTests
     {
         var flat = new FluentUI2Theme().Design.FlattenDesign();
 
-        Assert.Equal("var(--flare-fluent-appbar-bg, var(--flare-color-surface))", flat[Css.Tokens.AppBarField.Bg]);
-        Assert.Equal("var(--flare-fluent-appbar-bg, var(--flare-color-surface))", flat[Css.Tokens.LayoutField.AppBarBg]);
+        Assert.Equal($"var(--flare-fluent-appbar-bg, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.AppBarField.Bg]);
+        Assert.Equal($"var(--flare-fluent-appbar-bg, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.LayoutField.AppBarBg]);
         Assert.Equal("#FFFFFF", FluentUI2Tokens.Extended[FluentCssVars.AppBarBg]);
         Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.AppBarBg]);
     }
@@ -161,7 +161,7 @@ public sealed class NavigationSpecTokensTests
         // The iOS tab bar: 64px of content, the accent on the selected item, no Material pill, and the
         // safe area still reserved beneath the bar.
         Assert.Equal("4rem", flat[Css.Tokens.BottomNavField.BarHeight]);
-        Assert.Equal("color-mix(in srgb, var(--flare-color-surface) 90%, transparent)", flat[Css.Tokens.BottomNavField.BarBg]);
+        Assert.Equal($"color-mix(in srgb, var({Css.Tokens.Color.Surface}) 90%, transparent)", flat[Css.Tokens.BottomNavField.BarBg]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.BottomNavField.ActiveColor]);
         Assert.Equal("none", flat[Css.Tokens.BottomNavField.IndicatorBg]);
         Assert.Equal("env(safe-area-inset-bottom, 0px)", flat[Css.Tokens.BottomNavField.SafeAreaPadding]);

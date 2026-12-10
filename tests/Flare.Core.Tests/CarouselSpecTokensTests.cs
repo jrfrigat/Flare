@@ -64,26 +64,26 @@ public sealed class CarouselSpecTokensTests
         // react-carousel v9: no root container; arrows on the 50% neutral alpha background (equal
         // to colorNeutralBackgroundAlpha in both modes) with foreground2 glyphs and no frame.
         Assert.Equal("transparent", flat[Css.Tokens.CarouselField.Background]);
-        Assert.Equal("color-mix(in srgb, var(--flare-color-surface) 50%, transparent)",
+        Assert.Equal($"color-mix(in srgb, var({Css.Tokens.Color.Surface}) 50%, transparent)",
             flat[Css.Tokens.CarouselField.ArrowBackground]);
-        Assert.Equal("var(--flare-fluent-carousel-arrow-fg, var(--flare-color-on-surface))",
+        Assert.Equal($"var(--flare-fluent-carousel-arrow-fg, var({Css.Tokens.Color.OnSurface}))",
             flat[Css.Tokens.CarouselField.ArrowColor]);
         Assert.Equal("none", flat[Css.Tokens.CarouselField.ArrowBorder]);
 
         // Dots: neutral foreground1 at 60%, selected 16px with a 4px corner.
-        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 60%, transparent)",
+        Assert.Equal($"color-mix(in srgb, var({Css.Tokens.Color.OnSurface}) 60%, transparent)",
             flat[Css.Tokens.CarouselField.DotBackground]);
-        Assert.Equal("var(--flare-spacing-8)", flat[Css.Tokens.CarouselField.DotActiveWidth]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.CarouselField.DotActiveWidth]);
         Assert.Equal("1rem", flat[Css.Tokens.Spacing.S8]);
-        Assert.Equal("var(--flare-color-on-surface)", flat[Css.Tokens.CarouselField.DotActiveBackground]);
-        Assert.Equal("var(--flare-shape-small)", flat[Css.Tokens.CarouselField.DotActiveRadius]);
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.CarouselField.DotActiveBackground]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.CarouselField.DotActiveRadius]);
         Assert.Equal("4px", flat[Css.Tokens.Shape.Small]);
 
         // State washes: 75% hover and full press on the inactive dot, 65% press on the selected one.
-        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 75%, transparent)",
+        Assert.Equal($"color-mix(in srgb, var({Css.Tokens.Color.OnSurface}) 75%, transparent)",
             flat[Css.Tokens.CarouselField.DotBackgroundHover]);
-        Assert.Equal("var(--flare-color-on-surface)", flat[Css.Tokens.CarouselField.DotBackgroundPressed]);
-        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 65%, transparent)",
+        Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.CarouselField.DotBackgroundPressed]);
+        Assert.Equal($"color-mix(in srgb, var({Css.Tokens.Color.OnSurface}) 65%, transparent)",
             flat[Css.Tokens.CarouselField.DotActiveBackgroundPressed]);
     }
 
@@ -122,13 +122,13 @@ public sealed class CarouselSpecTokensTests
 
         // The panel is the measured tool-window surface; arrows are compact chrome controls in the
         // chrome outline and text, and the selected dot takes the accent.
-        Assert.Equal("var(--flare-shape-large)", flat[Css.Tokens.CarouselField.Radius]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.CarouselField.Radius]);
         Assert.Equal("6px", flat[Css.Tokens.Shape.Large]);
         Assert.Equal("var(--flare-vs-chrome-tool-window)", flat[Css.Tokens.CarouselField.Background]);
-        Assert.Equal("var(--flare-spacing-16)", flat[Css.Tokens.CarouselField.ArrowSize]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S16})", flat[Css.Tokens.CarouselField.ArrowSize]);
         Assert.Equal("var(--flare-vs-chrome-text)", flat[Css.Tokens.CarouselField.ArrowColor]);
         Assert.Equal("1px solid var(--flare-vs-chrome-outline)", flat[Css.Tokens.CarouselField.ArrowBorder]);
         Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
-        Assert.Equal("var(--flare-color-primary)", flat[Css.Tokens.CarouselField.DotActiveBackground]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.CarouselField.DotActiveBackground]);
     }
 }

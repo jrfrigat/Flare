@@ -89,7 +89,7 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal("35rem", flat[Css.Tokens.DialogPanel.MaxWidthMd]);
 
         // The MDC snackbar: on-surface mixed 80% into surface, 344 to 672px wide.
-        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 80%, var(--flare-color-surface))", flat[Css.Tokens.SnackbarPanel.Bg]);
+        Assert.Equal($"color-mix(in srgb, var({Css.Tokens.Color.OnSurface}) 80%, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.SnackbarPanel.Bg]);
         Assert.Equal("21.5rem", flat[Css.Tokens.SnackbarPanel.MinWidth]);
         Assert.Equal("42rem", flat[Css.Tokens.SnackbarPanel.MaxWidth]);
 

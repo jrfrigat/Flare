@@ -74,7 +74,7 @@ public sealed class PresentationSpecTokensTests
         Assert.Equal("2.5rem", flat[Css.Tokens.ListField.ItemHeightDense]);
         Assert.Equal("3.75rem", flat[Css.Tokens.ListField.ItemHeightTwoLineDense]);
         Assert.Equal("0", flat[Css.Tokens.ListField.ItemRadius]);
-        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 12%, transparent)", flat[Css.Tokens.ListField.ItemSelectedBg]);
+        Assert.Equal($"color-mix(in srgb, var({Css.Tokens.Color.OnSurface}) 12%, transparent)", flat[Css.Tokens.ListField.ItemSelectedBg]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.ListField.ItemSelectedColor]);
 
         Assert.Equal("2", flat[Css.Tokens.Chart.LineWidth]);
