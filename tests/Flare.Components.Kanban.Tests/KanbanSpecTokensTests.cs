@@ -1,6 +1,7 @@
 using Flare.Abstractions;
 using Flare.Components.Kanban;
 using Flare.Css.Tokens.Kanban;
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -19,6 +20,33 @@ public sealed class KanbanSpecTokensTests
 
     [Fact]
     public void Md3_BoardUsesTheMaterialRoleMap() => AssertMaterialBoard(new MaterialDesign3Theme());
+
+    [Fact]
+    public void Md2_BoardUsesTheM2RoleMap()
+    {
+        var theme = new MaterialDesign2Theme();
+        var flat = theme.Design.FlattenDesign();
+        var colors = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId).Light;
+        var board = new KanbanTokens().FlattenTokens();
+
+        // The board's own defaults are the base roles themselves.
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), board[Vars.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), board[Vars.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), board[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), board[Vars.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), board[Vars.SecondaryContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), board[Vars.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), board[Vars.ShapeSmall]);
+
+        // The M2 values those roles resolve to; the column and the card take the 4px shape.
+        Assert.Equal("#FAFAFA", colors.SurfaceContainerLow);
+        Assert.Equal("#F5F5F5", colors.SurfaceContainer);
+        Assert.Equal("#FFFFFF", colors.Surface);
+        Assert.Equal("#E0E0E0", colors.OutlineVariant);
+        Assert.Equal("#018786", colors.SecondaryContainer);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+    }
 
     private static void AssertMaterialBoard(ITheme theme)
     {

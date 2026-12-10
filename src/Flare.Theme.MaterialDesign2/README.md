@@ -119,6 +119,11 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
 - **The carousel is a Flare extension.** M2 has no carousel, so Flare builds one on the M2 roles:
   the viewport sits on `surface` with the theme's 4px corner, the selected dot takes the primary
   accent, and the arrows keep the flat M2 chrome with no backdrop blur.
+- **The kanban board is a Flare extension.** M2 has no kanban, so Flare's board takes the M2 roles:
+  columns on surface-container-low (#FAFAFA) with the 4px corner, headers on surface-container
+  (#F5F5F5), cards on surface (#FFFFFF) with the 1px outline-variant frame (#E0E0E0), the count
+  chip on outline-variant and tags on the secondaryVariant pair (#018786 with white text). Cards
+  lift to the theme's level-2 shadow under the pointer.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

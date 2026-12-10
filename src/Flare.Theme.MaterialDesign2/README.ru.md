@@ -118,6 +118,11 @@ Flare, который обслуживает и понятие из M3. Там, 
 - **Карусель - расширение Flare.** В M2 карусели нет, поэтому Flare строит ее на ролях M2:
   viewport стоит на `surface` с углом темы 4px, выбранная точка берет primary-акцент, а стрелки
   держат плоский хром M2 без backdrop blur.
+- **Kanban-доска - расширение Flare.** В M2 kanban нет, поэтому доска Flare берет роли M2:
+  колонки на surface-container-low (#FAFAFA) с углом 4px, шапки на surface-container (#F5F5F5),
+  карточки на surface (#FFFFFF) с рамкой 1px outline-variant (#E0E0E0), счетчик на
+  outline-variant, теги на паре secondaryVariant (#018786 с белым текстом). Карточка поднимается
+  на тень level-2 темы под указателем.
 - **Split button - расширение Flare.** В M2 его нет, поэтому Flare соединяет две Material-кнопки
   швом 2dp: угол темы 4px на внешних краях и на шве, квадратный триггер по размеру caret и
   собственный inline padding кнопки.
