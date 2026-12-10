@@ -128,6 +128,12 @@ This package is M3 as specified before the Expressive update, and the difference
   frame, and body-small time and rate labels. The signature pad is a surface canvas in an outline
   frame at the 8px corner with an on-surface stroke. The control icons and the volume slider are
   package tokens that fall back to the spacing scale.
+- **The barcode is a Flare extension.** Material has no linear barcode, so Flare draws it
+  scan-safe: the bars and their caption in black on a white ground whatever the theme, because a
+  recolored symbol may stop scanning. The invalid fallback is the Material quiet surface -
+  surface-container at the 8px corner with on-surface-variant body-small text - and the caption is
+  label-medium with the wider barcode tracking. The bar/ground pair is a package token an app can
+  override, but the default is deliberately literal.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

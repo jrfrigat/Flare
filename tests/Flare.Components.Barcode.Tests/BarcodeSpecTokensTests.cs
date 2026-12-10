@@ -18,6 +18,9 @@ public sealed class BarcodeSpecTokensTests
     [Fact]
     public void Md3Expressive_BarcodeUsesTheExpressiveRoleMap() => AssertMaterialBarcode(new MaterialDesign3ExpressiveTheme());
 
+    [Fact]
+    public void Md3_BarcodeUsesTheMaterialRoleMap() => AssertMaterialBarcode(new MaterialDesign3Theme());
+
     private static void AssertMaterialBarcode(ITheme theme)
     {
         var flat = theme.Design.FlattenDesign();
