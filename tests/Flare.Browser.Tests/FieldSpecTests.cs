@@ -1,18 +1,20 @@
 using Flare.Css;
+using Flare.Theme.FluentUI2.Tokens;
 using Microsoft.Playwright;
 
 namespace Flare.Browser.Tests;
 
-/// <summary>Material field probes: the default step reads BodyLarge with the spec field's 16dp inset,
-/// and the explicit outlined variant recolours its whole frame on hover, error-hover and when it is
-/// disabled - the bottom indicator alone is a filled-field state.</summary>
+/// <summary>Field probes against the family specs: the default step carries the theme's own input text
+/// size and inset, the explicit outlined variant recolours its whole frame on hover, error-hover and
+/// when disabled, and Fluent's outline appearance keeps its two-tone stroke.</summary>
 public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
     [Theory]
-    [InlineData("md3-expressive", 56)]
-    [InlineData("md3", 40)]
-    [InlineData("md2", 36)]
-    public async Task MdFieldUsesBodyLargeAndTheSpecInset(string theme, int height)
+    [InlineData("md3-expressive", 56, 16, 16)]
+    [InlineData("md3", 40, 16, 16)]
+    [InlineData("md2", 36, 16, 16)]
+    [InlineData("fluent2", 32, 14, 12)]
+    public async Task MdFieldUsesTheThemesTextAndInset(string theme, int height, int fontSize, int padding)
     {
         await using var context = await fixture.Browser.NewContextAsync();
         await context.AddInitScriptAsync($"localStorage.setItem('flare-theme', '{theme}');");
@@ -24,7 +26,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
         // The theme lands after the first render, so the step's text size settles after a paint.
         await page.WaitForFunctionAsync(
-            "sel => getComputedStyle(document.querySelector(sel)).fontSize === '16px'", control);
+            $"sel => getComputedStyle(document.querySelector(sel)).fontSize === '{fontSize}px'", control);
 
         var values = await page.EvaluateAsync<string[]>(
             """
@@ -36,8 +38,8 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
             """,
             new[] { control, well });
 
-        Assert.Equal("16px", values[0]); // BodyLarge - the spec's input role at the standard height
-        Assert.Equal("16px", values[1]); // the spec field's 16dp inline inset
+        Assert.Equal($"{fontSize}px", values[0]);
+        Assert.Equal($"{padding}px", values[1]);
         Assert.Equal($"{height}px", values[2]);
     }
 
@@ -77,6 +79,64 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         Assert.All(disabled[..4], color => Assert.Equal(disabled[4], color));
     }
 
+    [Fact]
+    public async Task FluentFieldKeepsTheTwoToneOutline()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'fluent2');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/field-spec");
+        var frame = $"#field-outlined .{Css.Classes.Input.Field}";
+        var disabledFrame = $"#field-outlined-disabled .{Css.Classes.Input.Field}";
+        var errorFrame = $"#field-outlined-error .{Css.Classes.Input.Field}";
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("fluent2")} {frame}");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+
+        // Resting outline: neutral sides and the darker accessible bottom edge. The theme lands after
+        // the first render, so wait for the resting frame to settle on its tokens.
+        await WaitForFramePairAsync(
+            page, frame, Css.Tokens.Color.Outline, Css.Tokens.Color.OnSurfaceVariant);
+        var resting = await ReadFramePairAsync(
+            page, frame, Css.Tokens.Color.Outline, Css.Tokens.Color.OnSurfaceVariant);
+        Assert.Equal(resting[4], resting[0]);
+        Assert.Equal(resting[5], resting[2]);
+
+        // Hover moves each half to its own v9 step.
+        await page.Locator(frame).HoverAsync();
+        await WaitForFramePairAsync(
+            page, frame, FluentCssVars.StrokeHover, FluentCssVars.StrokeAccessibleHover);
+        var hovered = await ReadFramePairAsync(
+            page, frame, FluentCssVars.StrokeHover, FluentCssVars.StrokeAccessibleHover);
+        Assert.Equal(hovered[4], hovered[0]);
+        Assert.Equal(hovered[5], hovered[2]);
+
+        // Disabled: one stroke on all four sides, on the theme's disabled fill.
+        var disabled = await page.EvaluateAsync<string[]>(
+            """
+            ([sel, borderName, bgName]) => {
+              const el = document.querySelector(sel);
+              const s = getComputedStyle(el);
+              const probe = (name) => {
+                const p = document.createElement('span');
+                p.style.color = getComputedStyle(el).getPropertyValue(name).trim();
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              return [s.borderTopColor, s.borderRightColor, s.borderBottomColor, s.borderLeftColor,
+                      s.backgroundColor, probe(borderName), probe(bgName)];
+            }
+            """,
+            new[] { disabledFrame, FluentCssVars.DisabledBorder, FluentCssVars.DisabledBg });
+        Assert.All(disabled[..4], color => Assert.Equal(disabled[5], color));
+        Assert.Equal(disabled[6], disabled[4]);
+
+        // Invalid: the whole frame is the error colour.
+        var error = await ReadFrameAsync(page, errorFrame, Css.Tokens.Color.Error);
+        Assert.All(error[..4], color => Assert.Equal(error[4], color));
+    }
+
     private static Task WaitForFrameAsync(IPage page, string selector, string token) =>
         page.WaitForFunctionAsync(
             """
@@ -109,4 +169,48 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
             }
             """,
             new[] { selector, token });
+
+    private static Task WaitForFramePairAsync(
+        IPage page, string selector, string topToken, string bottomToken) =>
+        page.WaitForFunctionAsync(
+            """
+            ([sel, topName, bottomName]) => {
+              const el = document.querySelector(sel);
+              const s = getComputedStyle(el);
+              const probe = (name) => {
+                const p = document.createElement('span');
+                p.style.color = getComputedStyle(el).getPropertyValue(name).trim();
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              const top = probe(topName);
+              const bottom = probe(bottomName);
+              return s.borderTopColor === top && s.borderRightColor === top
+                  && s.borderLeftColor === top && s.borderBottomColor === bottom;
+            }
+            """,
+            new[] { selector, topToken, bottomToken });
+
+    private static Task<string[]> ReadFramePairAsync(
+        IPage page, string selector, string topToken, string bottomToken) =>
+        page.EvaluateAsync<string[]>(
+            """
+            ([sel, topName, bottomName]) => {
+              const el = document.querySelector(sel);
+              const s = getComputedStyle(el);
+              const probe = (name) => {
+                const p = document.createElement('span');
+                p.style.color = getComputedStyle(el).getPropertyValue(name).trim();
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              return [s.borderTopColor, s.borderRightColor, s.borderBottomColor, s.borderLeftColor,
+                      probe(topName), probe(bottomName)];
+            }
+            """,
+            new[] { selector, topToken, bottomToken });
 }

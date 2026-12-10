@@ -1,3 +1,4 @@
+using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -44,5 +45,20 @@ public sealed class FieldSpecTokensTests
         Assert.Equal($"color-mix(in srgb, {onSurface} 6%, transparent)", flat[Css.Tokens.InputField.Outlined.DisabledBorderColor]);
         Assert.StartsWith("inset 0 -2px", flat[Css.Tokens.InputField.FocusRing]);
         Assert.Equal($"var({Css.Tokens.Color.Error})", flat[Css.Tokens.InputField.ErrorHoverIndicator]);
+    }
+
+    [Fact]
+    public void Fluent_FieldsKeepTheV9OutlineStates()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+        var accessible = $"var({Css.Tokens.Color.OnSurfaceVariant})";
+
+        Assert.Equal(accessible, flat[Css.Tokens.InputField.BorderBottomColor]);
+        Assert.Equal(accessible, flat[Css.Tokens.InputField.Outlined.BorderBottomColor]);
+        Assert.Equal($"var({Css.Tokens.Color.Error})", flat[Css.Tokens.InputField.ErrorHoverIndicator]);
+        // The invalid field keeps the brand focus bar; it is not replaced by a red ring.
+        Assert.StartsWith("inset 0 -2px", flat[Css.Tokens.InputField.ErrorFocusRing]);
+        Assert.StartsWith("inset 0 -2px", flat[Css.Tokens.InputField.Filled.ErrorFocusRing]);
+        Assert.StartsWith("inset 0 -2px", flat[Css.Tokens.InputField.Outlined.ErrorFocusRing]);
     }
 }

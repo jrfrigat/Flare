@@ -64,6 +64,14 @@ Fluent rather than as Material.
 - **Focus is a stroke that coexists with hover**, which is why the theme sets
   `--flare-state-focus-hover-layer` to its hover fill rather than to its focus one.
 - **Squarer corners** and a tighter type ramp than either Material generation.
+- **Fields are the v9 outline appearance.** The frame is two-tone - a 1px neutral side stroke with the
+  darker accessible stroke along the bottom edge - inside 4px corners; hover moves each half to its own
+  step, and focus draws the 2px brand bar under the field. An invalid field turns the whole frame red
+  while the brand focus bar stays brand, and a disabled outline uses the single disabled stroke on all
+  four sides. The heights are v9's small/medium/large 24/32/40px (Xs and Xl are the Flare grid's
+  extensions), the text follows caption1/body1/body2 (12/14/16px), and a label sits above the field as
+  Fluent's Field does - `FloatingLabel` is a Flare extension. Flare draws the field icon at one 20px
+  size (the medium redline) rather than 16/20/24 per step.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

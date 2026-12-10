@@ -26,4 +26,32 @@
     .flare-numericfield__step:disabled {
         color: var(--flare-fluent-disabled-fg, #BDBDBD) !important;
     }
+
+    /* The outline appearance is two-tone: neutral side strokes and a darker accessible bottom edge.
+       Hover moves each half to its own step, so the shared single-colour hover rule is replaced. */
+    .flare-input:not(.flare-input-variant--filled):not(.flare-input-variant--bare) .flare-input__field:hover:not(:focus-within) {
+        border-color: var(--flare-fluent-stroke-hover, #C7C7C7);
+        border-bottom-color: var(--flare-fluent-stroke-accessible-hover, #575757);
+    }
+
+    /* Filled-darker has no stroke of its own: only the brand bar appears on focus. */
+    .flare-input-variant--filled .flare-input__field:hover {
+        border-bottom-color: transparent;
+    }
+
+    /* Disabled outline: the one disabled stroke on all four sides (the filled variant keeps none). */
+    .flare-input:not(.flare-input-variant--filled):not(.flare-input-variant--bare).flare-input--disabled .flare-input__field {
+        border-color: var(--flare-fluent-disabled-border, #E0E0E0);
+    }
+
+    /* The v9 input type ramp: caption1 (12px) at small and body1 (14px) at medium. The shared grid's
+       roles sit one step higher at those sizes, so the theme states its own. */
+    .flare-input--sm .flare-input__control,
+    .flare-input--sm .flare-select__control,
+    .flare-input--sm .flare-multiselect__control,
+    .flare-input--sm .flare-timespan__segments { font-size: var(--flare-typescale-label-medium-size); }
+    .flare-input--md .flare-input__control,
+    .flare-input--md .flare-select__control,
+    .flare-input--md .flare-multiselect__control,
+    .flare-input--md .flare-timespan__segments { font-size: var(--flare-typescale-body-medium-size); }
 }

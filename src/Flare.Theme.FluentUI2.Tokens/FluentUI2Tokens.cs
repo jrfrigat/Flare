@@ -710,12 +710,14 @@ public class FluentUI2Tokens
         FilledBg = "var(--flare-color-surface)",
         BorderColor = "var(--flare-color-outline)",
         OutlinedRadius = "var(--flare-shape-small)",
-        BorderBottomColor = "var(--flare-color-outline)",
+        // The outline appearance is two-tone: neutral side strokes with the darker accessible stroke
+        // along the bottom edge.
+        BorderBottomColor = "var(--flare-color-on-surface-variant)",
         // Fluent focus = a 2px brand accent under the field, as a layout-neutral inset shadow (no jump).
         FocusRing = "inset 0 -2px 0 0 var(--fc-main, var(--flare-color-primary))",
         FocusOutline = "none",
         FocusOutlineOffset = "0",
-        HoverBorderBottomColor = "var(--flare-fluent-stroke-hover, #C7C7C7)",
+        HoverBorderBottomColor = "var(--flare-fluent-stroke-accessible-hover, #575757)",
         FocusBorderBottomColor = "var(--flare-input-border-bottom-color)",
         HoverStateLayer = "none",
         PaddingXs = "0.1875rem 0.5rem",
@@ -735,13 +737,13 @@ public class FluentUI2Tokens
         // Fluent flat disabled: grey field + disabled stroke (was MD3 on-surface opacity mixes).
         DisabledBg = "var(--flare-fluent-disabled-bg, #F0F0F0)",
         DisabledIndicator = "var(--flare-fluent-disabled-border, #E0E0E0)",
-        ErrorHoverIndicator = "color-mix(in srgb, var(--flare-color-on-surface) 8%, var(--flare-color-error))",
+        ErrorHoverIndicator = "var(--flare-color-error)",
         DisabledOpacity = "1",
         // The stroke stays as it rests on focus; the brand bar underneath carries it. An invalid field is
-        // stroked in the error colour.
+        // stroked in the error colour, but the brand focus bar is not replaced by a red one.
         FocusBorderColor = "var(--flare-color-outline)",
         ErrorBorderColor = "var(--flare-color-error)",
-        ErrorFocusRing = "inset 0 0 0 1px var(--flare-color-error)",
+        ErrorFocusRing = "inset 0 -2px 0 0 var(--fc-main, var(--flare-color-primary))",
         // Filled = Fluent's filled-darker appearance: a neutral fill with no stroke, the same brand bar on focus.
         FilledVariantBg = "var(--flare-color-surface-container-low)",
         FilledVariantBorderColor = "transparent",
@@ -751,14 +753,15 @@ public class FluentUI2Tokens
         FilledVariantFocusBorderColor = "transparent",
         FilledVariantFocusBorderBottomColor = "transparent",
         FilledVariantErrorBorderColor = "var(--flare-color-error)",
-        FilledVariantErrorFocusRing = "inset 0 0 0 1px var(--flare-color-error)",
+        FilledVariantErrorFocusRing = "inset 0 -2px 0 0 var(--fc-main, var(--flare-color-primary))",
         // Outlined = Fluent's own outline appearance, the field this theme draws by default.
         OutlinedVariantBg = "var(--flare-color-surface)",
         OutlinedVariantRadius = "var(--flare-shape-small)",
+        OutlinedVariantBorderBottomColor = "var(--flare-color-on-surface-variant)",
         OutlinedVariantFocusRing = "inset 0 -2px 0 0 var(--fc-main, var(--flare-color-primary))",
         OutlinedVariantFocusBorderColor = "var(--flare-color-outline)",
         OutlinedVariantFocusBorderBottomColor = "var(--flare-color-outline)",
-        OutlinedVariantErrorFocusRing = "inset 0 0 0 1px var(--flare-color-error)",
+        OutlinedVariantErrorFocusRing = "inset 0 -2px 0 0 var(--fc-main, var(--flare-color-primary))",
         DropdownMaxHeight = "16rem",
     };
 
@@ -988,6 +991,8 @@ public class FluentUI2Tokens
         // Neutral stroke hover/pressed (colorNeutralStroke1Hover/Pressed) - subtle border darken.
         [FluentCssVars.StrokeHover] = "#C7C7C7",
         [FluentCssVars.StrokePressed] = "#B3B3B3",
+        // The darker bottom stroke's hover step (colorNeutralStrokeAccessibleHover).
+        [FluentCssVars.StrokeAccessibleHover] = "#575757",
         // Fluent tabs (react-tabs v9): only the palette-independent neutral roles live here.
         // The brand indicator follows --flare-color-primary, so every palette keeps its own colour.
         [FluentCssVars.TabFg] = "#424242",
@@ -1740,6 +1745,7 @@ public class FluentUI2Tokens
             // Fluent dark neutral stroke hover/pressed.
             [FluentCssVars.StrokeHover] = "#757575",
             [FluentCssVars.StrokePressed] = "#6B6B6B",
+            [FluentCssVars.StrokeAccessibleHover] = "#C7C7C7",
             // Fluent dark tabs (palette-independent neutrals only).
             [FluentCssVars.TabFg] = "#D6D6D6",
             [FluentCssVars.TabFgHover] = "#FFFFFF",

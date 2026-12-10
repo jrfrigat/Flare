@@ -29,6 +29,8 @@ public static class FluentCssVars
     public const string SubtlePressed = "--flare-fluent-subtle-pressed";
     /// <summary>Neutral stroke on hover (colorNeutralStroke1Hover).</summary>
     public const string StrokeHover = "--flare-fluent-stroke-hover";
+    /// <summary>Accessible bottom stroke on hover (colorNeutralStrokeAccessibleHover).</summary>
+    public const string StrokeAccessibleHover = "--flare-fluent-stroke-accessible-hover";
     /// <summary>Neutral stroke on press (colorNeutralStroke1Pressed).</summary>
     public const string StrokePressed = "--flare-fluent-stroke-pressed";
 
