@@ -1,6 +1,8 @@
 using Flare.Abstractions;
 using Flare.Components.Kanban;
 using Flare.Css.Tokens.Kanban;
+using Flare.Theme.FluentUI2;
+using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -46,6 +48,38 @@ public sealed class KanbanSpecTokensTests
         Assert.Equal("#018786", colors.SecondaryContainer);
         Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Medium]);
         Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+    }
+
+    [Fact]
+    public void Fluent2_BoardUsesTheNeutralRoleMap()
+    {
+        var theme = new FluentUI2Theme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var board = new KanbanTokens().FlattenTokens();
+
+        // The board's own defaults are the base roles themselves.
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), board[Vars.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), board[Vars.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), board[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), board[Vars.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), board[Vars.SecondaryContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), board[Vars.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), board[Vars.ShapeSmall]);
+
+        Assert.Equal("#F5F5F5", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#EBEBEB", palette.Light.SurfaceContainer);
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#E0E0E0", palette.Light.OutlineVariant);
+        Assert.Equal("#EBEBEB", palette.Light.SecondaryContainer);
+        Assert.Equal("#242424", palette.Light.OnSecondaryContainer);
+        Assert.Equal("6px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+
+        // Fluent's own card plane is background1; the dark surface is darker than it. The add-on
+        // token record is not part of a theme, so an app maps KanbanTokens to reach background1.
+        Assert.Equal("#1A1A1A", palette.Dark.Surface);
+        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.NeutralBg1]);
     }
 
     private static void AssertMaterialBoard(ITheme theme)

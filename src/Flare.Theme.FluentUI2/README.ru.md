@@ -121,6 +121,13 @@ Fluent называет часть элементов иначе, чем Materia
   alpha-подложке 50% с глифами foreground2 и без рамки, а корень не рисует контейнер: слайды
   несут background1. Nav-контейнер, которым Fluent оборачивает точки, и ряд точек под
   карточками не моделируются: Flare держит оверлейный ряд точек и стрелки поверх слайда.
+- **Kanban-доска - расширение Flare.** В Fluent v9 доски нет, поэтому доска Flare берет
+  нейтральные роли темы: колонки на surface-container-low (#F5F5F5) с углом 6px, шапки на
+  surface-container (#EBEBEB), карточки на surface с углом 4px и рамкой outline-variant,
+  счетчик на outline-variant, теги на нейтральной selected-паре (#EBEBEB/#242424). Тень hover
+  карточки - level 2 Flare. Собственные карточки Fluent живут на colorNeutralBackground1
+  (темный фон #292929, а не surface #1A1A1A), а token-запись add-on не входит в тему -
+  приложение, которому нужна доска на background1, мапит `KanbanTokens`.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.

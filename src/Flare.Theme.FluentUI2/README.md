@@ -122,6 +122,13 @@ Fluent rather than as Material.
   foreground2 glyphs and no frame, and the root draws no container because the slides carry
   background1. The nav container Fluent wraps around its dots and the below-track nav row are not
   modelled: Flare keeps its overlaid dot row and arrow placement.
+- **The kanban board is a Flare extension.** Fluent v9 has no kanban board, so Flare's takes the
+  theme's neutral roles: columns on surface-container-low (#F5F5F5) with the 6px corner, headers on
+  surface-container (#EBEBEB), cards on surface with the 4px corner and the outline-variant frame,
+  the count chip on outline-variant and tags on the neutral selected pair (#EBEBEB/#242424). The
+  card's hover shadow is Flare's level 2. Fluent's own cards sit on colorNeutralBackground1 (the
+  dark background is #292929, not the #1A1A1A surface), and the add-on's token record is not part
+  of a theme - an app that wants the board on background1 maps `KanbanTokens`.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare
