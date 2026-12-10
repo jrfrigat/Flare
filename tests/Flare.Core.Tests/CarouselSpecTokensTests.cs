@@ -1,5 +1,6 @@
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -96,6 +97,20 @@ public sealed class CarouselSpecTokensTests
         Assert.Equal("4px", flat[Css.Tokens.Shape.Large]);
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
         Assert.Equal("4px", flat[Css.Tokens.CarouselField.ArrowBlur]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.CarouselField.DotActiveBackground]);
+    }
+
+    [Fact]
+    public void LiquidGlass_CarouselKeepsTheGlassCardSurface()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        // The glass card radius (20px) on the surface plane; the theme avoids backdrop-filter, so
+        // the arrow keeps its translucent wash with no blur.
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.CarouselField.Radius]);
+        Assert.Equal("20px", flat[Css.Tokens.Shape.Large]);
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
+        Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.CarouselField.DotActiveBackground]);
     }
 }

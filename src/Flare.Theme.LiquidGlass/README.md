@@ -84,6 +84,10 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   with the accent tint through the shared glass layers, and the selected row takes the translucent
   selected layer under a primary label. The tree (24/20px controls), the timeline, the stepper and
   the Flare-native charts take the theme's palette and radii; the chart marks keep the baseline set.
+- **The carousel is a Flare extension.** Liquid Glass has no carousel, so Flare's wears the theme's
+  glass surface: the card radius of 20px over the surface plane, with arrow controls on the
+  translucent surface wash. The theme paints its glass with gradients and rims rather than a
+  compositor pass, so the arrows keep no backdrop blur; the selected dot takes the accent.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule
