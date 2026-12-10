@@ -1,5 +1,6 @@
 using Flare.Abstractions;
 using Flare.Components.Transfer;
+using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -56,6 +57,42 @@ public sealed class TransferSpecTokensTests
         Assert.Equal("#1E1E1E", palette.Dark.SurfaceContainerLow);
         Assert.Equal("#3A3A3A", palette.Dark.OutlineVariant);
         Assert.Equal("#BB86FC", palette.Dark.Primary);
+    }
+
+    [Fact]
+    public void Fluent2_TransferUsesTheNeutralRoleMap()
+    {
+        var theme = new FluentUI2Theme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var transfer = new TransferTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), transfer[TransferNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), transfer[TransferNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), transfer[TransferNames.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), transfer[TransferNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), transfer[TransferNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), transfer[TransferNames.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Size), transfer[TransferNames.TypescaleBodyMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Weight), transfer[TransferNames.TypescaleBodyMediumWeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 1.875)", transfer[TransferNames.ListMinHeight]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 3.75)", transfer[TransferNames.ListMaxHeight]);
+        Assert.Equal($"calc(-1 * {Var(Flare.Css.Tokens.Spacing.S1)})", transfer[TransferNames.ActiveOutlineOffset]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S1), transfer[TransferNames.FocusRingOffset]);
+
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#242424", palette.Light.OnSurface);
+        Assert.Equal("#F5F5F5", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#E0E0E0", palette.Light.OutlineVariant);
+        Assert.Equal("#0F6CBD", palette.Light.Primary);
+        Assert.Equal("6px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("0.875rem", flat[Flare.Css.Tokens.Typography.BodyMedium.Size]);
+
+        Assert.Equal("#1A1A1A", palette.Dark.Surface);
+        Assert.Equal("#F0F0F0", palette.Dark.OnSurface);
+        Assert.Equal("#222222", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#3D3D3D", palette.Dark.OutlineVariant);
+        Assert.Equal("#479EF5", palette.Dark.Primary);
     }
 
     private static void AssertMaterialTransfer(ITheme theme)

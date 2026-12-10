@@ -172,6 +172,12 @@ Fluent называет часть элементов иначе, чем Materia
   placeholder on-surface-variant; input ссылки - body-small на surface в рамке outline, при
   фокусе - brand. Коробки тулов и подписи заголовков - пакетные токены на шкалах формы и
   типографики.
+- **Transfer - расширение Flare.** В Fluent v9 dual list box нет, поэтому transfer Flare берет
+  нейтральные роли Fluent: обе панели на surface с границей outline-variant 1px и углом 6px,
+  шапки на surface-container-low под разделителем outline-variant, строки - body-medium на
+  on-surface, которые на hover дают 8%, а выбранные - 16% brand с текстом brand; клавиатурный
+  курсор и кольца фокуса - brand. Кнопки перемещения - small кнопки темы, высоты списков и
+  отступы фокуса - пакетные токены.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.

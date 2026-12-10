@@ -175,6 +175,12 @@ Fluent rather than as Material.
   on-surface-variant placeholder, and the link input in body-small on surface inside an outline
   frame that turns brand on focus. The tool boxes and the heading labels are package tokens on the
   shape and typography scales.
+- **The transfer is a Flare extension.** Fluent v9 has no dual list box, so Flare's transfer takes
+  the neutral Fluent roles: both panels on surface with an outline-variant 1px border at the 6px
+  corner, the headers on surface-container-low under an outline-variant divider, rows in
+  body-medium on-surface that hover at 8% and turn brand-16% with brand text when selected, and
+  the keyboard cursor and focus rings in brand. The moving buttons are the theme's small buttons,
+  and the list heights and focus offsets are package tokens.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare
