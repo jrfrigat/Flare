@@ -160,6 +160,12 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   selected, and the keyboard cursor and focus rings in accent. The panels stay flat - the gloss
   belongs to raised surfaces - the moving buttons are the theme's small buttons, and the list
   heights and focus offsets are package tokens.
+- **The IDE chrome is a Flare extension.** Aero has no IDE, so the ribbon, tool panels, docking
+  workspace, breadcrumb bar, formula bar, property grid, status bar and backstage take the theme's
+  roles: surfaces on surface and surface-variant, text on on-surface and on-surface-variant,
+  selection and active items on primary/on-primary, borders on outline-variant, the compact 2px
+  extra-small corner, and the compact body-small/body-medium/label-small type. The chrome stays
+  flat - the gloss belongs to raised surfaces - and the theme names no `--flare-ide-*` variable.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
