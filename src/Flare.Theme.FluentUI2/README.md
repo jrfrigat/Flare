@@ -181,6 +181,13 @@ Fluent rather than as Material.
   body-medium on-surface that hover at 8% and turn brand-16% with brand text when selected, and
   the keyboard cursor and focus rings in brand. The moving buttons are the theme's small buttons,
   and the list heights and focus offsets are package tokens.
+- **The IDE chrome is a Flare extension.** Fluent v9 has no IDE, so the ribbon, tool panels,
+  docking workspace, breadcrumb bar, formula bar, property grid, status bar and backstage take
+  the neutral Fluent roles: surfaces on surface and surface-variant, text on on-surface and
+  on-surface-variant, selection and active items on brand/on-brand, borders on outline-variant,
+  the 2px extra-small corner, and body-small/body-medium/label-small type. The theme names no
+  `--flare-ide-*` variable - the chrome's geometry is a per-instance layer with its own live
+  defaults.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

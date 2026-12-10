@@ -178,6 +178,12 @@ Fluent называет часть элементов иначе, чем Materia
   on-surface, которые на hover дают 8%, а выбранные - 16% brand с текстом brand; клавиатурный
   курсор и кольца фокуса - brand. Кнопки перемещения - small кнопки темы, высоты списков и
   отступы фокуса - пакетные токены.
+- **IDE-хром - расширение Flare.** В Fluent v9 IDE нет, поэтому лента, tool panels, докинг,
+  breadcrumb bar, formula bar, property grid, status bar и backstage берут нейтральные роли
+  Fluent: поверхности на surface и surface-variant, текст на on-surface и on-surface-variant,
+  выбор и активные элементы на brand/on-brand, границы на outline-variant, угол extra-small 2px,
+  типографика body-small/body-medium/label-small. Тема не называет ни одной переменной
+  `--flare-ide-*`: геометрия хрома - per-instance слой с собственными живыми дефолтами.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.
