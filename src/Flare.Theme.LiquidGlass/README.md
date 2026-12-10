@@ -88,6 +88,12 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   glass surface: the card radius of 20px over the surface plane, with arrow controls on the
   translucent surface wash. The theme paints its glass with gradients and rims rather than a
   compositor pass, so the arrows keep no backdrop blur; the selected dot takes the accent.
+- **The kanban board is a Flare extension.** Liquid Glass has no kanban, so Flare's board wears
+  the theme's glass surface: columns on surface-container-low (#FBFBFD) with the continuous 14px
+  corner and the 1px outline-variant frame, headers on surface-container (#F2F2F7), cards on
+  surface (#FFFFFF) at 10px, the count chip on outline-variant and tags on the neutral container
+  pair (#E9E9EB/#1C1C1E). Cards lift to the shared level-2 hover shadow; the rim and sheen layers
+  stay with the components that paint them.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule

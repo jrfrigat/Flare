@@ -4,6 +4,7 @@ using Flare.Css.Tokens.Kanban;
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -108,6 +109,33 @@ public sealed class KanbanSpecTokensTests
         Assert.Equal("#1C1C1C", colors.OnSecondaryContainer);
         Assert.Equal("3px", flat[Flare.Css.Tokens.Shape.Medium]);
         Assert.Equal("3px", flat[Flare.Css.Tokens.Shape.Small]);
+    }
+
+    [Fact]
+    public void LiquidGlass_BoardUsesTheGlassRoleMap()
+    {
+        var theme = new LiquidGlassTheme();
+        var flat = theme.Design.FlattenDesign();
+        var colors = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId).Light;
+        var board = new KanbanTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), board[Vars.SurfaceContainerLow]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), board[Vars.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), board[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), board[Vars.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), board[Vars.SecondaryContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), board[Vars.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), board[Vars.ShapeSmall]);
+
+        // The iOS palette and the continuous corners: 14px on the column, 10px on the card.
+        Assert.Equal("#FBFBFD", colors.SurfaceContainerLow);
+        Assert.Equal("#F2F2F7", colors.SurfaceContainer);
+        Assert.Equal("#FFFFFF", colors.Surface);
+        Assert.Equal("#E5E5EA", colors.OutlineVariant);
+        Assert.Equal("#E9E9EB", colors.SecondaryContainer);
+        Assert.Equal("#1C1C1E", colors.OnSecondaryContainer);
+        Assert.Equal("14px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("10px", flat[Flare.Css.Tokens.Shape.Small]);
     }
 
     private static void AssertMaterialBoard(ITheme theme)
