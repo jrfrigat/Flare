@@ -3,20 +3,23 @@ using Microsoft.Playwright;
 
 namespace Flare.Browser.Tests;
 
-/// <summary>Expressive selection: the trigger keeps the field step, and the open popup is the theme's
-/// menu surface - a 16px panel with 44px, 4px-cornered rows - while the selected row takes the theme's
-/// selected list paint.</summary>
+/// <summary>Material selection: the trigger keeps the field step, and the open popup is the theme's
+/// menu surface - the Expressive 16/44/4 panel or the baseline 4/48/0 one - while the selected row
+/// takes the theme's selected list paint.</summary>
 public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
-    [Fact]
-    public async Task ExpressiveSelectUsesTheMenuSurfaceAndTheSharedGrid()
+    [Theory]
+    [InlineData("md3-expressive", "16px", "44px", "4px", 56)]
+    [InlineData("md3", "4px", "48px", "0px", 40)]
+    public async Task SelectPopupUsesTheThemeMenuSurface(
+        string theme, string panelRadius, string itemHeight, string itemRadius, int triggerHeight)
     {
         await using var context = await fixture.Browser.NewContextAsync();
-        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'md3-expressive');");
+        await context.AddInitScriptAsync($"localStorage.setItem('flare-theme', '{theme}');");
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/select-spec");
         var trigger = $"#spec-select .{Css.Classes.Select.Control}";
-        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("md3-expressive")} {trigger}");
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme(theme)} {trigger}");
         await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
 
         await page.Locator(trigger).ClickAsync();
@@ -76,9 +79,9 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
         Assert.Equal(values[11], values[10]); // selected fill = the theme's selected list row
         Assert.Equal(values[13], values[12]); // selected text = the theme's selected list row
 
-        Assert.Equal("16px", values[0]);      // Expressive menu panel: shape-large
-        Assert.Equal("44px", values[6]);      // Expressive menu item height
-        Assert.Equal("4px", values[8]);       // Expressive menu item corner
-        Assert.InRange(double.Parse(values[14]), 55.5, 56.5); // Md is the 56px field step
+        Assert.Equal(panelRadius, values[0]);
+        Assert.Equal(itemHeight, values[6]);
+        Assert.Equal(itemRadius, values[8]);
+        Assert.InRange(double.Parse(values[14]), triggerHeight - 0.5, triggerHeight + 0.5);
     }
 }

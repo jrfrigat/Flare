@@ -69,6 +69,11 @@ This package is M3 as specified before the Expressive update, and the difference
   table: hover and error-hover recolour the whole frame, and a disabled frame draws on-surface at 12%
   rather than the filled field's 38% indicator. A label sits above the well by default;
   `FloatingLabel="true"` reproduces Material's in-field label.
+- **Selection popups are the baseline menu.** The Select, MultiSelect and Combobox triggers are the
+  theme's text fields, and their open list is the baseline M3 menu: a 4dp surface-container panel with
+  48dp square rows, LabelLarge labels and elevation 2. The selected row takes the theme's selected
+  list pair (secondary-container/on-secondary-container), and the trigger heights stay on the shared
+  Xs..Xl grid.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

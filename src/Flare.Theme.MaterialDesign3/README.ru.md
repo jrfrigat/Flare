@@ -69,6 +69,10 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   спеки: hover и error-hover перекрашивают всю рамку, а disabled-рамка рисует on-surface с 12%, а не
   индикатор filled-поля 38%. Подпись по умолчанию стоит над well; `FloatingLabel="true"`
   воспроизводит плавающую подпись Material.
+- **Панели выбора - это baseline-меню.** Триггеры Select, MultiSelect и Combobox - это поля темы, а
+  открытый список - меню baseline M3: панель surface-container с углом 4dp, строки 48dp с прямыми
+  углами, подписи LabelLarge и elevation 2. Выбранная строка берет пару selected из списка темы
+  (secondary-container/on-secondary-container), а высоты триггеров остаются на общей сетке Xs..Xl.
 - **Нет морфинга формы.** Нажатая кнопка не становится квадратнее, выбранная toggle-кнопка не меняет форму.
 - **Иконочная кнопка - это кнопка 40dp из спеки.** Ступень Md по умолчанию - контейнер Material:
   круг 40dp с глифом 24dp. Остальные ступени - та же сетка Xs..Xl, что у всех элементов, узкие и
