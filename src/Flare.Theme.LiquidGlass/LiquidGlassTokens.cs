@@ -604,6 +604,16 @@ internal class LiquidGlassTokens
         ItemRadius = "var(--flare-shape-medium)",
     };
 
+    // Pagination squares are controls, so they take the theme's full ramp (Md is the 44px iOS tap target).
+    internal static readonly PaginationTokens Pagination = MaterialDesign3Tokens.Design.Pagination with
+    {
+        SizeXs = "1.75rem",     // 28px
+        SizeSm = "2.25rem",     // 36px
+        SizeMd = "2.75rem",     // 44px
+        SizeLg = "3.25rem",     // 52px
+        SizeXl = "3.75rem",     // 60px
+    };
+
     /// <summary>The complete Liquid Glass design tokens. Use this as the base for custom themes.</summary>
     public static readonly DesignTokens Design = MaterialDesign3Tokens.Design with
     {
@@ -644,8 +654,18 @@ internal class LiquidGlassTokens
             TodayBorder = "none", TodayWeight = "700",
         },
         TimePicker = MaterialDesign3Tokens.Design.TimePicker with { HeadlineTracking = "0.05em" },
-        // A hairline above the bar, which the Material record leaves out.
-        BottomNav = MaterialDesign3Tokens.Design.BottomNav with { LabelFontWeight = "500", BorderColor = "var(--flare-color-surface-variant)" },
+        // The iOS tab bar: the glass chrome, the selected item tinted by the accent and no Material
+        // pill. 64px is exactly what the shared item anatomy needs (padding 6+6, indicator 32, gap 4,
+        // label 16); the safe area stays reserved beneath it.
+        BottomNav = MaterialDesign3Tokens.Design.BottomNav with
+        {
+            BarHeight = "4rem",
+            BarBg = "color-mix(in srgb, var(--flare-color-surface) 90%, transparent)",
+            LabelFontWeight = "500",
+            BorderColor = "var(--flare-color-surface-variant)",
+            ActiveColor = "var(--flare-color-primary)",
+            IndicatorBg = "none",
+        },
         Switch = Switch,
         Slider = Slider,
         // Card geometry is typed; the translucent variant fills stay mode-specific in Extended.
@@ -679,6 +699,7 @@ internal class LiquidGlassTokens
         Input = Input,
         Progress = Progress,
         Nav = Nav,
+        Pagination = Pagination,
         Dialog = MaterialDesign3Tokens.Design.Dialog with { Radius = "var(--flare-shape-extra-large)" },
         Popover = MaterialDesign3Tokens.Design.Popover with { Radius = "var(--flare-shape-large)" },
         Snackbar = MaterialDesign3Tokens.Design.Snackbar with { Radius = "var(--flare-shape-large)" },

@@ -1,6 +1,7 @@
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -130,6 +131,26 @@ public sealed class NavigationSpecTokensTests
         Assert.Equal("none", flat[Css.Tokens.BottomNavField.IndicatorBg]);
         Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.BottomNavField.ActiveColor]);
         Assert.Equal("600", flat[Css.Tokens.BottomNavField.LabelFontWeightActive]);
+    }
+
+    [Fact]
+    public void LiquidGlass_PaginationAndTabBarUseTheIOSScale()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        Assert.Equal("1.75rem", flat[Css.Tokens.Pagination.Size.Xs]);
+        Assert.Equal("2.25rem", flat[Css.Tokens.Pagination.Size.Sm]);
+        Assert.Equal("2.75rem", flat[Css.Tokens.Pagination.Size.Md]);
+        Assert.Equal("3.25rem", flat[Css.Tokens.Pagination.Size.Lg]);
+        Assert.Equal("3.75rem", flat[Css.Tokens.Pagination.Size.Xl]);
+
+        // The iOS tab bar: 64px of content, the accent on the selected item, no Material pill, and the
+        // safe area still reserved beneath the bar.
+        Assert.Equal("4rem", flat[Css.Tokens.BottomNavField.BarHeight]);
+        Assert.Equal("color-mix(in srgb, var(--flare-color-surface) 90%, transparent)", flat[Css.Tokens.BottomNavField.BarBg]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.BottomNavField.ActiveColor]);
+        Assert.Equal("none", flat[Css.Tokens.BottomNavField.IndicatorBg]);
+        Assert.Equal("env(safe-area-inset-bottom, 0px)", flat[Css.Tokens.BottomNavField.SafeAreaPadding]);
     }
 
     [Fact]

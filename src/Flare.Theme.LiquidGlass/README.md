@@ -72,6 +72,14 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   on the surface plane, the drawer on surface-container-low, a floating drawer dims the page with
   the theme's 32% scrim, and the splitter draws an 8dp gutter with a 2x28dp grip. Dividers use the
   theme's 1px outline-variant line with a 16px inset.
+- **Navigation is the glass chrome.** The app bar and the bottom tab bar are the same translucent
+  plane: the surface at 90% with the sheen, the rim and the float, and no backdrop blur - the depth
+  is layered, not filtered. Tabs are an iOS segmented control: a frosted track with the selected
+  segment as a floating glass pill over the accent tint, and no underline. The sidebar keeps the
+  pill indicator, the medium radius and the accent-tinted selection. The tab bar is 64px with the
+  accent on the selected item and no Material pill; the safe area is reserved beneath it. Breadcrumb
+  and pagination are Flare extensions: page buttons take the theme's own ramp (28/36/44/52/60, Md is
+  the 44px tap target) on glass tiles, and the breadcrumb hover takes the accent.
 - **The FAB is a fully round glass orb** - a circle at every square step and a capsule when extended,
   with the theme's sheen, rim highlight and press squash (the one step that tightens further, to
   0.94).

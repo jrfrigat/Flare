@@ -14,6 +14,13 @@
         box-shadow: inset 0 -1px 0 var(--flare-liquid-edge), 0 1px 10px rgba(0, 0, 0, 0.06);
     }
 
+    /* ---- Bottom tab bar: the same glass chrome as the app bar, mirrored to the bottom edge.
+       The bar's fill is the token; the sheen and the rim are painted here. ---- */
+    .flare-bottom-nav {
+        background-image: linear-gradient(180deg, var(--flare-liquid-sheen) 0%, transparent 70%);
+        box-shadow: inset 0 1px 0.5px var(--flare-liquid-rim), 0 -1px 10px rgba(0, 0, 0, 0.06);
+    }
+
     .flare-calendar__header,
     .flare-datepicker__header,
     .flare-timepicker__panel-headline,
