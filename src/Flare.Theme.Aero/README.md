@@ -110,6 +110,13 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   (#FFFFFF) at 3px, the count chip on outline-variant and tags on the theme's neutral container
   pair (#EAEAEA/#1C1C1C). Cards lift to the shared level-2 hover shadow; Aero's own card gloss
   stays with the card component.
+- **The Gantt chart is a Flare extension.** Aero has no Gantt view, so Flare's chart takes the
+  theme's glass roles: the axis and side panel on surface (#FFFFFF), headers and cells on
+  surface-container-low (#F4F7FB), grid and row lines on outline-variant (#BCC7D2), work bars on
+  primary/on-primary (#2A72C9) at the 3px corner, summary bars in on-surface-variant (#44505C),
+  the critical path in error (#C42B1C), suggestions and drop feedback in primary, and the
+  selection ring in tertiary (#7A5BA6). The chart stays flat - the era's gloss belongs to raised
+  surfaces, not a plot.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert

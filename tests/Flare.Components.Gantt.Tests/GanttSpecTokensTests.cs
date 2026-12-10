@@ -1,6 +1,7 @@
 using Flare.Abstractions;
 using Flare.Components.Gantt;
 using Flare.Css.Tokens.Gantt;
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
@@ -102,6 +103,45 @@ public sealed class GanttSpecTokensTests
         // Fluent's own panels are background1; the dark surface is darker than it.
         Assert.Equal("#1A1A1A", palette.Dark.Surface);
         Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.NeutralBg1]);
+    }
+
+    [Fact]
+    public void Aero_ChartUsesTheGlassRoleMap()
+    {
+        var theme = new AeroTheme();
+        var flat = theme.Design.FlattenDesign();
+        var colors = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId).Light;
+        var chart = new GanttTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), chart[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), chart[Vars.HeaderBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), chart[Vars.CellBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), chart[Vars.HoverBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), chart[Vars.Line]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), chart[Vars.BarBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimary), chart[Vars.BarFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), chart[Vars.SummaryBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), chart[Vars.SummaryFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Tertiary), chart[Vars.Selected]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Error), chart[Vars.Critical]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnError), chart[Vars.MarkerFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), chart[Vars.Radius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), chart[Vars.BarRadius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), chart[Vars.SummaryRadius]);
+
+        // The glass ladder, the era's accent and the compact 3px chrome corner.
+        Assert.Equal("#FFFFFF", colors.Surface);
+        Assert.Equal("#F4F7FB", colors.SurfaceContainerLow);
+        Assert.Equal("#E9EFF5", colors.SurfaceContainer);
+        Assert.Equal("#BCC7D2", colors.OutlineVariant);
+        Assert.Equal("#2A72C9", colors.Primary);
+        Assert.Equal("#FFFFFF", colors.OnPrimary);
+        Assert.Equal("#44505C", colors.OnSurfaceVariant);
+        Assert.Equal("#7A5BA6", colors.Tertiary);
+        Assert.Equal("#C42B1C", colors.Error);
+        Assert.Equal("3px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("3px", flat[Flare.Css.Tokens.Shape.Small]);
+        Assert.Equal("2px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
     }
 
     private static void AssertMaterialChart(ITheme theme)
