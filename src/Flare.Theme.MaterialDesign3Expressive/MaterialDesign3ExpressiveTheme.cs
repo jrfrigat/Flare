@@ -184,7 +184,9 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
             HeightXl = "8.5rem",  // 136dp
             PaddingXs = "0.4375rem 0.75rem",
             PaddingSm = "0.5625rem 1rem",
-            PaddingMd = "0.9375rem 1.5rem",
+            // Md is the spec's 56dp field, so its inline inset stays the spec's 16dp; the higher
+            // steps scale the inset with their height.
+            PaddingMd = "0.9375rem 1rem",
             PaddingLg = "2.1875rem 3rem",
             PaddingXl = "3.3125rem 4rem",
         },

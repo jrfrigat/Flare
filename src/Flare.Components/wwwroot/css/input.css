@@ -146,6 +146,16 @@ label.flare-input__label[for] { pointer-events: auto; }
     border-bottom-color: var(--flare-input-hover-border-bottom-color);
 }
 
+/* An outlined field draws its frame on all four sides, so hover and error-hover recolour the whole
+   frame - the bottom indicator alone is a filled-field state. :not(:focus-within) keeps the focus
+   border in charge when a focused field is hovered. */
+.flare-input-variant--outlined .flare-input__field:hover:not(:focus-within) {
+    border-color: var(--flare-input-hover-border-bottom-color);
+}
+.flare-input-variant--outlined.flare-input--error .flare-input__field:hover:not(:focus-within) {
+    border-color: var(--flare-input-error-hover-indicator);
+}
+
 /* Field focus indicator: layout-neutral, on focus (mouse OR keyboard, via :focus-within, matching common
    text-field behavior). Two token-driven mechanisms so each theme / variant picks its own look without a
    layout shift: a box-shadow --flare-input-focus-ring (a bottom active indicator or a full ring) AND/OR a
@@ -200,58 +210,28 @@ label.flare-input__label[for] { pointer-events: auto; }
     appearance: textfield;
 }
 
-/* Size grid (Xs..Xl): block padding sets the field height, font-size scales the text. Single source
-   of truth for the WHOLE field family, keyed on the shared .flare-input--* modifier. The inner-input
-   fields (FlareField/NumericField/MaskedField/TextArea + Autocomplete/DatePicker/TimePicker/
-   DateTimePicker) all render .flare-input__control, so they need no per-component entry; only the
-   three structurally different controls -- TagField's chip input, the combobox trigger (shared by
-   Select/MultiSelect) and the TimeSpanPicker's segment row -- carry their own control element. */
-/* The medium step, stated rather than assumed. It was the absence of a class, so nothing in the
-   DOM said what size the control was and no selector could name it. The base rule still resolves md
-   for markup written by hand; this makes the class describe the size rather than mark it. */
-.flare-input--md .flare-input__control,
-.flare-input--md .flare-select__control,
-.flare-input--md .flare-multiselect__control,
-.flare-input--md .flare-timespan__segments { padding: var(--flare-input-padding-md);  font-size: var(--flare-typescale-label-medium-size); }
-.flare-input--sm .flare-input__control,
-.flare-input--sm .flare-select__control,
-.flare-input--sm .flare-multiselect__control,
-.flare-input--sm .flare-timespan__segments { padding: var(--flare-input-padding-sm); font-size: var(--flare-typescale-body-medium-size); }
-.flare-input--lg .flare-input__control,
-.flare-input--lg .flare-select__control,
-.flare-input--lg .flare-multiselect__control,
-.flare-input--lg .flare-timespan__segments { padding: var(--flare-input-padding-lg); font-size: var(--flare-typescale-title-medium-size); }
-.flare-input--xl .flare-input__control,
-.flare-input--xl .flare-select__control,
-.flare-input--xl .flare-multiselect__control,
-.flare-input--xl .flare-timespan__segments { padding: var(--flare-input-padding-xl);  font-size: var(--flare-typescale-title-large-size); }
-
-/* The height half of the same grid. Keyed on the shared .flare-input--* modifier like the padding
-   above, and applied to the WELL rather than the control, so it covers every field in the family at
-   once - the ones rendering .flare-input__control and the two combobox triggers alike. */
-.flare-input--md .flare-input__field { --_flare-input-height: var(--flare-input-height-md); }
-.flare-input--sm .flare-input__field { --_flare-input-height: var(--flare-input-height-sm); }
-.flare-input--lg .flare-input__field { --_flare-input-height: var(--flare-input-height-lg); }
-.flare-input--xl .flare-input__field { --_flare-input-height: var(--flare-input-height-xl); }
-
-/* The two wells whose height IS their content: a TextArea grows by rows, a TagField by rows of chips.
-   They take the same step as a MINIMUM, so an empty one still matches the field beside it and a full
-   one is free to grow. Both live here rather than in their own files because the tie in specificity
-   with the rule above is decided by source order, and here that order is not a file-order accident. */
-.flare-input__field--grow,
-.flare-tag-input__field {
-    block-size: auto;
-    min-block-size: var(--_flare-input-height);
-}
-
+/* Size grid (Xs..Xl): block padding places the step's line inside the fixed well height, and the
+   text takes the step's type role. Single source of truth for the WHOLE field family, keyed on the
+   shared .flare-input--* modifier. The inner-input fields (FlareField/NumericField/MaskedField/
+   TextArea + Autocomplete/DatePicker/TimePicker/DateTimePicker) all render .flare-input__control,
+   so they need no per-component entry; only the three structurally different controls -- TagField's
+   chip input, the combobox trigger (shared by Select/MultiSelect) and the TimeSpanPicker's segment
+   row -- carry their own control element. */
+/* The medium step is the default a field takes when no size is asked for, and the family specs put
+   their input text on BodyLarge at the standard field height. The narrower steps take the smaller
+   roles and the larger ones grow, so the ladder never inverts. */
 .flare-input--xs .flare-input__control,
 .flare-input--xs .flare-select__control,
 .flare-input--xs .flare-multiselect__control,
-.flare-input--xs .flare-timespan__segments { padding: var(--flare-input-padding-xs);  font-size: var(--flare-typescale-label-medium-size); }
+.flare-input--xs .flare-timespan__segments { padding: var(--flare-input-padding-xs); font-size: var(--flare-typescale-label-medium-size); }
 .flare-input--sm .flare-input__control,
 .flare-input--sm .flare-select__control,
 .flare-input--sm .flare-multiselect__control,
 .flare-input--sm .flare-timespan__segments { padding: var(--flare-input-padding-sm); font-size: var(--flare-typescale-body-medium-size); }
+.flare-input--md .flare-input__control,
+.flare-input--md .flare-select__control,
+.flare-input--md .flare-multiselect__control,
+.flare-input--md .flare-timespan__segments { padding: var(--flare-input-padding-md); font-size: var(--flare-typescale-body-large-size); }
 .flare-input--lg .flare-input__control,
 .flare-input--lg .flare-select__control,
 .flare-input--lg .flare-multiselect__control,
@@ -259,13 +239,14 @@ label.flare-input__label[for] { pointer-events: auto; }
 .flare-input--xl .flare-input__control,
 .flare-input--xl .flare-select__control,
 .flare-input--xl .flare-multiselect__control,
-.flare-input--xl .flare-timespan__segments { padding: var(--flare-input-padding-xl);  font-size: var(--flare-typescale-title-large-size); }
+.flare-input--xl .flare-timespan__segments { padding: var(--flare-input-padding-xl); font-size: var(--flare-typescale-title-large-size); }
 
 /* The height half of the same grid. Keyed on the shared .flare-input--* modifier like the padding
    above, and applied to the WELL rather than the control, so it covers every field in the family at
    once - the ones rendering .flare-input__control and the two combobox triggers alike. */
 .flare-input--xs .flare-input__field { --_flare-input-height: var(--flare-input-height-xs); }
 .flare-input--sm .flare-input__field { --_flare-input-height: var(--flare-input-height-sm); }
+.flare-input--md .flare-input__field { --_flare-input-height: var(--flare-input-height-md); }
 .flare-input--lg .flare-input__field { --_flare-input-height: var(--flare-input-height-lg); }
 .flare-input--xl .flare-input__field { --_flare-input-height: var(--flare-input-height-xl); }
 
@@ -435,6 +416,11 @@ label.flare-input__label[for] { pointer-events: auto; }
 .flare-input--disabled .flare-input__field {
     background: var(--flare-input-disabled-bg);
     border-bottom-color: var(--flare-input-disabled-indicator);
+}
+/* The outlined frame dims on all four sides; a filled well keeps its sides transparent and only
+   its indicator takes the disabled colour. */
+.flare-input-variant--outlined.flare-input--disabled .flare-input__field {
+    border-color: var(--flare-input-disabled-indicator);
 }
 .flare-input--disabled .flare-input__control,
 .flare-input--disabled .flare-input__label,

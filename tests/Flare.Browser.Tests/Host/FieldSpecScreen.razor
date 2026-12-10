@@ -1,0 +1,14 @@
+@page "/field-spec"
+
+@* Field-family spec probes: the default (filled) field, an explicit outlined one and a disabled
+   outlined one. FieldSpecTests reads the md text size/inset/height and the outlined frame's
+   hover/disabled paints from these. *@
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareField id="field-md" TValue="string" Label="Label" Value="@("Text")" />
+    <FlareField id="field-outlined" TValue="string" Label="Outlined"
+                Variant="InputVariant.Outlined" Value="@("Text")" />
+    <FlareField id="field-outlined-disabled" TValue="string" Label="Disabled"
+                Variant="InputVariant.Outlined" Disabled="true" Value="@("Text")" />
+    <FlareField id="field-outlined-error" TValue="string" Label="Error"
+                Variant="InputVariant.Outlined" Value="@("Text")" ErrorText="Required" />
+</FlareThemeProvider>

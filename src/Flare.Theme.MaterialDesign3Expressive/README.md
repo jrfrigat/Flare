@@ -76,7 +76,11 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   the three steps predate it, and Material Web's own FAB also offers only small/medium/large.
 - **Fields follow the same ramp.** The Xs..Xl field heights are the Expressive button heights
   (32/40/56/96/136), not the single 56dp field of the Material spec; this is a deliberate Flare
-  deviation (2026-11-22) so a button and a field at the same `Size` never jump.
+  deviation (2026-11-22) so a button and a field at the same `Size` never jump. The Md step is the
+  spec's 56dp field, so it keeps the spec's BodyLarge input text and 16dp inline inset. A field's
+  label sits above the well by default; `FloatingLabel="true"` reproduces Material's in-field label,
+  which floats to the top on focus. On the explicit outlined variant, hover and disabled recolour the
+  whole frame, as the spec states.
 - **Shape reacts to interaction**: a pressed button squares off, and a selected toggle swaps to the
   opposite shape, both on a spring rather than a linear ease.
 - **A toggle button uses Material's toggle table.** Selected is not the button's own paint: filled
