@@ -31,7 +31,7 @@
 .flare-barcode__text {
   font-family: var(--flare-barcode-typescale-label-medium-font, var(--flare-typescale-label-medium-font));
   font-size: var(--flare-barcode-typescale-label-medium-size, var(--flare-typescale-label-medium-size));
-  letter-spacing: .12em;
+  letter-spacing: var(--flare-barcode-caption-tracking, calc(var(--flare-typescale-label-medium-size) * 0.12));
   color: var(--flare-barcode-bar, #000);
   font-variant-numeric: tabular-nums;
     font-weight: var(--flare-barcode-typescale-label-medium-weight, var(--flare-typescale-label-medium-weight));
@@ -42,8 +42,8 @@
    more often than it is wrong. It reads as a quiet placeholder the size of the symbol it will become. */
 .flare-barcode--invalid {
   background: var(--flare-barcode-surface-container, var(--flare-color-surface-container));
-  min-height: 4rem;
-  min-width: 12rem;
+  min-height: var(--flare-barcode-placeholder-min-height, var(--flare-spacing-32));
+  min-width: var(--flare-barcode-placeholder-min-width, calc(var(--flare-spacing-32) * 3));
   justify-content: center;
 }
 

@@ -18,6 +18,10 @@ public static class Vars
     public const string Spacing4 = "--flare-barcode-spacing-4";
     /// <summary>CSS custom property <c>--flare-barcode-shape-small</c>.</summary>
     public const string ShapeSmall = "--flare-barcode-shape-small";
+    /// <summary>CSS custom property <c>--flare-barcode-placeholder-min-height</c>.</summary>
+    public const string PlaceholderMinHeight = "--flare-barcode-placeholder-min-height";
+    /// <summary>CSS custom property <c>--flare-barcode-placeholder-min-width</c>.</summary>
+    public const string PlaceholderMinWidth = "--flare-barcode-placeholder-min-width";
     /// <summary>CSS custom property <c>--flare-barcode-typescale-label-medium-font</c>.</summary>
     public const string TypescaleLabelMediumFont = "--flare-barcode-typescale-label-medium-font";
     /// <summary>CSS custom property <c>--flare-barcode-typescale-label-medium-size</c>.</summary>
@@ -26,6 +30,8 @@ public static class Vars
     public const string TypescaleLabelMediumWeight = "--flare-barcode-typescale-label-medium-weight";
     /// <summary>CSS custom property <c>--flare-barcode-typescale-label-medium-height</c>.</summary>
     public const string TypescaleLabelMediumHeight = "--flare-barcode-typescale-label-medium-height";
+    /// <summary>CSS custom property <c>--flare-barcode-caption-tracking</c>.</summary>
+    public const string CaptionTracking = "--flare-barcode-caption-tracking";
     /// <summary>CSS custom property <c>--flare-barcode-surface-container</c>.</summary>
     public const string SurfaceContainer = "--flare-barcode-surface-container";
     /// <summary>CSS custom property <c>--flare-barcode-typescale-body-small-font</c>.</summary>

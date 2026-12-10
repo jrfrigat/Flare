@@ -4,6 +4,11 @@ Linear (1D) barcode component that renders a scannable SVG from a string value, 
 [Flare](https://github.com/jrfrigat/Flare) Blazor component library. Add-on package that extends
 `Flare.Components`.
 
+Design values are tokens with base-theme defaults: an app overrides them with `BarcodeTokens` and
+`CssVarMap.FlattenTokens`. The bars and their ground are the deliberate exception - they stay
+scan-safe black on white whatever the theme and display mode, because a themed barcode may stop
+scanning; the token record still allows an app to override them.
+
 ```sh
 dotnet add package Flare.Components.Barcode
 ```

@@ -13,6 +13,10 @@ public sealed record BarcodeTokens
     [CssVar(Names.Spacing4)] public string Spacing4 { get; init; } = Var(Css.Tokens.Spacing.S4);
     /// <summary>Design override for <c>--flare-barcode-shape-small</c>.</summary>
     [CssVar(Names.ShapeSmall)] public string ShapeSmall { get; init; } = Var(Css.Tokens.Shape.Small);
+    /// <summary>Design override for <c>--flare-barcode-placeholder-min-height</c>.</summary>
+    [CssVar(Names.PlaceholderMinHeight)] public string PlaceholderMinHeight { get; init; } = Var(Css.Tokens.Spacing.S32);
+    /// <summary>Design override for <c>--flare-barcode-placeholder-min-width</c>.</summary>
+    [CssVar(Names.PlaceholderMinWidth)] public string PlaceholderMinWidth { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 3)";
     /// <summary>Design override for <c>--flare-barcode-typescale-label-medium-font</c>.</summary>
     [CssVar(Names.TypescaleLabelMediumFont)] public string TypescaleLabelMediumFont { get; init; } = Var(Css.Tokens.Typography.LabelMedium.Font);
     /// <summary>Design override for <c>--flare-barcode-typescale-label-medium-size</c>.</summary>
@@ -21,6 +25,8 @@ public sealed record BarcodeTokens
     [CssVar(Names.TypescaleLabelMediumWeight)] public string TypescaleLabelMediumWeight { get; init; } = Var(Css.Tokens.Typography.LabelMedium.Weight);
     /// <summary>Design override for <c>--flare-barcode-typescale-label-medium-height</c>.</summary>
     [CssVar(Names.TypescaleLabelMediumHeight)] public string TypescaleLabelMediumHeight { get; init; } = Var(Css.Tokens.Typography.LabelMedium.Height);
+    /// <summary>Design override for <c>--flare-barcode-caption-tracking</c>.</summary>
+    [CssVar(Names.CaptionTracking)] public string CaptionTracking { get; init; } = $"calc({Var(Css.Tokens.Typography.LabelMedium.Size)} * 0.12)";
     /// <summary>Design override for <c>--flare-barcode-surface-container</c>.</summary>
     [CssVar(Names.SurfaceContainer)] public string SurfaceContainer { get; init; } = Var(Css.Tokens.Color.SurfaceContainer);
     /// <summary>Design override for <c>--flare-barcode-typescale-body-small-font</c>.</summary>
