@@ -4,6 +4,11 @@ QR code component that renders a fully scannable SVG from a string value, for th
 [Flare](https://github.com/jrfrigat/Flare) Blazor component library. Add-on package that extends
 `Flare.Components`.
 
+Design values are tokens with base-theme defaults: an app overrides the fallback notice size and
+the icon plate radius with `QrCodeTokens` and `CssVarMap.FlattenTokens`. The symbol's colors are
+parameters (`ForeColor`/`BackColor`) naming the theme's on-surface and surface roles; in a dark
+theme the pair inverts, so an app that needs strict dark-on-light passes an explicit pair.
+
 ```sh
 dotnet add package Flare.Components.QrCode
 ```

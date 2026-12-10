@@ -2,7 +2,7 @@
 @inherits FlareLocalizedComponentBase
 @using System.Globalization
 
-<div class="@BuildCssClass()" style="@Style; position:relative; display:inline-block; line-height:0;"
+<div class="@BuildCssClass()" style="@Style"
      @attributes="AdditionalAttributes">
     @if (_matrix is not null)
     {
@@ -77,7 +77,7 @@
                         width:@(iconSizePx.ToString("F0", CultureInfo.InvariantCulture))px;
                         height:@(iconSizePx.ToString("F0", CultureInfo.InvariantCulture))px;
                         background:@BackColor;
-                        border-radius:@(CornerRadius > 0 ? "50%" : "6px");
+                        border-radius:@(CornerRadius > 0 ? "50%" : "var(--flare-qrcode-icon-radius, var(--flare-spacing-3))");
                         display:flex; align-items:center; justify-content:center;
                         overflow:hidden; pointer-events:none;">
                 @IconContent
@@ -93,7 +93,7 @@
             <rect x="0" y="0" width="@Size" height="@Size" stroke="none"
                   style="fill:@BackColor" />
             <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
-                  style="fill:@ForeColor" font-size="12">@CoreText["QrCode_ValueTooLong"].Value</text>
+                  style="fill:@ForeColor; font-size:var(--flare-qrcode-fallback-font-size, var(--flare-spacing-6))">@CoreText["QrCode_ValueTooLong"].Value</text>
         </svg>
     }
 </div>
