@@ -154,6 +154,12 @@ Expressive - это не отдельный набор компонентов, �
   события на primary-container с углом 8px и текстом on-primary-container, hover -
   secondary-container, today - secondary-container, линия now - error, сетка - outline-variant и
   outline. Виды month, agenda, time-grid и ресурсный timeline используют одну карту.
+- **Видеоплеер и подпись - расширения Flare.** В Material медиа-компонентов нет, поэтому плеер
+  Flare носит инверсную пару: корень на inverse-surface (#322F35 в светлой теме) с углом 12px,
+  текст и иконки inverse-on-surface, прогресс и его акцент в primary, select скорости на
+  surface-container с рамкой outline-variant, время и скорость - body-small. Канвас подписи -
+  поверхность surface в рамке outline с углом 8px и штрихом on-surface. Иконки контролов и
+  слайдер громкости - пакетные токены с fallback на шкалу отступов.
 - **Углы шва split-кнопки следуют шкале спеки.** Половинки стоят через 2dp; углы шва в покое
   4/4/4/8/12dp, на hover и press растут до 8/12/12/20/20dp, а внешний край остается круглым;
   открытый триггер становится полным кругом. Внутренний отступ основной кнопки подрезан на двух

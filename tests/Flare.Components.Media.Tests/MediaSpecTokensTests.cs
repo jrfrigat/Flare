@@ -1,0 +1,62 @@
+using Flare.Abstractions;
+using Flare.Components.Media;
+using Flare.Theme.MaterialDesign3;
+using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theming;
+using MediaNames = Flare.Css.Tokens.Media.Vars;
+using static Flare.Css.Tokens.Vars;
+
+namespace Flare.Components.Tests;
+
+/// <summary>
+/// The media components' per-theme contracts: the package defaults name the theme's base roles, and
+/// each theme gives those roles the values the player's and the signature pad's language expects.
+/// </summary>
+public sealed class MediaSpecTokensTests
+{
+    [Fact]
+    public void Md3Expressive_MediaUsesTheExpressiveRoleMap() => AssertMaterialMedia(new MaterialDesign3ExpressiveTheme());
+
+    private static void AssertMaterialMedia(ITheme theme)
+    {
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var media = new MediaTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.InverseSurface), media[MediaNames.InverseSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.InverseOnSurface), media[MediaNames.InverseOnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), media[MediaNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), media[MediaNames.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), media[MediaNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), media[MediaNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Outline), media[MediaNames.Outline]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), media[MediaNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), media[MediaNames.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), media[MediaNames.ShapeSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), media[MediaNames.ShapeExtraSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Size), media[MediaNames.TypescaleBodySmallSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Weight), media[MediaNames.TypescaleBodySmallWeight]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S4), media[MediaNames.Spacing4]);
+
+        Assert.Equal("#322F35", palette.Light.InverseSurface);
+        Assert.Equal("#F5EFF7", palette.Light.InverseOnSurface);
+        Assert.Equal("#6750A4", palette.Light.Primary);
+        Assert.Equal("#F3EDF7", palette.Light.SurfaceContainer);
+        Assert.Equal("#1D1B20", palette.Light.OnSurface);
+        Assert.Equal("#CAC4D0", palette.Light.OutlineVariant);
+        Assert.Equal("#79747E", palette.Light.Outline);
+        Assert.Equal("#FEF7FF", palette.Light.Surface);
+        Assert.Equal("12px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("8px", flat[Flare.Css.Tokens.Shape.Small]);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+
+        // The dark scheme flips the inverse pair.
+        Assert.Equal("#E6E0E9", palette.Dark.InverseSurface);
+        Assert.Equal("#322F35", palette.Dark.InverseOnSurface);
+        Assert.Equal("#D0BCFF", palette.Dark.Primary);
+        Assert.Equal("#211F26", palette.Dark.SurfaceContainer);
+        Assert.Equal("#49454F", palette.Dark.OutlineVariant);
+        Assert.Equal("#938F99", palette.Dark.Outline);
+        Assert.Equal("#141218", palette.Dark.Surface);
+    }
+}

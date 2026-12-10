@@ -157,6 +157,13 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   secondary-container hover, today on secondary-container, the now line in error, and the grid on
   outline-variant and outline. The month, agenda, time-grid and resource-timeline views share the
   same map.
+- **The video player and the signature pad are Flare extensions.** Material has no media
+  components, so Flare's player wears the inverse pair: the frame on inverse-surface (#322F35 in
+  the light theme) at the 12px corner with inverse-on-surface text and icons, the progress bar and
+  its accent in primary, the playback-rate select on surface-container with an outline-variant
+  frame, and body-small time and rate labels. The signature pad is a surface canvas in an outline
+  frame at the 8px corner with an on-surface stroke. The control icons and the volume slider are
+  package tokens that fall back to the spacing scale.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed
