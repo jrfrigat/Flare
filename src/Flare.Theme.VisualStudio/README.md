@@ -97,6 +97,13 @@ declare them: an application that wants the measured IDE surfaces sets those tok
 - **The split button is a command-bar pair.** A 1px seam joins the action and a 20px menu button
   with square inner joints and the theme's 4px outer corners; the 12px chevron matches the menu
   button.
+- **Surfaces are flat tool-window panels.** A card is the panel surface with a 1px outline-variant
+  frame, the compact 4/4/6px corners and no shadow or hover lift; an interactive card still shows
+  Flare's state wash. Dividers draw the theme's neutral line at a 12px inset. The splitter and
+  resizable handles keep the Fluent base geometry - an 8dp gutter with a 2x28dp grip - and answer
+  hover with the IDE's neutral chrome hover rather than an accent wash. The application shell stays
+  the host's: this theme does not style `FlareLayout` or declare shell tokens; an IDE shell package
+  paints its regions with the `--flare-vs-chrome-*` variables above.
 - **Focus.** A single 1px `#9184EE` accent line on fields, buttons, checkboxes and radios; no outer
   glow.
 - **Scrollbars.** A 2px square `#9D9D9D` thumb on the panel surface, inside a 12px grab area. The

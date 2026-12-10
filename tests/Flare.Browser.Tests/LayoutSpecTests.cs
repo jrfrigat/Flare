@@ -175,6 +175,42 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     }
 
     [Fact]
+    public async Task VisualStudioCardIsFlatAndItsSplitterHoverIsNeutral()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'visualstudio');");
+
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/card-activation");
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("visualstudio")} #selectable-card");
+
+        var card = page.Locator("#selectable-card");
+        await Expect(card).ToHaveCSSAsync("border-top-left-radius", "4px");
+        await Expect(card).ToHaveCSSAsync("box-shadow", "none");
+        await card.HoverAsync();
+        await Expect(card).ToHaveCSSAsync("box-shadow", "none");
+
+        await page.GotoAsync($"{fixture.BaseUrl}/resizable-splitter");
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("visualstudio")} #splitter-row [role=separator]");
+        var splitter = page.Locator("#splitter-row [role='separator']");
+        await splitter.HoverAsync();
+        var chromeHover = await splitter.EvaluateAsync<string>(
+            """
+            el => {
+                const probe = document.createElement('span');
+                probe.style.color = 'var(--flare-vs-chrome-hover)';
+                el.appendChild(probe);
+                const value = getComputedStyle(probe).color;
+                probe.remove();
+                return value;
+            }
+            """);
+        await page.WaitForFunctionAsync(
+            "expected => getComputedStyle(document.querySelector('#splitter-row [role=separator]')).backgroundColor === expected",
+            chromeHover);
+    }
+
+    [Fact]
     public async Task FluentDividerDrawsItsStroke2LineAtTheTwelvePixelInset()
     {
         await using var context = await fixture.Browser.NewContextAsync();

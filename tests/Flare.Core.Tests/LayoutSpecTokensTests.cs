@@ -137,6 +137,8 @@ public sealed class LayoutSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CardField.OutlinedBg]);
         Assert.Equal($"var({Css.Tokens.Border.Divider})", flat[Css.Tokens.DividerField.Line]);
         Assert.Equal($"var({Css.Tokens.Color.OutlineVariant})", flat[Css.Tokens.DividerField.Color]);
+        // The splitter answers hover with the IDE's neutral chrome, not the Fluent accent wash.
+        Assert.Equal($"var({VisualStudioCssVars.ChromeHover})", flat[Css.Tokens.Splitter.HoverColor]);
     }
 
     [Fact]
