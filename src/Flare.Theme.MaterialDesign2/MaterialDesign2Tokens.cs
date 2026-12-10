@@ -520,6 +520,10 @@ internal static class MaterialDesign2Tokens
         ItemPaddingBlock = "var(--flare-spacing-4)", // 8px, so a two-line row stays at 64px
         ItemRadius = "0",
         ItemIconSize = "1.5rem", // graphic-size 24px
+        // MDC's selected list row: the primary label over the list's 12% state wash. The same pair
+        // paints the selected option in the selection popups.
+        ItemSelectedBg = "color-mix(in srgb, var(--flare-color-on-surface) 12%, transparent)",
+        ItemSelectedColor = "var(--flare-color-primary)",
     };
 
     /// <summary>Accordion container, header and body tokens.</summary>

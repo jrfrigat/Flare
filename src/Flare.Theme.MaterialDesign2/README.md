@@ -81,6 +81,10 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   disabled filled field drops to the 2% wash and the 37% indicator. The heights follow the same
   28/32/36/44/52 grid as the buttons rather than the spec's single 56dp field; the default text at Md
   is the spec's 16sp, and a label sits above the well unless `FloatingLabel="true"` is set.
+- **Selection popups are the Material 2 menu.** The Select, MultiSelect and Combobox triggers are the
+  theme's fields, and their open list is the M2 menu - a 4dp panel with elevation and 48dp rows. The
+  selected row paints the MDC selected pair: a 12% on-surface wash with the primary label. Trigger
+  heights stay on the shared Xs..Xl grid.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

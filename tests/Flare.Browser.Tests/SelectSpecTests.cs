@@ -11,6 +11,7 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     [Theory]
     [InlineData("md3-expressive", "16px", "44px", "4px", 56)]
     [InlineData("md3", "4px", "48px", "0px", 40)]
+    [InlineData("md2", "4px", "48px", "0px", 36)]
     public async Task SelectPopupUsesTheThemeMenuSurface(
         string theme, string panelRadius, string itemHeight, string itemRadius, int triggerHeight)
     {
@@ -51,14 +52,24 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
                 p.remove();
                 return v;
               };
+              // r/g/b colours serialize as rgb() or rgba(..., 1) depending on the transition state;
+              // reparse both sides so the comparison is about the colour, not its spelling.
+              const norm = (v) => {
+                const q = document.createElement('span');
+                q.style.color = v;
+                document.body.appendChild(q);
+                const c = getComputedStyle(q).color;
+                q.remove();
+                return c;
+              };
               return [
                 ps.borderRadius, probe(radiusName, 'borderRadius'),
-                ps.backgroundColor, probe(bgName, 'color'),
+                norm(ps.backgroundColor), norm(probe(bgName, 'color')),
                 ps.boxShadow, probe(shadowName, 'boxShadow'),
                 os.minHeight, probe(heightName, 'minHeight'),
                 os.borderRadius, probe(itemRadiusName, 'borderRadius'),
-                ss.backgroundColor, probe(selectedBgName, 'color'),
-                ss.color, probe(selectedColorName, 'color'),
+                norm(ss.backgroundColor), norm(probe(selectedBgName, 'color')),
+                norm(ss.color), norm(probe(selectedColorName, 'color')),
                 document.querySelector(triggerSel).getBoundingClientRect().height
               ];
             }
