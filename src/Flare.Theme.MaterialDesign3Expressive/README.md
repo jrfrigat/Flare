@@ -170,6 +170,12 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   surface-container at the 8px corner with on-surface-variant body-small text - and the caption is
   label-medium with the wider barcode tracking. The bar/ground pair is a package token an app can
   override, but the default is deliberately literal.
+- **The QR code is a Flare extension.** Material has no QR generator, so Flare's symbol takes the
+  theme's on-surface and surface pair through its `ForeColor` and `BackColor` parameters: dark
+  modules on a light ground in the light theme, and the inverted pair in the dark one - an app
+  that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
+  pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
+  package tokens.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed
