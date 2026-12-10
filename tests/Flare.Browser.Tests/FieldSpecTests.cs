@@ -1,4 +1,5 @@
 using Flare.Css;
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2.Tokens;
 using Microsoft.Playwright;
 
@@ -135,6 +136,39 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         // Invalid: the whole frame is the error colour.
         var error = await ReadFrameAsync(page, errorFrame, Css.Tokens.Color.Error);
         Assert.All(error[..4], color => Assert.Equal(error[4], color));
+    }
+
+    [Fact]
+    public async Task AeroFieldKeepsTheSunkenFrame()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'aero');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/field-spec");
+        var defaultFrame = $"#field-md .{Css.Classes.Input.Field}";
+        var defaultDisabled = $"#field-md-disabled .{Css.Classes.Input.Field}";
+        var outlinedFrame = $"#field-outlined .{Css.Classes.Input.Field}";
+        var outlinedDisabled = $"#field-outlined-disabled .{Css.Classes.Input.Field}";
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("aero")} {defaultFrame}");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+
+        // Hover answers with the era's light-blue glow around the whole frame.
+        await page.Locator(defaultFrame).HoverAsync();
+        await WaitForFrameAsync(page, defaultFrame, AeroCssVars.Glow);
+        var hovered = await ReadFrameAsync(page, defaultFrame, AeroCssVars.Glow);
+        Assert.All(hovered[..4], color => Assert.Equal(hovered[4], color));
+
+        // A disabled well dims all four sides, on the default and the explicit outlined variant.
+        await WaitForFrameAsync(page, defaultDisabled, Css.Tokens.InputField.DisabledIndicator);
+        var disabled = await ReadFrameAsync(page, defaultDisabled, Css.Tokens.InputField.DisabledIndicator);
+        Assert.All(disabled[..4], color => Assert.Equal(disabled[4], color));
+
+        var outlined = await ReadFrameAsync(page, outlinedDisabled, Css.Tokens.InputField.DisabledIndicator);
+        Assert.All(outlined[..4], color => Assert.Equal(outlined[4], color));
+
+        // The explicit outlined field takes the same hover glow.
+        await page.Locator(outlinedFrame).HoverAsync();
+        await WaitForFrameAsync(page, outlinedFrame, AeroCssVars.Glow);
     }
 
     private static Task WaitForFrameAsync(IPage page, string selector, string token) =>

@@ -20,6 +20,17 @@
         box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 2px var(--flare-aero-glow);
     }
 
+    /* The field is a full 1px well, so hover answers with the era's light-blue glow around the whole
+       frame rather than darkening the bottom edge alone. */
+    .flare-input:not(.flare-input-variant--filled) .flare-input__field:hover:not(:focus-within) {
+        border-color: var(--flare-aero-glow, rgba(60, 127, 177, 0.45));
+    }
+
+    /* Disabled field: the shared rule dims the bottom indicator, but this well has four sides. */
+    .flare-input:not(.flare-input-variant--filled).flare-input--disabled .flare-input__field {
+        border-color: var(--flare-input-disabled-indicator);
+    }
+
     .flare-checkbox__indicator,
     .flare-radio__indicator {
         background-image: linear-gradient(
