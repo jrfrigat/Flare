@@ -383,6 +383,13 @@ internal class AeroTokens
         RadiusLg = "var(--flare-shape-large)",
     };
 
+    // The selected list row, and the selected option in a selection popup, says "on" in the accent.
+    internal static readonly ListTokens List = MaterialDesign3Tokens.Design.List with
+    {
+        ItemSelectedBg = "var(--flare-color-primary)",
+        ItemSelectedColor = "var(--flare-color-on-primary)",
+    };
+
     internal static readonly MenuTokens Menu = MaterialDesign3Tokens.Design.Menu with
     {
         // This panel keeps its own lift and a 2dp inset; the Material record states the baseline menu's.
@@ -571,6 +578,7 @@ internal class AeroTokens
         MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
+        List = List,
         Menu = Menu,
         Checkbox = Checkbox,
         Radio = Radio,

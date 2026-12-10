@@ -56,6 +56,10 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   dims all four sides. The height ramp is the Flare button grid (22/24/28/36/44) - Aero has no measured
   field redline - and the text follows the same grid; a label sits above the well unless
   `FloatingLabel="true"` is set.
+- **Selection popups are the Aero menu.** The Select, MultiSelect and Combobox triggers are the
+  theme's sunken fields, and the open list is the theme's menu surface - a 2dp panel with 48dp rows.
+  A selected row says "on" in the accent, and the trigger heights stay on the compact 22/24/28/36/44
+  grid.
 - **The FAB is a glossy orb.** Aero has no floating action button of its own, so Flare's FAB is an
   extension: the theme's raised gloss with a 1px inset highlight, its constant 3/3/4px corners and
   the Material 3 size ladder (40/56/96dp, extended at 56dp).

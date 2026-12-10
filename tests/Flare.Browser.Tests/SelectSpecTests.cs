@@ -13,6 +13,7 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     [InlineData("md3", "4px", "48px", "0px", 40)]
     [InlineData("md2", "4px", "48px", "0px", 36)]
     [InlineData("fluent2", "4px", "0px", "0px", 32)]
+    [InlineData("aero", "2px", "48px", "0px", 28)]
     public async Task SelectPopupUsesTheThemeMenuSurface(
         string theme, string panelRadius, string itemHeight, string itemRadius, int triggerHeight)
     {
