@@ -78,6 +78,14 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
 - **The split button is the classic two-part command.** A 1px seam joins the primary action and a
   20px menu button with square inner joints and the theme's 3px outer corners; the 12px chevron
   matches the menu button.
+- **Panels are glass, and the gloss stays.** A card is a flat panel: the theme's surface, a 1px frame
+  and an inset top highlight instead of a drop shadow - the Aero "glass" hint. The highlight is also
+  the card's hover and pressed elevation token, so a clickable card keeps it under the pointer and
+  while pressed instead of going flat. Cards take the compact Aero corners (3/3/4px). `FlareLayout`
+  and the splitter handles are Flare extensions: the shell bar sits on the surface plane, the drawer
+  on surface-container-low, a floating drawer dims the page with the theme's 32% scrim, and the
+  splitter draws an 8dp gutter with a 2x28dp grip. Dividers use the theme's 1px outline-variant line
+  with a 16px inset.
 - All of it is built from theme tokens resolved through `color-mix`, so the gloss follows the palette
   and works in dark mode rather than being a fixed set of blues.
 

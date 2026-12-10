@@ -145,6 +145,8 @@ public static class CardField
     public const string FilledElevation = "--flare-card-filled-elevation";
     /// <summary>CSS custom-property name for the outlined card elevation token.</summary>
     public const string OutlinedElevation = "--flare-card-outlined-elevation";
+    /// <summary>CSS custom-property name for the outlined card's pressed elevation token.</summary>
+    public const string OutlinedPressedElevation = "--flare-card-outlined-pressed-elevation";
     /// <summary>CSS custom-property name for the outlined card's hover border token.</summary>
     public const string OutlinedBorderHover = "--flare-card-outlined-border-hover";
     /// <summary>CSS custom-property name for the outlined card's pressed border token.</summary>

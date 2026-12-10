@@ -9,4 +9,8 @@ public static class AeroCssVars
 {
     /// <summary>The Aero focus-glow color, consumed by the scoped button/input CSS.</summary>
     public const string Glow = "--flare-aero-glow";
+
+    /// <summary>The top highlight that makes a panel read as glass. It is the card's whole shadow, so
+    /// the card's hover and pressed elevation tokens name it too and the gloss survives interaction.</summary>
+    public const string CardGloss = "--flare-aero-card-gloss";
 }

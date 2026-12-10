@@ -68,6 +68,49 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     }
 
     [Fact]
+    public async Task AeroCardKeepsItsGlossOnHoverAndPress()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'aero');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/card-activation");
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("aero")} #selectable-card");
+        // Resolve the theme's gloss once, on a probe, so the comparison is against the value the
+        // theme emits rather than a literal whose computed form may differ.
+        var gloss = await page.EvaluateAsync<string>(
+            """
+            () => {
+                const probe = document.createElement('div');
+                probe.style.boxShadow = 'var(--flare-aero-card-gloss)';
+                document.body.appendChild(probe);
+                const value = getComputedStyle(probe).boxShadow;
+                probe.remove();
+                return value;
+            }
+            """);
+
+        var settled = "expected => getComputedStyle(document.querySelector('#selectable-card')).boxShadow === expected";
+        // The card animates into its resting shadow on mount; read it once that transition has landed.
+        await page.WaitForFunctionAsync(settled, gloss);
+
+        var card = page.Locator("#selectable-card");
+        await card.HoverAsync();
+        await page.WaitForFunctionAsync(settled, gloss);
+
+        var box = await card.BoundingBoxAsync();
+        await page.Mouse.MoveAsync(box!.X + box.Width / 2, box.Y + box.Height / 2);
+        await page.Mouse.DownAsync();
+        try
+        {
+            await page.WaitForFunctionAsync(settled, gloss);
+        }
+        finally
+        {
+            await page.Mouse.UpAsync();
+        }
+    }
+
+    [Fact]
     public async Task FluentDividerDrawsItsStroke2LineAtTheTwelvePixelInset()
     {
         await using var context = await fixture.Browser.NewContextAsync();

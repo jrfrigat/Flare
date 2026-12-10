@@ -5,9 +5,10 @@
 /* Scoped chrome touches that apply to the whole aero surface. */
 @scope (.flare-theme-aero) to (.flare-root:not(.flare-theme-aero)) {
 
-    /* Panels/cards: a faint top inset highlight over the flat surface (Aero "glass" hint). */
+    /* Panels/cards: a faint top inset highlight over the flat surface (Aero "glass" hint). The value is
+       a theme variable so the card's hover and pressed elevation tokens can name the same gloss. */
     .flare-card {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        box-shadow: var(--flare-aero-card-gloss);
     }
 
     /* Menus and the field-family listbox popups get the soft Aero drop shadow; the popover takes it

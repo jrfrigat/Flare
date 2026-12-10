@@ -556,6 +556,9 @@ internal class AeroTokens
     {
         // Aero focus glow color used by the scoped button/input CSS.
         [AeroCssVars.Glow] = "rgba(60,127,177,0.55)",
+        // The glass highlight on panels. It is a shadow, so every state that resets the card's shadow
+        // names it as well - otherwise hover or a press would wipe the gloss off the panel.
+        [AeroCssVars.CardGloss] = "inset 0 1px 0 rgba(255,255,255,0.5)",
     };
 
 
@@ -607,7 +610,6 @@ internal class AeroTokens
         {
             ElevatedBg = "var(--flare-color-surface)",
             Elevation = "none",
-            ElevationHover = "none",
             FilledBg = "var(--flare-color-surface)",
             OutlinedBorder = "1px solid var(--flare-color-outline-variant)",
             TonalBg = "var(--flare-color-surface-container-high)",
@@ -617,9 +619,16 @@ internal class AeroTokens
             PaddingRight = "8px",
             PaddingBottom = "8px",
             PaddingLeft = "8px",
-            // Flat panels stay flat on hover, whatever the Material card steps to.
-            FilledElevationHover = "none",
-            OutlinedElevationHover = "none",
+            // Flat panels stay flat - no drop shadow, whatever the Material card steps to - and every
+            // interactive state keeps the glass highlight rather than overwriting it with `none`.
+            ElevationHover = "var(--flare-aero-card-gloss)",
+            PressedElevation = "var(--flare-aero-card-gloss)",
+            FilledElevationHover = "var(--flare-aero-card-gloss)",
+            FilledPressedElevation = "var(--flare-aero-card-gloss)",
+            OutlinedElevationHover = "var(--flare-aero-card-gloss)",
+            OutlinedPressedElevation = "var(--flare-aero-card-gloss)",
+            TonalElevationHover = "var(--flare-aero-card-gloss)",
+            TonalPressedElevation = "var(--flare-aero-card-gloss)",
         },
         // The rich tooltip keeps its on-surface text and level 3 shadow; the Material record states the spec's.
         Tooltip = MaterialDesign3Tokens.Design.Tooltip with { RichColor = "var(--flare-color-on-surface)", RichShadow = "var(--flare-elevation-3)" },

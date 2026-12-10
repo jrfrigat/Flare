@@ -175,7 +175,7 @@
     box-shadow: var(--flare-card-filled-pressed-elevation);
 }
 .flare-card--outlined.flare-card--clickable:has(> .flare-card__hit:active) {
-    box-shadow: var(--flare-card-outlined-elevation);
+    box-shadow: var(--flare-card-outlined-pressed-elevation);
 }
 .flare-card--tonal.flare-card--clickable:has(> .flare-card__hit:active) {
     box-shadow: var(--flare-card-tonal-pressed-elevation);

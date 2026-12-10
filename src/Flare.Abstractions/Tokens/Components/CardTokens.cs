@@ -81,6 +81,10 @@ public sealed record CardTokens
     /// the shadow sets <c>none</c>.</summary>
     [CssVar(CardField.OutlinedElevation)] public string OutlinedElevation { get; init; } = Var(Css.Tokens.Elevation.Level0);
 
+    /// <summary>Elevation of a clickable outlined card while it is pressed. Defaults to the resting
+    /// elevation, so a language that carries a gloss on the panel can keep it under the pointer.</summary>
+    [CssVar(CardField.OutlinedPressedElevation)] public string OutlinedPressedElevation { get; init; } = Var(CardField.OutlinedElevation);
+
     /// <summary>Elevation (box-shadow) of the tonal variant at rest.</summary>
     [CssVar(CardField.TonalElevation)] public required string TonalElevation { get; init; }
 

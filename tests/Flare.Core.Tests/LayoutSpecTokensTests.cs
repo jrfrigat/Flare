@@ -1,3 +1,4 @@
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
@@ -51,6 +52,22 @@ public sealed class LayoutSpecTokensTests
 
         Assert.Equal("12px", flat[Css.Tokens.DividerField.InsetStart]);
         Assert.Equal("12px", flat[Css.Tokens.DividerField.InsetEnd]);
+    }
+
+    [Fact]
+    public void Aero_CardKeepsItsGlassHighlightInEveryInteractiveState()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        var gloss = $"var({AeroCssVars.CardGloss})";
+        Assert.Equal(gloss, flat[Css.Tokens.CardField.ElevationHover]);
+        Assert.Equal(gloss, flat[Css.Tokens.CardField.PressedElevation]);
+        Assert.Equal(gloss, flat[Css.Tokens.CardField.FilledElevationHover]);
+        Assert.Equal(gloss, flat[Css.Tokens.CardField.FilledPressedElevation]);
+        Assert.Equal(gloss, flat[Css.Tokens.CardField.OutlinedElevationHover]);
+        Assert.Equal(gloss, flat[Css.Tokens.CardField.OutlinedPressedElevation]);
+        Assert.Equal(gloss, flat[Css.Tokens.CardField.TonalElevationHover]);
+        Assert.Equal(gloss, flat[Css.Tokens.CardField.TonalPressedElevation]);
     }
 
     [Fact]
