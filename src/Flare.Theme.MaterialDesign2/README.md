@@ -101,6 +101,14 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   active destination turns primary with no pill, and the rail and breadcrumbs are Flare extensions.
   Tabs keep the M2 redline - 48px tall, a 90px minimum and 24px side padding with a 2px indicator.
   Pagination page buttons take the same Xs..Xl ladder as buttons and fields (28/32/36/44/52px).
+- **Feedback is the M2 set.** A dialog is the surface panel with the 4dp corner and the 24dp
+  elevation shadow, at the spec's 280px minimum and 560px maximum width and the headline6 title;
+  the full-screen preset stays Flare's nearly-full dialog rather than M2's edge-to-edge one. A
+  snackbar is the on-surface/surface 80% grey bar at the 4dp corner and the 6dp shadow, 344px to
+  672px wide, with the surface-tinted label and action; severity snackbars, like the alert, take
+  the status container pairs - M2 draws banners rather than alerts, so the alert is a Flare
+  extension. Progress runs the M2 4dp linear and 40dp circular ramp, a skeleton is the
+  surface-variant placeholder, and the empty state is a Flare extension.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.

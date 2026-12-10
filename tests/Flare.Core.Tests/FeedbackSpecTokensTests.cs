@@ -1,3 +1,4 @@
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -70,6 +71,27 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal("1500ms", flat[Css.Tokens.ProgressField.LinearIndeterminateDuration]);
         Assert.Equal("1400ms", flat[Css.Tokens.ProgressField.CircularIndeterminateRotationDuration]);
         Assert.Equal("1400ms", flat[Css.Tokens.ProgressField.CircularIndeterminateProgressDuration]);
+    }
+
+    [Fact]
+    public void Md2_FeedbackMatchesTheM2Spec()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.DialogPanel.Bg]);
+        Assert.Equal("4px", flat[Css.Tokens.Shape.ExtraSmall]);
+        Assert.Equal("17.5rem", flat[Css.Tokens.DialogPanel.MinWidth]);
+        Assert.Equal("35rem", flat[Css.Tokens.DialogPanel.MaxWidthMd]);
+
+        // The MDC snackbar: on-surface mixed 80% into surface, 344 to 672px wide.
+        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 80%, var(--flare-color-surface))", flat[Css.Tokens.SnackbarPanel.Bg]);
+        Assert.Equal("21.5rem", flat[Css.Tokens.SnackbarPanel.MinWidth]);
+        Assert.Equal("42rem", flat[Css.Tokens.SnackbarPanel.MaxWidth]);
+
+        Assert.Equal("4px", flat[Css.Tokens.ProgressField.LinearHeight.Md]);
+        Assert.Equal("40px", flat[Css.Tokens.ProgressField.CircularSize.Md]);
+        Assert.Equal("4px", flat[Css.Tokens.ProgressField.CircularWidth.Md]);
+        Assert.Equal("0.32", flat[Css.Tokens.ScrimField.Opacity]);
     }
 
     [Fact]
