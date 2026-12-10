@@ -85,6 +85,42 @@ public sealed class CardActivationTests(BrowserFixture fixture) : IClassFixture<
     }
 
     [Fact]
+    public async Task ASelectedCard_KeepsItsRingUnderThePointer()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
+
+        var checkbox = page.GetByRole(AriaRole.Checkbox, new() { Name = "Selectable card" });
+        await checkbox.FocusAsync();
+        await page.Keyboard.PressAsync("Space");
+
+        var card = page.Locator("#selectable-card");
+        await Expect(card).ToHaveClassAsync(new Regex(Regex.Escape(Css.Classes.Card.Selected)));
+
+        // The ring colour transitions in after the class lands; wait for the accent before reading.
+        // The probe goes INSIDE the card: the theme's variables live on the theme root, not on body.
+        var primary = await card.EvaluateAsync<string>(
+            """
+            el => {
+                const probe = document.createElement('span');
+                probe.style.color = 'var(--flare-color-primary)';
+                el.appendChild(probe);
+                const value = getComputedStyle(probe).color;
+                probe.remove();
+                return value;
+            }
+            """);
+        await page.WaitForFunctionAsync(
+            "expected => getComputedStyle(document.querySelector('#selectable-card')).borderTopColor === expected",
+            primary);
+
+        await card.HoverAsync();
+        var hovered = await card.EvaluateAsync<string[]>(
+            "el => [getComputedStyle(el).borderTopColor, getComputedStyle(el).borderTopWidth]");
+        Assert.Equal(new[] { primary, "2px" }, hovered);
+    }
+
+    [Fact]
     public async Task BothCards_AreInTheTabOrder()
     {
         await using var context = await fixture.Browser.NewContextAsync();

@@ -149,6 +149,23 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
             await page.Mouse.UpAsync();
         }
 
+        // The release toggled the card selected; the glass rule must not swallow the accent ring.
+        var selectedClass = Css.Classes.Card.Selected;
+        await page.WaitForFunctionAsync(
+            $"() => document.querySelector('#selectable-card').classList.contains('{selectedClass}')");
+        var primary = await card.EvaluateAsync<string>(
+            """
+            el => {
+                const probe = document.createElement('span');
+                probe.style.color = 'var(--flare-color-primary)';
+                el.appendChild(probe);
+                const value = getComputedStyle(probe).color;
+                probe.remove();
+                return value;
+            }
+            """);
+        await Expect(card).ToHaveCSSAsync("border-top-color", primary);
+
         // The text variant is a Flare extension with no container; the glass material must not paint
         // a tint, an edge or a shadow on it.
         var text = page.Locator("#text-card");

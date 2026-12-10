@@ -38,6 +38,13 @@
         border: 1px solid var(--flare-liquid-edge);
     }
 
+    /* The glass rule above outweighs the core selected rule, so a selected card restates the accent
+       ring and tint at the same weight: it keeps the sheen and the rim and shows its selection. */
+    .flare-card--selected:not(.flare-card--text) {
+        border: var(--flare-card-selected-border);
+        background-color: var(--flare-card-selected-bg);
+    }
+
     /* ---- Text-bearing floating surfaces (menus, dropdowns, dialogs, drawers,
        popovers) ----
        Same glass framing (rim + edge + float shadow) but a nearly-opaque tint and

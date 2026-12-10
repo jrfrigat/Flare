@@ -157,9 +157,13 @@
 }
 .flare-card--outlined.flare-card--clickable:hover {
     box-shadow: var(--flare-card-outlined-elevation-hover);
+}
+/* A selected card's ring outranks the hover and pressed border: those states say what a resting card
+   does under the pointer, and replacing the ring with the resting stroke would hide the selection. */
+.flare-card--outlined.flare-card--clickable:not(.flare-card--selected):hover {
     border: var(--flare-card-outlined-border-hover);
 }
-.flare-card--outlined.flare-card--clickable:has(> .flare-card__hit:active) {
+.flare-card--outlined.flare-card--clickable:not(.flare-card--selected):has(> .flare-card__hit:active) {
     border: var(--flare-card-outlined-border-pressed);
 }
 .flare-card--tonal.flare-card--clickable:hover {
