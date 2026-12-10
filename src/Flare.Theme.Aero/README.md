@@ -139,6 +139,12 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   caption is label-medium with the wider barcode tracking; the gloss belongs to raised surfaces
   and is not drawn. The bar/ground pair is a package token an app can override, but the default
   is deliberately literal.
+- **The QR code is a Flare extension.** Aero has no QR generator, so Flare's symbol takes the
+  theme's on-surface and surface pair through its `ForeColor` and `BackColor` parameters: dark
+  modules on a white ground in the light theme, and the inverted pair in the dark one - an app
+  that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
+  pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
+  package tokens. The symbol stays flat - the gloss belongs to raised surfaces.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert

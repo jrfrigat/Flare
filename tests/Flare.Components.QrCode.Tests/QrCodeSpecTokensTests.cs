@@ -3,6 +3,7 @@ using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.FluentUI2;
+using Flare.Theme.Aero;
 using Flare.Theming;
 
 namespace Flare.Components.Tests;
@@ -45,6 +46,19 @@ public sealed class QrCodeSpecTokensTests
 
         Assert.Equal("#F0F0F0", palette.Dark.OnSurface);
         Assert.Equal("#1A1A1A", palette.Dark.Surface);
+    }
+
+    [Fact]
+    public void Aero_QrCodeUsesTheGlassRoleMap()
+    {
+        var theme = new AeroTheme();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+
+        Assert.Equal("#1F1F1F", palette.Light.OnSurface);
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+
+        Assert.Equal("#E6EBF0", palette.Dark.OnSurface);
+        Assert.Equal("#1E242B", palette.Dark.Surface);
     }
 
     private static void AssertMaterialQrCode(ITheme theme)
