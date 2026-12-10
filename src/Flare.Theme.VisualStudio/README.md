@@ -144,6 +144,14 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   (#C42B1C), and the grid on outline-variant (#E4E4E8) and outline (#CCCEDB). In the dark shell the
   board sits on the #1E1E1E editor surface with the #262626/#2C2C2C container ladder. The calendar
   is a flat IDE surface; it draws no shadows.
+- **The video player and the signature pad are Flare extensions.** Visual Studio has no media
+  components, so Flare's player takes the IDE's neutral roles: the frame on inverse-surface
+  (#2D2D30 in the light shell) at the 4px corner with inverse-on-surface text and icons, the
+  progress bar and its accent in primary (#005FB8 in light, #9184EE in dark), the playback-rate
+  select on surface-container (#EEEEF2) with an outline-variant frame, and body-small time and
+  rate labels. The signature pad is a surface canvas in an outline frame at the 4px corner with an
+  on-surface stroke. Player and pad are flat IDE surfaces; they draw no shadows. The control icons
+  and the volume slider are package tokens that fall back to the spacing scale.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style
