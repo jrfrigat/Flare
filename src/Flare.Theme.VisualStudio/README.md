@@ -136,6 +136,14 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   the 2px corner, the critical path in error (#C42B1C), suggestions and drop feedback in primary,
   and the selection ring in tertiary (#68217A) - the Visual Studio purple. The chart is a flat IDE
   surface; it draws no shadows.
+- **The scheduler is a Flare extension.** Visual Studio has no calendar, so Flare's scheduler takes
+  the IDE's neutral roles: the board on surface (#FFFFFF) at the 4px corner, headers and cells on
+  surface-container-low (#F5F5F7), the all-day band and weekend shading on surface-container
+  (#EEEEF2), events on primary-container (#CFE4FB) at 4px with on-primary-container (#003A70) text
+  and a secondary-container (#E9E9EC) hover, today on secondary-container, the now line in error
+  (#C42B1C), and the grid on outline-variant (#E4E4E8) and outline (#CCCEDB). In the dark shell the
+  board sits on the #1E1E1E editor surface with the #262626/#2C2C2C container ladder. The calendar
+  is a flat IDE surface; it draws no shadows.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style

@@ -7,6 +7,7 @@ using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 using SchedulerNames = Flare.Css.Tokens.Scheduler;
 using static Flare.Css.Tokens.Vars;
@@ -162,6 +163,49 @@ public sealed class SchedulerSpecTokensTests
         Assert.Equal("#FF3B30", colors.Error);
         Assert.Equal("14px", flat[Flare.Css.Tokens.Shape.Medium]);
         Assert.Equal("10px", flat[Flare.Css.Tokens.Shape.Small]);
+    }
+
+    [Fact]
+    public void VisualStudio_SchedulerUsesTheIDERoleMap()
+    {
+        var theme = new VisualStudioTheme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var scheduler = new SchedulerTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), scheduler[SchedulerNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), scheduler[SchedulerNames.HeaderSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), scheduler[SchedulerNames.AllDaySurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.PrimaryContainer), scheduler[SchedulerNames.EventSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimaryContainer), scheduler[SchedulerNames.EventColor]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), scheduler[SchedulerNames.EventHoverSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), scheduler[SchedulerNames.TodaySurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), scheduler[SchedulerNames.SlotLine]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Outline), scheduler[SchedulerNames.MajorLine]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Error), scheduler[SchedulerNames.NowColor]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), scheduler[SchedulerNames.Radius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), scheduler[SchedulerNames.EventRadius]);
+
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#F5F5F7", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#EEEEF2", palette.Light.SurfaceContainer);
+        Assert.Equal("#CFE4FB", palette.Light.PrimaryContainer);
+        Assert.Equal("#003A70", palette.Light.OnPrimaryContainer);
+        Assert.Equal("#E9E9EC", palette.Light.SecondaryContainer);
+        Assert.Equal("#E4E4E8", palette.Light.OutlineVariant);
+        Assert.Equal("#C42B1C", palette.Light.Error);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+
+        // The dark shell keeps the same role ladder on the IDE chrome.
+        Assert.Equal("#1E1E1E", palette.Dark.Surface);
+        Assert.Equal("#262626", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#2C2C2C", palette.Dark.SurfaceContainer);
+        Assert.Equal("#3B3168", palette.Dark.PrimaryContainer);
+        Assert.Equal("#E8E2FF", palette.Dark.OnPrimaryContainer);
+        Assert.Equal("#3D3D3D", palette.Dark.SecondaryContainer);
+        Assert.Equal("#3D3D3D", palette.Dark.OutlineVariant);
+        Assert.Equal("#E8897C", palette.Dark.Error);
     }
 
     private static void AssertMaterialScheduler(ITheme theme)

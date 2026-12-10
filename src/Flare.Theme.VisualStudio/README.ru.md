@@ -134,6 +134,14 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
   угле 2px, критический путь - error (#C42B1C), suggested и drop - primary, кольцо выбора -
   tertiary (#68217A), фирменный фиолетовый Visual Studio. Диаграмма - плоская IDE-поверхность,
   теней не рисует.
+- **Планировщик - расширение Flare.** В Visual Studio календаря нет, поэтому планировщик Flare
+  берет нейтральные роли IDE: доска на surface (#FFFFFF) с углом 4px, шапки и клетки на
+  surface-container-low (#F5F5F7), полоса all-day и фон выходных на surface-container (#EEEEF2),
+  события на primary-container (#CFE4FB) с углом 4px и текстом on-primary-container (#003A70),
+  hover - secondary-container (#E9E9EC), today - secondary-container, линия now - error (#C42B1C),
+  сетка - outline-variant (#E4E4E8) и outline (#CCCEDB). В темной оболочке доска стоит на
+  поверхности редактора #1E1E1E с лестницей контейнеров #262626/#2C2C2C. Календарь - плоская
+  IDE-поверхность, теней не рисует.
 - **Обратная связь стоит на chrome панелей tool window.** Диалог - измеренная панель: угол 6px,
   поверхность tool window (#282828 в темной оболочке, плоскость surface в светлой) и тень уровня 3;
   snackbar - та же панель с углом 4px. Alert - полоса в духе InfoBar: рамка 1px, отступы 10/14,
