@@ -33,10 +33,22 @@ public static class CarouselField
     public const string DotSize = "--flare-carousel-dot-size";
     /// <summary>CSS custom-property name for the active dot width token.</summary>
     public const string DotActiveWidth = "--flare-carousel-dot-active-width";
+    /// <summary>CSS custom-property name for the inactive dot corner radius token.</summary>
+    public const string DotRadius = "--flare-carousel-dot-radius";
+    /// <summary>CSS custom-property name for the active dot corner radius token.</summary>
+    public const string DotActiveRadius = "--flare-carousel-dot-active-radius";
     /// <summary>CSS custom-property name for the dot background token.</summary>
     public const string DotBackground = "--flare-carousel-dot-bg";
+    /// <summary>CSS custom-property name for the hovered dot background token.</summary>
+    public const string DotBackgroundHover = "--flare-carousel-dot-bg-hover";
+    /// <summary>CSS custom-property name for the pressed dot background token.</summary>
+    public const string DotBackgroundPressed = "--flare-carousel-dot-bg-pressed";
     /// <summary>CSS custom-property name for the active dot background token.</summary>
     public const string DotActiveBackground = "--flare-carousel-dot-active-bg";
+    /// <summary>CSS custom-property name for the hovered active dot background token.</summary>
+    public const string DotActiveBackgroundHover = "--flare-carousel-dot-active-bg-hover";
+    /// <summary>CSS custom-property name for the pressed active dot background token.</summary>
+    public const string DotActiveBackgroundPressed = "--flare-carousel-dot-active-bg-pressed";
     /// <summary>CSS custom-property name for the carousel focus ring token.</summary>
     public const string FocusRing = "--flare-carousel-focus-ring";
     /// <summary>CSS custom-property name for the focus ring offset token.</summary>

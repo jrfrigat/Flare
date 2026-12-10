@@ -41,11 +41,27 @@ public sealed record CarouselTokens
     [CssVar(CarouselField.DotSize)] public string DotSize { get; init; } = Var(Css.Tokens.Spacing.S4);
     /// <summary>Width of the active dot.</summary>
     [CssVar(CarouselField.DotActiveWidth)] public string DotActiveWidth { get; init; } = Var(Css.Tokens.Spacing.S10);
+    /// <summary>Corner radius of an inactive dot.</summary>
+    [CssVar(CarouselField.DotRadius)] public string DotRadius { get; init; } = Var(Css.Tokens.Shape.Full);
+    /// <summary>Corner radius of the active dot.</summary>
+    [CssVar(CarouselField.DotActiveRadius)] public string DotActiveRadius { get; init; } = Var(Css.Tokens.Shape.Full);
     /// <summary>Background of an inactive dot.</summary>
     [CssVar(CarouselField.DotBackground)] public string DotBackground { get; init; } =
         $"color-mix(in srgb, {Var(Css.Tokens.Color.OnSurface)} 40%, transparent)";
+    /// <summary>Background of an inactive dot while it is hovered.</summary>
+    [CssVar(CarouselField.DotBackgroundHover)] public string DotBackgroundHover { get; init; } =
+        Var(Css.Tokens.CarouselField.DotBackground);
+    /// <summary>Background of an inactive dot while it is pressed.</summary>
+    [CssVar(CarouselField.DotBackgroundPressed)] public string DotBackgroundPressed { get; init; } =
+        Var(Css.Tokens.CarouselField.DotBackground);
     /// <summary>Background of the active dot.</summary>
     [CssVar(CarouselField.DotActiveBackground)] public string DotActiveBackground { get; init; } = Var(Css.Tokens.Color.Primary);
+    /// <summary>Background of the active dot while it is hovered.</summary>
+    [CssVar(CarouselField.DotActiveBackgroundHover)] public string DotActiveBackgroundHover { get; init; } =
+        Var(Css.Tokens.CarouselField.DotActiveBackground);
+    /// <summary>Background of the active dot while it is pressed.</summary>
+    [CssVar(CarouselField.DotActiveBackgroundPressed)] public string DotActiveBackgroundPressed { get; init; } =
+        Var(Css.Tokens.CarouselField.DotActiveBackground);
 
     /// <summary>Focus ring drawn around a carousel control.</summary>
     [CssVar(CarouselField.FocusRing)] public string FocusRing { get; init; } = Var(Css.Tokens.Vars.FocusRing);

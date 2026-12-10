@@ -1,3 +1,4 @@
+using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -50,5 +51,36 @@ public sealed class CarouselSpecTokensTests
         Assert.Equal("4px", flat[Css.Tokens.Shape.Medium]);
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
         Assert.Equal("0", flat[Css.Tokens.CarouselField.ArrowBlur]);
+    }
+
+    [Fact]
+    public void Fluent2_CarouselTakesTheNeutralNavAndAlphaChrome()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // react-carousel v9: no root container; arrows on the 50% neutral alpha background (equal
+        // to colorNeutralBackgroundAlpha in both modes) with foreground2 glyphs and no frame.
+        Assert.Equal("transparent", flat[Css.Tokens.CarouselField.Background]);
+        Assert.Equal("color-mix(in srgb, var(--flare-color-surface) 50%, transparent)",
+            flat[Css.Tokens.CarouselField.ArrowBackground]);
+        Assert.Equal("var(--flare-fluent-carousel-arrow-fg, var(--flare-color-on-surface))",
+            flat[Css.Tokens.CarouselField.ArrowColor]);
+        Assert.Equal("none", flat[Css.Tokens.CarouselField.ArrowBorder]);
+
+        // Dots: neutral foreground1 at 60%, selected 16px with a 4px corner.
+        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 60%, transparent)",
+            flat[Css.Tokens.CarouselField.DotBackground]);
+        Assert.Equal("var(--flare-spacing-8)", flat[Css.Tokens.CarouselField.DotActiveWidth]);
+        Assert.Equal("1rem", flat[Css.Tokens.Spacing.S8]);
+        Assert.Equal("var(--flare-color-on-surface)", flat[Css.Tokens.CarouselField.DotActiveBackground]);
+        Assert.Equal("var(--flare-shape-small)", flat[Css.Tokens.CarouselField.DotActiveRadius]);
+        Assert.Equal("4px", flat[Css.Tokens.Shape.Small]);
+
+        // State washes: 75% hover and full press on the inactive dot, 65% press on the selected one.
+        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 75%, transparent)",
+            flat[Css.Tokens.CarouselField.DotBackgroundHover]);
+        Assert.Equal("var(--flare-color-on-surface)", flat[Css.Tokens.CarouselField.DotBackgroundPressed]);
+        Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 65%, transparent)",
+            flat[Css.Tokens.CarouselField.DotActiveBackgroundPressed]);
     }
 }

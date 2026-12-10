@@ -1017,6 +1017,8 @@ public class FluentUI2Tokens
         [FluentCssVars.TabFg] = "#424242",
         [FluentCssVars.TabFgHover] = "#242424",
         [FluentCssVars.TabSelectedFg] = "#242424",
+        // Carousel arrows use the same neutral foreground 2 as the resting tabs.
+        [FluentCssVars.CarouselArrowFg] = "#424242",
         // colorNeutralBackground1. The app bar, dialog and toast are background1 in Fluent, which is
         // not the theme's surface role in every mode (dark surface is #1A1A1A, background1 is #292929).
         [FluentCssVars.AppBarBg] = "#FFFFFF",
@@ -1585,7 +1587,29 @@ public class FluentUI2Tokens
         Tabs = Tabs,
         TableOfContents = TableOfContents,
         Slider = Slider,
-        Carousel = new() { ArrowBlur = "4px" },
+        // Fluent carousel (react-carousel v9): the root draws no container - the cards carry
+        // background1. Nav dots are neutral foreground1 at 60% fading to 75% on hover and full on
+        // press; the selected dot grows to 16px with a 4px corner and keeps the neutral fill (the
+        // opt-in brand appearance is not exposed by FlareCarousel). Nav buttons sit on the 50%
+        // neutral alpha background - equal to color-mix(surface 50%, transparent) in both modes -
+        // with foreground2 glyphs and no frame.
+        Carousel = new()
+        {
+            Background = "transparent",
+            ArrowBlur = "0",
+            ArrowBackground = "color-mix(in srgb, var(--flare-color-surface) 50%, transparent)",
+            ArrowColor = "var(--flare-fluent-carousel-arrow-fg, var(--flare-color-on-surface))",
+            ArrowBorder = "none",
+            DotActiveWidth = "var(--flare-spacing-8)",
+            DotsGap = "var(--flare-spacing-8)",
+            DotBackground = "color-mix(in srgb, var(--flare-color-on-surface) 60%, transparent)",
+            DotBackgroundHover = "color-mix(in srgb, var(--flare-color-on-surface) 75%, transparent)",
+            DotBackgroundPressed = "var(--flare-color-on-surface)",
+            DotActiveBackground = "var(--flare-color-on-surface)",
+            DotActiveBackgroundHover = "color-mix(in srgb, var(--flare-color-on-surface) 75%, transparent)",
+            DotActiveBackgroundPressed = "color-mix(in srgb, var(--flare-color-on-surface) 65%, transparent)",
+            DotActiveRadius = "var(--flare-shape-small)",
+        },
         // Fluent UI 2 cards: the filled appearance is the raised card - background1 with shadow4 at
         // rest and shadow8 on hover and under the pointer; the outline appearance has no container and
         // only its stroke changes; tonal maps to the filled-alternative appearance. Flare's Elevated
@@ -1829,6 +1853,7 @@ public class FluentUI2Tokens
             [FluentCssVars.TabFg] = "#D6D6D6",
             [FluentCssVars.TabFgHover] = "#FFFFFF",
             [FluentCssVars.TabSelectedFg] = "#FFFFFF",
+            [FluentCssVars.CarouselArrowFg] = "#D6D6D6",
             [FluentCssVars.AppBarBg] = "#292929",
             [FluentCssVars.NeutralBg1] = "#292929",
             // colorBackgroundOverlay is darker in the dark mode.

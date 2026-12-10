@@ -52,6 +52,8 @@ public static class FluentCssVars
 
     /// <summary>Resting tab label and icon color (colorNeutralForeground2).</summary>
     public const string TabFg = "--flare-fluent-tab-fg";
+    /// <summary>Carousel arrow glyph color (colorNeutralForeground2).</summary>
+    public const string CarouselArrowFg = "--flare-fluent-carousel-arrow-fg";
     /// <summary>Hovered and pressed tab label and icon color (colorNeutralForeground2Hover/Pressed).</summary>
     public const string TabFgHover = "--flare-fluent-tab-fg-hover";
     /// <summary>Selected tab label color (colorNeutralForeground1).</summary>

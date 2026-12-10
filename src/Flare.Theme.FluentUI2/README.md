@@ -115,6 +115,13 @@ Fluent rather than as Material.
   foreground1. Spinners follow the Fluent ramp - 24/28/32/36/44px with 2/3/4px strokes and the
   32px medium as Md. A skeleton is the surface-variant placeholder and the empty state is a Flare
   extension.
+- **The carousel takes Fluent's default neutral nav.** The dots are neutral foreground1 at 60%
+  opacity, 8px across, fading to 75% under the pointer and full while pressed; the selected dot
+  grows to 16px with the 4px corner and keeps the neutral fill - the opt-in brand appearance is
+  not exposed by `FlareCarousel`. Nav buttons sit on the 50% neutral alpha background with
+  foreground2 glyphs and no frame, and the root draws no container because the slides carry
+  background1. The nav container Fluent wraps around its dots and the below-track nav row are not
+  modelled: Flare keeps its overlaid dot row and arrow placement.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

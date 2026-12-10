@@ -88,7 +88,7 @@
 .flare-carousel__dot {
     width: var(--flare-carousel-dot-size, var(--flare-spacing-4));
     height: var(--flare-carousel-dot-size, var(--flare-spacing-4));
-    border-radius: var(--flare-shape-full);
+    border-radius: var(--flare-carousel-dot-radius, var(--flare-shape-full));
     background: var(--flare-carousel-dot-bg, color-mix(in srgb, var(--flare-color-on-surface) 40%, transparent));
     border: none;
     cursor: pointer;
@@ -99,5 +99,24 @@
 
 .flare-carousel__dot--active {
     width: var(--flare-carousel-dot-active-width, var(--flare-spacing-10));
+    border-radius: var(--flare-carousel-dot-active-radius, var(--flare-shape-full));
     background: var(--flare-carousel-dot-active-bg, var(--flare-color-primary));
+}
+
+/* A theme may vary a dot's wash per state (Fluent fades its dots); the defaults keep the resting
+   colour. The active rules follow the shared ones so an active dot keeps its own pair. */
+.flare-carousel__dot:hover {
+    background: var(--flare-carousel-dot-bg-hover, var(--flare-carousel-dot-bg));
+}
+
+.flare-carousel__dot:active {
+    background: var(--flare-carousel-dot-bg-pressed, var(--flare-carousel-dot-bg));
+}
+
+.flare-carousel__dot--active:hover {
+    background: var(--flare-carousel-dot-active-bg-hover, var(--flare-carousel-dot-active-bg));
+}
+
+.flare-carousel__dot--active:active {
+    background: var(--flare-carousel-dot-active-bg-pressed, var(--flare-carousel-dot-active-bg));
 }
