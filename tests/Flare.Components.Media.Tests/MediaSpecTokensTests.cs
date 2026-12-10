@@ -6,6 +6,7 @@ using Flare.Theme.MaterialDesign2;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.Aero;
+using Flare.Theme.LiquidGlass;
 using Flare.Theming;
 using MediaNames = Flare.Css.Tokens.Media.Vars;
 using static Flare.Css.Tokens.Vars;
@@ -158,6 +159,51 @@ public sealed class MediaSpecTokensTests
         Assert.Equal("#3A434D", palette.Dark.OutlineVariant);
         Assert.Equal("#56616C", palette.Dark.Outline);
         Assert.Equal("#1E242B", palette.Dark.Surface);
+    }
+
+    [Fact]
+    public void LiquidGlass_MediaUsesTheGlassRoleMap()
+    {
+        var theme = new LiquidGlassTheme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var media = new MediaTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.InverseSurface), media[MediaNames.InverseSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.InverseOnSurface), media[MediaNames.InverseOnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), media[MediaNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), media[MediaNames.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), media[MediaNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), media[MediaNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Outline), media[MediaNames.Outline]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), media[MediaNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), media[MediaNames.ShapeMedium]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), media[MediaNames.ShapeSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), media[MediaNames.ShapeExtraSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Size), media[MediaNames.TypescaleBodySmallSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Weight), media[MediaNames.TypescaleBodySmallWeight]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S4), media[MediaNames.Spacing4]);
+
+        Assert.Equal("#2C2C2E", palette.Light.InverseSurface);
+        Assert.Equal("#F2F2F7", palette.Light.InverseOnSurface);
+        Assert.Equal("#007AFF", palette.Light.Primary);
+        Assert.Equal("#F2F2F7", palette.Light.SurfaceContainer);
+        Assert.Equal("#1C1C1E", palette.Light.OnSurface);
+        Assert.Equal("#E5E5EA", palette.Light.OutlineVariant);
+        Assert.Equal("#C6C6C8", palette.Light.Outline);
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("14px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("10px", flat[Flare.Css.Tokens.Shape.Small]);
+        Assert.Equal("6px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+
+        // The dark glass scheme flips the inverse pair.
+        Assert.Equal("#F2F2F7", palette.Dark.InverseSurface);
+        Assert.Equal("#1C1C1E", palette.Dark.InverseOnSurface);
+        Assert.Equal("#0A84FF", palette.Dark.Primary);
+        Assert.Equal("#1C1C1E", palette.Dark.SurfaceContainer);
+        Assert.Equal("#38383A", palette.Dark.OutlineVariant);
+        Assert.Equal("#48484A", palette.Dark.Outline);
+        Assert.Equal("#1C1C1E", palette.Dark.Surface);
     }
 
     private static void AssertMaterialMedia(ITheme theme)

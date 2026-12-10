@@ -108,6 +108,14 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   on-primary-container (#003E80) text and a secondary-container (#E9E9EB) hover, today on
   secondary-container, the now line in error (#FF3B30), and the grid on outline-variant (#E5E5EA)
   and outline. The calendar is flat glass; rim and sheen stay with the components that paint them.
+- **The video player and the signature pad are Flare extensions.** Liquid Glass has no media
+  components, so Flare's player wears the theme's glass surface: the frame on inverse-surface
+  (#2C2C2E in the light theme) at the 14px corner with inverse-on-surface text and icons, the
+  progress bar and its accent in primary (#007AFF), the playback-rate select on surface-container
+  (#F2F2F7) with an outline-variant frame, and body-small time and rate labels. The signature pad
+  is a surface canvas in an outline frame at the 10px corner with an on-surface stroke. Player and
+  pad are flat glass; rim and sheen stay with the components that paint them. The control icons
+  and the volume slider are package tokens that fall back to the spacing scale.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule

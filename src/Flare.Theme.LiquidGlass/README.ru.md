@@ -106,6 +106,14 @@ Liquid Glass - это эстетика, а не каталог компонен�
   (#003E80), hover - secondary-container (#E9E9EB), today - secondary-container, линия now -
   error (#FF3B30), сетка - outline-variant (#E5E5EA) и outline. Календарь - плоское стекло; rim
   и sheen остаются у компонентов, которые их рисуют.
+- **Видеоплеер и подпись - расширения Flare.** В Liquid Glass медиа-компонентов нет, поэтому
+  плеер Flare несет стеклянную поверхность темы: корень на inverse-surface (#2C2C2E в светлой
+  теме) с углом 14px, текст и иконки inverse-on-surface, прогресс и его акцент в primary
+  (#007AFF), select скорости на surface-container (#F2F2F7) с рамкой outline-variant, время и
+  скорость - body-small. Канвас подписи - поверхность surface в рамке outline с углом 10px и
+  штрихом on-surface. Плеер и подпись - плоское стекло; rim и sheen остаются у компонентов,
+  которые их рисуют. Иконки контролов и слайдер громкости - пакетные токены с fallback на шкалу
+  отступов.
 - **Обратная связь - стеклянный оверлей.** Диалог - стеклянная панель на content-tint: тинт,
   sheen, кромка 1px и тень rim-plus-float, крупный угол 28px; snackbar - более темная стеклянная
   капсула с углом 20px и рантом; alert - капсула 20px без рамки с тем же sheen и inset-рантом.
