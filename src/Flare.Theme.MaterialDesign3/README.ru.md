@@ -103,6 +103,10 @@ builder.Services.AddFlareTheme(new MaterialDesign3Theme());
   автопрокрутка - расширения Flare: карусель Material листается свайпом и не имеет ряда точек.
   State layers, обводки и pressed-elevation item относятся к интерактивным carousel item, которые
   одностраничная карусель Flare не моделирует.
+- **Kanban-доска - расширение Flare.** В Material kanban нет, поэтому доска Flare берет карту
+  ролей M3: колонки на surface-container-low с углом 12px, шапки на surface-container, карточки
+  на surface с углом 8px и рамкой outline-variant, счетчик на outline-variant, теги на паре
+  secondary-container. Карточка поднимается на elevation 2 под указателем; форма доски статична.
 - **Нет морфинга формы.** Нажатая кнопка не становится квадратнее, выбранная toggle-кнопка не меняет форму.
 - **Иконочная кнопка - это кнопка 40dp из спеки.** Ступень Md по умолчанию - контейнер Material:
   круг 40dp с глифом 24dp. Остальные ступени - та же сетка Xs..Xl, что у всех элементов, узкие и

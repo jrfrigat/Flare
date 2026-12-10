@@ -104,6 +104,11 @@ This package is M3 as specified before the Expressive update, and the difference
   arrows, dots and auto-play are Flare extensions - the Material carousel navigates by swipe and has
   no dot row. Item state layers, outlines and pressed elevation belong to interactive carousel
   items, which the one-slide Flare carousel does not model.
+- **The kanban board is a Flare extension.** Material has no kanban, so Flare's board takes the M3
+  role map: columns on surface-container-low with the 12px corner, headers on surface-container,
+  cards on surface with the 8px corner and the outline-variant frame, the count chip on
+  outline-variant, tags on the secondary-container pair. Cards lift to elevation 2 under the
+  pointer; the board's shapes stay put.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

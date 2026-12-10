@@ -1,5 +1,7 @@
+using Flare.Abstractions;
 using Flare.Components.Kanban;
 using Flare.Css.Tokens.Kanban;
+using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 using static Flare.Css.Tokens.Vars;
@@ -13,9 +15,13 @@ namespace Flare.Components.Tests;
 public sealed class KanbanSpecTokensTests
 {
     [Fact]
-    public void Md3Expressive_BoardUsesTheExpressiveRoleMap()
+    public void Md3Expressive_BoardUsesTheExpressiveRoleMap() => AssertMaterialBoard(new MaterialDesign3ExpressiveTheme());
+
+    [Fact]
+    public void Md3_BoardUsesTheMaterialRoleMap() => AssertMaterialBoard(new MaterialDesign3Theme());
+
+    private static void AssertMaterialBoard(ITheme theme)
     {
-        var theme = new MaterialDesign3ExpressiveTheme();
         var flat = theme.Design.FlattenDesign();
         var colors = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId).Light;
         var board = new KanbanTokens().FlattenTokens();
@@ -29,7 +35,7 @@ public sealed class KanbanSpecTokensTests
         Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), board[Vars.ShapeMedium]);
         Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), board[Vars.ShapeSmall]);
 
-        // The Expressive values those roles resolve to.
+        // The values those roles resolve to in the Material era.
         Assert.Equal("#F7F2FA", colors.SurfaceContainerLow);
         Assert.Equal("#F3EDF7", colors.SurfaceContainer);
         Assert.Equal("#FEF7FF", colors.Surface);
