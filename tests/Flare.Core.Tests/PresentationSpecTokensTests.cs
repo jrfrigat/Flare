@@ -1,3 +1,4 @@
+using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 
@@ -38,6 +39,24 @@ public sealed class PresentationSpecTokensTests
         Assert.Equal("4", flat[Css.Tokens.Chart.CellRadius]);
         Assert.Equal("0.4", flat[Css.Tokens.Chart.AreaOpacity]);
         Assert.Equal("0.75rem", flat[Css.Tokens.Chart.LegendDotSize]);
+    }
+
+    [Fact]
+    public void Md3_PresentationKeepsTheBaselineDataSurfaces()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        Assert.Equal("3.5rem", flat[Css.Tokens.ListField.ItemHeight]);
+        Assert.Equal("4.5rem", flat[Css.Tokens.ListField.ItemHeightTwoLine]);
+        Assert.Equal("0", flat[Css.Tokens.ListField.ItemRadius]);
+
+        // The baseline mark set; the Expressive treatment lives in the Expressive theme.
+        Assert.Equal("2", flat[Css.Tokens.Chart.LineWidth]);
+        Assert.Equal("2.5", flat[Css.Tokens.Chart.PointRadius]);
+        Assert.Equal("2", flat[Css.Tokens.Chart.BarRadius]);
+        Assert.Equal("2", flat[Css.Tokens.Chart.CellRadius]);
+        Assert.Equal("0.35", flat[Css.Tokens.Chart.AreaOpacity]);
+        Assert.Equal("0.625rem", flat[Css.Tokens.Chart.LegendDotSize]);
     }
 
     [Fact]

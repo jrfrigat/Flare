@@ -91,6 +91,13 @@ This package is M3 as specified before the Expressive update, and the difference
   than M3's 80dp rail. Tabs are 48px with a 3px primary and a 2px secondary indicator, and an
   inactive tab's label rises to on-surface under the pointer. Pagination page buttons take the same
   Xs..Xl ladder as buttons and fields (32/36/40/48/56px), and breadcrumbs are a Flare extension.
+- **Presentation follows the M3 list and table roles.** Lists are the baseline M3 rows - 56px
+  single-line, 72px two-line, 48px dense, square containers and the 24px leading icon. The data
+  grid, table, tree, timeline and stepper are Flare extensions built on the M3 colour roles with
+  their own geometry (18px sort glyphs, a 4px resize rail, a 3px filter rail; a 32px stepper circle
+  over a 2px connector; a 20px timeline dot on a 32px column; 24/20px tree controls). Charts are
+  Flare-native and take the baseline mark set - a 2-unit line, 2.5-unit points, 2-unit bar caps and
+  cells and the 0.625rem legend dot; the Expressive chart treatment lives in the Expressive theme.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,
