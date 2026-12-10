@@ -555,6 +555,31 @@ internal class VisualStudioTokens
         // Keep the neutral baseline for the two members the Fluent card overrides.
         ElevationHover = "var(--flare-elevation-2)",
         TonalColor = "var(--flare-color-on-secondary-container)",
+        // The Fluent card now owns its radii, container steps and stroke states through tokens and
+        // private variables this theme does not declare. Pin the members the flat VS panel inherits
+        // so its look does not move; the VS task confirms or replaces them.
+        RadiusSm = "var(--flare-shape-small)",
+        RadiusLg = "var(--flare-shape-large)",
+        OutlinedBg = "var(--flare-color-surface)",
+        PressedElevation = "none",
+        FilledPressedElevation = "none",
+        TonalPressedElevation = "none",
+        OutlinedBorderHover = "var(--flare-card-outlined-border)",
+        OutlinedBorderPressed = "var(--flare-card-outlined-border)",
+        TransitionDuration = "var(--flare-motion-duration-state-change)",
+        ContentPadding = "16px",
+        HeaderPadding = "16px 16px 0 16px",
+        FooterPadding = "8px 16px 16px 16px",
+        ActionsPadding = "8px 16px 16px 16px",
+        ActionsGap = "8px",
+    };
+
+    // The Fluent divider line reads the Fluent stroke2 variable, which this theme's extended map does
+    // not declare; keep the shared divider border and the Fluent 12px inset.
+    internal static readonly DividerTokens Divider = FluentUI2Tokens.Design.Divider with
+    {
+        Line = "var(--flare-border-divider)",
+        Color = "var(--flare-color-outline-variant)",
     };
 
     // Input - the measured VS 2026 search/input well: a 23px box with an 8px text inset, a #353535
@@ -745,6 +770,7 @@ internal class VisualStudioTokens
         Slider = Slider,
         Switch = Switch,
         Card = Card,
+        Divider = Divider,
         Input = Input,
         Progress = Progress,
         Nav = Nav,

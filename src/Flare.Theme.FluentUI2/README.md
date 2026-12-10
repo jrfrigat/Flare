@@ -77,6 +77,18 @@ Fluent rather than as Material.
   body-large labels. The selected row takes Fluent's neutral selected pair (#EBEBEB/#242424 light,
   #1F1F1F/#FFFFFF dark), and the trigger heights are the 24/32/40 control heights with the Xs/Xl
   extensions.
+- **Cards and dividers are the v9 surfaces.** The filled card is background1 (#FFFFFF/#292929) with
+  shadow4 at rest and shadow8 on hover and under the pointer; Flare's `Elevated` and `Filled`
+  variants both read it. Tonal is the filled-alternative card (background2), and the outline
+  appearance has no container at all - only its stroke moves (#D1D1D1 -> #C7C7C7 -> #B3B3B3 light,
+  #666666 -> #757575 -> #6B6B6B dark). Card sizes take v9's 2/4/6px radii and 12px padding, and the
+  hover/pressed container steps are painted as Flare's overlay layers (4%/12% black in light,
+  9.3% white/24% black in dark). `FlareLayout` and the splitter handles are Flare extensions: the
+  shell bar is 64px with a 1px chrome stroke, the drawer is 260px, and a floating drawer dims the
+  page with the theme's 32% scrim. Dividers draw v9's 1px stroke2 line at a 12px inset. Fluent's
+  double focus ring becomes Flare's single 2px brand ring, and the theme draws no disabled or
+  selected card of its own (the `Disabled` parameter and the selected ring are Flare extensions);
+  card text keeps the on-surface role.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

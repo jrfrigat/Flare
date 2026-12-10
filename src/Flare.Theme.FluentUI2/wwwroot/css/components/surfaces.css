@@ -55,4 +55,17 @@
     .flare-bottom-nav-item--disabled {
         color: var(--flare-fluent-disabled-fg, #BDBDBD) !important;
     }
+
+    /* Cards: Fluent changes the card container, whereas Material paints a state wash, so the card's
+       overlay layers carry the Fluent container hover/pressed steps (background1Hover/Pressed over
+       the card). The outline appearance keeps a transparent container and changes only its stroke,
+       so it paints no wash at all. */
+    .flare-card {
+        --flare-card-state-layer: var(--flare-fluent-card-hover-layer);
+        --flare-card-pressed-state-layer: var(--flare-fluent-card-pressed-layer);
+    }
+    .flare-card--outlined {
+        --flare-card-state-layer: transparent;
+        --flare-card-pressed-state-layer: transparent;
+    }
 }

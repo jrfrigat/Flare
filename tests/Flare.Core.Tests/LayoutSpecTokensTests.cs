@@ -1,7 +1,9 @@
 using Flare.Theme.FluentUI2;
+using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 
 namespace Flare.Core.Tests;
@@ -49,6 +51,42 @@ public sealed class LayoutSpecTokensTests
 
         Assert.Equal("12px", flat[Css.Tokens.DividerField.InsetStart]);
         Assert.Equal("12px", flat[Css.Tokens.DividerField.InsetEnd]);
+    }
+
+    [Fact]
+    public void Fluent_CardTakesItsSizesStatesAndStroke()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Shape.ExtraSmall})", flat[Css.Tokens.CardField.RadiusSm]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.CardField.Radius]);
+        Assert.Equal($"var({Css.Tokens.Shape.Medium})", flat[Css.Tokens.CardField.RadiusLg]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.CardField.FilledElevationHover]);
+        Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.CardField.FilledPressedElevation]);
+        Assert.Equal("transparent", flat[Css.Tokens.CardField.OutlinedBg]);
+        Assert.Equal($"var({FluentCssVars.CardBg})", flat[Css.Tokens.CardField.ElevatedBg]);
+        Assert.Equal($"var({FluentCssVars.CardAltBg})", flat[Css.Tokens.CardField.TonalBg]);
+        Assert.Equal($"1px solid var({FluentCssVars.Stroke})", flat[Css.Tokens.CardField.OutlinedBorder]);
+        Assert.Equal($"1px solid var({FluentCssVars.StrokeHover})", flat[Css.Tokens.CardField.OutlinedBorderHover]);
+        Assert.Equal($"1px solid var({FluentCssVars.StrokePressed})", flat[Css.Tokens.CardField.OutlinedBorderPressed]);
+        Assert.Equal(
+            $"var({FluentCssVars.StrokeWidthThin}) solid var({FluentCssVars.Stroke2})",
+            flat[Css.Tokens.DividerField.Line]);
+        Assert.Equal($"var({FluentCssVars.Stroke2})", flat[Css.Tokens.DividerField.Color]);
+    }
+
+    [Fact]
+    public void VisualStudio_PinsTheInheritedFluentCardAndDividerSlots()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        Assert.Equal("none", flat[Css.Tokens.CardField.PressedElevation]);
+        Assert.Equal("none", flat[Css.Tokens.CardField.FilledPressedElevation]);
+        Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.CardField.RadiusSm]);
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.CardField.RadiusLg]);
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CardField.OutlinedBg]);
+        Assert.Equal($"var({Css.Tokens.Border.Divider})", flat[Css.Tokens.DividerField.Line]);
+        Assert.Equal($"var({Css.Tokens.Color.OutlineVariant})", flat[Css.Tokens.DividerField.Color]);
     }
 
     [Fact]

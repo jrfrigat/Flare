@@ -59,7 +59,7 @@
 }
 
 .flare-card--sm {
-    --_card-radius: var(--flare-shape-small);
+    --_card-radius: var(--flare-card-radius-sm);
     --_card-actions-gap: var(--flare-spacing-2);
 }
 .flare-card--md {
@@ -67,7 +67,7 @@
     --_card-actions-gap: var(--flare-card-actions-gap);
 }
 .flare-card--lg {
-    --_card-radius: var(--flare-shape-large);
+    --_card-radius: var(--flare-card-radius-lg);
     --_card-actions-gap: var(--flare-spacing-6);
 }
 
@@ -157,6 +157,10 @@
 }
 .flare-card--outlined.flare-card--clickable:hover {
     box-shadow: var(--flare-card-outlined-elevation-hover);
+    border: var(--flare-card-outlined-border-hover);
+}
+.flare-card--outlined.flare-card--clickable:has(> .flare-card__hit:active) {
+    border: var(--flare-card-outlined-border-pressed);
 }
 .flare-card--tonal.flare-card--clickable:hover {
     box-shadow: var(--flare-card-tonal-elevation-hover);
@@ -165,13 +169,16 @@
    elevation at rest for elevated/filled/outlined. The selection is tied to the card's own activation
    control for the reason stated above the pressed state layer. */
 .flare-card--elevated.flare-card--clickable:has(> .flare-card__hit:active) {
-    box-shadow: var(--flare-card-elevation);
+    box-shadow: var(--flare-card-pressed-elevation);
 }
 .flare-card--filled.flare-card--clickable:has(> .flare-card__hit:active) {
-    box-shadow: var(--flare-card-filled-elevation);
+    box-shadow: var(--flare-card-filled-pressed-elevation);
 }
 .flare-card--outlined.flare-card--clickable:has(> .flare-card__hit:active) {
     box-shadow: var(--flare-card-outlined-elevation);
+}
+.flare-card--tonal.flare-card--clickable:has(> .flare-card__hit:active) {
+    box-shadow: var(--flare-card-tonal-pressed-elevation);
 }
 
 .flare-card--selectable { cursor: pointer; }

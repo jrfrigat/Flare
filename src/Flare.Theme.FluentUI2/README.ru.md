@@ -77,6 +77,17 @@ Fluent называет часть элементов иначе, чем Materia
   открытый список - меню Fluent: панель 4px на surface-container с плотными нейтральными строками
   и подписями body-large. Выбранная строка берет нейтральную selected-пару Fluent
   (#EBEBEB/#242424 свет, #1F1F1F/#FFFFFF тьма), а высоты триггеров - 24/32/40 с расширениями Xs/Xl.
+- **Карточки и разделители - поверхности v9.** Filled-карточка - это background1 (#FFFFFF/#292929) с
+  shadow4 в покое и shadow8 на hover и при нажатии; варианты Flare `Elevated` и `Filled` читают
+  ее. Tonal - filled-alternative (background2), а outline-appearance вообще не имеет контейнера:
+  двигается только рамка (#D1D1D1 -> #C7C7C7 -> #B3B3B3 свет, #666666 -> #757575 -> #6B6B6B тьма).
+  Размеры карточки берут радиусы v9 2/4/6px и padding 12px, а hover/pressed-контейнеры рисуются
+  слоями Flare (4%/12% черного свет, 9.3% белого/24% черного тьма). `FlareLayout` и ручки splitter -
+  расширения Flare: панель оболочки 64px с рамкой 1px, drawer 260px, а плавающий drawer затемняет
+  страницу scrim темы (32%). Разделители рисуют линию stroke2 1px с inset 12px. Двойное кольцо
+  фокуса Fluent становится одной рамкой Flare 2px brand; своих disabled и selected карточек тема не
+  рисует (параметр `Disabled` и selected-кольцо - расширения Flare), текст карточки остается в роли
+  on-surface.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.

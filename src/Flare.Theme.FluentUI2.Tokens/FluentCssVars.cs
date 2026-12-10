@@ -37,6 +37,18 @@ public static class FluentCssVars
     public const string SelectedFg = "--flare-fluent-selected-fg";
     /// <summary>Neutral stroke on press (colorNeutralStroke1Pressed).</summary>
     public const string StrokePressed = "--flare-fluent-stroke-pressed";
+    /// <summary>Resting neutral stroke (colorNeutralStroke1).</summary>
+    public const string Stroke = "--flare-fluent-stroke";
+    /// <summary>Quieter neutral stroke used by dividers (colorNeutralStroke2).</summary>
+    public const string Stroke2 = "--flare-fluent-stroke2";
+    /// <summary>Filled card container (colorNeutralBackground1).</summary>
+    public const string CardBg = "--flare-fluent-card-bg";
+    /// <summary>Filled-alternative card container (colorNeutralBackground2).</summary>
+    public const string CardAltBg = "--flare-fluent-card-alt-bg";
+    /// <summary>Card hover wash that reproduces colorNeutralBackground1Hover over the card.</summary>
+    public const string CardHoverLayer = "--flare-fluent-card-hover-layer";
+    /// <summary>Card pressed wash that reproduces colorNeutralBackground1Pressed over the card.</summary>
+    public const string CardPressedLayer = "--flare-fluent-card-pressed-layer";
 
     /// <summary>Resting tab label and icon color (colorNeutralForeground2).</summary>
     public const string TabFg = "--flare-fluent-tab-fg";

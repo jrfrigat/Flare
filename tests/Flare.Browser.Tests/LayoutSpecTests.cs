@@ -1,4 +1,6 @@
+using Flare.Css;
 using Microsoft.Playwright;
+using static Microsoft.Playwright.Assertions;
 
 namespace Flare.Browser.Tests;
 
@@ -28,5 +30,63 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
             """);
 
         Assert.Equal(new double[] { 0, 0, 16, 0, 16, 16 }, edges);
+    }
+
+    [Fact]
+    public async Task FluentCardKeepsTheOutlineAppearanceAndChangesOnlyItsStroke()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'fluent2');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/card-activation");
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("fluent2")} #selectable-card");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+
+        var card = page.Locator("#selectable-card");
+        // The medium Fluent card is 4px; the outline appearance has no container and a stroke1 frame.
+        await Expect(card).ToHaveCSSAsync("border-top-left-radius", "4px");
+        await Expect(card).ToHaveCSSAsync("border-top-color", "rgb(209, 209, 209)");
+
+        await card.HoverAsync();
+        await Expect(card).ToHaveCSSAsync("border-top-color", "rgb(199, 199, 199)");
+        // The outline appearance paints no state wash; only the stroke moves.
+        var hoverLayer = await page.EvaluateAsync<string>(
+            "() => getComputedStyle(document.querySelector('#selectable-card'), '::after').backgroundColor");
+        Assert.Equal("rgba(0, 0, 0, 0)", hoverLayer);
+
+        var box = await card.BoundingBoxAsync();
+        await page.Mouse.MoveAsync(box!.X + box.Width / 2, box.Y + box.Height / 2);
+        await page.Mouse.DownAsync();
+        try
+        {
+            await Expect(card).ToHaveCSSAsync("border-top-color", "rgb(179, 179, 179)");
+        }
+        finally
+        {
+            await page.Mouse.UpAsync();
+        }
+    }
+
+    [Fact]
+    public async Task FluentDividerDrawsItsStroke2LineAtTheTwelvePixelInset()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'fluent2');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/layout-spec");
+        await page.WaitForSelectorAsync("#inset-divider");
+        await page.WaitForFunctionAsync(
+            "() => getComputedStyle(document.querySelector('#inset-divider'))?.marginInlineStart === '12px'");
+
+        var values = await page.EvaluateAsync<string[]>(
+            """
+            () => {
+                const full = getComputedStyle(document.querySelector('#full-divider'));
+                return [full.borderTopColor, full.borderTopWidth];
+            }
+            """);
+
+        // colorNeutralStroke2 is #E0E0E0 in the light theme; the line is the theme's thin stroke.
+        Assert.Equal(new[] { "rgb(224, 224, 224)", "1px" }, values);
     }
 }

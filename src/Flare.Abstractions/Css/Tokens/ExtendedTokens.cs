@@ -133,6 +133,10 @@ public static class CardField
     public const string TextColor = "--flare-card-text-color";
     /// <summary>CSS custom-property name for the radius token.</summary>
     public const string Radius = "--flare-card-radius";
+    /// <summary>CSS custom-property name for the small-size radius token.</summary>
+    public const string RadiusSm = "--flare-card-radius-sm";
+    /// <summary>CSS custom-property name for the large-size radius token.</summary>
+    public const string RadiusLg = "--flare-card-radius-lg";
     /// <summary>CSS custom-property name for the elevation token.</summary>
     public const string Elevation = "--flare-card-elevation";
     /// <summary>CSS custom-property name for the elevation hover token.</summary>
@@ -141,8 +145,18 @@ public static class CardField
     public const string FilledElevation = "--flare-card-filled-elevation";
     /// <summary>CSS custom-property name for the outlined card elevation token.</summary>
     public const string OutlinedElevation = "--flare-card-outlined-elevation";
+    /// <summary>CSS custom-property name for the outlined card's hover border token.</summary>
+    public const string OutlinedBorderHover = "--flare-card-outlined-border-hover";
+    /// <summary>CSS custom-property name for the outlined card's pressed border token.</summary>
+    public const string OutlinedBorderPressed = "--flare-card-outlined-border-pressed";
     /// <summary>CSS custom-property name for the tonal card elevation token.</summary>
     public const string TonalElevation = "--flare-card-tonal-elevation";
+    /// <summary>CSS custom-property name for the elevated card's pressed elevation token.</summary>
+    public const string PressedElevation = "--flare-card-pressed-elevation";
+    /// <summary>CSS custom-property name for the filled card's pressed elevation token.</summary>
+    public const string FilledPressedElevation = "--flare-card-filled-pressed-elevation";
+    /// <summary>CSS custom-property name for the tonal card's pressed elevation token.</summary>
+    public const string TonalPressedElevation = "--flare-card-tonal-pressed-elevation";
     /// <summary>CSS custom-property name for the text card elevation token.</summary>
     public const string TextElevation = "--flare-card-text-elevation";
     /// <summary>CSS custom-property name for the filled card hover elevation token.</summary>

@@ -994,6 +994,15 @@ public class FluentUI2Tokens
         // Neutral stroke hover/pressed (colorNeutralStroke1Hover/Pressed) - subtle border darken.
         [FluentCssVars.StrokeHover] = "#C7C7C7",
         [FluentCssVars.StrokePressed] = "#B3B3B3",
+        // Resting neutral stroke and the quieter divider stroke (colorNeutralStroke1/Stroke2).
+        [FluentCssVars.Stroke] = "#D1D1D1",
+        [FluentCssVars.Stroke2] = "#E0E0E0",
+        // Card containers (colorNeutralBackground1/Background2) and the state washes that reproduce
+        // their hover/pressed steps over the card (4% and 12% of black on the light container).
+        [FluentCssVars.CardBg] = "#FFFFFF",
+        [FluentCssVars.CardAltBg] = "#FAFAFA",
+        [FluentCssVars.CardHoverLayer] = "rgba(0,0,0,0.04)",
+        [FluentCssVars.CardPressedLayer] = "rgba(0,0,0,0.12)",
         // The darker bottom stroke's hover step (colorNeutralStrokeAccessibleHover).
         [FluentCssVars.StrokeAccessibleHover] = "#575757",
         // Selected list row (colorNeutralBackground1Selected / ...Foreground1Selected).
@@ -1545,40 +1554,59 @@ public class FluentUI2Tokens
         TableOfContents = TableOfContents,
         Slider = Slider,
         Carousel = new() { ArrowBlur = "4px" },
-        // Fluent UI 2 cards: neutral surface backgrounds, a subtle shadow on the elevated variant,
-        // a 1px stroke on outline, and a neutral (not brand) "filled-alternative" for tonal.
+        // Fluent UI 2 cards: the filled appearance is the raised card - background1 with shadow4 at
+        // rest and shadow8 on hover and under the pointer; the outline appearance has no container and
+        // only its stroke changes; tonal maps to the filled-alternative appearance. Flare's Elevated
+        // and Filled variants both read the filled card. Sizes take Fluent's 2/4/6px radii.
         Card = new()
         {
-            ElevatedBg = "var(--flare-color-surface)",
+            ElevatedBg = "var(--flare-fluent-card-bg)",
+            FilledBg = "var(--flare-fluent-card-bg)",
+            OutlinedBg = "transparent",
+            TonalBg = "var(--flare-fluent-card-alt-bg)",
+            TonalColor = "var(--flare-color-on-surface)",
+            Radius = "var(--flare-shape-small)",
+            RadiusSm = "var(--flare-shape-extra-small)",
+            RadiusLg = "var(--flare-shape-medium)",
             Elevation = "var(--flare-elevation-2)",
             ElevationHover = "var(--flare-elevation-3)",
+            PressedElevation = "var(--flare-elevation-3)",
             // Filled cards cast the shadow; the outline and subtle appearances do not.
             FilledElevation = "var(--flare-elevation-2)",
+            FilledElevationHover = "var(--flare-elevation-3)",
+            FilledPressedElevation = "var(--flare-elevation-3)",
             TonalElevation = "var(--flare-elevation-2)",
-            // Only the elevated card lifts on hover; the others keep their resting shadow.
-            FilledElevationHover = "var(--flare-elevation-2)",
+            TonalElevationHover = "var(--flare-elevation-3)",
+            TonalPressedElevation = "var(--flare-elevation-3)",
+            OutlinedBorder = "1px solid var(--flare-fluent-stroke)",
+            OutlinedBorderHover = "1px solid var(--flare-fluent-stroke-hover)",
+            OutlinedBorderPressed = "1px solid var(--flare-fluent-stroke-pressed)",
             OutlinedElevationHover = "none",
-            TonalElevationHover = "var(--flare-elevation-2)",
             FocusRing = "var(--flare-focus-ring)",
-            FilledBg = "var(--flare-color-surface)",
-            OutlinedBorder = "1px solid var(--flare-color-outline-variant)",
-            TonalBg = "var(--flare-color-surface-container-high)",
-            TonalColor = "var(--flare-color-on-surface)",
             PaddingTop = "12px",
             PaddingRight = "12px",
             PaddingBottom = "12px",
             PaddingLeft = "12px",
             // Neutral baseline members, carried explicitly.
             FilledBorder = "none",
-            ContentPadding = "16px",
-            HeaderPadding = "16px 16px 0 16px",
-            FooterPadding = "8px 16px 16px 16px",
-            ActionsPadding = "8px 16px 16px 16px",
-            ActionsGap = "8px",
+            ContentPadding = "12px",
+            HeaderPadding = "12px 12px 0 12px",
+            FooterPadding = "12px",
+            ActionsPadding = "12px",
+            ActionsGap = "12px",
             MediaRadius = "0",
+            // The Fluent card changes state without an explicit transition.
+            TransitionDuration = "0ms",
         },
-        // `insetSpacing` in @fluentui/react-divider is a 12px literal, against Material's 16dp.
-        Divider = new() { InsetStart = "12px", InsetEnd = "12px" },
+        // `insetSpacing` in @fluentui/react-divider is a 12px literal, against Material's 16dp, and the
+        // line is the quieter stroke2 rather than the outline role.
+        Divider = new()
+        {
+            InsetStart = "12px",
+            InsetEnd = "12px",
+            Line = "var(--flare-fluent-stroke-width-thin) solid var(--flare-fluent-stroke2)",
+            Color = "var(--flare-fluent-stroke2)",
+        },
         Input = Input,
         Chart = Chart,
         Gauge = Gauge,
@@ -1754,6 +1782,15 @@ public class FluentUI2Tokens
             [FluentCssVars.StrokeHover] = "#757575",
             [FluentCssVars.StrokePressed] = "#6B6B6B",
             [FluentCssVars.StrokeAccessibleHover] = "#C7C7C7",
+            // Fluent dark neutral and divider strokes.
+            [FluentCssVars.Stroke] = "#666666",
+            [FluentCssVars.Stroke2] = "#525252",
+            // Fluent dark card containers and the washes that reproduce their hover/pressed steps
+            // over the card (9.3% of white and 24% of black on the dark container).
+            [FluentCssVars.CardBg] = "#292929",
+            [FluentCssVars.CardAltBg] = "#1F1F1F",
+            [FluentCssVars.CardHoverLayer] = "rgba(255,255,255,0.093)",
+            [FluentCssVars.CardPressedLayer] = "rgba(0,0,0,0.24)",
             [FluentCssVars.SelectedBg] = "#1F1F1F",
             [FluentCssVars.SelectedFg] = "#FFFFFF",
             // Fluent dark tabs (palette-independent neutrals only).

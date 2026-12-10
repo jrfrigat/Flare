@@ -25,6 +25,14 @@ public sealed record CardTokens
     /// <summary>Border of the outlined card variant.</summary>
     [CssVar(CardField.OutlinedBorder)] public required string OutlinedBorder { get; init; }
 
+    /// <summary>Border of the outlined card while a pointer hovers it, as a <c>border</c> shorthand.
+    /// Defaults to the resting border, so a language that changes only the stroke on hover states
+    /// that stroke here instead of leaving the variant with no hover feedback.</summary>
+    [CssVar(CardField.OutlinedBorderHover)] public string OutlinedBorderHover { get; init; } = Var(CardField.OutlinedBorder);
+
+    /// <summary>Border of the outlined card while it is pressed. Defaults to the resting border.</summary>
+    [CssVar(CardField.OutlinedBorderPressed)] public string OutlinedBorderPressed { get; init; } = Var(CardField.OutlinedBorder);
+
     /// <summary>Background color of the tonal card variant.</summary>
     [CssVar(CardField.TonalBg)] public string TonalBg { get; init; } = Var(Css.Tokens.Color.SecondaryContainer);
 
@@ -34,8 +42,15 @@ public sealed record CardTokens
     /// <summary>Text color of the text (transparent) card variant.</summary>
     [CssVar(CardField.TextColor)] public string TextColor { get; init; } = Var(Css.Tokens.Color.OnSurface);
 
-    /// <summary>Border radius of the card (medium size). Small/large sizes scale from the shape scale.</summary>
+    /// <summary>Border radius of the card at its medium size.</summary>
     [CssVar(CardField.Radius)] public string Radius { get; init; } = Var(Css.Tokens.Shape.Medium);
+
+    /// <summary>Border radius of the card at its small size. Like the medium radius it is a token of its
+    /// own, so a language whose size ramp is not Flare's shape ramp can state all three exactly.</summary>
+    [CssVar(CardField.RadiusSm)] public string RadiusSm { get; init; } = Var(Css.Tokens.Shape.Small);
+
+    /// <summary>Border radius of the card at its large size.</summary>
+    [CssVar(CardField.RadiusLg)] public string RadiusLg { get; init; } = Var(Css.Tokens.Shape.Large);
 
     /// <summary>Elevation (box-shadow) of the elevated variant.</summary>
     [CssVar(CardField.Elevation)] public string Elevation { get; init; } = Var(Css.Tokens.Elevation.Level1);
@@ -68,6 +83,17 @@ public sealed record CardTokens
 
     /// <summary>Elevation (box-shadow) of the tonal variant at rest.</summary>
     [CssVar(CardField.TonalElevation)] public required string TonalElevation { get; init; }
+
+    /// <summary>Elevation of a clickable elevated card while it is pressed. Defaults to the resting
+    /// elevation, which is the Material behaviour; a language that keeps the hover lift under the
+    /// pointer points it at <see cref="ElevationHover"/>.</summary>
+    [CssVar(CardField.PressedElevation)] public string PressedElevation { get; init; } = Var(CardField.Elevation);
+
+    /// <summary>Elevation of a clickable filled card while it is pressed. Defaults to the resting elevation.</summary>
+    [CssVar(CardField.FilledPressedElevation)] public string FilledPressedElevation { get; init; } = Var(CardField.FilledElevation);
+
+    /// <summary>Elevation of a clickable tonal card while it is pressed. Defaults to the resting elevation.</summary>
+    [CssVar(CardField.TonalPressedElevation)] public string TonalPressedElevation { get; init; } = Var(CardField.TonalElevation);
 
     /// <summary>Elevation (box-shadow) of the text variant, which has no container of its own.</summary>
     [CssVar(CardField.TextElevation)] public string TextElevation { get; init; } = Var(Css.Tokens.Elevation.Level0);
