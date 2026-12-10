@@ -64,7 +64,11 @@ This package is M3 as specified before the Expressive update, and the difference
 - **Fields share the button grid.** By Flare decision (2026-11-22) every full-scale control uses one
   Xs..Xl height ladder: fields are 32/36/40/48/56, exactly the button heights, so a button and a field
   at the same `Size` match. Material's field spec is one 56dp field, so this is a deliberate Flare
-  deviation rather than a spec value.
+  deviation rather than a spec value; the text scale is part of the same extension, with BodyLarge at
+  the default Md step and the larger steps scaling up. The outlined variant keeps the spec's state
+  table: hover and error-hover recolour the whole frame, and a disabled frame draws on-surface at 12%
+  rather than the filled field's 38% indicator. A label sits above the well by default;
+  `FloatingLabel="true"` reproduces Material's in-field label.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

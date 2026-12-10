@@ -418,9 +418,10 @@ label.flare-input__label[for] { pointer-events: auto; }
     border-bottom-color: var(--flare-input-disabled-indicator);
 }
 /* The outlined frame dims on all four sides; a filled well keeps its sides transparent and only
-   its indicator takes the disabled colour. */
+   its indicator takes the disabled colour. The outlined frame's disabled colour is its own - the
+   spec draws it lighter than a filled field's disabled indicator. */
 .flare-input-variant--outlined.flare-input--disabled .flare-input__field {
-    border-color: var(--flare-input-disabled-indicator);
+    border-color: var(--flare-input-outlined-disabled-border-color);
 }
 .flare-input--disabled .flare-input__control,
 .flare-input--disabled .flare-input__label,

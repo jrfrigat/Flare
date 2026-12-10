@@ -185,6 +185,13 @@ public sealed record InputTokens
     [CssVar(InputField.Outlined.ErrorBorderBottomColor)] public string OutlinedVariantErrorBorderBottomColor { get; init; } = Var(Css.Tokens.Color.Error);
     /// <summary>Focus indicator (<c>box-shadow</c>) of a focused outlined field in the error state.</summary>
     [CssVar(InputField.Outlined.ErrorFocusRing)] public required string OutlinedVariantErrorFocusRing { get; init; }
+    /// <summary>
+    /// Border colour on all four sides of a disabled outlined field. The outlined frame keeps its own
+    /// disabled colour: Material draws it at 12% on-surface, while the filled field's disabled
+    /// indicator is 38% on-surface. Defaults to <see cref="DisabledIndicator"/> so a theme that does
+    /// not distinguish the two keeps its current disabled paint.
+    /// </summary>
+    [CssVar(InputField.Outlined.DisabledBorderColor)] public string OutlinedVariantDisabledBorderColor { get; init; } = Var(Css.Tokens.InputField.DisabledIndicator);
 
     /// <summary>Tallest the option list under a select, combobox or tag field grows before it scrolls, as a
     /// CSS length. In a popup that has less room on screen the list shrinks below it.</summary>

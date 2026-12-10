@@ -631,6 +631,9 @@ public class MaterialDesign3Tokens
         OutlinedVariantFocusBorderColor = "var(--fc-main, var(--flare-color-primary))",
         OutlinedVariantFocusBorderBottomColor = "var(--fc-main, var(--flare-color-primary))",
         OutlinedVariantErrorFocusRing = "inset 0 0 0 2px var(--flare-color-error)",
+        // md.comp.outlined-text-field.disabled.outline: on-surface at 12%, lighter than the filled
+        // field's 38% disabled indicator, so the shared outlined disabled rule needs its own value.
+        OutlinedVariantDisabledBorderColor = "color-mix(in srgb, var(--flare-color-on-surface) 12%, transparent)",
         DropdownMaxHeight = "16rem",
     };
 

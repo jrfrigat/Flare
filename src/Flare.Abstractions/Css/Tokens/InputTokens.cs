@@ -129,6 +129,8 @@ public static class InputField
         public const string ErrorBorderBottomColor = "--flare-input-outlined-error-border-bottom-color";
         /// <summary>Focus indicator box-shadow of an errored field.</summary>
         public const string ErrorFocusRing = "--flare-input-outlined-error-focus-ring";
+        /// <summary>Border colour on all four sides of a disabled outlined field.</summary>
+        public const string DisabledBorderColor = "--flare-input-outlined-disabled-border-color";
     }
 }
 
