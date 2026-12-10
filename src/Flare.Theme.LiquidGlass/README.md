@@ -80,6 +80,10 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   accent on the selected item and no Material pill; the safe area is reserved beneath it. Breadcrumb
   and pagination are Flare extensions: page buttons take the theme's own ramp (28/36/44/52/60, Md is
   the 44px tap target) on glass tiles, and the breadcrumb hover takes the accent.
+- **Presentation is the glass list view.** Table and grid headers are the frosted bands, rows wash
+  with the accent tint through the shared glass layers, and the selected row takes the translucent
+  selected layer under a primary label. The tree (24/20px controls), the timeline, the stepper and
+  the Flare-native charts take the theme's palette and radii; the chart marks keep the baseline set.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule

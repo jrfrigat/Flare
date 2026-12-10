@@ -1,5 +1,6 @@
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
@@ -114,6 +115,22 @@ public sealed class PresentationSpecTokensTests
         Assert.Equal("3.5rem", flat[Css.Tokens.ListField.ItemHeight]);
 
         Assert.Equal("1.125rem", flat[Css.Tokens.DataGridField.SortIconSize]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Tree.ToggleSize]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Tree.IconSize]);
+        Assert.Equal("1.25rem", flat[Css.Tokens.Timeline.DotSize]);
+        Assert.Equal("2rem", flat[Css.Tokens.Stepper.CircleSize]);
+        Assert.Equal("2", flat[Css.Tokens.Chart.LineWidth]);
+    }
+
+    [Fact]
+    public void LiquidGlass_PresentationMatchesTheGlassLanguage()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.State.SelectedLayer})", flat[Css.Tokens.ListField.ItemSelectedBg]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.ListField.ItemSelectedColor]);
+        Assert.Equal("3.5rem", flat[Css.Tokens.ListField.ItemHeight]);
+
         Assert.Equal("1.5rem", flat[Css.Tokens.Tree.ToggleSize]);
         Assert.Equal("1.25rem", flat[Css.Tokens.Tree.IconSize]);
         Assert.Equal("1.25rem", flat[Css.Tokens.Timeline.DotSize]);
