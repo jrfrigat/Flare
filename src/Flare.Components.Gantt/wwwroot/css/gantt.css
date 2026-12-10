@@ -537,15 +537,15 @@
 .flare-gantt__drop.flare-drop-zone--over > .flare-gantt__drop-unit {
     display: block;
     background: var(--flare-gantt-drop-over, color-mix(in srgb, var(--flare-color-primary) 22%, transparent));
-    box-shadow: inset 0 0 0 2px var(--flare-gantt-drop-outline, var(--flare-color-primary));
+    box-shadow: inset 0 0 0 var(--flare-gantt-drop-inset-ring, calc(var(--flare-border-width) * 2)) var(--flare-gantt-drop-outline, var(--flare-color-primary));
 }
 
 .flare-gantt__item-drop.flare-drop-zone--candidate .flare-gantt__bar {
-    box-shadow: 0 0 0 1px var(--flare-gantt-drop-outline, var(--flare-color-primary));
+    box-shadow: 0 0 0 var(--flare-gantt-drop-candidate-ring, var(--flare-border-width)) var(--flare-gantt-drop-outline, var(--flare-color-primary));
 }
 
 .flare-gantt__item-drop.flare-drop-zone--over .flare-gantt__bar {
-    box-shadow: 0 0 0 3px var(--flare-gantt-drop-outline, var(--flare-color-primary));
+    box-shadow: 0 0 0 var(--flare-gantt-drop-over-ring, calc(var(--flare-border-width) * 3)) var(--flare-gantt-drop-outline, var(--flare-color-primary));
 }
 
 /* Legend: each sample is the chart's own element for its kind, sized down, so it takes the same look. */

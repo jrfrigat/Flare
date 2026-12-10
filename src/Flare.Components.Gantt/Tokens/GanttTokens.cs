@@ -127,6 +127,12 @@ public sealed record GanttTokens
     [CssVar(Names.DropOver)] public string DropOver { get; init; } = $"color-mix(in srgb, var({Css.Tokens.Color.Primary}) 22%, transparent)";
     /// <summary>Design override for <c>--flare-gantt-drop-outline</c>.</summary>
     [CssVar(Names.DropOutline)] public string DropOutline { get; init; } = Var(Css.Tokens.Color.Primary);
+    /// <summary>Design override for <c>--flare-gantt-drop-inset-ring</c>.</summary>
+    [CssVar(Names.DropInsetRing)] public string DropInsetRing { get; init; } = $"calc({Var(Css.Tokens.Border.Width)} * 2)";
+    /// <summary>Design override for <c>--flare-gantt-drop-candidate-ring</c>.</summary>
+    [CssVar(Names.DropCandidateRing)] public string DropCandidateRing { get; init; } = Var(Css.Tokens.Border.Width);
+    /// <summary>Design override for <c>--flare-gantt-drop-over-ring</c>.</summary>
+    [CssVar(Names.DropOverRing)] public string DropOverRing { get; init; } = $"calc({Var(Css.Tokens.Border.Width)} * 3)";
     /// <summary>Design override for <c>--flare-gantt-legend-fg</c>.</summary>
     [CssVar(Names.LegendFg)] public string LegendFg { get; init; } = Var(Css.Tokens.Color.OnSurfaceVariant);
     /// <summary>Design override for <c>--flare-gantt-legend-font-size</c>.</summary>

@@ -123,6 +123,12 @@ public static class Vars
     public const string DropOver = "--flare-gantt-drop-over";
     /// <summary>CSS custom property <c>--flare-gantt-drop-outline</c>.</summary>
     public const string DropOutline = "--flare-gantt-drop-outline";
+    /// <summary>CSS custom property <c>--flare-gantt-drop-inset-ring</c>.</summary>
+    public const string DropInsetRing = "--flare-gantt-drop-inset-ring";
+    /// <summary>CSS custom property <c>--flare-gantt-drop-candidate-ring</c>.</summary>
+    public const string DropCandidateRing = "--flare-gantt-drop-candidate-ring";
+    /// <summary>CSS custom property <c>--flare-gantt-drop-over-ring</c>.</summary>
+    public const string DropOverRing = "--flare-gantt-drop-over-ring";
     /// <summary>CSS custom property <c>--flare-gantt-legend-fg</c>.</summary>
     public const string LegendFg = "--flare-gantt-legend-fg";
     /// <summary>CSS custom property <c>--flare-gantt-legend-font-size</c>.</summary>
