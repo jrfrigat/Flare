@@ -373,6 +373,13 @@ internal class VisualStudioTokens
         RadiusLg = "var(--flare-shape-large)",
     };
 
+    // A selected list row, and the selected option in a selection popup, wears the accent pair.
+    internal static readonly ListTokens List = FluentUI2Tokens.Design.List with
+    {
+        ItemSelectedBg = "var(--flare-color-primary)",
+        ItemSelectedColor = "var(--flare-color-on-primary)",
+    };
+
     internal static readonly MenuTokens Menu = FluentUI2Tokens.Design.Menu with
     {
         // VS 2026 dropdowns: a #2C2C2C panel with 6px corners and a 2px inset, 22px items on a 24px
@@ -729,6 +736,7 @@ internal class VisualStudioTokens
         MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
+        List = List,
         Menu = Menu,
         Checkbox = Checkbox,
         Radio = Radio,

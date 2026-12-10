@@ -18,6 +18,7 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     // Liquid Glass draws its popup with a composite glass frame (tint + rim + float shadow), so the
     // shadow is not one menu token; the panel fill is the theme's content tint.
     [InlineData("liquid-glass", "6px", "48px", "0px", 44, LiquidGlassCssVars.ContentTint, "")]
+    [InlineData("visualstudio", "6px", "22px", "4px", 28, Css.Tokens.MenuPanel.Bg, Css.Tokens.MenuPanel.Shadow)]
     public async Task SelectPopupUsesTheThemeMenuSurface(
         string theme, string panelRadius, string itemHeight, string itemRadius, int triggerHeight,
         string panelBgToken, string panelShadowToken)
