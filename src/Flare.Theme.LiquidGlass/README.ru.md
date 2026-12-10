@@ -142,6 +142,12 @@ Liquid Glass - это эстетика, а не каталог компонен�
   кольца фокуса - primary. Панели остаются плоскими: rim и sheen остаются у компонентов, которые
   их рисуют; кнопки перемещения - small кнопки темы, высоты списков и отступы фокуса - пакетные
   токены.
+- **IDE-хром - расширение Flare.** В Liquid Glass IDE нет, поэтому лента, tool panels, докинг,
+  breadcrumb bar, formula bar, property grid, status bar и backstage берут роли темы: поверхности
+  на surface и surface-variant, текст на on-surface и on-surface-variant, выбор и активные
+  элементы на primary/on-primary, границы на outline-variant, угол extra-small 6px, типографика
+  body-small/body-medium/label-small. Хром остается плоским: rim и sheen остаются у компонентов,
+  которые их рисуют; тема не называет ни одной переменной `--flare-ide-*`.
 - **Обратная связь - стеклянный оверлей.** Диалог - стеклянная панель на content-tint: тинт,
   sheen, кромка 1px и тень rim-plus-float, крупный угол 28px; snackbar - более темная стеклянная
   капсула с углом 20px и рантом; alert - капсула 20px без рамки с тем же sheen и inset-рантом.

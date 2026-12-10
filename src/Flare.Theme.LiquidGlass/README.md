@@ -144,6 +144,13 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   and the keyboard cursor and focus rings in primary. The panels stay flat - rim and sheen stay
   with the components that paint them - the moving buttons are the theme's small buttons, and the
   list heights and focus offsets are package tokens.
+- **The IDE chrome is a Flare extension.** Liquid Glass has no IDE, so the ribbon, tool panels,
+  docking workspace, breadcrumb bar, formula bar, property grid, status bar and backstage take
+  the theme's roles: surfaces on surface and surface-variant, text on on-surface and
+  on-surface-variant, selection and active items on primary/on-primary, borders on
+  outline-variant, the 6px extra-small corner, and body-small/body-medium/label-small type. The
+  chrome stays flat - rim and sheen stay with the components that paint them - and the theme names
+  no `--flare-ide-*` variable.
 - **Feedback is the glass overlay.** A dialog is the content-tinted glass panel - the tint, the
   sheen, the 1px edge and the rim-plus-float shadow - at the large 28px corner; a snackbar is the
   darker glass capsule at the 20px corner with its rim; an alert is a 20px borderless capsule
