@@ -140,6 +140,14 @@ This package is M3 as specified before the Expressive update, and the difference
   that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
   pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
   package tokens.
+- **The rich text editor is a Flare extension.** Material has no WYSIWYG editor, so Flare's
+  editor takes the M3 roles: the frame on surface with an outline-variant 1px border at the 12px
+  corner and a primary frame with the focus ring while focused, the toolbar on
+  surface-container-low with outline-variant separators and on-surface tools that hover at 12%
+  and turn primary-16% with a primary icon when active, the content in body-large on-surface with
+  an on-surface-variant placeholder, and the link input in body-small on surface inside an outline
+  frame that turns primary on focus. The tool boxes and the heading labels are package tokens on
+  the shape and typography scales.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

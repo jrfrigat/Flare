@@ -1,5 +1,6 @@
 using Flare.Abstractions;
 using Flare.Components.RichTextEditor;
+using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
 using RteNames = Flare.Css.Tokens.RichTextEditor.Vars;
@@ -14,9 +15,13 @@ namespace Flare.Components.Tests;
 public sealed class RichTextEditorSpecTokensTests
 {
     [Fact]
-    public void Md3Expressive_RichTextEditorUsesTheExpressiveRoleMap()
+    public void Md3Expressive_RichTextEditorUsesTheExpressiveRoleMap() => AssertMaterialRichTextEditor(new MaterialDesign3ExpressiveTheme());
+
+    [Fact]
+    public void Md3_RichTextEditorUsesTheMaterialRoleMap() => AssertMaterialRichTextEditor(new MaterialDesign3Theme());
+
+    private static void AssertMaterialRichTextEditor(ITheme theme)
     {
-        var theme = new MaterialDesign3ExpressiveTheme();
         var flat = theme.Design.FlattenDesign();
         var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
         var rte = new RichTextEditorTokens().FlattenTokens();
