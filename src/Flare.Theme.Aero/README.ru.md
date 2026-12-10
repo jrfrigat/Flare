@@ -116,6 +116,13 @@ Aero - это визуальный стиль Windows, а не опублико�
   критический путь - error (#C42B1C), suggested и drop - primary, кольцо выбора - tertiary
   (#7A5BA6). Диаграмма остается плоской: gloss эпохи принадлежит приподнятым поверхностям, а не
   графику.
+- **Планировщик - расширение Flare.** В Aero планировщика нет, поэтому календарь Flare берет
+  стеклянные роли темы: доска на surface (#FFFFFF) с компактным углом 3px, шапки на
+  surface-container-low (#F4F7FB), полоса all-day и фон выходных на surface-container (#E9EFF5),
+  события на primary-container (#CFE3F7) с углом 3px и текстом on-primary-container (#0A3D70),
+  hover - secondary-container (#EAEAEA), today - secondary-container, линия now - error
+  (#C42B1C), сетка - outline-variant (#BCC7D2) и outline. Календарь остается плоским: gloss
+  принадлежит приподнятым поверхностям.
 - **Обратная связь - хром эпохи.** Диалог - это приподнятая панель темы: тон
   surface-container-high из палитры, компактный стеклянный угол 4px и мягкая тень уровня 3 под
   глянцевой полосой заголовка; snackbar - более темная полоса inverse-surface с верхним бликом;

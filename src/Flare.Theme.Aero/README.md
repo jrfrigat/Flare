@@ -117,6 +117,13 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   the critical path in error (#C42B1C), suggestions and drop feedback in primary, and the
   selection ring in tertiary (#7A5BA6). The chart stays flat - the era's gloss belongs to raised
   surfaces, not a plot.
+- **The scheduler is a Flare extension.** Aero has no scheduler, so Flare's calendar takes the
+  theme's glass roles: the board on surface (#FFFFFF) with the compact 3px corner, headers on
+  surface-container-low (#F4F7FB), the all-day band and weekend shading on surface-container
+  (#E9EFF5), events on primary-container (#CFE3F7) at 3px with on-primary-container (#0A3D70)
+  text and a secondary-container (#EAEAEA) hover, today on secondary-container, the now line in
+  error (#C42B1C), and the grid on outline-variant (#BCC7D2) and outline. The calendar stays flat -
+  the gloss belongs to raised surfaces.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
