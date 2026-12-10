@@ -11,6 +11,11 @@ dotnet add package Flare.Components.IDE
 Requires `Flare.Components` and a `Flare.Theme.*` package. Register with
 `builder.Services.AddFlareIde()` (see the `Flare.Components` readme for base setup).
 
+The chrome's geometry is a set of `--flare-ide-*` variables a host can set per instance; their
+defaults live in the stylesheet, and the theme supplies only the base roles. Typed overrides sit in
+`IdeTokens` and map with `CssVarMap.FlattenTokens`, so a host can retune icon sizes, tracking and
+the geometry without touching the component or the theme.
+
 ## Dynamic docking
 
 Use `FlareDockWorkspace` to make any Blazor content dockable. Supply a `DockGroup` for

@@ -48,7 +48,7 @@
     display: flex;
     padding: var(--flare-ide-spacing-2, var(--flare-spacing-2));
     gap: 0;
-    min-height: 74px;
+    min-height: var(--flare-ide-ribbon-commands-min-height, 74px);
     align-items: stretch;
 }
 
@@ -126,17 +126,17 @@
 }
 
 .flare-ribbon__commands .flare-ribbon__button--large {
-    min-width: 60px;
+    min-width: var(--flare-ide-ribbon-large-button-min-width, 60px);
     height: 100%;
     padding: var(--flare-ide-spacing-3, var(--flare-spacing-3)) var(--flare-ide-spacing-4, var(--flare-spacing-4));
 }
 
 .flare-ribbon__button .flare-icon {
-    font-size: 1.25rem;
+    font-size: var(--flare-ide-ribbon-icon-size, var(--flare-spacing-10));
 }
 
 .flare-ribbon__button--large .flare-icon {
-    font-size: 1.5rem;
+    font-size: var(--flare-ide-ribbon-large-icon-size, var(--flare-spacing-12));
 }
 
 /* Large commands stack the icon over the label. FlareButton wraps the icon + label spans in a
@@ -171,13 +171,13 @@
 
 .flare-ribbon__separator {
     align-self: stretch;
-    width: 1px;
+    width: var(--flare-ide-ribbon-separator-width, var(--flare-border-width));
     margin: var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-3, var(--flare-spacing-3));
     background: var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
 }
 
 .flare-ribbon__caret {
-    font-size: 1rem;
+    font-size: var(--flare-ide-ribbon-caret-size, var(--flare-spacing-8));
     vertical-align: middle;
 }
 
@@ -202,7 +202,7 @@
     align-items: center;
     gap: var(--flare-ide-spacing-2, var(--flare-spacing-2));
     padding: var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-4, var(--flare-spacing-4));
-    min-height: 28px;
+    min-height: var(--flare-ide-tool-header-height, 28px);
     background: var(--flare-ide-tool-header-bg, transparent);
 }
 
@@ -210,7 +210,7 @@
     font-size: var(--flare-ide-typescale-body-small-size, var(--flare-typescale-body-small-size));
     font-weight: var(--flare-ide-typescale-label-small-weight, var(--flare-typescale-label-small-weight));
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: var(--flare-ide-toolpanel-title-tracking, calc(var(--flare-typescale-body-small-size) * 0.02));
     flex: 1;
     font-family: var(--flare-ide-typescale-body-small-font, var(--flare-typescale-body-small-font));
     line-height: var(--flare-ide-typescale-body-small-height, var(--flare-typescale-body-small-height));
@@ -246,7 +246,7 @@
     background: var(--flare-ide-statusbar-surface, var(--flare-ide-statusbar-bg, transparent));
     color: var(--flare-ide-statusbar-color, inherit);
     font-size: var(--flare-ide-typescale-body-medium-size, var(--flare-typescale-body-medium-size));
-    min-height: 24px;
+    min-height: var(--flare-ide-statusbar-height, 24px);
     font-family: var(--flare-ide-typescale-body-medium-font, var(--flare-typescale-body-medium-font));
     font-weight: var(--flare-ide-typescale-body-medium-weight, var(--flare-typescale-body-medium-weight));
     line-height: var(--flare-ide-typescale-body-medium-height, var(--flare-typescale-body-medium-height));
@@ -401,7 +401,7 @@
 }
 
 .flare-editor-breadcrumb-bar__actions > .flare-icon {
-    font-size: var(--flare-ide-breadcrumb-icon-size, 1rem);
+    font-size: var(--flare-ide-breadcrumb-icon-size, var(--flare-spacing-8));
 }
 
 .flare-editor-breadcrumb-bar__segment {
@@ -456,8 +456,8 @@ button.flare-editor-breadcrumb-bar__segment-button {
 
 .flare-editor-breadcrumb-bar__segment-icon {
     flex-shrink: 0;
-    inline-size: var(--flare-ide-breadcrumb-icon-size, 1rem);
-    block-size: var(--flare-ide-breadcrumb-icon-size, 1rem);
+    inline-size: var(--flare-ide-breadcrumb-icon-size, var(--flare-spacing-8));
+    block-size: var(--flare-ide-breadcrumb-icon-size, var(--flare-spacing-8));
 }
 
 .flare-editor-breadcrumb-bar__segment-label {
@@ -469,8 +469,8 @@ button.flare-editor-breadcrumb-bar__segment-button {
 
 .flare-editor-breadcrumb-bar__segment-chevron {
     flex-shrink: 0;
-    inline-size: var(--flare-ide-breadcrumb-chevron-size, 0.75rem);
-    block-size: var(--flare-ide-breadcrumb-chevron-size, 0.75rem);
+    inline-size: var(--flare-ide-breadcrumb-chevron-size, var(--flare-spacing-6));
+    block-size: var(--flare-ide-breadcrumb-chevron-size, var(--flare-spacing-6));
     opacity: 0.8;
 }
 
@@ -485,7 +485,7 @@ button.flare-editor-breadcrumb-bar__segment-button {
 
 .flare-backstage__nav {
     flex-shrink: 0;
-    width: 220px;
+    width: var(--flare-ide-backstage-nav-width, 220px);
     display: flex;
     flex-direction: column;
     gap: var(--flare-ide-spacing-1, var(--flare-spacing-1));
@@ -498,8 +498,8 @@ button.flare-editor-breadcrumb-bar__segment-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: var(--flare-ide-backstage-back-size, 36px);
+    height: var(--flare-ide-backstage-back-size, 36px);
     margin-bottom: var(--flare-ide-spacing-4, var(--flare-spacing-4));
     border: none;
     background: var(--flare-ide-primary, var(--flare-color-primary));
@@ -571,7 +571,7 @@ button.flare-editor-breadcrumb-bar__segment-button {
     grid-template-columns: 40% 1fr;
     align-items: center;
     border-bottom: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
-    min-height: 26px;
+    min-height: var(--flare-ide-propgrid-row-min-height, 26px);
 }
 
 .flare-propgrid__name {
@@ -592,13 +592,13 @@ button.flare-editor-breadcrumb-bar__segment-button {
     display: flex;
     align-items: center;
     gap: var(--flare-ide-spacing-3, var(--flare-spacing-3));
-    padding: 3px var(--flare-ide-spacing-3, var(--flare-spacing-3));
+    padding: var(--flare-ide-formula-bar-padding-block, 3px) var(--flare-ide-spacing-3, var(--flare-spacing-3));
     border-bottom: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
 }
 
 .flare-formula-bar__namebox {
     flex-shrink: 0;
-    width: 110px;
+    width: var(--flare-ide-formula-bar-namebox-width, 110px);
 }
 
 .flare-formula-bar__fx {
@@ -718,7 +718,7 @@ button.flare-editor-breadcrumb-bar__segment-button {
 /* Dynamic docking. The panels remain keyed siblings in this canvas. */
 .flare-dock {
     block-size: 100%;
-    min-block-size: var(--flare-dock-min-block-size, var(--flare-spacing-32, 12rem));
+    min-block-size: var(--flare-dock-min-block-size, var(--flare-spacing-32));
     overflow: auto;
     position: relative;
     background: var(--flare-ide-surface, var(--flare-color-surface));
@@ -923,7 +923,7 @@ button.flare-editor-breadcrumb-bar__segment-button {
     align-items: center;
     justify-content: center;
     flex: none;
-    font-size: 1em;
+    font-size: inherit;
     line-height: 1;
     cursor: grab;
     touch-action: none;
@@ -937,7 +937,7 @@ button.flare-editor-breadcrumb-bar__segment-button {
     outline-offset: calc(-1 * var(--flare-border-width-emphasis));
 }
 
-.flare-dock__control { flex: none; min-inline-size: var(--flare-spacing-8, 2rem); }
+.flare-dock__control { flex: none; min-inline-size: var(--flare-spacing-8); }
 .flare-dock__pane {
     overflow: auto;
     background: var(--flare-ide-editor-bg, var(--flare-ide-surface, var(--flare-color-surface)));
@@ -956,7 +956,7 @@ button.flare-editor-breadcrumb-bar__segment-button {
     inset-inline-end: 0;
     display: grid;
     min-inline-size: max-content;
-    max-block-size: var(--flare-dock-actions-max-size, var(--flare-spacing-32, 14rem));
+    max-block-size: var(--flare-dock-actions-max-size, var(--flare-spacing-32));
     overflow: auto;
     background: var(--flare-ide-surface, var(--flare-color-surface));
     color: var(--flare-ide-on-surface, var(--flare-color-on-surface));
@@ -1051,8 +1051,8 @@ button.flare-editor-breadcrumb-bar__segment-button {
 
 .flare-dock__status {
     position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
+    inline-size: var(--flare-ide-border-width, var(--flare-border-width));
+    block-size: var(--flare-ide-border-width, var(--flare-border-width));
     overflow: hidden;
     clip-path: inset(50%);
 }

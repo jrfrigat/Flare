@@ -46,4 +46,22 @@ public static class Layout
     public const string BreadcrumbActionsPadding = "--flare-ide-breadcrumb-actions-padding";
     /// <summary>Gap between commands in the editor breadcrumb action area.</summary>
     public const string BreadcrumbActionsGap = "--flare-ide-breadcrumb-actions-gap";
+    /// <summary>Minimum height of a ribbon command row.</summary>
+    public const string RibbonCommandsMinHeight = "--flare-ide-ribbon-commands-min-height";
+    /// <summary>Minimum inline size of a large ribbon command.</summary>
+    public const string RibbonLargeButtonMinWidth = "--flare-ide-ribbon-large-button-min-width";
+    /// <summary>Width of a ribbon group separator.</summary>
+    public const string RibbonSeparatorWidth = "--flare-ide-ribbon-separator-width";
+    /// <summary>Status-bar height.</summary>
+    public const string StatusBarHeight = "--flare-ide-statusbar-height";
+    /// <summary>Inline size of the backstage navigation column.</summary>
+    public const string BackstageNavWidth = "--flare-ide-backstage-nav-width";
+    /// <summary>Square size of the backstage back button.</summary>
+    public const string BackstageBackSize = "--flare-ide-backstage-back-size";
+    /// <summary>Minimum height of a property-grid row.</summary>
+    public const string PropGridRowMinHeight = "--flare-ide-propgrid-row-min-height";
+    /// <summary>Block padding of the formula bar.</summary>
+    public const string FormulaBarPaddingBlock = "--flare-ide-formula-bar-padding-block";
+    /// <summary>Inline size of the formula bar name box.</summary>
+    public const string FormulaBarNameBoxWidth = "--flare-ide-formula-bar-namebox-width";
 }

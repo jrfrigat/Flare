@@ -137,4 +137,12 @@ public sealed record IdeTokens
     [CssVar(Names.BreadcrumbActiveColor)] public string BreadcrumbActiveColor { get; init; } = Var(Css.Tokens.Color.OnSurface);
     /// <summary>Design override for <c>--flare-ide-breadcrumb-actions-surface</c>.</summary>
     [CssVar(Names.BreadcrumbActionsSurface)] public string BreadcrumbActionsSurface { get; init; } = Var(Css.Tokens.Color.SurfaceVariant);
+    /// <summary>Design override for <c>--flare-ide-ribbon-icon-size</c>.</summary>
+    [CssVar(Names.RibbonIconSize)] public string RibbonIconSize { get; init; } = Var(Css.Tokens.Spacing.S10);
+    /// <summary>Design override for <c>--flare-ide-ribbon-large-icon-size</c>.</summary>
+    [CssVar(Names.RibbonLargeIconSize)] public string RibbonLargeIconSize { get; init; } = Var(Css.Tokens.Spacing.S12);
+    /// <summary>Design override for <c>--flare-ide-ribbon-caret-size</c>.</summary>
+    [CssVar(Names.RibbonCaretSize)] public string RibbonCaretSize { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Design override for <c>--flare-ide-toolpanel-title-tracking</c>.</summary>
+    [CssVar(Names.ToolPanelTitleTracking)] public string ToolPanelTitleTracking { get; init; } = $"calc({Var(Css.Tokens.Typography.BodySmall.Size)} * 0.02)";
 }

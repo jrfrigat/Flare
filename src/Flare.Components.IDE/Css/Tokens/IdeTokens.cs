@@ -141,4 +141,12 @@ public static class Vars
     public const string BreadcrumbActiveColor = "--flare-ide-breadcrumb-active-color";
     /// <summary>CSS custom property <c>--flare-ide-breadcrumb-actions-surface</c>.</summary>
     public const string BreadcrumbActionsSurface = "--flare-ide-breadcrumb-actions-surface";
+    /// <summary>CSS custom property <c>--flare-ide-ribbon-icon-size</c>.</summary>
+    public const string RibbonIconSize = "--flare-ide-ribbon-icon-size";
+    /// <summary>CSS custom property <c>--flare-ide-ribbon-large-icon-size</c>.</summary>
+    public const string RibbonLargeIconSize = "--flare-ide-ribbon-large-icon-size";
+    /// <summary>CSS custom property <c>--flare-ide-ribbon-caret-size</c>.</summary>
+    public const string RibbonCaretSize = "--flare-ide-ribbon-caret-size";
+    /// <summary>CSS custom property <c>--flare-ide-toolpanel-title-tracking</c>.</summary>
+    public const string ToolPanelTitleTracking = "--flare-ide-toolpanel-title-tracking";
 }
