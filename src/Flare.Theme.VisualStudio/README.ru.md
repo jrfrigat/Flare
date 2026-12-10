@@ -161,6 +161,13 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
   dark-on-light, задает пару явно. Fallback-надпись держит ту же пару размером body-small, а
   плашка иконки - surface со своим радиусом; оба размера - пакетные токены. Символ - плоская
   IDE-поверхность, теней не рисует.
+- **Редактор форматированного текста - расширение Flare.** В Visual Studio WYSIWYG-редактора нет,
+  поэтому редактор Flare берет роли IDE: рамка на surface с границей outline-variant 1px и углом
+  4px, при фокусе - рамка accent с focus-ring; тулбар на surface-container-low с разделителями
+  outline-variant и тулами на on-surface, которые на hover дают 12%, а активные - 16% accent с
+  иконкой accent; контент - body-large на on-surface с placeholder on-surface-variant; input
+  ссылки - body-small на surface в рамке outline, при фокусе - accent. Хром остается плоским:
+  теней нет; коробки тулов и подписи заголовков - пакетные токены.
 - **Обратная связь стоит на chrome панелей tool window.** Диалог - измеренная панель: угол 6px,
   поверхность tool window (#282828 в темной оболочке, плоскость surface в светлой) и тень уровня 3;
   snackbar - та же панель с углом 4px. Alert - полоса в духе InfoBar: рамка 1px, отступы 10/14,

@@ -164,6 +164,14 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   that needs strict dark-on-light passes the pair explicitly. The fallback notice keeps the same
   pair at the body-small size, and the icon plate is surface at its own radius; both sizes are
   package tokens. The symbol is a flat IDE surface; it draws no shadows.
+- **The rich text editor is a Flare extension.** Visual Studio has no WYSIWYG editor, so Flare's
+  editor takes the IDE roles: the frame on surface with an outline-variant 1px border at the 4px
+  corner and an accent frame with the focus ring while focused, the toolbar on
+  surface-container-low with outline-variant separators and on-surface tools that hover at 12% and
+  turn accent-16% with an accent icon when active, the content in body-large on-surface with an
+  on-surface-variant placeholder, and the link input in body-small on surface inside an outline
+  frame that turns accent on focus. The chrome stays flat - it draws no shadows - and the tool
+  boxes and heading labels are package tokens.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style
