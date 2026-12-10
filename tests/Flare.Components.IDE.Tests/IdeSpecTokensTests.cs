@@ -1,5 +1,6 @@
 using Flare.Abstractions;
 using Flare.Components.IDE;
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -19,6 +20,50 @@ public sealed class IdeSpecTokensTests
 
     [Fact]
     public void Md3_IdeChromeUsesTheMaterialRoleMap() => AssertMaterialIde(new MaterialDesign3Theme());
+
+    [Fact]
+    public void Md2_IdeChromeUsesTheM2RoleMap()
+    {
+        var theme = new MaterialDesign2Theme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var ide = new IdeTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), ide[IdeNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceVariant), ide[IdeNames.SurfaceVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), ide[IdeNames.OnSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), ide[IdeNames.OnSurfaceVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), ide[IdeNames.Primary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimary), ide[IdeNames.OnPrimary]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), ide[IdeNames.OutlineVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), ide[IdeNames.ShapeExtraSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Size), ide[IdeNames.TypescaleBodySmallSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodyMedium.Size), ide[IdeNames.TypescaleBodyMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelSmall.Size), ide[IdeNames.TypescaleLabelSmallSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelSmall.Weight), ide[IdeNames.TypescaleLabelSmallWeight]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelLarge.Weight), ide[IdeNames.TypescaleLabelLargeWeight]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S10), ide[IdeNames.RibbonIconSize]);
+        Assert.Equal($"calc({Var(Flare.Css.Tokens.Typography.BodySmall.Size)} * 0.02)", ide[IdeNames.ToolPanelTitleTracking]);
+
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#F5F5F5", palette.Light.SurfaceVariant);
+        Assert.Equal("#212121", palette.Light.OnSurface);
+        Assert.Equal("#616161", palette.Light.OnSurfaceVariant);
+        Assert.Equal("#6200EE", palette.Light.Primary);
+        Assert.Equal("#FFFFFF", palette.Light.OnPrimary);
+        Assert.Equal("#E0E0E0", palette.Light.OutlineVariant);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+        Assert.Equal("0.75rem", flat[Flare.Css.Tokens.Typography.BodySmall.Size]);
+
+        // The dark M2 scheme keeps the flat palette and swaps in the dark tones.
+        Assert.Equal("#121212", palette.Dark.Surface);
+        Assert.Equal("#2C2C2C", palette.Dark.SurfaceVariant);
+        Assert.Equal("#E0E0E0", palette.Dark.OnSurface);
+        Assert.Equal("#BDBDBD", palette.Dark.OnSurfaceVariant);
+        Assert.Equal("#BB86FC", palette.Dark.Primary);
+        Assert.Equal("#000000", palette.Dark.OnPrimary);
+        Assert.Equal("#3A3A3A", palette.Dark.OutlineVariant);
+    }
 
     private static void AssertMaterialIde(ITheme theme)
     {

@@ -167,6 +167,12 @@ Flare, который обслуживает и понятие из M3. Там, 
   которые на hover дают 8%, а выбранные - 16% primary с текстом primary; клавиатурный курсор и
   кольца фокуса - primary. Кнопки перемещения - small кнопки темы, высоты списков и отступы
   фокуса - пакетные токены.
+- **IDE-хром - расширение Flare.** В M2 IDE нет, поэтому лента, tool panels, докинг, breadcrumb
+  bar, formula bar, property grid, status bar и backstage берут роли M2: поверхности на surface
+  и surface-variant, текст на on-surface и on-surface-variant, выбор и активные элементы на
+  primary/on-primary, границы на outline-variant, угол extra-small 4px, типографика
+  body-small/body-medium/label-small. Тема не называет ни одной переменной `--flare-ide-*`:
+  геометрия хрома - per-instance слой с собственными живыми дефолтами.
 - **Split button - расширение Flare.** В M2 его нет, поэтому Flare соединяет две Material-кнопки
   швом 2dp: угол темы 4px на внешних краях и на шве, квадратный триггер по размеру caret и
   собственный inline padding кнопки.

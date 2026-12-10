@@ -170,6 +170,13 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   hover at 8% and turn primary-16% with primary text when selected, and the keyboard cursor and
   focus rings in primary. The moving buttons are the theme's small buttons, and the list heights
   and focus offsets are package tokens.
+- **The IDE chrome is a Flare extension.** M2 has no IDE, so the ribbon, tool panels, docking
+  workspace, breadcrumb bar, formula bar, property grid, status bar and backstage take the M2
+  roles: surfaces on surface and surface-variant, text on on-surface and on-surface-variant,
+  selection and active items on primary/on-primary, borders on outline-variant, the 4px
+  extra-small corner, and body-small/body-medium/label-small type. The theme names no
+  `--flare-ide-*` variable - the chrome's geometry is a per-instance layer with its own live
+  defaults.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.
