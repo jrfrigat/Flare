@@ -7,8 +7,12 @@ public static class Vars
     public const string InverseSurface = "--flare-media-inverse-surface";
     /// <summary>CSS custom property <c>--flare-media-shape-medium</c>.</summary>
     public const string ShapeMedium = "--flare-media-shape-medium";
+    /// <summary>CSS custom property <c>--flare-media-control-icon-size</c>.</summary>
+    public const string ControlIconSize = "--flare-media-control-icon-size";
     /// <summary>CSS custom property <c>--flare-media-spacing-4</c>.</summary>
     public const string Spacing4 = "--flare-media-spacing-4";
+    /// <summary>CSS custom property <c>--flare-media-volume-width</c>.</summary>
+    public const string VolumeWidth = "--flare-media-volume-width";
     /// <summary>CSS custom property <c>--flare-media-spacing-6</c>.</summary>
     public const string Spacing6 = "--flare-media-spacing-6";
     /// <summary>CSS custom property <c>--flare-media-inverse-on-surface</c>.</summary>

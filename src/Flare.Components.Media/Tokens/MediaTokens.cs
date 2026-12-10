@@ -11,8 +11,12 @@ public sealed record MediaTokens
     [CssVar(Names.InverseSurface)] public string InverseSurface { get; init; } = Var(Css.Tokens.Color.InverseSurface);
     /// <summary>Design override for <c>--flare-media-shape-medium</c>.</summary>
     [CssVar(Names.ShapeMedium)] public string ShapeMedium { get; init; } = Var(Css.Tokens.Shape.Medium);
+    /// <summary>Design override for <c>--flare-media-control-icon-size</c>.</summary>
+    [CssVar(Names.ControlIconSize)] public string ControlIconSize { get; init; } = Var(Css.Tokens.Spacing.S10);
     /// <summary>Design override for <c>--flare-media-spacing-4</c>.</summary>
     [CssVar(Names.Spacing4)] public string Spacing4 { get; init; } = Var(Css.Tokens.Spacing.S4);
+    /// <summary>Design override for <c>--flare-media-volume-width</c>.</summary>
+    [CssVar(Names.VolumeWidth)] public string VolumeWidth { get; init; } = $"calc({Var(Css.Tokens.Spacing.S8)} * 5)";
     /// <summary>Design override for <c>--flare-media-spacing-6</c>.</summary>
     [CssVar(Names.Spacing6)] public string Spacing6 { get; init; } = Var(Css.Tokens.Spacing.S6);
     /// <summary>Design override for <c>--flare-media-inverse-on-surface</c>.</summary>

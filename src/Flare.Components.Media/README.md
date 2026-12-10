@@ -6,6 +6,10 @@ Media components for the [Flare](https://github.com/jrfrigat/Flare) Blazor compo
 File upload lives in `Flare.Components` since 0.8.0 - it takes any file, so it was never a media
 component; you no longer need this package to reach it.
 
+Design values are tokens with base-theme defaults: an app overrides them with `MediaTokens` and
+`CssVarMap.FlattenTokens`, so any theme recolors the player and the signature canvas without
+touching the component.
+
 ```sh
 dotnet add package Flare.Components.Media
 ```
