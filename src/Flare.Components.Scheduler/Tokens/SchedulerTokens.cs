@@ -78,5 +78,11 @@ public sealed record SchedulerTokens
     [CssVar(Names.MonthCellMaxHeight)] public string MonthCellMaxHeight { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 2)";
     /// <summary>Height of one multi-day event bar in the month projection.</summary>
     [CssVar(Names.MonthBarHeight)] public string MonthBarHeight { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Inset of the focus and selection ring drawn inside scheduler controls.</summary>
+    [CssVar(Names.FocusRingOffset)] public string FocusRingOffset { get; init; } = $"calc(-1 * {Var(Css.Tokens.Border.WidthEmphasis)})";
+    /// <summary>Font weight of the time label on an event.</summary>
+    [CssVar(Names.EventTimeWeight)] public string EventTimeWeight { get; init; } = Var(Css.Tokens.Typography.LabelLarge.Weight);
+    /// <summary>Minimum width of one month panel in the year projection.</summary>
+    [CssVar(Names.YearPanelMinWidth)] public string YearPanelMinWidth { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 4)";
 }
 

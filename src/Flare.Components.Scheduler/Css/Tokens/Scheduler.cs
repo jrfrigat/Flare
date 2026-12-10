@@ -73,5 +73,11 @@ public static class Scheduler
     public const string MonthCellMaxHeight = "--flare-scheduler-month-cell-max-height";
     /// <summary>Height of one multi-day event bar in the month projection.</summary>
     public const string MonthBarHeight = "--flare-scheduler-month-bar-height";
+    /// <summary>Inset of the focus and selection ring drawn inside scheduler controls.</summary>
+    public const string FocusRingOffset = "--flare-scheduler-focus-ring-offset";
+    /// <summary>Font weight of the time label on an event.</summary>
+    public const string EventTimeWeight = "--flare-scheduler-event-time-weight";
+    /// <summary>Minimum width of one month panel in the year projection.</summary>
+    public const string YearPanelMinWidth = "--flare-scheduler-year-panel-min-width";
 }
 
