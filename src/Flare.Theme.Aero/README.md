@@ -104,6 +104,12 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   glass panel: the surface plane with the compact 4px corner, and the arrow controls keep the 4px
   backdrop blur behind their 1px frame so they read as glass over the slide. The selected dot
   takes the theme's accent.
+- **The kanban board is a Flare extension.** Aero has no kanban, so Flare's board takes the
+  theme's glass roles: columns on surface-container-low (#F4F7FB) with the compact 3px corner and
+  the 1px outline-variant frame, headers on surface-container (#E9EFF5), cards on surface
+  (#FFFFFF) at 3px, the count chip on outline-variant and tags on the theme's neutral container
+  pair (#EAEAEA/#1C1C1C). Cards lift to the shared level-2 hover shadow; Aero's own card gloss
+  stays with the card component.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
