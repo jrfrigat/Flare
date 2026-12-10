@@ -104,6 +104,15 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   hover with the IDE's neutral chrome hover rather than an accent wash. The application shell stays
   the host's: this theme does not style `FlareLayout` or declare shell tokens; an IDE shell package
   paints its regions with the `--flare-vs-chrome-*` variables above.
+- **Navigation is the IDE chrome.** Document tabs are the measured VS 2026 strip: a neutral `#262626`
+  bar with a 2px gap, the active tab a lighter `#282828` (the white editor surface in light)
+  flowing over the strip on rounded top corners, no underline, and - in the dark shell - a 1px
+  `#9184EE` outline under the strip. The side navigation is the tool-window list: a 2px accent bar
+  on 40px rows and no pill. `FlareAppBar` keeps the Fluent record with its background pinned to the
+  surface role, so the theme's own extended map cannot leave a Fluent private variable undeclared;
+  the drawer and breadcrumb follow Fluent and belong to the host's tool-window chrome, and the
+  bottom bar is a Flare extension. Pagination is a Flare extension on the theme's control grid
+  (24/24/28/36/44), the same as buttons and fields.
 - **Focus.** A single 1px `#9184EE` accent line on fields, buttons, checkboxes and radios; no outer
   glow.
 - **Scrollbars.** A 2px square `#9D9D9D` thumb on the panel surface, inside a 12px grab area. The

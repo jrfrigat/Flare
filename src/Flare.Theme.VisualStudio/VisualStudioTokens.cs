@@ -680,6 +680,17 @@ internal class VisualStudioTokens
         ItemHeight = "2.5rem",
     };
 
+    // Pagination squares are controls, so they take the VS control grid - the same 24/24/28/36/44
+    // ladder as buttons and fields - rather than whatever the Fluent record states.
+    internal static readonly PaginationTokens Pagination = FluentUI2Tokens.Design.Pagination with
+    {
+        SizeXs = "1.5rem",      // 24px
+        SizeSm = "1.5rem",      // 24px
+        SizeMd = "1.75rem",     // 28px
+        SizeLg = "2.25rem",     // 36px
+        SizeXl = "2.75rem",     // 44px
+    };
+
     // Tree - VS Solution Explorer: the measured 16px glyph inside a 24px expander target. Only the
     // glyph shrinks; the toggle keeps its size so the pointer target does not fall below 24px.
     internal static readonly TreeTokens Tree = new()
@@ -774,6 +785,7 @@ internal class VisualStudioTokens
         Input = Input,
         Progress = Progress,
         Nav = Nav,
+        Pagination = Pagination,
         Tree = Tree,
         Dialog = FluentUI2Tokens.Design.Dialog with { Radius = "var(--flare-shape-large)" },
         Popover = FluentUI2Tokens.Design.Popover with { Radius = "var(--flare-shape-large)", Shadow = "var(--flare-elevation-3)" },

@@ -106,6 +106,20 @@ public sealed class NavigationSpecTokensTests
     }
 
     [Fact]
+    public void VisualStudio_PaginationFollowsTheControlGrid()
+    {
+        var flat = new VisualStudioTheme().Design.FlattenDesign();
+
+        // Page squares are controls: the same 24/24/28/36/44 ramp as buttons and fields, not the
+        // Fluent record's sizes the theme otherwise inherits.
+        Assert.Equal("1.5rem", flat[Css.Tokens.Pagination.Size.Xs]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Pagination.Size.Sm]);
+        Assert.Equal("1.75rem", flat[Css.Tokens.Pagination.Size.Md]);
+        Assert.Equal("2.25rem", flat[Css.Tokens.Pagination.Size.Lg]);
+        Assert.Equal("2.75rem", flat[Css.Tokens.Pagination.Size.Xl]);
+    }
+
+    [Fact]
     public void Aero_NavigationUsesTheCompactChromeScale()
     {
         var flat = new AeroTheme().Design.FlattenDesign();
