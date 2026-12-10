@@ -28,16 +28,14 @@
     /* ---- The shared glass material: floating translucent surface ----
        background-color  -> the translucent tint
        background-image  -> the specular sheen across the top
-       box-shadow        -> lensing rim (top + bottom inner light) + float shadow
-       Cards are decorative, so they keep the lighter, more translucent glass. */
-    .flare-card {
+       border            -> the glass edge
+       Cards are decorative, so they keep the lighter, more translucent glass. The shadow is the
+       card's own elevation token (--flare-liquid-card-glass) so every variant carries the rim and
+       the float in rest, hover and press alike. A text card has no container and stays bare. */
+    .flare-card:not(.flare-card--text) {
         background-color: var(--flare-liquid-tint);
         background-image: linear-gradient(180deg, var(--flare-liquid-sheen) 0%, transparent 42%);
         border: 1px solid var(--flare-liquid-edge);
-        box-shadow:
-            inset 0 1px 1px var(--flare-liquid-rim),
-            inset 0 -1px 1px var(--flare-liquid-rim-low),
-            var(--flare-liquid-shadow);
     }
 
     /* ---- Text-bearing floating surfaces (menus, dropdowns, dialogs, drawers,

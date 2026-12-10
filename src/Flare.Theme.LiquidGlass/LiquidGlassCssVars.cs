@@ -28,4 +28,8 @@ public static class LiquidGlassCssVars
     public const string Sheen = "--flare-liquid-sheen";
     /// <summary>Drop shadow.</summary>
     public const string Shadow = "--flare-liquid-shadow";
+
+    /// <summary>The card's whole glass shadow - the lensing rim above and below plus the float. The
+    /// card tokens name it, so hover and press keep the material instead of replacing it.</summary>
+    public const string CardGlass = "--flare-liquid-card-glass";
 }

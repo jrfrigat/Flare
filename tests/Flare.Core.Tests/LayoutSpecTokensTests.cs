@@ -2,6 +2,7 @@ using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
+using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theme.VisualStudio;
@@ -68,6 +69,38 @@ public sealed class LayoutSpecTokensTests
         Assert.Equal(gloss, flat[Css.Tokens.CardField.OutlinedPressedElevation]);
         Assert.Equal(gloss, flat[Css.Tokens.CardField.TonalElevationHover]);
         Assert.Equal(gloss, flat[Css.Tokens.CardField.TonalPressedElevation]);
+    }
+
+    [Fact]
+    public void LiquidGlass_CardCarriesTheGlassMaterialThroughEveryState()
+    {
+        var flat = new LiquidGlassTheme().Design.FlattenDesign();
+        var glass = $"var({LiquidGlassCssVars.CardGlass})";
+
+        string[] states =
+        [
+            Css.Tokens.CardField.Elevation,
+            Css.Tokens.CardField.ElevationHover,
+            Css.Tokens.CardField.PressedElevation,
+            Css.Tokens.CardField.FilledElevation,
+            Css.Tokens.CardField.FilledElevationHover,
+            Css.Tokens.CardField.FilledPressedElevation,
+            Css.Tokens.CardField.OutlinedElevation,
+            Css.Tokens.CardField.OutlinedElevationHover,
+            Css.Tokens.CardField.OutlinedPressedElevation,
+            Css.Tokens.CardField.TonalElevation,
+            Css.Tokens.CardField.TonalElevationHover,
+            Css.Tokens.CardField.TonalPressedElevation,
+        ];
+        foreach (var state in states)
+            Assert.Equal(glass, flat[state]);
+
+        var edge = $"1px solid var({LiquidGlassCssVars.Edge})";
+        Assert.Equal(edge, flat[Css.Tokens.CardField.OutlinedBorder]);
+        Assert.Equal(edge, flat[Css.Tokens.CardField.OutlinedBorderHover]);
+        Assert.Equal(edge, flat[Css.Tokens.CardField.OutlinedBorderPressed]);
+        // The text variant has no container, so it keeps the flat level and never the glass.
+        Assert.Equal($"var({Css.Tokens.Elevation.Level0})", flat[Css.Tokens.CardField.TextElevation]);
     }
 
     [Fact]

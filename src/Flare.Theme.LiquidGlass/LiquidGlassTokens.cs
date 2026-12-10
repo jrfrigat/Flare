@@ -514,6 +514,11 @@ internal class LiquidGlassTokens
         [LiquidGlassCssVars.Sheen] = "rgba(255,255,255,0.55)",
         // Soft floating drop shadow.
         [LiquidGlassCssVars.Shadow] = "0 8px 30px rgba(0,0,0,0.12)",
+        // The card's whole glass shadow: the lensing rim top and bottom plus the float. One value for
+        // every card state; the typed Card elevation tokens name it so a hover or press cannot strip
+        // the rim. It reads the mode-specific rim and shadow variables, so light and dark both work.
+        [LiquidGlassCssVars.CardGlass] =
+            "inset 0 1px 1px var(--flare-liquid-rim), inset 0 -1px 1px var(--flare-liquid-rim-low), var(--flare-liquid-shadow)",
 
         // Card + input backgrounds are translucent glass tints that differ light/dark (see the
         // DarkExtended overrides), so they stay mode-specific here rather than on the mode-agnostic
@@ -521,9 +526,7 @@ internal class LiquidGlassTokens
         ["--flare-card-elevated-bg"] = "rgba(255,255,255,0.80)",
         ["--flare-card-filled-bg"] = "rgba(255,255,255,0.80)",
         ["--flare-card-outlined-bg"] = "rgba(255,255,255,0.70)",
-        ["--flare-card-outlined-border"] = "1px solid rgba(255,255,255,0.55)",
         ["--flare-card-tonal-bg"] = "rgba(255,255,255,0.70)",
-        ["--flare-card-elevation"] = "0 8px 30px rgba(0,0,0,0.10)",
         // Input = iOS translucent gray fill (the borderless/rounded geometry is on InputTokens).
         ["--flare-input-bg"] = "rgba(120,120,128,0.12)",
     };
@@ -646,9 +649,31 @@ internal class LiquidGlassTokens
         Switch = Switch,
         Slider = Slider,
         // Card geometry is typed; the translucent variant fills stay mode-specific in Extended.
-        Card = MaterialDesign3Tokens.Design.Card with { Radius = "var(--flare-shape-large)", PaddingTop = "16px", PaddingRight = "16px", PaddingBottom = "16px", PaddingLeft = "16px", OutlinedBorder = "1px solid var(--flare-color-outline-variant)",
-            // Only the elevated card lifts on hover, whatever the Material card steps the others to.
-            FilledElevationHover = "none", OutlinedElevationHover = "none" },
+        Card = MaterialDesign3Tokens.Design.Card with
+        {
+            Radius = "var(--flare-shape-large)",
+            PaddingTop = "16px",
+            PaddingRight = "16px",
+            PaddingBottom = "16px",
+            PaddingLeft = "16px",
+            OutlinedBorder = "1px solid var(--flare-liquid-edge)",
+            OutlinedBorderHover = "1px solid var(--flare-liquid-edge)",
+            OutlinedBorderPressed = "1px solid var(--flare-liquid-edge)",
+            // Every variant is the same glass material. The full rim + float sits in the state tokens
+            // too, so hover and press keep the lensing instead of replacing it with a Material step.
+            Elevation = "var(--flare-liquid-card-glass)",
+            ElevationHover = "var(--flare-liquid-card-glass)",
+            PressedElevation = "var(--flare-liquid-card-glass)",
+            FilledElevation = "var(--flare-liquid-card-glass)",
+            FilledElevationHover = "var(--flare-liquid-card-glass)",
+            FilledPressedElevation = "var(--flare-liquid-card-glass)",
+            OutlinedElevation = "var(--flare-liquid-card-glass)",
+            OutlinedElevationHover = "var(--flare-liquid-card-glass)",
+            OutlinedPressedElevation = "var(--flare-liquid-card-glass)",
+            TonalElevation = "var(--flare-liquid-card-glass)",
+            TonalElevationHover = "var(--flare-liquid-card-glass)",
+            TonalPressedElevation = "var(--flare-liquid-card-glass)",
+        },
         // The rich tooltip keeps its on-surface text and level 3 shadow; the Material record states the spec's.
         Tooltip = MaterialDesign3Tokens.Design.Tooltip with { RichColor = "var(--flare-color-on-surface)", RichShadow = "var(--flare-elevation-3)" },
         Input = Input,
@@ -831,9 +856,7 @@ internal class LiquidGlassTokens
             ["--flare-card-elevated-bg"] = "rgba(44,44,46,0.78)",
             ["--flare-card-filled-bg"] = "rgba(44,44,46,0.78)",
             ["--flare-card-outlined-bg"] = "rgba(44,44,46,0.70)",
-            ["--flare-card-outlined-border"] = "1px solid rgba(255,255,255,0.12)",
             ["--flare-card-tonal-bg"] = "rgba(58,58,60,0.78)",
-            ["--flare-card-elevation"] = "0 8px 30px rgba(0,0,0,0.45)",
             ["--flare-input-bg"] = "rgba(118,118,128,0.24)",
         };
     }

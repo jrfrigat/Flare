@@ -63,6 +63,15 @@ map, so the table below is the platform-control vocabulary the look belongs to.
   glass content tint with 48px rows. The selected row takes the accent tint and the accent label, and
   the trigger heights stay on
   the 28/36/44/52/60 grid.
+- **Cards are one glass material, and interaction does not change it.** A card is the lighter
+  translucent glass: the tint, the specular sheen, the 1px edge, and a shadow that is the lensing
+  rim top and bottom plus the float. The shadow is the card's own elevation token, so rest, hover
+  and press paint the same material - the state reads through the sheen and the accent wash. The
+  text card is the exception: no container, no edge, no shadow. Cards take the large glass radius
+  and 16px padding. `FlareLayout` and the splitter handles are Flare extensions: the shell bar sits
+  on the surface plane, the drawer on surface-container-low, a floating drawer dims the page with
+  the theme's 32% scrim, and the splitter draws an 8dp gutter with a 2x28dp grip. Dividers use the
+  theme's 1px outline-variant line with a 16px inset.
 - **The FAB is a fully round glass orb** - a circle at every square step and a capsule when extended,
   with the theme's sheen, rim highlight and press squash (the one step that tightens further, to
   0.94).

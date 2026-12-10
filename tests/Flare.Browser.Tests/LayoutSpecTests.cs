@@ -111,6 +111,53 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     }
 
     [Fact]
+    public async Task LiquidGlassCardKeepsItsGlassAndATextCardStaysBare()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'liquid-glass');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/card-activation");
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("liquid-glass")} #selectable-card");
+
+        var glass = await page.EvaluateAsync<string>(
+            """
+            () => {
+                const probe = document.createElement('div');
+                probe.style.boxShadow = 'var(--flare-liquid-card-glass)';
+                document.body.appendChild(probe);
+                const value = getComputedStyle(probe).boxShadow;
+                probe.remove();
+                return value;
+            }
+            """);
+        var settled = "expected => getComputedStyle(document.querySelector('#selectable-card')).boxShadow === expected";
+        await page.WaitForFunctionAsync(settled, glass);
+
+        var card = page.Locator("#selectable-card");
+        await card.HoverAsync();
+        await page.WaitForFunctionAsync(settled, glass);
+
+        var box = await card.BoundingBoxAsync();
+        await page.Mouse.MoveAsync(box!.X + box.Width / 2, box.Y + box.Height / 2);
+        await page.Mouse.DownAsync();
+        try
+        {
+            await page.WaitForFunctionAsync(settled, glass);
+        }
+        finally
+        {
+            await page.Mouse.UpAsync();
+        }
+
+        // The text variant is a Flare extension with no container; the glass material must not paint
+        // a tint, an edge or a shadow on it.
+        var text = page.Locator("#text-card");
+        await Expect(text).ToHaveCSSAsync("background-color", "rgba(0, 0, 0, 0)");
+        await Expect(text).ToHaveCSSAsync("box-shadow", "none");
+        await Expect(text).ToHaveCSSAsync("border-top-width", "0px");
+    }
+
+    [Fact]
     public async Task FluentDividerDrawsItsStroke2LineAtTheTwelvePixelInset()
     {
         await using var context = await fixture.Browser.NewContextAsync();
