@@ -1,3 +1,4 @@
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.MaterialDesign2;
@@ -101,6 +102,34 @@ public sealed class NavigationSpecTokensTests
 
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.AppBarField.Bg]);
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.LayoutField.AppBarBg]);
+    }
+
+    [Fact]
+    public void Aero_NavigationUsesTheCompactChromeScale()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        // Pagination squares are controls and follow the same compact ramp as buttons and fields.
+        Assert.Equal("1.375rem", flat[Css.Tokens.Pagination.Size.Xs]);
+        Assert.Equal("1.5rem", flat[Css.Tokens.Pagination.Size.Sm]);
+        Assert.Equal("1.75rem", flat[Css.Tokens.Pagination.Size.Md]);
+        Assert.Equal("2.25rem", flat[Css.Tokens.Pagination.Size.Lg]);
+        Assert.Equal("2.75rem", flat[Css.Tokens.Pagination.Size.Xl]);
+
+        // The command bar and the shell's bar region share one compact height.
+        Assert.Equal("2.5rem", flat[Css.Tokens.AppBarField.Height]);
+        Assert.Equal("2rem", flat[Css.Tokens.AppBarField.HeightDense]);
+        Assert.Equal("2.5rem", flat[Css.Tokens.LayoutField.AppBarHeight]);
+        Assert.Equal("2rem", flat[Css.Tokens.LayoutField.AppBarHeightDense]);
+
+        // A 16px tab glyph against the theme's 12px label, not the Material 24px icon.
+        Assert.Equal("1rem", flat[Css.Tokens.Tabs.IconSize]);
+
+        // The flat bottom bar marks the selected item with the accent, not the Material pill.
+        Assert.Equal("3.5rem", flat[Css.Tokens.BottomNavField.BarHeight]);
+        Assert.Equal("none", flat[Css.Tokens.BottomNavField.IndicatorBg]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.BottomNavField.ActiveColor]);
+        Assert.Equal("600", flat[Css.Tokens.BottomNavField.LabelFontWeightActive]);
     }
 
     [Fact]

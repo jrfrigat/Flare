@@ -425,11 +425,22 @@ internal class AeroTokens
     };
 
     internal static readonly ChipTokens Chip = new() { BorderColor = "var(--flare-color-outline)", LabelWeight = "inherit", LabelSpacing = "normal", Height = "2rem", IconSizeXs = "0.875rem", IconSizeSm = "1rem", IconSizeMd = "1.125rem", IconSizeLg = "1.25rem", IconSizeXl = "1.5rem", AvatarSizeXs = "1rem", AvatarSizeSm = "1.125rem", AvatarSizeMd = "1.5rem", AvatarSizeLg = "1.875rem", AvatarSizeXl = "2.25rem" };
+
+    // AppBar - the era's command bar: compact and glossy. The gloss is painted by the scoped CSS;
+    // the height is a Flare choice, because the language only says "compact".
+    internal static readonly AppBarTokens AppBar = MaterialDesign3Tokens.Design.AppBar with
+    {
+        Height = "2.5rem",      // 40px
+        HeightDense = "2rem",   // 32px
+    };
+
     internal static readonly TabsTokens Tabs = MaterialDesign3Tokens.Design.Tabs with
     {
         // Sized by their content, as these tabs always were; the Material record states its 48dp tab.
         TabHeight = "auto",
         TabPaddingInline = "var(--flare-spacing-10)",
+        // The compact 16px glyph of the era, against the 12px label this theme uses.
+        IconSize = "1rem",
     };
 
     internal static readonly SliderTokens Slider = MaterialDesign3Tokens.Design.Slider with
@@ -536,6 +547,16 @@ internal class AeroTokens
     };
 
     // Nav - left accent bar (Office side-nav), no pill.
+    // Pagination squares are controls, so they take the same compact ramp as buttons and fields.
+    internal static readonly PaginationTokens Pagination = MaterialDesign3Tokens.Design.Pagination with
+    {
+        SizeXs = "1.375rem",    // 22px
+        SizeSm = "1.5rem",      // 24px
+        SizeMd = "1.75rem",     // 28px
+        SizeLg = "2.25rem",     // 36px
+        SizeXl = "2.75rem",     // 44px
+    };
+
     internal static readonly NavTokens Nav = new()
     {
         ActiveWeight = "600",
@@ -586,7 +607,9 @@ internal class AeroTokens
         Checkbox = Checkbox,
         Radio = Radio,
         Chip = Chip,
+        AppBar = AppBar,
         Tabs = Tabs,
+        Pagination = Pagination,
         // Weights, label sizes and fades this theme set before the Material record moved onto its type scale.
         TableOfContents = MaterialDesign3Tokens.Design.TableOfContents with { ActiveWeight = "600" },
         Otp = MaterialDesign3Tokens.Design.Otp with { FontWeight = "600" },
@@ -602,8 +625,18 @@ internal class AeroTokens
             TodayBorder = "none", TodayWeight = "700",
         },
         TimePicker = MaterialDesign3Tokens.Design.TimePicker with { HeadlineTracking = "0.05em" },
-        // A hairline above the bar, which the Material record leaves out.
-        BottomNav = MaterialDesign3Tokens.Design.BottomNav with { LabelFontWeight = "500", BorderColor = "var(--flare-color-surface-variant)" },
+        // Flat and compact: the shared nav language marks the selected item with the accent (the
+        // Material pill is suppressed through Nav.ActiveIndicator = none), on a 56px bar with a hairline
+        // above it.
+        BottomNav = MaterialDesign3Tokens.Design.BottomNav with
+        {
+            BarHeight = "3.5rem",
+            LabelFontWeight = "500",
+            LabelFontWeightActive = "600",
+            BorderColor = "var(--flare-color-surface-variant)",
+            ActiveColor = "var(--flare-color-primary)",
+            IndicatorBg = "none",
+        },
         Slider = Slider,
         // Aero cards: flat glass panels with a 1px border, small radius, no drop shadow.
         Card = MaterialDesign3Tokens.Design.Card with
@@ -639,7 +672,11 @@ internal class AeroTokens
         Popover = MaterialDesign3Tokens.Design.Popover with { Radius = "var(--flare-shape-small)", Shadow = "var(--flare-elevation-3)" },
         Snackbar = MaterialDesign3Tokens.Design.Snackbar with { Radius = "var(--flare-shape-small)" },
         // The drawer toggle keeps the burger this theme drew before the Material record took the icon button's size.
-        Layout = MaterialDesign3Tokens.Design.Layout with { AppBarToggleSize = "36px", AppBarToggleGlyphWidth = "18px", AppBarToggleGlyphHeight = "14px", AppBarToggleBarThickness = "2px" },
+        Layout = MaterialDesign3Tokens.Design.Layout with
+        {
+            AppBarHeight = "2.5rem", AppBarHeightDense = "2rem",
+            AppBarToggleSize = "36px", AppBarToggleGlyphWidth = "18px", AppBarToggleGlyphHeight = "14px", AppBarToggleBarThickness = "2px",
+        },
         // The splitter keeps the geometry and pressed colour it had before the Material record took the drag handle spec.
         Splitter = MaterialDesign3Tokens.Design.Splitter with
         {

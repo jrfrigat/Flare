@@ -86,6 +86,15 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   on surface-container-low, a floating drawer dims the page with the theme's 32% scrim, and the
   splitter draws an 8dp gutter with a 2x28dp grip. Dividers use the theme's 1px outline-variant line
   with a 16px inset.
+- **Navigation is the command-bar chrome.** The app bar is the theme's glossy surface at a compact
+  40px (32px dense) height - a Flare choice, because the era only says "compact" - and the shell's
+  bar region takes the same height. Tabs are the era's tab control: top-rounded, bordered and glossy,
+  the selected tab merging into the content plane, with normal-case labels and 16px glyphs; hover is
+  a blue gradient rather than a wash. The side navigation marks the selected item with the theme's
+  3px accent bar on 40px rows. The bottom bar is a flat 56px panel (a Flare extension, like the
+  sidebar): the selected item takes the accent colour and no Material pill. Breadcrumb and
+  pagination are Flare extensions; page buttons take the compact control ramp
+  (22/24/28/36/44), and the breadcrumb keeps the default 0.8 hover and 0.5 separator fades.
 - All of it is built from theme tokens resolved through `color-mix`, so the gloss follows the palette
   and works in dark mode rather than being a fixed set of blues.
 
