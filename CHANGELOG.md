@@ -11,6 +11,7 @@ All notable changes to Flare are documented here. This project adheres to
 - The same fields take `Resizable`: a focusable corner grip lets the user change the dropdown size, and the list stays the scroller.
 - `FlareDataGrid.FilterMenuMaxHeight` caps a column filter's value checklist; its default moves to the DataGrid token `--flare-datagrid-filter-menu-list-max-height`.
 - `FlareDataGrid.ColumnPickerMaxHeight` and `DataGridFilterBuilder.MaxHeight` cap the column picker and the filter builder tree; both defaults live in DataGrid tokens.
+- `FlareTextArea.MaxHeight` caps the control's height as a CSS length and wins over the line-based `MaxLines` cap.
 - `FlareMenuButton` opens a `FlareMenu` from a button: the popup ARIA sits on the button itself, the chevron follows the button's size step and turns while the menu is open, and `ButtonClass`/`CaretClass` let a larger control style the two parts. `FlareSplitButton` builds its trigger from it.
 
 ### Changed

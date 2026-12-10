@@ -88,6 +88,10 @@
     };
     /// <summary>With <see cref="AutoGrow"/>, caps growth at this many lines (then scrolls). 0 = unlimited.</summary>
     [Parameter] public int MaxLines { get; set; }
+
+    /// <summary>Maximum height of the control as a CSS length. Wins over <see cref="MaxLines"/> when
+    /// both are set; null keeps the line-based cap.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
     /// <summary>Maximum number of characters allowed. 0 = no limit. Server-side validation is always required.</summary>
     [Parameter] public int MaxLength { get; set; } = 0;
     /// <summary>Shows a character counter in the supporting-text row. Auto-enabled when <see cref="MaxLength"/> is set.</summary>
@@ -162,13 +166,24 @@
         {
             var parts = new List<string>();
             if (MaxLines > 0) parts.Add($"{Css.Tokens.LocalVars.TextAreaMaxLines}:{MaxLines}");
-            if (_maxLinesHeight is { } maxHeight) parts.Add($"max-height:{maxHeight}");
+            if (_maxHeightValue is { } maxHeight) parts.Add($"max-height:{maxHeight}");
+            else if (_maxLinesHeight is { } linesHeight) parts.Add($"max-height:{linesHeight}");
             // The inline value would outrank the autogrow rule's resize:none, so it is written only
             // when the content controls the height itself. A later toggle recomputes it.
             var resize = AutoGrow ? null : ResizeCss();
             if (resize is not null) parts.Add(resize);
             if (_typoStyle is not null) parts.Add(_typoStyle);
             return parts.Count > 0 ? string.Join(';', parts) : null;
+        }
+    }
+
+    private string? _maxHeightValue
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(MaxHeight)) return null;
+            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+            return string.IsNullOrWhiteSpace(safe) ? null : safe.Trim();
         }
     }
 

@@ -8047,6 +8047,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"DebounceInterval", @"int", @"0", @"Debounce in milliseconds for Immediate updates. 0 = no debounce.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"For", @"Expression<Func<string?>>?", null, @"Expression used to bind and validate the field.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"Immediate", @"bool", @"false", @"When true, the value updates on every keystroke (oninput) rather than only on change/blur.", null, false, false, false, @"FlareTextArea"),
+                new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Maximum height of the control as a CSS length. Wins over MaxLines when both are set; null keeps the line-based cap.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"MaxLength", @"int", @"0", @"Maximum number of characters allowed. 0 = no limit. Server-side validation is always required.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"MaxLines", @"int", @"0", @"With AutoGrow, caps growth at this many lines (then scrolls). 0 = unlimited.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"Mono", @"bool", @"false", @"Renders the entered text in the monospace font - for prompts, snippets and templates. An explicit Typo still sets the font.", null, false, false, false, @"FlareTextArea"),

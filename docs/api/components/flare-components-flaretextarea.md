@@ -13,6 +13,7 @@
 | `DebounceInterval` | `int` | `0` | Parameter |  | Debounce in milliseconds for Immediate updates. 0 = no debounce. |
 | `For` | `Expression<Func<string?>>?` | `` | Parameter |  | Expression used to bind and validate the field. |
 | `Immediate` | `bool` | `false` | Parameter |  | When true, the value updates on every keystroke (oninput) rather than only on change/blur. |
+| `MaxHeight` | `string?` | `` | Parameter |  | Maximum height of the control as a CSS length. Wins over MaxLines when both are set; null keeps the line-based cap. |
 | `MaxLength` | `int` | `0` | Parameter |  | Maximum number of characters allowed. 0 = no limit. Server-side validation is always required. |
 | `MaxLines` | `int` | `0` | Parameter |  | With AutoGrow, caps growth at this many lines (then scrolls). 0 = unlimited. |
 | `Mono` | `bool` | `false` | Parameter |  | Renders the entered text in the monospace font - for prompts, snippets and templates. An explicit Typo still sets the font. |

@@ -100,6 +100,50 @@ public class FlareTextAreaTests : FlareTestContext
     }
 
     [Fact]
+    public void MaxHeight_IsWrittenInline()
+    {
+        var cut = Render<FlareTextArea>(p => p
+            .Add(x => x.MaxHeight, "12rem"));
+
+        Assert.Contains("max-height:12rem", cut.Find("textarea").GetAttribute("style") ?? string.Empty);
+    }
+
+    [Fact]
+    public void MaxHeight_WinsOverMaxLines()
+    {
+        var cut = Render<FlareTextArea>(p => p
+            .Add(x => x.AutoGrow, true)
+            .Add(x => x.MaxLines, 3)
+            .Add(x => x.MaxHeight, "18rem"));
+
+        var style = cut.Find("textarea").GetAttribute("style") ?? string.Empty;
+        Assert.Contains("max-height:18rem", style);
+        Assert.DoesNotContain("max-height:calc(3 * 1lh", style);
+        Assert.Contains($"{Css.Tokens.LocalVars.TextAreaMaxLines}:3", style);
+    }
+
+    [Fact]
+    public void MaxLines_StillWritesLineCapWhenMaxHeightIsUnset()
+    {
+        var cut = Render<FlareTextArea>(p => p
+            .Add(x => x.AutoGrow, true)
+            .Add(x => x.MaxLines, 3));
+
+        Assert.Contains("max-height:calc(3 * 1lh", cut.Find("textarea").GetAttribute("style") ?? string.Empty);
+    }
+
+    [Fact]
+    public void WhitespaceMaxHeight_FallsBackToTheLineCap()
+    {
+        var cut = Render<FlareTextArea>(p => p
+            .Add(x => x.AutoGrow, true)
+            .Add(x => x.MaxLines, 3)
+            .Add(x => x.MaxHeight, "   "));
+
+        Assert.Contains("max-height:calc(3 * 1lh", cut.Find("textarea").GetAttribute("style") ?? string.Empty);
+    }
+
+    [Fact]
     public void AutoGrowMaxLines_WritesTheLineHeightCap()
     {
         var cut = Render<FlareTextArea>(p => p

@@ -3,6 +3,9 @@
     <FlareTextArea @bind-Value="_notes" Label="Auto-grow, max 6 lines, outlined"
                    AutoGrow="true" MaxLines="6" Variant="InputVariant.Outlined"
                    Placeholder="Type several lines — grows up to 6, then scrolls…" />
+    <FlareTextArea @bind-Value="_capped" Label="Auto-grow, MaxHeight 10rem"
+                   AutoGrow="true" MaxHeight="10rem"
+                   Placeholder="Grows up to 10rem, then scrolls..." />
     <FlareTextArea Label="Disabled" Disabled Rows="2" Value="Read-only multiline content" />
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">
@@ -12,4 +15,5 @@
 @code {
     private string? _bio;
     private string? _notes;
+    private string? _capped;
 }
