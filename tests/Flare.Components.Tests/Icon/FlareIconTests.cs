@@ -68,4 +68,27 @@ public class FlareIconTests : FlareTestContext
 
         Assert.Contains("font-size:3rem", cut.Find("svg").GetAttribute("style"));
     }
+
+    // ---- Theme independence: the SVG providers inherit color and size, and name no theme value ----
+
+    [Fact]
+    public void SvgProviders_InheritCurrentColor_AndCarryNoThemeValues()
+    {
+        FlareIcon[] icons =
+        [
+            new FlareSvgIcon { Data = "M3 18h18v-2H3v2z" },
+            new FlareMorphIcon { Data = "M3 18h18v-2H3v2z" },
+        ];
+
+        foreach (var icon in icons)
+        {
+            var cut = Render<FlareIconView>(p => p.Add(x => x.Value, icon));
+            var svg = cut.Find("svg");
+
+            Assert.Equal("currentColor", svg.GetAttribute("fill"));
+            Assert.Equal("1em", svg.GetAttribute("width"));
+            Assert.Equal("1em", svg.GetAttribute("height"));
+            Assert.DoesNotContain("#", cut.Markup);
+        }
+    }
 }
