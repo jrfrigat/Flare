@@ -100,6 +100,10 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   (primary/on-primary), and the tree keeps the compact 24/20px controls. The list restates the M3
   row geometry in the theme's chrome with that accent selection; the timeline, stepper and chart
   are Flare extensions on the theme's palette.
+- **The carousel is a Flare extension.** Aero has no carousel, so Flare's takes the theme's flat
+  glass panel: the surface plane with the compact 4px corner, and the arrow controls keep the 4px
+  backdrop blur behind their 1px frame so they read as glass over the slide. The selected dot
+  takes the theme's accent.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert

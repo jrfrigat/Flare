@@ -1,3 +1,4 @@
+using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
@@ -82,5 +83,19 @@ public sealed class CarouselSpecTokensTests
         Assert.Equal("var(--flare-color-on-surface)", flat[Css.Tokens.CarouselField.DotBackgroundPressed]);
         Assert.Equal("color-mix(in srgb, var(--flare-color-on-surface) 65%, transparent)",
             flat[Css.Tokens.CarouselField.DotActiveBackgroundPressed]);
+    }
+
+    [Fact]
+    public void Aero_CarouselIsTheFlatGlassPanel()
+    {
+        var flat = new AeroTheme().Design.FlattenDesign();
+
+        // Aero has no carousel: Flare's extension takes the flat glass panel - the surface plane
+        // with the compact 4px corner - and keeps the glass blur behind the arrow frame.
+        Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.CarouselField.Radius]);
+        Assert.Equal("4px", flat[Css.Tokens.Shape.Large]);
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.CarouselField.Background]);
+        Assert.Equal("4px", flat[Css.Tokens.CarouselField.ArrowBlur]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.CarouselField.DotActiveBackground]);
     }
 }

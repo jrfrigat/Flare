@@ -663,6 +663,14 @@ internal class AeroTokens
             TonalElevationHover = "var(--flare-aero-card-gloss)",
             TonalPressedElevation = "var(--flare-aero-card-gloss)",
         },
+        // The carousel is a Flare extension: a flat glass panel on the surface plane with the
+        // compact 4px corner, and arrows that keep the glass blur behind their 1px frame.
+        Carousel = MaterialDesign3Tokens.Design.Carousel with
+        {
+            Radius = "var(--flare-shape-large)",
+            Background = "var(--flare-color-surface)",
+            ArrowBlur = "4px",
+        },
         // The rich tooltip keeps its on-surface text and level 3 shadow; the Material record states the spec's.
         Tooltip = MaterialDesign3Tokens.Design.Tooltip with { RichColor = "var(--flare-color-on-surface)", RichShadow = "var(--flare-elevation-3)" },
         Input = Input,
