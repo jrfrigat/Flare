@@ -155,6 +155,12 @@ Fluent rather than as Material.
   on colorNeutralBackground1 (#292929 in dark, not the #1A1A1A surface), while the signature pad
   and the select follow the surface ladder; an app that wants the panel tone maps `MediaTokens`.
   The control icons and the volume slider are package tokens that fall back to the spacing scale.
+- **The barcode is a Flare extension.** Fluent v9 has no linear barcode, so Flare draws it
+  scan-safe: the bars and their caption in black on a white ground whatever the theme, because a
+  recolored symbol may stop scanning. The invalid fallback is the neutral Fluent surface -
+  surface-container (#EBEBEB) at the 4px corner with on-surface-variant (#616161) body-small text -
+  and the caption is label-medium with the wider barcode tracking. The bar/ground pair is a
+  package token an app can override, but the default is deliberately literal.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

@@ -3,6 +3,8 @@ using Flare.Components.Barcode;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theme.MaterialDesign2;
+using Flare.Theme.FluentUI2;
+using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theming;
 using BarcodeNames = Flare.Css.Tokens.Barcode.Vars;
 using BarcodeSurface = Flare.Css.Tokens.Barcode.Surface;
@@ -48,6 +50,33 @@ public sealed class BarcodeSpecTokensTests
         // The dark M2 scheme keeps the flat palette.
         Assert.Equal("#242424", palette.Dark.SurfaceContainer);
         Assert.Equal("#BDBDBD", palette.Dark.OnSurfaceVariant);
+    }
+
+    [Fact]
+    public void Fluent2_BarcodeUsesTheNeutralRoleMap()
+    {
+        var theme = new FluentUI2Theme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var barcode = new BarcodeTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), barcode[BarcodeNames.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), barcode[BarcodeNames.OnSurfaceVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), barcode[BarcodeNames.ShapeSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S2), barcode[BarcodeNames.Spacing2]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S4), barcode[BarcodeNames.Spacing4]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelMedium.Size), barcode[BarcodeNames.TypescaleLabelMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Size), barcode[BarcodeNames.TypescaleBodySmallSize]);
+
+        Assert.Equal("#000", barcode[BarcodeSurface.Bar]);
+        Assert.Equal("#fff", barcode[BarcodeSurface.Ground]);
+
+        Assert.Equal("#EBEBEB", palette.Light.SurfaceContainer);
+        Assert.Equal("#616161", palette.Light.OnSurfaceVariant);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+
+        Assert.Equal("#2A2A2A", palette.Dark.SurfaceContainer);
+        Assert.Equal("#ADADAD", palette.Dark.OnSurfaceVariant);
     }
 
     private static void AssertMaterialBarcode(ITheme theme)
