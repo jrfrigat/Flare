@@ -152,6 +152,12 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   rate labels. The signature pad is a surface canvas in an outline frame at the 4px corner with an
   on-surface stroke. Player and pad are flat IDE surfaces; they draw no shadows. The control icons
   and the volume slider are package tokens that fall back to the spacing scale.
+- **The barcode is a Flare extension.** Visual Studio has no linear barcode, so Flare draws it
+  scan-safe: the bars and their caption in black on a white ground whatever the theme, because a
+  recolored symbol may stop scanning. The invalid fallback is the IDE's neutral surface -
+  surface-container (#EEEEF2) at the 4px corner with on-surface-variant (#6B6B6B) body-small
+  text - and the caption is label-medium with the wider barcode tracking. The bar/ground pair is a
+  package token an app can override, but the default is deliberately literal.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style

@@ -7,6 +7,7 @@ using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.Aero;
 using Flare.Theme.LiquidGlass;
+using Flare.Theme.VisualStudio;
 using Flare.Theming;
 using BarcodeNames = Flare.Css.Tokens.Barcode.Vars;
 using BarcodeSurface = Flare.Css.Tokens.Barcode.Surface;
@@ -133,6 +134,33 @@ public sealed class BarcodeSpecTokensTests
 
         Assert.Equal("#1C1C1E", palette.Dark.SurfaceContainer);
         Assert.Equal("#AEAEB2", palette.Dark.OnSurfaceVariant);
+    }
+
+    [Fact]
+    public void VisualStudio_BarcodeUsesTheIDERoleMap()
+    {
+        var theme = new VisualStudioTheme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var barcode = new BarcodeTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), barcode[BarcodeNames.SurfaceContainer]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), barcode[BarcodeNames.OnSurfaceVariant]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), barcode[BarcodeNames.ShapeSmall]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S2), barcode[BarcodeNames.Spacing2]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S4), barcode[BarcodeNames.Spacing4]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.LabelMedium.Size), barcode[BarcodeNames.TypescaleLabelMediumSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Typography.BodySmall.Size), barcode[BarcodeNames.TypescaleBodySmallSize]);
+
+        Assert.Equal("#000", barcode[BarcodeSurface.Bar]);
+        Assert.Equal("#fff", barcode[BarcodeSurface.Ground]);
+
+        Assert.Equal("#EEEEF2", palette.Light.SurfaceContainer);
+        Assert.Equal("#6B6B6B", palette.Light.OnSurfaceVariant);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+
+        Assert.Equal("#2C2C2C", palette.Dark.SurfaceContainer);
+        Assert.Equal("#CCCCCC", palette.Dark.OnSurfaceVariant);
     }
 
     private static void AssertMaterialBarcode(ITheme theme)
