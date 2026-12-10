@@ -1,0 +1,14 @@
+@page "/select-spec"
+
+@* Selection-family spec probe: a Select whose popup is read by SelectSpecTests. The open panel must
+   follow the theme's menu surface, and the selected row the theme's selected list row. *@
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <FlareSelect id="spec-select" TValue="string" Label="Fruit" Value="@("a")"
+                 Items="_items" ItemLabel="Label" />
+</FlareThemeProvider>
+
+@code {
+    private static readonly string[] _items = ["a", "b", "c"];
+
+    private static string Label(string item) => item.ToUpperInvariant();
+}

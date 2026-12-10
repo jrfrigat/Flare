@@ -1,8 +1,8 @@
 @page "/size-grid"
 @using Flare.Abstractions.Tokens
 
-@* One row per size: the same Flare Size step must give a button and a field the same height in the
-   theme under test. The rows are read by SizeGridTests through data-size. *@
+@* One row per size: the same Flare Size step must give a button and each selection control the same
+   height in the theme under test. The rows are read by SizeGridTests through data-size. *@
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <FlareThemeScope Theme="fluent2" Palette="fluent-blue" Mode="ThemeMode.Light">
         <div id="size-grid-fluent2">@SizeRows</div>
@@ -31,23 +31,33 @@
     private static readonly RenderFragment SizeRows = @<text>
         <div class="size-row" data-size="xs" style="display:flex;gap:8px;align-items:center;margin:4px 0">
             <FlareButton Size="FlareSize.Xs">Button</FlareButton>
-            <FlareSelect TValue="string" Size="FlareSize.Xs" Placeholder="Field" />
+            <FlareSelect TValue="string" Size="FlareSize.Xs" Placeholder="Select" />
+            <FlareMultiSelect TValue="string" Size="FlareSize.Xs" Placeholder="Multi" />
+            <FlareCombobox TValue="string" Size="FlareSize.Xs" Placeholder="Combo" />
         </div>
         <div class="size-row" data-size="sm" style="display:flex;gap:8px;align-items:center;margin:4px 0">
             <FlareButton Size="FlareSize.Sm">Button</FlareButton>
-            <FlareSelect TValue="string" Size="FlareSize.Sm" Placeholder="Field" />
+            <FlareSelect TValue="string" Size="FlareSize.Sm" Placeholder="Select" />
+            <FlareMultiSelect TValue="string" Size="FlareSize.Sm" Placeholder="Multi" />
+            <FlareCombobox TValue="string" Size="FlareSize.Sm" Placeholder="Combo" />
         </div>
         <div class="size-row" data-size="md" style="display:flex;gap:8px;align-items:center;margin:4px 0">
             <FlareButton Size="FlareSize.Md">Button</FlareButton>
-            <FlareSelect TValue="string" Size="FlareSize.Md" Placeholder="Field" />
+            <FlareSelect TValue="string" Size="FlareSize.Md" Placeholder="Select" />
+            <FlareMultiSelect TValue="string" Size="FlareSize.Md" Placeholder="Multi" />
+            <FlareCombobox TValue="string" Size="FlareSize.Md" Placeholder="Combo" />
         </div>
         <div class="size-row" data-size="lg" style="display:flex;gap:8px;align-items:center;margin:4px 0">
             <FlareButton Size="FlareSize.Lg">Button</FlareButton>
-            <FlareSelect TValue="string" Size="FlareSize.Lg" Placeholder="Field" />
+            <FlareSelect TValue="string" Size="FlareSize.Lg" Placeholder="Select" />
+            <FlareMultiSelect TValue="string" Size="FlareSize.Lg" Placeholder="Multi" />
+            <FlareCombobox TValue="string" Size="FlareSize.Lg" Placeholder="Combo" />
         </div>
         <div class="size-row" data-size="xl" style="display:flex;gap:8px;align-items:center;margin:4px 0">
             <FlareButton Size="FlareSize.Xl">Button</FlareButton>
-            <FlareSelect TValue="string" Size="FlareSize.Xl" Placeholder="Field" />
+            <FlareSelect TValue="string" Size="FlareSize.Xl" Placeholder="Select" />
+            <FlareMultiSelect TValue="string" Size="FlareSize.Xl" Placeholder="Multi" />
+            <FlareCombobox TValue="string" Size="FlareSize.Xl" Placeholder="Combo" />
         </div>
     </text>;
 }

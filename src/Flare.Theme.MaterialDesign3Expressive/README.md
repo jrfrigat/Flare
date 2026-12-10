@@ -99,6 +99,11 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   narrow and wide content boxes through `FlareIconButton.Width`.
 - **The button group trades width on press** - the pressed segment grows and its neighbours give up
   exactly as much, so the group's own width never changes.
+- **Selection popups are the menu surface.** The Select, MultiSelect and Combobox triggers are the
+  theme's text fields, and their open list is the Expressive menu - a 16dp panel with 44px,
+  4px-cornered rows and the menu's label role - so a dropdown reads like the menu it belongs to.
+  The selected row paints the theme's selected list pair (secondary-container/on-secondary-container),
+  and the trigger heights stay on the same Xs..Xl grid as the buttons and fields.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed

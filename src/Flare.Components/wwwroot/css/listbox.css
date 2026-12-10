@@ -8,19 +8,21 @@
    JS to escape a Card's overflow:hidden, so it keeps its own class).
    Token driven so every theme + light/dark read correctly.
    ========================================================================== */
+/* The popup is the theme's menu surface: it reuses the menu panel and item tokens so a dropdown
+   follows the same language as the menu beside it instead of inventing a second one. */
 .flare-listbox {
     z-index: var(--flare-z-dropdown);
-    background-color: var(--flare-color-surface-container-high);
+    background-color: var(--flare-menu-panel-bg);
     color: var(--flare-color-on-surface);
-    border: var(--flare-border-divider);
-    border-radius: var(--flare-shape-medium);
-    box-shadow: var(--flare-elevation-2);
+    border: none;
+    border-radius: var(--flare-menu-panel-radius);
+    box-shadow: var(--flare-menu-panel-shadow);
     /* The anchoring engine publishes the room the popup actually has; the list shrinks to it rather than
        the popup growing a second scrollbar around it. */
     max-height: min(var(--flare-input-dropdown-max-height), var(--flare-anchored-room, var(--flare-input-dropdown-max-height)));
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: var(--flare-spacing-2);
+    padding: var(--flare-menu-panel-padding-block) var(--flare-menu-panel-padding-inline);
     animation: flare-listbox-in var(--flare-motion-duration-enter-small) var(--flare-motion-easing-standard);
 }
 /* In a popup the engine had to cap, the room counts the list's padding and border too. */
@@ -46,14 +48,32 @@
     z-index: 0;
     display: flex;
     align-items: center;
-    gap: var(--flare-spacing-4);
-    padding: var(--flare-spacing-4) var(--flare-spacing-6);
-    border-radius: var(--flare-shape-small);
+    box-sizing: border-box;
+    min-height: var(--flare-menu-item-height);
+    gap: var(--flare-menu-item-gap);
+    padding-block: var(--flare-menu-item-padding-block);
+    padding-inline: var(--flare-menu-item-padding-inline);
+    border-radius: var(--flare-menu-item-radius);
     color: var(--flare-color-on-surface);
-    font-size: var(--flare-typescale-body-medium-size);
+    font-family: var(--flare-menu-item-label-font);
+    font-weight: var(--flare-menu-item-label-weight);
+    font-size: var(--flare-menu-item-label-size);
+    line-height: var(--flare-menu-item-label-height);
+    letter-spacing: var(--flare-menu-item-label-spacing);
     cursor: pointer;
     user-select: none;
     transition: background-color var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
+}
+
+/* The ends of the list mirror the panel's own shape, like the menu's first and last items. */
+.flare-listbox__option:first-child {
+    border-start-start-radius: var(--flare-menu-item-radius-end);
+    border-start-end-radius: var(--flare-menu-item-radius-end);
+}
+
+.flare-listbox__option:last-child {
+    border-end-start-radius: var(--flare-menu-item-radius-end);
+    border-end-end-radius: var(--flare-menu-item-radius-end);
 }
 
 /* State layer - the theme names the paint; core only says where it goes, under the content at
@@ -84,10 +104,15 @@
     background: var(--flare-state-focus-layer);
     opacity: 1;
 }
-.flare-listbox__option--selected { color: var(--flare-color-primary); font-weight: 600; }
+/* The selected row is the theme's selected list row: one pair of tokens paints both this popup and
+   FlareList, so a language cannot give them two different answers. */
+.flare-listbox__option--selected {
+    background-color: var(--flare-list-item-selected-bg);
+    color: var(--flare-list-item-selected-color);
+}
 
 /* Trailing check on the selected single-select option. */
-.flare-listbox__check { margin-left: auto; color: var(--flare-color-primary); font-size: 1.15em; }
+.flare-listbox__check { margin-left: auto; color: var(--flare-list-item-selected-color); font-size: 1.15em; }
 
 /* "No results" row shown when a query matches no options. Shared by the Combobox and TagField popups
    (Select renders its own .flare-select__empty inside the trigger flow). */
@@ -104,8 +129,8 @@
 .flare-listbox__checkbox {
     flex: 0 0 auto;
     box-sizing: border-box;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: var(--flare-menu-item-check-size);
+    height: var(--flare-menu-item-check-size);
     border: var(--flare-border-width-emphasis) var(--flare-border-style) var(--flare-color-outline);
     border-radius: var(--flare-shape-extra-small);
     position: relative;
@@ -119,14 +144,14 @@
     border-color: var(--flare-color-primary);
 }
 
-/* Checkmark (checked). */
+/* Checkmark (checked). Percentages keep the mark centred at whatever size the theme's token names. */
 .flare-listbox__checkbox[data-checked]::after {
     content: "";
     position: absolute;
-    left: 0.3125rem;
-    top: 0.0625rem;
-    width: 0.3125rem;
-    height: 0.625rem;
+    left: 28%;
+    top: 6%;
+    width: 28%;
+    height: 56%;
     border: solid var(--flare-color-on-primary);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
@@ -136,10 +161,10 @@
 .flare-listbox__checkbox[data-indeterminate]::after {
     content: "";
     position: absolute;
-    left: 0.1875rem;
-    top: 0.4375rem;
-    width: 0.625rem;
-    height: 0.125rem;
+    left: 17%;
+    top: 39%;
+    width: 56%;
+    height: 11%;
     border-radius: 1px;
     background-color: var(--flare-color-on-primary);
 }

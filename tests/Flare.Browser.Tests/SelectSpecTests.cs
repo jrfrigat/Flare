@@ -1,0 +1,84 @@
+using Flare.Css;
+using Microsoft.Playwright;
+
+namespace Flare.Browser.Tests;
+
+/// <summary>Expressive selection: the trigger keeps the field step, and the open popup is the theme's
+/// menu surface - a 16px panel with 44px, 4px-cornered rows - while the selected row takes the theme's
+/// selected list paint.</summary>
+public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
+{
+    [Fact]
+    public async Task ExpressiveSelectUsesTheMenuSurfaceAndTheSharedGrid()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'md3-expressive');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/select-spec");
+        var trigger = $"#spec-select .{Css.Classes.Select.Control}";
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("md3-expressive")} {trigger}");
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+
+        await page.Locator(trigger).ClickAsync();
+        await page.WaitForSelectorAsync(
+            $".{Css.Classes.Listbox.Root}", new() { State = WaitForSelectorState.Visible });
+        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+
+        var panel = $".{Css.Classes.Listbox.Root}";
+        var option = $".{Css.Classes.Listbox.Option}";
+        var selected = $".{Css.Classes.Listbox.OptionSelected}";
+        var values = await page.EvaluateAsync<string[]>(
+            """
+            ([panelSel, optionSel, selectedSel, triggerSel, radiusName, bgName, shadowName,
+              heightName, itemRadiusName, selectedBgName, selectedColorName]) => {
+              const panelEl = document.querySelector(panelSel);
+              const ps = getComputedStyle(panelEl);
+              // The ends mirror the panel with the larger end radius, so read a middle row for the
+              // item's own radius.
+              const options = document.querySelectorAll(optionSel);
+              const optionEl = options[1] ?? options[0];
+              const os = getComputedStyle(optionEl);
+              const selectedEl = document.querySelector(selectedSel);
+              const ss = getComputedStyle(selectedEl);
+              const probe = (name, property) => {
+                const p = document.createElement('span');
+                p.style[property] = getComputedStyle(panelEl).getPropertyValue(name).trim();
+                document.body.appendChild(p);
+                const v = getComputedStyle(p)[property];
+                p.remove();
+                return v;
+              };
+              return [
+                ps.borderRadius, probe(radiusName, 'borderRadius'),
+                ps.backgroundColor, probe(bgName, 'color'),
+                ps.boxShadow, probe(shadowName, 'boxShadow'),
+                os.minHeight, probe(heightName, 'minHeight'),
+                os.borderRadius, probe(itemRadiusName, 'borderRadius'),
+                ss.backgroundColor, probe(selectedBgName, 'color'),
+                ss.color, probe(selectedColorName, 'color'),
+                document.querySelector(triggerSel).getBoundingClientRect().height
+              ];
+            }
+            """,
+            new[]
+            {
+                panel, option, selected, trigger,
+                Css.Tokens.MenuPanel.Radius, Css.Tokens.MenuPanel.Bg, Css.Tokens.MenuPanel.Shadow,
+                Css.Tokens.MenuPanel.ItemHeight, Css.Tokens.MenuPanel.ItemRadius,
+                Css.Tokens.ListField.ItemSelectedBg, Css.Tokens.ListField.ItemSelectedColor,
+            });
+
+        Assert.Equal(values[1], values[0]);   // panel radius = the theme's menu panel radius
+        Assert.Equal(values[3], values[2]);   // panel fill = the theme's menu panel fill
+        Assert.Equal(values[5], values[4]);   // panel shadow = the theme's menu panel shadow
+        Assert.Equal(values[7], values[6]);   // row height = the theme's menu item height
+        Assert.Equal(values[9], values[8]);   // row radius = the theme's menu item radius
+        Assert.Equal(values[11], values[10]); // selected fill = the theme's selected list row
+        Assert.Equal(values[13], values[12]); // selected text = the theme's selected list row
+
+        Assert.Equal("16px", values[0]);      // Expressive menu panel: shape-large
+        Assert.Equal("44px", values[6]);      // Expressive menu item height
+        Assert.Equal("4px", values[8]);       // Expressive menu item corner
+        Assert.InRange(double.Parse(values[14]), 55.5, 56.5); // Md is the 56px field step
+    }
+}

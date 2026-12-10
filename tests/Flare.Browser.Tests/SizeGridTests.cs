@@ -35,20 +35,32 @@ public sealed class SizeGridTests(BrowserFixture fixture) : IClassFixture<Browse
         {
             var row = page.Locator($"#size-grid-{theme} .size-row[data-size={steps[index]}]");
             var button = row.Locator($".{Css.Classes.Button.Root}");
-            var field = row.Locator($".{Css.Classes.Select.Control}");
+            // Every selection control carries the shared well, so the button and all three must land on
+            // the same height at every step: the Select trigger, the MultiSelect trigger and the
+            // Combobox input.
+            var wells = new[]
+            {
+                row.Locator($".{Css.Classes.Select.Control}"),
+                row.Locator($".{Css.Classes.Multiselect.Control}"),
+                row.Locator($".{Css.Classes.Autocomplete.Root} .{Css.Classes.Input.Field}"),
+            };
 
-            // The scope applies its tokens after the first paint, so a height is read until both boxes
-            // settle on the same value instead of being sampled once mid-transition.
+            // The scope applies its tokens after the first paint, so a height is read until every box
+            // settles on the same value instead of being sampled once mid-transition.
             var deadline = DateTime.UtcNow.AddSeconds(5);
             var buttonHeight = 0d;
-            var fieldHeight = 0d;
+            var heights = new double[wells.Length];
             while (DateTime.UtcNow < deadline)
             {
                 var buttonBox = await button.BoundingBoxAsync();
-                var fieldBox = await field.BoundingBoxAsync();
                 buttonHeight = buttonBox?.Height ?? 0;
-                fieldHeight = fieldBox?.Height ?? 0;
-                if (Math.Abs(buttonHeight - fieldHeight) <= 0.5
+                for (var well = 0; well < wells.Length; well++)
+                {
+                    var box = await wells[well].BoundingBoxAsync();
+                    heights[well] = box?.Height ?? 0;
+                }
+
+                if (heights.All(height => Math.Abs(height - buttonHeight) <= 0.5)
                     && Math.Abs(buttonHeight - expected[index]) <= 0.5)
                 {
                     break;
@@ -57,7 +69,11 @@ public sealed class SizeGridTests(BrowserFixture fixture) : IClassFixture<Browse
                 await Task.Delay(50);
             }
 
-            Assert.InRange(fieldHeight, buttonHeight - 0.5, buttonHeight + 0.5);
+            foreach (var height in heights)
+            {
+                Assert.InRange(height, buttonHeight - 0.5, buttonHeight + 0.5);
+            }
+
             Assert.InRange(buttonHeight, expected[index] - 0.5, expected[index] + 0.5);
         }
     }
