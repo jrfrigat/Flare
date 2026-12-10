@@ -151,6 +151,11 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   the 4px corner with on-surface-variant (#616161) body-small text - and the caption is
   label-medium with the wider barcode tracking. The bar/ground pair is a package token an app can
   override, but the default is deliberately literal.
+- **The QR code is a Flare extension.** M2 has no QR generator, so Flare's symbol takes the M2
+  on-surface and surface pair through its `ForeColor` and `BackColor` parameters: dark modules on
+  a white ground in the light theme, and the inverted pair in the dark one - an app that needs
+  strict dark-on-light passes the pair explicitly. The fallback notice keeps the same pair at the
+  body-small size, and the icon plate is surface at its own radius; both sizes are package tokens.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.
