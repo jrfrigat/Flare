@@ -135,10 +135,18 @@
 /* Directional scroll buttons: a soft edge shadow cast over the adjacent tabs hints that more
    tabs scroll beneath the arrow. Shown only while the button is enabled (there is overflow that way). */
 .flare-tabs__scroll--prev:not(:disabled) {
-  box-shadow: 4px 0 6px -4px color-mix(in srgb, var(--flare-color-shadow) var(--flare-tabs-scroll-shadow-opacity), transparent);
+  box-shadow:
+    var(--flare-tabs-scroll-shadow-offset) 0
+    var(--flare-tabs-scroll-shadow-blur)
+    calc(-1 * var(--flare-tabs-scroll-shadow-offset))
+    color-mix(in srgb, var(--flare-color-shadow) var(--flare-tabs-scroll-shadow-opacity), transparent);
 }
 .flare-tabs__scroll--next:not(:disabled) {
-  box-shadow: -4px 0 6px -4px color-mix(in srgb, var(--flare-color-shadow) var(--flare-tabs-scroll-shadow-opacity), transparent);
+  box-shadow:
+    calc(-1 * var(--flare-tabs-scroll-shadow-offset)) 0
+    var(--flare-tabs-scroll-shadow-blur)
+    calc(-1 * var(--flare-tabs-scroll-shadow-offset))
+    color-mix(in srgb, var(--flare-color-shadow) var(--flare-tabs-scroll-shadow-opacity), transparent);
 }
 
 /* The vertical bar keeps its own layout; arrows are horizontal-only. Header zones stack

@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `AriaLabel` | `string?` | `` | Parameter |  | Accessible label for the header landmark. Set when multiple <header> elements are present on the page. |
 | `Dense` | `bool` | `false` | Parameter |  | When true, reduces the app bar height to the dense variant. |
-| `Elevation` | `int` | `4` | Parameter |  | Shadow elevation level (0-5). Defaults to 4. |
+| `Elevation` | `int` | `0` | Parameter |  | Shadow elevation level (0-5). Defaults to 0: a top app bar rests flat and gains elevation 3 once its content scrolls under it, which the host applies by raising this value. The bar draws no bottom border of its own, so a flat bar relies on the page's surface tone. |
 | `Leading` | `RenderFragment?` | `` | Parameter |  | Content placed at the leading (left) edge. |
 | `Sticky` | `bool` | `true` | Parameter |  | Sticks the app bar to the top of the viewport. |
 | `Title` | `string?` | `` | Parameter |  | Plain-text title displayed in the app bar. |

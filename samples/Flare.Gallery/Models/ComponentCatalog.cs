@@ -138,6 +138,7 @@ public static class ComponentCatalog
         new ComponentEntry("components/splitter",          "Splitter",                "Splitter_Title",        ComponentGroup.Layout),
         new ComponentEntry("components/stack",             "Stack",                   "Stack_Title",           ComponentGroup.Layout),
 
+        new ComponentEntry("components/appbar",            "App Bar",                 "AppBar_Title",          ComponentGroup.Navigation),
         new ComponentEntry("components/bottomnav",         "Bottom Nav",              "BottomNav_Title",       ComponentGroup.Navigation),
         new ComponentEntry("components/breadcrumb",        "Breadcrumb",              "Breadcrumb_Title",      ComponentGroup.Navigation),
         new ComponentEntry("components/drawer",            "Drawer",                  "Drawer_Title",          ComponentGroup.Navigation),

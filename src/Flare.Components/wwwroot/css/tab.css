@@ -7,6 +7,6 @@
 }
 
 @keyframes flare-tab-fade {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(var(--flare-spacing-2)); }
   to   { opacity: 1; transform: translateY(0); }
 }

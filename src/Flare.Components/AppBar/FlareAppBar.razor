@@ -33,8 +33,10 @@
     [Parameter] public RenderFragment? Trailing { get; set; }
     /// <summary>Sticks the app bar to the top of the viewport.</summary>
     [Parameter] public bool Sticky { get; set; } = true;
-    /// <summary>Shadow elevation level (0-5). Defaults to 4.</summary>
-    [Parameter] public int Elevation { get; set; } = 4;
+    /// <summary>Shadow elevation level (0-5). Defaults to 0: a top app bar rests flat and gains
+    /// elevation 3 once its content scrolls under it, which the host applies by raising this value.
+    /// The bar draws no bottom border of its own, so a flat bar relies on the page's surface tone.</summary>
+    [Parameter] public int Elevation { get; set; }
     /// <summary>When true, reduces the app bar height to the dense variant.</summary>
     [Parameter] public bool Dense { get; set; }
     /// <summary>Accessible label for the header landmark. Set when multiple <c>&lt;header&gt;</c> elements are present on the page.</summary>

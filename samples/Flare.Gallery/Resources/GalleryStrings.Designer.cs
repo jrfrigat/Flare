@@ -1294,6 +1294,60 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на App bar.
+        /// </summary>
+        public static string AppBar_Title {
+            get {
+                return ResourceManager.GetString("AppBar_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The top app bar: title, leading and trailing slots, sticky and dense..
+        /// </summary>
+        public static string AppBar_Subtitle {
+            get {
+                return ResourceManager.GetString("AppBar_Subtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на App bar.
+        /// </summary>
+        public static string AppBar_Basic {
+            get {
+                return ResourceManager.GetString("AppBar_Basic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Dense bar.
+        /// </summary>
+        public static string AppBar_Dense {
+            get {
+                return ResourceManager.GetString("AppBar_Dense", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Open menu.
+        /// </summary>
+        public static string AppBar_Menu {
+            get {
+                return ResourceManager.GetString("AppBar_Menu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на More actions.
+        /// </summary>
+        public static string AppBar_More {
+            get {
+                return ResourceManager.GetString("AppBar_More", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Bottom Nav.
         /// </summary>
         public static string BottomNav_Title {
@@ -1301,7 +1355,7 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("BottomNav_Title", resourceCulture);
             }
         }
-        
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Items.
         /// </summary>

@@ -24,6 +24,13 @@ public sealed record TabsTokens
     [CssVar(Tabs.LabelGap)] public string LabelGap { get; init; } = Var(Css.Tokens.Spacing.S4);
     /// <summary>Scroll shadow opacity.</summary>
     [CssVar(Tabs.ScrollShadowOpacity)] public required string ScrollShadowOpacity { get; init; }
+
+    /// <summary>Inline reach of the shadow that marks a scrollable tab strip, in either direction. The
+    /// spread mirrors it, so one value sets both the offset and the inset.</summary>
+    [CssVar(Tabs.ScrollShadowOffset)] public string ScrollShadowOffset { get; init; } = Var(Css.Tokens.Spacing.S2);
+
+    /// <summary>Blur radius of that scroll shadow.</summary>
+    [CssVar(Tabs.ScrollShadowBlur)] public string ScrollShadowBlur { get; init; } = Var(Css.Tokens.Spacing.S3);
     /// <summary>Active-indicator thickness.</summary>
     [CssVar(Tabs.IndicatorThickness)] public required string IndicatorThickness { get; init; }
 

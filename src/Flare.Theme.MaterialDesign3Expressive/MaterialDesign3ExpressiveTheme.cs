@@ -259,6 +259,16 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
             BarHeight = "4rem",        // 64dp
             IndicatorWidth = "3.5rem", // 56dp
         },
+        // Pagination page buttons are controls with a Size step, so they take the same Xs..Xl ladder
+        // as the buttons and fields: 32/40/56/96/136. Baseline M3 keeps its own smaller ramp.
+        Pagination = MaterialDesign3Tokens.Design.Pagination with
+        {
+            SizeXs = "2rem",     // 32dp
+            SizeSm = "2.5rem",   // 40dp
+            SizeMd = "3.5rem",   // 56dp
+            SizeLg = "6rem",     // 96dp
+            SizeXl = "8.5rem",   // 136dp
+        },
         Progress = MaterialDesign3Tokens.Design.Progress with
         {
             LinearIndeterminateDuration = "1750ms",

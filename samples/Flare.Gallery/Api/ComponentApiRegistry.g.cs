@@ -294,7 +294,7 @@ public static class ComponentApiRegistry
             {
                 new ApiParameterInfo(@"AriaLabel", @"string?", null, @"Accessible label for the header landmark. Set when multiple <header> elements are present on the page.", null, false, false, false, @"FlareAppBar"),
                 new ApiParameterInfo(@"Dense", @"bool", @"false", @"When true, reduces the app bar height to the dense variant.", null, false, false, false, @"FlareAppBar"),
-                new ApiParameterInfo(@"Elevation", @"int", @"4", @"Shadow elevation level (0-5). Defaults to 4.", null, false, false, false, @"FlareAppBar"),
+                new ApiParameterInfo(@"Elevation", @"int", @"0", @"Shadow elevation level (0-5). Defaults to 0: a top app bar rests flat and gains elevation 3 once its content scrolls under it, which the host applies by raising this value. The bar draws no bottom border of its own, so a flat bar relies on the page's surface tone.", null, false, false, false, @"FlareAppBar"),
                 new ApiParameterInfo(@"Leading", @"RenderFragment?", null, @"Content placed at the leading (left) edge.", null, false, false, false, @"FlareAppBar"),
                 new ApiParameterInfo(@"Sticky", @"bool", @"true", @"Sticks the app bar to the top of the viewport.", null, false, false, false, @"FlareAppBar"),
                 new ApiParameterInfo(@"Title", @"string?", null, @"Plain-text title displayed in the app bar.", null, false, false, false, @"FlareAppBar"),

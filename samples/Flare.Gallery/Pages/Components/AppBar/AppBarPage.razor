@@ -1,0 +1,12 @@
+@page "/components/appbar"
+@inherits LocalizedPage
+
+<PageTitle>@GalleryStrings.AppBar_Title - Flare</PageTitle>
+
+<GalleryPageTitle Api="FlareAppBar">
+    <FlareText Typo="TypographyScale.HeadlineMedium">@GalleryStrings.AppBar_Title</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodyLarge">@GalleryStrings.AppBar_Subtitle</FlareText>
+</GalleryPageTitle>
+
+<AutoDemoSection Title="@GalleryStrings.AppBar_Basic" DemoType="typeof(Examples.AppBarBasicDemo)" />
+<AutoDemoSection Title="@GalleryStrings.AppBar_Dense" DemoType="typeof(Examples.AppBarDenseDemo)" />

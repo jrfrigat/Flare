@@ -420,6 +420,24 @@
   <data name="Chip_Disabled" xml:space="preserve">
     <value>Отключенные</value>
   </data>
+  <data name="AppBar_Title" xml:space="preserve">
+    <value>Верхняя панель</value>
+  </data>
+  <data name="AppBar_Subtitle" xml:space="preserve">
+    <value>Верхняя панель: заголовок, ведущий и замыкающий слоты, sticky и dense.</value>
+  </data>
+  <data name="AppBar_Basic" xml:space="preserve">
+    <value>Верхняя панель</value>
+  </data>
+  <data name="AppBar_Dense" xml:space="preserve">
+    <value>Плотная панель</value>
+  </data>
+  <data name="AppBar_Menu" xml:space="preserve">
+    <value>Открыть меню</value>
+  </data>
+  <data name="AppBar_More" xml:space="preserve">
+    <value>Действия</value>
+  </data>
   <data name="BottomNav_Title" xml:space="preserve">
     <value>Нижняя навигация</value>
   </data>

@@ -115,6 +115,14 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   controls inside the card, and icons to the header action or avatar. The splitter and resizable
   handles are Flare extensions built on the M3 drag-handle geometry (24dp gutter, 4x48dp grip,
   12x52dp while pressed).
+- **Navigation follows the M3 surfaces.** The top app bar rests at elevation 0 - M3 raises it to 3
+  as content scrolls under it, which the host applies through `Elevation` - and its dense 48px bar
+  is a Flare extension; the medium 112px and large 152px bars are not modeled. The navigation bar is
+  Expressive's 64px bar with a 56px indicator, the drawer is 360px with 56px items, and the rail is
+  Flare's collapsed drawer rather than M3's 80dp rail. Tabs are 48px with a 3px primary and a 2px
+  secondary indicator; a tab with an icon and a label keeps Flare's inline layout at 48px instead
+  of M3's stacked 64px. Pagination page buttons take the same Xs..Xl ladder as buttons and fields
+  (32/40/56/96/136px), and breadcrumbs are a Flare extension.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed

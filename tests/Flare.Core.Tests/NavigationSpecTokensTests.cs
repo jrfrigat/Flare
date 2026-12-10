@@ -1,0 +1,31 @@
+using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theming;
+
+namespace Flare.Core.Tests;
+
+/// <summary>The navigation family's token contracts: pagination page buttons are controls and follow
+/// the same Xs..Xl ladder as buttons and fields, and the tab strip's scroll shadow is theme geometry
+/// rather than a literal in the core stylesheet.</summary>
+public sealed class NavigationSpecTokensTests
+{
+    [Fact]
+    public void Md3Expressive_PaginationSquaresFollowTheButtonLadder()
+    {
+        var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
+
+        Assert.Equal("2rem", flat[Css.Tokens.Pagination.Size.Xs]);
+        Assert.Equal("2.5rem", flat[Css.Tokens.Pagination.Size.Sm]);
+        Assert.Equal("3.5rem", flat[Css.Tokens.Pagination.Size.Md]);
+        Assert.Equal("6rem", flat[Css.Tokens.Pagination.Size.Lg]);
+        Assert.Equal("8.5rem", flat[Css.Tokens.Pagination.Size.Xl]);
+    }
+
+    [Fact]
+    public void Tabs_ScrollShadowReachAndBlurComeFromTheSpacingScale()
+    {
+        var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
+
+        Assert.Equal($"var({Css.Tokens.Spacing.S2})", flat[Css.Tokens.Tabs.ScrollShadowOffset]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S3})", flat[Css.Tokens.Tabs.ScrollShadowBlur]);
+    }
+}

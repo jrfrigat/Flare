@@ -19,6 +19,12 @@ public static class Tabs
     public const string LabelGap = "--flare-tabs-label-gap";
     /// <summary>CSS custom-property name for the scroll shadow opacity token.</summary>
     public const string ScrollShadowOpacity = "--flare-tabs-scroll-shadow-opacity";
+
+    /// <summary>CSS custom-property name for the scroll shadow's inline reach.</summary>
+    public const string ScrollShadowOffset = "--flare-tabs-scroll-shadow-offset";
+
+    /// <summary>CSS custom-property name for the scroll shadow's blur radius.</summary>
+    public const string ScrollShadowBlur = "--flare-tabs-scroll-shadow-blur";
     /// <summary>CSS custom-property name for the indicator thickness token.</summary>
     public const string IndicatorThickness = "--flare-tabs-indicator-thickness";
     /// <summary>CSS custom-property name for the active color token.</summary>

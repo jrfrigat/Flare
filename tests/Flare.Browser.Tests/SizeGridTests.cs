@@ -28,6 +28,44 @@ public sealed class SizeGridTests(BrowserFixture fixture) : IClassFixture<Browse
         await AssertGridAsync(page, theme, [xs, sm, md, lg, xl]);
     }
 
+    [Theory]
+    [InlineData("md3e", 32, 40, 56, 96, 136)]
+    public async Task PaginationMatchesButtonsStepForStep(string theme, int xs, int sm, int md, int lg, int xl)
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/size-grid");
+        await Expect(page.Locator($"#size-grid-{theme}")).ToBeVisibleAsync();
+
+        var steps = new[] { "xs", "sm", "md", "lg", "xl" };
+        var expected = new[] { xs, sm, md, lg, xl };
+        for (var index = 0; index < steps.Length; index++)
+        {
+            var row = page.Locator($"#size-grid-{theme} .size-row[data-size={steps[index]}]");
+            var button = row.Locator($".{Css.Classes.Button.Root}");
+            var pageButton = row.Locator($".{Css.Classes.Pagination.Btn}").First;
+
+            var deadline = DateTime.UtcNow.AddSeconds(5);
+            var buttonHeight = 0d;
+            var pageHeight = 0d;
+            while (DateTime.UtcNow < deadline)
+            {
+                buttonHeight = (await button.BoundingBoxAsync())?.Height ?? 0;
+                pageHeight = (await pageButton.BoundingBoxAsync())?.Height ?? 0;
+                if (Math.Abs(pageHeight - buttonHeight) <= 0.5
+                    && Math.Abs(buttonHeight - expected[index]) <= 0.5)
+                {
+                    break;
+                }
+
+                await Task.Delay(50);
+            }
+
+            Assert.InRange(pageHeight, buttonHeight - 0.5, buttonHeight + 0.5);
+            Assert.InRange(buttonHeight, expected[index] - 0.5, expected[index] + 0.5);
+        }
+    }
+
     private static async Task AssertGridAsync(IPage page, string theme, int[] expected)
     {
         var steps = new[] { "xs", "sm", "md", "lg", "xl" };
