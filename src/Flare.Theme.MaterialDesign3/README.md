@@ -98,6 +98,12 @@ This package is M3 as specified before the Expressive update, and the difference
   over a 2px connector; a 20px timeline dot on a 32px column; 24/20px tree controls). Charts are
   Flare-native and take the baseline mark set - a 2-unit line, 2.5-unit points, 2-unit bar caps and
   cells and the 0.625rem legend dot; the Expressive chart treatment lives in the Expressive theme.
+- **The carousel is the M3 item at full-page size.** Flare's carousel shows one slide per page, so
+  the M3 carousel item's `surface` container and 28dp corner land on the outer viewport; the focus
+  ring is the theme's primary 3px one (the carousel item spec names a secondary indicator) and the
+  arrows, dots and auto-play are Flare extensions - the Material carousel navigates by swipe and has
+  no dot row. Item state layers, outlines and pressed elevation belong to interactive carousel
+  items, which the one-slide Flare carousel does not model.
 - **No shape morph.** A pressed button does not square off and a selected toggle does not swap shape.
 - **The icon button is the 40dp spec button.** Its default (Md) step is the Material container: a
   40dp circle with a 24dp glyph. The other steps come from the same Xs..Xl grid every control uses,

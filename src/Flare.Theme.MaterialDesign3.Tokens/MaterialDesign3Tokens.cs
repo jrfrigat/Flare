@@ -1378,7 +1378,15 @@ public class MaterialDesign3Tokens
         Radio = Radio,
         Chip = Chip,
         Tabs = Tabs,
-        Carousel = new() { ArrowBlur = "4px" },
+        // M3 carousel item: the item container is `surface` with a 28dp corner; Flare shows one
+        // full-page slide, so that radius lands on the outer container. Arrows and dots are Flare
+        // extensions - the Material carousel navigates by swipe - and stay flat like M3 surfaces.
+        Carousel = new()
+        {
+            Radius = "var(--flare-shape-extra-large)",
+            Background = "var(--flare-color-surface)",
+            ArrowBlur = "0",
+        },
         // MD3 cards: elevated hover = 3dp, which is level 2 on Flare's elevation scale, not level 3;
         // the outlined card's stroke is outline-variant (the card token table's outline.color);
         // 16px inner padding on raw-content cards. Variant bg roles come from the base CardTokens.
