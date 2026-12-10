@@ -127,6 +127,13 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
   4px, счетчик на outline-variant, теги на нейтральной паре контейнеров (#E9E9EC/#1E1E1E).
   Карточка поднимается на общую тень level-2 над плоским хромом IDE; в темной оболочке доска
   стоит на лестнице контейнеров #262626/#2C2C2C, на шаг от панели tool window #282828.
+- **Gantt-диаграмма - расширение Flare.** В Visual Studio Gantt-вида нет, поэтому диаграмма
+  Flare берет нейтральные роли IDE: ось и боковая панель на surface (#FFFFFF), шапки и клетки на
+  surface-container-low (#F5F5F7), сетка и линии строк на outline-variant (#E4E4E8), рабочие
+  полосы на primary/on-primary (#005FB8) с углом 4px, summary - on-surface-variant (#6B6B6B) на
+  угле 2px, критический путь - error (#C42B1C), suggested и drop - primary, кольцо выбора -
+  tertiary (#68217A), фирменный фиолетовый Visual Studio. Диаграмма - плоская IDE-поверхность,
+  теней не рисует.
 - **Обратная связь стоит на chrome панелей tool window.** Диалог - измеренная панель: угол 6px,
   поверхность tool window (#282828 в темной оболочке, плоскость surface в светлой) и тень уровня 3;
   snackbar - та же панель с углом 4px. Alert - полоса в духе InfoBar: рамка 1px, отступы 10/14,

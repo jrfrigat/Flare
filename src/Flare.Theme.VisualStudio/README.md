@@ -129,6 +129,13 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   4px, the count chip on outline-variant and tags on the neutral container pair (#E9E9EC/#1E1E1E).
   Cards lift to the shared level-2 hover shadow over the flat IDE chrome; in the dark shell the
   board sits on the #262626/#2C2C2C container ladder, one step off the #282828 tool-window chrome.
+- **The Gantt chart is a Flare extension.** Visual Studio has no Gantt view, so Flare's chart
+  takes the IDE's neutral roles: the axis and side panel on surface (#FFFFFF), headers and cells on
+  surface-container-low (#F5F5F7), grid and row lines on outline-variant (#E4E4E8), work bars on
+  primary/on-primary (#005FB8) at the 4px corner, summary bars in on-surface-variant (#6B6B6B) on
+  the 2px corner, the critical path in error (#C42B1C), suggestions and drop feedback in primary,
+  and the selection ring in tertiary (#68217A) - the Visual Studio purple. The chart is a flat IDE
+  surface; it draws no shadows.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
   level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style

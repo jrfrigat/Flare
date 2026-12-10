@@ -9,6 +9,7 @@ using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
+using Flare.Theme.VisualStudio;
 using static Flare.Css.Tokens.Vars;
 
 namespace Flare.Components.Tests;
@@ -182,6 +183,50 @@ public sealed class GanttSpecTokensTests
         Assert.Equal("14px", flat[Flare.Css.Tokens.Shape.Medium]);
         Assert.Equal("10px", flat[Flare.Css.Tokens.Shape.Small]);
         Assert.Equal("6px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+    }
+
+    [Fact]
+    public void VisualStudio_ChartUsesTheIDERoleMap()
+    {
+        var theme = new VisualStudioTheme();
+        var flat = theme.Design.FlattenDesign();
+        var palette = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId);
+        var chart = new GanttTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), chart[Vars.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), chart[Vars.HeaderBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), chart[Vars.CellBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), chart[Vars.HoverBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), chart[Vars.Line]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Primary), chart[Vars.BarBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimary), chart[Vars.BarFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurfaceVariant), chart[Vars.SummaryBg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), chart[Vars.SummaryFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Tertiary), chart[Vars.Selected]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Error), chart[Vars.Critical]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnError), chart[Vars.MarkerFg]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), chart[Vars.Radius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), chart[Vars.BarRadius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.ExtraSmall), chart[Vars.SummaryRadius]);
+
+        // The light IDE: the neutral container ladder, the blue accent and the VS purple selection.
+        Assert.Equal("#FFFFFF", palette.Light.Surface);
+        Assert.Equal("#F5F5F7", palette.Light.SurfaceContainerLow);
+        Assert.Equal("#EEEEF2", palette.Light.SurfaceContainer);
+        Assert.Equal("#E4E4E8", palette.Light.OutlineVariant);
+        Assert.Equal("#005FB8", palette.Light.Primary);
+        Assert.Equal("#FFFFFF", palette.Light.OnPrimary);
+        Assert.Equal("#6B6B6B", palette.Light.OnSurfaceVariant);
+        Assert.Equal("#68217A", palette.Light.Tertiary);
+        Assert.Equal("#C42B1C", palette.Light.Error);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("4px", flat[Flare.Css.Tokens.Shape.Small]);
+        Assert.Equal("2px", flat[Flare.Css.Tokens.Shape.ExtraSmall]);
+
+        // The dark shell keeps the same ladder.
+        Assert.Equal("#1E1E1E", palette.Dark.Surface);
+        Assert.Equal("#262626", palette.Dark.SurfaceContainerLow);
+        Assert.Equal("#2C2C2C", palette.Dark.SurfaceContainer);
     }
 
     private static void AssertMaterialChart(ITheme theme)
