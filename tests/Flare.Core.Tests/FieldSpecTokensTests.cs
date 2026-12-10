@@ -1,3 +1,4 @@
+using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theming;
@@ -25,5 +26,23 @@ public sealed class FieldSpecTokensTests
         var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
 
         Assert.Equal(ExpectedDisabledFrame(), flat[Css.Tokens.InputField.Outlined.DisabledBorderColor]);
+    }
+
+    [Fact]
+    public void Md2_UsesTheMaterialTwoWashAndFrameValues()
+    {
+        var flat = new MaterialDesign2Theme().Design.FlattenDesign();
+        var onSurface = $"var({Css.Tokens.Color.OnSurface})";
+        var surface = $"var({Css.Tokens.Color.Surface})";
+
+        Assert.Equal($"color-mix(in srgb, {onSurface} 4%, {surface})", flat[Css.Tokens.InputField.FilledBg]);
+        Assert.Equal($"color-mix(in srgb, {onSurface} 4%, {surface})", flat[Css.Tokens.InputField.Filled.Bg]);
+        Assert.Equal($"color-mix(in srgb, {onSurface} 2%, {surface})", flat[Css.Tokens.InputField.DisabledBg]);
+        Assert.Equal($"color-mix(in srgb, {onSurface} 42%, transparent)", flat[Css.Tokens.InputField.BorderBottomColor]);
+        Assert.Equal($"color-mix(in srgb, {onSurface} 87%, transparent)", flat[Css.Tokens.InputField.HoverBorderBottomColor]);
+        Assert.Equal($"color-mix(in srgb, {onSurface} 38%, transparent)", flat[Css.Tokens.InputField.Outlined.BorderColor]);
+        Assert.Equal($"color-mix(in srgb, {onSurface} 6%, transparent)", flat[Css.Tokens.InputField.Outlined.DisabledBorderColor]);
+        Assert.StartsWith("inset 0 -2px", flat[Css.Tokens.InputField.FocusRing]);
+        Assert.Equal($"var({Css.Tokens.Color.Error})", flat[Css.Tokens.InputField.ErrorHoverIndicator]);
     }
 }

@@ -11,6 +11,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
     [Theory]
     [InlineData("md3-expressive", 56)]
     [InlineData("md3", 40)]
+    [InlineData("md2", 36)]
     public async Task MdFieldUsesBodyLargeAndTheSpecInset(string theme, int height)
     {
         await using var context = await fixture.Browser.NewContextAsync();
@@ -43,6 +44,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
     [Theory]
     [InlineData("md3-expressive")]
     [InlineData("md3")]
+    [InlineData("md2")]
     public async Task OutlinedFieldRecoloursTheWholeFrameOnHoverAndWhenDisabled(string theme)
     {
         await using var context = await fixture.Browser.NewContextAsync();
@@ -55,11 +57,11 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
             $".{Css.Classes.Theme.ForTheme(theme)} {frame}");
         await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
 
-        var rested = await ReadFrameAsync(page, frame, Css.Tokens.Color.OnSurface);
+        var rested = await ReadFrameAsync(page, frame, Css.Tokens.InputField.HoverBorderBottomColor);
 
         await page.Locator(frame).HoverAsync();
-        await WaitForFrameAsync(page, frame, Css.Tokens.Color.OnSurface);
-        var hovered = await ReadFrameAsync(page, frame, Css.Tokens.Color.OnSurface);
+        await WaitForFrameAsync(page, frame, Css.Tokens.InputField.HoverBorderBottomColor);
+        var hovered = await ReadFrameAsync(page, frame, Css.Tokens.InputField.HoverBorderBottomColor);
         Assert.All(hovered[..4], color => Assert.Equal(hovered[4], color));
         Assert.NotEqual(rested[0], hovered[0]);
 

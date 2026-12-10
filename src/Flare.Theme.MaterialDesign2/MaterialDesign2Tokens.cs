@@ -567,14 +567,21 @@ internal static class MaterialDesign2Tokens
         ItemFocusRingOffset = "-3px",
     };
 
-    // Input - filled style (md.comp.filled-text-field): surface-container-highest container, 56dp
-    // height (1rem block padding + 24px line), 1dp on-surface-variant active indicator, hover ->
-    // on-surface indicator + 8% state layer, focus -> 3dp primary (Expressive).
+    // Input - Material 2 fields. Filled: a 4% on-surface wash over the surface and a 42% on-surface
+    // underline that turns 87% on hover and primary 2dp on focus. Outlined: a 38% on-surface frame with
+    // the same hover and focus, and a 6% frame when disabled. Disabled filled: a 2% wash and a 37%
+    // indicator. Heights follow the Flare button ramp (28/32/36/44/52) rather than the spec's single
+    // 56dp field, a deliberate grid decision (2026-11-22) recorded in the README.
     internal static readonly InputTokens Input = new()
     {
+        FilledBg = "color-mix(in srgb, var(--flare-color-on-surface) 4%, var(--flare-color-surface))",
+        DisabledBg = "color-mix(in srgb, var(--flare-color-on-surface) 2%, var(--flare-color-surface))",
         BorderColor = "transparent",                  // filled default: no side border, colour only
-        // Focus = a 2px primary active indicator drawn as a layout-neutral inset shadow (no jump).
-        FocusRing = "inset 0 -3px 0 0 var(--fc-main, var(--flare-color-primary))",
+        BorderBottomColor = "color-mix(in srgb, var(--flare-color-on-surface) 42%, transparent)",
+        HoverBorderBottomColor = "color-mix(in srgb, var(--flare-color-on-surface) 87%, transparent)",
+        DisabledIndicator = "color-mix(in srgb, var(--flare-color-on-surface) 37%, transparent)",
+        // Focus = the 2px primary line ripple, drawn as a layout-neutral inset shadow (no jump).
+        FocusRing = "inset 0 -2px 0 0 var(--fc-main, var(--flare-color-primary))",
         FocusOutline = "none",
         FocusOutlineOffset = "0",
         FocusBorderBottomColor = "var(--flare-input-border-bottom-color)",
@@ -591,20 +598,26 @@ internal static class MaterialDesign2Tokens
         HeightLg = "2.75rem",  // 44px
         HeightXl = "3.25rem",  // 52px
         IconSize = "1.5rem",                          // leading/trailing icon 24dp
-        ErrorHoverIndicator = "color-mix(in srgb, var(--flare-color-on-surface) 8%, var(--flare-color-error))",
+        ErrorHoverIndicator = "var(--flare-color-error)",
         FocusBorderColor = "transparent",
         // The default field is filled: an error turns the activation indicator red and 2dp, with no side border.
         ErrorBorderColor = "transparent",
         ErrorFocusRing = "inset 0 -1px 0 0 var(--flare-color-error)",
-        // Filled text field: a 1dp indicator that becomes a 2dp primary one on focus.
+        // Filled text field: the 42% underline becomes a 2dp primary one on focus.
+        FilledVariantBg = "color-mix(in srgb, var(--flare-color-on-surface) 4%, var(--flare-color-surface))",
         FilledVariantBorderColor = "transparent",
+        FilledVariantBorderBottomColor = "color-mix(in srgb, var(--flare-color-on-surface) 42%, transparent)",
         FilledVariantFocusRing = "inset 0 -1px 0 0 var(--fc-main, var(--flare-color-primary))",
         FilledVariantFocusBorderColor = "transparent",
         FilledVariantFocusBorderBottomColor = "var(--fc-main, var(--flare-color-primary))",
         FilledVariantErrorBorderColor = "transparent",
         FilledVariantErrorFocusRing = "inset 0 -1px 0 0 var(--flare-color-error)",
-        // Outlined text field: a 1dp outline that becomes a 2dp primary one on focus.
+        // Outlined text field: a 38% frame that becomes a 2dp primary one on focus and 6% on-surface
+        // when disabled.
         OutlinedVariantBg = "transparent",
+        OutlinedVariantBorderColor = "color-mix(in srgb, var(--flare-color-on-surface) 38%, transparent)",
+        OutlinedVariantBorderBottomColor = "color-mix(in srgb, var(--flare-color-on-surface) 38%, transparent)",
+        OutlinedVariantDisabledBorderColor = "color-mix(in srgb, var(--flare-color-on-surface) 6%, transparent)",
         OutlinedVariantFocusRing = "inset 0 0 0 1px var(--fc-main, var(--flare-color-primary))",
         OutlinedVariantFocusBorderColor = "var(--fc-main, var(--flare-color-primary))",
         OutlinedVariantFocusBorderBottomColor = "var(--fc-main, var(--flare-color-primary))",

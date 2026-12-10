@@ -75,6 +75,12 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   frame and dividers with 4px outer corners and square inner seams; the checked segment is the same
   8% primary wash with a primary label and a primary share of the frame. The 48dp redline is the
   icon toggle's, so a labelled segment keeps the button height too (Md = 36px).
+- **Fields use the Material 2 wash and line.** A filled field is the spec's 4% on-surface wash over the
+  surface with a 42% underline, which turns 87% on hover and a 2dp primary line on focus. An outlined
+  field is a 38% on-surface frame with the same hover and focus, and a 6% frame when disabled. A
+  disabled filled field drops to the 2% wash and the 37% indicator. The heights follow the same
+  28/32/36/44/52 grid as the buttons rather than the spec's single 56dp field; the default text at Md
+  is the spec's 16sp, and a label sits above the well unless `FloatingLabel="true"` is set.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.
