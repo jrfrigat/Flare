@@ -546,7 +546,6 @@ internal class AeroTokens
         CircularGap = "0",
     };
 
-    // Nav - left accent bar (Office side-nav), no pill.
     // Pagination squares are controls, so they take the same compact ramp as buttons and fields.
     internal static readonly PaginationTokens Pagination = MaterialDesign3Tokens.Design.Pagination with
     {
@@ -557,6 +556,7 @@ internal class AeroTokens
         SizeXl = "2.75rem",     // 44px
     };
 
+    // Nav - left accent bar (Office side-nav), no pill.
     internal static readonly NavTokens Nav = new()
     {
         ActiveWeight = "600",
