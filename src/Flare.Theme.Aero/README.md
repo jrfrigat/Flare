@@ -132,6 +132,13 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   surface canvas in an outline frame at the 3px corner with an on-surface stroke. Player and pad
   stay flat - the gloss belongs to raised surfaces. The control icons and the volume slider are
   package tokens that fall back to the spacing scale.
+- **The barcode is a Flare extension.** Aero has no linear barcode, so Flare draws it scan-safe:
+  the bars and their caption in black on a white ground whatever the theme, because a recolored
+  symbol may stop scanning. The invalid fallback is the flat glass surface - surface-container
+  (#E9EFF5) at the compact 3px corner with on-surface-variant (#44505C) body-small text - and the
+  caption is label-medium with the wider barcode tracking; the gloss belongs to raised surfaces
+  and is not drawn. The bar/ground pair is a package token an app can override, but the default
+  is deliberately literal.
 - **Feedback is the era's chrome.** A dialog is the theme's raised panel - the palette's
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
