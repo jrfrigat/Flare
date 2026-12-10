@@ -138,6 +138,13 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   hover, today on secondary-container, the now line in error (#B00020), and the grid on
   outline-variant (#E0E0E0) and outline. The secondaryVariant hover tones the event teal under the
   pointer; an app that wants a neutral hover maps the scheduler tokens.
+- **The video player and the signature pad are Flare extensions.** M2 has no media components, so
+  Flare's player takes the M2 roles: the frame on inverse-surface (#323232 in the light theme) at
+  the 4px corner with inverse-on-surface text and icons, the progress bar and its accent in
+  primary (#6200EE), the playback-rate select on surface-container (#F5F5F5) with an
+  outline-variant frame, and body-small time and rate labels. The signature pad is a surface
+  canvas in an outline frame at the 4px corner with an on-surface stroke. The control icons and
+  the volume slider are package tokens that fall back to the spacing scale.
 - **The split button is a Flare extension.** M2 has none, so Flare joins two Material buttons with
   a 2dp seam: the theme's 4px corner on the outer ends and on the seam, a square trigger sized by
   the caret, and the button's own inline padding.
