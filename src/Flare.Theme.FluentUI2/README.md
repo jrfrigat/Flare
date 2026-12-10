@@ -146,6 +146,15 @@ Fluent rather than as Material.
   under the pointer, and Fluent's own panels sit on colorNeutralBackground1 (#292929 in dark, not
   the #1A1A1A surface); the scheduler token record is not part of a theme, so apps map
   `SchedulerTokens`.
+- **The video player and the signature pad are Flare extensions.** Fluent v9 has no media
+  components, so Flare's player takes the theme's roles: the frame on inverse-surface (#292929 in
+  the light theme) at the 6px corner with inverse-on-surface text and icons, the progress bar and
+  its accent in primary (#0F6CBD), the playback-rate select on surface-container (#EBEBEB) with an
+  outline-variant frame, and body-small time and rate labels. The signature pad is a surface
+  canvas in an outline frame at the 4px corner with an on-surface stroke. Fluent's own panels sit
+  on colorNeutralBackground1 (#292929 in dark, not the #1A1A1A surface), while the signature pad
+  and the select follow the surface ladder; an app that wants the panel tone maps `MediaTokens`.
+  The control icons and the volume slider are package tokens that fall back to the spacing scale.
 - **The icon button follows the Fluent control heights.** Small/medium/large are 24/32/40px with
   20/20/24px glyphs and the 4px corner - the official icon-only ramp - and the button is the
   subtle appearance (Flare's `Text` variant). Xs (24px with a 16px glyph) and Xl (48px) are Flare

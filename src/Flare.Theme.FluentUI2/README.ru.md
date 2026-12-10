@@ -144,6 +144,15 @@ Fluent называет часть элементов иначе, чем Materia
   Hover нейтрально сереет событие под указателем, а собственные панели Fluent живут на
   colorNeutralBackground1 (#292929 в темной, не surface #1A1A1A); token-запись планировщика не
   входит в тему - приложение мапит `SchedulerTokens`.
+- **Видеоплеер и подпись - расширения Flare.** В Fluent v9 медиа-компонентов нет, поэтому плеер
+  Flare берет роли темы: корень на inverse-surface (#292929 в светлой теме) с углом 6px, текст и
+  иконки inverse-on-surface, прогресс и его акцент в primary (#0F6CBD), select скорости на
+  surface-container (#EBEBEB) с рамкой outline-variant, время и скорость - body-small. Канвас
+  подписи - поверхность surface в рамке outline с углом 4px и штрихом on-surface. Собственные
+  панели Fluent живут на colorNeutralBackground1 (#292929 в темной, не surface #1A1A1A), а
+  подпись и селект следуют поверхностной лестнице; приложение, которому нужен тон панели, мапит
+  `MediaTokens`. Иконки контролов и слайдер громкости - пакетные токены с fallback на шкалу
+  отступов.
 - **Иконочная кнопка следует высотам элементов Fluent.** Small/medium/large - 24/32/40px с
   глифами 20/20/24px и углом 4px (официальная лестница icon-only), а сама кнопка - subtle
   appearance (вариант `Text` в Flare). Xs (24px с глифом 16px) и Xl (48px) - расширения Flare.
