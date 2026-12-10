@@ -150,6 +150,13 @@ shape from the same tokens and simply have no Material counterpart to compare ag
   error/on-error, suggestions and drop feedback in primary, and the selection ring in tertiary
   (#7D5260). Every Gantt override falls back to these roles at its point of use; a theme needs no
   Gantt values.
+- **The scheduler is a Flare extension.** Material has no scheduler, so Flare's calendar projects
+  the theme's roles: the board on surface with the 12px corner, headers and resource columns on
+  surface-container-low, the all-day band and weekend/outside-hours shading on surface-container,
+  events on primary-container at the 8px corner with on-primary-container text and a
+  secondary-container hover, today on secondary-container, the now line in error, and the grid on
+  outline-variant and outline. The month, agenda, time-grid and resource-timeline views share the
+  same map.
 - **The split button's seam corners follow the spec ramp.** The two halves sit 2dp apart; the seam
   corners rest at 4/4/4/8/12dp and widen to 8/12/12/20/20dp on hover and press while the outer end
   stays round, and an open trigger becomes a full circle. The main button's seam padding is trimmed

@@ -1,0 +1,61 @@
+using Flare.Abstractions;
+using Flare.Components.Scheduler;
+using Flare.Theme.MaterialDesign3Expressive;
+using Flare.Theming;
+using SchedulerNames = Flare.Css.Tokens.Scheduler;
+using static Flare.Css.Tokens.Vars;
+
+namespace Flare.Components.Tests;
+
+/// <summary>
+/// The scheduler's per-theme contracts: the package defaults name the theme's base roles, and each
+/// theme gives those roles the values the calendar's language expects.
+/// </summary>
+public sealed class SchedulerSpecTokensTests
+{
+    [Fact]
+    public void Md3Expressive_SchedulerUsesTheExpressiveRoleMap() => AssertMaterialScheduler(new MaterialDesign3ExpressiveTheme());
+
+    private static void AssertMaterialScheduler(ITheme theme)
+    {
+        var flat = theme.Design.FlattenDesign();
+        var colors = theme.Palettes.Single(p => p.Id == theme.DefaultPaletteId).Light;
+        var scheduler = new SchedulerTokens().FlattenTokens();
+
+        // The scheduler's own defaults are the base roles themselves.
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Surface), scheduler[SchedulerNames.Surface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnSurface), scheduler[SchedulerNames.Color]);
+        Assert.Equal(Var(Flare.Css.Tokens.Border.Divider), scheduler[SchedulerNames.Border]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Medium), scheduler[SchedulerNames.Radius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Spacing.S4), scheduler[SchedulerNames.Padding]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), scheduler[SchedulerNames.HeaderSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), scheduler[SchedulerNames.AllDaySurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.PrimaryContainer), scheduler[SchedulerNames.EventSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OnPrimaryContainer), scheduler[SchedulerNames.EventColor]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), scheduler[SchedulerNames.EventHoverSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), scheduler[SchedulerNames.EventBorder]);
+        Assert.Equal(Var(Flare.Css.Tokens.Shape.Small), scheduler[SchedulerNames.EventRadius]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.OutlineVariant), scheduler[SchedulerNames.SlotLine]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Outline), scheduler[SchedulerNames.MajorLine]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SecondaryContainer), scheduler[SchedulerNames.TodaySurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), scheduler[SchedulerNames.OutsideHoursSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainer), scheduler[SchedulerNames.WeekendSurface]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.Error), scheduler[SchedulerNames.NowColor]);
+        Assert.Equal(Var(Flare.Css.Tokens.Vars.FocusRing), scheduler[SchedulerNames.SelectedOutline]);
+        Assert.Equal(Var(Flare.Css.Tokens.Border.WidthEmphasis), scheduler[SchedulerNames.NowWidth]);
+        Assert.Equal(Var(Flare.Css.Tokens.Color.SurfaceContainerLow), scheduler[SchedulerNames.ResourceHeaderSurface]);
+
+        // The Material values those roles resolve to.
+        Assert.Equal("#FEF7FF", colors.Surface);
+        Assert.Equal("#1D1B20", colors.OnSurface);
+        Assert.Equal("#F7F2FA", colors.SurfaceContainerLow);
+        Assert.Equal("#F3EDF7", colors.SurfaceContainer);
+        Assert.Equal("#EADDFF", colors.PrimaryContainer);
+        Assert.Equal("#4F378B", colors.OnPrimaryContainer);
+        Assert.Equal("#E8DEF8", colors.SecondaryContainer);
+        Assert.Equal("#CAC4D0", colors.OutlineVariant);
+        Assert.Equal("#B3261E", colors.Error);
+        Assert.Equal("12px", flat[Flare.Css.Tokens.Shape.Medium]);
+        Assert.Equal("8px", flat[Flare.Css.Tokens.Shape.Small]);
+    }
+}

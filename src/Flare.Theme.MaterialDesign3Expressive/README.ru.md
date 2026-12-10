@@ -148,6 +148,12 @@ Expressive - это не отдельный набор компонентов, �
   summary - on-surface-variant на угле 4px, критический путь и маркеры - error/on-error,
   suggested и drop-подсветки - primary, кольцо выбора - tertiary (#7D5260). Каждое
   Gantt-переопределение падает на эти роли в точке использования; теме Gantt-значения не нужны.
+- **Планировщик - расширение Flare.** В Material планировщика нет, поэтому календарь Flare
+  проецирует роли темы: доска на surface с углом 12px, шапки и ресурсные колонки на
+  surface-container-low, полоса all-day и фон выходных/неприемных часов на surface-container,
+  события на primary-container с углом 8px и текстом on-primary-container, hover -
+  secondary-container, today - secondary-container, линия now - error, сетка - outline-variant и
+  outline. Виды month, agenda, time-grid и ресурсный timeline используют одну карту.
 - **Углы шва split-кнопки следуют шкале спеки.** Половинки стоят через 2dp; углы шва в покое
   4/4/4/8/12dp, на hover и press растут до 8/12/12/20/20dp, а внешний край остается круглым;
   открытый триггер становится полным кругом. Внутренний отступ основной кнопки подрезан на двух
