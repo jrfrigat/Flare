@@ -47,10 +47,10 @@ public static class PopoverPopup
 /// <summary>CSS variable tokens for data grid field.</summary>
 public static class DataGridField
 {
-    // DataGrid color/font/bg/padding/row-height are NOT tokenized here: the grid reuses the shared color
-    // roles, --flare-typescale-*, --flare-spacing-* and --flare-state-* directly (per the "reuse shared
-    // tokens, do not duplicate" mandate). Only grid-specific geometry - icon sizes, divider/handle widths,
-    // overlay percentages - are tokens.
+    // DataGrid color/bg/row-height are NOT tokenized here: the grid reuses the shared color roles and
+    // --flare-state-* directly, and cell/header typography and padding are the shared --flare-table-*
+    // tokens read by both FlareTable and FlareDataGrid. Only grid-specific geometry - icon sizes,
+    // divider/handle widths, overlay percentages - are tokens.
     /// <summary>CSS custom-property name for the sort-direction icon size.</summary>
     public const string SortIconSize = "--flare-datagrid-sort-icon-size";
     /// <summary>CSS custom-property name for the multi-sort priority badge size.</summary>

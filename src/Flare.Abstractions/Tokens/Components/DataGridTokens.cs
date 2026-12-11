@@ -4,9 +4,10 @@ using static Flare.Css.Tokens.Vars;
 namespace Flare.Abstractions.Tokens.Components;
 
 /// <summary>
-/// Design tokens for the DataGrid. Color, font, backgrounds, padding and row heights are intentionally NOT
-/// tokens here - the grid reuses the shared color roles, typescale, spacing and state scales directly. Only
-/// grid-specific geometry (icon sizes, divider/handle widths, overlay percentages) are tokens.
+/// Design tokens for the DataGrid. Color, backgrounds and row heights are not tokens here: the grid
+/// reuses the shared color roles and state layers directly, and cell and header typography and padding
+/// are the shared table tokens in <see cref="TableTokens"/>, read by both FlareTable and FlareDataGrid.
+/// Only grid-specific geometry (icon sizes, divider/handle widths, overlay percentages) are tokens.
 /// </summary>
 public sealed record DataGridTokens
 {

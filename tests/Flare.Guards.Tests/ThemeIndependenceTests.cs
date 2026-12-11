@@ -81,6 +81,10 @@ public sealed class ThemeIndependenceTests
     /// <c>calc()</c> is allowed only as arithmetic over token references, such as
     /// <c>calc(var(--flare-spacing-2) * -1)</c>: a literal inside it is caught by the same scan.
     /// </para>
+    /// <para>
+    /// A <c>*TextTransform</c> member may also default to <c>none</c>: that is the CSS initial value,
+    /// the absence of the effect, not a theme's look. Any other bare keyword still fails.
+    /// </para>
     /// </summary>
     [Fact]
     public void AbstractionsTokenRecords_DefaultOnlyToFlareTokens()
@@ -111,7 +115,7 @@ public sealed class ThemeIndependenceTests
                 // Reflection does not enforce 'required', and the initializers run: the defaults are real.
                 var instance = Activator.CreateInstance(t)!;
                 return optional
-                    .Where(p => !IsFlareTokenDefault((string?)p.GetValue(instance)))
+                    .Where(p => !IsFlareTokenDefault(p, (string?)p.GetValue(instance)))
                     .Select(p => $"{t.Name}.{p.Name} = \"{p.GetValue(instance)}\"");
             })
             .OrderBy(n => n, StringComparer.Ordinal)
@@ -132,9 +136,11 @@ public sealed class ThemeIndependenceTests
     // colour literal.
     private static readonly Regex VarReference = new(@"var\(\s*(--[a-zA-Z0-9_-]+)\s*(?:,\s*([^()]*))?\)", RegexOptions.Compiled);
 
-    private static bool IsFlareTokenDefault(string? value)
+    internal static bool IsFlareTokenDefault(PropertyInfo property, string? value)
     {
         if (string.IsNullOrWhiteSpace(value)) return false;
+        // text-transform: none is the CSS initial value - the absence of the effect, not a look.
+        if (value == "none" && property.Name.EndsWith("TextTransform", StringComparison.Ordinal)) return true;
         if (Regex.IsMatch(value, @"(?<![\w-])url\s*\(|\d(?:\.\d+)?\s*deg\b", RegexOptions.IgnoreCase)) return false;
         var references = VarReference.Matches(value);
         if (references.Count == 0) return false;
@@ -148,6 +154,24 @@ public sealed class ThemeIndependenceTests
         return !Regex.IsMatch(rest,
             @"\d(px|rem|em|vh|vw|vmin|vmax|dvh|dvw|svh|svw|lvh|lvw|ms|s|fr|ch|ex|lh|rlh)\b|#[0-9a-fA-F]{3,8}\b|\b(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\(",
             RegexOptions.IgnoreCase);
+    }
+
+    /// <summary>
+    /// The identity exception is narrow: only <c>none</c> on a text-transform member is allowed without
+    /// a token reference. A real casing choice such as <c>uppercase</c> stays a theme's value.
+    /// </summary>
+    [Theory]
+    [InlineData("none", true)]
+    [InlineData("uppercase", false)]
+    public void TextTransformDefault_AllowsTheIdentityKeywordOnly(string value, bool allowed)
+    {
+        var property = typeof(TextTransformProbe).GetProperty(nameof(TextTransformProbe.HeaderTextTransform))!;
+        Assert.Equal(allowed, IsFlareTokenDefault(property, value));
+    }
+
+    private sealed class TextTransformProbe
+    {
+        public string? HeaderTextTransform { get; init; }
     }
 
     /// <summary>

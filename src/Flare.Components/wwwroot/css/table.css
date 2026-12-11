@@ -32,9 +32,11 @@
 .flare-table thead th {
     padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
     text-align: left;
-    font-family: var(--flare-typescale-label-large-font);
-    font-size: var(--flare-typescale-label-large-size);
-    font-weight: var(--flare-typescale-label-large-weight);
+    font-family: var(--flare-table-header-font);
+    font-size: var(--flare-table-header-size);
+    font-weight: var(--flare-table-header-weight);
+    line-height: var(--flare-table-header-line-height);
+    text-transform: var(--flare-table-header-text-transform);
     color: var(--flare-color-on-surface-variant);
     background: var(--flare-color-surface-container-low);
     border-bottom: var(--flare-border-divider);
@@ -43,6 +45,10 @@
 
 .flare-table tbody td {
     padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
+    font-family: var(--flare-table-cell-font);
+    font-size: var(--flare-table-cell-size);
+    font-weight: var(--flare-table-cell-weight);
+    line-height: var(--flare-table-cell-line-height);
     border-bottom: var(--flare-border-divider);
     vertical-align: middle;
 }
@@ -73,7 +79,9 @@
 }
 
 .flare-table--dense thead th,
-.flare-table--dense tbody td { padding: var(--flare-spacing-3) var(--flare-spacing-6); }
+.flare-table--dense tbody td {
+    padding: var(--flare-table-cell-padding-v-dense) var(--flare-table-cell-padding-h-dense);
+}
 
 
 .flare-table__group-row td {
@@ -124,7 +132,10 @@
 }
 
 .flare-table__tfoot td {
+    font-family: var(--flare-table-cell-font);
+    font-size: var(--flare-table-cell-size);
     font-weight: 600;
+    line-height: var(--flare-table-cell-line-height);
     padding: var(--flare-spacing-4) var(--flare-spacing-6);
     background: var(--flare-color-surface-container-low);
 }

@@ -50,11 +50,13 @@
 }
 
 .flare-datagrid__th {
-  padding: var(--flare-spacing-6) var(--flare-spacing-8);
+  padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
   text-align: left;
-  font-family: var(--flare-typescale-label-large-font);
-  font-size: var(--flare-typescale-label-large-size);
-  font-weight: var(--flare-typescale-label-large-weight);
+  font-family: var(--flare-table-header-font);
+  font-size: var(--flare-table-header-size);
+  font-weight: var(--flare-table-header-weight);
+  line-height: var(--flare-table-header-line-height);
+  text-transform: var(--flare-table-header-text-transform);
   color: var(--flare-color-on-surface-variant);
   background: var(--flare-color-surface-container-low);
   border-bottom: var(--flare-border-divider);
@@ -109,12 +111,15 @@
 
 .flare-datagrid--dense .flare-datagrid__th,
 .flare-datagrid--dense .flare-datagrid__td {
-  padding-top: var(--flare-spacing-2);
-  padding-bottom: var(--flare-spacing-2);
+  padding: var(--flare-table-cell-padding-v-dense) var(--flare-table-cell-padding-h-dense);
 }
 
 .flare-datagrid__td {
-  padding: var(--flare-spacing-6) var(--flare-spacing-8);
+  padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
+  font-family: var(--flare-table-cell-font);
+  font-size: var(--flare-table-cell-size);
+  font-weight: var(--flare-table-cell-weight);
+  line-height: var(--flare-table-cell-line-height);
   border-bottom: var(--flare-border-divider);
   vertical-align: middle;
 }
@@ -256,14 +261,14 @@
    cell's padding and a skeleton bar as tall as the body line, so swapping skeleton for data does not
    change the grid's height. */
 .flare-datagrid__placeholder-row td {
-  padding: var(--flare-spacing-6) var(--flare-spacing-8);
+  padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
 }
 
 .flare-datagrid__placeholder-row .flare-skeleton--text {
   /* Block, not inline-block: a baseline-aligned inline-block adds the cell's line-height descender
      space below the bar, which made every placeholder 4px taller than the data row it replaces. */
   display: block;
-  height: var(--flare-typescale-body-medium-height);
+  height: var(--flare-table-cell-line-height);
   transform: none;
 }
 
@@ -969,6 +974,10 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 .flare-datagrid__filter-widget {
   display: inline-flex;
   align-items: center;
+  /* The heading's casing must not reach the popup: the widget sits inside the th, so an uppercase
+     heading would transform the value labels and the text the user types. The menu label sets its
+     own uppercase. */
+  text-transform: none;
 }
 
 .flare-datagrid__filter-trigger {
