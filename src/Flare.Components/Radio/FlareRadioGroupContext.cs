@@ -6,4 +6,11 @@ internal sealed record FlareRadioGroupContext(
     Func<object?, Task> Select,
     string GroupName,
     FlareSize GroupSize,
-    string? ErrorId);
+    string? ErrorId) : IFlareSizeContext
+{
+    public bool OverridesExplicitSize => true;
+
+    public IFlareSizeContext? Outer { get; init; }
+
+    FlareSize? IFlareSizeContext.Size => GroupSize;
+}

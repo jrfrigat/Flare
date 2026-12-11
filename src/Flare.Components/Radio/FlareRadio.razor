@@ -24,6 +24,7 @@
 
 @code {
     [CascadingParameter] private FlareRadioGroupContext? GroupContext { get; set; }
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
     /// <summary>Value this radio button represents in the group.</summary>
     [Parameter] public TValue? Value { get; set; }
     /// <summary>Label text displayed next to the radio button. Ignored when <see cref="ChildContent"/> is
@@ -51,7 +52,8 @@
 
     private bool _disabled => Disabled || (GroupContext?.GroupDisabled ?? false);
 
-    private string _sizeClass => (GroupContext?.GroupSize ?? FlareSize.Md) switch
+    // The group publishes its resolved size as the nearest layer; a radio is never sized on its own.
+    private string _sizeClass => (SizeContext?.Size ?? FlareSize.Md) switch
     {
         FlareSize.Xs => Css.Classes.Radio.SizeXs,
         FlareSize.Sm => Css.Classes.Radio.SizeSm,

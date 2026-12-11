@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
+@implements IFlareSized
 
 @* A toggle button IS a button with a selected state, and this renders one rather than imitating one: it
    is the same element, the same class family, the same tokens, so a toggle placed in a FlareButtonGroup
@@ -56,7 +57,9 @@
     /// travels to the theme's selected corner; an explicitly square button travels the other way, to a
     /// capsule, which is Material's "round to square, or square to round".</summary>
     [Parameter] public ButtonShape Shape { get; set; } = ButtonShape.Default;
-    /// <summary>Size of the toggle button. Overridden by the parent <c>FlareToggleGroup.Size</c> when that is set.</summary>
+    /// <summary>Size of the toggle button. Overridden by the parent <c>FlareToggleGroup.Size</c> when that
+    /// is set; otherwise an enclosing <see cref="FlareSizeScope"/> supplies the size when the caller does
+    /// not.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Color tinting the selected state. Role -> shared color class; custom -> inline tokens.
     /// Overridden by the parent <c>FlareToggleGroup.Color</c> when that is set.</summary>
@@ -76,6 +79,9 @@
 
     /// <summary>Cascading context supplied by a parent FlareToggleGroup.</summary>
     [CascadingParameter] public FlareToggleGroupContext? Group { get; set; }
+
+    /// <summary>The nearest size layer, including the group context above and any enclosing scope.</summary>
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
 
     // The rendered element is a FlareButton, so the root class is the button's - stated here rather than
     // inherited so the merged Class the base builds lands on the same element the button paints.
@@ -146,7 +152,7 @@
     // A segmented FlareToggleGroup overrides its items' size and colour; a FlareButtonGroup's cascade is
     // read by the FlareButton below and is not resolved twice here, so the two group kinds cannot end up
     // disagreeing about which one wins.
-    private FlareSize _effectiveSize => Group?.Size ?? Size;
+    private FlareSize _effectiveSize = FlareSize.Md;
     private FlareColor _effectiveColor => Group?.Color ?? Color;
     private bool _effectiveDisabled => Disabled || (Group?.Disabled ?? false);
 
@@ -154,6 +160,7 @@
 
     protected override void OnParametersSet()
     {
+        _effectiveSize = ResolveSize(Size, SizeContext);
         if (Group is not null)
         {
             _pressed = Group.SelectedValues.Contains(Value);

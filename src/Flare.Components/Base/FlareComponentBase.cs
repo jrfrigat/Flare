@@ -42,6 +42,28 @@ public abstract class FlareComponentBase : ComponentBase, IAsyncDisposable
     /// <summary>The component's root CSS class; each component overrides this.</summary>
     protected abstract string ComponentCssClass { get; }
 
+    /// <summary>
+    /// Whether the current parameter set supplied <see cref="IFlareSized.Size"/>. Only components that
+    /// implement <see cref="IFlareSized"/> scan the parameter view; the rest never pay for the check.
+    /// </summary>
+    protected bool SizeSupplied { get; private set; }
+
+    /// <inheritdoc />
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        if (this is IFlareSized)
+            SizeSupplied = parameters.TryGetValue("Size", out FlareSize _);
+        return base.SetParametersAsync(parameters);
+    }
+
+    /// <summary>Resolves the effective size step from an explicit value and the cascaded size context.</summary>
+    /// <param name="ownSize">The component's <c>Size</c> parameter value, including its default when the
+    /// caller did not supply the parameter.</param>
+    /// <param name="context">The nearest cascaded size layer, or null when there is none.</param>
+    /// <returns>The effective size step.</returns>
+    protected FlareSize ResolveSize(FlareSize ownSize, IFlareSizeContext? context)
+        => FlareSizeResolver.Resolve(ownSize, SizeSupplied, context);
+
     /// <summary>Combines the root class, the given modifier classes and the user-supplied <see cref="Class"/>.</summary>
     protected string BuildCssClass(params string?[] additionalClasses) => BuildCssClassFromModifiers(additionalClasses);
 

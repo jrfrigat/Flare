@@ -119,7 +119,12 @@
 
     protected override string ComponentCssClass => Css.Classes.ButtonGroup.Root;
 
-    // Records have value equality, so CascadingValue re-renders children only when settings change.
+    // The group is itself a size layer: its size overrides every segment's own Size. Keeping the outer
+    // layer makes a scope around the group visible to buttons whose segments do not set a size.
+    [CascadingParameter] private IFlareSizeContext? OuterSizeContext { get; set; }
+
+    // Records have value equality, so CascadingValue re-renders children only when settings change; the
+    // instance is reused while nothing changed, which keeps an enclosing field from re-rendering.
     private FlareButtonGroupContext _context = new(null, null, null);
 
     private ElementReference _root;
@@ -130,7 +135,13 @@
 
     private string _overflowLabel => OverflowLabel ?? CoreText["Aria_MoreActions"];
 
-    protected override void OnParametersSet() => _context = new(Size, Variant, Color);
+    protected override void OnParametersSet()
+    {
+        if (_context.Size == Size && _context.Variant == Variant && _context.Color == Color
+            && ReferenceEquals(_context.Outer, OuterSizeContext))
+            return;
+        _context = new(Size, Variant, Color) { Outer = OuterSizeContext };
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {

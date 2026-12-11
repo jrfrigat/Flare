@@ -1,6 +1,7 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
 @implements IFlareButton
+@implements IFlareSized
 
 @{
     RenderFragment _inner =@<text>
@@ -87,7 +88,8 @@ else
     /// <summary>Visual style variant of the button. The default is the theme's ordinary button; the
     /// explicit variants choose a specific look regardless of the theme.</summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
-    /// <summary>Size of the button.</summary>
+    /// <summary>Size of the button. When the caller does not supply it, the button takes the size of
+    /// the nearest <see cref="FlareSizeScope"/>; an enclosing group's size wins over an explicit value.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>
     /// Overrides the label's typography with a type-scale value (font family/size/weight/line-height).
@@ -151,6 +153,9 @@ else
     /// <summary>Settings inherited from an enclosing FlareButtonGroup; group values override when set.</summary>
     [CascadingParameter] private FlareButtonGroupContext? GroupContext { get; set; }
 
+    /// <summary>The nearest size layer, including the group context above and any enclosing scope.</summary>
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
     protected override string ComponentCssClass => Css.Classes.Button.Root;
 
     private ElementReference _element;
@@ -164,8 +169,11 @@ else
         ?? (string.Equals(Target, "_blank", StringComparison.OrdinalIgnoreCase) ? "noopener noreferrer" : null);
 
     private ButtonVariant _effectiveVariant => GroupContext?.Variant ?? Variant;
-    private FlareSize _effectiveSize => GroupContext?.Size ?? Size;
     private FlareColor _effectiveColor => GroupContext?.Color ?? Color;
+    private FlareSize _effectiveSize = FlareSize.Md;
+
+    protected override void OnParametersSet()
+        => _effectiveSize = ResolveSize(Size, SizeContext);
 
     // Shared with FlareFileUploadButton, which cannot nest a FlareButton (a <button> inside its <label for>
     // would not open the file picker) and so wears these classes directly.

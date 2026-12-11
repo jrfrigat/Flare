@@ -1,0 +1,40 @@
+@namespace Flare.Components
+
+@* A size scope is cascading state only: it renders no element, so putting it around a table, a form
+   or a toolbar cannot change layout. A null Size is a pass-through, which lets a container re-publish
+   its own Size without hiding an enclosing scope. The context instance is reused while Size and Outer
+   stay the same - see UnchangedParameters, which compares cascaded values by reference. *@
+@if (_context is not null)
+{
+    <CascadingValue TValue="IFlareSizeContext" Value="_context">
+        @ChildContent
+    </CascadingValue>
+}
+else
+{
+    @ChildContent
+}
+
+@code {
+    /// <summary>The size every control inside the scope uses unless it supplies its own.</summary>
+    [Parameter] public FlareSize? Size { get; set; }
+
+    /// <summary>The content rendered under the scoped size.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [CascadingParameter] private IFlareSizeContext? Outer { get; set; }
+
+    private FlareSizeContext? _context;
+
+    protected override void OnParametersSet()
+    {
+        if (Size is not { } size)
+        {
+            _context = null;
+            return;
+        }
+
+        if (_context is null || _context.Size != size || !ReferenceEquals(_context.Outer, Outer))
+            _context = new FlareSizeContext(size, Outer);
+    }
+}

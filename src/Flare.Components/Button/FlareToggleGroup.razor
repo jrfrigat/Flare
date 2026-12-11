@@ -96,10 +96,14 @@
         }
     }
 
+    // The group is itself a size layer: its size overrides every item's own Size. Keeping the outer
+    // layer makes a scope around the group visible to items that do not set a size.
+    [CascadingParameter] private IFlareSizeContext? OuterSizeContext { get; set; }
+
     private HashSet<object?> _selected = new();
     private FlareToggleGroupContext _context = null!;
     // Tracks the last cascaded settings so the context is rebuilt when they change (not only on selection change).
-    private (FlareSize? Size, FlareColor? Color, bool Disabled, bool CheckMark) _lastCascade;
+    private (FlareSize? Size, FlareColor? Color, bool Disabled, bool CheckMark, IFlareSizeContext? Outer) _lastCascade;
 
     // Closed-generic statics: the answer is fixed by TValue, so it is computed once per instantiation.
     private static readonly bool LacksEmptyValue =
@@ -124,7 +128,7 @@
             ? new HashSet<object?>(Values?.Cast<object?>() ?? Enumerable.Empty<object?>())
             : Value is not null ? new HashSet<object?> { Value } : new HashSet<object?>();
 
-        var cascade = (Size, Color, Disabled, CheckMark);
+        var cascade = (Size, Color, Disabled, CheckMark, OuterSizeContext);
         // Rebuild the context when the selection set OR a cascaded setting changed, to avoid
         // forcing a full subtree re-render on every unrelated parent parameter set.
         if (_context is null || !newSelected.SetEquals(_selected) || cascade != _lastCascade)
@@ -136,7 +140,10 @@
     }
 
     private FlareToggleGroupContext BuildContext(IEnumerable<object?> selected)
-        => new(new HashSet<object?>(selected), MultiSelect, HandleToggle, Size, Color, Disabled, CheckMark);
+        => new(new HashSet<object?>(selected), MultiSelect, HandleToggle, Size, Color, Disabled, CheckMark)
+        {
+            Outer = OuterSizeContext,
+        };
 
     private async Task HandleToggle(object? value)
     {
