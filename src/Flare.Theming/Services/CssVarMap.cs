@@ -129,6 +129,21 @@ public static partial class CssVarMap
         v[Css.Tokens.SplitButton.TriggerRadius.XlBottomLeft] = t.SplitButton.TriggerRadiusXl.BottomLeft;
         #endregion
 
+        #region TABLE
+
+        // Per-size cell and heading typography; the strings around them are flattened from the
+        // [CssVar] attributes. Md keeps the existing Cell/Header tokens, so a theme that overrides
+        // them still owns the default table look.
+        FlattenType(v, Css.Tokens.TableField.CellXsFont, Css.Tokens.TableField.CellXsWeight, Css.Tokens.TableField.CellXsSize, Css.Tokens.TableField.CellXsHeight, Css.Tokens.TableField.CellXsSpacing, t.Table.CellTypographyXs);
+        FlattenType(v, Css.Tokens.TableField.CellSmFont, Css.Tokens.TableField.CellSmWeight, Css.Tokens.TableField.CellSmSize, Css.Tokens.TableField.CellSmHeight, Css.Tokens.TableField.CellSmSpacing, t.Table.CellTypographySm);
+        FlattenType(v, Css.Tokens.TableField.CellLgFont, Css.Tokens.TableField.CellLgWeight, Css.Tokens.TableField.CellLgSize, Css.Tokens.TableField.CellLgHeight, Css.Tokens.TableField.CellLgSpacing, t.Table.CellTypographyLg);
+        FlattenType(v, Css.Tokens.TableField.CellXlFont, Css.Tokens.TableField.CellXlWeight, Css.Tokens.TableField.CellXlSize, Css.Tokens.TableField.CellXlHeight, Css.Tokens.TableField.CellXlSpacing, t.Table.CellTypographyXl);
+        FlattenType(v, Css.Tokens.TableField.HeaderXsFont, Css.Tokens.TableField.HeaderXsWeight, Css.Tokens.TableField.HeaderXsSize, Css.Tokens.TableField.HeaderXsHeight, Css.Tokens.TableField.HeaderXsSpacing, t.Table.HeaderTypographyXs);
+        FlattenType(v, Css.Tokens.TableField.HeaderSmFont, Css.Tokens.TableField.HeaderSmWeight, Css.Tokens.TableField.HeaderSmSize, Css.Tokens.TableField.HeaderSmHeight, Css.Tokens.TableField.HeaderSmSpacing, t.Table.HeaderTypographySm);
+        FlattenType(v, Css.Tokens.TableField.HeaderLgFont, Css.Tokens.TableField.HeaderLgWeight, Css.Tokens.TableField.HeaderLgSize, Css.Tokens.TableField.HeaderLgHeight, Css.Tokens.TableField.HeaderLgSpacing, t.Table.HeaderTypographyLg);
+        FlattenType(v, Css.Tokens.TableField.HeaderXlFont, Css.Tokens.TableField.HeaderXlWeight, Css.Tokens.TableField.HeaderXlSize, Css.Tokens.TableField.HeaderXlHeight, Css.Tokens.TableField.HeaderXlSpacing, t.Table.HeaderTypographyXl);
+        #endregion
+
         foreach (var (k, val) in t.Extended)
             v[k] = val;
 

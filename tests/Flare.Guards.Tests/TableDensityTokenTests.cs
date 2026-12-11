@@ -1,3 +1,5 @@
+using Flare.Abstractions.Tokens;
+using Flare.Abstractions.Tokens.Components;
 using Flare.Css.Classes;
 using Flare.Css.Tokens;
 
@@ -20,9 +22,12 @@ public sealed class TableDensityTokenTests
             TableField.CellPaddingH, TableField.CellPaddingV,
             TableField.CellPaddingHDense, TableField.CellPaddingVDense,
             TableField.CellFont, TableField.CellSize, TableField.CellWeight, TableField.CellLineHeight,
+            TableField.CellSpacing,
             TableField.HeaderFont, TableField.HeaderSize, TableField.HeaderWeight, TableField.HeaderLineHeight,
+            TableField.HeaderSpacing,
             TableField.HeaderTextTransform,
             TableField.GroupLabelFont, TableField.GroupLabelSize, TableField.GroupLabelWeight, TableField.GroupLabelLineHeight,
+            TableField.GroupLabelSpacing,
         ];
 
         foreach (var name in shared)
@@ -51,15 +56,17 @@ public sealed class TableDensityTokenTests
         var groupSize = $"var({TableField.GroupLabelSize})";
         var groupWeight = $"var({TableField.GroupLabelWeight})";
         var groupLine = $"var({TableField.GroupLabelLineHeight})";
-        var spacingS3 = $"var({Flare.Css.Tokens.Spacing.S3})";
-        var spacingS6 = $"var({Flare.Css.Tokens.Spacing.S6})";
+        var groupSpacing = $"var({TableField.GroupLabelSpacing})";
+        var groupPaddingV = $"var({TableField.GroupPaddingV})";
+        var groupPaddingH = $"var({TableField.GroupPaddingH})";
 
         var tableGroup = RuleBlock(TableCss, $".{Table.Root} tbody .{Table.GroupRow} td");
         Assert.Contains($"font-family: {groupFont}", tableGroup);
         Assert.Contains($"font-size: {groupSize}", tableGroup);
         Assert.Contains($"font-weight: {groupWeight}", tableGroup);
         Assert.Contains($"line-height: {groupLine}", tableGroup);
-        Assert.Contains($"padding: {spacingS3} {spacingS6}", tableGroup);
+        Assert.Contains($"letter-spacing: {groupSpacing}", tableGroup);
+        Assert.Contains($"padding: {groupPaddingV} {groupPaddingH}", tableGroup);
         Assert.DoesNotContain("font-weight: 600", tableGroup);
 
         var gridGroup = RuleBlock(DataGridCss, $".{DataGrid.GroupHeader} td");
@@ -73,6 +80,57 @@ public sealed class TableDensityTokenTests
 
         Assert.DoesNotContain("font-weight", RuleBlock(TableCss, $".{Table.GroupToggle}"));
         Assert.DoesNotContain("font-weight", RuleBlock(DataGridCss, $".{DataGrid.GroupToggle}"));
+    }
+
+    [Theory]
+    [InlineData("xs", TableField.CellPaddingVXs, TableField.CellPaddingHXs, TableField.CellXsFont, TableField.HeaderXsFont)]
+    [InlineData("sm", TableField.CellPaddingVSm, TableField.CellPaddingHSm, TableField.CellSmFont, TableField.HeaderSmFont)]
+    [InlineData("lg", TableField.CellPaddingVLg, TableField.CellPaddingHLg, TableField.CellLgFont, TableField.HeaderLgFont)]
+    [InlineData("xl", TableField.CellPaddingVXl, TableField.CellPaddingHXl, TableField.CellXlFont, TableField.HeaderXlFont)]
+    public void SizeClass_RemapsTheActiveCellAndHeaderTokens(
+        string step, string paddingV, string paddingH, string cellFont, string headerFont)
+    {
+        var block = RuleBlock(TableCss, $".{Table.Root}--size-{step}");
+
+        Assert.Contains($"--flare-table-cell-padding-v: var({paddingV})", block);
+        Assert.Contains($"--flare-table-cell-padding-h: var({paddingH})", block);
+        Assert.Contains($"--flare-table-cell-font: var({cellFont})", block);
+        Assert.Contains($"--flare-table-header-font: var({headerFont})", block);
+        Assert.Contains($"--flare-table-group-label-font: var({headerFont})", block);
+        Assert.Contains($"--flare-table-group-padding-v: var({paddingV})", block);
+        Assert.Contains($"--flare-table-footer-padding-v: var({paddingV})", block);
+    }
+
+    [Fact]
+    public void Medium_KeepsTheDefaultTokensInsteadOfASizeClass()
+    {
+        Assert.DoesNotContain($".{Table.Root}--size-md", TableCss);
+    }
+
+    [Fact]
+    public void PerSizeTypography_DefaultsToFlareTokens()
+    {
+        var tokens = new TableTokens();
+        var styleProperties = typeof(TableTokens).GetProperties()
+            .Where(property => property.PropertyType == typeof(TypeStyle))
+            .ToArray();
+
+        Assert.Equal(8, styleProperties.Length);
+        foreach (var property in styleProperties)
+        {
+            var style = (TypeStyle)property.GetValue(tokens)!;
+            foreach (var member in new[]
+            {
+                nameof(TypeStyle.FontFamily), nameof(TypeStyle.FontWeight), nameof(TypeStyle.FontSize),
+                nameof(TypeStyle.LineHeight), nameof(TypeStyle.LetterSpacing),
+            })
+            {
+                var memberProperty = typeof(TypeStyle).GetProperty(member)!;
+                var value = (string?)memberProperty.GetValue(style);
+                Assert.True(ThemeIndependenceTests.IsFlareTokenDefault(memberProperty, value),
+                    $"{property.Name}.{member} = \"{value}\" does not reference a Flare token.");
+            }
+        }
     }
 
     private static string RuleBlock(string css, string selector)

@@ -56,6 +56,7 @@
   font-size: var(--flare-table-header-size);
   font-weight: var(--flare-table-header-weight);
   line-height: var(--flare-table-header-line-height);
+  letter-spacing: var(--flare-table-header-spacing);
   text-transform: var(--flare-table-header-text-transform);
   color: var(--flare-color-on-surface-variant);
   background: var(--flare-color-surface-container-low);
@@ -120,6 +121,7 @@
   font-size: var(--flare-table-cell-size);
   font-weight: var(--flare-table-cell-weight);
   line-height: var(--flare-table-cell-line-height);
+  letter-spacing: var(--flare-table-cell-spacing);
   border-bottom: var(--flare-border-divider);
   vertical-align: middle;
 }
@@ -359,6 +361,7 @@
   font-size: var(--flare-table-group-label-size);
   font-weight: var(--flare-table-group-label-weight);
   line-height: var(--flare-table-group-label-line-height);
+  letter-spacing: var(--flare-table-group-label-spacing);
   color: var(--flare-color-on-surface-variant);
   background: var(--flare-color-surface-container-low);
   border-bottom: var(--flare-border-divider);

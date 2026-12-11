@@ -29,6 +29,16 @@
     background: var(--flare-color-surface);
 }
 
+.flare-table caption {
+    font-family: var(--flare-table-cell-font);
+    font-size: var(--flare-table-cell-size);
+    font-weight: var(--flare-table-cell-weight);
+    line-height: var(--flare-table-cell-line-height);
+    letter-spacing: var(--flare-table-cell-spacing);
+    text-align: start;
+    padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
+}
+
 .flare-table thead th {
     padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
     text-align: left;
@@ -36,6 +46,7 @@
     font-size: var(--flare-table-header-size);
     font-weight: var(--flare-table-header-weight);
     line-height: var(--flare-table-header-line-height);
+    letter-spacing: var(--flare-table-header-spacing);
     text-transform: var(--flare-table-header-text-transform);
     color: var(--flare-color-on-surface-variant);
     background: var(--flare-color-surface-container-low);
@@ -49,6 +60,7 @@
     font-size: var(--flare-table-cell-size);
     font-weight: var(--flare-table-cell-weight);
     line-height: var(--flare-table-cell-line-height);
+    letter-spacing: var(--flare-table-cell-spacing);
     border-bottom: var(--flare-border-divider);
     vertical-align: middle;
 }
@@ -78,6 +90,104 @@
     border: var(--flare-border-divider);
 }
 
+/* A size class remaps the active cell/header variables to the per-size tokens. Md has no class: it
+   keeps the existing Cell/Header tokens, so a theme that overrides them owns the default look. */
+.flare-table--size-xs {
+    --flare-table-cell-padding-v: var(--flare-table-cell-padding-v-xs);
+    --flare-table-cell-padding-h: var(--flare-table-cell-padding-h-xs);
+    --flare-table-cell-font: var(--flare-table-cell-xs-font);
+    --flare-table-cell-size: var(--flare-table-cell-xs-size);
+    --flare-table-cell-weight: var(--flare-table-cell-xs-weight);
+    --flare-table-cell-line-height: var(--flare-table-cell-xs-height);
+    --flare-table-cell-spacing: var(--flare-table-cell-xs-spacing);
+    --flare-table-header-font: var(--flare-table-header-xs-font);
+    --flare-table-header-size: var(--flare-table-header-xs-size);
+    --flare-table-header-weight: var(--flare-table-header-xs-weight);
+    --flare-table-header-line-height: var(--flare-table-header-xs-height);
+    --flare-table-header-spacing: var(--flare-table-header-xs-spacing);
+    --flare-table-group-label-font: var(--flare-table-header-xs-font);
+    --flare-table-group-label-size: var(--flare-table-header-xs-size);
+    --flare-table-group-label-weight: var(--flare-table-header-xs-weight);
+    --flare-table-group-label-line-height: var(--flare-table-header-xs-height);
+    --flare-table-group-label-spacing: var(--flare-table-header-xs-spacing);
+    --flare-table-group-padding-v: var(--flare-table-cell-padding-v-xs);
+    --flare-table-group-padding-h: var(--flare-table-cell-padding-h-xs);
+    --flare-table-footer-padding-v: var(--flare-table-cell-padding-v-xs);
+    --flare-table-footer-padding-h: var(--flare-table-cell-padding-h-xs);
+}
+
+.flare-table--size-sm {
+    --flare-table-cell-padding-v: var(--flare-table-cell-padding-v-sm);
+    --flare-table-cell-padding-h: var(--flare-table-cell-padding-h-sm);
+    --flare-table-cell-font: var(--flare-table-cell-sm-font);
+    --flare-table-cell-size: var(--flare-table-cell-sm-size);
+    --flare-table-cell-weight: var(--flare-table-cell-sm-weight);
+    --flare-table-cell-line-height: var(--flare-table-cell-sm-height);
+    --flare-table-cell-spacing: var(--flare-table-cell-sm-spacing);
+    --flare-table-header-font: var(--flare-table-header-sm-font);
+    --flare-table-header-size: var(--flare-table-header-sm-size);
+    --flare-table-header-weight: var(--flare-table-header-sm-weight);
+    --flare-table-header-line-height: var(--flare-table-header-sm-height);
+    --flare-table-header-spacing: var(--flare-table-header-sm-spacing);
+    --flare-table-group-label-font: var(--flare-table-header-sm-font);
+    --flare-table-group-label-size: var(--flare-table-header-sm-size);
+    --flare-table-group-label-weight: var(--flare-table-header-sm-weight);
+    --flare-table-group-label-line-height: var(--flare-table-header-sm-height);
+    --flare-table-group-label-spacing: var(--flare-table-header-sm-spacing);
+    --flare-table-group-padding-v: var(--flare-table-cell-padding-v-sm);
+    --flare-table-group-padding-h: var(--flare-table-cell-padding-h-sm);
+    --flare-table-footer-padding-v: var(--flare-table-cell-padding-v-sm);
+    --flare-table-footer-padding-h: var(--flare-table-cell-padding-h-sm);
+}
+
+.flare-table--size-lg {
+    --flare-table-cell-padding-v: var(--flare-table-cell-padding-v-lg);
+    --flare-table-cell-padding-h: var(--flare-table-cell-padding-h-lg);
+    --flare-table-cell-font: var(--flare-table-cell-lg-font);
+    --flare-table-cell-size: var(--flare-table-cell-lg-size);
+    --flare-table-cell-weight: var(--flare-table-cell-lg-weight);
+    --flare-table-cell-line-height: var(--flare-table-cell-lg-height);
+    --flare-table-cell-spacing: var(--flare-table-cell-lg-spacing);
+    --flare-table-header-font: var(--flare-table-header-lg-font);
+    --flare-table-header-size: var(--flare-table-header-lg-size);
+    --flare-table-header-weight: var(--flare-table-header-lg-weight);
+    --flare-table-header-line-height: var(--flare-table-header-lg-height);
+    --flare-table-header-spacing: var(--flare-table-header-lg-spacing);
+    --flare-table-group-label-font: var(--flare-table-header-lg-font);
+    --flare-table-group-label-size: var(--flare-table-header-lg-size);
+    --flare-table-group-label-weight: var(--flare-table-header-lg-weight);
+    --flare-table-group-label-line-height: var(--flare-table-header-lg-height);
+    --flare-table-group-label-spacing: var(--flare-table-header-lg-spacing);
+    --flare-table-group-padding-v: var(--flare-table-cell-padding-v-lg);
+    --flare-table-group-padding-h: var(--flare-table-cell-padding-h-lg);
+    --flare-table-footer-padding-v: var(--flare-table-cell-padding-v-lg);
+    --flare-table-footer-padding-h: var(--flare-table-cell-padding-h-lg);
+}
+
+.flare-table--size-xl {
+    --flare-table-cell-padding-v: var(--flare-table-cell-padding-v-xl);
+    --flare-table-cell-padding-h: var(--flare-table-cell-padding-h-xl);
+    --flare-table-cell-font: var(--flare-table-cell-xl-font);
+    --flare-table-cell-size: var(--flare-table-cell-xl-size);
+    --flare-table-cell-weight: var(--flare-table-cell-xl-weight);
+    --flare-table-cell-line-height: var(--flare-table-cell-xl-height);
+    --flare-table-cell-spacing: var(--flare-table-cell-xl-spacing);
+    --flare-table-header-font: var(--flare-table-header-xl-font);
+    --flare-table-header-size: var(--flare-table-header-xl-size);
+    --flare-table-header-weight: var(--flare-table-header-xl-weight);
+    --flare-table-header-line-height: var(--flare-table-header-xl-height);
+    --flare-table-header-spacing: var(--flare-table-header-xl-spacing);
+    --flare-table-group-label-font: var(--flare-table-header-xl-font);
+    --flare-table-group-label-size: var(--flare-table-header-xl-size);
+    --flare-table-group-label-weight: var(--flare-table-header-xl-weight);
+    --flare-table-group-label-line-height: var(--flare-table-header-xl-height);
+    --flare-table-group-label-spacing: var(--flare-table-header-xl-spacing);
+    --flare-table-group-padding-v: var(--flare-table-cell-padding-v-xl);
+    --flare-table-group-padding-h: var(--flare-table-cell-padding-h-xl);
+    --flare-table-footer-padding-v: var(--flare-table-cell-padding-v-xl);
+    --flare-table-footer-padding-h: var(--flare-table-cell-padding-h-xl);
+}
+
 .flare-table--dense thead th,
 .flare-table--dense tbody td {
     padding: var(--flare-table-cell-padding-v-dense) var(--flare-table-cell-padding-h-dense);
@@ -91,9 +201,10 @@
     font-size: var(--flare-table-group-label-size);
     font-weight: var(--flare-table-group-label-weight);
     line-height: var(--flare-table-group-label-line-height);
+    letter-spacing: var(--flare-table-group-label-spacing);
     background: var(--flare-color-surface-container);
     color: var(--flare-color-on-surface-variant);
-    padding: var(--flare-spacing-3) var(--flare-spacing-6);
+    padding: var(--flare-table-group-padding-v) var(--flare-table-group-padding-h);
     user-select: none;
     border-bottom: var(--flare-border-divider);
 }
@@ -141,6 +252,7 @@
     font-size: var(--flare-table-cell-size);
     font-weight: 600;
     line-height: var(--flare-table-cell-line-height);
-    padding: var(--flare-spacing-4) var(--flare-spacing-6);
+    letter-spacing: var(--flare-table-cell-spacing);
+    padding: var(--flare-table-footer-padding-v) var(--flare-table-footer-padding-h);
     background: var(--flare-color-surface-container-low);
 }

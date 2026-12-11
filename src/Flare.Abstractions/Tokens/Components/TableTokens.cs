@@ -19,6 +19,33 @@ public sealed record TableTokens
     /// <summary>Block padding inside a cell in the dense layout.</summary>
     [CssVar(TableField.CellPaddingVDense)] public string CellPaddingVDense { get; init; } = Var(Css.Tokens.Spacing.S2);
 
+    /// <summary>Inline cell padding at the xs size; the size class activates it.</summary>
+    [CssVar(TableField.CellPaddingHXs)] public string CellPaddingHXs { get; init; } = Var(Css.Tokens.Spacing.S4);
+    /// <summary>Inline cell padding at the sm size.</summary>
+    [CssVar(TableField.CellPaddingHSm)] public string CellPaddingHSm { get; init; } = Var(Css.Tokens.Spacing.S6);
+    /// <summary>Inline cell padding at the lg size.</summary>
+    [CssVar(TableField.CellPaddingHLg)] public string CellPaddingHLg { get; init; } = Var(Css.Tokens.Spacing.S10);
+    /// <summary>Inline cell padding at the xl size.</summary>
+    [CssVar(TableField.CellPaddingHXl)] public string CellPaddingHXl { get; init; } = Var(Css.Tokens.Spacing.S12);
+
+    /// <summary>Block cell padding at the xs size; the size class activates it.</summary>
+    [CssVar(TableField.CellPaddingVXs)] public string CellPaddingVXs { get; init; } = Var(Css.Tokens.Spacing.S1);
+    /// <summary>Block cell padding at the sm size.</summary>
+    [CssVar(TableField.CellPaddingVSm)] public string CellPaddingVSm { get; init; } = Var(Css.Tokens.Spacing.S2);
+    /// <summary>Block cell padding at the lg size.</summary>
+    [CssVar(TableField.CellPaddingVLg)] public string CellPaddingVLg { get; init; } = Var(Css.Tokens.Spacing.S4);
+    /// <summary>Block cell padding at the xl size.</summary>
+    [CssVar(TableField.CellPaddingVXl)] public string CellPaddingVXl { get; init; } = Var(Css.Tokens.Spacing.S5);
+
+    /// <summary>Inline padding of a group heading row.</summary>
+    [CssVar(TableField.GroupPaddingH)] public string GroupPaddingH { get; init; } = Var(Css.Tokens.Spacing.S6);
+    /// <summary>Block padding of a group heading row.</summary>
+    [CssVar(TableField.GroupPaddingV)] public string GroupPaddingV { get; init; } = Var(Css.Tokens.Spacing.S3);
+    /// <summary>Inline padding of the footer row.</summary>
+    [CssVar(TableField.FooterPaddingH)] public string FooterPaddingH { get; init; } = Var(Css.Tokens.Spacing.S6);
+    /// <summary>Block padding of the footer row.</summary>
+    [CssVar(TableField.FooterPaddingV)] public string FooterPaddingV { get; init; } = Var(Css.Tokens.Spacing.S4);
+
     /// <summary>Font family of body cells.</summary>
     [CssVar(TableField.CellFont)] public string CellFont { get; init; } = Var(Css.Tokens.Typography.BodyMedium.Font);
 
@@ -30,6 +57,9 @@ public sealed record TableTokens
 
     /// <summary>Line box of body cells; the skeleton placeholder follows it.</summary>
     [CssVar(TableField.CellLineHeight)] public string CellLineHeight { get; init; } = Var(Css.Tokens.Typography.BodyMedium.Height);
+
+    /// <summary>Letter spacing of body cells.</summary>
+    [CssVar(TableField.CellSpacing)] public string CellSpacing { get; init; } = Var(Css.Tokens.Typography.BodyMedium.Spacing);
 
     /// <summary>Font family of column headings.</summary>
     [CssVar(TableField.HeaderFont)] public string HeaderFont { get; init; } = Var(Css.Tokens.Typography.LabelLarge.Font);
@@ -43,6 +73,9 @@ public sealed record TableTokens
     /// <summary>Line box of column headings.</summary>
     [CssVar(TableField.HeaderLineHeight)] public string HeaderLineHeight { get; init; } = Var(Css.Tokens.Typography.BodyMedium.Height);
 
+    /// <summary>Letter spacing of column headings.</summary>
+    [CssVar(TableField.HeaderSpacing)] public string HeaderSpacing { get; init; } = Var(Css.Tokens.Typography.LabelLarge.Spacing);
+
     /// <summary>Font family of a group heading inside the body.</summary>
     [CssVar(TableField.GroupLabelFont)] public string GroupLabelFont { get; init; } = Var(TableField.HeaderFont);
 
@@ -55,7 +88,67 @@ public sealed record TableTokens
     /// <summary>Line box of a group heading inside the body.</summary>
     [CssVar(TableField.GroupLabelLineHeight)] public string GroupLabelLineHeight { get; init; } = Var(TableField.HeaderLineHeight);
 
+    /// <summary>Letter spacing of a group heading inside the body.</summary>
+    [CssVar(TableField.GroupLabelSpacing)] public string GroupLabelSpacing { get; init; } = Var(TableField.HeaderSpacing);
+
     /// <summary>Casing of column headings, as a CSS <c>text-transform</c> value. The default leaves the
     /// text as written.</summary>
     [CssVar(TableField.HeaderTextTransform)] public string HeaderTextTransform { get; init; } = "none";
+
+    /// <summary>Body cell typography at the xs size.</summary>
+    public TypeStyle CellTypographyXs { get; init; } = Style(
+        Css.Tokens.Typography.BodySmall.Font, Css.Tokens.Typography.BodySmall.Weight,
+        Css.Tokens.Typography.BodySmall.Size, Css.Tokens.Typography.BodySmall.Height,
+        Css.Tokens.Typography.BodySmall.Spacing);
+
+    /// <summary>Body cell typography at the sm size.</summary>
+    public TypeStyle CellTypographySm { get; init; } = Style(
+        Css.Tokens.Typography.BodySmall.Font, Css.Tokens.Typography.BodySmall.Weight,
+        Css.Tokens.Typography.BodySmall.Size, Css.Tokens.Typography.BodySmall.Height,
+        Css.Tokens.Typography.BodySmall.Spacing);
+
+    /// <summary>Body cell typography at the lg size.</summary>
+    public TypeStyle CellTypographyLg { get; init; } = Style(
+        Css.Tokens.Typography.BodyMedium.Font, Css.Tokens.Typography.BodyMedium.Weight,
+        Css.Tokens.Typography.BodyMedium.Size, Css.Tokens.Typography.BodyMedium.Height,
+        Css.Tokens.Typography.BodyMedium.Spacing);
+
+    /// <summary>Body cell typography at the xl size.</summary>
+    public TypeStyle CellTypographyXl { get; init; } = Style(
+        Css.Tokens.Typography.BodyLarge.Font, Css.Tokens.Typography.BodyLarge.Weight,
+        Css.Tokens.Typography.BodyLarge.Size, Css.Tokens.Typography.BodyLarge.Height,
+        Css.Tokens.Typography.BodyLarge.Spacing);
+
+    /// <summary>Column heading typography at the xs size.</summary>
+    public TypeStyle HeaderTypographyXs { get; init; } = Style(
+        Css.Tokens.Typography.LabelSmall.Font, Css.Tokens.Typography.LabelSmall.Weight,
+        Css.Tokens.Typography.LabelSmall.Size, Css.Tokens.Typography.LabelSmall.Height,
+        Css.Tokens.Typography.LabelSmall.Spacing);
+
+    /// <summary>Column heading typography at the sm size.</summary>
+    public TypeStyle HeaderTypographySm { get; init; } = Style(
+        Css.Tokens.Typography.LabelMedium.Font, Css.Tokens.Typography.LabelMedium.Weight,
+        Css.Tokens.Typography.LabelMedium.Size, Css.Tokens.Typography.LabelMedium.Height,
+        Css.Tokens.Typography.LabelMedium.Spacing);
+
+    /// <summary>Column heading typography at the lg size.</summary>
+    public TypeStyle HeaderTypographyLg { get; init; } = Style(
+        Css.Tokens.Typography.LabelLarge.Font, Css.Tokens.Typography.LabelLarge.Weight,
+        Css.Tokens.Typography.LabelLarge.Size, Css.Tokens.Typography.LabelLarge.Height,
+        Css.Tokens.Typography.LabelLarge.Spacing);
+
+    /// <summary>Column heading typography at the xl size.</summary>
+    public TypeStyle HeaderTypographyXl { get; init; } = Style(
+        Css.Tokens.Typography.TitleMedium.Font, Css.Tokens.Typography.TitleMedium.Weight,
+        Css.Tokens.Typography.TitleMedium.Size, Css.Tokens.Typography.TitleMedium.Height,
+        Css.Tokens.Typography.TitleMedium.Spacing);
+
+    private static TypeStyle Style(string font, string weight, string size, string height, string spacing) => new()
+    {
+        FontFamily = Var(font),
+        FontWeight = Var(weight),
+        FontSize = Var(size),
+        LineHeight = Var(height),
+        LetterSpacing = Var(spacing),
+    };
 }
