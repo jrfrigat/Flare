@@ -27,6 +27,14 @@ public static class TableField
     public const string HeaderWeight = "--flare-table-header-weight";
     /// <summary>CSS custom-property name for the heading line box.</summary>
     public const string HeaderLineHeight = "--flare-table-header-line-height";
+    /// <summary>CSS custom-property name for the group heading font family.</summary>
+    public const string GroupLabelFont = "--flare-table-group-label-font";
+    /// <summary>CSS custom-property name for the group heading font size.</summary>
+    public const string GroupLabelSize = "--flare-table-group-label-size";
+    /// <summary>CSS custom-property name for the group heading font weight.</summary>
+    public const string GroupLabelWeight = "--flare-table-group-label-weight";
+    /// <summary>CSS custom-property name for the group heading line box.</summary>
+    public const string GroupLabelLineHeight = "--flare-table-group-label-line-height";
     /// <summary>CSS custom-property name for the heading casing.</summary>
     public const string HeaderTextTransform = "--flare-table-header-text-transform";
 }

@@ -84,21 +84,21 @@
 }
 
 
-.flare-table__group-row td {
-    font-weight: 600;
+/* A group row is a heading: it takes the same typography role as the column headings, so each
+   theme decides how prominent it is. The selector must out-specify the body cell rule. */
+.flare-table tbody .flare-table__group-row td {
+    font-family: var(--flare-table-group-label-font);
+    font-size: var(--flare-table-group-label-size);
+    font-weight: var(--flare-table-group-label-weight);
+    line-height: var(--flare-table-group-label-line-height);
     background: var(--flare-color-surface-container);
     color: var(--flare-color-on-surface-variant);
-    padding: 0.4rem var(--flare-spacing-6);
+    padding: var(--flare-spacing-3) var(--flare-spacing-6);
     user-select: none;
     border-bottom: var(--flare-border-divider);
 }
 
-/* The body cell rule is more specific than the group row's own; keep the group label bold. */
-.flare-table tbody .flare-table__group-row td {
-    font-weight: 600;
-}
-
-.flare-table__group-row:hover td {
+.flare-table tbody .flare-table__group-row:hover td {
     background: var(--flare-color-surface-container-high);
 }
 

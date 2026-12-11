@@ -43,6 +43,18 @@ public sealed record TableTokens
     /// <summary>Line box of column headings.</summary>
     [CssVar(TableField.HeaderLineHeight)] public string HeaderLineHeight { get; init; } = Var(Css.Tokens.Typography.BodyMedium.Height);
 
+    /// <summary>Font family of a group heading inside the body.</summary>
+    [CssVar(TableField.GroupLabelFont)] public string GroupLabelFont { get; init; } = Var(TableField.HeaderFont);
+
+    /// <summary>Font size of a group heading inside the body.</summary>
+    [CssVar(TableField.GroupLabelSize)] public string GroupLabelSize { get; init; } = Var(TableField.HeaderSize);
+
+    /// <summary>Font weight of a group heading inside the body.</summary>
+    [CssVar(TableField.GroupLabelWeight)] public string GroupLabelWeight { get; init; } = Var(TableField.HeaderWeight);
+
+    /// <summary>Line box of a group heading inside the body.</summary>
+    [CssVar(TableField.GroupLabelLineHeight)] public string GroupLabelLineHeight { get; init; } = Var(TableField.HeaderLineHeight);
+
     /// <summary>Casing of column headings, as a CSS <c>text-transform</c> value. The default leaves the
     /// text as written.</summary>
     [CssVar(TableField.HeaderTextTransform)] public string HeaderTextTransform { get; init; } = "none";

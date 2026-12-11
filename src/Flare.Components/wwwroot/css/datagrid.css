@@ -355,8 +355,10 @@
 
 .flare-datagrid__group-header td {
   padding: 0;
-  font-weight: 600;
-  font-size: var(--flare-typescale-label-large-size);
+  font-family: var(--flare-table-group-label-font);
+  font-size: var(--flare-table-group-label-size);
+  font-weight: var(--flare-table-group-label-weight);
+  line-height: var(--flare-table-group-label-line-height);
   color: var(--flare-color-on-surface-variant);
   background: var(--flare-color-surface-container-low);
   border-bottom: var(--flare-border-divider);
@@ -374,7 +376,6 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-weight: 600;
   text-align: left;
   cursor: pointer;
   outline: none;
@@ -672,7 +673,7 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 /* Column band header (groups leaf columns under a shared title) */
 .flare-datagrid__th--band {
     text-align: center;
-    font-weight: 600;
+    font-weight: var(--flare-table-header-weight);
     border-bottom: var(--flare-border-divider);
 }
 
