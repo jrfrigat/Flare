@@ -53,6 +53,22 @@ public sealed class FlareTableRowStateTests : FlareTestContext
     }
 
     [Fact]
+    public void TableRow_ForwardsAdditionalAttributes()
+    {
+        var cut = Render<FlareTableRow>(p => p
+            .Add(x => x.State, TableRowState.Info)
+            .AddUnmatched("data-testid", "row")
+            .Add(x => x.ChildContent, (RenderFragment)(b =>
+            {
+                b.OpenElement(0, "td");
+                b.AddContent(1, "x");
+                b.CloseElement();
+            })));
+
+        Assert.Equal("row", cut.Find("tr").GetAttribute("data-testid"));
+    }
+
+    [Fact]
     public void TableRow_NoneHasNoStateClassOrLabel()
     {
         var cut = Render<FlareTableRow>(p => p

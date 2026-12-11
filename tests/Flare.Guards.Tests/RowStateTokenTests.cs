@@ -53,6 +53,17 @@ public sealed class RowStateTokenTests
     }
 
     [Fact]
+    public void Stylesheets_PaintOnlyThroughTokens()
+    {
+        foreach (var css in new[] { TableCss, DataGridCss })
+        {
+            Assert.DoesNotContain("#", css);
+            Assert.DoesNotContain("rgb(", css);
+            Assert.DoesNotContain("hsl(", css);
+        }
+    }
+
+    [Fact]
     public void DeletedDecoration_IsARequiredThemeValue()
     {
         var property = typeof(TableTokens).GetProperty(nameof(TableTokens.RowStateDeletedDecoration))!;
