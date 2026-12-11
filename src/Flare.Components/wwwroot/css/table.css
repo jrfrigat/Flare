@@ -93,6 +93,11 @@
     border-bottom: var(--flare-border-divider);
 }
 
+/* The body cell rule is more specific than the group row's own; keep the group label bold. */
+.flare-table tbody .flare-table__group-row td {
+    font-weight: 600;
+}
+
 .flare-table__group-row:hover td {
     background: var(--flare-color-surface-container-high);
 }
