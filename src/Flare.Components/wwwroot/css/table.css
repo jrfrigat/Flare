@@ -35,8 +35,6 @@
     font-weight: var(--flare-table-cell-weight);
     line-height: var(--flare-table-cell-line-height);
     letter-spacing: var(--flare-table-cell-spacing);
-    text-align: start;
-    padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
 }
 
 .flare-table thead th {
