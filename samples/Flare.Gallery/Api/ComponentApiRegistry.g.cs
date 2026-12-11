@@ -2074,6 +2074,7 @@ public static class ComponentApiRegistry
                 @"FlareTab",
                 @"FlareTable",
                 @"FlareTableOfContents",
+                @"FlareTableRow",
                 @"FlareTabs",
                 @"FlareTagField",
                 @"FlareText",
@@ -2229,6 +2230,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"RowDetailTemplate", @"RenderFragment<TItem>?", null, @"Template rendered as an expandable detail row below each data row.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"RowKey", @"Func<TItem, object>?", null, @"Stable identity selector for each row, used for row-level state such as an expanded detail and as the Blazor render key. Left unset (the default), rows are not keyed: a sort or reorder patches them in place instead of moving them, so the components inside a row are reused rather than rebuilt. Set it to key the rows by this value; Blazor then moves a row's DOM nodes with it, at the cost of recreating the components inside the row on every reorder.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"RowReorderable", @"bool", @"false", @"Enables row reordering. Pointer drag-and-drop and a keyboard gesture both raise OnRowReordered; the owner updates the backing data (the grid does not mutate Items). The keyboard gesture is Alt+ArrowUp/Down, which moves the focused row one position; plain Space, Enter and the arrows keep their selection and navigation meaning.", null, false, false, false, @"FlareDataGrid"),
+                new ApiParameterInfo(@"RowStateFunc", @"Func<TItem, TableRowState>?", null, @"Returns the semantic state of each data row. The state is painted through the shared table row-state tokens and announced to assistive technology; None leaves the row unstyled. RowClassFunc and RowStyleFunc still apply.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"RowStyleFunc", @"Func<TItem, string>?", null, @"Returns an inline style string for each data row, given the row item.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"RowsLabel", @"string?", null, @"Overrides the rows-per-page label shown next to the page size selector.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"RowsPerPageOptions", @"IReadOnlyList<int>", null, @"Available page-size choices rendered in the pagination row-count selector. When empty the selector is hidden.", null, false, false, false, @"FlareDataGrid"),
@@ -7834,6 +7836,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"HeaderContent", @"RenderFragment?", null, @"Renders the header row(s) inside <thead>.", null, false, false, false, @"FlareTable"),
                 new ApiParameterInfo(@"Hover", @"bool", @"true", @"Highlights the row under the cursor.", null, false, false, false, @"FlareTable"),
                 new ApiParameterInfo(@"Items", @"IEnumerable<TItem>?", null, @"The data items to display. When set, the component manages rendering.", null, false, false, false, @"FlareTable"),
+                new ApiParameterInfo(@"RowStateFunc", @"Func<TItem, TableRowState>?", null, @"Returns the semantic state of each typed row. Applies when Columns is set; raw and RowTemplate rows are owned by the caller and can use FlareTableRow instead.", null, false, false, false, @"FlareTable"),
                 new ApiParameterInfo(@"RowTemplate", @"RenderFragment<TItem>?", null, @"Renders a single data row for each item.", null, false, false, false, @"FlareTable"),
                 new ApiParameterInfo(@"ShowFooter", @"bool", @"false", @"When true, renders a <tfoot> using FooterContent.", null, false, false, false, @"FlareTable"),
                 new ApiParameterInfo(@"Size", @"FlareSize?", null, @"Size of every control in the table's cells unless it supplies its own, and the step that selects the table's own density and typography. Null (the default) keeps each cell's own size and passes an enclosing FlareSizeScope through; Md leaves the default table look.", null, false, false, false, @"FlareTable"),
@@ -7846,6 +7849,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
+                @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
                 @"object",
@@ -7863,6 +7867,31 @@ public static class ComponentApiRegistry
             {
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"The links, typically a sequence of FlareTocLink.", null, false, false, false, @"FlareTableOfContents"),
                 new ApiParameterInfo(@"Title", @"string?", null, @"Optional heading shown above the links (e.g. ""On this page""). When null no title is rendered.", null, false, false, false, @"FlareTableOfContents"),
+                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+            },
+            System.Array.Empty<ApiMethodInfo>(),
+            new string[]
+            {
+                @"FlareLocalizedComponentBase",
+                @"FlareComponentBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
+        c[@"FlareTableRow"] = new ApiComponentInfo(
+            @"FlareTableRow",
+            @"Flare.Components.FlareTableRow",
+            @"Flare.Components",
+            null,
+            null,
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"The row's cells.", null, false, false, false, @"FlareTableRow"),
+                new ApiParameterInfo(@"State", @"TableRowState", @"TableRowState.None", @"Semantic state of the row. None leaves it unstyled.", null, false, false, false, @"FlareTableRow"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -11530,6 +11559,29 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareTabs",
+            });
+
+        e[@"TableRowState"] = new ApiEnumInfo(
+            @"TableRowState",
+            @"Flare.Components.TableRowState",
+            @"Flare.Components",
+            @"Semantic state of a table row. The state is presentation only: it tells the theme what the row means, and the theme decides the color, tint and decoration.",
+            null,
+            new ApiEnumMember[]
+            {
+                new ApiEnumMember(@"None", @"0", @"No state."),
+                new ApiEnumMember(@"Deleted", @"1", @"The row is marked for deletion."),
+                new ApiEnumMember(@"Error", @"2", @"The row contains an error."),
+                new ApiEnumMember(@"Warning", @"3", @"The row contains a warning."),
+                new ApiEnumMember(@"Info", @"4", @"The row carries informational content."),
+                new ApiEnumMember(@"Success", @"5", @"The row completed successfully."),
+                new ApiEnumMember(@"Muted", @"6", @"The row is visually muted. This is presentation only; the row stays interactive."),
+            },
+            new string[]
+            {
+                @"FlareDataGrid",
+                @"FlareTable",
+                @"FlareTableRow",
             });
 
         e[@"TabsOverflow"] = new ApiEnumInfo(

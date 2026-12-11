@@ -1,0 +1,39 @@
+@using Flare.Gallery.Pages.Components.DataGrid.Examples
+
+@* Row-level semantic state: RowStateFunc returns a TableRowState, and the shared table tokens paint
+   it. The Delete action marks a row, which shows the state through text color, a tint behind the
+   controls, and a line-through on the text cells. *@
+<FlareDataGrid Items="@DatagridData._people" PageSize="8" RowKey="@(p => p.Name)"
+               RowStateFunc="@StateOf">
+    <Columns>
+        <FlareColumn Title="Name" Field="@(p => p.Name)" Sortable="true" />
+        <FlareColumn Title="Role" Field="@(p => p.Role)" Sortable="true" />
+        <FlareColumn Title="City" Field="@(p => p.City)" />
+        <FlareColumn Title="Score" Field="@(p => p.Score)" Width="80px" />
+        <FlareColumn Title="Actions">
+            <Template Context="p">
+                <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm"
+                             OnClick="() => Toggle(p.Name)">
+                    @(_deleted.Contains(p.Name) ? "Restore" : "Delete")
+                </FlareButton>
+            </Template>
+        </FlareColumn>
+    </Columns>
+</FlareDataGrid>
+
+@code {
+    private readonly HashSet<string> _deleted = new(StringComparer.Ordinal);
+
+    private TableRowState StateOf(Person person) =>
+        _deleted.Contains(person.Name) ? TableRowState.Deleted
+        : person.Score < 72 ? TableRowState.Error
+        : person.Score < 76 ? TableRowState.Muted
+        : person.Score < 80 ? TableRowState.Warning
+        : person.Score < 90 ? TableRowState.Info
+        : TableRowState.Success;
+
+    private void Toggle(string name)
+    {
+        if (!_deleted.Remove(name)) _deleted.Add(name);
+    }
+}

@@ -25,6 +25,20 @@ public static class Table
     public const string SizeLg = "flare-table--size-lg";
     /// <summary>The <c>flare-table--size-xl</c> CSS class.</summary>
     public const string SizeXl = "flare-table--size-xl";
+    /// <summary>The <c>flare-table__row</c> CSS class.</summary>
+    public const string Row = "flare-table__row";
+    /// <summary>The <c>flare-table__row--deleted</c> CSS class.</summary>
+    public const string RowStateDeleted = "flare-table__row--deleted";
+    /// <summary>The <c>flare-table__row--error</c> CSS class.</summary>
+    public const string RowStateError = "flare-table__row--error";
+    /// <summary>The <c>flare-table__row--warning</c> CSS class.</summary>
+    public const string RowStateWarning = "flare-table__row--warning";
+    /// <summary>The <c>flare-table__row--info</c> CSS class.</summary>
+    public const string RowStateInfo = "flare-table__row--info";
+    /// <summary>The <c>flare-table__row--success</c> CSS class.</summary>
+    public const string RowStateSuccess = "flare-table__row--success";
+    /// <summary>The <c>flare-table__row--muted</c> CSS class.</summary>
+    public const string RowStateMuted = "flare-table__row--muted";
     /// <summary>The <c>flare-table-container--sticky</c> CSS class.</summary>
     public const string StickyContainer = "flare-table-container--sticky";
     /// <summary>The <c>flare-table__thead</c> CSS class.</summary>

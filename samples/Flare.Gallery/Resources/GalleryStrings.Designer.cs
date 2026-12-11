@@ -4042,7 +4042,25 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("DataGrid_RowDetailTitle", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Semantic row states - deleted, error, warning, info, success and muted - painted by the theme tokens..
+        /// </summary>
+        public static string DataGrid_RowStateDesc {
+            get {
+                return ResourceManager.GetString("DataGrid_RowStateDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Row State.
+        /// </summary>
+        public static string DataGrid_RowStateTitle {
+            get {
+                return ResourceManager.GetString("DataGrid_RowStateTitle", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Single and multiple row selection with checkboxes..
         /// </summary>

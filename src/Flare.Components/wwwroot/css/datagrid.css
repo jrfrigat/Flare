@@ -102,6 +102,37 @@
   background: var(--flare-stripe-bg);
 }
 
+/* A row state is a semantic status: its tint is the base paint (zero specificity, so the stripe,
+   hover, selection and editing layers above it still win) and the text color/decoration persist
+   through them. */
+:where(.flare-datagrid__row--deleted) {
+  color: var(--flare-table-row-state-deleted-color);
+  background: var(--flare-table-row-state-deleted-tint);
+}
+.flare-datagrid__row--deleted > td {
+  text-decoration: var(--flare-table-row-state-deleted-decoration);
+}
+:where(.flare-datagrid__row--error) {
+  color: var(--flare-table-row-state-error-color);
+  background: var(--flare-table-row-state-error-tint);
+}
+:where(.flare-datagrid__row--warning) {
+  color: var(--flare-table-row-state-warning-color);
+  background: var(--flare-table-row-state-warning-tint);
+}
+:where(.flare-datagrid__row--info) {
+  color: var(--flare-table-row-state-info-color);
+  background: var(--flare-table-row-state-info-tint);
+}
+:where(.flare-datagrid__row--success) {
+  color: var(--flare-table-row-state-success-color);
+  background: var(--flare-table-row-state-success-tint);
+}
+:where(.flare-datagrid__row--muted) {
+  color: var(--flare-table-row-state-muted-color);
+  background: var(--flare-table-row-state-muted-tint);
+}
+
 /* Row hover paints on the ROW. It used to paint twice - a second rule mixed the wash itself from the
    state opacity scale on every cell, and covered this one. Both are now the theme's single hover layer.
    See table.css for why the row is the right element and what a cell with a background of its own

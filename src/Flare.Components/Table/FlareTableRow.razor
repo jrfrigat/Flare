@@ -1,0 +1,40 @@
+@namespace Flare.Components
+@inherits FlareLocalizedComponentBase
+
+@* A data row the caller owns: it renders the <tr> so a semantic state can be set directly, which is
+   what the raw and RowTemplate paths of FlareTable need. The column path renders its own rows. *@
+
+<tr class="@BuildCssClass(_stateClass)" style="@Style" aria-label="@_stateLabel" @attributes="AdditionalAttributes">
+    @ChildContent
+</tr>
+
+@code {
+    /// <summary>Semantic state of the row. <see cref="TableRowState.None"/> leaves it unstyled.</summary>
+    [Parameter] public TableRowState State { get; set; }
+
+    /// <summary>The row's cells.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <inheritdoc />
+    protected override string ComponentCssClass => Css.Classes.Table.Row;
+
+    private string? _stateClass => State switch
+    {
+        TableRowState.Deleted => Css.Classes.Table.RowStateDeleted,
+        TableRowState.Error => Css.Classes.Table.RowStateError,
+        TableRowState.Warning => Css.Classes.Table.RowStateWarning,
+        TableRowState.Info => Css.Classes.Table.RowStateInfo,
+        TableRowState.Success => Css.Classes.Table.RowStateSuccess,
+        TableRowState.Muted => Css.Classes.Table.RowStateMuted,
+        _ => null,
+    };
+
+    private string? _stateLabel
+    {
+        get
+        {
+            var key = TableRowStateText.Key(State);
+            return key is null ? null : CoreText[key].Value;
+        }
+    }
+}

@@ -68,6 +68,33 @@ public static class TableField
     /// <summary>CSS custom-property name for the heading casing.</summary>
     public const string HeaderTextTransform = "--flare-table-header-text-transform";
 
+    /// <summary>CSS custom-property name for the text and icon color of a deleted row.</summary>
+    public const string RowStateDeletedColor = "--flare-table-row-state-deleted-color";
+    /// <summary>CSS custom-property name for the background tint of a deleted row.</summary>
+    public const string RowStateDeletedTint = "--flare-table-row-state-deleted-tint";
+    /// <summary>CSS custom-property name for the decoration of a deleted row.</summary>
+    public const string RowStateDeletedDecoration = "--flare-table-row-state-deleted-decoration";
+    /// <summary>CSS custom-property name for the text and icon color of an error row.</summary>
+    public const string RowStateErrorColor = "--flare-table-row-state-error-color";
+    /// <summary>CSS custom-property name for the background tint of an error row.</summary>
+    public const string RowStateErrorTint = "--flare-table-row-state-error-tint";
+    /// <summary>CSS custom-property name for the text and icon color of a warning row.</summary>
+    public const string RowStateWarningColor = "--flare-table-row-state-warning-color";
+    /// <summary>CSS custom-property name for the background tint of a warning row.</summary>
+    public const string RowStateWarningTint = "--flare-table-row-state-warning-tint";
+    /// <summary>CSS custom-property name for the text and icon color of an informational row.</summary>
+    public const string RowStateInfoColor = "--flare-table-row-state-info-color";
+    /// <summary>CSS custom-property name for the background tint of an informational row.</summary>
+    public const string RowStateInfoTint = "--flare-table-row-state-info-tint";
+    /// <summary>CSS custom-property name for the text and icon color of a successful row.</summary>
+    public const string RowStateSuccessColor = "--flare-table-row-state-success-color";
+    /// <summary>CSS custom-property name for the background tint of a successful row.</summary>
+    public const string RowStateSuccessTint = "--flare-table-row-state-success-tint";
+    /// <summary>CSS custom-property name for the text and icon color of a muted row.</summary>
+    public const string RowStateMutedColor = "--flare-table-row-state-muted-color";
+    /// <summary>CSS custom-property name for the background tint of a muted row.</summary>
+    public const string RowStateMutedTint = "--flare-table-row-state-muted-tint";
+
     /// <summary>CSS custom-property name for the xs body cell font family.</summary>
     public const string CellXsFont = "--flare-table-cell-xs-font";
     /// <summary>CSS custom-property name for the xs body cell font weight.</summary>

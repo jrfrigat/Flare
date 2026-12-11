@@ -1288,6 +1288,7 @@ public class MaterialDesign3Tokens
 
     internal static readonly TableTokens Table = new()
     {
+        RowStateDeletedDecoration = "line-through",
     };
 
     internal static readonly TimePickerTokens TimePicker = new()

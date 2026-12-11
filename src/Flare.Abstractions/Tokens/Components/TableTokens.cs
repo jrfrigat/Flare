@@ -95,6 +95,45 @@ public sealed record TableTokens
     /// text as written.</summary>
     [CssVar(TableField.HeaderTextTransform)] public string HeaderTextTransform { get; init; } = "none";
 
+    /// <summary>Text and icon color of a row marked for deletion.</summary>
+    [CssVar(TableField.RowStateDeletedColor)] public string RowStateDeletedColor { get; init; } = Var(Css.Tokens.Color.Error);
+
+    /// <summary>Background tint of a row marked for deletion.</summary>
+    [CssVar(TableField.RowStateDeletedTint)] public string RowStateDeletedTint { get; init; } = Tint(TableField.RowStateDeletedColor);
+
+    /// <summary>Decoration of a row marked for deletion, as a CSS <c>text-decoration</c> value.</summary>
+    [CssVar(TableField.RowStateDeletedDecoration)] public required string RowStateDeletedDecoration { get; init; }
+
+    /// <summary>Text and icon color of an error row.</summary>
+    [CssVar(TableField.RowStateErrorColor)] public string RowStateErrorColor { get; init; } = Var(Css.Tokens.Color.Error);
+
+    /// <summary>Background tint of an error row.</summary>
+    [CssVar(TableField.RowStateErrorTint)] public string RowStateErrorTint { get; init; } = Tint(TableField.RowStateErrorColor);
+
+    /// <summary>Text and icon color of a warning row.</summary>
+    [CssVar(TableField.RowStateWarningColor)] public string RowStateWarningColor { get; init; } = Var(Css.Tokens.Color.Warning);
+
+    /// <summary>Background tint of a warning row.</summary>
+    [CssVar(TableField.RowStateWarningTint)] public string RowStateWarningTint { get; init; } = Tint(TableField.RowStateWarningColor);
+
+    /// <summary>Text and icon color of an informational row.</summary>
+    [CssVar(TableField.RowStateInfoColor)] public string RowStateInfoColor { get; init; } = Var(Css.Tokens.Color.Info);
+
+    /// <summary>Background tint of an informational row.</summary>
+    [CssVar(TableField.RowStateInfoTint)] public string RowStateInfoTint { get; init; } = Tint(TableField.RowStateInfoColor);
+
+    /// <summary>Text and icon color of a successful row.</summary>
+    [CssVar(TableField.RowStateSuccessColor)] public string RowStateSuccessColor { get; init; } = Var(Css.Tokens.Color.Success);
+
+    /// <summary>Background tint of a successful row.</summary>
+    [CssVar(TableField.RowStateSuccessTint)] public string RowStateSuccessTint { get; init; } = Tint(TableField.RowStateSuccessColor);
+
+    /// <summary>Text and icon color of a muted row.</summary>
+    [CssVar(TableField.RowStateMutedColor)] public string RowStateMutedColor { get; init; } = Var(Css.Tokens.Color.OnSurfaceVariant);
+
+    /// <summary>Background tint of a muted row.</summary>
+    [CssVar(TableField.RowStateMutedTint)] public string RowStateMutedTint { get; init; } = Tint(TableField.RowStateMutedColor);
+
     /// <summary>Body cell typography at the xs size.</summary>
     public TypeStyle CellTypographyXs { get; init; } = Style(
         Css.Tokens.Typography.BodySmall.Font, Css.Tokens.Typography.BodySmall.Weight,
@@ -142,6 +181,8 @@ public sealed record TableTokens
         Css.Tokens.Typography.TitleMedium.Font, Css.Tokens.Typography.TitleMedium.Weight,
         Css.Tokens.Typography.TitleMedium.Size, Css.Tokens.Typography.TitleMedium.Height,
         Css.Tokens.Typography.TitleMedium.Spacing);
+
+    private static string Tint(string color) => $"color-mix(in srgb, {Var(color)} 8%, transparent)";
 
     private static TypeStyle Style(string font, string weight, string size, string height, string spacing) => new()
     {

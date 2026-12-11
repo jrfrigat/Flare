@@ -115,7 +115,7 @@ public sealed class TableDensityTokenTests
     [Fact]
     public void PerSizeTypography_DefaultsToFlareTokens()
     {
-        var tokens = new TableTokens();
+        var tokens = new TableTokens { RowStateDeletedDecoration = "line-through" };
         var styleProperties = typeof(TableTokens).GetProperties()
             .Where(property => property.PropertyType == typeof(TypeStyle))
             .ToArray();

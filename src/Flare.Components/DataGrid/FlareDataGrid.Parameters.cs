@@ -241,6 +241,10 @@ public partial class FlareDataGrid<TItem>
     [Parameter] public Func<TItem, string>? RowClassFunc { get; set; }
     /// <summary>Returns an inline style string for each data row, given the row item.</summary>
     [Parameter] public Func<TItem, string>? RowStyleFunc { get; set; }
+    /// <summary>Returns the semantic state of each data row. The state is painted through the shared
+    /// table row-state tokens and announced to assistive technology; <see cref="TableRowState.None"/>
+    /// leaves the row unstyled. <see cref="RowClassFunc"/> and <see cref="RowStyleFunc"/> still apply.</summary>
+    [Parameter] public Func<TItem, TableRowState>? RowStateFunc { get; set; }
     /// <summary>Available page-size choices rendered in the pagination row-count selector. When empty the selector is hidden.</summary>
     [Parameter] public IReadOnlyList<int> RowsPerPageOptions { get; set; } = [];
     /// <summary>Aggregate definitions rendered as a footer row (Sum/Count/Average/Min/Max per column).</summary>

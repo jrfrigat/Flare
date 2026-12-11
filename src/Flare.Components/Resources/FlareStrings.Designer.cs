@@ -854,7 +854,61 @@ namespace Flare.Components.Resources {
                 return ResourceManager.GetString("DataGrid_ToggleColumns", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Deleted.
+        /// </summary>
+        public static string Table_RowStateDeleted {
+            get {
+                return ResourceManager.GetString("Table_RowStateDeleted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Error.
+        /// </summary>
+        public static string Table_RowStateError {
+            get {
+                return ResourceManager.GetString("Table_RowStateError", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Warning.
+        /// </summary>
+        public static string Table_RowStateWarning {
+            get {
+                return ResourceManager.GetString("Table_RowStateWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Info.
+        /// </summary>
+        public static string Table_RowStateInfo {
+            get {
+                return ResourceManager.GetString("Table_RowStateInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Success.
+        /// </summary>
+        public static string Table_RowStateSuccess {
+            get {
+                return ResourceManager.GetString("Table_RowStateSuccess", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Muted.
+        /// </summary>
+        public static string Table_RowStateMuted {
+            get {
+                return ResourceManager.GetString("Table_RowStateMuted", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Open date picker.
         /// </summary>

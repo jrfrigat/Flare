@@ -1188,6 +1188,12 @@
   <data name="DataGrid_RowDetailDesc" xml:space="preserve">
     <value>Expandable detail rows with RowDetailTemplate.</value>
   </data>
+  <data name="DataGrid_RowStateTitle" xml:space="preserve">
+    <value>Row State</value>
+  </data>
+  <data name="DataGrid_RowStateDesc" xml:space="preserve">
+    <value>Semantic row states - deleted, error, warning, info, success and muted - painted by the theme tokens.</value>
+  </data>
   <data name="DataGrid_ConditionalFormattingTitle" xml:space="preserve">
     <value>Conditional Formatting</value>
   </data>

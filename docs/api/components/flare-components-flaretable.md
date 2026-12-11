@@ -20,6 +20,7 @@
 | `HeaderContent` | `RenderFragment?` | `` | Parameter |  | Renders the header row(s) inside <thead>. |
 | `Hover` | `bool` | `true` | Parameter |  | Highlights the row under the cursor. |
 | `Items` | `IEnumerable<TItem>?` | `` | Parameter |  | The data items to display. When set, the component manages rendering. |
+| `RowStateFunc` | `Func<TItem, TableRowState>?` | `` | Parameter |  | Returns the semantic state of each typed row. Applies when Columns is set; raw and RowTemplate rows are owned by the caller and can use FlareTableRow instead. |
 | `RowTemplate` | `RenderFragment<TItem>?` | `` | Parameter |  | Renders a single data row for each item. |
 | `ShowFooter` | `bool` | `false` | Parameter |  | When true, renders a <tfoot> using FooterContent. |
 | `Size` | `FlareSize?` | `` | Parameter |  | Size of every control in the table's cells unless it supplies its own, and the step that selects the table's own density and typography. Null (the default) keeps each cell's own size and passes an enclosing FlareSizeScope through; Md leaves the default table look. |
@@ -39,6 +40,7 @@ This component exposes no documented public methods.
 
 ## Inheritance
 
+- `FlareLocalizedComponentBase`
 - `FlareComponentBase`
 - `ComponentBase`
 - `object`

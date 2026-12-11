@@ -77,6 +77,14 @@
   <data name="DataGrid_ColumnsLabel" xml:space="preserve"><value>Столбцы</value></data>
   <data name="DataGrid_RowsLabel" xml:space="preserve"><value>Строки:</value></data>
 
+  <!-- Table -->
+  <data name="Table_RowStateDeleted" xml:space="preserve"><value>Удалено</value></data>
+  <data name="Table_RowStateError" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="Table_RowStateWarning" xml:space="preserve"><value>Предупреждение</value></data>
+  <data name="Table_RowStateInfo" xml:space="preserve"><value>Информация</value></data>
+  <data name="Table_RowStateSuccess" xml:space="preserve"><value>Успешно</value></data>
+  <data name="Table_RowStateMuted" xml:space="preserve"><value>Приглушено</value></data>
+
   <!-- Dialog / ConfirmDialog -->
   <data name="Dialog_Yes" xml:space="preserve"><value>Да</value></data>
   <data name="Carousel_RoleDescription" xml:space="preserve"><value>карусель</value></data>

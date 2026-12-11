@@ -190,6 +190,18 @@ public static class DataGrid
     public const string RowSelected = "flare-datagrid__row--selected";
     /// <summary>The <c>flare-datagrid__row--editing</c> CSS class.</summary>
     public const string RowEditing = "flare-datagrid__row--editing";
+    /// <summary>The <c>flare-datagrid__row--deleted</c> CSS class.</summary>
+    public const string RowStateDeleted = "flare-datagrid__row--deleted";
+    /// <summary>The <c>flare-datagrid__row--error</c> CSS class.</summary>
+    public const string RowStateError = "flare-datagrid__row--error";
+    /// <summary>The <c>flare-datagrid__row--warning</c> CSS class.</summary>
+    public const string RowStateWarning = "flare-datagrid__row--warning";
+    /// <summary>The <c>flare-datagrid__row--info</c> CSS class.</summary>
+    public const string RowStateInfo = "flare-datagrid__row--info";
+    /// <summary>The <c>flare-datagrid__row--success</c> CSS class.</summary>
+    public const string RowStateSuccess = "flare-datagrid__row--success";
+    /// <summary>The <c>flare-datagrid__row--muted</c> CSS class.</summary>
+    public const string RowStateMuted = "flare-datagrid__row--muted";
     /// <summary>The <c>flare-datagrid__row--draggable</c> CSS class.</summary>
     /// <summary>The <c>flare-datagrid__group-header</c> CSS class.</summary>
     public const string GroupHeader = "flare-datagrid__group-header";

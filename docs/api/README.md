@@ -210,6 +210,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareTab`](components/flare-components-flaretab.md)
 - [`FlareTable`](components/flare-components-flaretable.md)
 - [`FlareTableOfContents`](components/flare-components-flaretableofcontents.md)
+- [`FlareTableRow`](components/flare-components-flaretablerow.md)
 - [`FlareTabs`](components/flare-components-flaretabs.md) — CSS modifiers derived from the presentation parameters of the tab set.
 - [`FlareTagField`](components/flare-components-flaretagfield.md)
 - [`FlareText`](components/flare-components-flaretext.md) — Renders a semantic HTML element (h1-h5, p) styled with the active theme's type scale. Uses BuildRenderTree to support dynamic element names - standard Razor cannot do this.
@@ -385,6 +386,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`Flare.Components.SubmenuPlacement`](enums/flare-components-submenuplacement.md) — Placement of the submenu relative to the parent item.
 - [`Flare.Components.TabInteractionType`](enums/flare-components-tabinteractiontype.md) — The kind of tab interaction reported to FlareTabs.OnPreviewInteraction.
 - [`Flare.Components.TabLabelRotation`](enums/flare-components-tablabelrotation.md) — Rotation applied to each tab's label in FlareTabs.
+- [`Flare.Components.TableRowState`](enums/flare-components-tablerowstate.md) — Semantic state of a table row. The state is presentation only: it tells the theme what the row means, and the theme decides the color, tint and decoration.
 - [`Flare.Components.TabsOverflow`](enums/flare-components-tabsoverflow.md) — How a FlareTabs bar handles the tabs that do not fit its width.
 - [`Flare.Components.TabsPlacement`](enums/flare-components-tabsplacement.md) — Side of the content the FlareTabs bar is placed on.
 - [`Flare.Components.TabsVariant`](enums/flare-components-tabsvariant.md) — Visual style of a FlareTabs bar, independent of the active theme. Each theme reskins the variants through its tokens, so a variant looks native everywhere (e.g. Filled is a solid accent pill). Four names mirror ButtonVariant (Text/Tonal/Filled/Outlined).

@@ -206,7 +206,20 @@ public partial class FlareDataGrid<TItem>
         var slots = _visibleSlots.ToList();
         var rows = _recordRows;
         var selected = _selection.Contains(item);
+        var rowState = RowStateFunc?.Invoke(item) ?? TableRowState.None;
+        var stateLabelAdded = false;
         var seq = 0;
+
+        void AddStateLabel()
+        {
+            if (stateLabelAdded || rowState == TableRowState.None) return;
+            stateLabelAdded = true;
+            builder.OpenElement(seq++, "span");
+            builder.AddAttribute(seq++, "class", Css.Classes.Visually.Hidden);
+            builder.AddContent(seq++, CoreText[TableRowStateText.Key(rowState)!]);
+            builder.CloseElement();
+        }
+
         for (var r = 0; r < rows; r++)
         {
             builder.OpenElement(seq++, "tr");
@@ -214,6 +227,7 @@ public partial class FlareDataGrid<TItem>
             var cls = $"{Css.Classes.DataGrid.Row} {Css.Classes.DataGrid.RecordRow}"
                 + (selected ? " " + Css.Classes.DataGrid.RowSelected : "")
                 + (r == 0 ? " " + Css.Classes.DataGrid.RecordFirst : "")
+                + (RowStateClass(rowState) is { Length: > 0 } stateClass ? " " + stateClass : "")
                 + (RowClassFunc?.Invoke(item) is { Length: > 0 } rc ? " " + rc : "");
             builder.AddAttribute(seq++, "class", cls);
             if (RowStyleFunc?.Invoke(item) is { Length: > 0 } rs) builder.AddAttribute(seq++, "style", rs);
@@ -226,6 +240,7 @@ public partial class FlareDataGrid<TItem>
                     builder.OpenElement(seq++, "td");
                     builder.AddAttribute(seq++, "class", Css.Classes.DataGrid.Td);
                     if (rows > 1) builder.AddAttribute(seq++, "rowspan", rows.ToString());
+                    AddStateLabel();
                     builder.CloseElement();
                 }
                 if (SelectionMode == SelectionMode.Multiple)
@@ -234,6 +249,7 @@ public partial class FlareDataGrid<TItem>
                     builder.AddAttribute(seq++, "class", $"{Css.Classes.DataGrid.Td} {Css.Classes.DataGrid.TdSelect}");
                     if (rows > 1) builder.AddAttribute(seq++, "rowspan", rows.ToString());
                     builder.AddEventStopPropagationAttribute(seq++, "onclick", true);
+                    AddStateLabel();
                     builder.OpenComponent<FlareCheckbox<bool>>(seq++);
                     builder.AddAttribute(seq++, "Value", selected);
                     builder.AddAttribute(seq++, "ValueChanged", EventCallback.Factory.Create<bool>(this, _ => HandleRowClickAsync(item)));
@@ -253,6 +269,7 @@ public partial class FlareDataGrid<TItem>
                         builder.AddAttribute(seq++, "class", Css.Classes.DataGrid.Td);
                         var width = CompositeHostColumns(slot);
                         if (width > 1) builder.AddAttribute(seq++, "colspan", width.ToString());
+                        AddStateLabel();
                         builder.CloseElement();
                     }
                     else
@@ -263,6 +280,7 @@ public partial class FlareDataGrid<TItem>
                             builder.AddAttribute(seq++, "class", $"{Css.Classes.DataGrid.Td} {Css.Classes.DataGrid.TdComposite}");
                             if (_stacked && !string.IsNullOrWhiteSpace(field.Title)) builder.AddAttribute(seq++, "data-label", field.Title);
                             if (span > 1) builder.AddAttribute(seq++, "colspan", span.ToString());
+                            AddStateLabel();
                             if (field.Template is not null) builder.AddContent(seq++, field.Template(item));
                             else builder.AddContent(seq++, field.Field?.Invoke(item)?.ToString());
                             builder.CloseElement();
@@ -279,6 +297,7 @@ public partial class FlareDataGrid<TItem>
                     if (_stacked && !string.IsNullOrWhiteSpace(slot.Title)) builder.AddAttribute(seq++, "data-label", slot.Title);
                     if (rows > 1) builder.AddAttribute(seq++, "rowspan", rows.ToString());
                     if (slot.StyleFunc?.Invoke(item) is { Length: > 0 } cs) builder.AddAttribute(seq++, "style", cs);
+                    AddStateLabel();
                     builder.AddContent(seq++, RenderCell(slot, item));
                     builder.CloseElement();
                 }

@@ -1315,6 +1315,7 @@ internal static class MaterialDesign2Tokens
 
     internal static readonly TableTokens Table = new()
     {
+        RowStateDeletedDecoration = "line-through",
     };
 
     internal static readonly TimePickerTokens TimePicker = new()

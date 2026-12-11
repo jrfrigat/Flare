@@ -1188,6 +1188,12 @@
   <data name="DataGrid_RowDetailDesc" xml:space="preserve">
     <value>Разворачиваемые строки деталей с RowDetailTemplate.</value>
   </data>
+  <data name="DataGrid_RowStateTitle" xml:space="preserve">
+    <value>Состояние строки</value>
+  </data>
+  <data name="DataGrid_RowStateDesc" xml:space="preserve">
+    <value>Семантические состояния строки - удалено, ошибка, предупреждение, информация, успех и приглушено - рисуются токенами темы.</value>
+  </data>
   <data name="DataGrid_ConditionalFormattingTitle" xml:space="preserve">
     <value>Условное форматирование</value>
   </data>

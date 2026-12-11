@@ -217,6 +217,7 @@ This component exposes no documented public methods.
 - `FlareTab`
 - `FlareTable`
 - `FlareTableOfContents`
+- `FlareTableRow`
 - `FlareTabs`
 - `FlareTagField`
 - `FlareText`

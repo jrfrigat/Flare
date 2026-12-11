@@ -79,6 +79,40 @@
     background: var(--flare-stripe-bg);
 }
 
+/* A row state is a semantic status: its tint is the base paint (zero specificity, so the stripe,
+   hover and any theme layer above it still win) and the text color/decoration persist through them.
+   The base row class is the hook the state modifiers extend; it declares nothing of its own, like
+   the default size step below. */
+.flare-table__row {
+}
+:where(.flare-table__row--deleted) {
+    color: var(--flare-table-row-state-deleted-color);
+    background: var(--flare-table-row-state-deleted-tint);
+}
+.flare-table__row--deleted > td {
+    text-decoration: var(--flare-table-row-state-deleted-decoration);
+}
+:where(.flare-table__row--error) {
+    color: var(--flare-table-row-state-error-color);
+    background: var(--flare-table-row-state-error-tint);
+}
+:where(.flare-table__row--warning) {
+    color: var(--flare-table-row-state-warning-color);
+    background: var(--flare-table-row-state-warning-tint);
+}
+:where(.flare-table__row--info) {
+    color: var(--flare-table-row-state-info-color);
+    background: var(--flare-table-row-state-info-tint);
+}
+:where(.flare-table__row--success) {
+    color: var(--flare-table-row-state-success-color);
+    background: var(--flare-table-row-state-success-tint);
+}
+:where(.flare-table__row--muted) {
+    color: var(--flare-table-row-state-muted-color);
+    background: var(--flare-table-row-state-muted-tint);
+}
+
 .flare-table--hover tbody tr:hover {
     background: var(--flare-state-hover-layer);
 }

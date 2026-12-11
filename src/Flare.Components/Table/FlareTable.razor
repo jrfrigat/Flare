@@ -1,6 +1,6 @@
 @namespace Flare.Components
 @typeparam TItem
-@inherits FlareComponentBase
+@inherits FlareLocalizedComponentBase
 
 <div class="@Css.Classes.Table.Container @(_stickyClass)">
     <FlareSizeScope Size="@EffectiveSize">
@@ -158,6 +158,11 @@
     /// passes an enclosing <see cref="FlareSizeScope"/> through; Md leaves the default table look.</summary>
     [Parameter] public FlareSize? Size { get; set; }
 
+    /// <summary>Returns the semantic state of each typed row. Applies when <see cref="Columns"/> is set;
+    /// raw and <see cref="RowTemplate"/> rows are owned by the caller and can use
+    /// <see cref="FlareTableRow"/> instead.</summary>
+    [Parameter] public Func<TItem, TableRowState>? RowStateFunc { get; set; }
+
     [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
 
     private FlareSize? EffectiveSize => Size ?? FlareSizeResolver.Find(SizeContext);
@@ -234,10 +239,16 @@
         {
             if (Columns is { } columns)
             {
-                <tr>
-                    @foreach (var column in columns)
+                var rowState = RowStateFunc?.Invoke(item) ?? TableRowState.None;
+                <tr class="@(Css.Classes.Table.Row + (RowStateClass(rowState) is { Length: > 0 } stateClass ? " " + stateClass : ""))">
+                    @for (var i = 0; i < columns.Count; i++)
                     {
+                        var column = columns[i];
                         <td>
+                            @if (i == 0 && rowState != TableRowState.None)
+                            {
+                                @RowStateLabel(rowState)
+                            }
                             @if (column.Cell is { } cell)
                             {
                                 @cell(item)
@@ -256,5 +267,19 @@
             }
         }
     </text>;
+
+    private static string? RowStateClass(TableRowState state) => state switch
+    {
+        TableRowState.Deleted => Css.Classes.Table.RowStateDeleted,
+        TableRowState.Error => Css.Classes.Table.RowStateError,
+        TableRowState.Warning => Css.Classes.Table.RowStateWarning,
+        TableRowState.Info => Css.Classes.Table.RowStateInfo,
+        TableRowState.Success => Css.Classes.Table.RowStateSuccess,
+        TableRowState.Muted => Css.Classes.Table.RowStateMuted,
+        _ => null,
+    };
+
+    private RenderFragment RowStateLabel(TableRowState state) =>
+        @<FlareVisuallyHidden>@CoreText[TableRowStateText.Key(state)!]</FlareVisuallyHidden>;
 
 }
