@@ -60,6 +60,7 @@ public partial class FlarePopup
     private bool _requestedOpen;
     private bool _requestedMatchWidth;
     private string? _requestedAnchorId;
+    private string? _requestedStyle;
     private long _syncGeneration;
     private bool _disposed;
 
@@ -80,40 +81,50 @@ public partial class FlarePopup
         var open = Open;
         var matchWidth = MatchWidth;
         var anchorId = Anchor.Id;
+        var style = Style;
         // Placement inputs are not part of the open/close state: MatchWidth, the anchor or the resize
         // switch can change while the panel stays open, and the panel has to follow without a reopen.
         var optionsChanged = matchWidth != _requestedMatchWidth || anchorId != _requestedAnchorId
             || Resizable != _requestedResizable;
+        // A caller style (a user-resized panel, a value-driven width) is written as the style
+        // ATTRIBUTE by Blazor, which replaces every inline property the placement engine wrote.
+        // Re-place after such a render; without it the panel drops from fixed back to its resting
+        // absolute position - inside the header it was meant to escape.
+        var styleChanged = !string.Equals(style, _requestedStyle, StringComparison.Ordinal);
         if (_pendingSync is not { IsCompleted: false } && open == _requestedOpen && open == _registered
-            && !optionsChanged)
+            && !optionsChanged && !styleChanged)
             return Task.CompletedTask;
         if (open != _requestedOpen) _syncGeneration++;
         _requestedOpen = open;
         _requestedMatchWidth = matchWidth;
         _requestedAnchorId = anchorId;
         _requestedResizable = Resizable;
+        _requestedStyle = style;
         var generation = _syncGeneration;
         // Focus and parameter changes can render again while placement or dismissal is awaiting JS.
         // Queue the complete lifecycle, keeping the element belonging to each opening.
         return _pendingSync = _pendingSync is { IsCompleted: false } pending
-            ? SyncAfterAsync(pending, generation, open, Anchor, _panel, DismissRoot, MatchWidth)
-            : SyncCoreAsync(generation, open, Anchor, _panel, DismissRoot, MatchWidth);
+            ? SyncAfterAsync(pending, generation, open, Anchor, _panel, DismissRoot, MatchWidth, styleChanged)
+            : SyncCoreAsync(generation, open, Anchor, _panel, DismissRoot, MatchWidth, styleChanged);
     }
 
     private async Task SyncAfterAsync(Task pending, long generation, bool open, ElementReference anchor,
-        ElementReference panel, ElementReference dismissRoot, bool matchWidth)
+        ElementReference panel, ElementReference dismissRoot, bool matchWidth, bool styleChanged)
     {
         await pending;
-        await SyncCoreAsync(generation, open, anchor, panel, dismissRoot, matchWidth);
+        await SyncCoreAsync(generation, open, anchor, panel, dismissRoot, matchWidth, styleChanged);
     }
 
     private async Task SyncCoreAsync(long generation, bool open, ElementReference anchor,
-        ElementReference panel, ElementReference dismissRoot, bool matchWidth)
+        ElementReference panel, ElementReference dismissRoot, bool matchWidth, bool styleChanged)
     {
         // A queued close must release the old element even when a newer opening is already requested.
         if (_disposed || (open && generation != _syncGeneration)) return;
         // The layer itself re-places when its options changed, so it decides whether this is a no-op.
+        var wasPlaced = _layer.Placed;
         await _layer.SyncAsync(Overlay, open, anchor, panel, new AnchoredPanelOptions { MatchWidth = matchWidth });
+        if (open && styleChanged && wasPlaced)
+            await _layer.ForceAsync(Overlay, anchor, panel, new AnchoredPanelOptions { MatchWidth = matchWidth });
         // The grip exists only while the panel is placed; registering it before placement would hand
         // the gesture an element the engine has not positioned yet.
         await SyncResizeAsync();
