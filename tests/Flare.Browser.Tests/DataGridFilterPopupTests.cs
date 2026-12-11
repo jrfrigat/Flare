@@ -68,11 +68,26 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
         await page.Mouse.DownAsync();
         await page.Mouse.MoveAsync(x + 140, y + 90, new() { Steps = 12 });
         await page.Mouse.UpAsync();
+        // The pointer-up handler stores the size and re-renders the panel; let that render land before
+        // measuring, or the test sees the pre-render box and misses a lost placement.
+        await page.WaitForTimeoutAsync(300);
 
         var resized = await menu.BoundingBoxAsync();
         Assert.NotNull(resized);
         Assert.True(resized!.Width > before.Width + 60, $"width {before.Width} -> {resized.Width}");
         Assert.True(resized.Height > before.Height + 40, $"height {before.Height} -> {resized.Height}");
+
+        // The resize re-renders the panel with its size style; the placement engine's fixed position
+        // must survive that render, or the panel falls back into the header and disappears. The
+        // re-place may shift or flip the panel, so assert it stays fixed and inside the viewport
+        // rather than pinning its old coordinates.
+        var position = await menu.EvaluateAsync<string>("el => getComputedStyle(el).position");
+        Assert.Equal("fixed", position);
+        await Expect(menu).ToBeVisibleAsync();
+        Assert.True(resized.X >= -1 && resized.X + resized.Width <= 1001,
+            $"the panel left the viewport horizontally: {resized.X:0.#}+{resized.Width:0.#}");
+        Assert.True(resized.Y >= -1 && resized.Y + resized.Height <= 801,
+            $"the panel left the viewport vertically: {resized.Y:0.#}+{resized.Height:0.#}");
 
         // Closing and reopening applies the remembered size.
         await page.Keyboard.PressAsync("Escape");

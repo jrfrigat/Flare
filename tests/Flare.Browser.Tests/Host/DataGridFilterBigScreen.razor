@@ -10,6 +10,7 @@
     <div id="grid-shell" style="inline-size:900px;padding:1rem">
         <span id="page-probe" data-renders="@_pageRenders"></span>
         <FlareDataGrid TItem="Product" Items="@_items" FilterMode="DataGridFilterMode.Menu"
+                       FilterMenuMaxHeight="12rem"
                        RowClassFunc="@RowClass">
             <Columns>
                 <FlareColumn Title="Code" Field="@(p => p.Code)" Sortable="true" Filterable="true">
