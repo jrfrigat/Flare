@@ -13,6 +13,15 @@ public static class Table
     public const string Bordered = "flare-table--bordered";
     /// <summary>The <c>flare-table--dense</c> CSS class.</summary>
     public const string Dense = "flare-table--dense";
+    /// <summary>The <c>flare-table--size-xs</c> CSS class: the table's size step selects its density
+    /// and cell typography tokens.</summary>
+    public const string SizeXs = "flare-table--size-xs";
+    /// <summary>The <c>flare-table--size-sm</c> CSS class.</summary>
+    public const string SizeSm = "flare-table--size-sm";
+    /// <summary>The <c>flare-table--size-lg</c> CSS class.</summary>
+    public const string SizeLg = "flare-table--size-lg";
+    /// <summary>The <c>flare-table--size-xl</c> CSS class.</summary>
+    public const string SizeXl = "flare-table--size-xl";
     /// <summary>The <c>flare-table-container--sticky</c> CSS class.</summary>
     public const string StickyContainer = "flare-table-container--sticky";
     /// <summary>The <c>flare-table__thead</c> CSS class.</summary>

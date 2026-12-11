@@ -11,7 +11,9 @@
             @* Fields register their control ids here so the validation summary can link a message to
                the field that produced it. *@
             <CascadingValue Value="_fieldRegistry" IsFixed="true">
-                @ChildContent
+                <FlareSizeScope Size="@Size">
+                    @ChildContent
+                </FlareSizeScope>
             </CascadingValue>
         </CascadingValue>
     </EditForm>
@@ -30,6 +32,10 @@
     [Parameter] public FormLayout Layout { get; set; } = FormLayout.Vertical;
     /// <summary>Reduces spacing and padding of form fields when true.</summary>
     [Parameter] public bool Dense { get; set; }
+
+    /// <summary>Size every field in the form uses unless it supplies its own. Null (the default) keeps
+    /// each field's own size and passes an enclosing <see cref="FlareSizeScope"/> through.</summary>
+    [Parameter] public FlareSize? Size { get; set; }
 
     protected override string ComponentCssClass => Css.Classes.Form.Root;
 

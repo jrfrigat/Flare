@@ -3,7 +3,8 @@
 @inherits FlareComponentBase
 
 <div class="@Css.Classes.Table.Container @(_stickyClass)">
-    <table class="@BuildCssClass(_stripedClass, _hoverClass, _borderedClass, _denseClass)"
+    <FlareSizeScope Size="@EffectiveSize">
+    <table class="@BuildCssClass(_stripedClass, _hoverClass, _borderedClass, _denseClass, _sizeClass)"
            style="@Style"
            @attributes="AdditionalAttributes">
 
@@ -87,6 +88,7 @@
             }
         }
     </table>
+    </FlareSizeScope>
 </div>
 
 @code {
@@ -150,6 +152,24 @@
 
     /// <summary>Reduces cell padding for a denser layout (consistent with other components' Dense).</summary>
     [Parameter] public bool Dense { get; set; }
+
+    /// <summary>Size of every control in the table's cells unless it supplies its own, and the step that
+    /// selects the table's own density and typography. Null (the default) keeps each cell's own size and
+    /// passes an enclosing <see cref="FlareSizeScope"/> through; Md leaves the default table look.</summary>
+    [Parameter] public FlareSize? Size { get; set; }
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize? EffectiveSize => Size ?? FlareSizeResolver.Find(SizeContext);
+
+    private string _sizeClass => EffectiveSize switch
+    {
+        FlareSize.Xs => Css.Classes.Table.SizeXs,
+        FlareSize.Sm => Css.Classes.Table.SizeSm,
+        FlareSize.Lg => Css.Classes.Table.SizeLg,
+        FlareSize.Xl => Css.Classes.Table.SizeXl,
+        _ => string.Empty,
+    };
 
     /// <summary>Pins the table header while the body scrolls.</summary>
     [Parameter] public bool StickyHeader { get; set; }

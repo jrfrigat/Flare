@@ -2,34 +2,36 @@
 @inherits FlareLocalizedComponentBase
 
 <div class="@BuildCssClass(Dense ? Css.Classes.Ide.Toolbar.Dense : null)" role="toolbar" style="@Style" @attributes="AdditionalAttributes">
-    @ChildContent
-    @for (var index = 0; index < _ordered.Count; index++)
-    {
-        var group = _ordered[index];
-        var position = index;
-        <div @key="group.Key" role="group" aria-label="@group.Label" class="@Css.Classes.Ide.Toolbar.Group"
-             @ondragover:preventDefault="@CanReorder" @ondrop="@(() => DropAsync(position))">
-            @if (Reorderable && ShowReorderHandles)
-            {
-                <FlareMenu>
-                    <Activator Context="menu">
-                        <button type="button" @ref="_handles[group.Key]" @attributes="menu.Attributes"
-                                class="@Css.Classes.Ide.Toolbar.Handle" aria-label="@($"{Text["Group_Move"]}: {group.Label}")"
-                                disabled="@(!CanReorder)" draggable="@(CanReorder ? "true" : null)"
-                                @ondragstart="@(() => BeginDrag(group))" @ondragend="@EndDrag"></button>
-                    </Activator>
-                    <ChildContent>
-                        <FlareMenuItem Disabled="@(position == 0 || !CanReorder)"
-                                       OnClick="@(() => MoveAsync(group, position - 1))">@Text["Group_Earlier"]</FlareMenuItem>
-                        <FlareMenuItem Disabled="@(position == _ordered.Count - 1 || !CanReorder)"
-                                       OnClick="@(() => MoveAsync(group, position + 1))">@Text["Group_Later"]</FlareMenuItem>
-                    </ChildContent>
-                </FlareMenu>
-            }
-            @group.Content
-        </div>
-    }
-    @TrailingContent
+    <FlareSizeScope Size="@Size">
+        @ChildContent
+        @for (var index = 0; index < _ordered.Count; index++)
+        {
+            var group = _ordered[index];
+            var position = index;
+            <div @key="group.Key" role="group" aria-label="@group.Label" class="@Css.Classes.Ide.Toolbar.Group"
+                 @ondragover:preventDefault="@CanReorder" @ondrop="@(() => DropAsync(position))">
+                @if (Reorderable && ShowReorderHandles)
+                {
+                    <FlareMenu>
+                        <Activator Context="menu">
+                            <button type="button" @ref="_handles[group.Key]" @attributes="menu.Attributes"
+                                    class="@Css.Classes.Ide.Toolbar.Handle" aria-label="@($"{Text["Group_Move"]}: {group.Label}")"
+                                    disabled="@(!CanReorder)" draggable="@(CanReorder ? "true" : null)"
+                                    @ondragstart="@(() => BeginDrag(group))" @ondragend="@EndDrag"></button>
+                        </Activator>
+                        <ChildContent>
+                            <FlareMenuItem Disabled="@(position == 0 || !CanReorder)"
+                                           OnClick="@(() => MoveAsync(group, position - 1))">@Text["Group_Earlier"]</FlareMenuItem>
+                            <FlareMenuItem Disabled="@(position == _ordered.Count - 1 || !CanReorder)"
+                                           OnClick="@(() => MoveAsync(group, position + 1))">@Text["Group_Later"]</FlareMenuItem>
+                        </ChildContent>
+                    </FlareMenu>
+                }
+                @group.Content
+            </div>
+        }
+        @TrailingContent
+    </FlareSizeScope>
 </div>
 
 @code {
@@ -42,6 +44,10 @@
 
     /// <summary>Tightens spacing and button size for a denser bar.</summary>
     [Parameter] public bool Dense { get; set; }
+
+    /// <summary>Size every control in the toolbar uses unless it supplies its own. Null (the default)
+    /// keeps each control's own size and passes an enclosing <see cref="FlareSizeScope"/> through.</summary>
+    [Parameter] public FlareSize? Size { get; set; }
 
     /// <summary>Groups in their default order. Keys must be unique within the toolbar.</summary>
     [Parameter] public IReadOnlyList<IdeToolbarGroup>? Groups { get; set; }

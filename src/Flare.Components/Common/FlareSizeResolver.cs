@@ -30,4 +30,16 @@ public static class FlareSizeResolver
         }
         return best ?? ownSize;
     }
+
+    /// <summary>Returns the nearest size supplied by the context chain, or null when no layer sets one.
+    /// Containers use it to pick their own size class when they have no explicit Size.</summary>
+    /// <param name="context">The nearest cascaded size layer, or null when there is none.</param>
+    /// <returns>The nearest non-null size step, or null.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static FlareSize? Find(IFlareSizeContext? context)
+    {
+        for (var layer = context; layer is not null; layer = layer.Outer)
+            if (layer.Size is { } size) return size;
+        return null;
+    }
 }
