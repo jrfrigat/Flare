@@ -21,6 +21,7 @@ public sealed record PageHeaderTokens
     /// <summary>Line under the header, as a CSS <c>border-bottom</c> value.</summary>
     [CssVar(PageHeaderField.BorderBottom)] public required string BorderBottom { get; init; }
 
-    /// <summary>Casing of the eyebrow above the title, as a CSS <c>text-transform</c> value.</summary>
-    [CssVar(PageHeaderField.EyebrowTextTransform)] public required string EyebrowTextTransform { get; init; }
+    /// <summary>Casing of the eyebrow above the title, as a CSS <c>text-transform</c> value. The
+    /// default leaves the text as written.</summary>
+    [CssVar(PageHeaderField.EyebrowTextTransform)] public string EyebrowTextTransform { get; init; } = "none";
 }
