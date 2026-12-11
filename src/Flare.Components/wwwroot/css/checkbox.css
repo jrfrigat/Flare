@@ -8,8 +8,13 @@
        theme ramp. The medium step is named rather than assumed, so .flare-checkbox--md describes the
        size instead of being an empty marker for "whatever the base rule happened to set". */
     --_cb-size: var(--flare-checkbox-size-md);
-    /* Half the difference between the halo diameter and the box, used as the shadow spread below. */
-    --_cb-state-layer-spread: calc((var(--flare-checkbox-state-layer-size) - var(--_cb-size)) / 2);
+    /* The state layer's paint, shared by the disc and its halo so the two can never diverge. A hover
+       rule repoints it; the ::before below consumes it in both properties. */
+    --_cb-state-color: transparent;
+    /* Half the difference between the halo diameter and the box, used as the shadow spread below.
+       max() states the theme contract - the halo is never smaller than the box - and keeps a theme
+       that breaks it from producing a negative, fully clipped shadow. */
+    --_cb-state-layer-spread: max(0px, calc((var(--flare-checkbox-state-layer-size) - var(--_cb-size)) / 2));
 }
 
 /* Label before the checkbox */
@@ -30,8 +35,8 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: transparent;
-    box-shadow: 0 0 0 var(--_cb-state-layer-spread) transparent;
+    background: var(--_cb-state-color);
+    box-shadow: 0 0 0 var(--_cb-state-layer-spread) var(--_cb-state-color);
     transition:
         background var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard),
         box-shadow var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
@@ -39,15 +44,13 @@
 }
 
 /* State layer is token-gated - set these tokens to transparent for no halo */
-.flare-checkbox:not(.flare-checkbox--disabled):hover .flare-checkbox__container::before {
-    background: var(--flare-checkbox-state-layer-hover);
-    box-shadow: 0 0 0 var(--_cb-state-layer-spread) var(--flare-checkbox-state-layer-hover);
+.flare-checkbox:not(.flare-checkbox--disabled):hover {
+    --_cb-state-color: var(--flare-checkbox-state-layer-hover);
 }
 
 /* When checked - use primary tint for the state layer */
-.flare-checkbox:not(.flare-checkbox--disabled):has(.flare-checkbox__input:checked):hover .flare-checkbox__container::before {
-    background: var(--flare-checkbox-state-layer-hover-checked);
-    box-shadow: 0 0 0 var(--_cb-state-layer-spread) var(--flare-checkbox-state-layer-hover-checked);
+.flare-checkbox:not(.flare-checkbox--disabled):has(.flare-checkbox__input:checked):hover {
+    --_cb-state-color: var(--flare-checkbox-state-layer-hover-checked);
 }
 
 .flare-checkbox__input {

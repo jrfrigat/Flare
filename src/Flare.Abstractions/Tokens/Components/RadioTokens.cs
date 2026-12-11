@@ -25,8 +25,10 @@ public sealed record RadioTokens
     /// <summary>Extra-large ring diameter.</summary>
     [CssVar(Radio.SizeXl)] public required string SizeXl { get; init; }
 
-    /// <summary>Diameter of the state-layer halo drawn around the ring; a theme sets it to match the ring
-    /// size it chose.</summary>
+    /// <summary>Diameter of the state-layer halo drawn around the ring. A theme sets it to match the ring
+    /// size it chose, and it must be at least as large as the largest ring step: core paints the halo as
+    /// the ring plus a shadow spread, so a smaller halo cannot be drawn. <c>SelectionHaloSizeTests</c>
+    /// holds this contract for every in-box theme.</summary>
     [CssVar(Radio.StateLayerSize)] public required string StateLayerSize { get; init; }
     /// <summary>Background of the state-layer halo on hover while unselected.</summary>
     [CssVar(Radio.StateLayerHover)] public string StateLayerHover { get; init; } = $"color-mix(in srgb, {Var(Css.Tokens.Color.OnSurface)} 8%, transparent)";

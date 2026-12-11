@@ -25,7 +25,10 @@ public sealed record CheckboxTokens
     /// <summary>Extra-large box size.</summary>
     [CssVar(Checkbox.SizeXl)] public required string SizeXl { get; init; }
 
-    /// <summary>Diameter of the state-layer halo drawn around the box; a theme sizes it to the box it chose.</summary>
+    /// <summary>Diameter of the state-layer halo drawn around the box. A theme sizes it to the box it
+    /// chose, and it must be at least as large as the largest box step: core paints the halo as the box
+    /// plus a shadow spread, so a smaller halo cannot be drawn. <c>SelectionHaloSizeTests</c> holds this
+    /// contract for every in-box theme.</summary>
     [CssVar(Checkbox.StateLayerSize)] public required string StateLayerSize { get; init; }
     /// <summary>Border (outline) thickness of the box.</summary>
     [CssVar(Checkbox.BorderWidth)] public required string BorderWidth { get; init; }
