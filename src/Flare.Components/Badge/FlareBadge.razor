@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
+@implements IFlareSized
 
 <div class="@BuildCssClass(_originClass, _standaloneClass, _sizeClass)" style="@Style" @attributes="AdditionalAttributes">
     @ChildContent
@@ -41,12 +42,17 @@
     /// <summary>Semantic color of the badge indicator.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
     /// <summary>Indicator size (Xs..Xl) on the shared scale; medium is the default. Each theme decides what
-    /// a step measures.</summary>
+    /// a step measures. When the caller does not supply it, the nearest <see cref="FlareSizeScope"/> supplies
+    /// the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
 
     protected override string ComponentCssClass => Css.Classes.Badge.Root;
 
-    private string _sizeClass => Size switch
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
+
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Xs => Css.Classes.Badge.SizeXs,
         FlareSize.Sm => Css.Classes.Badge.SizeSm,

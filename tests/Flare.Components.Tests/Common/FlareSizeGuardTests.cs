@@ -5,22 +5,14 @@ namespace Flare.Components.Tests;
 
 public class FlareSizeGuardTests
 {
-    // Components whose Size adoption lands in TASK-1241..TASK-1243. Entries are removed together with
-    // those tasks; an empty set means every sized component uses the shared context.
+    // The DataGrid chrome components are adopted with the grid itself in TASK-1247. An empty set means
+    // every sized component uses the shared context.
     private static readonly HashSet<string> Pending = new(StringComparer.Ordinal)
     {
         "Flare.Components.DataGridFilterInput",
-        "Flare.Components.FlareAvatar",
-        "Flare.Components.FlareAvatarGroup",
-        "Flare.Components.FlareBadge",
-        "Flare.Components.FlareChip",
         "Flare.Components.FlareDataGridFilterPresets",
         "Flare.Components.FlareDataGridPager",
         "Flare.Components.FlareDataGridQuickFilter",
-        "Flare.Components.FlareMeter",
-        "Flare.Components.FlarePagination",
-        "Flare.Components.FlareProgressBase",
-        "Flare.Components.FlareStat",
     };
 
     [Fact]

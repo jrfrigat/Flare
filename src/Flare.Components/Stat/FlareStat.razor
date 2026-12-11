@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
+@implements IFlareSized
 
 @* One metric, not its surface: a tile is this inside a FlareCard, a row of tiles is a FlareGrid of those.
    The group's name reads the metric the way a sighted reader takes it in - "Revenue: 1,200 USD". *@
@@ -77,12 +78,17 @@
     [Parameter] public RenderFragment? CaptionContent { get; set; }
 
     /// <summary>Size of the value's type: <see cref="FlareSize.Sm"/>, <see cref="FlareSize.Md"/> (default) or
-    /// <see cref="FlareSize.Lg"/>. Extra sizes map to the nearest of the three.</summary>
+    /// <see cref="FlareSize.Lg"/>. Extra sizes map to the nearest of the three. When the caller does not
+    /// supply it, the nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
 
     protected override string ComponentCssClass => Css.Classes.Stat.Root;
 
-    private string _sizeClass => Size switch
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
+
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Xs or FlareSize.Sm => Css.Classes.Stat.SizeSm,
         FlareSize.Lg or FlareSize.Xl => Css.Classes.Stat.SizeLg,

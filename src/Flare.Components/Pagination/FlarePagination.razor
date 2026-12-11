@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
+@implements IFlareSized
 
 <nav class="@BuildCssClass(_sizeClass, _colorClass)" style="@_inlineStyle" aria-label="@_navAriaLabel" @attributes="AdditionalAttributes">
     @if (ShowInfo && TotalItems > 0)
@@ -95,7 +96,8 @@
     [Parameter] public RenderFragment<PaginationInfoContext>? InfoTemplate { get; set; }
     /// <summary>Accessible label for the pagination nav element.</summary>
     [Parameter] public string? AriaLabel { get; set; }
-    /// <summary>Size of the pagination controls.</summary>
+    /// <summary>Size of the pagination controls. When the caller does not supply it, the nearest
+    /// <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Semantic color applied to the active page button.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
@@ -118,7 +120,11 @@
 
     private string _navAriaLabel => !string.IsNullOrEmpty(AriaLabel) ? AriaLabel : (CoreText["Nav_Pagination"]);
 
-    private string _sizeClass => Size switch
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
+
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Xs => Css.Classes.Pagination.SizeXs,
         FlareSize.Sm => Css.Classes.Pagination.SizeSm,

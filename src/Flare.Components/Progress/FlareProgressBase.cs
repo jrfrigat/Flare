@@ -9,7 +9,7 @@ namespace Flare.Components;
 /// the track, the arc, the buffer, the zones, the ring geometry - differs between the two, which is
 /// why they are separate components rather than one with a variant switch.
 /// </summary>
-public abstract class FlareProgressBase : FlareComponentBase
+public abstract class FlareProgressBase : FlareComponentBase, IFlareSized
 {
     /// <summary>Percentage value (0-100); null for indeterminate mode. A non-finite value
     /// (<see cref="double.NaN"/>, positive or negative infinity) is treated as not given, so ARIA and
@@ -19,9 +19,14 @@ public abstract class FlareProgressBase : FlareComponentBase
     /// <summary>
     /// Size step on the shared <see cref="FlareSize"/> scale, the same one <see cref="FlareSlider"/>
     /// and <see cref="FlareMeter"/> use. It selects which per-size theme token the CSS reads and
-    /// carries no geometry of its own, so the theme owns what each step is worth.
+    /// carries no geometry of its own, so the theme owns what each step is worth. When the caller does
+    /// not supply it, the nearest <see cref="FlareSizeScope"/> supplies the step.
     /// </summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
 
     /// <summary>Semantic color applied to the progress indicator.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
@@ -52,7 +57,7 @@ public abstract class FlareProgressBase : FlareComponentBase
         Color.IsCustom ? $"{Css.Tokens.LocalColor.Main}:{Color.Value};" : string.Empty;
 
     /// <summary>The size class only selects a theme token; it carries no measurement itself.</summary>
-    private protected string SizeClass => Size switch
+    private protected string SizeClass => EffectiveSize switch
     {
         FlareSize.Sm => Css.Classes.Progress.SizeSm,
         FlareSize.Md => Css.Classes.Progress.SizeMd,

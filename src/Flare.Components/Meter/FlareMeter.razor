@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
+@implements IFlareSized
 @using System.Globalization
 
 @* Segmented "meter" bar: shows how a whole divides into proportional colored parts - a latency
@@ -63,8 +64,12 @@
 
     protected override string ComponentCssClass => Css.Classes.Meter.Root;
 
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
+
     // The size class only selects which per-size theme token the CSS reads; it carries no geometry itself.
-    private string _sizeClass => Size switch
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Sm => Css.Classes.Meter.SizeSm,
         FlareSize.Md => Css.Classes.Meter.SizeMd,

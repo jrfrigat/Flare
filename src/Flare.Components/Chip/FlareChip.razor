@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
+@implements IFlareSized
 
 @* A span, not a div: a chip is an inline run - a tag beside prose, a label in a table cell - and a div
    inside a <p> is invalid. It has always painted as inline-flex, so nothing moves.
@@ -51,7 +52,8 @@
     [Parameter] public RenderFragment? LeadingIcon { get; set; }
     /// <summary>Avatar content rendered at the leading edge (takes precedence over <see cref="LeadingIcon"/>).</summary>
     [Parameter] public RenderFragment? AvatarContent { get; set; }
-    /// <summary>Size of the chip.</summary>
+    /// <summary>Size of the chip. When the caller does not supply it, the nearest
+    /// <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Whether the chip is in a selected/active state.</summary>
     [Parameter] public bool Selected { get; set; }
@@ -138,7 +140,11 @@
 
     // Custom/dynamic -> inline --fc-main (fg/border/selected-bg) + --fc-on (selected text).
     private string? _chipStyle => Color.StyleMainOn() is { } t ? t + Style : Style;
-    private string _sizeClass => Size switch
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
+
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Xs => Css.Classes.Chip.SizeXs,
         FlareSize.Sm => Css.Classes.Chip.SizeSm,

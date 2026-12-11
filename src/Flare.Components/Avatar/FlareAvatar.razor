@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
+@implements IFlareSized
 @using Flare.Components.Security
 
 @if (_visible)
@@ -39,7 +40,8 @@
     [Parameter] public string? Alt { get; set; }
     /// <summary>Background color of the avatar. Role -> shared class (tonal); custom -> inline tokens. Default = a stable color picked from the text.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
-    /// <summary>Size variant controlling the avatar dimensions.</summary>
+    /// <summary>Size variant controlling the avatar dimensions. When the caller does not supply it, the
+    /// nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Shape of the avatar: Circle, Square, or Rounded.</summary>
     [Parameter] public AvatarShape Shape { get; set; } = AvatarShape.Circle;
@@ -58,7 +60,10 @@
 
     protected override string ComponentCssClass => Css.Classes.Avatar.Root;
 
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
     private bool _visible = true;
+    private FlareSize _effectiveSize = FlareSize.Md;
     private bool _imageFailed;
     private string? _lastSrc;
 
@@ -68,6 +73,7 @@
     // to render than a complete key (which would have to hash the attribute dictionary) is to build.
     protected override void OnParametersSet()
     {
+        _effectiveSize = ResolveSize(Size, SizeContext);
         _visible = Group is null || Group.RegisterAvatar();
         // A failed image gets another chance only when the URL itself changes; the group's version
         // cascades through this method too, and resetting on every call would retry a dead URL forever.
@@ -91,7 +97,7 @@
         ($"var({Css.Tokens.Color.ErrorContainer})", $"var({Css.Tokens.Color.OnErrorContainer})"),
     ];
 
-    private string _sizeClass => SizeClass(Size);
+    private string _sizeClass => SizeClass(_effectiveSize);
 
     // Shared with FlareAvatarGroup, whose overflow bubble is the same circle at the same size. It used
     // to build the name from a suffix, which is a name Flare.CssAudit cannot read.
