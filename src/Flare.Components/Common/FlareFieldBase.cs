@@ -15,7 +15,7 @@ namespace Flare.Components;
 /// to the shared <see cref="FlareFieldChrome"/> frame, so they live here once rather than being
 /// re-declared per component.
 /// </summary>
-public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField
+public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField, IFlareSized
 {
     /// <summary>Label text shown for the field. Ignored when <see cref="LabelContent"/> is set.</summary>
     [Parameter] public string? Label { get; set; }
@@ -49,8 +49,15 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField
     /// <see cref="InputVariant.Default"/> (the default) keeps the theme's own field style.</summary>
     [Parameter] public InputVariant Variant { get; set; } = InputVariant.Default;
 
-    /// <summary>Control size (Xs..Xl). <see cref="FlareSize.Md"/> (the default) is the standard field height.</summary>
+    /// <summary>Control size (Xs..Xl). <see cref="FlareSize.Md"/> (the default) is the standard field height.
+    /// When the caller does not supply it, the nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
+
+    /// <summary>The size every derived field forwards to its control and frame: the explicit
+    /// <see cref="Size"/>, the nearest size scope, or the field default, in that order.</summary>
+    protected FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
 
     /// <summary>Optional typography scale for the field's text. Overrides the size-derived font;
     /// null (the default) keeps the size default.</summary>

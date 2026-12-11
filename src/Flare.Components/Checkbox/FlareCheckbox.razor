@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
+@implements IFlareSized
 @typeparam TValue
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Forms
@@ -100,7 +101,8 @@
     /// <summary>Label position relative to the checkbox (End = after, Start = before). Default End.</summary>
     [Parameter] public LabelPlacement LabelPlacement { get; set; } = LabelPlacement.End;
     /// <summary>Control size (Xs..Xl) on the shared scale; medium is the default. Each theme decides what a
-    /// step measures.</summary>
+    /// step measures. When the caller does not supply it, the nearest <see cref="FlareSizeScope"/> supplies
+    /// the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Custom icon shown when checked (replaces the default check mark).</summary>
     [Parameter] public RenderFragment? CheckedIcon { get; set; }
@@ -117,6 +119,9 @@
     [Parameter] public Expression<Func<TValue>>? For { get; set; }
 
     [CascadingParameter] private EditContext? EditContext { get; set; }
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
 
     protected override string ComponentCssClass => Css.Classes.Checkbox.Root;
 
@@ -125,7 +130,7 @@
     private bool _hasLabel => ChildContent is not null || !string.IsNullOrEmpty(Label);
 
     private string _colorClass => Color.CssClass ?? string.Empty;
-    private string _sizeClass => Size switch
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Xs => Css.Classes.Checkbox.SizeXs,
         FlareSize.Sm => Css.Classes.Checkbox.SizeSm,

@@ -14,7 +14,7 @@
     RenderFragment _counter = @<span class="@Css.Classes.Input.Counter" aria-hidden="true">@(Value?.Length ?? 0)@(MaxLength > 0 ? $"/{MaxLength}" : null)</span>;
 }
 
-<FlareFieldChrome Variant="Variant" Size="Size"
+<FlareFieldChrome Variant="Variant" Size="EffectiveSize"
                   Invalid="@(!string.IsNullOrEmpty(DisplayedErrorText))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   ExtraClass="@_extraClass"
@@ -195,7 +195,7 @@
         get
         {
             if (!AutoGrow || MaxLines <= 0) return null;
-            var token = Size switch
+            var token = EffectiveSize switch
             {
                 FlareSize.Xs => Css.Tokens.InputField.PaddingXs,
                 FlareSize.Sm => Css.Tokens.InputField.PaddingSm,

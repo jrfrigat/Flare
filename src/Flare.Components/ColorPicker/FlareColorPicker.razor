@@ -6,6 +6,7 @@
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.Web
 @implements IAsyncDisposable
+@implements IFlareSized
 
 @if (Inline)
 {
@@ -30,7 +31,7 @@ else
             <AnchorContent>
                 <FlareButton Class="@Css.Classes.Colorpicker.Trigger"
                              Variant="@Variant"
-                             Size="@Size"
+                             Size="@EffectiveSize"
                              Disabled="@Disabled"
                              OnClick="TogglePanel"
                              id="@_triggerId"
@@ -77,10 +78,14 @@ else
     /// control-like frame next to form fields; use <see cref="ButtonVariant.Text"/> for a quiet toolbar
     /// trigger or another variant to match the surrounding commands.</summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Outlined;
-    /// <summary>Size of the trigger button, on the shared Xs..Xl scale.</summary>
+    /// <summary>Size of the trigger button, on the shared Xs..Xl scale. When the caller does not supply
+    /// it, the nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
 
     [CascadingParameter] private EditContext? EditContext { get; set; }
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
 
     protected override string ComponentCssClass => Css.Classes.Colorpicker.Root;
 
@@ -800,7 +805,7 @@ else
             __builder.AddAttribute(121, "class", Css.Classes.Colorpicker.EyedropperRow);
                 __builder.OpenComponent<FlareButton>(122);
                 __builder.AddAttribute(123, nameof(FlareButton.Variant), ButtonVariant.Text);
-                __builder.AddAttribute(124, nameof(FlareButton.Size), FlareSize.Sm);
+                __builder.AddAttribute(124, nameof(FlareButton.Size), EffectiveSize);
                 __builder.AddAttribute(125, nameof(FlareButton.Class), Css.Classes.Colorpicker.EyedropperBtn);
                 __builder.AddAttribute(126, nameof(FlareButton.Tooltip), CoreText["ColorPicker_EyeDropperTitle"].Value);
                 __builder.AddAttribute(127, nameof(FlareButton.OnClick),

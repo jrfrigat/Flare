@@ -13,7 +13,7 @@
 @* Composes the shared FlareFieldChrome frame (root + label + helper/error). The time field owns its
    trigger well (input + clock toggle) and the anchored clock/dropdown popup, rendered in the Field slot. *@
 <FlareFieldChrome @ref="_chrome" ComponentClass="@Css.Classes.TimePicker.Root"
-                  Variant="Variant" Size="Size"
+                  Variant="Variant" Size="EffectiveSize"
                   Invalid="@_invalid"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   Label="@Label" LabelContent="@LabelContent" LabelFor="@ControlId"

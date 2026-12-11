@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
+@implements IFlareSized
 @using System.Globalization
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Forms
@@ -39,7 +40,7 @@
                              For="@StartFor"
                              Typo="@Typo"
                              Variant="@Variant"
-                             Size="@Size"
+                             Size="@EffectiveSize"
                              Min="@StartFieldMin"
                              Max="@StartFieldMax"
                              ShowWeekNumbers="@ShowWeekNumbers"
@@ -57,7 +58,7 @@
                              For="@EndFor"
                              Typo="@Typo"
                              Variant="@Variant"
-                             Size="@Size"
+                             Size="@EffectiveSize"
                              Min="@EndFieldMin"
                              Max="@EndFieldMax"
                              ShowWeekNumbers="@ShowWeekNumbers"
@@ -167,8 +168,13 @@
     [Parameter] public TypographyScale? Typo { get; set; }
     /// <summary>Visual variant (Filled/Outlined/Bare) for the input fields (Fields mode).</summary>
     [Parameter] public InputVariant Variant { get; set; } = InputVariant.Default;
-    /// <summary>Control size (Xs..Xl) for the input fields (Fields mode).</summary>
+    /// <summary>Control size (Xs..Xl) for the input fields (Fields mode). When the caller does not supply
+    /// it, the nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
     /// <summary>Shows a row of quick-range preset chips (Today, Last 7 days, This month, ...).</summary>
     [Parameter] public bool ShowPresets { get; set; }
     /// <summary>Custom preset list. When null, a localized default set is used (requires <see cref="ShowPresets"/>).</summary>

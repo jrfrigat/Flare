@@ -12,7 +12,7 @@
 
 <FlareFieldChrome @ref="_chrome"
                   ComponentClass="@Css.Classes.Multiselect.Root"
-                  Variant="Variant" Size="Size"
+                  Variant="Variant" Size="EffectiveSize"
                   Invalid="@(!string.IsNullOrEmpty(_displayedError))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   ExtraClass="@(_state.IsOpen ? Css.Classes.Multiselect.Open : null)"

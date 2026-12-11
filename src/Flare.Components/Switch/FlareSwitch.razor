@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
+@implements IFlareSized
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Forms
 
@@ -59,7 +60,8 @@
     /// <summary>Accent color of the selected track (role -> shared class, custom -> inline token). Default = primary.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
     /// <summary>Switch size (Xs..Xl) on the shared scale; <c>Md</c> is the default. Each theme decides what
-    /// a step measures.</summary>
+    /// a step measures. When the caller does not supply it, the nearest <see cref="FlareSizeScope"/> supplies
+    /// the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Label position relative to the switch (End = after, Start = before). Default End.</summary>
     [Parameter] public LabelPlacement LabelPlacement { get; set; } = LabelPlacement.End;
@@ -71,6 +73,9 @@
     [Parameter] public Expression<Func<bool>>? For { get; set; }
 
     [CascadingParameter] private EditContext? EditContext { get; set; }
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
 
     protected override string ComponentCssClass => Css.Classes.Switch.Root;
 
@@ -83,7 +88,7 @@
     private bool _hasIcons => SelectedIcon is not null || UnselectedIcon is not null;
     private string? _withIconClass => _hasIcons ? Css.Classes.Switch.WithIcon : null;
     private string _colorClass => Color.CssClass ?? string.Empty;
-    private string _sizeClass => Size switch
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Xs => Css.Classes.Switch.SizeXs,
         FlareSize.Sm => Css.Classes.Switch.SizeSm,

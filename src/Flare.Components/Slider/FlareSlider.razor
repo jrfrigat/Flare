@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
+@implements IFlareSized
 @using System.Linq.Expressions
 @using System.Globalization
 @using Microsoft.AspNetCore.Components.Forms
@@ -171,7 +172,9 @@
     /// Min=-100/Max=100 left/right balance slider) so the fill grows out from that point. Ignored in range mode.
     /// </summary>
     [Parameter] public double? Init { get; set; }
-    /// <summary>Size variant (XSmall-XLarge). Controls track thickness and handle height.</summary>
+    /// <summary>Size variant (XSmall-XLarge). Controls track thickness and handle height. When the caller
+    /// does not supply it, the nearest <see cref="FlareSizeScope"/> supplies the step; without one the
+    /// slider keeps its Xs default.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Xs;
 
     /// <summary>Length of the slider along its axis, as a CSS length. A horizontal slider fills its
@@ -246,6 +249,9 @@
     [Parameter] public Expression<Func<double>>? For { get; set; }
 
     [CascadingParameter] private EditContext? EditContext { get; set; }
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
 
     protected override string ComponentCssClass => Css.Classes.Slider.Root;
 
@@ -271,7 +277,7 @@
         }
     }
 
-    private string _sizeClass => Size switch
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Sm  => Css.Classes.Slider.SizeSm,
         FlareSize.Md => Css.Classes.Slider.SizeMd,

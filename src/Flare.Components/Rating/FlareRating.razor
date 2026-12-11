@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
+@implements IFlareSized
 @using System.Linq.Expressions
 @using System.Globalization
 @using Microsoft.AspNetCore.Components.Forms
@@ -70,12 +71,16 @@
     [Parameter] public Expression<Func<double>>? For { get; set; }
     /// <summary>Semantic color applied to the filled stars.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
-    /// <summary>Star size (Xs..Xl). Medium is the default 1.5rem glyph.</summary>
+    /// <summary>Star size (Xs..Xl). Medium is the default 1.5rem glyph. When the caller does not supply it,
+    /// the nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Custom template for each star icon. Receives true when the star is filled.</summary>
     [Parameter] public RenderFragment<bool>? StarTemplate { get; set; }
 
     [CascadingParameter] private EditContext? EditContext { get; set; }
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
 
     protected override string ComponentCssClass => Css.Classes.Rating.Root;
 
@@ -88,7 +93,7 @@
     private string _readonlyClass => ReadOnly ? Css.Classes.Rating.Readonly : string.Empty;
     // Role -> shared flare-color-* class (sets --fc-main); custom -> inline --fc-main.
     private string _colorClass => Color.CssClass ?? string.Empty;
-    private string _sizeClass => Size switch
+    private string _sizeClass => EffectiveSize switch
     {
         FlareSize.Xs => Css.Classes.Rating.SizeXs,
         FlareSize.Sm => Css.Classes.Rating.SizeSm,

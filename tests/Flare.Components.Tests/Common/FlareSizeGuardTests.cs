@@ -13,22 +13,14 @@ public class FlareSizeGuardTests
         "Flare.Components.FlareAvatar",
         "Flare.Components.FlareAvatarGroup",
         "Flare.Components.FlareBadge",
-        "Flare.Components.FlareCheckbox",
         "Flare.Components.FlareChip",
-        "Flare.Components.FlareColorPicker",
         "Flare.Components.FlareDataGridFilterPresets",
         "Flare.Components.FlareDataGridPager",
         "Flare.Components.FlareDataGridQuickFilter",
-        "Flare.Components.FlareDateRangePicker",
-        "Flare.Components.FlareFieldBase",
-        "Flare.Components.FlareFieldChrome",
         "Flare.Components.FlareMeter",
         "Flare.Components.FlarePagination",
         "Flare.Components.FlareProgressBase",
-        "Flare.Components.FlareRating",
-        "Flare.Components.FlareSlider",
         "Flare.Components.FlareStat",
-        "Flare.Components.FlareSwitch",
     };
 
     [Fact]

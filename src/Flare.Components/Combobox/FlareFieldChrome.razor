@@ -1,5 +1,6 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
+@implements IFlareSized
 
 @* The one shared field frame for the WHOLE field/input family (text, numeric, mask, password, textarea,
    otp, select, multiselect, combobox, tagfield, pickers). It renders the shared column: the .flare-input
@@ -51,8 +52,13 @@
     /// <summary>Visual variant (Filled/Outlined/Bare), emitted as the shared variant modifier class.</summary>
     [Parameter] public InputVariant Variant { get; set; } = InputVariant.Default;
 
-    /// <summary>Control size (Xs..Xl), emitted as the shared size modifier class.</summary>
+    /// <summary>Control size (Xs..Xl), emitted as the shared size modifier class. When the caller does
+    /// not supply it, the nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
 
     /// <summary>Invalid/error state; emits the shared <c>flare-input--error</c> modifier.</summary>
     [Parameter] public bool Invalid { get; set; }
@@ -135,7 +141,7 @@
         return sb.ToString();
     }
 
-    private string? SizeClass() => Size switch
+    private string? SizeClass() => EffectiveSize switch
     {
         FlareSize.Xs => Css.Classes.Input.SizeXs,
         FlareSize.Sm => Css.Classes.Input.SizeSm,
