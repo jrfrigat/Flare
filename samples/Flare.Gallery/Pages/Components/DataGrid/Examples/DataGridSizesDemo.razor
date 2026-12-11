@@ -1,0 +1,23 @@
+@using Flare.Gallery.Pages.Components.DataGrid.Examples
+
+<FlareStack Gap="FlareSpacing.Large">
+    @foreach (var size in _sizes)
+    {
+        <FlareStack Gap="FlareSpacing.Small">
+            <FlareText Typo="TypographyScale.TitleSmall">@size</FlareText>
+            <FlareDataGrid Items="@DatagridData._people" PageSize="4" Size="@size"
+                           RowKey="@(p => p.Name)" ShowColumnPicker="true">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" Sortable="true" Filterable="true" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" Sortable="true" />
+                    <FlareColumn Title="City" Field="@(p => p.City)" />
+                </Columns>
+            </FlareDataGrid>
+        </FlareStack>
+    }
+</FlareStack>
+
+@code {
+    private static readonly FlareSize[] _sizes =
+        [FlareSize.Xs, FlareSize.Sm, FlareSize.Md, FlareSize.Lg, FlareSize.Xl];
+}

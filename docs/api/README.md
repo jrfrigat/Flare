@@ -191,6 +191,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareShortcutEntry`](components/flare-components-flareshortcutentry.md) — One keyboard shortcut: a key combination, what it invokes, and the description the help overlay lists it under. It registers with the enclosing FlareShortcuts scope and renders nothing.
 - [`FlareShortcuts`](components/flare-components-flareshortcuts.md) — Keyboard-shortcut scope: the entries declared inside it register their key combinations here, and it listens for them, dispatches to the matching entry and can show the resulting list as a help overlay.
 - [`FlareSignaturePad`](components/flare-components-flaresignaturepad.md)
+- [`FlareSizeScope`](components/flare-components-flaresizescope.md)
 - [`FlareSkeleton`](components/flare-components-flareskeleton.md)
 - [`FlareSlider`](components/flare-components-flareslider.md)
 - [`FlareSnackbarProvider`](components/flare-components-flaresnackbarprovider.md)

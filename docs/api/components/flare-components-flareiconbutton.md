@@ -22,7 +22,7 @@
 | `Rel` | `string?` | `` | Parameter |  | The link's rel attribute (link mode). Null + Target_blank defaults to noopener noreferrer. |
 | `Selected` | `bool` | `false` | Parameter |  | Marks the icon button as selected - the on state of a toggle, usually set together with AriaPressed. A theme answers it with a paint (the standard variant turns its glyph primary and keeps no container), with a shape, or with both. |
 | `Shape` | `ButtonShape` | `ButtonShape.Default` | Parameter |  | Corner shape of the button. Default keeps the theme's native (typically circular for icon buttons). |
-| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the button. |
+| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the button. When the caller does not supply it, the nearest FlareSizeScope supplies the step. |
 | `Target` | `string?` | `` | Parameter |  | Target for the link button (e.g. "_blank"). Only used with Href. |
 | `Tooltip` | `string?` | `` | Parameter |  | Hint shown on hover (native title) - an icon alone rarely says what the button does to a sighted reader. For a styled bubble, wrap the button in a FlareTooltip instead. |
 | `Type` | `ButtonType` | `ButtonType.Button` | Parameter |  | HTML type attribute of the button element (Button, Submit, or Reset). |

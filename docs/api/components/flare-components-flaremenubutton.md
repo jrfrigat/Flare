@@ -24,7 +24,7 @@
 | `MenuItems` | `RenderFragment?` | `` | Parameter |  | FlareMenuItem entries shown in the dropdown. The same slot name FlareSplitButton uses. |
 | `OnColor` | `string?` | `` | Parameter |  | Foreground color for the filled variant when Color is a custom color. |
 | `OnToggle` | `EventCallback<bool>` | `` | Callback |  | Raised whenever the menu opens or closes, so a host can observe the state without mirroring it into a field of its own. |
-| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the button. The chevron follows the same size step. |
+| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the button. The chevron follows the same size step. When the caller does not supply it, the nearest FlareSizeScope supplies the step. |
 | `Variant` | `ButtonVariant` | `ButtonVariant.Default` | Parameter |  | Visual style variant of the button. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

@@ -26,7 +26,7 @@
 | `LabelId` | `string?` | `` | Parameter |  | The label element id (for aria-labelledby from a div trigger). |
 | `ReadOnly` | `bool` | `false` | Parameter |  | Read-only state; forwarded by fields to their control (the frame draws no read-only chrome). |
 | `Required` | `bool` | `false` | Parameter |  | Marks the field required: draws the shared label indicator. Fields that render one native control also pass required/aria-required to the control itself. |
-| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Control size (Xs..Xl), emitted as the shared size modifier class. |
+| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Control size (Xs..Xl), emitted as the shared size modifier class. When the caller does not supply it, the nearest FlareSizeScope supplies the step. |
 | `Variant` | `InputVariant` | `InputVariant.Default` | Parameter |  | Visual variant (Filled/Outlined/Bare), emitted as the shared variant modifier class. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

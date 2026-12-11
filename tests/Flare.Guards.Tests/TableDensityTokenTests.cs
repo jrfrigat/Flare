@@ -92,19 +92,24 @@ public sealed class TableDensityTokenTests
     {
         var block = RuleBlock(TableCss, $".{Table.Root}--size-{step}");
 
-        Assert.Contains($"--flare-table-cell-padding-v: var({paddingV})", block);
-        Assert.Contains($"--flare-table-cell-padding-h: var({paddingH})", block);
-        Assert.Contains($"--flare-table-cell-font: var({cellFont})", block);
-        Assert.Contains($"--flare-table-header-font: var({headerFont})", block);
-        Assert.Contains($"--flare-table-group-label-font: var({headerFont})", block);
-        Assert.Contains($"--flare-table-group-padding-v: var({paddingV})", block);
-        Assert.Contains($"--flare-table-footer-padding-v: var({paddingV})", block);
+        Assert.Contains($"{TableField.CellPaddingV}: var({paddingV})", block);
+        Assert.Contains($"{TableField.CellPaddingH}: var({paddingH})", block);
+        Assert.Contains($"{TableField.CellFont}: var({cellFont})", block);
+        Assert.Contains($"{TableField.HeaderFont}: var({headerFont})", block);
+        Assert.Contains($"{TableField.GroupLabelFont}: var({headerFont})", block);
+        Assert.Contains($"{TableField.GroupPaddingV}: var({paddingV})", block);
+        Assert.Contains($"{TableField.FooterPaddingV}: var({paddingV})", block);
     }
 
     [Fact]
-    public void Medium_KeepsTheDefaultTokensInsteadOfASizeClass()
+    public void Medium_NamesTheDefaultStepWithoutRemapping()
     {
-        Assert.DoesNotContain($".{Table.Root}--size-md", TableCss);
+        Assert.Contains($".{Table.Root}--size-md", TableCss);
+
+        var block = RuleBlock(TableCss, $".{Table.Root}--size-md");
+        Assert.DoesNotContain(TableField.CellPaddingV, block);
+        Assert.DoesNotContain(TableField.CellFont, block);
+        Assert.DoesNotContain(TableField.HeaderFont, block);
     }
 
     [Fact]

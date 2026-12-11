@@ -88,8 +88,11 @@
     border: var(--flare-border-divider);
 }
 
-/* A size class remaps the active cell/header variables to the per-size tokens. Md has no class: it
-   keeps the existing Cell/Header tokens, so a theme that overrides them owns the default look. */
+/* A size class remaps the active cell/header variables to the per-size tokens. Md names the default
+   step but remaps nothing: it keeps the existing Cell/Header tokens, so a theme that overrides them
+   owns the default look while a selector can still target the default step. */
+.flare-table--size-md { }
+
 .flare-table--size-xs {
     --flare-table-cell-padding-v: var(--flare-table-cell-padding-v-xs);
     --flare-table-cell-padding-h: var(--flare-table-cell-padding-h-xs);

@@ -66,6 +66,7 @@ public class FlareDataGridSizeTests : FlareTestContext
         var cut = RenderGrid(FlareSize.Md);
 
         var className = cut.Find("table").ClassName ?? string.Empty;
+        Assert.Contains(Css.Classes.Table.SizeMd, className);
         Assert.DoesNotContain(Css.Classes.Table.SizeXs, className);
         Assert.DoesNotContain(Css.Classes.Table.SizeSm, className);
         Assert.DoesNotContain(Css.Classes.Table.SizeLg, className);

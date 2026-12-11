@@ -15,7 +15,7 @@
 | `Icon` | `FlareIcon?` | `` | Parameter |  | Icon shown in a tonal square before the label and value. Decorative: hidden from assistive technology. |
 | `Label` | `string?` | `` | Parameter |  | What the metric measures, shown above the value and used as the start of the accessible name. |
 | `LabelContent` | `RenderFragment?` | `` | Parameter |  | Markup shown in place of Label, such as a label with a help link. The stat is then named by this content followed by the value and unit. |
-| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the value's type: Sm, Md (default) or Lg. Extra sizes map to the nearest of the three. |
+| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the value's type: Sm, Md (default) or Lg. Extra sizes map to the nearest of the three. When the caller does not supply it, the nearest FlareSizeScope supplies the step. |
 | `Unit` | `string?` | `` | Parameter |  | Unit shown after the value in a smaller type, such as USD, % or ms. |
 | `Value` | `string?` | `` | Parameter |  | The metric's value, already formatted: number format, culture and rounding are the caller's. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |

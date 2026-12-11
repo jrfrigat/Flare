@@ -22,6 +22,7 @@
 | `Items` | `IEnumerable<TItem>?` | `` | Parameter |  | The data items to display. When set, the component manages rendering. |
 | `RowTemplate` | `RenderFragment<TItem>?` | `` | Parameter |  | Renders a single data row for each item. |
 | `ShowFooter` | `bool` | `false` | Parameter |  | When true, renders a <tfoot> using FooterContent. |
+| `Size` | `FlareSize?` | `` | Parameter |  | Size of every control in the table's cells unless it supplies its own, and the step that selects the table's own density and typography. Null (the default) keeps each cell's own size and passes an enclosing FlareSizeScope through; Md leaves the default table look. |
 | `StickyHeader` | `bool` | `false` | Parameter |  | Pins the table header while the body scrolls. |
 | `Striped` | `bool` | `false` | Parameter |  | Alternates row background colors for readability. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |

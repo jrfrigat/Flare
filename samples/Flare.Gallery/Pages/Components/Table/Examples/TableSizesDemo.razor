@@ -1,0 +1,32 @@
+<FlareStack Gap="FlareSpacing.Large">
+    @foreach (var size in _sizes)
+    {
+        <FlareStack Gap="FlareSpacing.Small">
+            <FlareText Typo="TypographyScale.TitleSmall">@size</FlareText>
+            <FlareTable TItem="Person" Items="_people" Columns="_columns" Size="@size" />
+        </FlareStack>
+    }
+</FlareStack>
+
+@code {
+    private static readonly FlareSize[] _sizes =
+        [FlareSize.Xs, FlareSize.Sm, FlareSize.Md, FlareSize.Lg, FlareSize.Xl];
+
+    private sealed record Person(string Name, string Role, string City, int Score);
+
+    private static readonly IReadOnlyList<FlareTableColumn<Person>> _columns =
+    [
+        new() { Header = "Name",  Field = p => p.Name },
+        new() { Header = "Role",  Field = p => p.Role },
+        new() { Header = "City",  Field = p => p.City },
+        new() { Header = "Score", Field = p => p.Score },
+    ];
+
+    private readonly List<Person> _people =
+    [
+        new("Alice Johnson",  "Engineer", "Berlin",   92),
+        new("Bob Smith",      "Designer", "London",   78),
+        new("Carol Williams", "Manager",  "Paris",    85),
+        new("David Lee",      "Engineer", "Tokyo",    91),
+    ];
+}

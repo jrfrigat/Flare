@@ -130,6 +130,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     {
         FlareSize.Xs => Css.Classes.Table.SizeXs,
         FlareSize.Sm => Css.Classes.Table.SizeSm,
+        FlareSize.Md => Css.Classes.Table.SizeMd,
         FlareSize.Lg => Css.Classes.Table.SizeLg,
         FlareSize.Xl => Css.Classes.Table.SizeXl,
         _ => string.Empty,

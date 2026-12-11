@@ -1,0 +1,27 @@
+@inherits LocalizedPage
+
+<FlareStack Gap="FlareSpacing.Large">
+    @foreach (var size in _sizes)
+    {
+        <FlareStack Gap="FlareSpacing.Small">
+            <FlareText Typo="TypographyScale.TitleSmall">@size</FlareText>
+            <FlareForm Model="@_model" Size="@size">
+                <FlareTextField Label="@GalleryStrings.Forms_NameLabel" @bind-Value="_model.Name" />
+                <FlareTextField Label="@GalleryStrings.Forms_CityLabel" @bind-Value="_model.City" />
+            </FlareForm>
+        </FlareStack>
+    }
+</FlareStack>
+
+@code {
+    private static readonly FlareSize[] _sizes =
+        [FlareSize.Xs, FlareSize.Sm, FlareSize.Md, FlareSize.Lg, FlareSize.Xl];
+
+    private readonly SizeModel _model = new();
+
+    private sealed class SizeModel
+    {
+        public string? Name { get; set; }
+        public string? City { get; set; }
+    }
+}

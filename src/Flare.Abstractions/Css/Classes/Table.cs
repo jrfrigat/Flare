@@ -18,6 +18,9 @@ public static class Table
     public const string SizeXs = "flare-table--size-xs";
     /// <summary>The <c>flare-table--size-sm</c> CSS class.</summary>
     public const string SizeSm = "flare-table--size-sm";
+    /// <summary>The <c>flare-table--size-md</c> CSS class: names the default step so a theme can target
+    /// it; it does not remap the tokens, so the existing default look is unchanged.</summary>
+    public const string SizeMd = "flare-table--size-md";
     /// <summary>The <c>flare-table--size-lg</c> CSS class.</summary>
     public const string SizeLg = "flare-table--size-lg";
     /// <summary>The <c>flare-table--size-xl</c> CSS class.</summary>

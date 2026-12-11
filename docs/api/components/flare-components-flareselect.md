@@ -43,7 +43,7 @@ Single-value dropdown over a list of items: a select-only combobox by default, o
 | `ReadOnly` | `bool` | `false` | Parameter |  | Makes the field read-only (value shown but not editable). Not every field renders it. Inherited from `FlareFieldBase`. |
 | `Required` | `bool` | `false` | Parameter |  | Marks the field as required (visual indicator + native required where applicable). Inherited from `FlareFieldBase`. |
 | `Resizable` | `bool` | `false` | Parameter |  | Lets the user resize the dropdown panel from a focusable corner grip. The chosen size wins over MaxHeight and the theme token while the panel stays open; it is not persisted. Inherited from `FlareDropdownFieldBase`. |
-| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Control size (Xs..Xl). Md (the default) is the standard field height. Inherited from `FlareFieldBase`. |
+| `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Control size (Xs..Xl). Md (the default) is the standard field height. When the caller does not supply it, the nearest FlareSizeScope supplies the step. Inherited from `FlareFieldBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Typo` | `TypographyScale?` | `` | Parameter |  | Optional typography scale for the field's text. Overrides the size-derived font; null (the default) keeps the size default. Inherited from `FlareFieldBase`. |
 | `Variant` | `InputVariant` | `InputVariant.Default` | Parameter |  | Visual variant (Filled/Outlined/Bare) of the field, independent of the active theme. Default (the default) keeps the theme's own field style. Inherited from `FlareFieldBase`. |

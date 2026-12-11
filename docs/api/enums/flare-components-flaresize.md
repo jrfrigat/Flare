@@ -29,6 +29,7 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareClipboard`
 - `FlareColorPicker`
 - `FlareCombobox`
+- `FlareDataGrid`
 - `FlareDataGridFilterPresets`
 - `FlareDataGridPager`
 - `FlareDataGridQuickFilter`
@@ -38,6 +39,7 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareField`
 - `FlareFieldChrome`
 - `FlareFileUploadButton`
+- `FlareForm`
 - `FlareIconButton`
 - `FlareMaskedField`
 - `FlareMenuButton`
@@ -54,10 +56,12 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareRadioGroup`
 - `FlareRating`
 - `FlareSelect`
+- `FlareSizeScope`
 - `FlareSlider`
 - `FlareSplitButton`
 - `FlareStat`
 - `FlareSwitch`
+- `FlareTable`
 - `FlareTagField`
 - `FlareTextArea`
 - `FlareTextField`
@@ -65,4 +69,5 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareTimeSpanPicker`
 - `FlareToggleButton`
 - `FlareToggleGroup`
+- `FlareToolbar`
 - `FlareWeekPicker`

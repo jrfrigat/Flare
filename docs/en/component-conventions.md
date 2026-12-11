@@ -289,6 +289,27 @@ consumers more than the collision risk is worth.
 Separately: an `Icon` parameter of type `FlareIcon` is a **value**, not a slot, and needs no rename. That
 distinction is the reason the fragments moved to `IconContent`: `Icon` now means an icon everywhere.
 
+## 4c. Size context
+
+A control's `Size` is a step on the shared Xs..Xl scale, not a standalone measurement. The size resolves
+in this order:
+
+1. the nearest group with a `Size` (`FlareButtonGroup`, `FlareToggleGroup`, `FlareRadioGroup`) - the group
+   owns its segments and overrides their explicit size;
+2. the control's explicit `Size`;
+3. the nearest `FlareSizeScope`;
+4. the control's own default.
+
+- Groups publish the size as an `IFlareSizeContext` layer; `FlareSizeScope` is a plain layer with no DOM.
+  A nested scope is visible up to the nearest group that sets a size.
+- `FlareForm`, `FlareTable`, `FlareDataGrid` and `FlareToolbar` take a nullable `Size`: an explicit size
+  overrides an outer scope, null inherits it.
+- `FlareTable` and `FlareDataGrid` also use the step for the table's density and typography; `Md` keeps
+  the current look, `Xs`/`Sm` compact it, `Lg`/`Xl` enlarge it. `Dense` stays independent and overrides
+  padding.
+- The step tokens live in `TableTokens`; `Md` uses the existing tokens, so a theme keeps its overrides.
+- Xs may be below 24px; use Sm and above for touch.
+
 ## 5. Other
 - Build and tests must pass; verify the component visually in `Flare.Gallery`.
 - Do not leave stale code (dead enums/classes) - remove it when you find it.

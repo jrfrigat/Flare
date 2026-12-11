@@ -14,6 +14,7 @@
 | `Model` | `object` | `` | Parameter | Yes | Model instance the form is bound to. |
 | `OnInvalidSubmit` | `EventCallback<EditContext>` | `` | Callback |  | Callback raised when the form fails validation on submit. |
 | `OnValidSubmit` | `EventCallback<EditContext>` | `` | Callback |  | Callback raised when the form passes all validation rules. |
+| `Size` | `FlareSize?` | `` | Parameter |  | Size every field in the form uses unless it supplies its own. Null (the default) keeps each field's own size and passes an enclosing FlareSizeScope through. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |
