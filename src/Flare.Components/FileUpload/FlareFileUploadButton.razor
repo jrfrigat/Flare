@@ -1,6 +1,7 @@
 @namespace Flare.Components
 @inherits FlareFileUploadBase
 @implements IFlareButtonAppearance
+@implements IFlareSized
 @using Microsoft.AspNetCore.Components.Forms
 
 @* Opens the file picker from a button in a row, so it wears the real flare-btn classes and lines up with
@@ -84,8 +85,16 @@
     /// <summary>Visual variant, exactly as on <see cref="FlareButton"/>. Default outlined.</summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Outlined;
     /// <summary>Size scale, exactly as on <see cref="FlareButton"/> - so an upload button lines up with the
-    /// buttons beside it in a toolbar. Default medium.</summary>
+    /// buttons beside it in a toolbar. Default medium; when the caller does not supply it, the nearest
+    /// <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize _effectiveSize = FlareSize.Md;
+
+    protected override void OnParametersSet()
+        => _effectiveSize = ResolveSize(Size, SizeContext);
     /// <summary>Semantic color of the button.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
     /// <summary>Optional foreground color for the filled variant when <see cref="Color"/> is a custom color.</summary>
@@ -127,7 +136,7 @@
         Css.Classes.FileUpload.ButtonTrigger,
         Css.Classes.Button.Root,
         ButtonCssClasses.Variant(Variant),
-        ButtonCssClasses.Size(Size),
+        ButtonCssClasses.Size(_effectiveSize),
         ButtonCssClasses.Shape(Shape),
         Color.CssClass ?? string.Empty,
         Loading ? Css.Classes.Button.Loading : string.Empty,

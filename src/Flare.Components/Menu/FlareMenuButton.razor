@@ -1,6 +1,7 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
 @implements IFlareButtonAppearance
+@implements IFlareSized
 
 @* A button that opens a menu. The caret, the popup ARIA and the open-state class belong here, so a
    caller does not repeat them around every FlareMenu. The menu keeps the open state: the button reads
@@ -21,7 +22,7 @@
                      Variant="Variant"
                      Color="Color"
                      OnColor="@OnColor"
-                     Size="Size"
+                     Size="_effectiveSize"
                      Disabled="Disabled"
                      Loading="Loading"
                      AriaLabel="@_effectiveAriaLabel"
@@ -53,7 +54,8 @@
     /// <summary>Visual style variant of the button.</summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
 
-    /// <summary>Size of the button. The chevron follows the same size step.</summary>
+    /// <summary>Size of the button. The chevron follows the same size step. When the caller does not
+    /// supply it, the nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
 
     /// <summary>Semantic color of the button. A custom color also needs <see cref="OnColor"/> for a
@@ -102,8 +104,14 @@
 
     protected override string ComponentCssClass => Css.Classes.MenuButton.Root;
 
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
     private FlareMenu? _menu;
     private FlareButton? _button;
+    private FlareSize _effectiveSize = FlareSize.Md;
+
+    protected override void OnParametersSet()
+        => _effectiveSize = ResolveSize(Size, SizeContext);
 
     /// <summary>Opens the menu programmatically; no-op when it is already open.</summary>
     public Task OpenAsync() => _menu?.OpenAsync() ?? Task.CompletedTask;

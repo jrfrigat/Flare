@@ -1,10 +1,11 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
 @implements IFlareButton
+@implements IFlareSized
 
 <div class="@BuildCssClass(_sizeClass, _fullClass)" style="@Style" @attributes="_wrapperAttributes">
     <FlareButton @ref="_main" Class="@Css.Classes.SplitButton.Main"
-                 Variant="Variant" Color="Color" Size="Size"
+                 Variant="Variant" Color="Color" Size="_effectiveSize"
                  Disabled="Disabled" Loading="Loading"
                  Href="@Href" Target="@Target" Rel="@Rel"
                  AriaLabel="@_mainAriaLabel" aria-labelledby="@_mainAriaLabelledBy"
@@ -18,7 +19,7 @@
                      Anchor="Placement"
                      AriaLabel="@_menuAriaLabel"
                      MaxHeight="@MaxHeight"
-                     Variant="Variant" Color="Color" Size="Size" Disabled="Disabled"
+                     Variant="Variant" Color="Color" Size="_effectiveSize" Disabled="Disabled"
                      ButtonClass="@Css.Classes.SplitButton.Trigger"
                      CaretClass="@Css.Classes.SplitButton.Caret">
         <MenuItems>@MenuItems</MenuItems>
@@ -32,7 +33,8 @@
     [Parameter] public RenderFragment? MenuItems { get; set; }
     /// <summary>Visual style variant applied to both the main and trigger buttons.</summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Filled;
-    /// <summary>Size applied to both buttons.</summary>
+    /// <summary>Size applied to both buttons. When the caller does not supply it, the nearest
+    /// <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Semantic color applied to both buttons.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
@@ -70,8 +72,14 @@
 
     protected override string ComponentCssClass => Css.Classes.SplitButton.Root;
 
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
     private FlareButton? _main;
     private FlareMenuButton? _menu;
+    private FlareSize _effectiveSize = FlareSize.Md;
+
+    protected override void OnParametersSet()
+        => _effectiveSize = ResolveSize(Size, SizeContext);
 
     /// <summary>Sets keyboard focus to the primary action button.</summary>
     public ValueTask FocusAsync() => _main?.FocusAsync() ?? ValueTask.CompletedTask;
@@ -110,7 +118,7 @@
     }
 
     // Size mapping for the split-button CSS isolation
-    private string _sizeClass => Size switch
+    private string _sizeClass => _effectiveSize switch
     {
         FlareSize.Xs => Css.Classes.SplitButton.SizeXs,
         FlareSize.Sm => Css.Classes.SplitButton.SizeSm,

@@ -1,13 +1,14 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
 @implements IFlareButton
+@implements IFlareSized
 
 @* A dedicated icon-only button. Thin wrapper over FlareButton that renders the icon as the button's
    LeadingIcon with no label, so FlareButton's square icon-only treatment applies automatically. Use
    instead of the verbose <FlareButton><LeadingIcon><FlareIconView/></LeadingIcon></FlareButton> idiom. *@
 <FlareButton @ref="_button"
              Variant="Variant"
-             Size="Size"
+             Size="_effectiveSize"
              Color="Color"
              OnColor="@OnColor"
              Shape="Shape"
@@ -46,7 +47,8 @@
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>Visual style variant. Defaults to <see cref="ButtonVariant.Text"/> (a standard, chrome-less icon button).</summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Text;
-    /// <summary>Size of the button.</summary>
+    /// <summary>Size of the button. When the caller does not supply it, the nearest
+    /// <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
     /// <summary>Color of the button. Role -> shared class; custom -> inline tokens. Default keeps the theme default.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
@@ -91,7 +93,13 @@
     // This component only composes FlareButton; it has no root element of its own.
     protected override string ComponentCssClass => string.Empty;
 
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
     private FlareButton? _button;
+    private FlareSize _effectiveSize = FlareSize.Md;
+
+    protected override void OnParametersSet()
+        => _effectiveSize = ResolveSize(Size, SizeContext);
 
     private string _edgeClass => Edge switch
     {

@@ -1,13 +1,14 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
 @implements IFlareButtonAppearance
+@implements IFlareSized
 @inject IFlareClipboard Clipboard
 
 @* Copy-to-clipboard control. Built on FlareButton so it inherits the active theme's button
    styling (variants, sizes, gloss) and stays visually consistent with the rest of the UI.
    The flare-clipboard / flare-clipboard--copied classes are kept for styling and tests. *@
 <FlareButton Variant="@Variant"
-             Size="@Size"
+             Size="@_effectiveSize"
              Color="@Color"
              Disabled="@Disabled"
              Loading="@Loading"
@@ -43,7 +44,8 @@
     [Parameter] public bool ShowFeedback { get; set; } = true;
     /// <summary>Button variant of the copy control. Default Outlined.</summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Outlined;
-    /// <summary>Button size of the copy control. Default Sm.</summary>
+    /// <summary>Button size of the copy control. Default Sm; when the caller does not supply it, the
+    /// nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Sm;
     /// <summary>Semantic color of the copy control, forwarded to the inner button. Lets the copy button be
     /// emphasized (e.g. a filled Primary "copy your new secret" call-to-action). Default keeps the button's
@@ -59,8 +61,14 @@
 
     protected override string ComponentCssClass => Css.Classes.Clipboard.Root;
 
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
     private bool _copied;
     private int _copyGen;
+    private FlareSize _effectiveSize = FlareSize.Sm;
+
+    protected override void OnParametersSet()
+        => _effectiveSize = ResolveSize(Size, SizeContext);
 
     private string _clipboardClass =>
         _copied ? $"{Css.Classes.Clipboard.Root} {Css.Classes.Clipboard.Copied}" : Css.Classes.Clipboard.Root;
