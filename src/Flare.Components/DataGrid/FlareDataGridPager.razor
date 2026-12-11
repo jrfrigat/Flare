@@ -1,6 +1,7 @@
 @namespace Flare.Components
 @typeparam TItem
 @inherits FlareDataGridControl<TItem>
+@implements IFlareSized
 @using Flare.Components.Resources
 
 @* A standalone pager for a FlareDataGrid. Renders nothing for a virtualized or infinite-scroll grid,
@@ -15,7 +16,7 @@
                      RowsPerPageOptions="@(_options.Count > 1 ? [.. _options] : null)"
                      PageSize="@g.PageSize"
                      PageSizeChanged="@(s => g.SetPageSizeAsync(s))"
-                     Size="@Size"
+                     Size="@EffectiveSize"
                      ShowFirstLast="@ShowFirstLast"
                      BoundaryCount="@BoundaryCount"
                      SiblingCount="@SiblingCount"
@@ -27,8 +28,13 @@
     protected override DataGridChange Observes =>
         DataGridChange.Page | DataGridChange.Filter | DataGridChange.Data | DataGridChange.Columns;
 
-    /// <summary>Visual size of the pagination control.</summary>
+    /// <summary>Visual size of the pagination control. When the caller does not supply it, the nearest
+    /// <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
 
     /// <summary>Page-size choices offered in the rows-per-page dropdown. When null (the default), the
     /// grid's <see cref="FlareDataGrid{TItem}.RowsPerPageOptions"/> are used; set this to control the

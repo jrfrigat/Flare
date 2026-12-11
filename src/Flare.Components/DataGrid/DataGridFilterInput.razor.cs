@@ -36,6 +36,10 @@ public partial class DataGridFilterInput
     /// <inheritdoc />
     protected override string ComponentCssClass => string.Empty;
 
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
+
     private string _text = "";
     private string? _lastValueSeen;
     private string? _lastCommitted;

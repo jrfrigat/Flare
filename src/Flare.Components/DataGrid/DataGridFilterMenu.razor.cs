@@ -54,6 +54,10 @@ public partial class DataGridFilterMenu
     /// <summary>Invoked with the filter to apply; <c>null</c> clears the column's filter.</summary>
     [Parameter] public EventCallback<DataGridFilter?> Applied { get; set; }
 
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize ChromeSize => FlareSizeResolver.Find(SizeContext) ?? FlareSize.Sm;
+
     private static readonly JsonTypeInfo<DataGridFilterMenuSizeState> SizeJson =
         DataGridJsonContext.Default.DataGridFilterMenuSizeState;
 

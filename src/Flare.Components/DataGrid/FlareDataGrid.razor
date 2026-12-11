@@ -24,6 +24,7 @@
    those exist only when reordering is switched on. *@
 <FlareDragContext TPayload="object" ResolveItem="TryResolveDragItem" OnDrop="OnDragDropped">
 <div class="@BuildCssClass(_striped, _hoverable, _dense, _bordered, _fill, _bounded, _sized, _stacked ? Css.Classes.DataGrid.Stacked : null)" style="@_rootStyle" @attributes="AdditionalAttributes">
+<FlareSizeScope Size="@EffectiveSize">
     @* Screen-reader announcements for sort/filter/page changes. *@
     <div role="status" aria-live="polite" class="@Css.Classes.Visually.Hidden">@_ariaAnnouncement</div>
     <!-- Column descriptors render nothing visually -->
@@ -53,10 +54,10 @@
                     <span class="@Css.Classes.DataGrid.BatchCount">
                         @_batchEditingItems.Count @(CoreText["DataGrid_RowsLabel"])
                     </span>
-                    <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm" OnClick="CancelBatchAsync">
+                    <FlareButton Variant="ButtonVariant.Text" Size="@ChromeSize" OnClick="CancelBatchAsync">
                         @CoreText["DataGrid_Cancel"]
                     </FlareButton>
-                    <FlareButton Variant="ButtonVariant.Filled" Size="FlareSize.Sm" OnClick="SaveBatchAsync">
+                    <FlareButton Variant="ButtonVariant.Filled" Size="@ChromeSize" OnClick="SaveBatchAsync">
                         @CoreText["DataGrid_Save"]
                     </FlareButton>
                 </div>
@@ -76,7 +77,7 @@
             <div class="@Css.Classes.DataGrid.Loading">
                 @if (LoadingIndicator == DataGridLoadingIndicator.Spinner)
                 {
-                    <FlareProgressCircular Size="FlareSize.Sm" />
+                    <FlareProgressCircular Size="@ChromeSize" />
                 }
                 <span class="@Css.Classes.DataGrid.LoadingText">@(LoadingText ?? CoreText["DataGrid_Loading"])</span>
             </div>
@@ -85,7 +86,7 @@
                tabindex="0"
                role="@(_treeMode ? "treegrid" : "grid")"
                aria-label="@TableAriaLabel"
-               class="@Css.Classes.DataGrid.Table @(_dimTable ? Css.Classes.DataGrid.TableLoading : "") @(_hasFrozen ? Css.Classes.DataGrid.TableScrollX : "") @((_shouldVirtualize || _hasVisibleColumnWidth) ? Css.Classes.DataGrid.TableFixed : "") @(_visibleColumnWidthsExact ? Css.Classes.DataGrid.TableWidthsExact : "") @(CellSelection ? Css.Classes.DataGrid.CellSelectMode : "")"
+               class="@Css.Classes.DataGrid.Table @_tableSizeClass @(_dimTable ? Css.Classes.DataGrid.TableLoading : "") @(_hasFrozen ? Css.Classes.DataGrid.TableScrollX : "") @((_shouldVirtualize || _hasVisibleColumnWidth) ? Css.Classes.DataGrid.TableFixed : "") @(_visibleColumnWidthsExact ? Css.Classes.DataGrid.TableWidthsExact : "") @(CellSelection ? Css.Classes.DataGrid.CellSelectMode : "")"
                style="@_exactTableWidthStyle"
                aria-rowcount="@_totalRows"
                aria-colcount="@_totalColumnCount"
@@ -400,7 +401,7 @@
                             var moreColSpan = _totalColumnCount;
                             <tr class="@Css.Classes.DataGrid.PlaceholderRow">
                                 <td colspan="@(moreColSpan == 0 ? 1 : moreColSpan)" class="@Css.Classes.DataGrid.InfiniteMore">
-                                    <FlareProgressCircular Size="FlareSize.Xs" />
+                                    <FlareProgressCircular Size="@TinySize" />
                                     <span>@(LoadingText ?? CoreText["DataGrid_Loading"])</span>
                                 </td>
                             </tr>
@@ -582,6 +583,7 @@
             <FlareDataGridPager TItem="TItem" Grid="@this" />
         </div>
     }
+</FlareSizeScope>
 </div>
 </FlareDragContext>
 </CascadingValue>
@@ -593,7 +595,7 @@
     @<text>
         @if (ctx.Type == ColumnFilterType.Select)
         {
-            <FlareMultiSelect TValue="string" Size="FlareSize.Sm"
+            <FlareMultiSelect TValue="string" Size="@ChromeSize"
                               Items="@(ctx.Options ?? DistinctValues(ctx.Key))"
                               Values="@SelectedFilterValues(ctx.Key)"
                               ValuesChanged="@(v => OnSelectFilterChanged(ctx.Key, v))"

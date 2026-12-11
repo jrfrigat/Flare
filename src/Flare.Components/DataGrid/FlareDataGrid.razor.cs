@@ -119,6 +119,21 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private string? _striped => _effectiveStriped ? Css.Classes.DataGrid.Striped : null;
     private string? _hoverable => _effectiveHoverable ? Css.Classes.DataGrid.Hoverable : null;
     private string? _dense => _effectiveDense ? Css.Classes.DataGrid.Dense : null;
+    // The grid is a size container: the scope it publishes lets every control inside inherit the step,
+    // while the table class selects the matching density and typography tokens.
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+    private FlareSize? EffectiveSize => Size ?? FlareSizeResolver.Find(SizeContext);
+    private FlareSize ChromeSize => EffectiveSize ?? FlareSize.Sm;
+    private FlareSize TinySize => EffectiveSize ?? FlareSize.Xs;
+    private FlareSize EditorSize => EffectiveSize ?? FlareSize.Xs;
+    private string _tableSizeClass => EffectiveSize switch
+    {
+        FlareSize.Xs => Css.Classes.Table.SizeXs,
+        FlareSize.Sm => Css.Classes.Table.SizeSm,
+        FlareSize.Lg => Css.Classes.Table.SizeLg,
+        FlareSize.Xl => Css.Classes.Table.SizeXl,
+        _ => string.Empty,
+    };
     private string? _bordered => Bordered ? Css.Classes.DataGrid.Bordered : null;
     // Filling is the default: a grid without a written Height spends the height its box gives it. The
     // grid's own modifier carries the whole default (a content flex basis plus block-size, see

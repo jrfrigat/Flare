@@ -5,7 +5,7 @@
 @inject Flare.Components.Services.IOverlayJsService Overlay
 
 <div class="@Css.Classes.DataGrid.ColumnPickerWrap" @ref="_wrapRef">
-    <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm" OnClick="Toggle" AriaLabel="@CoreText["DataGrid_ToggleColumns"]">
+    <FlareButton Variant="ButtonVariant.Text" Size="@ChromeSize" OnClick="Toggle" AriaLabel="@CoreText["DataGrid_ToggleColumns"]">
         <LeadingIcon><FlareIconView Value="FlareIcons.ViewColumn" Class="@Css.Classes.DataGrid.BtnIcon" /></LeadingIcon>
         <ChildContent>@(Label ?? CoreText["DataGrid_ColumnsLabel"])</ChildContent>
     </FlareButton>
@@ -46,6 +46,10 @@
     /// <summary>Optional notification raised with a column key when its visibility is toggled. The
     /// bound grid is updated automatically; use this only to observe the change.</summary>
     [Parameter] public EventCallback<string> OnToggle { get; set; }
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize ChromeSize => FlareSizeResolver.Find(SizeContext) ?? FlareSize.Sm;
 
     private bool _open;
     private ElementReference _wrapRef;

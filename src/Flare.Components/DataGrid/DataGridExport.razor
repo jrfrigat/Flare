@@ -9,7 +9,7 @@
     {
         @* Split button: the first exporter is the primary action; the rest open in the dropdown. *@
         var primary = Exporters[0];
-        <FlareSplitButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm"
+        <FlareSplitButton Variant="ButtonVariant.Outlined" Size="@ChromeSize"
                           OnClick="@(_ => ExportAsync(primary))"
                           MenuAriaLabel="@CoreText["DataGrid_MoreExports"]"
                           MaxHeight="@MenuMaxHeight">
@@ -34,7 +34,7 @@
         @foreach (var exporter in Exporters)
         {
             var exp = exporter;
-            <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Xs"
+            <FlareButton Variant="ButtonVariant.Text" Size="@TinySize"
                          OnClick="@(() => ExportAsync(exp))"
                          AriaLabel="@exp.Label">
                 <LeadingIcon>
@@ -77,6 +77,11 @@
     [Parameter] public Func<Task<DataGridExportData<TItem>>>? DataProvider { get; set; }
 
     [Inject] private IFlareDownload Download { get; set; } = default!;
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize ChromeSize => FlareSizeResolver.Find(SizeContext) ?? FlareSize.Sm;
+    private FlareSize TinySize => FlareSizeResolver.Find(SizeContext) ?? FlareSize.Xs;
 
     private async Task ExportAsync(IDataGridExporter<TItem> exporter)
     {

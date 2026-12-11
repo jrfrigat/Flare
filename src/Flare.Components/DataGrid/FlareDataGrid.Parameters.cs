@@ -253,6 +253,11 @@ public partial class FlareDataGrid<TItem>
     [Parameter] public bool Hoverable { get; set; }
     /// <summary>Compact row height and cell padding for dense tables.</summary>
     [Parameter] public bool Dense { get; set; }
+
+    /// <summary>Size of every control in the grid unless it supplies its own, and the step that selects
+    /// the table's own density and typography. Null (the default) keeps each control's own size and
+    /// passes an enclosing <see cref="FlareSizeScope"/> through; Md leaves the default table look.</summary>
+    [Parameter] public FlareSize? Size { get; set; }
     /// <summary>Draws vertical borders between columns.</summary>
     [Parameter] public bool Bordered { get; set; }
     /// <summary>Stable identity selector for each row, used for row-level state such as an expanded

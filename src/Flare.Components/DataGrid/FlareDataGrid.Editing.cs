@@ -186,7 +186,7 @@ public partial class FlareDataGrid<TItem>
                 builder.AddAttribute(1, "Items", DistinctValues(col.Key).ToList());
                 builder.AddAttribute(2, "Value", current);
                 builder.AddAttribute(3, "ValueChanged", EventCallback.Factory.Create<string?>(this, val => buffer[key] = val ?? string.Empty));
-                builder.AddAttribute(4, "Size", FlareSize.Xs);
+                builder.AddAttribute(4, "Size", EditorSize);
                 builder.CloseComponent();
                 break;
             case ColumnDataType.Number: BuildEditInput(builder, buffer, key, "number"); break;
@@ -205,7 +205,7 @@ public partial class FlareDataGrid<TItem>
         builder.AddAttribute(1, "Value", value);
         builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<DateOnly?>(this,
             v => buffer[key] = v?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty));
-        builder.AddAttribute(3, "Size", FlareSize.Xs);
+        builder.AddAttribute(3, "Size", EditorSize);
         builder.CloseComponent();
     }
 
@@ -217,7 +217,7 @@ public partial class FlareDataGrid<TItem>
         builder.AddAttribute(1, "Value", value);
         builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<DateTimeOffset?>(this,
             v => buffer[key] = v?.DateTime.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture) ?? string.Empty));
-        builder.AddAttribute(3, "Size", FlareSize.Xs);
+        builder.AddAttribute(3, "Size", EditorSize);
         builder.CloseComponent();
     }
 
@@ -229,7 +229,7 @@ public partial class FlareDataGrid<TItem>
         builder.AddAttribute(1, "Value", value);
         builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<TimeOnly?>(this,
             v => buffer[key] = v?.ToString("HH:mm", CultureInfo.InvariantCulture) ?? string.Empty));
-        builder.AddAttribute(3, "Size", FlareSize.Xs);
+        builder.AddAttribute(3, "Size", EditorSize);
         builder.CloseComponent();
     }
 
@@ -242,7 +242,7 @@ public partial class FlareDataGrid<TItem>
         builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<string?>(
             this, val => buffer[key] = val ?? string.Empty));
         builder.AddAttribute(3, "Immediate", true);
-        builder.AddAttribute(4, "Size", FlareSize.Xs);
+        builder.AddAttribute(4, "Size", EditorSize);
         builder.AddAttribute(5, "Type", inputType);
         builder.CloseComponent();
     }
@@ -252,7 +252,7 @@ public partial class FlareDataGrid<TItem>
     {
         builder.OpenComponent<FlareButton>(seq);
         builder.AddAttribute(seq + 1, "Variant", ButtonVariant.Text);
-        builder.AddAttribute(seq + 2, "Size", FlareSize.Xs);
+        builder.AddAttribute(seq + 2, "Size", EditorSize);
         builder.AddAttribute(seq + 3, "AriaLabel", ariaLabel);
         builder.AddAttribute(seq + 4, "OnClick", EventCallback.Factory.Create<MouseEventArgs>(this, async _ => await onClick()));
         builder.AddAttribute(seq + 5, "ChildContent", (RenderFragment)(b =>

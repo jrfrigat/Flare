@@ -5,15 +5,8 @@ namespace Flare.Components.Tests;
 
 public class FlareSizeGuardTests
 {
-    // The DataGrid chrome components are adopted with the grid itself in TASK-1247. An empty set means
-    // every sized component uses the shared context.
-    private static readonly HashSet<string> Pending = new(StringComparer.Ordinal)
-    {
-        "Flare.Components.DataGridFilterInput",
-        "Flare.Components.FlareDataGridFilterPresets",
-        "Flare.Components.FlareDataGridPager",
-        "Flare.Components.FlareDataGridQuickFilter",
-    };
+    // Every sized component now uses the shared context; a new one that forgets it fails the guard.
+    private static readonly HashSet<string> Pending = new(StringComparer.Ordinal);
 
     [Fact]
     public void EverySizedComponent_ImplementsIFlareSized()

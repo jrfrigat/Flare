@@ -1,12 +1,13 @@
 @namespace Flare.Components
 @typeparam TItem
 @inherits FlareDataGridControl<TItem>
+@implements IFlareSized
 @using Flare.Components.Resources
 
 @* A standalone global search box for a FlareDataGrid: typing filters rows where any visible column
    contains the text (case-insensitive). Place it in the grid's ToolbarContent or anywhere, bound via
    Context or Grid. The box owns the draft and the debounce; the grid sees one change per pause. *@
-<FlareField TValue="string" Type="search" Size="@Size" Immediate="true"
+<FlareField TValue="string" Type="search" Size="@EffectiveSize" Immediate="true"
             Placeholder="@(Placeholder ?? CoreText["DataGrid_Search"])"
             Value="@_text" ValueChanged="OnChanged" />
 
@@ -17,8 +18,13 @@
 
     /// <summary>Placeholder text for the search box (defaults to the localized "Search").</summary>
     [Parameter] public string? Placeholder { get; set; }
-    /// <summary>Field size of the search box.</summary>
+    /// <summary>Field size of the search box. When the caller does not supply it, the nearest
+    /// <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Sm;
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize EffectiveSize => ResolveSize(Size, SizeContext);
     /// <summary>Debounce delay in milliseconds before the filter is applied (default 250).</summary>
     [Parameter] public int DebounceMs { get; set; } = 250;
 
