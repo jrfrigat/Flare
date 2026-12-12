@@ -15,6 +15,13 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
 // await ThemeService.SetThemeAsync("visualstudio");
 ```
 
+## Colors and palettes
+
+The measured VS 2026 dark chrome lives in this theme's palettes
+(`VisualStudioPalettes.DarkTokens`), and the theme's own map names palette roles. A palette that does
+not know Visual Studio therefore recolors the shell; `--flare-vs-chrome-accent` is the palette's
+primary. The focus ring stays the language's own.
+
 ## What this theme styles
 
 The theme styles Flare's base component set - buttons, fields, menus, trees, tabs, dialogs, grids. It

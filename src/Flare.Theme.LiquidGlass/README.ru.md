@@ -15,6 +15,13 @@ builder.Services.AddFlareTheme(new LiquidGlassTheme());
 // await ThemeService.SetThemeAsync("liquid-glass");
 ```
 
+## Цвета и палитры
+
+Точные значения матовых заливок и свечения Liquid Glass живут в палитрах темы
+(`LiquidGlassPalettes.Tokens`/`DarkTokens`). Значения по умолчанию в теме - смеси surface и primary
+активной палитры, поэтому незнакомая палитра все равно перекрашивает стекло. Rim, sheen и плавающая
+тень - это материал, они остаются точными.
+
 ## Liquid Glass -> Flare
 
 Liquid Glass - это эстетика, а не каталог компонентов: полупрозрачные поверхности со слоями глубины и

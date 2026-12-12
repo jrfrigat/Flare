@@ -6,7 +6,7 @@
 
 A rendered theme in Flare is the composition of three independently switchable axes:
 1. **Design System** (`ITheme`, non-color tokens): typography, shape, motion, state, elevation, component tokens
-2. **Color Palette** (`Palette`, color tokens): ~47 semantic color roles, with light + dark (and optional high-contrast) variants
+2. **Color Palette** (`Palette`, color tokens): ~60 semantic color roles, with light + dark (and optional high-contrast) variants
 3. **Mode** (`ThemeMode`): Light / Dark / Auto - selects which `ColorScheme` of the palette is applied
 
 This guide covers authoring the first two: themes provide design tokens, palettes provide colors, and
@@ -236,7 +236,7 @@ var palette = new Palette
         OnPrimary = "#FFFFFF",
         PrimaryContainer = "#EADDFF",
         OnPrimaryContainer = "#21005D",
-        // ... all 45+ color roles
+        // ... all 60+ color roles
     },
     Dark = new ColorScheme
     {
@@ -244,10 +244,45 @@ var palette = new Palette
         OnPrimary = "#381E72",
         PrimaryContainer = "#4F378B",
         OnPrimaryContainer = "#EADDFF",
-        // ... all 45+ color roles
+        // ... all 60+ color roles
     }
 };
 ```
+
+### Theme colors and palettes: private tokens
+
+A design language sometimes uses a color that the universal `ColorScheme` roles do not name (Fluent's
+`colorNeutralBackground1`, for example). A theme may define its own CSS token, but Flare requires that
+token to default to a **palette role**, while the exact value belongs to the theme's palettes:
+
+```csharp
+// Theme: the private token defaults to a palette role.
+["--flare-acme-panel"] = "var(--flare-color-surface-container-high)",
+```
+
+```csharp
+// The theme's built-in palette: the exact value of the design language.
+Tokens = new Dictionary<string, string>
+{
+    ["--flare-acme-panel"] = "#FFFFFF",
+},
+DarkTokens = new Dictionary<string, string>
+{
+    ["--flare-acme-panel"] = "#292929",
+},
+```
+
+- The theme with its own palette keeps the exact look.
+- Any other palette that does not know the key gets the role default and follows its own neutrals
+  and statuses.
+- `Tokens`, `DarkTokens` and `HighContrastTokens` are optional `Palette` maps. Keys start with
+  `--flare-`; color roles (`--flare-color-*`) belong in `ColorScheme`, not in a map.
+- `HighContrastTokens` applies only when the palette also defines a `HighContrast` scheme; otherwise
+  high contrast uses `DarkTokens`.
+- CSS order: themes are emitted before palettes, so a palette map wins. Load an external
+  `Palette.StyleAsset` after the theme's stylesheets.
+- The component knows nothing about the palette: it reads its token, the theme names roles, and the
+  palette overrides the values.
 
 ### Dynamic Color (palette from the OS accent)
 

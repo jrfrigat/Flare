@@ -15,6 +15,12 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
 // await ThemeService.SetThemeAsync("visualstudio");
 ```
 
+## Цвета и палитры
+
+Измеренный темный chrome VS 2026 живет в палитрах темы (`VisualStudioPalettes.DarkTokens`), а карта
+самой темы ссылается на роли палитры. Поэтому незнакомая Visual Studio палитра перекрашивает
+оболочку; `--flare-vs-chrome-accent` - это primary палитры. Focus-кольцо остается языком темы.
+
 ## Что тема оформляет
 
 Тема оформляет базовый набор компонентов Flare - кнопки, поля, меню, деревья, вкладки, диалоги,

@@ -15,6 +15,14 @@ builder.Services.AddFlareTheme(new FluentUI2Theme());
 // await ThemeService.SetThemeAsync("fluent2");
 ```
 
+## Цвета и палитры
+
+Точные значения спеки Fluent для приватных токенов поверхностей, статусов и нейтралей живут в
+палитрах этой темы (`Fluent2Palettes.Tokens`/`DarkTokens`). Значения по умолчанию в теме ссылаются
+на роли палитры, поэтому незнакомая Fluent палитра все равно перекрашивает эти поверхности;
+производной теме больше не нужен override `ComponentColors` для них. Focus-кольца, disabled-палитра,
+тени и прозрачность скрима остаются языком темы.
+
 ## Fluent UI 2 -> Flare
 
 Fluent называет часть элементов иначе, чем Material, и в двух местах разделяет то, что Material

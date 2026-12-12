@@ -3,6 +3,16 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `Palette.Tokens`, `Palette.DarkTokens` and `Palette.HighContrastTokens` let a palette override a theme's own color tokens per mode. A theme's private color now defaults to a palette role, so any theme works with any palette without a manual override; the built-in palettes of Fluent UI 2, Aero, Liquid Glass and Visual Studio carry their exact design-language values.
+
+### Changed
+
+- Fluent UI 2, Aero, Liquid Glass and Visual Studio no longer keep their palette-facing colors in the theme's design tokens: those exact values live in the theme's palettes, and the theme's defaults name palette roles. Their look with their own palettes is unchanged; a foreign palette now recolors dialogs, app bars, cards, alerts, tabs, selected rows and the Visual Studio chrome without a manual override.
+
 ## [0.67.0] - 2026-12-11
 
 ### Added

@@ -15,6 +15,12 @@ builder.Services.AddFlareTheme(new AeroTheme());
 // await ThemeService.SetThemeAsync("aero");
 ```
 
+## Цвета и палитры
+
+Точные значения свечения Aero живут в палитрах темы (`AeroPalettes.Tokens`/`DarkTokens`). Значение
+по умолчанию в теме - смесь primary активной палитры, поэтому незнакомая Aero палитра все равно
+перекрашивает свечение; стеклянный блик - это материал, он остается точным.
+
 ## Windows Aero -> Flare
 
 Aero - это визуальный стиль Windows, а не опубликованная библиотека компонентов, поэтому таблица ниже

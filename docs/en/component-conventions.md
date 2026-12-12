@@ -164,6 +164,12 @@ properties and trimmed applications. Core tokens continue to use their generated
   A component's text reads from one type role as a whole (`LabelMedium.Size` and `LabelMedium.Weight`), a grid step
   from the scale step that means the same (`Spacing.S2`), with no `calc` and no unnamed sizes. A theme whose
   specification differs states its own value.
+- **A theme color token the palette roles do not name must default to a role.** When a design
+  language uses a color outside the universal roles, the theme defines a private token, but its
+  default is `var(--flare-color-...)` or a `color-mix` of roles; the exact theme value lives in
+  `Palette.Tokens`/`DarkTokens`. Any palette then works with the theme without manual overrides. Map
+  keys start with `--flare-`; color roles (`--flare-color-*`) belong in `ColorScheme`, not in a map.
+  The contract and an example are in `theme-creation-guide.md`, "Theme colors and palettes".
 - When adding a new component, always create `XxxTokens.cs` and the `Css.Tokens.Xxx` holder.
 
 ### Two rules about the state layer and fallbacks

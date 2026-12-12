@@ -15,6 +15,14 @@ builder.Services.AddFlareTheme(new FluentUI2Theme());
 // await ThemeService.SetThemeAsync("fluent2");
 ```
 
+## Colors and palettes
+
+The exact Fluent spec values for the theme's private surface, status and neutral tokens live in this
+theme's palettes (`Fluent2Palettes.Tokens`/`DarkTokens`). The theme's own defaults name palette roles,
+so a palette that does not know Fluent still recolors those surfaces; a derived theme no longer needs
+a `ComponentColors` override for them. Focus rings, the disabled palette, shadows and the overlay
+opacity stay the language's own.
+
 ## Fluent UI 2 -> Flare
 
 Fluent names several controls differently from Material, and in two places it splits what Material

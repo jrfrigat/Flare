@@ -15,6 +15,12 @@ builder.Services.AddFlareTheme(new AeroTheme());
 // await ThemeService.SetThemeAsync("aero");
 ```
 
+## Colors and palettes
+
+The exact Aero glow values live in this theme's palettes (`AeroPalettes.Tokens`/`DarkTokens`). The
+theme's own glow default is a mix of the palette's primary, so a palette that does not know Aero still
+recolors the glow; the glass highlight is the material and stays exact.
+
 ## Windows Aero -> Flare
 
 Aero is a Windows visual style rather than a published component library, so this table maps the
