@@ -7825,7 +7825,7 @@ public static class ComponentApiRegistry
             new ApiParameterInfo[]
             {
                 new ApiParameterInfo(@"Bordered", @"bool", @"false", @"Adds borders around all cells.", null, false, false, false, @"FlareTable"),
-                new ApiParameterInfo(@"Caption", @"string?", null, @"Accessible caption rendered as a <caption> element inside the table. Provides a text summary of the table's purpose - not supported by MudBlazor or Blazorise.", null, false, false, false, @"FlareTable"),
+                new ApiParameterInfo(@"Caption", @"string?", null, @"Accessible caption rendered as a <caption> element inside the table. Provides a text summary of the table's purpose.", null, false, false, false, @"FlareTable"),
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"Raw table content for simple (non-typed) usage.", null, false, false, false, @"FlareTable"),
                 new ApiParameterInfo(@"ColSpan", @"int", @"100", @"Number of columns a group row spans when the rows come from RowTemplate. With Columns the group row spans the column count instead.", null, false, false, false, @"FlareTable"),
                 new ApiParameterInfo(@"Columns", @"IReadOnlyList<FlareTableColumn<TItem>>?", null, @"Describes the table by columns instead of raw thead/tr/td markup. When set together with Items, the component renders the header and every body row itself; HeaderContent and RowTemplate are then ignored. This is the path a page uses when it has no business writing table markup.", null, false, false, false, @"FlareTable"),

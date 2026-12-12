@@ -39,8 +39,8 @@ Flare is a published NuGet library with token-driven theming. All component styl
 - A component's classes are often used by related components (`.flare-avatar` in `FlareAvatarGroup`,
   `.flare-icon` in `FlareClipboard`, etc.) - scoped CSS breaks those cases.
 - `*.cs` components (`FlareText`) are not wired to scoped CSS at all.
-- A global bundle is predictable, uniform, and matches the design-system standard
-  (MudBlazor, Fluent UI Blazor, Radzen, and others).
+- A global bundle is predictable, uniform, and matches the convention used by other
+  component libraries.
 
 **Rules:**
 - One component (or a related group) - one CSS file in `wwwroot/css/`.

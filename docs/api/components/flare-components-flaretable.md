@@ -9,7 +9,7 @@
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
 | `Bordered` | `bool` | `false` | Parameter |  | Adds borders around all cells. |
-| `Caption` | `string?` | `` | Parameter |  | Accessible caption rendered as a <caption> element inside the table. Provides a text summary of the table's purpose - not supported by MudBlazor or Blazorise. |
+| `Caption` | `string?` | `` | Parameter |  | Accessible caption rendered as a <caption> element inside the table. Provides a text summary of the table's purpose. |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | Raw table content for simple (non-typed) usage. |
 | `ColSpan` | `int` | `100` | Parameter |  | Number of columns a group row spans when the rows come from RowTemplate. With Columns the group row spans the column count instead. |
 | `Columns` | `IReadOnlyList<FlareTableColumn<TItem>>?` | `` | Parameter |  | Describes the table by columns instead of raw thead/tr/td markup. When set together with Items, the component renders the header and every body row itself; HeaderContent and RowTemplate are then ignored. This is the path a page uses when it has no business writing table markup. |

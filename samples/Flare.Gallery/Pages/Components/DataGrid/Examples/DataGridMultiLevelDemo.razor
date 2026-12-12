@@ -1,5 +1,5 @@
-@* Multi-level columns: a composite "Employee" column stacks several fields across two rows
-   (like Radzen's composite data cells), next to a frozen index and plain columns. *@
+@* Multi-level columns: a composite "Employee" column stacks several fields across two rows,
+   next to a frozen index and plain columns. *@
 <FlareDataGrid Items="@_employees" PageSize="6">
     <Columns>
         <FlareColumn Title="#" Field="@(e => e.Id)" Width="56px" Frozen="true" />
