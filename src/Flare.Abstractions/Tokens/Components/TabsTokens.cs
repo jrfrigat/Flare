@@ -38,7 +38,9 @@ public sealed record TabsTokens
     [CssVar(Tabs.ActiveColor)] public string ActiveColor { get; init; } = Var(Css.Tokens.Color.Primary);
 
     /// <summary>Color of the active indicator. Defaults to <see cref="ActiveColor"/>; a language whose
-    /// selected label and indicator differ (a neutral label over a brand bar) states the bar here.</summary>
+    /// selected label and indicator differ (a neutral label over a brand bar) states the bar here. A theme
+    /// that wants no line at all parks <see cref="IndicatorThickness"/> at zero, because the hover and
+    /// pressed steps blend this color with the content color instead of switching it off.</summary>
     [CssVar(Tabs.IndicatorColor)] public string IndicatorColor { get; init; } = Var(Tabs.ActiveColor);
 
     /// <summary>Active-indicator thickness for the <c>Secondary</c> variant. Separate from
@@ -60,6 +62,15 @@ public sealed record TabsTokens
 
     /// <summary>Bar divider color.</summary>
     [CssVar(Tabs.DividerColor)] public string DividerColor { get; init; } = Var(Css.Tokens.Color.SurfaceVariant);
+
+    /// <summary>Corner radius of a default (non-variant) tab. The variants carry their own shape: the
+    /// segmented pill, the outlined folder tab and the vertical strip each name theirs.</summary>
+    [CssVar(Tabs.TabRadius)] public string TabRadius { get; init; } = Var(Css.Tokens.Shape.Small);
+
+    /// <summary>Background of the active default (non-variant) tab. Defaults to the <see cref="TrackBg"/>
+    /// of the segmented variants, so a language whose strip paints no track leaves the active tab showing
+    /// the plane behind it.</summary>
+    [CssVar(Tabs.ActiveBg)] public string ActiveBg { get; init; } = Var(Tabs.TrackBg);
 
     /// <summary>Selected-tab background for the <c>Tonal</c> variant.</summary>
     [CssVar(Tabs.SelectedBg)] public string SelectedBg { get; init; } = Var(Css.Tokens.Color.SecondaryContainer);

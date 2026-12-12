@@ -42,6 +42,12 @@ public static class Tabs
     /// <summary>CSS custom-property name for the divider color token.</summary>
     public const string DividerColor = "--flare-tabs-divider-color";
 
+    // Default (non-variant) tab surface and shape.
+    /// <summary>CSS custom-property name for the corner radius of a default tab.</summary>
+    public const string TabRadius = "--flare-tabs-tab-radius";
+    /// <summary>CSS custom-property name for the background of the active default tab.</summary>
+    public const string ActiveBg = "--flare-tabs-active-bg";
+
     // Variant surfaces (Tonal / Filled / Outlined), per FlareTabs.Variant.
     /// <summary>CSS custom-property name for the selected bg token.</summary>
     public const string SelectedBg = "--flare-tabs-selected-bg";
