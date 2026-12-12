@@ -46,6 +46,27 @@ public class CaptionButtonTests : FlareTestContext
         Assert.Equal("minimize", cut.Find("button").GetAttribute("data-flare-caption"));
     }
 
+    [Theory]
+    [InlineData(CaptionButtonKind.Minimize)]
+    [InlineData(CaptionButtonKind.Maximize)]
+    [InlineData(CaptionButtonKind.Restore)]
+    [InlineData(CaptionButtonKind.Close)]
+    public void DefaultIcon_IsTheBuiltInFlareGlyphForTheKind(CaptionButtonKind kind)
+    {
+        var expected = kind switch
+        {
+            CaptionButtonKind.Maximize => FlareIcons.Maximize,
+            CaptionButtonKind.Restore => FlareIcons.Restore,
+            CaptionButtonKind.Close => FlareIcons.Close,
+            _ => FlareIcons.Minimize,
+        };
+
+        var cut = Render<FlareCaptionButton>(p => p.Add(x => x.Kind, kind));
+
+        var path = cut.Find($".{Css.Classes.Ide.CaptionButton.Icon} .{Css.Classes.Icon.Root} path");
+        Assert.Equal(expected.Data, path.GetAttribute("d"));
+    }
+
     [Fact]
     public void Disabled_RendersTheNativeAttribute()
     {
@@ -87,19 +108,20 @@ public class CaptionButtonTests : FlareTestContext
     }
 
     [Fact]
-    public void Icon_IsDrawnInTheCaptionGlyphSlot()
+    public void Icon_OverridesTheDefaultGlyph()
     {
-        var cut = Render<FlareCaptionButton>(p => p.Add(x => x.Icon, FlareIcons.Remove));
+        var custom = new FlareSvgIcon { Data = "M0 0h24v24H0z" };
 
-        var slot = cut.Find($".{Css.Classes.Ide.CaptionButton.Icon}");
-        Assert.Single(slot.QuerySelectorAll($".{Css.Classes.Icon.Root}"));
+        var cut = Render<FlareCaptionButton>(p => p.Add(x => x.Icon, custom));
+
+        var path = cut.Find($".{Css.Classes.Ide.CaptionButton.Icon} .{Css.Classes.Icon.Root} path");
+        Assert.Equal(custom.Data, path.GetAttribute("d"));
     }
 
     [Fact]
-    public void ChildContent_ReplacesTheIcon()
+    public void ChildContent_ReplacesTheDefaultIcon()
     {
         var cut = Render<FlareCaptionButton>(p => p
-            .Add(x => x.Icon, FlareIcons.Remove)
             .Add(x => x.ChildContent, b => b.AddMarkupContent(0, "<span id=\"custom-glyph\">x</span>")));
 
         Assert.NotNull(cut.Find("#custom-glyph"));

@@ -4,16 +4,16 @@
 
 `Flare.Components.IDE.CaptionButtonKind`
 
-The command a title-bar caption control represents. The kind selects the semantic marker and the close control's danger paint; the host still supplies the visible glyph, the accessible label and the command.
+The command a title-bar caption control represents. The kind selects the semantic marker, the built-in Flare default glyph and the close control's danger paint; the host still supplies the accessible label and the command, and may override the glyph with Icon.
 
 ## Values
 
 | Name | Value | Description |
 | --- | --- | --- |
-| `Minimize` | `0` | Minimize the window. |
-| `Maximize` | `1` | Maximize the window. |
-| `Restore` | `2` | Restore the window from its maximized state. |
-| `Close` | `3` | Close the window. This is the only kind that takes the danger paint. |
+| `Minimize` | `0` | Minimize the window. The default glyph is FlareIcons.Minimize. |
+| `Maximize` | `1` | Maximize the window. The default glyph is FlareIcons.Maximize. |
+| `Restore` | `2` | Restore the window from its maximized state. The default glyph is FlareIcons.Restore. |
+| `Close` | `3` | Close the window. This is the only kind that takes the danger paint; the default glyph is FlareIcons.Close. |
 
 ## Used by components
 

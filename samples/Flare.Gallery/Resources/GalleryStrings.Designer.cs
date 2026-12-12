@@ -18093,7 +18093,7 @@ namespace Flare.Gallery.Resources {
         public static string Scheduler_Close { get { return ResourceManager.GetString("Scheduler_Close", resourceCulture); } }
         /// <summary>Window caption controls</summary>
         public static string Ide_Caption_Title { get { return ResourceManager.GetString("Ide_Caption_Title", resourceCulture); } }
-        /// <summary>The host supplies the glyph, accessible label and window command. Size and visual states follow the base theme tokens. An app can override individual --flare-caption-* tokens on its title bar.</summary>
+        /// <summary>Each control renders the built-in Flare glyph for its kind by default; the host supplies the accessible label and window command and may override the glyph with any icon provider. Size and visual states follow the base theme tokens. An app can override individual --flare-caption-* tokens on its title bar.</summary>
         public static string Ide_Caption_Desc { get { return ResourceManager.GetString("Ide_Caption_Desc", resourceCulture); } }
         /// <summary>Contoso - Main</summary>
         public static string Ide_Caption_AppTitle { get { return ResourceManager.GetString("Ide_Caption_AppTitle", resourceCulture); } }
@@ -18107,6 +18107,8 @@ namespace Flare.Gallery.Resources {
         public static string Ide_Caption_Close { get { return ResourceManager.GetString("Ide_Caption_Close", resourceCulture); } }
         /// <summary>Close (disabled)</summary>
         public static string Ide_Caption_CloseDisabled { get { return ResourceManager.GetString("Ide_Caption_CloseDisabled", resourceCulture); } }
+        /// <summary>Close (custom icon)</summary>
+        public static string Ide_Caption_CloseOverride { get { return ResourceManager.GetString("Ide_Caption_CloseOverride", resourceCulture); } }
         /// <summary>Dynamic docking</summary>
         public static string DockDemo_Title { get { return ResourceManager.GetString("DockDemo_Title", resourceCulture); } }
         /// <summary>Move the table, chart, or draft between groups. Drop a tab at the edge or use its actions to split the workspace.</summary>

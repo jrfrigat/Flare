@@ -1,27 +1,27 @@
 @using Flare.Components.IDE
 
-@* The controls use the active theme's base tokens. The last control shows the disabled state. *@
+@* The controls use the active theme's base tokens and the built-in Flare glyph for their kind. The
+   disabled control shows the disabled state; the last one overrides the default with a package icon. *@
 <FlareStack Row Align="FlareAlignItems.Center" Gap="FlareSpacing.XXSmall">
     <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Ide_Caption_AppTitle</FlareText>
     <FlareCaptionButton Kind="CaptionButtonKind.Minimize"
                         AriaLabel="@GalleryStrings.Ide_Caption_Minimize"
-                        Tooltip="@GalleryStrings.Ide_Caption_Minimize"
-                        Icon="@FlareIcons.Remove" />
+                        Tooltip="@GalleryStrings.Ide_Caption_Minimize" />
     <FlareCaptionButton Kind="CaptionButtonKind.Maximize"
                         AriaLabel="@GalleryStrings.Ide_Caption_Maximize"
-                        Tooltip="@GalleryStrings.Ide_Caption_Maximize"
-                        Icon="@FlareIcons.CheckBoxOutlineBlank" />
+                        Tooltip="@GalleryStrings.Ide_Caption_Maximize" />
     <FlareCaptionButton Kind="CaptionButtonKind.Restore"
                         AriaLabel="@GalleryStrings.Ide_Caption_Restore"
-                        Tooltip="@GalleryStrings.Ide_Caption_Restore"
-                        Icon="@FlareIcons.Fullscreen" />
+                        Tooltip="@GalleryStrings.Ide_Caption_Restore" />
     <FlareCaptionButton Kind="CaptionButtonKind.Close"
                         AriaLabel="@GalleryStrings.Ide_Caption_Close"
-                        Tooltip="@GalleryStrings.Ide_Caption_Close"
-                        Icon="@FlareIcons.Close" />
+                        Tooltip="@GalleryStrings.Ide_Caption_Close" />
     <FlareCaptionButton Kind="CaptionButtonKind.Close"
                         AriaLabel="@GalleryStrings.Ide_Caption_CloseDisabled"
                         Tooltip="@GalleryStrings.Ide_Caption_CloseDisabled"
-                        Disabled="true"
-                        Icon="@FlareIcons.Close" />
+                        Disabled="true" />
+    <FlareCaptionButton Kind="CaptionButtonKind.Close"
+                        AriaLabel="@GalleryStrings.Ide_Caption_CloseOverride"
+                        Tooltip="@GalleryStrings.Ide_Caption_CloseOverride"
+                        Icon="@MaterialDesign3Icons.Regular.Close" />
 </FlareStack>

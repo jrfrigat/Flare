@@ -6077,13 +6077,14 @@
   <data name="Scheduler_MoreEvents" xml:space="preserve"><value>Остальные события</value></data>
   <data name="Scheduler_Close" xml:space="preserve"><value>Закрыть</value></data>
   <data name="Ide_Caption_Title" xml:space="preserve"><value>Кнопки заголовка окна</value></data>
-  <data name="Ide_Caption_Desc" xml:space="preserve"><value>Приложение передает глиф, доступную подпись и оконную команду. Размеры и оформление состояний берутся из базовых токенов темы. Приложение может переопределить отдельные токены --flare-caption-* на своем заголовке.</value></data>
+  <data name="Ide_Caption_Desc" xml:space="preserve"><value>Каждая кнопка по умолчанию рисует встроенный глиф Flare для своей команды; приложение передает доступную подпись и оконную команду и может заменить глиф любым провайдером иконок. Размеры и оформление состояний берутся из базовых токенов темы. Приложение может переопределить отдельные токены --flare-caption-* на своем заголовке.</value></data>
   <data name="Ide_Caption_AppTitle" xml:space="preserve"><value>Contoso - Главная</value></data>
   <data name="Ide_Caption_Minimize" xml:space="preserve"><value>Свернуть</value></data>
   <data name="Ide_Caption_Maximize" xml:space="preserve"><value>Развернуть</value></data>
   <data name="Ide_Caption_Restore" xml:space="preserve"><value>Восстановить</value></data>
   <data name="Ide_Caption_Close" xml:space="preserve"><value>Закрыть</value></data>
   <data name="Ide_Caption_CloseDisabled" xml:space="preserve"><value>Закрыть (недоступно)</value></data>
+  <data name="Ide_Caption_CloseOverride" xml:space="preserve"><value>Закрыть (своя иконка)</value></data>
   <data name="DockDemo_Title" xml:space="preserve"><value>Динамический докинг</value></data>
   <data name="DockDemo_Description" xml:space="preserve"><value>Перемещайте таблицу, график или черновик между группами. Перетащите вкладку к краю или выберите разделение в меню действий.</value></data>
   <data name="DockDemo_Data" xml:space="preserve"><value>Таблица</value></data>

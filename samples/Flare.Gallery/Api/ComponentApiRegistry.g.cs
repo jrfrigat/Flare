@@ -759,15 +759,15 @@ public static class ComponentApiRegistry
             @"FlareCaptionButton",
             @"Flare.Components.IDE.FlareCaptionButton",
             @"Flare.Components.IDE",
-            @"A title-bar button for a host-provided glyph, accessible label and window command. Its size and visual states use base theme tokens. Hosts can override individual --flare-caption-* variables on the title-bar container. Pressing the button stops mousedown propagation so the title bar does not start dragging. OnMouseDown lets the host observe the press.",
+            @"A title-bar button for a window command. It renders the built-in FlareIcons glyph for Kind by default; a host may supply any FlareIcon provider or custom ChildContent instead. Its size and visual states use base theme tokens. Hosts can override individual --flare-caption-* variables on the title-bar container. Pressing the button stops mousedown propagation so the title bar does not start dragging. OnMouseDown lets the host observe the press.",
             null,
             new ApiParameterInfo[]
             {
                 new ApiParameterInfo(@"AriaLabel", @"string?", null, @"Accessible label forwarded as aria-label. Strongly recommended: the control is icon-only and the library supplies no product text.", null, false, false, false, @"FlareCaptionButton"),
-                new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"Custom glyph content, used in place of Icon. The host owns its size and paint when it supplies this.", null, false, false, false, @"FlareCaptionButton"),
+                new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"Custom glyph content, used in place of Icon and the default glyph. The host owns its size and paint when it supplies this.", null, false, false, false, @"FlareCaptionButton"),
                 new ApiParameterInfo(@"Disabled", @"bool", @"false", @"Disables the control. The disabled state still reserves the title-bar space but draws no hover or pressed surface.", null, false, false, false, @"FlareCaptionButton"),
-                new ApiParameterInfo(@"Icon", @"FlareIcon?", null, @"The glyph rendered inside the control - any provider (FlareSvgIcon or an add-on pack type). It uses the caption glyph size unless the descriptor states its own size. Ignored when ChildContent is supplied.", null, false, false, false, @"FlareCaptionButton"),
-                new ApiParameterInfo(@"Kind", @"CaptionButtonKind", @"CaptionButtonKind.Minimize", @"Which window command the control represents. The kind marks the control for tests and styling and gives the close control its danger paint; it does not decide the glyph, label or command. Defaults to Minimize, the harmless choice when a host omits it.", null, false, false, false, @"FlareCaptionButton"),
+                new ApiParameterInfo(@"Icon", @"FlareIcon?", null, @"The glyph rendered inside the control - any provider (FlareSvgIcon or an add-on pack type). When null, the built-in FlareIcons glyph for Kind is used. It uses the caption glyph size unless the descriptor states its own size. Ignored when ChildContent is supplied.", null, false, false, false, @"FlareCaptionButton"),
+                new ApiParameterInfo(@"Kind", @"CaptionButtonKind", @"CaptionButtonKind.Minimize", @"Which window command the control represents. The kind selects the built-in Flare glyph and gives the close control its danger paint; it does not decide the label or command. An explicit Icon overrides the default glyph. Defaults to Minimize, the harmless choice when a host omits it.", null, false, false, false, @"FlareCaptionButton"),
                 new ApiParameterInfo(@"OnClick", @"EventCallback<MouseEventArgs>", null, @"Callback invoked when the control is clicked. The host runs its window command here.", null, false, true, false, @"FlareCaptionButton"),
                 new ApiParameterInfo(@"OnMouseDown", @"EventCallback<MouseEventArgs>", null, @"Callback invoked when the control receives a mousedown, after propagation has been stopped. Use it when the host needs to observe the press; the stop itself is always applied, so a title-bar drag never starts from a caption control.", null, false, true, false, @"FlareCaptionButton"),
                 new ApiParameterInfo(@"Tooltip", @"string?", null, @"Hint shown on hover (native title), normally the same words as the accessible label. For a styled bubble, wrap the control in a FlareTooltip instead.", null, false, false, false, @"FlareCaptionButton"),
@@ -9461,14 +9461,14 @@ public static class ComponentApiRegistry
             @"CaptionButtonKind",
             @"Flare.Components.IDE.CaptionButtonKind",
             @"Flare.Components.IDE",
-            @"The command a title-bar caption control represents. The kind selects the semantic marker and the close control's danger paint; the host still supplies the visible glyph, the accessible label and the command.",
+            @"The command a title-bar caption control represents. The kind selects the semantic marker, the built-in Flare default glyph and the close control's danger paint; the host still supplies the accessible label and the command, and may override the glyph with Icon.",
             null,
             new ApiEnumMember[]
             {
-                new ApiEnumMember(@"Minimize", @"0", @"Minimize the window."),
-                new ApiEnumMember(@"Maximize", @"1", @"Maximize the window."),
-                new ApiEnumMember(@"Restore", @"2", @"Restore the window from its maximized state."),
-                new ApiEnumMember(@"Close", @"3", @"Close the window. This is the only kind that takes the danger paint."),
+                new ApiEnumMember(@"Minimize", @"0", @"Minimize the window. The default glyph is FlareIcons.Minimize."),
+                new ApiEnumMember(@"Maximize", @"1", @"Maximize the window. The default glyph is FlareIcons.Maximize."),
+                new ApiEnumMember(@"Restore", @"2", @"Restore the window from its maximized state. The default glyph is FlareIcons.Restore."),
+                new ApiEnumMember(@"Close", @"3", @"Close the window. This is the only kind that takes the danger paint; the default glyph is FlareIcons.Close."),
             },
             new string[]
             {

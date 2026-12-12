@@ -5,17 +5,19 @@ using Microsoft.AspNetCore.Components.Web;
 namespace Flare.Components.IDE;
 
 /// <summary>
-/// A title-bar button for a host-provided glyph, accessible label and window command. Its size and
-/// visual states use base theme tokens. Hosts can override individual <c>--flare-caption-*</c>
-/// variables on the title-bar container. Pressing the button stops mousedown propagation so the
-/// title bar does not start dragging. <see cref="OnMouseDown"/> lets the host observe the press.
+/// A title-bar button for a window command. It renders the built-in <see cref="FlareIcons"/> glyph for
+/// <see cref="Kind"/> by default; a host may supply any <see cref="FlareIcon"/> provider or custom
+/// <see cref="ChildContent"/> instead. Its size and visual states use base theme tokens. Hosts can
+/// override individual <c>--flare-caption-*</c> variables on the title-bar container. Pressing the
+/// button stops mousedown propagation so the title bar does not start dragging.
+/// <see cref="OnMouseDown"/> lets the host observe the press.
 /// </summary>
 public partial class FlareCaptionButton : FlareComponentBase
 {
-    /// <summary>Which window command the control represents. The kind marks the control for tests and
-    /// styling and gives the close control its danger paint; it does not decide the glyph, label or
-    /// command. Defaults to <see cref="CaptionButtonKind.Minimize"/>, the harmless choice when a host
-    /// omits it.</summary>
+    /// <summary>Which window command the control represents. The kind selects the built-in Flare glyph
+    /// and gives the close control its danger paint; it does not decide the label or command. An
+    /// explicit <see cref="Icon"/> overrides the default glyph. Defaults to
+    /// <see cref="CaptionButtonKind.Minimize"/>, the harmless choice when a host omits it.</summary>
     [Parameter] public CaptionButtonKind Kind { get; set; } = CaptionButtonKind.Minimize;
 
     /// <summary>Disables the control. The disabled state still reserves the title-bar space but
@@ -39,12 +41,13 @@ public partial class FlareCaptionButton : FlareComponentBase
     [Parameter] public string? Tooltip { get; set; }
 
     /// <summary>The glyph rendered inside the control - any provider (<see cref="FlareSvgIcon"/> or an
-    /// add-on pack type). It uses the caption glyph size unless the descriptor states
-    /// its own size. Ignored when <see cref="ChildContent"/> is supplied.</summary>
+    /// add-on pack type). When null, the built-in <see cref="FlareIcons"/> glyph for <see cref="Kind"/>
+    /// is used. It uses the caption glyph size unless the descriptor states its own size. Ignored when
+    /// <see cref="ChildContent"/> is supplied.</summary>
     [Parameter] public FlareIcon? Icon { get; set; }
 
-    /// <summary>Custom glyph content, used in place of <see cref="Icon"/>. The host owns its size and
-    /// paint when it supplies this.</summary>
+    /// <summary>Custom glyph content, used in place of <see cref="Icon"/> and the default glyph. The
+    /// host owns its size and paint when it supplies this.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     // The control is the button element itself, so it has no wrapper class of its own beyond its root.
@@ -64,6 +67,16 @@ public partial class FlareCaptionButton : FlareComponentBase
         CaptionButtonKind.Restore => "restore",
         CaptionButtonKind.Close => "close",
         _ => "minimize",
+    };
+
+    // The built-in glyph for the kind. It is a value, not a lookup: the descriptors are FlareIcons
+    // singletons and the switch adds no reflection or icon-catalog lookup to the hot path.
+    private FlareIcon DefaultIcon => Kind switch
+    {
+        CaptionButtonKind.Maximize => FlareIcons.Maximize,
+        CaptionButtonKind.Restore => FlareIcons.Restore,
+        CaptionButtonKind.Close => FlareIcons.Close,
+        _ => FlareIcons.Minimize,
     };
 
     // Propagation is stopped by the event modifier in the markup whether or not a callback is attached;

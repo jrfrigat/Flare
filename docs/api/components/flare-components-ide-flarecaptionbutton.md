@@ -4,17 +4,17 @@
 
 `Flare.Components.IDE.FlareCaptionButton`
 
-A title-bar button for a host-provided glyph, accessible label and window command. Its size and visual states use base theme tokens. Hosts can override individual --flare-caption-* variables on the title-bar container. Pressing the button stops mousedown propagation so the title bar does not start dragging. OnMouseDown lets the host observe the press.
+A title-bar button for a window command. It renders the built-in FlareIcons glyph for Kind by default; a host may supply any FlareIcon provider or custom ChildContent instead. Its size and visual states use base theme tokens. Hosts can override individual --flare-caption-* variables on the title-bar container. Pressing the button stops mousedown propagation so the title bar does not start dragging. OnMouseDown lets the host observe the press.
 
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
 | `AriaLabel` | `string?` | `` | Parameter |  | Accessible label forwarded as aria-label. Strongly recommended: the control is icon-only and the library supplies no product text. |
-| `ChildContent` | `RenderFragment?` | `` | Parameter |  | Custom glyph content, used in place of Icon. The host owns its size and paint when it supplies this. |
+| `ChildContent` | `RenderFragment?` | `` | Parameter |  | Custom glyph content, used in place of Icon and the default glyph. The host owns its size and paint when it supplies this. |
 | `Disabled` | `bool` | `false` | Parameter |  | Disables the control. The disabled state still reserves the title-bar space but draws no hover or pressed surface. |
-| `Icon` | `FlareIcon?` | `` | Parameter |  | The glyph rendered inside the control - any provider (FlareSvgIcon or an add-on pack type). It uses the caption glyph size unless the descriptor states its own size. Ignored when ChildContent is supplied. |
-| `Kind` | `CaptionButtonKind` | `CaptionButtonKind.Minimize` | Parameter |  | Which window command the control represents. The kind marks the control for tests and styling and gives the close control its danger paint; it does not decide the glyph, label or command. Defaults to Minimize, the harmless choice when a host omits it. |
+| `Icon` | `FlareIcon?` | `` | Parameter |  | The glyph rendered inside the control - any provider (FlareSvgIcon or an add-on pack type). When null, the built-in FlareIcons glyph for Kind is used. It uses the caption glyph size unless the descriptor states its own size. Ignored when ChildContent is supplied. |
+| `Kind` | `CaptionButtonKind` | `CaptionButtonKind.Minimize` | Parameter |  | Which window command the control represents. The kind selects the built-in Flare glyph and gives the close control its danger paint; it does not decide the label or command. An explicit Icon overrides the default glyph. Defaults to Minimize, the harmless choice when a host omits it. |
 | `OnClick` | `EventCallback<MouseEventArgs>` | `` | Callback |  | Callback invoked when the control is clicked. The host runs its window command here. |
 | `OnMouseDown` | `EventCallback<MouseEventArgs>` | `` | Callback |  | Callback invoked when the control receives a mousedown, after propagation has been stopped. Use it when the host needs to observe the press; the stop itself is always applied, so a title-bar drag never starts from a caption control. |
 | `Tooltip` | `string?` | `` | Parameter |  | Hint shown on hover (native title), normally the same words as the accessible label. For a styled bubble, wrap the control in a FlareTooltip instead. |

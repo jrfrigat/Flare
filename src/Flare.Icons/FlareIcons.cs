@@ -167,6 +167,12 @@ public static class FlareIcons
     public static FlareSvgIcon ThumbDown { get; } = Reg("thumb_down", "M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L10.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z");
     /// <summary>The built-in <c>close</c> icon.</summary>
     public static FlareSvgIcon Close { get; } = Reg("close", "M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z");
+    /// <summary>The built-in <c>minimize</c> window-control icon.</summary>
+    public static FlareSvgIcon Minimize { get; } = Reg("minimize", "M2 11h20v2H2z");
+    /// <summary>The built-in <c>maximize</c> window-control icon.</summary>
+    public static FlareSvgIcon Maximize { get; } = Reg("maximize", "M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z");
+    /// <summary>The built-in <c>restore</c> window-control icon.</summary>
+    public static FlareSvgIcon Restore { get; } = Reg("restore", "M3 3h14v2H5v12H3V3zm4 4h14v14H7V7zm2 2v10h10V9H9z");
     /// <summary>The built-in <c>dark_mode</c> icon.</summary>
     public static FlareSvgIcon DarkMode { get; } = Reg("dark_mode", "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z");
     /// <summary>The built-in <c>light_mode</c> icon.</summary>

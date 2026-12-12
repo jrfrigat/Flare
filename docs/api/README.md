@@ -29,7 +29,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareButton`](components/flare-components-flarebutton.md)
 - [`FlareButtonGroup`](components/flare-components-flarebuttongroup.md)
 - [`FlareCalendar`](components/flare-components-flarecalendar.md)
-- [`FlareCaptionButton`](components/flare-components-ide-flarecaptionbutton.md) — A title-bar button for a host-provided glyph, accessible label and window command. Its size and visual states use base theme tokens. Hosts can override individual --flare-caption-* variables on the title-bar container. Pressing the button stops mousedown propagation so the title bar does not start dragging. OnMouseDown lets the host observe the press.
+- [`FlareCaptionButton`](components/flare-components-ide-flarecaptionbutton.md) — A title-bar button for a window command. It renders the built-in FlareIcons glyph for Kind by default; a host may supply any FlareIcon provider or custom ChildContent instead. Its size and visual states use base theme tokens. Hosts can override individual --flare-caption-* variables on the title-bar container. Pressing the button stops mousedown propagation so the title bar does not start dragging. OnMouseDown lets the host observe the press.
 - [`FlareCard`](components/flare-components-flarecard.md)
 - [`FlareCardActions`](components/flare-components-flarecardactions.md)
 - [`FlareCardContent`](components/flare-components-flarecardcontent.md)
@@ -270,7 +270,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`Flare.Components.ButtonShape`](enums/flare-components-buttonshape.md) — Corner shape of a button, orthogonal to its variant. Every value resolves to per-theme shape tokens, so a shape looks native in whichever theme is active.
 - [`Flare.Components.ButtonType`](enums/flare-components-buttontype.md) — HTML button type attribute values.
 - [`Flare.Components.ButtonVariant`](enums/flare-components-buttonvariant.md) — Visual style of a FlareButton.
-- [`Flare.Components.IDE.CaptionButtonKind`](enums/flare-components-ide-captionbuttonkind.md) — The command a title-bar caption control represents. The kind selects the semantic marker and the close control's danger paint; the host still supplies the visible glyph, the accessible label and the command.
+- [`Flare.Components.IDE.CaptionButtonKind`](enums/flare-components-ide-captionbuttonkind.md) — The command a title-bar caption control represents. The kind selects the semantic marker, the built-in Flare default glyph and the close control's danger paint; the host still supplies the accessible label and the command, and may override the glyph with Icon.
 - [`Flare.Components.CardActionsAlign`](enums/flare-components-cardactionsalign.md) — Alignment of FlareCardActions content along the row (or column, when vertical).
 - [`Flare.Components.CardActionsStack`](enums/flare-components-cardactionsstack.md) — Card width below which FlareCardActions stacks its actions. These are CONTAINER widths, not viewport breakpoints: what decides whether two buttons fit side by side is how wide the card is, so a card in a narrow column stacks on a wide screen too.
 - [`Flare.Components.CardSize`](enums/flare-components-cardsize.md) — Overall scale of a FlareCard. Controls the corner radius and the inner gap between stacked anatomy slots, resolving to the active theme's shape scale so the size looks native in every theme.

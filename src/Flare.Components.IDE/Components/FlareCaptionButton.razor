@@ -21,9 +21,9 @@
         {
             @ChildContent
         }
-        else if (Icon is not null)
+        else
         {
-            <FlareIconView Value="Icon" />
+            <FlareIconView Value="@(Icon ?? DefaultIcon)" />
         }
     </span>
 </button>
