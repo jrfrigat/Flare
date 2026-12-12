@@ -79,7 +79,7 @@ public sealed class VisualStudio2026ParityTests
         Assert.Equal("#282828", dark[VisualStudioCssVars.ChromeScrollbarTrack]);
 
         // The accent is a role, so every palette keeps its own primary in dark.
-        Assert.Equal("var(--flare-color-primary)", VisualStudio.DesignReference.Extended[VisualStudioCssVars.ChromeAccent]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", VisualStudio.DesignReference.Extended[VisualStudioCssVars.ChromeAccent]);
         Assert.Equal("#9184EE", VisualStudioPalettes.Blue.Dark.Primary);
         // The theme's dark map now names roles, so a foreign palette follows them.
         Assert.Contains(Css.Tokens.Color.SurfaceContainerLow,
