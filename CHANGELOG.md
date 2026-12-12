@@ -11,7 +11,7 @@ All notable changes to Flare are documented here. This project adheres to
 - The Xs..Xl ladder is one height across the library: a button beside a field of the same step stands level, and fields, selectors, buttons, display controls and their chrome take their measurements from the step. `Xs` may be below 24px; use `Sm` and above for touch.
 - `FlareTable` and `FlareDataGrid` take the step for density and typography: `Md` keeps the current look, `Xs`/`Sm` compact the cells, headers and caption, `Lg`/`Xl` enlarge them, and `Dense` stays independent and overrides padding. The per-size cell, header, group-label and footer padding and type live in `TableTokens` and are shared by both components.
 - `TableRowState` gives a row a semantic status: `None`, `Deleted`, `Error`, `Warning`, `Info`, `Success` and `Muted`. `FlareDataGrid.RowStateFunc` and `FlareTable.RowStateFunc` return it per item, `FlareTableRow.State` sets it on a caller-owned row, and the row-state tokens paint a tint, text and icon color and, for `Deleted`, the theme's decoration. `RowClassFunc` and `RowStyleFunc` still apply, and a localized hidden label announces the state.
-- The row-state tokens `RowState<State>Color`, `RowState<State>Tint` and `RowStateDeletedDecoration` default to the existing semantic roles - error for `Deleted`/`Error`, warning, info, success and on-surface-variant for `Muted` - with 8% tints, so a theme overrides them without changing the palette.
+- The row-state tokens `RowState<State>Color`, `RowState<State>Tint` and `RowStateDeletedDecoration` default to the existing semantic roles - error for `Deleted`/`Error`, warning, info, success and on-surface-variant for `Muted` - with 8% tints; `RowStateDeletedDecoration` defaults to `none` and the in-box themes set `line-through`, so a theme overrides the set without changing the palette.
 - Table group headings take their own `GroupLabel*` typography role, defaulting to the header tokens, so a theme can style a group label apart from a column heading.
 - `Palette.Tokens`, `Palette.DarkTokens` and `Palette.HighContrastTokens` let a palette override a theme's own color tokens per mode. A theme's private color now defaults to a palette role, so any theme works with any palette without a manual override; the built-in palettes of Fluent UI 2, Aero, Liquid Glass and Visual Studio carry their exact design-language values.
 - `DataGridTokens.WrapperRadius` and `TableTokens.ContainerRadius` set the corner radius of the grid and table scroll containers. Both default to the theme's medium shape, so a consumer theme can square the containers without overriding an internal class.
@@ -20,7 +20,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 - Fluent UI 2, Aero, Liquid Glass and Visual Studio no longer keep their palette-facing colors in the theme's design tokens: those exact values live in the theme's palettes, and the theme's defaults name palette roles. Their look with their own palettes is unchanged; a foreign palette now recolors dialogs, app bars, cards, alerts, tabs, selected rows and the Visual Studio chrome without a manual override.
 - `PageHeaderTokens.EyebrowTextTransform` is optional and defaults to `none`; a theme that wants the previous casing sets it.
-- `FlareDataGrid` row and header heights are theme tokens now: `DataGridTokens.RowHeight`, `HeaderHeight`, `RowHeightDense` and `HeaderHeightDense`. The default and larger size steps apply the theme's floor, `Xs`/`Sm` stay content-sized, and `Dense` swaps in the compact pair. Material 3, Material 3 Expressive and Material 2 take the 52/56dp data-table heights; Fluent UI 2 stays at 44px and the Flare-extension themes keep their current heights.
+- `FlareDataGrid` row and header heights are theme tokens now: `DataGridTokens.RowHeight`, `HeaderHeight`, `RowHeightDense` and `HeaderHeightDense`. The default and larger size steps apply the theme's floor, `Xs`/`Sm` stay content-sized, and `Dense` swaps in the compact pair. All four are optional and default to `auto`, which leaves every step content-sized, so a theme that does not set them keeps the behavior before 0.68.0. Material 3, Material 3 Expressive and Material 2 take the 52/56dp data-table heights; Fluent UI 2 stays at 44px and the Flare-extension themes keep their current heights.
 - The theme-creation guide documents how a theme's private color tokens default to palette roles and which values belong in a palette's `Tokens`, `DarkTokens` and `HighContrastTokens` maps.
 
 ### Fixed
@@ -28,11 +28,6 @@ All notable changes to Flare are documented here. This project adheres to
 - A DataGrid column filter popup keeps its place when the corner grip resizes it instead of disappearing.
 - Checkbox and radio state halos are painted as ink overflow: a form that ends with one no longer grows a spurious scrollbar in an `overflow: auto` container, and the halo stays visible.
 - A bordered `FlareDataGrid` with a sticky header paints its column dividers on both sides of the header-body boundary with one mechanism, so the lines line up at fractional DPI, and the resize affordance is a one-pixel line on the divider instead of a wider bar that shifted the visible edge.
-
-### Breaking changes
-
-- `TableTokens.RowStateDeletedDecoration` is a new required member. A theme that constructs `TableTokens` directly must set it; the in-box themes use `line-through`.
-- `DataGridTokens` has four new required members: `RowHeight`, `HeaderHeight`, `RowHeightDense` and `HeaderHeightDense`. A theme that constructs `DataGridTokens` directly has to set them; a theme derived from a published baseline gets them automatically.
 
 ## [0.67.0] - 2026-12-11
 

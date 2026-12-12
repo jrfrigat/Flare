@@ -44,17 +44,21 @@ public sealed record DataGridTokens
     [CssVar(DataGridField.WrapperRadius)] public string WrapperRadius { get; init; } = Var(Css.Tokens.Shape.Medium);
 
     /// <summary>Minimum height of a data row at the default and larger size steps. A table row treats
-    /// this as a floor, so a wrapped cell can still grow; <c>Xs</c>/<c>Sm</c> stay content-sized.</summary>
-    [CssVar(DataGridField.RowHeight)] public required string RowHeight { get; init; }
+    /// this as a floor, so a wrapped cell can still grow; <c>Xs</c>/<c>Sm</c> stay content-sized and
+    /// the default <c>auto</c> leaves every step content-sized.</summary>
+    [CssVar(DataGridField.RowHeight)] public string RowHeight { get; init; } = "auto";
 
-    /// <summary>Minimum height of the header row at the default and larger size steps.</summary>
-    [CssVar(DataGridField.HeaderHeight)] public required string HeaderHeight { get; init; }
+    /// <summary>Minimum height of the header row at the default and larger size steps; the default
+    /// <c>auto</c> leaves it content-sized.</summary>
+    [CssVar(DataGridField.HeaderHeight)] public string HeaderHeight { get; init; } = "auto";
 
-    /// <summary>Minimum height of a data row when <c>Dense</c> is on.</summary>
-    [CssVar(DataGridField.RowHeightDense)] public required string RowHeightDense { get; init; }
+    /// <summary>Minimum height of a data row when <c>Dense</c> is on; the default <c>auto</c> leaves it
+    /// content-sized.</summary>
+    [CssVar(DataGridField.RowHeightDense)] public string RowHeightDense { get; init; } = "auto";
 
-    /// <summary>Minimum height of the header row when <c>Dense</c> is on.</summary>
-    [CssVar(DataGridField.HeaderHeightDense)] public required string HeaderHeightDense { get; init; }
+    /// <summary>Minimum height of the header row when <c>Dense</c> is on; the default <c>auto</c> leaves
+    /// it content-sized.</summary>
+    [CssVar(DataGridField.HeaderHeightDense)] public string HeaderHeightDense { get; init; } = "auto";
 
     /// <summary>Font size of a composite-column secondary label.</summary>
     [CssVar(DataGridField.CompositeLabelSize)] public string CompositeLabelSize { get; init; } = Var(Css.Tokens.Typography.LabelSmall.Size);

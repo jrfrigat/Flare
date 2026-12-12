@@ -104,8 +104,9 @@ public sealed record TableTokens
     /// <summary>Background tint of a row marked for deletion.</summary>
     [CssVar(TableField.RowStateDeletedTint)] public string RowStateDeletedTint { get; init; } = Tint(TableField.RowStateDeletedColor);
 
-    /// <summary>Decoration of a row marked for deletion, as a CSS <c>text-decoration</c> value.</summary>
-    [CssVar(TableField.RowStateDeletedDecoration)] public required string RowStateDeletedDecoration { get; init; }
+    /// <summary>Decoration of a row marked for deletion, as a CSS <c>text-decoration</c> value; the
+    /// default <c>none</c> adds no decoration.</summary>
+    [CssVar(TableField.RowStateDeletedDecoration)] public string RowStateDeletedDecoration { get; init; } = "none";
 
     /// <summary>Text and icon color of an error row.</summary>
     [CssVar(TableField.RowStateErrorColor)] public string RowStateErrorColor { get; init; } = Var(Css.Tokens.Color.Error);

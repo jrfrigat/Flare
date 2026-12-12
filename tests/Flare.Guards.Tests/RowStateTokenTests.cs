@@ -6,7 +6,7 @@ using Flare.Css.Tokens;
 namespace Flare.Guards.Tests;
 
 /// <summary>TASK-1248: both table stylesheets read the shared row-state tokens, the six state classes
-/// exist in both, and the deleted decoration stays a theme-owned required value.</summary>
+/// exist in both, and the deleted decoration is optional: its default adds no decoration.</summary>
 public sealed class RowStateTokenTests
 {
     private static readonly string TableCss = Read("table.css");
@@ -64,10 +64,11 @@ public sealed class RowStateTokenTests
     }
 
     [Fact]
-    public void DeletedDecoration_IsARequiredThemeValue()
+    public void DeletedDecoration_IsOptionalAndDefaultsToNoDecoration()
     {
         var property = typeof(TableTokens).GetProperty(nameof(TableTokens.RowStateDeletedDecoration))!;
-        Assert.NotNull(property.GetCustomAttribute<RequiredMemberAttribute>());
+        Assert.Null(property.GetCustomAttribute<RequiredMemberAttribute>());
+        Assert.Equal("none", new TableTokens().RowStateDeletedDecoration);
     }
 
     private static string Read(string file) =>

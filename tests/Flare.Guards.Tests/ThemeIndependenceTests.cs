@@ -141,6 +141,11 @@ public sealed class ThemeIndependenceTests
         if (string.IsNullOrWhiteSpace(value)) return false;
         // text-transform: none is the CSS initial value - the absence of the effect, not a look.
         if (value == "none" && property.Name.EndsWith("TextTransform", StringComparison.Ordinal)) return true;
+        // auto on a size token and none on a decoration token are the identity values: the component
+        // imposes no size or decoration of its own, and a theme that leaves them unset keeps that.
+        if (value == "auto" && (property.Name.Contains("Height", StringComparison.Ordinal)
+                                || property.Name.Contains("Width", StringComparison.Ordinal))) return true;
+        if (value == "none" && property.Name.EndsWith("Decoration", StringComparison.Ordinal)) return true;
         if (Regex.IsMatch(value, @"(?<![\w-])url\s*\(|\d(?:\.\d+)?\s*deg\b", RegexOptions.IgnoreCase)) return false;
         var references = VarReference.Matches(value);
         if (references.Count == 0) return false;
@@ -172,6 +177,25 @@ public sealed class ThemeIndependenceTests
     private sealed class TextTransformProbe
     {
         public string? HeaderTextTransform { get; init; }
+    }
+
+    [Theory]
+    [InlineData(nameof(SizeKeywordProbe.RowHeight), "auto", true)]
+    [InlineData(nameof(SizeKeywordProbe.RowHeight), "none", false)]
+    [InlineData(nameof(SizeKeywordProbe.RowHeightDense), "auto", true)]
+    [InlineData(nameof(SizeKeywordProbe.RowStateDeletedDecoration), "none", true)]
+    [InlineData(nameof(SizeKeywordProbe.RowStateDeletedDecoration), "auto", false)]
+    public void SizeAndDecorationKeywords_AllowOnlyTheirIdentity(string member, string value, bool allowed)
+    {
+        var property = typeof(SizeKeywordProbe).GetProperty(member)!;
+        Assert.Equal(allowed, IsFlareTokenDefault(property, value));
+    }
+
+    private sealed class SizeKeywordProbe
+    {
+        public string? RowHeight { get; init; }
+        public string? RowHeightDense { get; init; }
+        public string? RowStateDeletedDecoration { get; init; }
     }
 
     /// <summary>

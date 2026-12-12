@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using Flare.Abstractions;
+using Flare.Abstractions.Tokens.Components;
 using Flare.Css.Tokens;
 
 namespace Flare.Guards.Tests;
@@ -37,6 +38,24 @@ public sealed class DataGridRowHeightTokenTests
 
         Assert.Contains("height: var(--_dg-row-height)", DataGridCss);
         Assert.Contains("height: var(--_dg-header-height)", DataGridCss);
+    }
+
+    [Fact]
+    public void RowHeightTokens_AreOptionalAndDefaultToContentSizing()
+    {
+        string[] members =
+            [nameof(DataGridTokens.RowHeight), nameof(DataGridTokens.HeaderHeight),
+             nameof(DataGridTokens.RowHeightDense), nameof(DataGridTokens.HeaderHeightDense)];
+
+        var grid = (DataGridTokens)Activator.CreateInstance(typeof(DataGridTokens))!;
+
+        foreach (var member in members)
+        {
+            var property = typeof(DataGridTokens).GetProperty(member)!;
+            Assert.False(property.IsDefined(typeof(System.Runtime.CompilerServices.RequiredMemberAttribute), inherit: true),
+                $"{member} is required; a theme that does not choose a row height has to keep content sizing.");
+            Assert.Equal("auto", (string?)property.GetValue(grid));
+        }
     }
 
     [Theory]
