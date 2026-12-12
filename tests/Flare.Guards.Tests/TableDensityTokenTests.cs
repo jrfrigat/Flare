@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using Flare.Abstractions.Tokens;
 using Flare.Abstractions.Tokens.Components;
 using Flare.Css.Classes;
@@ -136,6 +138,70 @@ public sealed class TableDensityTokenTests
                     $"{property.Name}.{member} = \"{value}\" does not reference a Flare token.");
             }
         }
+    }
+
+    // A larger step must not be denser than the default: without this the size class can make the lg
+    // rows shorter than md, and a DataGrid row-height minimum silently hides the inversion. The checks
+    // read the token names against the spacing scale, so an explicit rem/px default is accepted too.
+    [Fact]
+    public void PerSizePadding_GrowsWithTheSizeStep()
+    {
+        var tokens = new TableTokens { RowStateDeletedDecoration = "line-through" };
+
+        AssertPaddingGrows("block", "cell padding v", [
+            ("Xs", tokens.CellPaddingVXs),
+            ("Sm", tokens.CellPaddingVSm),
+            ("Md", tokens.CellPaddingV),
+            ("Lg", tokens.CellPaddingVLg),
+            ("Xl", tokens.CellPaddingVXl),
+        ]);
+
+        AssertPaddingGrows("inline", "cell padding h", [
+            ("Xs", tokens.CellPaddingHXs),
+            ("Sm", tokens.CellPaddingHSm),
+            ("Md", tokens.CellPaddingH),
+            ("Lg", tokens.CellPaddingHLg),
+            ("Xl", tokens.CellPaddingHXl),
+        ]);
+    }
+
+    private static readonly Regex SpacingToken =
+        new(@"^var\(--flare-spacing-(?<step>\d+)\)$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex LengthToken =
+        new(@"^(?<value>\d+(?:\.\d+)?)(?<unit>rem|px)$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static void AssertPaddingGrows(string axis, string name, (string Step, string Value)[] ladder)
+    {
+        var measured = ladder.Select(step => (step.Step, Px: PaddingPx(step.Value))).ToArray();
+
+        for (var i = 1; i < measured.Length; i++)
+        {
+            Assert.True(measured[i].Px > measured[i - 1].Px,
+                $"Table {axis} {name} at {measured[i].Step} is {measured[i].Px}px, not larger than "
+                + $"{measured[i - 1].Step} at {measured[i - 1].Px}px. The size steps are a density ladder, "
+                + "so a larger step may not pack its cells tighter than the default step.");
+        }
+    }
+
+    private static double PaddingPx(string value)
+    {
+        var trimmed = value.Trim();
+
+        var spacing = SpacingToken.Match(trimmed);
+        if (spacing.Success)
+        {
+            var step = int.Parse(spacing.Groups["step"].Value, CultureInfo.InvariantCulture);
+            // The spacing scale names its multiples of the 0.125rem (2px) base unit.
+            return step * 2;
+        }
+
+        var length = LengthToken.Match(trimmed);
+        Assert.True(length.Success,
+            $"The guard cannot compare a table padding of \"{value}\". Use a spacing token or an absolute rem/px length.");
+
+        var number = double.Parse(length.Groups["value"].Value, CultureInfo.InvariantCulture);
+        return length.Groups["unit"].Value == "rem" ? number * 16 : number;
     }
 
     private static string RuleBlock(string css, string selector)

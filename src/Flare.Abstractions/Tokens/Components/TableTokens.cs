@@ -32,10 +32,10 @@ public sealed record TableTokens
     [CssVar(TableField.CellPaddingVXs)] public string CellPaddingVXs { get; init; } = Var(Css.Tokens.Spacing.S1);
     /// <summary>Block cell padding at the sm size.</summary>
     [CssVar(TableField.CellPaddingVSm)] public string CellPaddingVSm { get; init; } = Var(Css.Tokens.Spacing.S2);
-    /// <summary>Block cell padding at the lg size.</summary>
-    [CssVar(TableField.CellPaddingVLg)] public string CellPaddingVLg { get; init; } = Var(Css.Tokens.Spacing.S4);
-    /// <summary>Block cell padding at the xl size.</summary>
-    [CssVar(TableField.CellPaddingVXl)] public string CellPaddingVXl { get; init; } = Var(Css.Tokens.Spacing.S5);
+    /// <summary>Block cell padding at the lg size; the step must be larger than the default.</summary>
+    [CssVar(TableField.CellPaddingVLg)] public string CellPaddingVLg { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Block cell padding at the xl size; the step must be larger than lg.</summary>
+    [CssVar(TableField.CellPaddingVXl)] public string CellPaddingVXl { get; init; } = Var(Css.Tokens.Spacing.S10);
 
     /// <summary>Inline padding of a group heading row.</summary>
     [CssVar(TableField.GroupPaddingH)] public string GroupPaddingH { get; init; } = Var(Css.Tokens.Spacing.S6);
