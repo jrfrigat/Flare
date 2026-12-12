@@ -23,6 +23,8 @@ public sealed class VisualStudioRampGenerator : IPaletteGenerator
             Id = id,
             Name = name,
             Source = source,
+            // The measured shell stays exact; ChromeAccent is a role and follows the generated seed.
+            DarkTokens = VisualStudioPalettes.PaletteDarkTokens,
             Light = VisualStudioTokens.LightColors with
             {
                 Primary = main,

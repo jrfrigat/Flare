@@ -971,40 +971,13 @@ internal class VisualStudioTokens
 
     private static IReadOnlyDictionary<string, string> BuildDarkExtended()
     {
+        // The measured VS 2026 dark chrome values live in the Visual Studio palettes' DarkTokens, so
+        // a foreign palette recolors the shell through the roles named below. The theme keeps only
+        // the focus flip, which is the language, not a palette role.
         return new Dictionary<string, string>(Extended)
         {
             [FluentCssVars.FocusStrokeColor] = "#FFFFFF",
             [FluentCssVars.FocusStrokeOuter] = "#000000",
-            // Measured VS 2026 dark chrome. The light map above names palette roles; these concrete
-            // values are what the screenshot gives, so a host can delete its old #007ACC/#2D2D30
-            // overrides and the chrome still renders the measured shell.
-            [VisualStudioCssVars.ChromeTitleBar] = "#1C1C1C",
-            [VisualStudioCssVars.ChromeCommandBar] = "#262626",
-            [VisualStudioCssVars.ChromeCommandWell] = "#333333",
-            [VisualStudioCssVars.ChromeCommandWellBorder] = "#353535",
-            [VisualStudioCssVars.ChromeTabStrip] = "#262626",
-            [VisualStudioCssVars.ChromeTabActive] = "#282828",
-            [VisualStudioCssVars.ChromeEditor] = "#1E1E1E",
-            [VisualStudioCssVars.ChromeBreadcrumb] = "#2B2B2B",
-            [VisualStudioCssVars.ChromeBreadcrumbEdge] = "#2E2E2E",
-            [VisualStudioCssVars.ChromeToolWindow] = "#282828",
-            [VisualStudioCssVars.ChromeToolTab] = "#282828",
-            [VisualStudioCssVars.ChromeField] = "#353535",
-            [VisualStudioCssVars.ChromeBottomPanel] = "#1C1C1C",
-            [VisualStudioCssVars.ChromeBottomTabUnderline] = "#404040",
-            [VisualStudioCssVars.ChromeStatusBar] = "#141414",
-            [VisualStudioCssVars.ChromeBarEdge] = "#0E0E0E",
-            [VisualStudioCssVars.ChromeDivider] = "#3D3D3D",
-            [VisualStudioCssVars.ChromeOutline] = "#454545",
-            [VisualStudioCssVars.ChromeMenu] = "#2C2C2C",
-            [VisualStudioCssVars.ChromeHover] = "#383838",
-            [VisualStudioCssVars.ChromeMenuBarHover] = "#292929",
-            [VisualStudioCssVars.ChromeAccent] = "#9184EE",
-            [VisualStudioCssVars.ChromeText] = "#FFFFFF",
-            [VisualStudioCssVars.ChromeTextSecondary] = "#CCCCCC",
-            [VisualStudioCssVars.ChromeTextDisabled] = "#858585",
-            [VisualStudioCssVars.ChromeScrollbarThumb] = "#9D9D9D",
-            [VisualStudioCssVars.ChromeScrollbarTrack] = "#282828",
         };
     }
 

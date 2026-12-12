@@ -46,9 +46,9 @@ public sealed class VisualStudio2026ParityTests
     }
 
     [Fact]
-    public void DarkExtended_CarriesTheMeasuredChromeRoles()
+    public void PaletteDarkTokens_CarryTheMeasuredChromeRoles()
     {
-        var dark = Theme.ExtendedDarkOverride;
+        var dark = VisualStudioPalettes.Blue.DarkTokens;
         Assert.NotNull(dark);
 
         Assert.Equal("#1C1C1C", dark[VisualStudioCssVars.ChromeTitleBar]);
@@ -72,12 +72,18 @@ public sealed class VisualStudio2026ParityTests
         Assert.Equal("#2C2C2C", dark[VisualStudioCssVars.ChromeMenu]);
         Assert.Equal("#383838", dark[VisualStudioCssVars.ChromeHover]);
         Assert.Equal("#292929", dark[VisualStudioCssVars.ChromeMenuBarHover]);
-        Assert.Equal("#9184EE", dark[VisualStudioCssVars.ChromeAccent]);
         Assert.Equal("#FFFFFF", dark[VisualStudioCssVars.ChromeText]);
         Assert.Equal("#CCCCCC", dark[VisualStudioCssVars.ChromeTextSecondary]);
         Assert.Equal("#858585", dark[VisualStudioCssVars.ChromeTextDisabled]);
         Assert.Equal("#9D9D9D", dark[VisualStudioCssVars.ChromeScrollbarThumb]);
         Assert.Equal("#282828", dark[VisualStudioCssVars.ChromeScrollbarTrack]);
+
+        // The accent is a role, so every palette keeps its own primary in dark.
+        Assert.Equal("var(--flare-color-primary)", VisualStudio.DesignReference.Extended[VisualStudioCssVars.ChromeAccent]);
+        Assert.Equal("#9184EE", VisualStudioPalettes.Blue.Dark.Primary);
+        // The theme's dark map now names roles, so a foreign palette follows them.
+        Assert.Contains(Css.Tokens.Color.SurfaceContainerLow,
+            Theme.ExtendedDarkOverride![VisualStudioCssVars.ChromeTitleBar]);
     }
 
     [Fact]
@@ -112,16 +118,17 @@ public sealed class VisualStudio2026ParityTests
     }
 
     [Fact]
-    public void ThemeCss_EmitsTheMeasuredDarkChrome()
+    public void PaletteCss_EmitsTheMeasuredDarkChrome()
     {
-        var css = TokensToCss.ThemeCss(Theme);
-        var darkRule = css[css.IndexOf($".{Css.Classes.Theme.ForTheme(VisualStudioTheme.ThemeId)}.{Css.Classes.Theme.ModeDark}", StringComparison.Ordinal)..];
+        var css = TokensToCss.PaletteCss(VisualStudioPalettes.Blue);
+        var darkRule = css[css.IndexOf($".{Css.Classes.Theme.ForPalette(VisualStudioPalettes.BlueId)}.{Css.Classes.Theme.ModeDark}", StringComparison.Ordinal)..];
 
         Assert.Contains($"{VisualStudioCssVars.ChromeTitleBar}:#1C1C1C;", darkRule);
         Assert.Contains($"{VisualStudioCssVars.ChromeTabStrip}:#262626;", darkRule);
         Assert.Contains($"{VisualStudioCssVars.ChromeToolWindow}:#282828;", darkRule);
         Assert.Contains($"{VisualStudioCssVars.ChromeStatusBar}:#141414;", darkRule);
-        Assert.Contains($"{VisualStudioCssVars.ChromeAccent}:#9184EE;", darkRule);
+        // The accent is not in the map: it resolves from the palette's primary role.
+        Assert.Contains($"{Css.Tokens.Color.Primary}:#9184EE;", darkRule);
     }
 
     [Fact]
@@ -188,8 +195,11 @@ public sealed class VisualStudio2026ParityTests
 
         Assert.Equal($"var({Css.Tokens.Color.Surface})", light[VisualStudioCssVars.ChromeCommandWell]);
         Assert.Equal($"var({Css.Tokens.Color.Outline})", light[VisualStudioCssVars.ChromeCommandWellBorder]);
-        Assert.Equal("#333333", dark[VisualStudioCssVars.ChromeCommandWell]);
-        Assert.Equal("#353535", dark[VisualStudioCssVars.ChromeCommandWellBorder]);
+        // The theme names roles in dark too; the measured values belong to the VS palettes.
+        Assert.Equal($"var({Css.Tokens.Color.Surface})", dark[VisualStudioCssVars.ChromeCommandWell]);
+        Assert.Equal($"var({Css.Tokens.Color.Outline})", dark[VisualStudioCssVars.ChromeCommandWellBorder]);
+        Assert.Equal("#333333", VisualStudioPalettes.Blue.DarkTokens![VisualStudioCssVars.ChromeCommandWell]);
+        Assert.Equal("#353535", VisualStudioPalettes.Blue.DarkTokens![VisualStudioCssVars.ChromeCommandWellBorder]);
 
         // The form-field well keeps its measured #353535 fill and #454545 stroke; its height follows the
         // button grid under the one-size-grid rule.
@@ -202,11 +212,13 @@ public sealed class VisualStudio2026ParityTests
     [Fact]
     public void ThemeCss_LeavesTheCommandWellToTheIdePackage()
     {
-        var css = TokensToCss.ThemeCss(Theme);
+        var themeCss = TokensToCss.ThemeCss(Theme);
+        var paletteCss = TokensToCss.PaletteCss(VisualStudioPalettes.Blue);
 
-        Assert.DoesNotContain("--flare-ide-toolbar-well-", css);
-        Assert.Contains("--flare-vs-chrome-command-well:#333333;", css);
-        Assert.Contains("--flare-vs-chrome-command-well-border:#353535;", css);
+        Assert.DoesNotContain("--flare-ide-toolbar-well-", themeCss);
+        Assert.Contains($"--flare-vs-chrome-command-well:var({Css.Tokens.Color.Surface});", themeCss);
+        Assert.Contains("--flare-vs-chrome-command-well:#333333;", paletteCss);
+        Assert.Contains("--flare-vs-chrome-command-well-border:#353535;", paletteCss);
     }
 
     [Fact]
