@@ -7,7 +7,8 @@ namespace Flare.Abstractions.Tokens.Components;
 /// both table.css and datagrid.css.</summary>
 public sealed record TableTokens
 {
-    /// <summary>Corner radius of the table's scroll container; defaults to the theme's medium shape.</summary>
+    /// <summary>Corner radius of the scroll container shared by <c>FlareTable</c> and
+    /// <c>FlareDataGrid</c>; defaults to the theme's medium shape.</summary>
     [CssVar(TableField.ContainerRadius)] public string ContainerRadius { get; init; } = Var(Css.Tokens.Shape.Medium);
 
     /// <summary>Inline padding inside a cell, shared by headings and body rows.</summary>

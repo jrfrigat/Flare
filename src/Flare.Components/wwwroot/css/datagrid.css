@@ -16,7 +16,7 @@
   flex: 1 1 auto;
   min-block-size: 0;
   border: var(--flare-border-divider);
-  border-radius: var(--flare-datagrid-wrapper-radius);
+  border-radius: var(--flare-table-container-radius);
   /* An exact-width table can be narrower than the wrapper; the uncovered part is still grid
      surface, not a hole inside the border. */
   background: var(--flare-color-surface);

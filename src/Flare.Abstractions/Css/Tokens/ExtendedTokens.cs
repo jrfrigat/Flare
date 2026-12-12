@@ -69,8 +69,6 @@ public static class DataGridField
     public const string DetailIconSize = "--flare-datagrid-detail-icon-size";
     /// <summary>CSS custom-property name for the tree-toggle icon size.</summary>
     public const string TreeToggleSize = "--flare-datagrid-tree-toggle-size";
-    /// <summary>CSS custom-property name for the corner radius of the grid's scroll container.</summary>
-    public const string WrapperRadius = "--flare-datagrid-wrapper-radius";
     /// <summary>CSS custom-property name for the minimum height of a data row.</summary>
     public const string RowHeight = "--flare-datagrid-row-height";
     /// <summary>CSS custom-property name for the minimum height of the header row.</summary>

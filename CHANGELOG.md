@@ -14,7 +14,7 @@ All notable changes to Flare are documented here. This project adheres to
 - The row-state tokens `RowState<State>Color`, `RowState<State>Tint` and `RowStateDeletedDecoration` default to the existing semantic roles - error for `Deleted`/`Error`, warning, info, success and on-surface-variant for `Muted` - with 8% tints; `RowStateDeletedDecoration` defaults to `none` and the in-box themes set `line-through`, so a theme overrides the set without changing the palette.
 - Table group headings take their own `GroupLabel*` typography role, defaulting to the header tokens, so a theme can style a group label apart from a column heading.
 - `Palette.Tokens`, `Palette.DarkTokens` and `Palette.HighContrastTokens` let a palette override a theme's own color tokens per mode. A theme's private color now defaults to a palette role, so any theme works with any palette without a manual override; the built-in palettes of Fluent UI 2, Aero, Liquid Glass and Visual Studio carry their exact design-language values.
-- `DataGridTokens.WrapperRadius` and `TableTokens.ContainerRadius` set the corner radius of the grid and table scroll containers. Both default to the theme's medium shape, so a consumer theme can square the containers without overriding an internal class.
+- `TableTokens.ContainerRadius` sets the corner radius of the scroll container shared by `FlareTable` and `FlareDataGrid`. It defaults to the theme's medium shape, so a consumer theme can square both containers without overriding an internal class.
 
 ### Changed
 

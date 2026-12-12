@@ -6,10 +6,11 @@ using ColorTokens = Flare.Css.Tokens.Color;
 namespace Flare.Guards.Tests;
 
 /// <summary>
-/// TASK-1264: the grid and table scroll containers take their corner from a token, so a consumer theme
-/// can square them without overriding an internal class. A bordered grid also paints the header and body
-/// column dividers with one mechanism: a collapsed table border is centred on the grid line, while a
-/// sticky header has to paint its own, and mixing the two shifted the lines apart at fractional DPI.
+/// TASK-1264, TASK-1266: the grid and table scroll containers take their corner from one shared table
+/// token, so a consumer theme can square both without overriding an internal class and without a second
+/// name for the same idea. A bordered grid also paints the header and body column dividers with one
+/// mechanism: a collapsed table border is centred on the grid line, while a sticky header has to paint
+/// its own, and mixing the two shifted the lines apart at fractional DPI.
 /// </summary>
 public sealed class DataGridContainerTokenTests
 {
@@ -21,23 +22,20 @@ public sealed class DataGridContainerTokenTests
         $"inset calc(-1 * var({Border.Width})) 0 0 var({ColorTokens.OutlineVariant})";
 
     [Fact]
-    public void Stylesheets_ReadTheContainerRadiusTokens()
+    public void BothStylesheets_ReadTheSharedContainerRadiusToken()
     {
         var wrapper = RuleBlock(DataGridCss, $".{DataGrid.Wrapper} {{");
-        Assert.Contains($"border-radius: var({DataGridField.WrapperRadius})", wrapper);
-
         var container = RuleBlock(TableCss, $".{Table.Container} {{");
+
+        Assert.Contains($"border-radius: var({TableField.ContainerRadius})", wrapper);
         Assert.Contains($"border-radius: var({TableField.ContainerRadius})", container);
+        Assert.DoesNotContain("--flare-datagrid-wrapper-radius", DataGridCss);
     }
 
     [Fact]
-    public void ContainerRadiusTokens_DefaultToTheMediumShape()
+    public void ContainerRadiusToken_DefaultsToTheMediumShape()
     {
-        var table = new TableTokens { RowStateDeletedDecoration = "line-through" };
-        Assert.Equal($"var({Css.Tokens.Shape.Medium})", table.ContainerRadius);
-
-        var grid = ThemeInstances().Single(t => t.Id == "md3").Design.DataGrid;
-        Assert.Equal($"var({Css.Tokens.Shape.Medium})", grid.WrapperRadius);
+        Assert.Equal($"var({Css.Tokens.Shape.Medium})", new TableTokens().ContainerRadius);
     }
 
     [Fact]
@@ -98,36 +96,5 @@ public sealed class DataGridContainerTokenTests
                 return dir.FullName;
 
         throw new DirectoryNotFoundException("Could not find the repository root from " + AppContext.BaseDirectory);
-    }
-
-    private static List<Flare.Abstractions.ITheme> ThemeInstances()
-    {
-        _ = new[]
-        {
-            typeof(Flare.Theme.Aero.AeroTheme),
-            typeof(Flare.Theme.FluentUI2.FluentUI2Theme),
-            typeof(Flare.Theme.LiquidGlass.LiquidGlassTheme),
-            typeof(Flare.Theme.MaterialDesign2.MaterialDesign2Theme),
-            typeof(Flare.Theme.MaterialDesign3.MaterialDesign3Theme),
-            typeof(Flare.Theme.MaterialDesign3Expressive.MaterialDesign3ExpressiveTheme),
-            typeof(Flare.Theme.VisualStudio.VisualStudioTheme),
-        };
-
-        return AppDomain.CurrentDomain.GetAssemblies()
-            .Where(a => a.GetName().Name?.StartsWith("Flare.Theme.", StringComparison.Ordinal) == true)
-            .SelectMany(SafeTypes)
-            .Where(t => t is { IsAbstract: false, IsInterface: false }
-                && typeof(Flare.Abstractions.ITheme).IsAssignableFrom(t)
-                && t.GetConstructor(Type.EmptyTypes) is not null)
-            .Select(t => (Flare.Abstractions.ITheme)Activator.CreateInstance(t)!)
-            .GroupBy(t => t.Id, StringComparer.Ordinal)
-            .Select(g => g.First())
-            .ToList();
-    }
-
-    private static IEnumerable<Type> SafeTypes(System.Reflection.Assembly a)
-    {
-        try { return a.GetTypes(); }
-        catch (System.Reflection.ReflectionTypeLoadException e) { return e.Types.Where(t => t is not null)!; }
     }
 }

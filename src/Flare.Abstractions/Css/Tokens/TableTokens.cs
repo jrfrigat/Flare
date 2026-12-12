@@ -3,7 +3,7 @@ namespace Flare.Css.Tokens;
 /// <summary>CSS variable tokens for table cells and headings.</summary>
 public static class TableField
 {
-    /// <summary>CSS custom-property name for the corner radius of the table's scroll container.</summary>
+    /// <summary>CSS custom-property name for the corner radius of the scroll container shared by the table and the grid.</summary>
     public const string ContainerRadius = "--flare-table-container-radius";
     /// <summary>CSS custom-property name for the cell padding h token.</summary>
     public const string CellPaddingH = "--flare-table-cell-padding-h";
