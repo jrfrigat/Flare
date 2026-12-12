@@ -180,7 +180,7 @@
                  @onmousemove="() => OnHighlight.InvokeAsync(row.OptionIndex)">
                 @if (ShowCheckbox)
                 {
-                    <span class="@Css.Classes.Listbox.Checkbox" data-checked="@(sel ? "true" : null)" aria-hidden></span>
+                    <span class="@Css.Classes.Listbox.Checkbox" data-checked="@(sel ? "true" : null)" aria-hidden="true"></span>
                 }
                 @if (ItemTemplate is not null)
                 {

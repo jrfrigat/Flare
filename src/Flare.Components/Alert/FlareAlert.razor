@@ -10,7 +10,7 @@
          @ref="_rootEl">
         @if (!NoIcon)
         {
-            <span class="@Css.Classes.Alert.Icon" aria-hidden>@if (IconContent is not null) { @IconContent } else { @_defaultIcon }</span>
+            <span class="@Css.Classes.Alert.Icon" aria-hidden="true">@if (IconContent is not null) { @IconContent } else { @_defaultIcon }</span>
         }
         <div class="@Css.Classes.Alert.Content">
             @if (!string.IsNullOrEmpty(Title))

@@ -23,7 +23,7 @@
             @foreach (var v in _views)
             {
                 <span class="@Css.Classes.Meter.LegendItem">
-                    <span class="@v.SwatchClass" style="@v.SwatchStyle" aria-hidden></span>
+                    <span class="@v.SwatchClass" style="@v.SwatchStyle" aria-hidden="true"></span>
                     @if (!string.IsNullOrEmpty(v.Label))
                     {
                         <span class="@Css.Classes.Meter.LegendLabel">@v.Label</span>

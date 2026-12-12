@@ -14,7 +14,7 @@
                aria-describedby="@GroupContext?.ErrorId"
                aria-invalid="@(GroupContext?.ErrorId is null ? null : "true")"
                @onchange="HandleChange" />
-        <span class="@Css.Classes.Radio.Indicator" aria-hidden></span>
+        <span class="@Css.Classes.Radio.Indicator" aria-hidden="true"></span>
     </span>
     @if (ChildContent is not null || !string.IsNullOrEmpty(Label))
     {

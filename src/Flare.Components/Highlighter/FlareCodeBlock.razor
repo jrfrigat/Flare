@@ -6,7 +6,7 @@
 <div class="@_rootClass" style="@(_heightStyle + Style)" @attributes="AdditionalAttributes">
     @if (LineNumbers)
     {
-        <div class="@Css.Classes.Codeblock.Linenumbers" aria-hidden>@_lineNumbersText</div>
+        <div class="@Css.Classes.Codeblock.Linenumbers" aria-hidden="true">@_lineNumbersText</div>
     }
     <pre class="@Css.Classes.Codeblock.Highlight" aria-hidden="@(ReadOnly ? null : "true")"><code>@((MarkupString)_highlightedHtml)</code></pre>
     @if (_marked.Count > 0)
@@ -14,7 +14,7 @@
         @* Marked spans are drawn on a layer of their own, holding the same text in the same metrics
            so the underlines land under the right characters. Its text is invisible; only the
            decoration shows. *@
-        <pre class="@Css.Classes.Codeblock.Markers" aria-hidden><code>@foreach (var part in _marked)
+        <pre class="@Css.Classes.Codeblock.Markers" aria-hidden="true"><code>@foreach (var part in _marked)
 {
     if (part.Marker is null)
     {
@@ -30,7 +30,7 @@
     {
         <textarea class="@Css.Classes.Codeblock.Textarea"
                   role="textbox"
-                  aria-multiline
+                  aria-multiline="true"
                   aria-label="@(Language) code editor"
                   aria-autocomplete="@(SuggestionProvider is null ? null : "list")"
                   aria-expanded="@(SuggestionProvider is null ? null : _open.ToString().ToLowerInvariant())"

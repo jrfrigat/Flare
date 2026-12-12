@@ -98,14 +98,14 @@
                         tabindex="-1" aria-label="@CoreText["Input_Clear"]"
                         @onclick="HandleClearAsync" @onclick:stopPropagation
                         @onmousedown:preventDefault>
-                    <span aria-hidden>&#x2715;</span>
+                    <span aria-hidden="true">&#x2715;</span>
                 </button>
             }
             @* A real button - see FlareSelect: the container click only ever opens in searchable mode. *@
             @* Decorative, and deliberately absent from the accessibility tree - see FlareSelect. *@
             <button type="button" class="@Css.Classes.Input.Arrow"
                     tabindex="-1"
-                    aria-hidden
+                    aria-hidden="true"
                     disabled="@(Disabled || ReadOnly)"
                     @onmousedown:preventDefault
                     @onclick="ToggleOpenAsync" @onclick:stopPropagation>
@@ -149,7 +149,7 @@
                                 <span class="@Css.Classes.Listbox.Checkbox"
                                       data-checked="@(tri == TriState.All ? "true" : null)"
                                       data-indeterminate="@(tri == TriState.Some ? "true" : null)"
-                                      aria-hidden></span>
+                                      aria-hidden="true"></span>
                                 <span>@CoreText["MultiSelect_SelectAll"]</span>
                             </div>
                         }

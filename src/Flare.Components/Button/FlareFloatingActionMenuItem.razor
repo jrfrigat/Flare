@@ -4,7 +4,7 @@
 <div class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes" role="none">
     @if (!string.IsNullOrEmpty(Label))
     {
-        <span class="@Css.Classes.FabMenu.Label" aria-hidden>@Label</span>
+        <span class="@Css.Classes.FabMenu.Label" aria-hidden="true">@Label</span>
     }
     <button @ref="_element"
             class="@Css.Classes.Button.Root @Css.Classes.Fab.Root @Css.Classes.Fab.SizeSm @Css.Classes.Fab.Surface @Css.Classes.FabMenu.Btn"

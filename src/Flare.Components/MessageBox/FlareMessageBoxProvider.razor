@@ -13,7 +13,7 @@
         <div class="@Css.Classes.Msgbox.Root" @onclick:stopPropagation
              @onkeydown="@(e => OnKeyDown(req, e))"
              role="@(req.Kind == MessageBoxKind.Alert ? "alertdialog" : "dialog")"
-             aria-modal
+             aria-modal="true"
              aria-labelledby="@_titleId"
              aria-describedby="@_contentId"
              tabindex="-1"

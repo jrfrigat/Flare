@@ -5,7 +5,7 @@
 <div class="@BuildCssClass(_orientClass)" style="@Style" @attributes="AdditionalAttributes">
     @* Hidden registration area - FlareStep instances initialize and register here *@
     <CascadingValue Value="@this" IsFixed>
-        <div class="@Css.Classes.Stepper.Registry" aria-hidden>@ChildContent</div>
+        <div class="@Css.Classes.Stepper.Registry" aria-hidden="true">@ChildContent</div>
     </CascadingValue>
 
     @* Step indicators *@
@@ -30,12 +30,12 @@
                 <span class="@Css.Classes.Stepper.Circle @(step.HasError ? Css.Classes.Stepper.CircleError : "")">
                     @if (step.HasError)
                     {
-                        <span aria-hidden>!</span>
+                        <span aria-hidden="true">!</span>
                         <span class="@Css.Classes.Visually.Hidden">@(CoreText["Stepper_Error"])</span>
                     }
                     else if (state == StepState.Completed)
                     {
-                        <span aria-hidden>✓</span>
+                        <span aria-hidden="true">✓</span>
                         <span class="@Css.Classes.Visually.Hidden">@(CoreText["Stepper_Completed"])</span>
                     }
                     else if (step.IconContent is not null)
@@ -45,7 +45,7 @@
                     }
                     else
                     {
-                        <span aria-hidden>@(i + 1)</span>
+                        <span aria-hidden="true">@(i + 1)</span>
                         <span class="@Css.Classes.Visually.Hidden">@(string.Format(CoreText["Stepper_Step"], i + 1))</span>
                     }
                 </span>

@@ -52,7 +52,7 @@
                 <button type="button" class="@Css.Classes.Autocomplete.Clear"
                         tabindex="-1" aria-label="@CoreText["Input_Clear"]"
                         @onmousedown:preventDefault @onclick="HandleClearAsync">
-                    <span aria-hidden>&#x2715;</span>
+                    <span aria-hidden="true">&#x2715;</span>
                 </button>
             }
             @if (_searching)
