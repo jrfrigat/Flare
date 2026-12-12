@@ -82,7 +82,7 @@ public sealed class KanbanSpecTokensTests
         // Fluent's own card plane is background1; the dark surface is darker than it. The add-on
         // token record is not part of a theme, so an app maps KanbanTokens to reach background1.
         Assert.Equal("#1A1A1A", palette.Dark.Surface);
-        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.NeutralBg1]);
+        Assert.Equal("#292929", Fluent2Palettes.Blue.DarkTokens![FluentCssVars.NeutralBg1]);
     }
 
     [Fact]

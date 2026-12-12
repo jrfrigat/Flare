@@ -120,10 +120,14 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal($"var({FluentCssVars.OverlayOpacity}, 0.32)", flat[Css.Tokens.ScrimField.Opacity]);
         Assert.Equal("0.4", FluentUI2Tokens.Extended[FluentCssVars.OverlayOpacity]);
         Assert.Equal("0.5", FluentUI2Tokens.DarkExtended[FluentCssVars.OverlayOpacity]);
-        Assert.Equal("#FFFFFF", FluentUI2Tokens.Extended[FluentCssVars.NeutralBg1]);
-        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.NeutralBg1]);
-        Assert.Equal("#D1D1D1", FluentUI2Tokens.Extended[FluentCssVars.MessageBarInfoBorder]);
-        Assert.Equal("#3B0509", FluentUI2Tokens.DarkExtended[FluentCssVars.MessageBarErrorBg]);
+        // The theme names a role, so a foreign palette follows it; the exact Fluent values belong to
+        // the Fluent palettes, which is what keeps the built-in look while any palette can recolor it.
+        Assert.Equal($"var({Css.Tokens.Color.SurfaceContainerHigh})", FluentUI2Tokens.Extended[FluentCssVars.NeutralBg1]);
+        Assert.Equal("#FFFFFF", Fluent2Palettes.Blue.Tokens![FluentCssVars.NeutralBg1]);
+        Assert.Equal("#292929", Fluent2Palettes.Blue.DarkTokens![FluentCssVars.NeutralBg1]);
+        Assert.Equal($"var({Css.Tokens.Color.Info})", FluentUI2Tokens.Extended[FluentCssVars.MessageBarInfoBorder]);
+        Assert.Equal("#D1D1D1", Fluent2Palettes.Blue.Tokens![FluentCssVars.MessageBarInfoBorder]);
+        Assert.Equal("#3B0509", Fluent2Palettes.Blue.DarkTokens![FluentCssVars.MessageBarErrorBg]);
 
         // The spinner ramp: the five largest Fluent steps, medium default, with the spec strokes.
         Assert.Equal("24px", flat[Css.Tokens.ProgressField.CircularSize.Xs]);

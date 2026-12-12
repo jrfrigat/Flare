@@ -96,7 +96,7 @@ public sealed class SchedulerSpecTokensTests
 
         // Fluent's own panels are background1; the dark surface is darker than it.
         Assert.Equal("#1A1A1A", palette.Dark.Surface);
-        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.NeutralBg1]);
+        Assert.Equal("#292929", Fluent2Palettes.Blue.DarkTokens![FluentCssVars.NeutralBg1]);
     }
 
     [Fact]

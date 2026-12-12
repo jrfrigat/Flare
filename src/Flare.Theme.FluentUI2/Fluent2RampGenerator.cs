@@ -33,6 +33,10 @@ public sealed class Fluent2RampGenerator : IPaletteGenerator
             Id = id,
             Name = name,
             Source = source,
+            // The generated palette keeps Fluent's exact private colors; a theme that wants
+            // palette-only dynamic colors omits the maps.
+            Tokens = Fluent2Palettes.PaletteTokens,
+            DarkTokens = Fluent2Palettes.PaletteDarkTokens,
             Light = new ColorScheme
             {
                 Primary = main,

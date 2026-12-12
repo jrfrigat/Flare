@@ -114,7 +114,7 @@ public sealed class MediaSpecTokensTests
         Assert.Equal("#3D3D3D", palette.Dark.OutlineVariant);
         Assert.Equal("#4A4A4A", palette.Dark.Outline);
         Assert.Equal("#1A1A1A", palette.Dark.Surface);
-        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.NeutralBg1]);
+        Assert.Equal("#292929", Fluent2Palettes.Blue.DarkTokens![FluentCssVars.NeutralBg1]);
     }
 
     [Fact]

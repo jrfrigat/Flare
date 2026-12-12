@@ -976,6 +976,12 @@ public class FluentUI2Tokens
     /// <summary>
     /// Theme-specific extras with no typed home: Fluent stroke/focus tokens and the Fluent-specific
     /// switch visual the base SwitchTokens does not model.
+    /// <para>
+    /// Palette-facing colors (surfaces, statuses, neutral states, strokes) default to their palette
+    /// role here; the Fluent palettes carry the exact spec values in their own token maps. A palette
+    /// that does not know Fluent therefore still recolors these values. Focus, disabled, shadows and
+    /// overlay opacity stay exact: they are the language, not a color role.
+    /// </para>
     /// </summary>
     public static readonly Dictionary<string, string> Extended = new()
     {
@@ -991,53 +997,46 @@ public class FluentUI2Tokens
         [FluentCssVars.DisabledBg] = "#F0F0F0",
         [FluentCssVars.DisabledFg] = "#BDBDBD",
         [FluentCssVars.DisabledBorder] = "#E0E0E0",
-        // Subtle button/item hover+pressed fill (colorSubtleBackgroundHover/Pressed). Explicit per-mode
-        // because the surface-container role scale inverts between light and dark.
-        [FluentCssVars.SubtleHover] = "#F5F5F5",
-        [FluentCssVars.SubtlePressed] = "#E0E0E0",
-        // Neutral stroke hover/pressed (colorNeutralStroke1Hover/Pressed) - subtle border darken.
-        [FluentCssVars.StrokeHover] = "#C7C7C7",
-        [FluentCssVars.StrokePressed] = "#B3B3B3",
-        // Resting neutral stroke and the quieter divider stroke (colorNeutralStroke1/Stroke2).
-        [FluentCssVars.Stroke] = "#D1D1D1",
-        [FluentCssVars.Stroke2] = "#E0E0E0",
-        // Card containers (colorNeutralBackground1/Background2) and the state washes that reproduce
-        // their hover/pressed steps over the card (4% and 12% of black on the light container).
-        [FluentCssVars.CardBg] = "#FFFFFF",
-        [FluentCssVars.CardAltBg] = "#FAFAFA",
-        [FluentCssVars.CardHoverLayer] = "rgba(0,0,0,0.04)",
-        [FluentCssVars.CardPressedLayer] = "rgba(0,0,0,0.12)",
-        // The darker bottom stroke's hover step (colorNeutralStrokeAccessibleHover).
-        [FluentCssVars.StrokeAccessibleHover] = "#575757",
-        // Selected list row (colorNeutralBackground1Selected / ...Foreground1Selected).
-        [FluentCssVars.SelectedBg] = "#EBEBEB",
-        [FluentCssVars.SelectedFg] = "#242424",
-        // Fluent tabs (react-tabs v9): only the palette-independent neutral roles live here.
-        // The brand indicator follows --flare-color-primary, so every palette keeps its own colour.
-        [FluentCssVars.TabFg] = "#424242",
-        [FluentCssVars.TabFgHover] = "#242424",
-        [FluentCssVars.TabSelectedFg] = "#242424",
-        // Carousel arrows use the same neutral foreground 2 as the resting tabs.
-        [FluentCssVars.CarouselArrowFg] = "#424242",
-        // colorNeutralBackground1. The app bar, dialog and toast are background1 in Fluent, which is
-        // not the theme's surface role in every mode (dark surface is #1A1A1A, background1 is #292929).
-        [FluentCssVars.AppBarBg] = "#FFFFFF",
-        [FluentCssVars.NeutralBg1] = "#FFFFFF",
+        // Palette-facing neutrals: each default names a role; the exact Fluent values live in the
+        // theme's palettes (Fluent2Palettes), so a foreign palette follows its own roles.
+        [FluentCssVars.SubtleHover] = "var(--flare-color-surface-container)",
+        [FluentCssVars.SubtlePressed] = "var(--flare-color-surface-container-high)",
+        [FluentCssVars.StrokeHover] =
+            "color-mix(in srgb, var(--flare-color-outline) 95%, var(--flare-color-on-surface))",
+        [FluentCssVars.StrokePressed] =
+            "color-mix(in srgb, var(--flare-color-outline) 80%, var(--flare-color-on-surface))",
+        [FluentCssVars.Stroke] = "var(--flare-color-outline)",
+        [FluentCssVars.Stroke2] = "var(--flare-color-outline-variant)",
+        [FluentCssVars.StrokeAccessibleHover] = "var(--flare-color-on-surface-variant)",
+        [FluentCssVars.CardBg] = "var(--flare-color-surface-container-high)",
+        [FluentCssVars.CardAltBg] = "var(--flare-color-secondary-container)",
+        [FluentCssVars.CardHoverLayer] =
+            "color-mix(in srgb, var(--flare-color-on-surface) 4%, transparent)",
+        [FluentCssVars.CardPressedLayer] =
+            "color-mix(in srgb, var(--flare-color-on-surface) 12%, transparent)",
+        [FluentCssVars.SelectedBg] = "var(--flare-color-secondary-container)",
+        [FluentCssVars.SelectedFg] = "var(--flare-color-on-secondary-container)",
+        [FluentCssVars.TabFg] = "var(--flare-color-on-surface-variant)",
+        [FluentCssVars.TabFgHover] = "var(--flare-color-on-surface)",
+        [FluentCssVars.TabSelectedFg] = "var(--flare-color-on-surface)",
+        [FluentCssVars.CarouselArrowFg] = "var(--flare-color-on-surface-variant)",
+        [FluentCssVars.AppBarBg] = "var(--flare-color-surface-container-high)",
+        [FluentCssVars.NeutralBg1] = "var(--flare-color-surface-container-high)",
         // colorBackgroundOverlay: the dialog and drawer backdrop.
         [FluentCssVars.OverlayOpacity] = "0.4",
-        // MessageBar intents: fill, frame and icon, as the FlareAlert severity maps onto them.
-        [FluentCssVars.MessageBarInfoBg] = "#F5F5F5",
-        [FluentCssVars.MessageBarInfoBorder] = "#D1D1D1",
-        [FluentCssVars.MessageBarInfoIcon] = "#616161",
-        [FluentCssVars.MessageBarErrorBg] = "#FDF3F4",
-        [FluentCssVars.MessageBarErrorBorder] = "#EEACB2",
-        [FluentCssVars.MessageBarErrorIcon] = "#B10E1C",
-        [FluentCssVars.MessageBarWarningBg] = "#FFF9F5",
-        [FluentCssVars.MessageBarWarningBorder] = "#FDCFB4",
-        [FluentCssVars.MessageBarWarningIcon] = "#BC4B09",
-        [FluentCssVars.MessageBarSuccessBg] = "#F1FAF1",
-        [FluentCssVars.MessageBarSuccessBorder] = "#9FD89F",
-        [FluentCssVars.MessageBarSuccessIcon] = "#0E700E",
+        // MessageBar intents: fill, frame and icon; the status roles are the cross-palette default.
+        [FluentCssVars.MessageBarInfoBg] = "var(--flare-color-info-container)",
+        [FluentCssVars.MessageBarInfoBorder] = "var(--flare-color-info)",
+        [FluentCssVars.MessageBarInfoIcon] = "var(--flare-color-on-surface-variant)",
+        [FluentCssVars.MessageBarErrorBg] = "var(--flare-color-error-container)",
+        [FluentCssVars.MessageBarErrorBorder] = "var(--flare-color-error)",
+        [FluentCssVars.MessageBarErrorIcon] = "var(--flare-color-error)",
+        [FluentCssVars.MessageBarWarningBg] = "var(--flare-color-warning-container)",
+        [FluentCssVars.MessageBarWarningBorder] = "var(--flare-color-warning)",
+        [FluentCssVars.MessageBarWarningIcon] = "var(--flare-color-warning)",
+        [FluentCssVars.MessageBarSuccessBg] = "var(--flare-color-success-container)",
+        [FluentCssVars.MessageBarSuccessBorder] = "var(--flare-color-success)",
+        [FluentCssVars.MessageBarSuccessIcon] = "var(--flare-color-success)",
         [FluentCssVars.Shadow4] = "0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14)",
 
         // Switch - Fluent UI 2: 1px border, white thumb, hover track fill, double focus ring.
@@ -1055,7 +1054,8 @@ public class FluentUI2Tokens
         ["--flare-switch-focus-shadow-on"] = "none",
         ["--flare-switch-track-hover-off-bg"] = "var(--flare-color-surface-container-low)",
         ["--flare-switch-track-hover-border-color"] = "var(--flare-color-on-surface-variant)",
-        ["--flare-switch-track-hover-on-bg"] = "#115EA3",
+        ["--flare-switch-track-hover-on-bg"] =
+            "color-mix(in srgb, var(--flare-color-primary) 88%, var(--flare-color-on-surface))",
         // Focus: Fluent double-ring (inner dark + outer light)
         ["--flare-switch-focus-outline"] = "2px solid var(--flare-fluent-focus-stroke-color)",
         ["--flare-switch-focus-shadow"] = "0 0 0 5px var(--flare-fluent-focus-stroke-outer)",
@@ -1821,58 +1821,20 @@ public class FluentUI2Tokens
 
     private static IReadOnlyDictionary<string, string> BuildDarkExtended()
     {
-        var dict = new Dictionary<string, string>(Extended)
+        return new Dictionary<string, string>(Extended)
         {
             [FluentCssVars.FocusStrokeColor] = "#FFFFFF",
             [FluentCssVars.FocusStrokeOuter] = "#000000",
-            ["--flare-switch-track-hover-off-bg"] = "var(--flare-color-surface-container)",
-            ["--flare-switch-track-hover-on-bg"] = "#2886D4",
-            // Fluent dark disabled palette.
+            // Fluent dark disabled palette - the language's own look, not a palette role.
             [FluentCssVars.DisabledBg] = "#141414",
             [FluentCssVars.DisabledFg] = "#5C5C5C",
             [FluentCssVars.DisabledBorder] = "#424242",
-            // Fluent dark subtle hover/pressed.
-            [FluentCssVars.SubtleHover] = "#383838",
-            [FluentCssVars.SubtlePressed] = "#2E2E2E",
-            // Fluent dark neutral stroke hover/pressed.
-            [FluentCssVars.StrokeHover] = "#757575",
-            [FluentCssVars.StrokePressed] = "#6B6B6B",
-            [FluentCssVars.StrokeAccessibleHover] = "#C7C7C7",
-            // Fluent dark neutral and divider strokes.
-            [FluentCssVars.Stroke] = "#666666",
-            [FluentCssVars.Stroke2] = "#525252",
-            // Fluent dark card containers and the washes that reproduce their hover/pressed steps
-            // over the card (9.3% of white and 24% of black on the dark container).
-            [FluentCssVars.CardBg] = "#292929",
-            [FluentCssVars.CardAltBg] = "#1F1F1F",
-            [FluentCssVars.CardHoverLayer] = "rgba(255,255,255,0.093)",
-            [FluentCssVars.CardPressedLayer] = "rgba(0,0,0,0.24)",
-            [FluentCssVars.SelectedBg] = "#1F1F1F",
-            [FluentCssVars.SelectedFg] = "#FFFFFF",
-            // Fluent dark tabs (palette-independent neutrals only).
-            [FluentCssVars.TabFg] = "#D6D6D6",
-            [FluentCssVars.TabFgHover] = "#FFFFFF",
-            [FluentCssVars.TabSelectedFg] = "#FFFFFF",
-            [FluentCssVars.CarouselArrowFg] = "#D6D6D6",
-            [FluentCssVars.AppBarBg] = "#292929",
-            [FluentCssVars.NeutralBg1] = "#292929",
             // colorBackgroundOverlay is darker in the dark mode.
             [FluentCssVars.OverlayOpacity] = "0.5",
-            [FluentCssVars.MessageBarInfoBg] = "#141414",
-            [FluentCssVars.MessageBarInfoBorder] = "#666666",
-            [FluentCssVars.MessageBarInfoIcon] = "#ADADAD",
-            [FluentCssVars.MessageBarErrorBg] = "#3B0509",
-            [FluentCssVars.MessageBarErrorBorder] = "#C50F1F",
-            [FluentCssVars.MessageBarErrorIcon] = "#DC626D",
-            [FluentCssVars.MessageBarWarningBg] = "#4A1E04",
-            [FluentCssVars.MessageBarWarningBorder] = "#F7630C",
-            [FluentCssVars.MessageBarWarningIcon] = "#F98845",
-            [FluentCssVars.MessageBarSuccessBg] = "#052505",
-            [FluentCssVars.MessageBarSuccessBorder] = "#107C10",
-            [FluentCssVars.MessageBarSuccessIcon] = "#54B054",
+            // The switch's hover track keeps the lighter surface step in dark.
+            ["--flare-switch-track-hover-off-bg"] = "var(--flare-color-surface-container)",
             [FluentCssVars.Shadow4] = "0 0 2px rgba(0,0,0,0.24), 0 2px 4px rgba(0,0,0,0.28)",
         };
-        return dict;
     }
 
     private static TypeStyle T(string font, string weight, string size, string height, string spacing) =>

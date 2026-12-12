@@ -92,8 +92,11 @@ public sealed class NavigationSpecTokensTests
 
         Assert.Equal($"var(--flare-fluent-appbar-bg, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.AppBarField.Bg]);
         Assert.Equal($"var(--flare-fluent-appbar-bg, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.LayoutField.AppBarBg]);
-        Assert.Equal("#FFFFFF", FluentUI2Tokens.Extended[FluentCssVars.AppBarBg]);
-        Assert.Equal("#292929", FluentUI2Tokens.DarkExtended[FluentCssVars.AppBarBg]);
+        // The theme names a role, so a foreign palette follows it; the exact Fluent value belongs to
+        // the Fluent palettes.
+        Assert.Equal($"var({Css.Tokens.Color.SurfaceContainerHigh})", FluentUI2Tokens.Extended[FluentCssVars.AppBarBg]);
+        Assert.Equal("#FFFFFF", Fluent2Palettes.Blue.Tokens![FluentCssVars.AppBarBg]);
+        Assert.Equal("#292929", Fluent2Palettes.Blue.DarkTokens![FluentCssVars.AppBarBg]);
     }
 
     [Fact]

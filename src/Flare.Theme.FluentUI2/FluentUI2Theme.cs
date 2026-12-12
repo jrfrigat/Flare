@@ -51,6 +51,82 @@ public static class Fluent2Palettes
     /// <summary>Source label for grouping Fluent palettes in pickers.</summary>
     public const string SourceName = "Fluent UI 2";
 
+    // The exact Fluent spec values for the palette-facing private tokens. They live on the palette,
+    // not in the theme's design half: a foreign palette that does not define them gets the theme's
+    // role defaults instead. This is what lets any palette recolor Fluent without a manual
+    // ComponentColors override while the built-in palettes keep the exact Fluent look.
+    internal static readonly IReadOnlyDictionary<string, string> PaletteTokens = new Dictionary<string, string>
+    {
+        [FluentCssVars.SubtleHover] = "#F5F5F5",
+        [FluentCssVars.SubtlePressed] = "#E0E0E0",
+        [FluentCssVars.StrokeHover] = "#C7C7C7",
+        [FluentCssVars.StrokePressed] = "#B3B3B3",
+        [FluentCssVars.Stroke] = "#D1D1D1",
+        [FluentCssVars.Stroke2] = "#E0E0E0",
+        [FluentCssVars.StrokeAccessibleHover] = "#575757",
+        [FluentCssVars.CardBg] = "#FFFFFF",
+        [FluentCssVars.CardAltBg] = "#FAFAFA",
+        [FluentCssVars.CardHoverLayer] = "rgba(0,0,0,0.04)",
+        [FluentCssVars.CardPressedLayer] = "rgba(0,0,0,0.12)",
+        [FluentCssVars.SelectedBg] = "#EBEBEB",
+        [FluentCssVars.SelectedFg] = "#242424",
+        [FluentCssVars.TabFg] = "#424242",
+        [FluentCssVars.TabFgHover] = "#242424",
+        [FluentCssVars.TabSelectedFg] = "#242424",
+        [FluentCssVars.CarouselArrowFg] = "#424242",
+        [FluentCssVars.AppBarBg] = "#FFFFFF",
+        [FluentCssVars.NeutralBg1] = "#FFFFFF",
+        [FluentCssVars.MessageBarInfoBg] = "#F5F5F5",
+        [FluentCssVars.MessageBarInfoBorder] = "#D1D1D1",
+        [FluentCssVars.MessageBarInfoIcon] = "#616161",
+        [FluentCssVars.MessageBarErrorBg] = "#FDF3F4",
+        [FluentCssVars.MessageBarErrorBorder] = "#EEACB2",
+        [FluentCssVars.MessageBarErrorIcon] = "#B10E1C",
+        [FluentCssVars.MessageBarWarningBg] = "#FFF9F5",
+        [FluentCssVars.MessageBarWarningBorder] = "#FDCFB4",
+        [FluentCssVars.MessageBarWarningIcon] = "#BC4B09",
+        [FluentCssVars.MessageBarSuccessBg] = "#F1FAF1",
+        [FluentCssVars.MessageBarSuccessBorder] = "#9FD89F",
+        [FluentCssVars.MessageBarSuccessIcon] = "#0E700E",
+        ["--flare-switch-track-hover-on-bg"] = "#115EA3",
+    };
+
+    internal static readonly IReadOnlyDictionary<string, string> PaletteDarkTokens = new Dictionary<string, string>
+    {
+        [FluentCssVars.SubtleHover] = "#383838",
+        [FluentCssVars.SubtlePressed] = "#2E2E2E",
+        [FluentCssVars.StrokeHover] = "#757575",
+        [FluentCssVars.StrokePressed] = "#6B6B6B",
+        [FluentCssVars.Stroke] = "#666666",
+        [FluentCssVars.Stroke2] = "#525252",
+        [FluentCssVars.StrokeAccessibleHover] = "#C7C7C7",
+        [FluentCssVars.CardBg] = "#292929",
+        [FluentCssVars.CardAltBg] = "#1F1F1F",
+        [FluentCssVars.CardHoverLayer] = "rgba(255,255,255,0.093)",
+        [FluentCssVars.CardPressedLayer] = "rgba(0,0,0,0.24)",
+        [FluentCssVars.SelectedBg] = "#1F1F1F",
+        [FluentCssVars.SelectedFg] = "#FFFFFF",
+        [FluentCssVars.TabFg] = "#D6D6D6",
+        [FluentCssVars.TabFgHover] = "#FFFFFF",
+        [FluentCssVars.TabSelectedFg] = "#FFFFFF",
+        [FluentCssVars.CarouselArrowFg] = "#D6D6D6",
+        [FluentCssVars.AppBarBg] = "#292929",
+        [FluentCssVars.NeutralBg1] = "#292929",
+        [FluentCssVars.MessageBarInfoBg] = "#141414",
+        [FluentCssVars.MessageBarInfoBorder] = "#666666",
+        [FluentCssVars.MessageBarInfoIcon] = "#ADADAD",
+        [FluentCssVars.MessageBarErrorBg] = "#3B0509",
+        [FluentCssVars.MessageBarErrorBorder] = "#C50F1F",
+        [FluentCssVars.MessageBarErrorIcon] = "#DC626D",
+        [FluentCssVars.MessageBarWarningBg] = "#4A1E04",
+        [FluentCssVars.MessageBarWarningBorder] = "#F7630C",
+        [FluentCssVars.MessageBarWarningIcon] = "#F98845",
+        [FluentCssVars.MessageBarSuccessBg] = "#052505",
+        [FluentCssVars.MessageBarSuccessBorder] = "#107C10",
+        [FluentCssVars.MessageBarSuccessIcon] = "#54B054",
+        ["--flare-switch-track-hover-on-bg"] = "#2886D4",
+    };
+
     /// <summary>The default Fluent (communication blue) palette -- light + dark.</summary>
     public static readonly Palette Blue = new()
     {
@@ -59,10 +135,13 @@ public static class Fluent2Palettes
         Source = SourceName,
         Light = FluentUI2Tokens.LightColors,
         Dark = FluentUI2Tokens.DarkColors,
+        Tokens = PaletteTokens,
+        DarkTokens = PaletteDarkTokens,
     };
 
     private static Palette Brand(string id, string name, string seed) =>
-        PaletteFactory.Brand(id, name, FluentUI2Tokens.LightColors, FluentUI2Tokens.DarkColors, seed, SourceName);
+        PaletteFactory.Brand(id, name, FluentUI2Tokens.LightColors, FluentUI2Tokens.DarkColors, seed, SourceName)
+            with { Tokens = PaletteTokens, DarkTokens = PaletteDarkTokens };
 
     /// <summary>Word blue.</summary>
     public static readonly Palette Word = Brand(WordId, "Word", "#2B579A");
