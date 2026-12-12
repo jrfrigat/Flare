@@ -17,7 +17,7 @@
     @ref="_rowElement"
     @onfocus="SetActive"
     @onkeydown="HandleKeyDownAsync"
-    @onkeydown:stopPropagation="true"
+    @onkeydown:stopPropagation
     @attributes="AdditionalAttributes">
     @* An expanded li is as tall as its whole subtree, so the thirds a drop resolves against have to be
        measured on the ROW; this marks it. Without it every point in a 300px branch is in its top third. *@
@@ -32,7 +32,7 @@
             <button type="button"
                     class="@Css.Classes.TreeView.Toggle"
                     @onclick="ToggleAsync"
-                    @onclick:stopPropagation="true"
+                    @onclick:stopPropagation
                     tabindex="-1"
                     aria-label="@(_expanded ? (CoreText["Tree_Collapse"]) : (CoreText["Tree_Expand"]))">
                 <FlareIconView Value="@(_expanded ? FlareIcons.ExpandMore : FlareIcons.ChevronRight)" />
@@ -59,7 +59,7 @@
         @if (TrailingContent is not null)
         {
             <span class="@Css.Classes.TreeView.Trailing"
-                  @onkeydown="() => { }" @onkeydown:stopPropagation="true">@TrailingContent</span>
+                  @onkeydown="() => { }" @onkeydown:stopPropagation>@TrailingContent</span>
         }
         @if (Draggable)
         {
@@ -76,7 +76,7 @@
             data-flare-drop-placement="both">
             @* Children learn who their parent is, which is the only way the tree can answer "is this
                zone inside the node being dragged". *@
-            <CascadingValue Value="this" IsFixed="true">
+            <CascadingValue Value="this" IsFixed>
                 <CascadingValue Value="@(Level + 1)" Name="Level" IsFixed="false">
                     @ChildContent
                 </CascadingValue>

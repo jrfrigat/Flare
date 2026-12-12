@@ -262,7 +262,7 @@
                             @if (!OpHasNoValue(c.Operator))
                             {
                                 <div class="@Css.Classes.DataGrid.FilterBuilderValue">
-                                    <FlareField TValue="string" Size="@TinySize" Immediate="true"
+                                    <FlareField TValue="string" Size="@TinySize" Immediate
                                                 Placeholder="@CoreText["DataGrid_FilterValue"]" Value="@c.Value"
                                                 ValueChanged="@(v => { c.Value = v; StateHasChanged(); })" />
                                 </div>

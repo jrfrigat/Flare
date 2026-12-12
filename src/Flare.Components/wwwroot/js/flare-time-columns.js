@@ -53,7 +53,7 @@ function bind(root, receiver, generation) {
             col.style.paddingTop = `${pad}px`;
             col.style.paddingBottom = `${pad}px`;
             if (state.touching || state.pending || state.timer) continue;
-            const selected = col.querySelector('[aria-selected="true"]');
+            const selected = col.querySelector('[aria-selected]');
             state.current = Number(col.dataset.timeCurrent);
             center(col, selected);
         }

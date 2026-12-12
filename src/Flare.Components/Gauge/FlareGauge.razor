@@ -53,7 +53,7 @@
 
     @* Zones register through the cascaded collection and render no DOM of their own - the gauge paints
        the bands. IsFixed: the collection instance never changes identity. *@
-    <CascadingValue TValue="IFlareZoneHost" Value="_zones" IsFixed="true">@ChildContent</CascadingValue>
+    <CascadingValue TValue="IFlareZoneHost" Value="_zones" IsFixed>@ChildContent</CascadingValue>
 </div>
 
 @code {
@@ -63,7 +63,7 @@
         var (from, to) = Sweep;
         var track = ArcGeometry.Stroke(cx, cy, r, from, to);
         <svg class="@Css.Classes.Gauge.Svg" viewBox="@F(0) @F(0) @F(w) @F(h)"
-             xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+             xmlns="http://www.w3.org/2000/svg" aria-hidden focusable="false">
 
             <path class="@Css.Classes.Gauge.Track" d="@track" />
 
@@ -109,7 +109,7 @@
     {
         var (w, h, x1, y1, x2, y2) = Bar;
         <svg class="@Css.Classes.Gauge.Svg" viewBox="@F(0) @F(0) @F(w) @F(h)"
-             xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+             xmlns="http://www.w3.org/2000/svg" aria-hidden focusable="false"
              preserveAspectRatio="none">
 
             <line class="@Css.Classes.Gauge.Track" x1="@F(x1)" y1="@F(y1)" x2="@F(x2)" y2="@F(y2)" />

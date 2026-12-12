@@ -14,7 +14,7 @@
                @oninput="OnHourInput" @onblur="OnHourBlur" @onkeyup="OnKey" />
         <label class="@Css.Classes.TimeEntry.Label" for="@($"{_id}-h")">@CoreText["TimePicker_Hour"]</label>
     </div>
-    <span class="@Css.Classes.ClockDial.TimeFieldsSep" aria-hidden="true">:</span>
+    <span class="@Css.Classes.ClockDial.TimeFieldsSep" aria-hidden>:</span>
     <div class="@Css.Classes.TimeEntry.Field">
         <input @ref="_minuteEl" id="@($"{_id}-m")" class="@InputClass(_minuteInvalid)"
                type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="@_minuteText"

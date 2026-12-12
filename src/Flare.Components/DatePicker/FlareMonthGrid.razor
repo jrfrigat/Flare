@@ -46,7 +46,7 @@
                 }
                 else
                 {
-                    <span class="@Css.Classes.Picker.WeekNum" aria-hidden="true"></span>
+                    <span class="@Css.Classes.Picker.WeekNum" aria-hidden></span>
                 }
             }
             @foreach (var date in week)
@@ -55,7 +55,7 @@
                 if (date is not { } day)
                 {
                     @* Outside the DateOnly range: an empty cell that keeps the weekday columns aligned. *@
-                    <span role="gridcell" aria-hidden="true"></span>
+                    <span role="gridcell" aria-hidden></span>
                     continue;
                 }
                 var state = _dayStates[index];

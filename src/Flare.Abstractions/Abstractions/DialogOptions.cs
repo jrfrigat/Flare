@@ -62,13 +62,13 @@ public sealed class DialogOptions
 
     /// <summary>
     /// Dismisses the dialog (resolving as <see cref="DialogResult.Cancel"/>) when the scrim backdrop
-    /// is clicked. Default <see langword="true"/>.
+    /// is clicked. Default <see langword/>.
     /// </summary>
     public bool CloseOnScrimClick { get; set; } = true;
 
     /// <summary>
     /// Dismisses the dialog (resolving as <see cref="DialogResult.Cancel"/>) when the Escape key is
-    /// pressed. Default <see langword="true"/>.
+    /// pressed. Default <see langword/>.
     /// </summary>
     public bool CloseOnEsc { get; set; } = true;
 
@@ -78,7 +78,7 @@ public sealed class DialogOptions
     /// <summary>Shows a built-in close (X) button in the top corner of the panel. Default <see langword="false"/>.</summary>
     public bool ShowCloseButton { get; set; }
 
-    /// <summary>Dismisses the dialog automatically when the app navigates to a new route. Default <see langword="true"/>.</summary>
+    /// <summary>Dismisses the dialog automatically when the app navigates to a new route. Default <see langword/>.</summary>
     public bool CloseOnNavigation { get; set; } = true;
 
     /// <summary>Lets the user move the dialog by dragging its header. Default <see langword="false"/>.</summary>
@@ -89,7 +89,7 @@ public sealed class DialogOptions
 
     /// <summary>
     /// Optional guard consulted before any UI, handle or internal-navigation close request. Return
-    /// <see langword="true"/> to allow the close or <see langword="false"/> to veto it (e.g. to keep the
+    /// <see langword/> to allow the close or <see langword="false"/> to veto it (e.g. to keep the
     /// dialog open while there are unsaved changes). External navigation and page reloads require
     /// a browser unload guard.
     /// </summary>

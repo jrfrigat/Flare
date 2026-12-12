@@ -10,6 +10,6 @@ public sealed class FlareFormFieldAttribute : Attribute
     public string? Placeholder { get; set; }
     /// <summary>Render order relative to other fields. Lower values appear first; ties are broken alphabetically by label.</summary>
     public int Order { get; set; }
-    /// <summary>When <see langword="true"/>, the property is excluded from the generated form entirely.</summary>
+    /// <summary>When <see langword/>, the property is excluded from the generated form entirely.</summary>
     public bool Ignore { get; set; }
 }

@@ -17,7 +17,7 @@
            components instead of shifting every subtree up one position. *@
         <div @key="m.Id" class="@ToastClass(m)"
              role="@(m.Severity == SnackbarSeverity.Error ? "alert" : "status")"
-             aria-atomic="true"
+             aria-atomic
              @onmouseenter="@(() => Pause(m.Id, PauseReason.Hover))"
              @onmouseleave="@(() => Resume(m.Id, PauseReason.Hover))"
              @onfocusin="@(() => Pause(m.Id, PauseReason.Focus))"

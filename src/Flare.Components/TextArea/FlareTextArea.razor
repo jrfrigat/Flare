@@ -11,7 +11,7 @@
 @* Null unless _showCounter -- see the same note on FlareField: a named fragment that renders nothing is
    still not null, so wrapping the @if inside it left the chrome building an empty support row. *@
 @{
-    RenderFragment _counter = @<span class="@Css.Classes.Input.Counter" aria-hidden="true">@(Value?.Length ?? 0)@(MaxLength > 0 ? $"/{MaxLength}" : null)</span>;
+    RenderFragment _counter = @<span class="@Css.Classes.Input.Counter" aria-hidden>@(Value?.Length ?? 0)@(MaxLength > 0 ? $"/{MaxLength}" : null)</span>;
 }
 
 <FlareFieldChrome Variant="Variant" Size="EffectiveSize"
@@ -28,7 +28,7 @@
            an exact height - which is what the grow modifier says. *@
         <div class="@Css.Classes.Input.Field @Css.Classes.Input.FieldGrow">
             <FlareTextInput @ref="_input"
-                               Multiline="true"
+                               Multiline
                                Value="@Value"
                                ValueChanged="EmitValue"
                                Id="@EffectiveControlId"
@@ -57,7 +57,7 @@
                         aria-label="@(CoreText["Input_Clear"])"
                         tabindex="-1"
                         @onclick="HandleClear">
-                    <span aria-hidden="true">&#x2715;</span>
+                    <span aria-hidden>&#x2715;</span>
                 </button>
             }
         </div>

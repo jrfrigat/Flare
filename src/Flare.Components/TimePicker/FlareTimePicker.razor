@@ -65,16 +65,16 @@
                         OnDismiss="Close" Class="@Css.Classes.Select.Dropdown">
                 <FlareOptionList TItem="TimeOnly" Id="@_listId" Rows="ListRows"
                                  HighlightedIndex="_listActive" IsSelected="ListSelected" Label="ListLabel"
-                                 ShowCheck="true" OptionClass="@Css.Classes.Select.Option"
+                                 ShowCheck OptionClass="@Css.Classes.Select.Option"
                                  OnSelect="SelectListAsync" OnHighlight="i => _listActive = i"
-                                 PreventMouseDownDefault="true" />
+                                 PreventMouseDownDefault />
             </FlarePopup>
         }
         else if (_open)
         {
         @if (!_popup.FromField)
             {
-                <div data-flare-backdrop class="@Css.Classes.Picker.Scrim" @onclick="Close" aria-hidden="true"></div>
+                <div data-flare-backdrop class="@Css.Classes.Picker.Scrim" @onclick="Close" aria-hidden></div>
             }
         <div class="@($"{Css.Classes.Picker.Panel} {Css.Classes.TimePicker.Panel} {(PopupVariant == TimePickerVariant.Dial ? Css.Classes.TimePicker.PanelDial : Css.Classes.TimePicker.PanelDropdown)}")"
              @ref="_panelEl" role="dialog" aria-modal="@(_popup.FromField ? "false" : "true")" aria-label="@_headline"
@@ -97,7 +97,7 @@
             }
             else
             {
-                <div class="@Css.Classes.TimePicker.Display" aria-hidden="true">
+                <div class="@Css.Classes.TimePicker.Display" aria-hidden>
                     <span class="@Css.Classes.TimePicker.DisplayPart @(_dropActive == 0 ? Css.Classes.TimePicker.DisplayPartActive : "")">@_tempHour.ToString("00")</span>
                     <span class="@Css.Classes.TimePicker.DisplaySep">:</span>
                     <span class="@Css.Classes.TimePicker.DisplayPart @(_dropActive == 1 ? Css.Classes.TimePicker.DisplayPartActive : "")">@_tempMinute.ToString("00")</span>
@@ -109,7 +109,7 @@
                 </div>
                 <div class="@Css.Classes.TimePicker.Columns" tabindex="0" @ref="_dropRef" @onkeydown="OnDropKey" @onkeyup="OnDropKeyUp"
                      data-time-locked="@(_locked ? "true" : "false")"
-                     data-flare-initial-focus="true"
+                     data-flare-initial-focus
                      role="group" aria-label="@_headline" aria-activedescendant="@_columnsActiveId">
                     <div class="@Css.Classes.TimePicker.Col" role="listbox" aria-label="@CoreText["TimePicker_Hours"]" data-time-column="0" data-time-current="@_tempHour">
                         @for (var h = 0; h < 24; h += _hourStep)

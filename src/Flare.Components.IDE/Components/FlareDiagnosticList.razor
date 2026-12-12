@@ -4,7 +4,7 @@
 <div class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes">
     <FlareSelect TValue="string" Label="@Text["Diagnostic_Severity"]" Items="Filters" ItemLabel="FilterLabel"
                  Value="@_filter" ValueChanged="SetFilter" Size="FlareSize.Sm" />
-    <FlareDataGrid TItem="IdeDiagnostic" Items="@_visible" Virtual="true" Height="@Height"
+    <FlareDataGrid TItem="IdeDiagnostic" Items="@_visible" Virtual Height="@Height"
                    RowKey="@(static entry => entry.Key)" TableAriaLabel="@Text["Diagnostic_List"]">
         <Columns>
             <FlareColumn TItem="IdeDiagnostic" Id="severity" Title="@Text["Diagnostic_Severity"]">

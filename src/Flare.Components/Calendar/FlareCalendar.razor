@@ -63,7 +63,7 @@
                                         @if (EventContainerTemplate is not null)
                                         {
                                             <div class="@EventCssClass(calEv.Color)"
-                                                 style="@EventColorStyle(calEv.Color)" @onclick:stopPropagation="true" @onkeydown:stopPropagation="true">
+                                                 style="@EventColorStyle(calEv.Color)" @onclick:stopPropagation @onkeydown:stopPropagation>
                                                 @EventContainerTemplate(calEv)
                                             </div>
                                         }
@@ -73,9 +73,9 @@
                                              style="@EventColorStyle(calEv.Color)"
                                              role="button" tabindex="0"
                                              @onkeydown="e => EventKey(e, calEv)"
-                                             @onkeydown:stopPropagation="true"
+                                             @onkeydown:stopPropagation
                                              @onclick="@(() => OnEventClick.InvokeAsync(calEv))"
-                                             @onclick:stopPropagation="true">
+                                             @onclick:stopPropagation>
                                             @if (EventTemplate is not null) { @EventTemplate(calEv) }
                                             else { @calEv.Title }
                                         </div>

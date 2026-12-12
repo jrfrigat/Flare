@@ -21,7 +21,7 @@
        collapses; the nav clips it during the open/close animation. *@
     <div class="@Css.Classes.Layout.DrawerInner">
         @* Cascade self so a nested FlareNavMenu can render icon-only while this is a collapsed rail. *@
-        <CascadingValue Value="this" IsFixed="true">
+        <CascadingValue Value="this" IsFixed>
             @ChildContent
         </CascadingValue>
     </div>

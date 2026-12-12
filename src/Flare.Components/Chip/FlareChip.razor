@@ -30,7 +30,7 @@
     }
     @if (Closeable || Closable)
     {
-        <button class="@Css.Classes.Chip.Close" type="button" disabled="@Disabled" @onclick="HandleClose" @onclick:stopPropagation="true" aria-label="@(CoreText["Chip_Delete"])">
+        <button class="@Css.Classes.Chip.Close" type="button" disabled="@Disabled" @onclick="HandleClose" @onclick:stopPropagation aria-label="@(CoreText["Chip_Delete"])">
             &#x2715;
         </button>
     }

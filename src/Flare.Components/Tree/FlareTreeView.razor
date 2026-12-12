@@ -20,8 +20,8 @@
         data-flare-drag-group="@(Draggable ? DragGroup : null)"
         data-flare-drop-placement="both"
         @attributes="AdditionalAttributes">
-        <CascadingValue Value="1" Name="Level" IsFixed="true">
-            <CascadingValue Value="_treeContext" IsFixed="true">
+        <CascadingValue Value="1" Name="Level" IsFixed>
+            <CascadingValue Value="_treeContext" IsFixed>
                 @ChildContent
             </CascadingValue>
         </CascadingValue>
@@ -36,7 +36,7 @@
     /// <summary>Accessible label for the tree, forwarded as aria-label.</summary>
     [Parameter] public string? AriaLabel { get; set; }
     /// <summary>When true, multiple tree items may be selected simultaneously.
-    /// Exposes aria-multiselectable="true" on the tree root for assistive technologies.</summary>
+    /// Exposes aria-multiselectable on the tree root for assistive technologies.</summary>
     [Parameter] public bool MultiSelect { get; set; }
     /// <summary>Enables reordering of tree items. Pointer drag-and-drop and a keyboard gesture both
     /// raise <see cref="OnItemDrop"/>. The keyboard gesture is Alt+ArrowUp/Down, which moves the focused

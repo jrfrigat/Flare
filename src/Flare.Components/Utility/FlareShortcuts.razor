@@ -4,7 +4,7 @@
 @inject Flare.Components.Services.IUiJsService Ui
 @inject Flare.Components.Services.IOverlayJsService Overlay
 
-<CascadingValue Value="this" IsFixed="true">
+<CascadingValue Value="this" IsFixed>
     @ChildContent
 </CascadingValue>
 
@@ -12,8 +12,8 @@
 {
     <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Shortcuts.HelpScrim"
          @onclick="ToggleHelp" @ref="_helpScrimEl">
-        <div class="@Css.Classes.Shortcuts.Help" role="dialog" aria-modal="true"
-             aria-label="@(CoreText["Shortcuts_Title"])" @onclick:stopPropagation="true" @ref="_helpPanelEl">
+        <div class="@Css.Classes.Shortcuts.Help" role="dialog" aria-modal
+             aria-label="@(CoreText["Shortcuts_Title"])" @onclick:stopPropagation @ref="_helpPanelEl">
             <div class="@Css.Classes.Shortcuts.HelpHeader">
                 <span class="@Css.Classes.Shortcuts.HelpTitle">@(CoreText["Shortcuts_Title"])</span>
                 <FlareButton Variant="ButtonVariant.Text" Size="FlareSize.Sm" AriaLabel="@(CoreText["Dialog_Close"])" OnClick="ToggleHelp">

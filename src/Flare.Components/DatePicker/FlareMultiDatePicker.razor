@@ -51,7 +51,7 @@
         {
             @if (!_popup.FromField)
             {
-                <div data-flare-backdrop class="@Css.Classes.Picker.Scrim" @onclick="Close" aria-hidden="true"></div>
+                <div data-flare-backdrop class="@Css.Classes.Picker.Scrim" @onclick="Close" aria-hidden></div>
             }
         }
         @if (_open || Inline)
@@ -65,7 +65,7 @@
             @if (_views.View == PickerView.Day)
             {
                 <FlareMonthGrid @ref="_grid" ViewYear="_views.Shown.Year" ViewMonth="_views.Shown.Month" Culture="_culture" Today="Today"
-                                FirstDayOfWeek="FirstDayOfWeek" ShowWeekNumbers="ShowWeekNumbers" MultiSelectable="true"
+                                FirstDayOfWeek="FirstDayOfWeek" ShowWeekNumbers="ShowWeekNumbers" MultiSelectable
                                 AriaLabel="@_views.HeaderLabel"
                                 Selected="IsSelected"
                                 Disabled="IsDayUnavailable"

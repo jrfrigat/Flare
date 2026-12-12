@@ -35,12 +35,12 @@
 }
 
 /* A disabled tab stays focusable (it is announced as unavailable) but looks and reacts like nothing. */
-.flare-ribbon__tab[aria-disabled="true"] {
+.flare-ribbon__tab[aria-disabled] {
     opacity: var(--flare-ide-state-disabled-opacity, var(--flare-state-disabled-opacity));
     cursor: default;
 }
 
-.flare-ribbon__tab[aria-disabled="true"]:hover {
+.flare-ribbon__tab[aria-disabled]:hover {
     background: none;
 }
 
@@ -279,7 +279,7 @@
 @scope (.flare-menubar, [role="toolbar"], .flare-ribbon__commands, .flare-toolpanel,
         .flare-editor-breadcrumb-bar__actions, .flare-dock__header)
     to (.flare-dialog, .flare-popover__paper, .flare-menu__panel[role="group"]) {
-    :is(.flare-btn--text, .flare-btn--filled, .flare-btn--default):where(:not(:disabled, [aria-disabled="true"], [aria-pressed])) {
+    :is(.flare-btn--text, .flare-btn--filled, .flare-btn--default):where(:not(:disabled, [aria-disabled], [aria-pressed])) {
         --_flare-btn-command-content: var(--flare-ide-on-surface, var(--flare-color-on-surface));
         --_flare-btn-command-container: var(--flare-color-surface-container-high);
     }
@@ -750,7 +750,7 @@ button.flare-editor-breadcrumb-bar__segment-button {
     z-index: 1;
 }
 
-.flare-dock__header:has([aria-expanded="true"]) { z-index: 3; }
+.flare-dock__header:has([aria-expanded]) { z-index: 3; }
 
 .flare-dock__header[data-flare-dock-tab-placement="bottom"] .flare-dock__actions {
     inset-block-start: auto;

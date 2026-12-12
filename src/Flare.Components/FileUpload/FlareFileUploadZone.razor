@@ -15,9 +15,9 @@
      data-flare-file-drop="@InputId"
      style="@Style"
      aria-label="@(AriaLabel ?? CoreText["DropZone_Label"])"
-     @ondragover:preventDefault="true"
-     @ondragenter:preventDefault="true"
-     @ondrop:preventDefault="true"
+     @ondragover:preventDefault
+     @ondragenter:preventDefault
+     @ondrop:preventDefault
      @ondragover="StartDragging"
      @ondragleave="@(() => _isDragging = false)"
      @ondrop="@(() => _isDragging = false)"

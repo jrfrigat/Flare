@@ -26,8 +26,8 @@
                         class="@Css.Classes.Multiselect.ChipRemove"
                         aria-label="@(RemoveLabel ?? CoreText["Input_Clear"])"
                         @onclick="@(() => OnRemove.InvokeAsync(it))"
-                        @onclick:stopPropagation="true"
-                        @onmousedown:preventDefault="true">&#x2715;</button>
+                        @onclick:stopPropagation
+                        @onmousedown:preventDefault>&#x2715;</button>
             }
         </span>
     }
