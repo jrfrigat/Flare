@@ -21,6 +21,8 @@ public static class Splitter
     public const string IconColor = "--flare-splitter-icon-color";
     /// <summary>CSS custom-property name for the grip colour token.</summary>
     public const string GripColor = "--flare-splitter-grip-color";
+    /// <summary>CSS custom-property name for the grip colour while hovered or keyboard-focused.</summary>
+    public const string GripHoverColor = "--flare-splitter-grip-hover-color";
     /// <summary>CSS custom-property name for the grip corner-radius token.</summary>
     public const string GripRadius = "--flare-splitter-grip-radius";
     /// <summary>CSS custom-property name for the grip colour while the handle is pressed or dragged.</summary>

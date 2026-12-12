@@ -93,6 +93,12 @@
     height: var(--flare-splitter-grip-thickness);
 }
 
+/* Hover and focus colour the grip too; the pressed rule below wins while dragging, when both apply. */
+.flare-splitter:hover .flare-splitter__gutter-bar,
+.flare-splitter:focus-visible .flare-splitter__gutter-bar {
+    background: var(--flare-splitter-grip-hover-color);
+}
+
 /* Pressed and dragged are one state: the drag captures the pointer on the handle, so :active holds for
    the whole drag. */
 .flare-splitter:active .flare-splitter__gutter-bar {

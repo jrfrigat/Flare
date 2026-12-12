@@ -37,6 +37,11 @@ public sealed record SplitterTokens
     /// <see cref="HoverColor"/> while hovered, so it has to read against both.</summary>
     [CssVar(Splitter.GripColor)] public string GripColor { get; init; } = Var(Css.Tokens.Color.Outline);
 
+    /// <summary>Colour of the grip bar while hovered or keyboard-focused, drawn on <see cref="HoverColor"/>.
+    /// The default keeps <see cref="GripColor"/>, so hovering changes only the gutter unless the theme asks
+    /// for a different grip; <see cref="GripPressedColor"/> still wins while the handle is pressed.</summary>
+    [CssVar(Splitter.GripHoverColor)] public string GripHoverColor { get; init; } = Var(Splitter.GripColor);
+
     /// <summary>Corner radius of the grip bar - a pill for a rounded language, a small radius or zero for
     /// a square one. Usually a reference to a shape step.</summary>
     [CssVar(Splitter.GripRadius)] public string GripRadius { get; init; } = Var(Css.Tokens.Shape.Full);
