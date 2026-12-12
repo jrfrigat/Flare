@@ -1156,8 +1156,8 @@ public class FluentUI2Tokens
         BtnDisabledOpacity = "1",
     };
 
-    // DataGrid baseline geometry/colors. Fluent does not customize the grid, so it carries the same
-    // neutral baseline explicitly (self-contained, independent of the MD3 reference).
+    // DataGrid baseline geometry/colors. Fluent does not customize the grid; the row height is the
+    // Fluent v9 data-grid 44px medium density, with a compact dense pair. Visual Studio inherits it.
     internal static readonly DataGridTokens DataGrid = new()
     {
         SortIconSize = "1.125rem",
@@ -1169,6 +1169,10 @@ public class FluentUI2Tokens
         ChevronSize = "1.25rem",
         DetailIconSize = "1.25rem",
         TreeToggleSize = "1.25rem",
+        RowHeight = "44px",
+        HeaderHeight = "44px",
+        RowHeightDense = "28px",
+        HeaderHeightDense = "28px",
         CompositeLabelSize = "0.6875rem",
         ResizeHandleWidth = "4px",
         FilterGroupRail = "3px",

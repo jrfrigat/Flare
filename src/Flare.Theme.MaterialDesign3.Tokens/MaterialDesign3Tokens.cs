@@ -962,8 +962,8 @@ public class MaterialDesign3Tokens
         CloseSize = "2rem",
     };
 
-    // DataGrid baseline geometry/colors. No theme customizes the grid, so both references carry the
-    // same neutral baseline explicitly now that the core record ships no defaults.
+    // DataGrid baseline geometry/colors, plus the Material data-table row and header heights
+    // (52/56dp). Aero, Liquid Glass and MD3 Expressive inherit these values.
     internal static readonly DataGridTokens DataGrid = new()
     {
         SortIconSize = "1.125rem",
@@ -975,6 +975,10 @@ public class MaterialDesign3Tokens
         ChevronSize = "1.25rem",
         DetailIconSize = "1.25rem",
         TreeToggleSize = "1.25rem",
+        RowHeight = "52px",
+        HeaderHeight = "56px",
+        RowHeightDense = "36px",
+        HeaderHeightDense = "36px",
         ResizeHandleWidth = "4px",
         FilterGroupRail = "3px",
         ColumnPickerMinWidth = "160px",

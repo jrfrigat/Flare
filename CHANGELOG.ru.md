@@ -20,6 +20,7 @@
 
 - Fluent UI 2, Aero, Liquid Glass и Visual Studio больше не держат палитровые цвета в design-токенах темы: точные значения живут в палитрах темы, а значения по умолчанию ссылаются на роли. Вид с собственными палитрами не изменился; чужая палитра теперь перекрашивает диалоги, app bar, карточки, alert, вкладки, выбранные строки и chrome Visual Studio без ручного override.
 - `PageHeaderTokens.EyebrowTextTransform` необязателен и по умолчанию равен `none`; тема, которой нужен прежний регистр, задает его.
+- Высоты строк и шапки `FlareDataGrid` теперь токены темы: `DataGridTokens.RowHeight`, `HeaderHeight`, `RowHeightDense` и `HeaderHeightDense`. Шаги по умолчанию и крупнее применяют минимум темы, `Xs`/`Sm` остаются по контенту, а `Dense` подставляет компактную пару. Material 3, Material 3 Expressive и Material 2 берут высоты data table 52/56dp; Fluent UI 2 остается на 44px, а темы-расширения Flare сохраняют текущие высоты.
 - Руководство по созданию темы описывает, как приватные цветовые токены темы по умолчанию ссылаются на роли палитры и какие значения живут в картах `Tokens`, `DarkTokens` и `HighContrastTokens` палитры.
 
 ### Исправлено
@@ -30,6 +31,7 @@
 ### Ломающие изменения
 
 - `TableTokens.RowStateDeletedDecoration` - новый обязательный член. Тема, которая создает `TableTokens` напрямую, должна его задать; встроенные темы используют `line-through`.
+- У `DataGridTokens` четыре новых обязательных члена: `RowHeight`, `HeaderHeight`, `RowHeightDense` и `HeaderHeightDense`. Тема, которая создает `DataGridTokens` напрямую, должна их задать; производная от опубликованного baseline получает их автоматически.
 
 ## [0.67.0] - 2026-12-11
 

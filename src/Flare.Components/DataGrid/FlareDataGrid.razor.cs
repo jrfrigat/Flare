@@ -130,10 +130,11 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     {
         FlareSize.Xs => Css.Classes.Table.SizeXs,
         FlareSize.Sm => Css.Classes.Table.SizeSm,
-        FlareSize.Md => Css.Classes.Table.SizeMd,
         FlareSize.Lg => Css.Classes.Table.SizeLg,
         FlareSize.Xl => Css.Classes.Table.SizeXl,
-        _ => string.Empty,
+        // Md is the default and names itself, so a size-aware stylesheet can reach the default step
+        // instead of having to exclude every other one.
+        _ => Css.Classes.Table.SizeMd,
     };
     private string? _bordered => Bordered ? Css.Classes.DataGrid.Bordered : null;
     // Filling is the default: a grid without a written Height spends the height its box gives it. The

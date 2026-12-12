@@ -619,6 +619,13 @@ internal class LiquidGlassTokens
         Elevation = Elevation,
         Motion = Motion,
         State = State,
+        DataGrid = MaterialDesign3Tokens.Design.DataGrid with
+        {
+            RowHeight = "44px",
+            HeaderHeight = "44px",
+            RowHeightDense = "28px",
+            HeaderHeightDense = "28px",
+        },
         Badge = Badge,
         Alert = Alert,
         EmptyState = EmptyState,

@@ -146,6 +146,32 @@
   padding: var(--flare-table-cell-padding-v-dense) var(--flare-table-cell-padding-h-dense);
 }
 
+/* Theme-owned row and header heights. A table row treats height as a minimum, so a wrapped cell still
+   grows; the compact Xs/Sm size steps are Flare's extension and stay content-sized, and Dense swaps in
+   the compact pair. The aliases are set on the table so a nested grid cannot inherit the outer step. */
+.flare-datagrid__table.flare-table--size-md,
+.flare-datagrid__table.flare-table--size-lg,
+.flare-datagrid__table.flare-table--size-xl {
+  --_dg-row-height: var(--flare-datagrid-row-height);
+  --_dg-header-height: var(--flare-datagrid-header-height);
+}
+
+.flare-datagrid__table.flare-table--size-xs,
+.flare-datagrid__table.flare-table--size-sm {
+  --_dg-row-height: auto;
+  --_dg-header-height: auto;
+}
+
+.flare-datagrid--dense .flare-datagrid__table.flare-table--size-md,
+.flare-datagrid--dense .flare-datagrid__table.flare-table--size-lg,
+.flare-datagrid--dense .flare-datagrid__table.flare-table--size-xl {
+  --_dg-row-height: var(--flare-datagrid-row-height-dense);
+  --_dg-header-height: var(--flare-datagrid-header-height-dense);
+}
+
+tbody tr.flare-datagrid__row { height: var(--_dg-row-height); }
+thead th.flare-datagrid__th { height: var(--_dg-header-height); }
+
 .flare-datagrid__td {
   padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);
   font-family: var(--flare-table-cell-font);

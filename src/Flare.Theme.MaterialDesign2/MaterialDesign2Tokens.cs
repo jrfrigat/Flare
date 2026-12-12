@@ -977,8 +977,8 @@ internal static class MaterialDesign2Tokens
         Shadow = "0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12)",
     };
 
-    // DataGrid baseline geometry/colors. No theme customizes the grid, so both references carry the
-    // same neutral baseline explicitly now that the core record ships no defaults.
+    // DataGrid baseline geometry/colors, plus the Material 2 data-table row and header heights
+    // (52/56dp from the data-table spec).
     internal static readonly DataGridTokens DataGrid = new()
     {
         SortIconSize = "1.125rem",
@@ -990,6 +990,10 @@ internal static class MaterialDesign2Tokens
         ChevronSize = "1.25rem",
         DetailIconSize = "1.25rem",
         TreeToggleSize = "1.25rem",
+        RowHeight = "52px",
+        HeaderHeight = "56px",
+        RowHeightDense = "36px",
+        HeaderHeightDense = "36px",
         CompositeLabelSize = "0.6875rem",
         ResizeHandleWidth = "4px",
         FilterGroupRail = "3px",

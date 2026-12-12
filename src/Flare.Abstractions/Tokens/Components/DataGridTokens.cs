@@ -4,10 +4,12 @@ using static Flare.Css.Tokens.Vars;
 namespace Flare.Abstractions.Tokens.Components;
 
 /// <summary>
-/// Design tokens for the DataGrid. Color, backgrounds and row heights are not tokens here: the grid
-/// reuses the shared color roles and state layers directly, and cell and header typography and padding
-/// are the shared table tokens in <see cref="TableTokens"/>, read by both FlareTable and FlareDataGrid.
-/// Only grid-specific geometry (icon sizes, divider/handle widths, overlay percentages) are tokens.
+/// Design tokens for the DataGrid. Color and backgrounds are not tokens here: the grid reuses the
+/// shared color roles and state layers directly, and cell and header typography and padding are the
+/// shared table tokens in <see cref="TableTokens"/>, read by both FlareTable and FlareDataGrid.
+/// Row and header heights are grid tokens because a data table's row height is a design-language
+/// decision; only the default and larger size steps apply them. The remaining grid-specific geometry
+/// (icon sizes, divider/handle widths, overlay percentages) is tokenized here too.
 /// </summary>
 public sealed record DataGridTokens
 {
@@ -37,6 +39,19 @@ public sealed record DataGridTokens
 
     /// <summary>Size of the tree-toggle icon.</summary>
     [CssVar(DataGridField.TreeToggleSize)] public required string TreeToggleSize { get; init; }
+
+    /// <summary>Minimum height of a data row at the default and larger size steps. A table row treats
+    /// this as a floor, so a wrapped cell can still grow; <c>Xs</c>/<c>Sm</c> stay content-sized.</summary>
+    [CssVar(DataGridField.RowHeight)] public required string RowHeight { get; init; }
+
+    /// <summary>Minimum height of the header row at the default and larger size steps.</summary>
+    [CssVar(DataGridField.HeaderHeight)] public required string HeaderHeight { get; init; }
+
+    /// <summary>Minimum height of a data row when <c>Dense</c> is on.</summary>
+    [CssVar(DataGridField.RowHeightDense)] public required string RowHeightDense { get; init; }
+
+    /// <summary>Minimum height of the header row when <c>Dense</c> is on.</summary>
+    [CssVar(DataGridField.HeaderHeightDense)] public required string HeaderHeightDense { get; init; }
 
     /// <summary>Font size of a composite-column secondary label.</summary>
     [CssVar(DataGridField.CompositeLabelSize)] public string CompositeLabelSize { get; init; } = Var(Css.Tokens.Typography.LabelSmall.Size);

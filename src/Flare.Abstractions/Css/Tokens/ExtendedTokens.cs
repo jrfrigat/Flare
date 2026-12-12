@@ -47,10 +47,10 @@ public static class PopoverPopup
 /// <summary>CSS variable tokens for data grid field.</summary>
 public static class DataGridField
 {
-    // DataGrid color/bg/row-height are NOT tokenized here: the grid reuses the shared color roles and
+    // DataGrid color/bg are NOT tokenized here: the grid reuses the shared color roles and
     // --flare-state-* directly, and cell/header typography and padding are the shared --flare-table-*
     // tokens read by both FlareTable and FlareDataGrid. Only grid-specific geometry - icon sizes,
-    // divider/handle widths, overlay percentages - are tokens.
+    // row heights, divider/handle widths, overlay percentages - are tokens.
     /// <summary>CSS custom-property name for the sort-direction icon size.</summary>
     public const string SortIconSize = "--flare-datagrid-sort-icon-size";
     /// <summary>CSS custom-property name for the multi-sort priority badge size.</summary>
@@ -69,6 +69,14 @@ public static class DataGridField
     public const string DetailIconSize = "--flare-datagrid-detail-icon-size";
     /// <summary>CSS custom-property name for the tree-toggle icon size.</summary>
     public const string TreeToggleSize = "--flare-datagrid-tree-toggle-size";
+    /// <summary>CSS custom-property name for the minimum height of a data row.</summary>
+    public const string RowHeight = "--flare-datagrid-row-height";
+    /// <summary>CSS custom-property name for the minimum height of the header row.</summary>
+    public const string HeaderHeight = "--flare-datagrid-header-height";
+    /// <summary>CSS custom-property name for the minimum height of a dense data row.</summary>
+    public const string RowHeightDense = "--flare-datagrid-row-height-dense";
+    /// <summary>CSS custom-property name for the minimum height of the dense header row.</summary>
+    public const string HeaderHeightDense = "--flare-datagrid-header-height-dense";
     /// <summary>CSS custom-property name for the composite-column label size.</summary>
     public const string CompositeLabelSize = "--flare-datagrid-composite-label-size";
     /// <summary>CSS custom-property name for the column resize-handle width.</summary>

@@ -763,6 +763,13 @@ internal class VisualStudioTokens
         Elevation = Elevation,
         Motion = Motion,
         State = State,
+        DataGrid = FluentUI2Tokens.Design.DataGrid with
+        {
+            RowHeight = "42px",
+            HeaderHeight = "42px",
+            RowHeightDense = "28px",
+            HeaderHeightDense = "28px",
+        },
         Badge = Badge,
         Alert = Alert,
         EmptyState = EmptyState,
