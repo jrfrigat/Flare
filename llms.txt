@@ -2,6 +2,13 @@
 
 > Flare is an MIT-licensed, theme-agnostic UI component library for .NET 11 Blazor (WebAssembly and Server), multi-targeting .NET 8 through .NET 11. It ships 190+ components (all prefixed `Flare*`) with zero baked-in styling, driven by one semantic token-based theming engine: you build your own design system, and every color/shape/size/motion comes from a theme you control. Seven production-ready preset design systems (Material Design 3 Expressive, Material Design 3, Material Design 2, Fluent UI 2, Aero, Liquid Glass, Visual Studio) ship as independent, optional packages - reference only the ones you use, or author a fully custom theme from scratch. Component variants/sizes are enums; two-way binding uses `@bind-Value`; themes and overlay services are wired through DI (`AddFlare`) and a `<FlareThemeProvider>` wrapper. An opt-in Dynamic Color palette (`opts.UseDynamicPalette = true`) derives colors from the OS/browser accent via the active theme's generator.
 
+Project values:
+- Theme-agnostic engine: components ship no baked-in styling; the seven preset themes are optional packages.
+- Backend-first: any screen from components and parameters, no own CSS; tokens, `Class` and `Style` are the escape hatch.
+- Performance first: minimal JS, no third-party CSS, zero unnecessary allocations on hot paths.
+- Strict superiority, not parity, on functionality, API ease of use and performance.
+- One responsibility per component; composition over parameters; docs, the Gallery and tests are part of the contract.
+
 Key facts for code generation:
 - Install: `dotnet add package Flare.Blazor` plus one theme package (e.g. `Flare.Theme.MaterialDesign3Expressive`).
 - DI: `builder.Services.AddFlare(opts => { opts.DefaultTheme = new Md3Theme(); opts.DefaultPalette = Md3Palettes.Violet; opts.DefaultMode = ThemeMode.Auto; });`

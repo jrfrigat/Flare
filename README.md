@@ -41,6 +41,25 @@ filed as one.
 
 ---
 
+## Principles
+
+- **A design-system engine, not a theme bundle.** Components ship no baked-in look; the seven preset
+  themes are optional packages and the umbrella ships no theme.
+- **Backend-first.** Any screen is assembled from components and parameters, with no stylesheet of
+  your own; a screen that cannot be built that way is a defect. Customization stays available through
+  tokens, `Class`, `Style` and attributes.
+- **Tokens are the only visual language.** The theme supplies the base tokens; component tokens
+  default to them; literal values are forbidden.
+- **Performance is first-class.** Minimal JavaScript, no third-party CSS or fonts, and no unnecessary
+  allocations on hot paths; zero allocation is the target.
+- **Strict superiority, not parity.** The goal is to be better, not merely equal, on functionality,
+  API ease of use and performance.
+- **One responsibility.** Composition over new parameters; no super-components.
+- **Contract over count.** Thoughtful defaults, named presets and escape hatches; documentation, the
+  Gallery and tests are part of the contract.
+
+---
+
 ## Features
 
 - **190+ production-ready components** across inputs, layout, navigation, data display, feedback, and utilities
