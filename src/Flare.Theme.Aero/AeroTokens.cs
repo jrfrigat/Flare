@@ -575,10 +575,12 @@ internal class AeroTokens
     /// <summary>Theme-specific extras (geometry/gloss hooks consumed by the scoped CSS).</summary>
     public static readonly Dictionary<string, string> Extended = new()
     {
-        // Aero focus glow color used by the scoped button/input CSS.
-        [AeroCssVars.Glow] = "rgba(60,127,177,0.55)",
+        // Aero focus glow color used by the scoped button/input CSS. The default follows the palette
+        // accent; the Aero palettes carry the exact blue values so their look is unchanged.
+        [AeroCssVars.Glow] = "color-mix(in srgb, var(--flare-color-primary) 55%, transparent)",
         // The glass highlight on panels. It is a shadow, so every state that resets the card's shadow
-        // names it as well - otherwise hover or a press would wipe the gloss off the panel.
+        // names it as well - otherwise hover or a press would wipe the gloss off the panel. The white
+        // gloss is the material, not a palette role, so it stays exact.
         [AeroCssVars.CardGloss] = "inset 0 1px 0 rgba(255,255,255,0.5)",
     };
 
@@ -834,16 +836,12 @@ internal class AeroTokens
         ShadowPenumbra = "rgba(0,0,0,0.30)",
     };
 
-    /// <summary>Dark-mode override of the focus glow.</summary>
-    internal static readonly IReadOnlyDictionary<string, string> DarkExtended = BuildDarkExtended();
-
-    private static IReadOnlyDictionary<string, string> BuildDarkExtended()
-    {
-        return new Dictionary<string, string>(Extended)
-        {
-            [AeroCssVars.Glow] = "rgba(91,155,224,0.55)",
-        };
-    }
+    /// <summary>
+    /// Dark-mode map: the glow is a role mix in both modes; the exact dark value lives in the Aero
+    /// palettes, so a foreign palette still follows its own primary.
+    /// </summary>
+    internal static readonly IReadOnlyDictionary<string, string> DarkExtended =
+        new Dictionary<string, string>(Extended);
 
     private static TypeStyle T(string weight, string size, string height) =>
         new() { FontFamily = Font, FontWeight = weight, FontSize = size, LineHeight = height, LetterSpacing = "0em" };

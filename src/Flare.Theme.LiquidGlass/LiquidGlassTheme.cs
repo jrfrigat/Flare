@@ -48,6 +48,34 @@ public static class LiquidGlassPalettes
     /// <summary>Source label for grouping Liquid Glass palettes in pickers.</summary>
     public const string SourceName = "Liquid Glass";
 
+    // The exact iOS values for the palette-facing glass tokens. A foreign palette that does not
+    // define them gets the theme's role defaults, so the glass follows its colors.
+    internal static readonly IReadOnlyDictionary<string, string> PaletteTokens = new Dictionary<string, string>
+    {
+        [LiquidGlassCssVars.Glow] = "rgba(0,122,255,0.35)",
+        [LiquidGlassCssVars.Tint] = "rgba(255,255,255,0.74)",
+        [LiquidGlassCssVars.TintStrong] = "rgba(255,255,255,0.88)",
+        [LiquidGlassCssVars.ContentTint] = "rgba(255,255,255,0.96)",
+        ["--flare-card-elevated-bg"] = "rgba(255,255,255,0.80)",
+        ["--flare-card-filled-bg"] = "rgba(255,255,255,0.80)",
+        ["--flare-card-outlined-bg"] = "rgba(255,255,255,0.70)",
+        ["--flare-card-tonal-bg"] = "rgba(255,255,255,0.70)",
+        ["--flare-input-bg"] = "rgba(120,120,128,0.12)",
+    };
+
+    internal static readonly IReadOnlyDictionary<string, string> PaletteDarkTokens = new Dictionary<string, string>
+    {
+        [LiquidGlassCssVars.Glow] = "rgba(10,132,255,0.40)",
+        [LiquidGlassCssVars.Tint] = "rgba(44,44,46,0.74)",
+        [LiquidGlassCssVars.TintStrong] = "rgba(58,58,60,0.88)",
+        [LiquidGlassCssVars.ContentTint] = "rgba(40,40,42,0.97)",
+        ["--flare-card-elevated-bg"] = "rgba(44,44,46,0.78)",
+        ["--flare-card-filled-bg"] = "rgba(44,44,46,0.78)",
+        ["--flare-card-outlined-bg"] = "rgba(44,44,46,0.70)",
+        ["--flare-card-tonal-bg"] = "rgba(58,58,60,0.78)",
+        ["--flare-input-bg"] = "rgba(118,118,128,0.24)",
+    };
+
     /// <summary>The default iOS blue palette -- light + dark.</summary>
     public static readonly Palette Blue = new()
     {
@@ -56,10 +84,13 @@ public static class LiquidGlassPalettes
         Source = SourceName,
         Light = LiquidGlassTokens.LightColors,
         Dark = LiquidGlassTokens.DarkColors,
+        Tokens = PaletteTokens,
+        DarkTokens = PaletteDarkTokens,
     };
 
     private static Palette Brand(string id, string name, string seed) =>
-        PaletteFactory.Brand(id, name, LiquidGlassTokens.LightColors, LiquidGlassTokens.DarkColors, seed, SourceName);
+        PaletteFactory.Brand(id, name, LiquidGlassTokens.LightColors, LiquidGlassTokens.DarkColors, seed, SourceName)
+            with { Tokens = PaletteTokens, DarkTokens = PaletteDarkTokens };
 
     /// <summary>iOS purple.</summary>
     public static readonly Palette Purple = Brand(PurpleId, "Purple", "#AF52DE");

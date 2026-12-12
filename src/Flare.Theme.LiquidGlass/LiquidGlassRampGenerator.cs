@@ -12,6 +12,22 @@ public sealed class LiquidGlassRampGenerator : IPaletteGenerator
 {
     public static readonly LiquidGlassRampGenerator Instance = new();
 
+    // The generated palette keeps the exact iOS fills; the glow follows the seed instead of keeping
+    // the default blue halo. Static maps keep two generations of the same seed identical.
+    private static readonly IReadOnlyDictionary<string, string> GeneratedTokens =
+        new Dictionary<string, string>(LiquidGlassPalettes.PaletteTokens)
+        {
+            [LiquidGlassCssVars.Glow] =
+                "color-mix(in srgb, var(--flare-color-primary) 35%, transparent)",
+        };
+
+    private static readonly IReadOnlyDictionary<string, string> GeneratedDarkTokens =
+        new Dictionary<string, string>(LiquidGlassPalettes.PaletteDarkTokens)
+        {
+            [LiquidGlassCssVars.Glow] =
+                "color-mix(in srgb, var(--flare-color-primary) 40%, transparent)",
+        };
+
     public Palette Generate(string id, string name, PaletteSeed seed, string? source = null)
     {
         var main = seed.Main;
@@ -22,6 +38,8 @@ public sealed class LiquidGlassRampGenerator : IPaletteGenerator
             Id = id,
             Name = name,
             Source = source,
+            Tokens = GeneratedTokens,
+            DarkTokens = GeneratedDarkTokens,
             Light = LiquidGlassTokens.LightColors with
             {
                 Primary = main,

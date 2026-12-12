@@ -18,6 +18,8 @@ public sealed class AeroRampGenerator : IPaletteGenerator
         var main = seed.Main;
         var tertiary = ColorMath.RotateHue(main, -45);
 
+        // No token maps: the glow follows the generated accent through the theme's role default,
+        // while the built-in Aero palettes carry the exact blue values.
         return new Palette
         {
             Id = id,

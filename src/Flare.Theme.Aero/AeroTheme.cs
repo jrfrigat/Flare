@@ -46,6 +46,18 @@ public static class AeroPalettes
     /// <summary>Source label for grouping Aero palettes in pickers.</summary>
     public const string SourceName = "Aero";
 
+    // The exact Aero glow values. They live on the palette so the theme's role default can follow a
+    // foreign palette while the built-in palettes keep the exact Aero look.
+    internal static readonly IReadOnlyDictionary<string, string> PaletteTokens = new Dictionary<string, string>
+    {
+        [AeroCssVars.Glow] = "rgba(60,127,177,0.55)",
+    };
+
+    internal static readonly IReadOnlyDictionary<string, string> PaletteDarkTokens = new Dictionary<string, string>
+    {
+        [AeroCssVars.Glow] = "rgba(91,155,224,0.55)",
+    };
+
     /// <summary>The default Aero blue palette -- light + dark.</summary>
     public static readonly Palette Blue = new()
     {
@@ -54,10 +66,13 @@ public static class AeroPalettes
         Source = SourceName,
         Light = AeroTokens.LightColors,
         Dark = AeroTokens.DarkColors,
+        Tokens = PaletteTokens,
+        DarkTokens = PaletteDarkTokens,
     };
 
     private static Palette Brand(string id, string name, string seed) =>
-        PaletteFactory.Brand(id, name, AeroTokens.LightColors, AeroTokens.DarkColors, seed, SourceName);
+        PaletteFactory.Brand(id, name, AeroTokens.LightColors, AeroTokens.DarkColors, seed, SourceName)
+            with { Tokens = PaletteTokens, DarkTokens = PaletteDarkTokens };
 
     /// <summary>Windows classic olive green.</summary>
     public static readonly Palette Olive = Brand(OliveId, "Olive", "#6B7A34");

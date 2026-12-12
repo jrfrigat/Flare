@@ -494,25 +494,20 @@ internal class LiquidGlassTokens
     /// <summary>Theme-specific extras: translucent fills + blur hooks consumed by the scoped glass CSS.</summary>
     public static readonly Dictionary<string, string> Extended = new()
     {
-        // Accent focus glow shared by the scoped CSS (the Liquid Glass "material").
-        [LiquidGlassCssVars.Glow] = "rgba(0,122,255,0.35)",
-        // Lightly translucent fills (no backdrop blur, for performance) - opaque
-        // enough to stay clean over the soft backdrop, tinted enough to read as glass.
-        [LiquidGlassCssVars.Tint] = "rgba(255,255,255,0.74)",
-        [LiquidGlassCssVars.TintStrong] = "rgba(255,255,255,0.88)",
-        // Content surfaces (menus, dropdowns, dialogs, drawers, popovers): nearly opaque
-        // so text stays readable - the colourful backdrop no longer bleeds through. The
-        // glass illusion is preserved by the rim, edge and float shadow around the surface.
-        [LiquidGlassCssVars.ContentTint] = "rgba(255,255,255,0.96)",
-        // Gentler sheen for content surfaces so the top row of text isn't washed out.
+        // Palette-facing: the glow and the frosted fills follow the palette roles by default. The
+        // exact iOS values live in the LiquidGlass palettes, so the built-in look is unchanged while
+        // a foreign palette recolors the glass.
+        [LiquidGlassCssVars.Glow] = "color-mix(in srgb, var(--flare-color-primary) 35%, transparent)",
+        [LiquidGlassCssVars.Tint] = "color-mix(in srgb, var(--flare-color-surface) 74%, transparent)",
+        [LiquidGlassCssVars.TintStrong] = "color-mix(in srgb, var(--flare-color-surface) 88%, transparent)",
+        [LiquidGlassCssVars.ContentTint] = "color-mix(in srgb, var(--flare-color-surface) 96%, transparent)",
+        // Theme language: the specular rim/sheen and the float shadow are the glass material itself,
+        // not a palette role. A palette may override them, but the default stays exact.
         [LiquidGlassCssVars.ContentSheen] = "rgba(255,255,255,0.22)",
-        // Lensing rim: a bright light edge bent around the glass (top + bottom + hairline ring).
         [LiquidGlassCssVars.Rim] = "rgba(255,255,255,0.75)",
         [LiquidGlassCssVars.RimLow] = "rgba(255,255,255,0.30)",
         [LiquidGlassCssVars.Edge] = "rgba(255,255,255,0.50)",
-        // Specular sheen layered over the top of every glass surface.
         [LiquidGlassCssVars.Sheen] = "rgba(255,255,255,0.55)",
-        // Soft floating drop shadow.
         [LiquidGlassCssVars.Shadow] = "0 8px 30px rgba(0,0,0,0.12)",
         // The card's whole glass shadow: the lensing rim top and bottom plus the float. One value for
         // every card state; the typed Card elevation tokens name it so a hover or press cannot strip
@@ -520,15 +515,15 @@ internal class LiquidGlassTokens
         [LiquidGlassCssVars.CardGlass] =
             "inset 0 1px 1px var(--flare-liquid-rim), inset 0 -1px 1px var(--flare-liquid-rim-low), var(--flare-liquid-shadow)",
 
-        // Card + input backgrounds are translucent glass tints that differ light/dark (see the
-        // DarkExtended overrides), so they stay mode-specific here rather than on the mode-agnostic
-        // typed Card/Input records. Geometry (radius/border) moves to the typed records below.
-        ["--flare-card-elevated-bg"] = "rgba(255,255,255,0.80)",
-        ["--flare-card-filled-bg"] = "rgba(255,255,255,0.80)",
-        ["--flare-card-outlined-bg"] = "rgba(255,255,255,0.70)",
-        ["--flare-card-tonal-bg"] = "rgba(255,255,255,0.70)",
+        // Card + input backgrounds are palette-facing translucent fills; the exact iOS values live in
+        // the palettes. Geometry (radius/border) moves to the typed records below.
+        ["--flare-card-elevated-bg"] = "color-mix(in srgb, var(--flare-color-surface) 80%, transparent)",
+        ["--flare-card-filled-bg"] = "color-mix(in srgb, var(--flare-color-surface) 80%, transparent)",
+        ["--flare-card-outlined-bg"] = "color-mix(in srgb, var(--flare-color-surface) 70%, transparent)",
+        ["--flare-card-tonal-bg"] = "color-mix(in srgb, var(--flare-color-surface) 70%, transparent)",
         // Input = iOS translucent gray fill (the borderless/rounded geometry is on InputTokens).
-        ["--flare-input-bg"] = "rgba(120,120,128,0.12)",
+        ["--flare-input-bg"] =
+            "color-mix(in srgb, var(--flare-color-on-surface-variant2) 12%, transparent)",
     };
 
     // Input = iOS translucent field: borderless, rounded; blue glow on focus (scoped CSS). The
@@ -870,24 +865,31 @@ internal class LiquidGlassTokens
     {
         return new Dictionary<string, string>(Extended)
         {
-            [LiquidGlassCssVars.Glow] = "rgba(10,132,255,0.40)",
-            // Dark frosted glass: darker tint, dimmer rim/sheen, deeper shadow.
-            [LiquidGlassCssVars.Tint] = "rgba(44,44,46,0.74)",
-            [LiquidGlassCssVars.TintStrong] = "rgba(58,58,60,0.88)",
-            // Nearly opaque dark frosted glass for text-bearing surfaces (dark bleed is
-            // worse for contrast, so push opacity high); gentle sheen so labels stay crisp.
-            [LiquidGlassCssVars.ContentTint] = "rgba(40,40,42,0.97)",
+            // Palette-facing dark fills: roles here, exact iOS values in the palettes.
+            [LiquidGlassCssVars.Glow] = "color-mix(in srgb, var(--flare-color-primary) 40%, transparent)",
+            [LiquidGlassCssVars.Tint] =
+                "color-mix(in srgb, var(--flare-color-surface-container-high) 74%, transparent)",
+            [LiquidGlassCssVars.TintStrong] =
+                "color-mix(in srgb, var(--flare-color-surface-container-highest) 88%, transparent)",
+            [LiquidGlassCssVars.ContentTint] =
+                "color-mix(in srgb, var(--flare-color-surface-container-high) 97%, transparent)",
+            // Theme language: dimmer rim/sheen and the deeper float shadow.
             [LiquidGlassCssVars.ContentSheen] = "rgba(255,255,255,0.07)",
             [LiquidGlassCssVars.Rim] = "rgba(255,255,255,0.28)",
             [LiquidGlassCssVars.RimLow] = "rgba(255,255,255,0.10)",
             [LiquidGlassCssVars.Edge] = "rgba(255,255,255,0.14)",
             [LiquidGlassCssVars.Sheen] = "rgba(255,255,255,0.16)",
             [LiquidGlassCssVars.Shadow] = "0 8px 30px rgba(0,0,0,0.45)",
-            ["--flare-card-elevated-bg"] = "rgba(44,44,46,0.78)",
-            ["--flare-card-filled-bg"] = "rgba(44,44,46,0.78)",
-            ["--flare-card-outlined-bg"] = "rgba(44,44,46,0.70)",
-            ["--flare-card-tonal-bg"] = "rgba(58,58,60,0.78)",
-            ["--flare-input-bg"] = "rgba(118,118,128,0.24)",
+            ["--flare-card-elevated-bg"] =
+                "color-mix(in srgb, var(--flare-color-surface-container-high) 78%, transparent)",
+            ["--flare-card-filled-bg"] =
+                "color-mix(in srgb, var(--flare-color-surface-container-high) 78%, transparent)",
+            ["--flare-card-outlined-bg"] =
+                "color-mix(in srgb, var(--flare-color-surface-container-high) 70%, transparent)",
+            ["--flare-card-tonal-bg"] =
+                "color-mix(in srgb, var(--flare-color-surface-container-highest) 78%, transparent)",
+            ["--flare-input-bg"] =
+                "color-mix(in srgb, var(--flare-color-on-surface-variant2) 24%, transparent)",
         };
     }
 
