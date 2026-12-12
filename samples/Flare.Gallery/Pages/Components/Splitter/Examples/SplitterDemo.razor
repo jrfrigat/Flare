@@ -2,47 +2,47 @@
    draggable). Drag it - or focus it and use the arrow keys - to resize the neighbours. It detects
    the axis from the parent flex direction, so neither demo sets Orientation. *@
 <FlareStack Gap="FlareSpacing.Large">
-    <FlareText Typo="TypographyScale.TitleMedium">Horizontal</FlareText>
+    <FlareText Typo="TypographyScale.TitleMedium">@GalleryStrings.Splitter_Horizontal</FlareText>
     <FlarePaper Outlined Padding="FlareSpacing.None">
         <FlareStack Row Height="14rem" Overflow="hidden">
             <FlareStack Width="35%" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
-                <FlareText Typo="TypographyScale.TitleSmall">Navigator</FlareText>
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Navigator</FlareText>
                 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
-                    First pane. Drag the divider to the right or left.
+                    @GalleryStrings.Splitter_FirstPaneText
                 </FlareText>
             </FlareStack>
             <FlareSplitter MinSize="120px" MaxSize="480px" OnSizeChanged="s => _size = s" />
             <FlareStack FlexGrow="1" FlexBasis="0" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
-                <FlareText Typo="TypographyScale.TitleSmall">Editor</FlareText>
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Editor</FlareText>
                 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
-                    Second pane fills the remaining space.
+                    @GalleryStrings.Splitter_SecondPaneText
                 </FlareText>
             </FlareStack>
         </FlareStack>
     </FlarePaper>
     @if (!string.IsNullOrEmpty(_size))
     {
-        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">First pane: @_size</FlareText>
+        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@string.Format(GalleryStrings.Splitter_FirstPaneFormat, _size)</FlareText>
     }
 
-    <FlareText Typo="TypographyScale.TitleMedium">Vertical</FlareText>
+    <FlareText Typo="TypographyScale.TitleMedium">@GalleryStrings.Splitter_Vertical</FlareText>
     <FlarePaper Outlined Padding="FlareSpacing.None">
         <FlareStack Height="18rem" Overflow="hidden">
             <FlareStack Height="40%" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
-                <FlareText Typo="TypographyScale.TitleSmall">Preview</FlareText>
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Preview</FlareText>
             </FlareStack>
             <FlareSplitter MinSize="64px" />
             <FlareStack FlexGrow="1" FlexBasis="0" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
-                <FlareText Typo="TypographyScale.TitleSmall">Console</FlareText>
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Console</FlareText>
             </FlareStack>
         </FlareStack>
     </FlarePaper>
 
-    <FlareText Typo="TypographyScale.TitleMedium">Customized</FlareText>
+    <FlareText Typo="TypographyScale.TitleMedium">@GalleryStrings.Splitter_Customized</FlareText>
     <FlarePaper Outlined Padding="FlareSpacing.None">
         <FlareStack Row Height="14rem" Overflow="hidden">
             <FlareStack Width="50%" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
-                <FlareText Typo="TypographyScale.TitleSmall">Left</FlareText>
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Left</FlareText>
             </FlareStack>
             @* Custom thickness, a centre icon that swaps on hover, and idle/hover colors (from tokens). *@
             <FlareSplitter Size="14px"
@@ -50,7 +50,7 @@
                            Color="var(--flare-color-surface-container-high)"
                            HoverColor="var(--flare-color-primary-container)" />
             <FlareStack FlexGrow="1" FlexBasis="0" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
-                <FlareText Typo="TypographyScale.TitleSmall">Right</FlareText>
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Right</FlareText>
             </FlareStack>
         </FlareStack>
     </FlarePaper>
@@ -61,24 +61,24 @@
             <FlareSplitPane Fraction="_splitFraction" FractionChanged="value => _splitFraction = value" MinSize="120px">
                 <FirstPaneContent>
                     <FlareStack Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
-                        <FlareText Typo="TypographyScale.TitleSmall">Navigator</FlareText>
+                        <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Navigator</FlareText>
                         <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
-                            The first pane keeps the bound fraction when the container changes size.
+                            @GalleryStrings.Splitter_FirstPaneBound
                         </FlareText>
                     </FlareStack>
                 </FirstPaneContent>
                 <SecondPaneContent>
                     <FlareStack Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
-                        <FlareText Typo="TypographyScale.TitleSmall">Editor</FlareText>
+                        <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Editor</FlareText>
                         <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
-                            The second pane fills the rest.
+                            @GalleryStrings.Splitter_SecondPaneRest
                         </FlareText>
                     </FlareStack>
                 </SecondPaneContent>
             </FlareSplitPane>
         </FlareStack>
     </FlarePaper>
-    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">Fraction: @_splitFraction.ToString("P0")</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@string.Format(GalleryStrings.Splitter_FractionFormat, _splitFraction.ToString("P0"))</FlareText>
 </FlareStack>
 
 @code {

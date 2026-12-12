@@ -1,19 +1,19 @@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="28rem">
-    <FlareTextField @bind-Value="_name" Label="Name" Placeholder="Enter name…" Clearable="true" />
-    <FlareTextField @bind-Value="_email" Label="Email" Placeholder="name@example.com" HelperText="We won't share your email.">
+    <FlareTextField @bind-Value="_name" Label="@GalleryStrings.TextField_Name" Placeholder="@GalleryStrings.TextField_EnterName" Clearable="true" />
+    <FlareTextField @bind-Value="_email" Label="@GalleryStrings.TextField_Email" Placeholder="name@example.com" HelperText="@GalleryStrings.TextField_WontShareEmail">
         <LeadingIcon><FlareIconView Value="@FlareIcons.Email" /></LeadingIcon>
     </FlareTextField>
-    <FlareText Typo="TypographyScale.TitleSmall" Color="FlareColor.OnSurfaceVariant">Variant (theme-independent)</FlareText>
-    <FlareTextField @bind-Value="_vDefault" Label="Default variant" Variant="InputVariant.Default" Placeholder="Uses the active theme's field style" HelperText="Default: follows the theme." />
-    <FlareTextField @bind-Value="_vFilled" Label="Filled variant" Variant="InputVariant.Filled" Placeholder="Filled regardless of theme" HelperText="Filled: surface container + bottom indicator." />
-    <FlareTextField @bind-Value="_outlined" Label="Outlined variant" Variant="InputVariant.Outlined" Placeholder="Outlined regardless of theme" HelperText="Outlined: full border, brand outline on focus." />
-    <FlareTextField @bind-Value="_live" Label="Immediate + debounce 300ms" Immediate="true" DebounceInterval="300" HelperText="@($"Live value: {_live}")" />
-    <FlareTextField Label="Error example" Placeholder="Required field" ErrorText="This field is required." />
-    <FlareTextField @bind-Value="_readonly" Label="Read-only" ReadOnly="true" />
+    <FlareText Typo="TypographyScale.TitleSmall" Color="FlareColor.OnSurfaceVariant">@GalleryStrings.TextField_VariantIndependent</FlareText>
+    <FlareTextField @bind-Value="_vDefault" Label="@GalleryStrings.TextField_DefaultVariant" Variant="InputVariant.Default" Placeholder="@GalleryStrings.TextField_UsesActiveTheme" HelperText="@GalleryStrings.TextField_DefaultFollowsTheme" />
+    <FlareTextField @bind-Value="_vFilled" Label="@GalleryStrings.TextField_FilledVariant" Variant="InputVariant.Filled" Placeholder="@GalleryStrings.TextField_FilledRegardless" HelperText="@GalleryStrings.TextField_FilledHelper" />
+    <FlareTextField @bind-Value="_outlined" Label="@GalleryStrings.TextField_OutlinedVariant" Variant="InputVariant.Outlined" Placeholder="@GalleryStrings.TextField_OutlinedRegardless" HelperText="@GalleryStrings.TextField_OutlinedHelper" />
+    <FlareTextField @bind-Value="_live" Label="@GalleryStrings.TextField_Debounce300" Immediate="true" DebounceInterval="300" HelperText="@string.Format(GalleryStrings.TextField_LiveValueFormat, _live)" />
+    <FlareTextField Label="@GalleryStrings.TextField_ErrorExample" Placeholder="@GalleryStrings.Demo_RequiredField" ErrorText="@GalleryStrings.TextField_ErrorRequired" />
+    <FlareTextField @bind-Value="_readonly" Label="@GalleryStrings.TextField_ReadOnly" ReadOnly="true" />
     <FlareTextField Label="@GalleryStrings.Forms_NameLabel" Required="true" HelperText="@GalleryStrings.Forms_NameHelper" />
     <FlareTextField Label="@GalleryStrings.ButtonExtras_AriaDisabled" Value="@GalleryStrings.ButtonExtras_AriaDisabled" Disabled="true" />
-    <FlareTextField @bind-Value="_bio" Label="Bio" Placeholder="Short bio…" Immediate="true"
-                MaxLength="80" ShowCharacterCount="true" HelperText="Keep it brief." />
+    <FlareTextField @bind-Value="_bio" Label="@GalleryStrings.Demo_Bio" Placeholder="@GalleryStrings.TextField_ShortBio" Immediate="true"
+                MaxLength="80" ShowCharacterCount="true" HelperText="@GalleryStrings.TextField_KeepBrief" />
 </FlareStack>
 
 @code {

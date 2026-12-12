@@ -1,12 +1,12 @@
 @* Suggestions offers a static list filtered as you type; SearchFunc supplies them
    asynchronously (server-side). Already-added tags are excluded automatically. *@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="32rem">
-    <FlareTagField @bind-Values="_skills" Label="Skills (static suggestions)"
-                   Suggestions="_allSkills" Placeholder="Type to search…" />
+    <FlareTagField @bind-Values="_skills" Label="@GalleryStrings.TagField_SkillsStatic"
+                   Suggestions="_allSkills" Placeholder="@GalleryStrings.Demo_TypeToSearch" />
 
-    <FlareTagField @bind-Values="_users" Label="Assignees (async suggestions)"
+    <FlareTagField @bind-Values="_users" Label="@GalleryStrings.TagField_AssigneesAsync"
                    SearchFunc="SearchUsersAsync" MinChars="1" DebounceMs="250"
-                   Placeholder="Search users…" NoResultsText="No matching users" />
+                   Placeholder="@GalleryStrings.Demo_SearchUsers" NoResultsText="@GalleryStrings.Demo_NoMatchingUsers" />
 </FlareStack>
 
 @code {

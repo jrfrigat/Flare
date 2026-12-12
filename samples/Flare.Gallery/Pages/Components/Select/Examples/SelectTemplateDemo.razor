@@ -2,8 +2,8 @@
     <FlareStack MaxWidth="24rem">
         <FlareSelect TValue="Priority"
                      @bind-Value="_priority"
-                     Label="Priority"
-                     Placeholder="Choose priority"
+                     Label="@GalleryStrings.Demo_Priority"
+                     Placeholder="@GalleryStrings.Select_PriorityPlaceholder"
                      Items="_priorities"
                      ItemLabel="@(p => p.Name)">
             <ItemTemplate>
@@ -13,7 +13,7 @@
         </FlareSelect>
     </FlareStack>
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
-        Selected: @(_priority?.Name ?? "—")
+        @string.Format(GalleryStrings.Select_SelectedFormat, _priority?.Name ?? "—")
     </FlareText>
 </FlareStack>
 

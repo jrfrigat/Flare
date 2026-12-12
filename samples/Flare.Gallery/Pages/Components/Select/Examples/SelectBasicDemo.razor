@@ -1,25 +1,25 @@
 <FlareStack Gap="FlareSpacing.Medium">
     <FlareStack Row Wrap Gap="FlareSpacing.Medium" MaxWidth="32rem">
         <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-            <FlareSelect TValue="string" @bind-Value="_role" Label="Role"
-                         Items="_roles" ItemLabel="RoleLabel" NullOption="Select role…" />
+            <FlareSelect TValue="string" @bind-Value="_role" Label="@GalleryStrings.Demo_Role"
+                         Items="_roles" ItemLabel="RoleLabel" NullOption="@GalleryStrings.Select_SelectRole" />
         </FlareStack>
         <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-            <FlareSelect TValue="string" Label="Disabled" Disabled
-                         Items="_roles" NullOption="Not available" />
+            <FlareSelect TValue="string" Label="@GalleryStrings.Demo_Disabled" Disabled
+                         Items="_roles" NullOption="@GalleryStrings.Select_NotAvailable" />
         </FlareStack>
     </FlareStack>
     <FlareStack Row Wrap Gap="FlareSpacing.Medium" MaxWidth="32rem">
         <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-            <FlareSelect TValue="string" Label="Limited height" MaxHeight="9rem"
+            <FlareSelect TValue="string" Label="@GalleryStrings.Select_LimitedHeight" MaxHeight="9rem"
                          Items="_manyRoles" ItemLabel="RoleLabel" />
         </FlareStack>
         <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-            <FlareSelect TValue="string" Label="No height cap" MaxHeight="none"
+            <FlareSelect TValue="string" Label="@GalleryStrings.Select_NoHeightCap" MaxHeight="none"
                          Items="_manyRoles" ItemLabel="RoleLabel" />
         </FlareStack>
         <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-            <FlareSelect TValue="string" Label="Resizable" Resizable="true"
+            <FlareSelect TValue="string" Label="@GalleryStrings.Select_Resizable" Resizable="true"
                          Items="_manyRoles" ItemLabel="RoleLabel" />
         </FlareStack>
     </FlareStack>

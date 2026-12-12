@@ -18255,5 +18255,551 @@ namespace Flare.Gallery.Resources {
         public static string Rtl_ChoiceA => ResourceManager.GetString("Rtl_ChoiceA", resourceCulture);
         /// <summary>Option B</summary>
         public static string Rtl_ChoiceB => ResourceManager.GetString("Rtl_ChoiceB", resourceCulture);
+        /// <summary>Position and stack limit</summary>
+        public static string Snackbar_PositionTitle => ResourceManager.GetString("Snackbar_PositionTitle", resourceCulture);
+        /// <summary>Where the stack appears and how many messages it keeps; the oldest leaves first.</summary>
+        public static string Snackbar_PositionDesc => ResourceManager.GetString("Snackbar_PositionDesc", resourceCulture);
+        /// <summary>Position</summary>
+        public static string Snackbar_PositionLabel => ResourceManager.GetString("Snackbar_PositionLabel", resourceCulture);
+        /// <summary>Max visible messages</summary>
+        public static string Snackbar_MaxVisibleLabel => ResourceManager.GetString("Snackbar_MaxVisibleLabel", resourceCulture);
+        /// <summary>Show four messages</summary>
+        public static string Snackbar_PositionButton => ResourceManager.GetString("Snackbar_PositionButton", resourceCulture);
+        /// <summary>Top left</summary>
+        public static string Snackbar_PosTopLeft => ResourceManager.GetString("Snackbar_PosTopLeft", resourceCulture);
+        /// <summary>Top center</summary>
+        public static string Snackbar_PosTopCenter => ResourceManager.GetString("Snackbar_PosTopCenter", resourceCulture);
+        /// <summary>Top right</summary>
+        public static string Snackbar_PosTopRight => ResourceManager.GetString("Snackbar_PosTopRight", resourceCulture);
+        /// <summary>Bottom left</summary>
+        public static string Snackbar_PosBottomLeft => ResourceManager.GetString("Snackbar_PosBottomLeft", resourceCulture);
+        /// <summary>Bottom center</summary>
+        public static string Snackbar_PosBottomCenter => ResourceManager.GetString("Snackbar_PosBottomCenter", resourceCulture);
+        /// <summary>Bottom right</summary>
+        public static string Snackbar_PosBottomRight => ResourceManager.GetString("Snackbar_PosBottomRight", resourceCulture);
+        /// <summary>Disabled</summary>
+        public static string Demo_Disabled => ResourceManager.GetString("Demo_Disabled", resourceCulture);
+        /// <summary>Country</summary>
+        public static string Demo_Country => ResourceManager.GetString("Demo_Country", resourceCulture);
+        /// <summary>Role</summary>
+        public static string Demo_Role => ResourceManager.GetString("Demo_Role", resourceCulture);
+        /// <summary>Priority</summary>
+        public static string Demo_Priority => ResourceManager.GetString("Demo_Priority", resourceCulture);
+        /// <summary>Large</summary>
+        public static string Demo_Large => ResourceManager.GetString("Demo_Large", resourceCulture);
+        /// <summary>Medium</summary>
+        public static string Demo_Medium => ResourceManager.GetString("Demo_Medium", resourceCulture);
+        /// <summary>Small</summary>
+        public static string Demo_Small => ResourceManager.GetString("Demo_Small", resourceCulture);
+        /// <summary>Bio</summary>
+        public static string Demo_Bio => ResourceManager.GetString("Demo_Bio", resourceCulture);
+        /// <summary>Required field</summary>
+        public static string Demo_RequiredField => ResourceManager.GetString("Demo_RequiredField", resourceCulture);
+        /// <summary>No matching users</summary>
+        public static string Demo_NoMatchingUsers => ResourceManager.GetString("Demo_NoMatchingUsers", resourceCulture);
+        /// <summary>Search users…</summary>
+        public static string Demo_SearchUsers => ResourceManager.GetString("Demo_SearchUsers", resourceCulture);
+        /// <summary>Type to search…</summary>
+        public static string Demo_TypeToSearch => ResourceManager.GetString("Demo_TypeToSearch", resourceCulture);
+        /// <summary>Label before (Start)</summary>
+        public static string Demo_LabelBefore => ResourceManager.GetString("Demo_LabelBefore", resourceCulture);
+        /// <summary>Extra small (xs)</summary>
+        public static string Demo_SizeExtraSmall => ResourceManager.GetString("Demo_SizeExtraSmall", resourceCulture);
+        /// <summary>Small (sm)</summary>
+        public static string Demo_SizeSmall => ResourceManager.GetString("Demo_SizeSmall", resourceCulture);
+        /// <summary>Medium (md, default)</summary>
+        public static string Demo_SizeMedium => ResourceManager.GetString("Demo_SizeMedium", resourceCulture);
+        /// <summary>Large (lg)</summary>
+        public static string Demo_SizeLarge => ResourceManager.GetString("Demo_SizeLarge", resourceCulture);
+        /// <summary>Extra large (xl)</summary>
+        public static string Demo_SizeExtraLarge => ResourceManager.GetString("Demo_SizeExtraLarge", resourceCulture);
+        /// <summary>Custom icons (heart)</summary>
+        public static string Checkbox_CustomIcons => ResourceManager.GetString("Checkbox_CustomIcons", resourceCulture);
+        /// <summary>Option A</summary>
+        public static string Checkbox_OptionA => ResourceManager.GetString("Checkbox_OptionA", resourceCulture);
+        /// <summary>Option B</summary>
+        public static string Checkbox_OptionB => ResourceManager.GetString("Checkbox_OptionB", resourceCulture);
+        /// <summary>Secondary color</summary>
+        public static string Checkbox_SecondaryColor => ResourceManager.GetString("Checkbox_SecondaryColor", resourceCulture);
+        /// <summary>Alpha</summary>
+        public static string Radio_Alpha => ResourceManager.GetString("Radio_Alpha", resourceCulture);
+        /// <summary>Beta</summary>
+        public static string Radio_Beta => ResourceManager.GetString("Radio_Beta", resourceCulture);
+        /// <summary>Designer</summary>
+        public static string Radio_Designer => ResourceManager.GetString("Radio_Designer", resourceCulture);
+        /// <summary>Developer</summary>
+        public static string Radio_Developer => ResourceManager.GetString("Radio_Developer", resourceCulture);
+        /// <summary>Enterprise</summary>
+        public static string Radio_Enterprise => ResourceManager.GetString("Radio_Enterprise", resourceCulture);
+        /// <summary>First</summary>
+        public static string Radio_First => ResourceManager.GetString("Radio_First", resourceCulture);
+        /// <summary>Free</summary>
+        public static string Radio_Free => ResourceManager.GetString("Radio_Free", resourceCulture);
+        /// <summary>Large size (Xs..Xl grid)</summary>
+        public static string Radio_LargeGrid => ResourceManager.GetString("Radio_LargeGrid", resourceCulture);
+        /// <summary>One</summary>
+        public static string Radio_One => ResourceManager.GetString("Radio_One", resourceCulture);
+        /// <summary>Plan (stacked)</summary>
+        public static string Radio_PlanStacked => ResourceManager.GetString("Radio_PlanStacked", resourceCulture);
+        /// <summary>Pro</summary>
+        public static string Radio_Pro => ResourceManager.GetString("Radio_Pro", resourceCulture);
+        /// <summary>QA</summary>
+        public static string Radio_QA => ResourceManager.GetString("Radio_QA", resourceCulture);
+        /// <summary>Second</summary>
+        public static string Radio_Second => ResourceManager.GetString("Radio_Second", resourceCulture);
+        /// <summary>Tertiary color + label before</summary>
+        public static string Radio_TertiaryColorLabelBefore => ResourceManager.GetString("Radio_TertiaryColorLabelBefore", resourceCulture);
+        /// <summary>Three</summary>
+        public static string Radio_Three => ResourceManager.GetString("Radio_Three", resourceCulture);
+        /// <summary>Two</summary>
+        public static string Radio_Two => ResourceManager.GetString("Radio_Two", resourceCulture);
+        /// <summary>Dark mode</summary>
+        public static string Switch_DarkMode => ResourceManager.GetString("Switch_DarkMode", resourceCulture);
+        /// <summary>Locked setting</summary>
+        public static string Switch_LockedSetting => ResourceManager.GetString("Switch_LockedSetting", resourceCulture);
+        /// <summary>Notifications</summary>
+        public static string Switch_Notifications => ResourceManager.GetString("Switch_Notifications", resourceCulture);
+        /// <summary>Sync (check when on)</summary>
+        public static string Switch_Sync => ResourceManager.GetString("Switch_Sync", resourceCulture);
+        /// <summary>Tertiary color</summary>
+        public static string Switch_TertiaryColor => ResourceManager.GetString("Switch_TertiaryColor", resourceCulture);
+        /// <summary>Theme (sun / moon)</summary>
+        public static string Switch_ThemeIcons => ResourceManager.GetString("Switch_ThemeIcons", resourceCulture);
+        /// <summary>Wi-Fi (check / close)</summary>
+        public static string Switch_WifiIcons => ResourceManager.GetString("Switch_WifiIcons", resourceCulture);
+        /// <summary>Brightness</summary>
+        public static string Slider_Brightness => ResourceManager.GetString("Slider_Brightness", resourceCulture);
+        /// <summary>Custom #E91E63</summary>
+        public static string Slider_CustomColor => ResourceManager.GetString("Slider_CustomColor", resourceCulture);
+        /// <summary>Drag to adjust the screen brightness</summary>
+        public static string Slider_DragHelper => ResourceManager.GetString("Slider_DragHelper", resourceCulture);
+        /// <summary>Error</summary>
+        public static string Slider_ErrorLabel => ResourceManager.GetString("Slider_ErrorLabel", resourceCulture);
+        /// <summary>Level (step 25, stepper + indicator)</summary>
+        public static string Slider_LevelStepper => ResourceManager.GetString("Slider_LevelStepper", resourceCulture);
+        /// <summary>Levels</summary>
+        public static string Slider_Levels => ResourceManager.GetString("Slider_Levels", resourceCulture);
+        /// <summary>Now playing</summary>
+        public static string Slider_NowPlaying => ResourceManager.GetString("Slider_NowPlaying", resourceCulture);
+        /// <summary>Opacity</summary>
+        public static string Slider_Opacity => ResourceManager.GetString("Slider_Opacity", resourceCulture);
+        /// <summary>Output level</summary>
+        public static string Slider_OutputLevel => ResourceManager.GetString("Slider_OutputLevel", resourceCulture);
+        /// <summary>Price range</summary>
+        public static string Slider_PriceRange => ResourceManager.GetString("Slider_PriceRange", resourceCulture);
+        /// <summary>Primary (default)</summary>
+        public static string Slider_PrimaryLabel => ResourceManager.GetString("Slider_PrimaryLabel", resourceCulture);
+        /// <summary>Quality</summary>
+        public static string Slider_Quality => ResourceManager.GetString("Slider_Quality", resourceCulture);
+        /// <summary>Range (wheel = low, Ctrl+wheel = high)</summary>
+        public static string Slider_RangeWheel => ResourceManager.GetString("Slider_RangeWheel", resourceCulture);
+        /// <summary>Rating (step 1, stepper)</summary>
+        public static string Slider_RatingStepper => ResourceManager.GetString("Slider_RatingStepper", resourceCulture);
+        /// <summary>Secondary</summary>
+        public static string Slider_SecondaryLabel => ResourceManager.GetString("Slider_SecondaryLabel", resourceCulture);
+        /// <summary>Speaker balance (L / R)</summary>
+        public static string Slider_SpeakerBalance => ResourceManager.GetString("Slider_SpeakerBalance", resourceCulture);
+        /// <summary>Success</summary>
+        public static string Slider_SuccessLabel => ResourceManager.GetString("Slider_SuccessLabel", resourceCulture);
+        /// <summary>Temperature (indicator bubble)</summary>
+        public static string Slider_Temperature => ResourceManager.GetString("Slider_Temperature", resourceCulture);
+        /// <summary>Tertiary</summary>
+        public static string Slider_TertiaryLabel => ResourceManager.GetString("Slider_TertiaryLabel", resourceCulture);
+        /// <summary>Threshold</summary>
+        public static string Slider_Threshold => ResourceManager.GetString("Slider_Threshold", resourceCulture);
+        /// <summary>Trim around 0</summary>
+        public static string Slider_TrimZero => ResourceManager.GetString("Slider_TrimZero", resourceCulture);
+        /// <summary>Value is below the allowed minimum</summary>
+        public static string Slider_ErrorMinimum => ResourceManager.GetString("Slider_ErrorMinimum", resourceCulture);
+        /// <summary>XLarge</summary>
+        public static string Slider_XLargeLabel => ResourceManager.GetString("Slider_XLargeLabel", resourceCulture);
+        /// <summary>XSmall (default)</summary>
+        public static string Slider_XSmallDefault => ResourceManager.GetString("Slider_XSmallDefault", resourceCulture);
+        /// <summary>Zoom</summary>
+        public static string Slider_Zoom => ResourceManager.GetString("Slider_Zoom", resourceCulture);
+        /// <summary>All ingredients</summary>
+        public static string Select_AllIngredients => ResourceManager.GetString("Select_AllIngredients", resourceCulture);
+        /// <summary>Any cake</summary>
+        public static string Select_AnyCake => ResourceManager.GetString("Select_AnyCake", resourceCulture);
+        /// <summary>Any size</summary>
+        public static string Select_AnySize => ResourceManager.GetString("Select_AnySize", resourceCulture);
+        /// <summary>Cake (searchable)</summary>
+        public static string Select_CakeSearchable => ResourceManager.GetString("Select_CakeSearchable", resourceCulture);
+        /// <summary>Choose how urgent this task is</summary>
+        public static string Select_UrgencyHelper => ResourceManager.GetString("Select_UrgencyHelper", resourceCulture);
+        /// <summary>Choose priority</summary>
+        public static string Select_PriorityPlaceholder => ResourceManager.GetString("Select_PriorityPlaceholder", resourceCulture);
+        /// <summary>Filled (shared with FlareField)</summary>
+        public static string Select_FilledShared => ResourceManager.GetString("Select_FilledShared", resourceCulture);
+        /// <summary>Ingredient</summary>
+        public static string Select_Ingredient => ResourceManager.GetString("Select_Ingredient", resourceCulture);
+        /// <summary>Limited height</summary>
+        public static string Select_LimitedHeight => ResourceManager.GetString("Select_LimitedHeight", resourceCulture);
+        /// <summary>No height cap</summary>
+        public static string Select_NoHeightCap => ResourceManager.GetString("Select_NoHeightCap", resourceCulture);
+        /// <summary>Not available</summary>
+        public static string Select_NotAvailable => ResourceManager.GetString("Select_NotAvailable", resourceCulture);
+        /// <summary>Outlined</summary>
+        public static string Select_Outlined => ResourceManager.GetString("Select_Outlined", resourceCulture);
+        /// <summary>Resizable</summary>
+        public static string Select_Resizable => ResourceManager.GetString("Select_Resizable", resourceCulture);
+        /// <summary>Search a country...</summary>
+        public static string Select_SearchCountry => ResourceManager.GetString("Select_SearchCountry", resourceCulture);
+        /// <summary>Select role…</summary>
+        public static string Select_SelectRole => ResourceManager.GetString("Select_SelectRole", resourceCulture);
+        /// <summary>Select…</summary>
+        public static string Select_Placeholder => ResourceManager.GetString("Select_Placeholder", resourceCulture);
+        /// <summary>Servings</summary>
+        public static string Select_Servings => ResourceManager.GetString("Select_Servings", resourceCulture);
+        /// <summary>Status</summary>
+        public static string Select_Status => ResourceManager.GetString("Select_Status", resourceCulture);
+        /// <summary>Status (searchable)</summary>
+        public static string Select_StatusSearchable => ResourceManager.GetString("Select_StatusSearchable", resourceCulture);
+        /// <summary>This field is required</summary>
+        public static string Select_ErrorRequired => ResourceManager.GetString("Select_ErrorRequired", resourceCulture);
+        /// <summary>Choose one or more.</summary>
+        public static string MultiSelect_ChooseOneOrMore => ResourceManager.GetString("MultiSelect_ChooseOneOrMore", resourceCulture);
+        /// <summary>Countries (grouped by region)</summary>
+        public static string MultiSelect_CountriesGrouped => ResourceManager.GetString("MultiSelect_CountriesGrouped", resourceCulture);
+        /// <summary>Frameworks</summary>
+        public static string MultiSelect_Frameworks => ResourceManager.GetString("MultiSelect_Frameworks", resourceCulture);
+        /// <summary>Languages</summary>
+        public static string MultiSelect_Languages => ResourceManager.GetString("MultiSelect_Languages", resourceCulture);
+        /// <summary>Pick languages</summary>
+        public static string MultiSelect_PickLanguages => ResourceManager.GetString("MultiSelect_PickLanguages", resourceCulture);
+        /// <summary>Please select at least one option.</summary>
+        public static string MultiSelect_ErrorAtLeastOne => ResourceManager.GetString("MultiSelect_ErrorAtLeastOne", resourceCulture);
+        /// <summary>Search languages...</summary>
+        public static string MultiSelect_SearchLanguages => ResourceManager.GetString("MultiSelect_SearchLanguages", resourceCulture);
+        /// <summary>Select countries</summary>
+        public static string MultiSelect_SelectCountries => ResourceManager.GetString("MultiSelect_SelectCountries", resourceCulture);
+        /// <summary>Select fruits (chips)</summary>
+        public static string MultiSelect_SelectFruits => ResourceManager.GetString("MultiSelect_SelectFruits", resourceCulture);
+        /// <summary>A finished stage commits on its own</summary>
+        public static string Choice_FinishedStage => ResourceManager.GetString("Choice_FinishedStage", resourceCulture);
+        /// <summary>A pending commit waits for your approval</summary>
+        public static string Choice_PendingCommit => ResourceManager.GetString("Choice_PendingCommit", resourceCulture);
+        /// <summary>Allow</summary>
+        public static string Choice_Allow => ResourceManager.GetString("Choice_Allow", resourceCulture);
+        /// <summary>Ask me</summary>
+        public static string Choice_AskMe => ResourceManager.GetString("Choice_AskMe", resourceCulture);
+        /// <summary>Block the run</summary>
+        public static string Choice_BlockRun => ResourceManager.GetString("Choice_BlockRun", resourceCulture);
+        /// <summary>Both runs proceed; overlapping edits are merged</summary>
+        public static string Choice_BothRunsProceed => ResourceManager.GetString("Choice_BothRunsProceed", resourceCulture);
+        /// <summary>Commit automatically</summary>
+        public static string Choice_CommitAutomatically => ResourceManager.GetString("Choice_CommitAutomatically", resourceCulture);
+        /// <summary>Commit policy (two columns)</summary>
+        public static string Choice_CommitPolicy => ResourceManager.GetString("Choice_CommitPolicy", resourceCulture);
+        /// <summary>Half a day or less</summary>
+        public static string Choice_HalfDay => ResourceManager.GetString("Choice_HalfDay", resourceCulture);
+        /// <summary>Not available yet</summary>
+        public static string Choice_NotAvailableYet => ResourceManager.GetString("Choice_NotAvailableYet", resourceCulture);
+        /// <summary>One file, under an hour</summary>
+        public static string Choice_OneFileHour => ResourceManager.GetString("Choice_OneFileHour", resourceCulture);
+        /// <summary>Scope-overlap policy</summary>
+        public static string Choice_ScopeOverlap => ResourceManager.GetString("Choice_ScopeOverlap", resourceCulture);
+        /// <summary>The overlapping card waits until the conflicting run finishes</summary>
+        public static string Choice_OverlappingWaits => ResourceManager.GetString("Choice_OverlappingWaits", resourceCulture);
+        /// <summary>The run starts only after you approve it</summary>
+        public static string Choice_RunStartsApproval => ResourceManager.GetString("Choice_RunStartsApproval", resourceCulture);
+        /// <summary>Warn and ask</summary>
+        public static string Choice_WarnAndAsk => ResourceManager.GetString("Choice_WarnAndAsk", resourceCulture);
+        /// <summary>With a disabled option</summary>
+        public static string Choice_WithDisabledOption => ResourceManager.GetString("Choice_WithDisabledOption", resourceCulture);
+        /// <summary>Blur</summary>
+        public static string TextField_Blur => ResourceManager.GetString("TextField_Blur", resourceCulture);
+        /// <summary>Bound to switch</summary>
+        public static string TextField_BoundToSwitch => ResourceManager.GetString("TextField_BoundToSwitch", resourceCulture);
+        /// <summary>Default variant</summary>
+        public static string TextField_DefaultVariant => ResourceManager.GetString("TextField_DefaultVariant", resourceCulture);
+        /// <summary>Default: follows the theme.</summary>
+        public static string TextField_DefaultFollowsTheme => ResourceManager.GetString("TextField_DefaultFollowsTheme", resourceCulture);
+        /// <summary>Dense margin</summary>
+        public static string TextField_DenseMargin => ResourceManager.GetString("TextField_DenseMargin", resourceCulture);
+        /// <summary>Email</summary>
+        public static string TextField_Email => ResourceManager.GetString("TextField_Email", resourceCulture);
+        /// <summary>Email (pattern + autocomplete + inputmode)</summary>
+        public static string TextField_EmailPattern => ResourceManager.GetString("TextField_EmailPattern", resourceCulture);
+        /// <summary>Enter name…</summary>
+        public static string TextField_EnterName => ResourceManager.GetString("TextField_EnterName", resourceCulture);
+        /// <summary>Error example</summary>
+        public static string TextField_ErrorExample => ResourceManager.GetString("TextField_ErrorExample", resourceCulture);
+        /// <summary>Filled regardless of theme</summary>
+        public static string TextField_FilledRegardless => ResourceManager.GetString("TextField_FilledRegardless", resourceCulture);
+        /// <summary>Filled variant</summary>
+        public static string TextField_FilledVariant => ResourceManager.GetString("TextField_FilledVariant", resourceCulture);
+        /// <summary>Filled: surface container + bottom indicator.</summary>
+        public static string TextField_FilledHelper => ResourceManager.GetString("TextField_FilledHelper", resourceCulture);
+        /// <summary>Fills the container</summary>
+        public static string TextField_FillsContainer => ResourceManager.GetString("TextField_FillsContainer", resourceCulture);
+        /// <summary>Focus</summary>
+        public static string TextField_Focus => ResourceManager.GetString("TextField_Focus", resourceCulture);
+        /// <summary>Full width (default)</summary>
+        public static string TextField_FullWidthDefault => ResourceManager.GetString("TextField_FullWidthDefault", resourceCulture);
+        /// <summary>Immediate + debounce 300ms</summary>
+        public static string TextField_Debounce300 => ResourceManager.GetString("TextField_Debounce300", resourceCulture);
+        /// <summary>Imperative focus</summary>
+        public static string TextField_ImperativeFocus => ResourceManager.GetString("TextField_ImperativeFocus", resourceCulture);
+        /// <summary>Invalid (state only)</summary>
+        public static string TextField_InvalidStateOnly => ResourceManager.GetString("TextField_InvalidStateOnly", resourceCulture);
+        /// <summary>Keep it brief.</summary>
+        public static string TextField_KeepBrief => ResourceManager.GetString("TextField_KeepBrief", resourceCulture);
+        /// <summary>Name</summary>
+        public static string TextField_Name => ResourceManager.GetString("TextField_Name", resourceCulture);
+        /// <summary>Outlined regardless of theme</summary>
+        public static string TextField_OutlinedRegardless => ResourceManager.GetString("TextField_OutlinedRegardless", resourceCulture);
+        /// <summary>Outlined variant</summary>
+        public static string TextField_OutlinedVariant => ResourceManager.GetString("TextField_OutlinedVariant", resourceCulture);
+        /// <summary>Outlined: full border, brand outline on focus.</summary>
+        public static string TextField_OutlinedHelper => ResourceManager.GetString("TextField_OutlinedHelper", resourceCulture);
+        /// <summary>Read-only</summary>
+        public static string TextField_ReadOnly => ResourceManager.GetString("TextField_ReadOnly", resourceCulture);
+        /// <summary>Select all</summary>
+        public static string TextField_SelectAll => ResourceManager.GetString("TextField_SelectAll", resourceCulture);
+        /// <summary>Short bio…</summary>
+        public static string TextField_ShortBio => ResourceManager.GetString("TextField_ShortBio", resourceCulture);
+        /// <summary>Shown only while focused (HelperTextOnFocus).</summary>
+        public static string TextField_ShownOnFocus => ResourceManager.GetString("TextField_ShownOnFocus", resourceCulture);
+        /// <summary>Sized to content</summary>
+        public static string TextField_SizedToContent => ResourceManager.GetString("TextField_SizedToContent", resourceCulture);
+        /// <summary>This field is required.</summary>
+        public static string TextField_ErrorRequired => ResourceManager.GetString("TextField_ErrorRequired", resourceCulture);
+        /// <summary>Toggle error state</summary>
+        public static string TextField_ToggleError => ResourceManager.GetString("TextField_ToggleError", resourceCulture);
+        /// <summary>Uses the active theme's field style</summary>
+        public static string TextField_UsesActiveTheme => ResourceManager.GetString("TextField_UsesActiveTheme", resourceCulture);
+        /// <summary>Value is not allowed</summary>
+        public static string TextField_ValueNotAllowed => ResourceManager.GetString("TextField_ValueNotAllowed", resourceCulture);
+        /// <summary>Variant (theme-independent)</summary>
+        public static string TextField_VariantIndependent => ResourceManager.GetString("TextField_VariantIndependent", resourceCulture);
+        /// <summary>We won't share your email.</summary>
+        public static string TextField_WontShareEmail => ResourceManager.GetString("TextField_WontShareEmail", resourceCulture);
+        /// <summary>With message</summary>
+        public static string TextField_WithMessage => ResourceManager.GetString("TextField_WithMessage", resourceCulture);
+        /// <summary>Auto-grow, MaxHeight 10rem</summary>
+        public static string TextArea_AutoGrowMaxHeight => ResourceManager.GetString("TextArea_AutoGrowMaxHeight", resourceCulture);
+        /// <summary>Auto-grow, max 6 lines, outlined</summary>
+        public static string TextArea_AutoGrowSixLines => ResourceManager.GetString("TextArea_AutoGrowSixLines", resourceCulture);
+        /// <summary>Grows up to 10rem, then scrolls...</summary>
+        public static string TextArea_GrowsThenScrolls => ResourceManager.GetString("TextArea_GrowsThenScrolls", resourceCulture);
+        /// <summary>Tell us about yourself…</summary>
+        public static string TextArea_TellUs => ResourceManager.GetString("TextArea_TellUs", resourceCulture);
+        /// <summary>Type several lines — grows up to 6, then scrolls…</summary>
+        public static string TextArea_TypeSeveralLines => ResourceManager.GetString("TextArea_TypeSeveralLines", resourceCulture);
+        /// <summary>Clamp 0..10 on blur</summary>
+        public static string Numeric_ClampOnBlur => ResourceManager.GetString("Numeric_ClampOnBlur", resourceCulture);
+        /// <summary>Currency (C2, de-DE)</summary>
+        public static string Numeric_CurrencyDe => ResourceManager.GetString("Numeric_CurrencyDe", resourceCulture);
+        /// <summary>Currency (C2, en-US)</summary>
+        public static string Numeric_CurrencyEn => ResourceManager.GetString("Numeric_CurrencyEn", resourceCulture);
+        /// <summary>Decimal</summary>
+        public static string Numeric_Decimal => ResourceManager.GetString("Numeric_Decimal", resourceCulture);
+        /// <summary>Immediate + debounce 400ms</summary>
+        public static string Numeric_Debounce400 => ResourceManager.GetString("Numeric_Debounce400", resourceCulture);
+        /// <summary>Integer</summary>
+        public static string Numeric_Integer => ResourceManager.GetString("Numeric_Integer", resourceCulture);
+        /// <summary>Outlined + stepper</summary>
+        public static string Numeric_OutlinedStepper => ResourceManager.GetString("Numeric_OutlinedStepper", resourceCulture);
+        /// <summary>Percent (P1)</summary>
+        public static string Numeric_PercentP1 => ResourceManager.GetString("Numeric_PercentP1", resourceCulture);
+        /// <summary>Percentage</summary>
+        public static string Numeric_Percentage => ResourceManager.GetString("Numeric_Percentage", resourceCulture);
+        /// <summary>Price</summary>
+        public static string Numeric_Price => ResourceManager.GetString("Numeric_Price", resourceCulture);
+        /// <summary>Quantity (clearable, select-on-focus)</summary>
+        public static string Numeric_Quantity => ResourceManager.GetString("Numeric_Quantity", resourceCulture);
+        /// <summary>Stored 0..1; shown as %</summary>
+        public static string Numeric_StoredAsPercent => ResourceManager.GetString("Numeric_StoredAsPercent", resourceCulture);
+        /// <summary>Thousands (N0, en-US)</summary>
+        public static string Numeric_ThousandsEn => ResourceManager.GetString("Numeric_ThousandsEn", resourceCulture);
+        /// <summary>Type 999, blur -&gt; 10</summary>
+        public static string Numeric_Type999 => ResourceManager.GetString("Numeric_Type999", resourceCulture);
+        /// <summary>Weight</summary>
+        public static string Numeric_Weight => ResourceManager.GetString("Numeric_Weight", resourceCulture);
+        /// <summary>kg</summary>
+        public static string Numeric_Kilogram => ResourceManager.GetString("Numeric_Kilogram", resourceCulture);
+        /// <summary>Card number</summary>
+        public static string Masked_CardNumber => ResourceManager.GetString("Masked_CardNumber", resourceCulture);
+        /// <summary>Date</summary>
+        public static string Masked_Date => ResourceManager.GetString("Masked_Date", resourceCulture);
+        /// <summary>Date (AutoApply=false)</summary>
+        public static string Masked_DateAutoApply => ResourceManager.GetString("Masked_DateAutoApply", resourceCulture);
+        /// <summary>IP address (preset)</summary>
+        public static string Masked_IpPreset => ResourceManager.GetString("Masked_IpPreset", resourceCulture);
+        /// <summary>Phone</summary>
+        public static string Masked_Phone => ResourceManager.GetString("Masked_Phone", resourceCulture);
+        /// <summary>Phone number</summary>
+        public static string Masked_PhoneNumber => ResourceManager.GetString("Masked_PhoneNumber", resourceCulture);
+        /// <summary>SSN (preset)</summary>
+        public static string Masked_SsnPreset => ResourceManager.GetString("Masked_SsnPreset", resourceCulture);
+        /// <summary>Type slashes yourself</summary>
+        public static string Masked_TypeSlashes => ResourceManager.GetString("Masked_TypeSlashes", resourceCulture);
+        /// <summary>Confirm code (try anything but 123456)</summary>
+        public static string Otp_ConfirmCode => ResourceManager.GetString("Otp_ConfirmCode", resourceCulture);
+        /// <summary>Enter the 6-digit code we sent to your phone.</summary>
+        public static string Otp_EnterCodeHelper => ResourceManager.GetString("Otp_EnterCodeHelper", resourceCulture);
+        /// <summary>Verification code</summary>
+        public static string Otp_VerificationCode => ResourceManager.GetString("Otp_VerificationCode", resourceCulture);
+        /// <summary>Invalid code. Expected 123456.</summary>
+        public static string Otp_InvalidCode => ResourceManager.GetString("Otp_InvalidCode", resourceCulture);
+        /// <summary>Value:</summary>
+        public static string Otp_ValuePrefix => ResourceManager.GetString("Otp_ValuePrefix", resourceCulture);
+        /// <summary>Value: {0}</summary>
+        public static string Otp_ValueFormat => ResourceManager.GetString("Otp_ValueFormat", resourceCulture);
+        /// <summary>Complete: {0}</summary>
+        public static string Otp_CompleteFormat => ResourceManager.GetString("Otp_CompleteFormat", resourceCulture);
+        /// <summary>PIN: {0}</summary>
+        public static string Otp_PinFormat => ResourceManager.GetString("Otp_PinFormat", resourceCulture);
+        /// <summary>(empty)</summary>
+        public static string Otp_Empty => ResourceManager.GetString("Otp_Empty", resourceCulture);
+        /// <summary>Add tags…</summary>
+        public static string TagField_AddTags => ResourceManager.GetString("TagField_AddTags", resourceCulture);
+        /// <summary>Add up to 4 skills…</summary>
+        public static string TagField_AddUpTo4 => ResourceManager.GetString("TagField_AddUpTo4", resourceCulture);
+        /// <summary>Assignees (async suggestions)</summary>
+        public static string TagField_AssigneesAsync => ResourceManager.GetString("TagField_AssigneesAsync", resourceCulture);
+        /// <summary>At least one tag is required</summary>
+        public static string TagField_ErrorAtLeastOne => ResourceManager.GetString("TagField_ErrorAtLeastOne", resourceCulture);
+        /// <summary>Colored chips, duplicates allowed</summary>
+        public static string TagField_ColoredChips => ResourceManager.GetString("TagField_ColoredChips", resourceCulture);
+        /// <summary>Compact tags…</summary>
+        public static string TagField_CompactTags => ResourceManager.GetString("TagField_CompactTags", resourceCulture);
+        /// <summary>Press Enter or comma to add a tag</summary>
+        public static string TagField_PressEnter => ResourceManager.GetString("TagField_PressEnter", resourceCulture);
+        /// <summary>Readonly</summary>
+        public static string TagField_Readonly => ResourceManager.GetString("TagField_Readonly", resourceCulture);
+        /// <summary>Skills (max 4)</summary>
+        public static string TagField_SkillsMax4 => ResourceManager.GetString("TagField_SkillsMax4", resourceCulture);
+        /// <summary>Skills (static suggestions)</summary>
+        public static string TagField_SkillsStatic => ResourceManager.GetString("TagField_SkillsStatic", resourceCulture);
+        /// <summary>Technologies</summary>
+        public static string TagField_Technologies => ResourceManager.GetString("TagField_Technologies", resourceCulture);
+        /// <summary>Type and press Enter…</summary>
+        public static string TagField_TypeAndEnter => ResourceManager.GetString("TagField_TypeAndEnter", resourceCulture);
+        /// <summary>With error</summary>
+        public static string TagField_WithError => ResourceManager.GetString("TagField_WithError", resourceCulture);
+        /// <summary>Technologies: {0} | Skills: {1}</summary>
+        public static string TagField_SummaryFormat => ResourceManager.GetString("TagField_SummaryFormat", resourceCulture);
+        /// <summary>Assignee</summary>
+        public static string Autocomplete_Assignee => ResourceManager.GetString("Autocomplete_Assignee", resourceCulture);
+        /// <summary>Async SearchFunc: results load as you type (the remote-source pattern).</summary>
+        public static string Autocomplete_AsyncHelper => ResourceManager.GetString("Autocomplete_AsyncHelper", resourceCulture);
+        /// <summary>City</summary>
+        public static string Autocomplete_City => ResourceManager.GetString("Autocomplete_City", resourceCulture);
+        /// <summary>City (async search)</summary>
+        public static string Autocomplete_CityAsync => ResourceManager.GetString("Autocomplete_CityAsync", resourceCulture);
+        /// <summary>Custom item template with avatar + email</summary>
+        public static string Autocomplete_CustomItemTemplate => ResourceManager.GetString("Autocomplete_CustomItemTemplate", resourceCulture);
+        /// <summary>Fuzzy ranking: 'lo' puts London above Los Angeles; 'snfr' still finds San Francisco.</summary>
+        public static string Autocomplete_FuzzyHelper => ResourceManager.GetString("Autocomplete_FuzzyHelper", resourceCulture);
+        /// <summary>Select or type to filter</summary>
+        public static string Autocomplete_SelectOrType => ResourceManager.GetString("Autocomplete_SelectOrType", resourceCulture);
+        /// <summary>Type a few letters...</summary>
+        public static string Autocomplete_TypeLetters => ResourceManager.GetString("Autocomplete_TypeLetters", resourceCulture);
+        /// <summary>Selected:</summary>
+        public static string Autocomplete_SelectedPrefix => ResourceManager.GetString("Autocomplete_SelectedPrefix", resourceCulture);
+        /// <summary>Selected: {0}</summary>
+        public static string Autocomplete_SelectedFormat => ResourceManager.GetString("Autocomplete_SelectedFormat", resourceCulture);
+        /// <summary>Console</summary>
+        public static string Splitter_Console => ResourceManager.GetString("Splitter_Console", resourceCulture);
+        /// <summary>Customized</summary>
+        public static string Splitter_Customized => ResourceManager.GetString("Splitter_Customized", resourceCulture);
+        /// <summary>Editor</summary>
+        public static string Splitter_Editor => ResourceManager.GetString("Splitter_Editor", resourceCulture);
+        /// <summary>Horizontal</summary>
+        public static string Splitter_Horizontal => ResourceManager.GetString("Splitter_Horizontal", resourceCulture);
+        /// <summary>Left</summary>
+        public static string Splitter_Left => ResourceManager.GetString("Splitter_Left", resourceCulture);
+        /// <summary>Navigator</summary>
+        public static string Splitter_Navigator => ResourceManager.GetString("Splitter_Navigator", resourceCulture);
+        /// <summary>Preview</summary>
+        public static string Splitter_Preview => ResourceManager.GetString("Splitter_Preview", resourceCulture);
+        /// <summary>Right</summary>
+        public static string Splitter_Right => ResourceManager.GetString("Splitter_Right", resourceCulture);
+        /// <summary>Vertical</summary>
+        public static string Splitter_Vertical => ResourceManager.GetString("Splitter_Vertical", resourceCulture);
+        /// <summary>First pane. Drag the divider to the right or left.</summary>
+        public static string Splitter_FirstPaneText => ResourceManager.GetString("Splitter_FirstPaneText", resourceCulture);
+        /// <summary>Second pane fills the remaining space.</summary>
+        public static string Splitter_SecondPaneText => ResourceManager.GetString("Splitter_SecondPaneText", resourceCulture);
+        /// <summary>The first pane keeps the bound fraction when the container changes size.</summary>
+        public static string Splitter_FirstPaneBound => ResourceManager.GetString("Splitter_FirstPaneBound", resourceCulture);
+        /// <summary>The second pane fills the rest.</summary>
+        public static string Splitter_SecondPaneRest => ResourceManager.GetString("Splitter_SecondPaneRest", resourceCulture);
+        /// <summary>First pane: {0}</summary>
+        public static string Splitter_FirstPaneFormat => ResourceManager.GetString("Splitter_FirstPaneFormat", resourceCulture);
+        /// <summary>Fraction: {0}</summary>
+        public static string Splitter_FractionFormat => ResourceManager.GetString("Splitter_FractionFormat", resourceCulture);
+        /// <summary>Dashboard</summary>
+        public static string LayoutShell_Dashboard => ResourceManager.GetString("LayoutShell_Dashboard", resourceCulture);
+        /// <summary>Users</summary>
+        public static string LayoutShell_Users => ResourceManager.GetString("LayoutShell_Users", resourceCulture);
+        /// <summary>Settings</summary>
+        public static string LayoutShell_Settings => ResourceManager.GetString("LayoutShell_Settings", resourceCulture);
+        /// <summary>Revenue</summary>
+        public static string LayoutShell_Revenue => ResourceManager.GetString("LayoutShell_Revenue", resourceCulture);
+        /// <summary>Orders</summary>
+        public static string LayoutShell_Orders => ResourceManager.GetString("LayoutShell_Orders", resourceCulture);
+        /// <summary>My App</summary>
+        public static string LayoutShell_MyApp => ResourceManager.GetString("LayoutShell_MyApp", resourceCulture);
+        /// <summary>Menu</summary>
+        public static string LayoutShell_Menu => ResourceManager.GetString("LayoutShell_Menu", resourceCulture);
+        /// <summary>Manual bind</summary>
+        public static string LayoutShell_ManualBindText => ResourceManager.GetString("LayoutShell_ManualBindText", resourceCulture);
+        /// <summary>Drawer state is driven by the parent.</summary>
+        public static string LayoutShell_DrawerState => ResourceManager.GetString("LayoutShell_DrawerState", resourceCulture);
+        /// <summary>Drawer open: {0}</summary>
+        public static string LayoutShell_DrawerOpenFormat => ResourceManager.GetString("LayoutShell_DrawerOpenFormat", resourceCulture);
+        /// <summary>Large (Xs..Xl grid)</summary>
+        public static string Demo_SizeLargeGrid => ResourceManager.GetString("Demo_SizeLargeGrid", resourceCulture);
+        /// <summary>Small (Xs..Xl grid)</summary>
+        public static string Demo_SizeSmallGrid => ResourceManager.GetString("Demo_SizeSmallGrid", resourceCulture);
+        /// <summary>Indeterminate (bool? = {0})</summary>
+        public static string Checkbox_IndeterminateFormat => ResourceManager.GetString("Checkbox_IndeterminateFormat", resourceCulture);
+        /// <summary>Notifications: {0} | Dark mode: {1}</summary>
+        public static string Switch_StatusFormat => ResourceManager.GetString("Switch_StatusFormat", resourceCulture);
+        /// <summary>Wi-Fi: {0} | Sync: {1} | Theme: {2}</summary>
+        public static string SwitchIcons_StatusFormat => ResourceManager.GetString("SwitchIcons_StatusFormat", resourceCulture);
+        /// <summary>dark</summary>
+        public static string Demo_Dark => ResourceManager.GetString("Demo_Dark", resourceCulture);
+        /// <summary>light</summary>
+        public static string Demo_Light => ResourceManager.GetString("Demo_Light", resourceCulture);
+        /// <summary>Volume: {0} | Opacity: {1} | Zoom: {2}%</summary>
+        public static string Slider_BasicStatusFormat => ResourceManager.GetString("Slider_BasicStatusFormat", resourceCulture);
+        /// <summary>Balance: {0} | Trim: {1}</summary>
+        public static string Slider_InitStatusFormat => ResourceManager.GetString("Slider_InitStatusFormat", resourceCulture);
+        /// <summary>Hover and turn the wheel; hold Ctrl to move the high handle. Volume: {0} | Range: {1} - {2}</summary>
+        public static string Slider_WheelStatusFormat => ResourceManager.GetString("Slider_WheelStatusFormat", resourceCulture);
+        /// <summary>Selected: {0} / {1}</summary>
+        public static string Select_ClearableStatusFormat => ResourceManager.GetString("Select_ClearableStatusFormat", resourceCulture);
+        /// <summary>Selected: {0}</summary>
+        public static string Select_SelectedFormat => ResourceManager.GetString("Select_SelectedFormat", resourceCulture);
+        /// <summary>Filter: {0} / {1} / {2}</summary>
+        public static string Select_FilterFormat => ResourceManager.GetString("Select_FilterFormat", resourceCulture);
+        /// <summary>Selected: {0}</summary>
+        public static string MultiSelect_SelectedFormat => ResourceManager.GetString("MultiSelect_SelectedFormat", resourceCulture);
+        /// <summary>Codes: {0}</summary>
+        public static string MultiSelect_CodesFormat => ResourceManager.GetString("MultiSelect_CodesFormat", resourceCulture);
+        /// <summary>Scope: {0} · Commit: {1} · Size: {2}</summary>
+        public static string Choice_StatusFormat => ResourceManager.GetString("Choice_StatusFormat", resourceCulture);
+        /// <summary>Live: {0}</summary>
+        public static string Numeric_LiveFormat => ResourceManager.GetString("Numeric_LiveFormat", resourceCulture);
+        /// <summary>Value: {0}</summary>
+        public static string Numeric_ValueFormat => ResourceManager.GetString("Numeric_ValueFormat", resourceCulture);
+        /// <summary>Phone: {0} · Card: {1} · Date: {2} · Manual: {3} · IP: {4} · SSN: {5} · Controlled: {6}</summary>
+        public static string Masked_StatusFormat => ResourceManager.GetString("Masked_StatusFormat", resourceCulture);
+        /// <summary>True</summary>
+        public static string Demo_True => ResourceManager.GetString("Demo_True", resourceCulture);
+        /// <summary>False</summary>
+        public static string Demo_False => ResourceManager.GetString("Demo_False", resourceCulture);
+        /// <summary>Live value: {0}</summary>
+        public static string TextField_LiveValueFormat => ResourceManager.GetString("TextField_LiveValueFormat", resourceCulture);
+        /// <summary>Editing…</summary>
+        public static string TextField_Editing => ResourceManager.GetString("TextField_Editing", resourceCulture);
+        /// <summary>Native pattern validation; email keyboard on mobile.</summary>
+        public static string TextField_NativePatternHelp => ResourceManager.GetString("TextField_NativePatternHelp", resourceCulture);
+        /// <summary>That code is incorrect.</summary>
+        public static string Otp_ErrorIncorrectCode => ResourceManager.GetString("Otp_ErrorIncorrectCode", resourceCulture);
     }
 }

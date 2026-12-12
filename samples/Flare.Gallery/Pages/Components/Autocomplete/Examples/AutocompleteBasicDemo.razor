@@ -3,8 +3,8 @@
     <FlareStack MaxWidth="24rem">
         <FlareCombobox TValue="string"
                        @bind-Value="_selectedCity"
-                       Label="City"
-                       Placeholder="Select or type to filter"
+                       Label="@GalleryStrings.Autocomplete_City"
+                       Placeholder="@GalleryStrings.Autocomplete_SelectOrType"
                        Items="_cities"
                        Clearable="true" />
     </FlareStack>
@@ -12,14 +12,14 @@
     <FlareStack MaxWidth="24rem">
         <FlareCombobox TValue="string"
                        @bind-Value="_selectedCity"
-                       Label="City (async search)"
-                       Placeholder="Type to search..."
+                       Label="@GalleryStrings.Autocomplete_CityAsync"
+                       Placeholder="@GalleryStrings.Demo_TypeToSearch"
                        SearchFunc="SearchCities"
                        MinChars="1"
-                       HelperText="Async SearchFunc: results load as you type (the remote-source pattern)."
+                       HelperText="@GalleryStrings.Autocomplete_AsyncHelper"
                        Clearable="true" />
     </FlareStack>
-    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">Selected: @_selectedCity</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@string.Format(GalleryStrings.Autocomplete_SelectedFormat, _selectedCity)</FlareText>
 </FlareStack>
 
 @code {

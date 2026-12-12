@@ -3,11 +3,11 @@
    see it - MD3 Expressive ramps the track right up, while FluentUI2 deliberately draws one geometry at every
    step, so these five sliders are identical there. That is the theme's call to make, not the scale's. *@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="30rem">
-    <FlareSlider @bind-Value="_v" Size="FlareSize.Xs" Label="XSmall (default)" />
-    <FlareSlider @bind-Value="_v" Size="FlareSize.Sm" Label="Small" />
-    <FlareSlider @bind-Value="_v" Size="FlareSize.Md" Label="Medium" />
-    <FlareSlider @bind-Value="_v" Size="FlareSize.Lg" Label="Large" />
-    <FlareSlider @bind-Value="_v" Size="FlareSize.Xl" Label="XLarge" />
+    <FlareSlider @bind-Value="_v" Size="FlareSize.Xs" Label="@GalleryStrings.Slider_XSmallDefault" />
+    <FlareSlider @bind-Value="_v" Size="FlareSize.Sm" Label="@GalleryStrings.Demo_Small" />
+    <FlareSlider @bind-Value="_v" Size="FlareSize.Md" Label="@GalleryStrings.Demo_Medium" />
+    <FlareSlider @bind-Value="_v" Size="FlareSize.Lg" Label="@GalleryStrings.Demo_Large" />
+    <FlareSlider @bind-Value="_v" Size="FlareSize.Xl" Label="@GalleryStrings.Slider_XLargeLabel" />
 </FlareStack>
 
 @code {

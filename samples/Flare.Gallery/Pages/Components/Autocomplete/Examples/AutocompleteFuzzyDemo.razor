@@ -2,18 +2,18 @@
     <FlareStack MaxWidth="26rem">
         <FlareCombobox TValue="string"
                        @bind-Value="_city"
-                       Label="City"
-                       Placeholder="Type a few letters..."
+                       Label="@GalleryStrings.Autocomplete_City"
+                       Placeholder="@GalleryStrings.Autocomplete_TypeLetters"
                        Items="_cities"
                        Fuzzy="true"
                        MinChars="1"
                        MaxItems="6"
-                       HelperText="Fuzzy ranking: 'lo' puts London above Los Angeles; 'snfr' still finds San Francisco." />
+                       HelperText="@GalleryStrings.Autocomplete_FuzzyHelper" />
     </FlareStack>
 
     @if (_city is not null)
     {
-        <FlareText Typo="TypographyScale.BodyMedium">Selected: <FlareText Element="strong" Inherit>@_city</FlareText></FlareText>
+        <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Autocomplete_SelectedPrefix <FlareText Element="strong" Inherit>@_city</FlareText></FlareText>
     }
 </FlareStack>
 

@@ -2,14 +2,14 @@
     <FlareStack MaxWidth="24rem">
         <FlareSelect TValue="string"
                      @bind-Value="_selected"
-                     Label="Country"
-                     Placeholder="Search a country..."
+                     Label="@GalleryStrings.Demo_Country"
+                     Placeholder="@GalleryStrings.Select_SearchCountry"
                      Items="_countries"
                      Searchable="true"
                      Fuzzy="true" />
     </FlareStack>
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
-        Selected: @(_selected ?? "-")
+        @string.Format(GalleryStrings.Select_SelectedFormat, _selected ?? "-")
     </FlareText>
 </FlareStack>
 

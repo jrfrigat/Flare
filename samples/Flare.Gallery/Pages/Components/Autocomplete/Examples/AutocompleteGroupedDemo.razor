@@ -2,15 +2,15 @@
     <FlareStack MaxWidth="24rem">
         <FlareCombobox TValue="CountryItem"
                        @bind-Value="_selectedCountry"
-                       Label="Country"
-                       Placeholder="Type to search…"
+                       Label="@GalleryStrings.Demo_Country"
+                       Placeholder="@GalleryStrings.Demo_TypeToSearch"
                        Items="_countries"
                        ItemText="@(c => c.Name)"
                        GroupBy="@(c => c.Continent)"
                        MinChars="1" />
     </FlareStack>
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
-        Selected: @_selectedCountry?.Name
+        @string.Format(GalleryStrings.Autocomplete_SelectedFormat, _selectedCountry?.Name)
     </FlareText>
 </FlareStack>
 

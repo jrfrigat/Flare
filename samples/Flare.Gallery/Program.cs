@@ -67,6 +67,7 @@ builder.Services.AddSingleton<IStringLocalizer<SchedulerStrings>>(sp => new Gall
 builder.Services.AddScoped<LanguageService>();
 builder.Services.AddScoped<RailLabelService>();
 builder.Services.AddScoped<NavigationMotionService>();
+builder.Services.AddScoped<SnackbarDemoSettings>();
 builder.Services.AddSingleton<GallerySearchService>();
 builder.Services.AddSingleton<ChangelogService>();
 builder.Services.AddSingleton<ThemeDocService>();

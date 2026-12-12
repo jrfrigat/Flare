@@ -1,7 +1,7 @@
 <FlareCard Variant="CardVariant.Outlined" Height="420px" Padding="FlareSpacing.None">
     <FlareLayout>
         <FlareLayoutAppBar DrawerToggle="true">
-            <FlareText Typo="TypographyScale.TitleLarge">My App</FlareText>
+            <FlareText Typo="TypographyScale.TitleLarge">@GalleryStrings.LayoutShell_MyApp</FlareText>
             <FlareStack Row Wrap FlexGrow="1" FlexBasis="0" />
             <FlareAvatar FallbackIcon="@MaterialDesign3Icons.Regular.AccountCircle" Size="FlareSize.Sm" />
         </FlareLayoutAppBar>
@@ -12,38 +12,38 @@
                 <FlareNavMenu>
                     <FlareNavLink Href="#" Match="NavMatchMode.Exact">
                         <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Dashboard" /></IconContent>
-                        <ChildContent>Dashboard</ChildContent>
+                        <ChildContent>@GalleryStrings.LayoutShell_Dashboard</ChildContent>
                     </FlareNavLink>
                     <FlareNavLink Href="#">
                         <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Group" /></IconContent>
-                        <ChildContent>Users</ChildContent>
+                        <ChildContent>@GalleryStrings.LayoutShell_Users</ChildContent>
                     </FlareNavLink>
                     <FlareNavLink Href="#">
                         <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Settings" /></IconContent>
-                        <ChildContent>Settings</ChildContent>
+                        <ChildContent>@GalleryStrings.LayoutShell_Settings</ChildContent>
                     </FlareNavLink>
                 </FlareNavMenu>
             </FlareStack>
         </FlareLayoutDrawer>
 
         <FlareLayoutContent>
-            <FlareText Typo="TypographyScale.HeadlineSmall" MarginBlockEnd="FlareSpacing.Custom" MarginBlockEndValue="1rem">Dashboard</FlareText>
+            <FlareText Typo="TypographyScale.HeadlineSmall" MarginBlockEnd="FlareSpacing.Custom" MarginBlockEndValue="1rem">@GalleryStrings.LayoutShell_Dashboard</FlareText>
             <FlareGrid Columns="3" Gap="FlareSpacing.Small">
                 <FlareCol Span="1">
                     <FlareCard>
-                        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium">Users</FlareText>
+                        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium">@GalleryStrings.LayoutShell_Users</FlareText>
                         <FlareText Typo="TypographyScale.DisplaySmall">1,234</FlareText>
                     </FlareCard>
                 </FlareCol>
                 <FlareCol Span="1">
                     <FlareCard>
-                        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium">Revenue</FlareText>
+                        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium">@GalleryStrings.LayoutShell_Revenue</FlareText>
                         <FlareText Typo="TypographyScale.DisplaySmall">$56k</FlareText>
                     </FlareCard>
                 </FlareCol>
                 <FlareCol Span="1">
                     <FlareCard>
-                        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium">Orders</FlareText>
+                        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium">@GalleryStrings.LayoutShell_Orders</FlareText>
                         <FlareText Typo="TypographyScale.DisplaySmall">891</FlareText>
                     </FlareCard>
                 </FlareCol>

@@ -1,11 +1,11 @@
 @* Color accepts a semantic role (FlareColor.Primary…) or a custom value (FlareColor.Custom("#…")). *@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="30rem">
-    <FlareSlider @bind-Value="_v" Label="Primary (default)" Color="FlareColor.Primary" />
-    <FlareSlider @bind-Value="_v" Label="Secondary" Color="FlareColor.Secondary" />
-    <FlareSlider @bind-Value="_v" Label="Tertiary" Color="FlareColor.Tertiary" />
-    <FlareSlider @bind-Value="_v" Label="Success" Color="FlareColor.Success" Stepper="true" Min="0" Max="100" Step="20" />
-    <FlareSlider @bind-Value="_v" Label="Error" Color="FlareColor.Error" />
-    <FlareSlider @bind-Value="_v" Label="Custom #E91E63" Color="_pink" Size="FlareSize.Md" Indicator="true" />
+    <FlareSlider @bind-Value="_v" Label="@GalleryStrings.Slider_PrimaryLabel" Color="FlareColor.Primary" />
+    <FlareSlider @bind-Value="_v" Label="@GalleryStrings.Slider_SecondaryLabel" Color="FlareColor.Secondary" />
+    <FlareSlider @bind-Value="_v" Label="@GalleryStrings.Slider_TertiaryLabel" Color="FlareColor.Tertiary" />
+    <FlareSlider @bind-Value="_v" Label="@GalleryStrings.Slider_SuccessLabel" Color="FlareColor.Success" Stepper="true" Min="0" Max="100" Step="20" />
+    <FlareSlider @bind-Value="_v" Label="@GalleryStrings.Slider_ErrorLabel" Color="FlareColor.Error" />
+    <FlareSlider @bind-Value="_v" Label="@GalleryStrings.Slider_CustomColor" Color="_pink" Size="FlareSize.Md" Indicator="true" />
 </FlareStack>
 
 @code {

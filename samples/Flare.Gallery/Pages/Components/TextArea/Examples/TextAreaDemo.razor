@@ -1,12 +1,12 @@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="28rem">
-    <FlareTextArea @bind-Value="_bio" Label="Bio" Placeholder="Tell us about yourself…" Rows="3" MaxLength="200" />
-    <FlareTextArea @bind-Value="_notes" Label="Auto-grow, max 6 lines, outlined"
+    <FlareTextArea @bind-Value="_bio" Label="@GalleryStrings.Demo_Bio" Placeholder="@GalleryStrings.TextArea_TellUs" Rows="3" MaxLength="200" />
+    <FlareTextArea @bind-Value="_notes" Label="@GalleryStrings.TextArea_AutoGrowSixLines"
                    AutoGrow="true" MaxLines="6" Variant="InputVariant.Outlined"
-                   Placeholder="Type several lines — grows up to 6, then scrolls…" />
-    <FlareTextArea @bind-Value="_capped" Label="Auto-grow, MaxHeight 10rem"
+                   Placeholder="@GalleryStrings.TextArea_TypeSeveralLines" />
+    <FlareTextArea @bind-Value="_capped" Label="@GalleryStrings.TextArea_AutoGrowMaxHeight"
                    AutoGrow="true" MaxHeight="10rem"
-                   Placeholder="Grows up to 10rem, then scrolls..." />
-    <FlareTextArea Label="Disabled" Disabled Rows="2" Value="Read-only multiline content" />
+                   Placeholder="@GalleryStrings.TextArea_GrowsThenScrolls" />
+    <FlareTextArea Label="@GalleryStrings.Demo_Disabled" Disabled Rows="2" Value="Read-only multiline content" />
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">
     @((_bio ?? "").Length)/200

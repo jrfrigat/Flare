@@ -1,20 +1,20 @@
 @using Microsoft.AspNetCore.Components.Web
 
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="28rem">
-    <FlareTextField @ref="_field" @bind-Value="_value" Label="Imperative focus"
-                    HelperText="Shown only while focused (HelperTextOnFocus)."
+    <FlareTextField @ref="_field" @bind-Value="_value" Label="@GalleryStrings.TextField_ImperativeFocus"
+                    HelperText="@GalleryStrings.TextField_ShownOnFocus"
                     HelperTextOnFocus="true" Clearable="true" />
     <FlareStack Row Gap="FlareSpacing.Small" Wrap>
-        <FlareButton Variant="ButtonVariant.Filled" OnClick="Focus">Focus</FlareButton>
-        <FlareButton Variant="ButtonVariant.Outlined" OnClick="SelectAll">Select all</FlareButton>
-        <FlareButton Variant="ButtonVariant.Text" OnClick="Blur">Blur</FlareButton>
+        <FlareButton Variant="ButtonVariant.Filled" OnClick="Focus">@GalleryStrings.TextField_Focus</FlareButton>
+        <FlareButton Variant="ButtonVariant.Outlined" OnClick="SelectAll">@GalleryStrings.TextField_SelectAll</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" OnClick="Blur">@GalleryStrings.TextField_Blur</FlareButton>
     </FlareStack>
 
-    <FlareTextField @bind-Value="_email" Label="Email (pattern + autocomplete + inputmode)"
+    <FlareTextField @bind-Value="_email" Label="@GalleryStrings.TextField_EmailPattern"
                     Type="email" InputMode="email" Autocomplete="email"
                     Pattern="@EmailPattern"
                     OnFocus="HandleFocus" OnBlur="HandleBlur"
-                    HelperText="@(_editing ? "Editing…" : "Native pattern validation; email keyboard on mobile.")" />
+                    HelperText="@(_editing ? GalleryStrings.TextField_Editing : GalleryStrings.TextField_NativePatternHelp)" />
 </FlareStack>
 
 @code {

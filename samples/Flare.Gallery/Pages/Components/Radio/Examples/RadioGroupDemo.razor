@@ -1,26 +1,26 @@
 <FlareStack Gap="FlareSpacing.Large">
-    <FlareRadioGroup TValue="string" @bind-Value="_role" Label="Role" Inline="true">
-        <FlareRadio TValue="string" Value="@("dev")" Label="Developer" />
-        <FlareRadio TValue="string" Value="@("design")" Label="Designer" />
-        <FlareRadio TValue="string" Value="@("qa")" Label="QA" />
+    <FlareRadioGroup TValue="string" @bind-Value="_role" Label="@GalleryStrings.Demo_Role" Inline="true">
+        <FlareRadio TValue="string" Value="@("dev")" Label="@GalleryStrings.Radio_Developer" />
+        <FlareRadio TValue="string" Value="@("design")" Label="@GalleryStrings.Radio_Designer" />
+        <FlareRadio TValue="string" Value="@("qa")" Label="@GalleryStrings.Radio_QA" />
     </FlareRadioGroup>
 
-    <FlareRadioGroup TValue="string" @bind-Value="_plan" Label="Plan (stacked)">
-        <FlareRadio TValue="string" Value="@("free")" Label="Free" />
-        <FlareRadio TValue="string" Value="@("pro")" Label="Pro" />
-        <FlareRadio TValue="string" Value="@("ent")" Label="Enterprise" Disabled="true" />
+    <FlareRadioGroup TValue="string" @bind-Value="_plan" Label="@GalleryStrings.Radio_PlanStacked">
+        <FlareRadio TValue="string" Value="@("free")" Label="@GalleryStrings.Radio_Free" />
+        <FlareRadio TValue="string" Value="@("pro")" Label="@GalleryStrings.Radio_Pro" />
+        <FlareRadio TValue="string" Value="@("ent")" Label="@GalleryStrings.Radio_Enterprise" Disabled="true" />
     </FlareRadioGroup>
 
-    <FlareRadioGroup TValue="string" @bind-Value="_size" Label="Tertiary color + label before"
+    <FlareRadioGroup TValue="string" @bind-Value="_size" Label="@GalleryStrings.Radio_TertiaryColorLabelBefore"
                      Color="FlareColor.Tertiary" LabelPlacement="LabelPlacement.Start">
-        <FlareRadio TValue="string" Value="@("s")" Label="Small" />
-        <FlareRadio TValue="string" Value="@("m")" Label="Medium" />
-        <FlareRadio TValue="string" Value="@("l")" Label="Large" />
+        <FlareRadio TValue="string" Value="@("s")" Label="@GalleryStrings.Demo_Small" />
+        <FlareRadio TValue="string" Value="@("m")" Label="@GalleryStrings.Demo_Medium" />
+        <FlareRadio TValue="string" Value="@("l")" Label="@GalleryStrings.Demo_Large" />
     </FlareRadioGroup>
 
-    <FlareRadioGroup TValue="string" @bind-Value="_density" Label="Large size (Xs..Xl grid)" Inline="true" Size="FlareSize.Lg">
-        <FlareRadio TValue="string" Value="@("a")" Label="Alpha" />
-        <FlareRadio TValue="string" Value="@("b")" Label="Beta" />
+    <FlareRadioGroup TValue="string" @bind-Value="_density" Label="@GalleryStrings.Radio_LargeGrid" Inline="true" Size="FlareSize.Lg">
+        <FlareRadio TValue="string" Value="@("a")" Label="@GalleryStrings.Radio_Alpha" />
+        <FlareRadio TValue="string" Value="@("b")" Label="@GalleryStrings.Radio_Beta" />
     </FlareRadioGroup>
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">Role: @_role · Plan: @_plan</FlareText>

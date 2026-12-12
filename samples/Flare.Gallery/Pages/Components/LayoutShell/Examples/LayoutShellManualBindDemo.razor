@@ -3,20 +3,20 @@
         <FlareLayoutAppBar>
             <FlareButton Variant="ButtonVariant.Text" OnClick="@(() => _open = !_open)">
                 <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Menu" /></LeadingIcon>
-                <ChildContent>Menu</ChildContent>
+                <ChildContent>@GalleryStrings.LayoutShell_Menu</ChildContent>
             </FlareButton>
-            <FlareText Typo="TypographyScale.TitleLarge" MarginInlineStart="FlareSpacing.Custom" MarginInlineStartValue="0.5rem">Manual bind</FlareText>
+            <FlareText Typo="TypographyScale.TitleLarge" MarginInlineStart="FlareSpacing.Custom" MarginInlineStartValue="0.5rem">@GalleryStrings.LayoutShell_ManualBindText</FlareText>
         </FlareLayoutAppBar>
 
         @* @bind-Open keeps the drawer in sync with the parent field the button toggles. *@
         <FlareLayoutDrawer @bind-Open="_open" Variant="DrawerVariant.Persistent" Width="14rem">
             <FlareStack Padding="FlareSpacing.Custom" PaddingValue="1rem 0.5rem">
-                <FlareText Typo="TypographyScale.BodyMedium">Drawer state is driven by the parent.</FlareText>
+                <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.LayoutShell_DrawerState</FlareText>
             </FlareStack>
         </FlareLayoutDrawer>
 
         <FlareLayoutContent>
-            <FlareText Typo="TypographyScale.BodyMedium">Drawer open: @_open</FlareText>
+            <FlareText Typo="TypographyScale.BodyMedium">@string.Format(GalleryStrings.LayoutShell_DrawerOpenFormat, _open ? GalleryStrings.Demo_True : GalleryStrings.Demo_False)</FlareText>
         </FlareLayoutContent>
     </FlareLayout>
 </FlareCard>

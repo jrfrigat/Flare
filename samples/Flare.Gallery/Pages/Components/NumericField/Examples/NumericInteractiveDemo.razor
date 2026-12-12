@@ -1,6 +1,6 @@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="28rem">
     <FlareNumericField TValue="int" @ref="_num" @bind-Value="_qty"
-                       Label="Quantity (clearable, select-on-focus)"
+                       Label="@GalleryStrings.Numeric_Quantity"
                        Min="0" Max="99" ShowStepper="true"
                        Clearable="true" SelectAllOnFocus="true" />
     <FlareStack Row Gap="FlareSpacing.Small" Wrap>
@@ -8,7 +8,7 @@
         <FlareButton Variant="ButtonVariant.Outlined" OnClick="Dec">Decrement()</FlareButton>
         <FlareButton Variant="ButtonVariant.Text" OnClick="FocusNum">FocusAsync()</FlareButton>
     </FlareStack>
-    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">Value: @_qty</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@string.Format(GalleryStrings.Numeric_ValueFormat, _qty)</FlareText>
 </FlareStack>
 
 @code {

@@ -1,11 +1,11 @@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="32rem">
-    <FlareTagField @bind-Values="_tags" Label="Technologies" Placeholder="Type and press Enter…" HelperText="Press Enter or comma to add a tag" />
-    <FlareTagField @bind-Values="_limited" Label="Skills (max 4)" Placeholder="Add up to 4 skills…" MaxTags="4" />
-    <FlareTagField Values="@_readonly" Label="Readonly" ReadOnly="true" />
-    <FlareTagField @bind-Values="_sized" Label="Small (Xs..Xl grid)" Size="FlareSize.Sm" Placeholder="Compact tags…" />
+    <FlareTagField @bind-Values="_tags" Label="@GalleryStrings.TagField_Technologies" Placeholder="@GalleryStrings.TagField_TypeAndEnter" HelperText="@GalleryStrings.TagField_PressEnter" />
+    <FlareTagField @bind-Values="_limited" Label="@GalleryStrings.TagField_SkillsMax4" Placeholder="@GalleryStrings.TagField_AddUpTo4" MaxTags="4" />
+    <FlareTagField Values="@_readonly" Label="@GalleryStrings.TagField_Readonly" ReadOnly="true" />
+    <FlareTagField @bind-Values="_sized" Label="@GalleryStrings.Demo_SizeSmallGrid" Size="FlareSize.Sm" Placeholder="@GalleryStrings.TagField_CompactTags" />
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.75rem">
-    Technologies: @string.Join(", ", _tags) | Skills: @string.Join(", ", _limited)
+    @string.Format(GalleryStrings.TagField_SummaryFormat, string.Join(", ", _tags), string.Join(", ", _limited))
 </FlareText>
 
 @code {

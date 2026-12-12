@@ -1,10 +1,10 @@
 <FlareStack Align="FlareAlignItems.Start" Gap="FlareSpacing.Small">
     <FlareOtpField @bind-Value="_basic" OnComplete="OnBasicComplete" />
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
-        Value: <FlareText Element="strong" Inherit>@(string.IsNullOrEmpty(_basic) ? "(empty)" : _basic)</FlareText>
+        @GalleryStrings.Otp_ValuePrefix <FlareText Element="strong" Inherit>@(string.IsNullOrEmpty(_basic) ? GalleryStrings.Otp_Empty : _basic)</FlareText>
         @if (_basicResult is not null)
         {
-            <FlareText Element="span" Color="FlareColor.Primary" MarginInlineStart="FlareSpacing.Custom" MarginInlineStartValue="0.5rem">Complete: @_basicResult</FlareText>
+            <FlareText Element="span" Color="FlareColor.Primary" MarginInlineStart="FlareSpacing.Custom" MarginInlineStartValue="0.5rem">@string.Format(GalleryStrings.Otp_CompleteFormat, _basicResult)</FlareText>
         }
     </FlareText>
 </FlareStack>

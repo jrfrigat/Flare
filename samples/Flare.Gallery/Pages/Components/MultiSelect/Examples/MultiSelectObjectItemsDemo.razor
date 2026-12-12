@@ -6,12 +6,12 @@
                       Chips="true"
                       Values="_selectedCountries"
                       ValuesChanged="v => _selectedCountries = v.ToList()"
-                      Label="Countries (grouped by region)"
-                      Placeholder="Select countries" />
+                      Label="@GalleryStrings.MultiSelect_CountriesGrouped"
+                      Placeholder="@GalleryStrings.MultiSelect_SelectCountries" />
     @if (_selectedCountries.Any())
     {
         <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
-            Codes: @string.Join(", ", _selectedCountries.Select(c => c.Code))
+            @string.Format(GalleryStrings.MultiSelect_CodesFormat, string.Join(", ", _selectedCountries.Select(c => c.Code)))
         </FlareText>
     }
 </FlareStack>

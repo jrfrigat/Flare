@@ -6185,4 +6185,277 @@
   <data name="Rtl_ChoiceGroup" xml:space="preserve"><value>План</value></data>
   <data name="Rtl_ChoiceA" xml:space="preserve"><value>Вариант A</value></data>
   <data name="Rtl_ChoiceB" xml:space="preserve"><value>Вариант B</value></data>
+  <data name="Snackbar_PositionTitle" xml:space="preserve"><value>Позиция и предел стека</value></data>
+  <data name="Snackbar_PositionDesc" xml:space="preserve"><value>Где появляется стек и сколько сообщений он держит; самые старые уходят первыми.</value></data>
+  <data name="Snackbar_PositionLabel" xml:space="preserve"><value>Позиция</value></data>
+  <data name="Snackbar_MaxVisibleLabel" xml:space="preserve"><value>Максимум сообщений</value></data>
+  <data name="Snackbar_PositionButton" xml:space="preserve"><value>Показать четыре сообщения</value></data>
+  <data name="Snackbar_PosTopLeft" xml:space="preserve"><value>Сверху слева</value></data>
+  <data name="Snackbar_PosTopCenter" xml:space="preserve"><value>Сверху по центру</value></data>
+  <data name="Snackbar_PosTopRight" xml:space="preserve"><value>Сверху справа</value></data>
+  <data name="Snackbar_PosBottomLeft" xml:space="preserve"><value>Снизу слева</value></data>
+  <data name="Snackbar_PosBottomCenter" xml:space="preserve"><value>Снизу по центру</value></data>
+  <data name="Snackbar_PosBottomRight" xml:space="preserve"><value>Снизу справа</value></data>
+  <data name="Demo_Disabled" xml:space="preserve"><value>Отключено</value></data>
+  <data name="Demo_Country" xml:space="preserve"><value>Страна</value></data>
+  <data name="Demo_Role" xml:space="preserve"><value>Роль</value></data>
+  <data name="Demo_Priority" xml:space="preserve"><value>Приоритет</value></data>
+  <data name="Demo_Large" xml:space="preserve"><value>Большой</value></data>
+  <data name="Demo_Medium" xml:space="preserve"><value>Средний</value></data>
+  <data name="Demo_Small" xml:space="preserve"><value>Маленький</value></data>
+  <data name="Demo_Bio" xml:space="preserve"><value>О себе</value></data>
+  <data name="Demo_RequiredField" xml:space="preserve"><value>Обязательное поле</value></data>
+  <data name="Demo_NoMatchingUsers" xml:space="preserve"><value>Пользователи не найдены</value></data>
+  <data name="Demo_SearchUsers" xml:space="preserve"><value>Поиск пользователей...</value></data>
+  <data name="Demo_TypeToSearch" xml:space="preserve"><value>Начните вводить...</value></data>
+  <data name="Demo_LabelBefore" xml:space="preserve"><value>Подпись перед полем (Start)</value></data>
+  <data name="Demo_SizeExtraSmall" xml:space="preserve"><value>Очень маленький (xs)</value></data>
+  <data name="Demo_SizeSmall" xml:space="preserve"><value>Маленький (sm)</value></data>
+  <data name="Demo_SizeMedium" xml:space="preserve"><value>Средний (md, по умолчанию)</value></data>
+  <data name="Demo_SizeLarge" xml:space="preserve"><value>Большой (lg)</value></data>
+  <data name="Demo_SizeExtraLarge" xml:space="preserve"><value>Очень большой (xl)</value></data>
+  <data name="Checkbox_CustomIcons" xml:space="preserve"><value>Свои значки (сердце)</value></data>
+  <data name="Checkbox_OptionA" xml:space="preserve"><value>Вариант A</value></data>
+  <data name="Checkbox_OptionB" xml:space="preserve"><value>Вариант B</value></data>
+  <data name="Checkbox_SecondaryColor" xml:space="preserve"><value>Вторичный цвет</value></data>
+  <data name="Radio_Alpha" xml:space="preserve"><value>Альфа</value></data>
+  <data name="Radio_Beta" xml:space="preserve"><value>Бета</value></data>
+  <data name="Radio_Designer" xml:space="preserve"><value>Дизайнер</value></data>
+  <data name="Radio_Developer" xml:space="preserve"><value>Разработчик</value></data>
+  <data name="Radio_Enterprise" xml:space="preserve"><value>Корпоративный</value></data>
+  <data name="Radio_First" xml:space="preserve"><value>Первый</value></data>
+  <data name="Radio_Free" xml:space="preserve"><value>Бесплатный</value></data>
+  <data name="Radio_LargeGrid" xml:space="preserve"><value>Большой размер (сетка Xs..Xl)</value></data>
+  <data name="Radio_One" xml:space="preserve"><value>Один</value></data>
+  <data name="Radio_PlanStacked" xml:space="preserve"><value>План (в столбик)</value></data>
+  <data name="Radio_Pro" xml:space="preserve"><value>Pro</value></data>
+  <data name="Radio_QA" xml:space="preserve"><value>QA</value></data>
+  <data name="Radio_Second" xml:space="preserve"><value>Второй</value></data>
+  <data name="Radio_TertiaryColorLabelBefore" xml:space="preserve"><value>Третичный цвет + подпись перед полем</value></data>
+  <data name="Radio_Three" xml:space="preserve"><value>Три</value></data>
+  <data name="Radio_Two" xml:space="preserve"><value>Два</value></data>
+  <data name="Switch_DarkMode" xml:space="preserve"><value>Темная тема</value></data>
+  <data name="Switch_LockedSetting" xml:space="preserve"><value>Заблокированная настройка</value></data>
+  <data name="Switch_Notifications" xml:space="preserve"><value>Уведомления</value></data>
+  <data name="Switch_Sync" xml:space="preserve"><value>Синхронизация (галочка при включении)</value></data>
+  <data name="Switch_TertiaryColor" xml:space="preserve"><value>Третичный цвет</value></data>
+  <data name="Switch_ThemeIcons" xml:space="preserve"><value>Тема (солнце / луна)</value></data>
+  <data name="Switch_WifiIcons" xml:space="preserve"><value>Wi-Fi (галочка / крестик)</value></data>
+  <data name="Slider_Brightness" xml:space="preserve"><value>Яркость</value></data>
+  <data name="Slider_CustomColor" xml:space="preserve"><value>Свой #E91E63</value></data>
+  <data name="Slider_DragHelper" xml:space="preserve"><value>Перетащите, чтобы настроить яркость экрана</value></data>
+  <data name="Slider_ErrorLabel" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="Slider_LevelStepper" xml:space="preserve"><value>Уровень (шаг 25, степпер и индикатор)</value></data>
+  <data name="Slider_Levels" xml:space="preserve"><value>Уровни</value></data>
+  <data name="Slider_NowPlaying" xml:space="preserve"><value>Сейчас играет</value></data>
+  <data name="Slider_Opacity" xml:space="preserve"><value>Непрозрачность</value></data>
+  <data name="Slider_OutputLevel" xml:space="preserve"><value>Уровень выхода</value></data>
+  <data name="Slider_PriceRange" xml:space="preserve"><value>Диапазон цен</value></data>
+  <data name="Slider_PrimaryLabel" xml:space="preserve"><value>Основной (по умолчанию)</value></data>
+  <data name="Slider_Quality" xml:space="preserve"><value>Качество</value></data>
+  <data name="Slider_RangeWheel" xml:space="preserve"><value>Диапазон (колесо - минимум, Ctrl+колесо - максимум)</value></data>
+  <data name="Slider_RatingStepper" xml:space="preserve"><value>Рейтинг (шаг 1, степпер)</value></data>
+  <data name="Slider_SecondaryLabel" xml:space="preserve"><value>Вторичный</value></data>
+  <data name="Slider_SpeakerBalance" xml:space="preserve"><value>Баланс колонок (L / R)</value></data>
+  <data name="Slider_SuccessLabel" xml:space="preserve"><value>Успех</value></data>
+  <data name="Slider_Temperature" xml:space="preserve"><value>Температура (пузырек индикатора)</value></data>
+  <data name="Slider_TertiaryLabel" xml:space="preserve"><value>Третичный</value></data>
+  <data name="Slider_Threshold" xml:space="preserve"><value>Порог</value></data>
+  <data name="Slider_TrimZero" xml:space="preserve"><value>Обрезка около 0</value></data>
+  <data name="Slider_ErrorMinimum" xml:space="preserve"><value>Значение ниже допустимого минимума</value></data>
+  <data name="Slider_XLargeLabel" xml:space="preserve"><value>Очень большой</value></data>
+  <data name="Slider_XSmallDefault" xml:space="preserve"><value>Очень маленький (по умолчанию)</value></data>
+  <data name="Slider_Zoom" xml:space="preserve"><value>Масштаб</value></data>
+  <data name="Select_AllIngredients" xml:space="preserve"><value>Все ингредиенты</value></data>
+  <data name="Select_AnyCake" xml:space="preserve"><value>Любой торт</value></data>
+  <data name="Select_AnySize" xml:space="preserve"><value>Любой размер</value></data>
+  <data name="Select_CakeSearchable" xml:space="preserve"><value>Торт (с поиском)</value></data>
+  <data name="Select_UrgencyHelper" xml:space="preserve"><value>Выберите важность задачи</value></data>
+  <data name="Select_PriorityPlaceholder" xml:space="preserve"><value>Выберите приоритет</value></data>
+  <data name="Select_FilledShared" xml:space="preserve"><value>Filled (общий с FlareField)</value></data>
+  <data name="Select_Ingredient" xml:space="preserve"><value>Ингредиент</value></data>
+  <data name="Select_LimitedHeight" xml:space="preserve"><value>Ограниченная высота</value></data>
+  <data name="Select_NoHeightCap" xml:space="preserve"><value>Без ограничения высоты</value></data>
+  <data name="Select_NotAvailable" xml:space="preserve"><value>Недоступно</value></data>
+  <data name="Select_Outlined" xml:space="preserve"><value>Outlined</value></data>
+  <data name="Select_Resizable" xml:space="preserve"><value>Изменяемый размер</value></data>
+  <data name="Select_SearchCountry" xml:space="preserve"><value>Поиск страны...</value></data>
+  <data name="Select_SelectRole" xml:space="preserve"><value>Выберите роль...</value></data>
+  <data name="Select_Placeholder" xml:space="preserve"><value>Выберите...</value></data>
+  <data name="Select_Servings" xml:space="preserve"><value>Порции</value></data>
+  <data name="Select_Status" xml:space="preserve"><value>Статус</value></data>
+  <data name="Select_StatusSearchable" xml:space="preserve"><value>Статус (с поиском)</value></data>
+  <data name="Select_ErrorRequired" xml:space="preserve"><value>Обязательное поле</value></data>
+  <data name="MultiSelect_ChooseOneOrMore" xml:space="preserve"><value>Выберите один или несколько.</value></data>
+  <data name="MultiSelect_CountriesGrouped" xml:space="preserve"><value>Страны (сгруппированы по региону)</value></data>
+  <data name="MultiSelect_Frameworks" xml:space="preserve"><value>Фреймворки</value></data>
+  <data name="MultiSelect_Languages" xml:space="preserve"><value>Языки</value></data>
+  <data name="MultiSelect_PickLanguages" xml:space="preserve"><value>Выберите языки</value></data>
+  <data name="MultiSelect_ErrorAtLeastOne" xml:space="preserve"><value>Выберите хотя бы один вариант.</value></data>
+  <data name="MultiSelect_SearchLanguages" xml:space="preserve"><value>Поиск языков...</value></data>
+  <data name="MultiSelect_SelectCountries" xml:space="preserve"><value>Выберите страны</value></data>
+  <data name="MultiSelect_SelectFruits" xml:space="preserve"><value>Выберите фрукты (чипы)</value></data>
+  <data name="Choice_FinishedStage" xml:space="preserve"><value>Завершенная стадия коммитится сама</value></data>
+  <data name="Choice_PendingCommit" xml:space="preserve"><value>Ожидающий коммит ждет вашего одобрения</value></data>
+  <data name="Choice_Allow" xml:space="preserve"><value>Разрешить</value></data>
+  <data name="Choice_AskMe" xml:space="preserve"><value>Спрашивать меня</value></data>
+  <data name="Choice_BlockRun" xml:space="preserve"><value>Заблокировать запуск</value></data>
+  <data name="Choice_BothRunsProceed" xml:space="preserve"><value>Оба запуска продолжаются; пересекающиеся правки объединяются</value></data>
+  <data name="Choice_CommitAutomatically" xml:space="preserve"><value>Коммитить автоматически</value></data>
+  <data name="Choice_CommitPolicy" xml:space="preserve"><value>Политика коммитов (две колонки)</value></data>
+  <data name="Choice_HalfDay" xml:space="preserve"><value>Полдня или меньше</value></data>
+  <data name="Choice_NotAvailableYet" xml:space="preserve"><value>Пока недоступно</value></data>
+  <data name="Choice_OneFileHour" xml:space="preserve"><value>Один файл, меньше часа</value></data>
+  <data name="Choice_ScopeOverlap" xml:space="preserve"><value>Политика пересечения областей</value></data>
+  <data name="Choice_OverlappingWaits" xml:space="preserve"><value>Пересекающаяся карточка ждет завершения конфликтующего запуска</value></data>
+  <data name="Choice_RunStartsApproval" xml:space="preserve"><value>Запуск начинается только после вашего одобрения</value></data>
+  <data name="Choice_WarnAndAsk" xml:space="preserve"><value>Предупредить и спросить</value></data>
+  <data name="Choice_WithDisabledOption" xml:space="preserve"><value>С отключенным вариантом</value></data>
+  <data name="TextField_Blur" xml:space="preserve"><value>Потеря фокуса</value></data>
+  <data name="TextField_BoundToSwitch" xml:space="preserve"><value>Связано с переключателем</value></data>
+  <data name="TextField_DefaultVariant" xml:space="preserve"><value>Вариант по умолчанию</value></data>
+  <data name="TextField_DefaultFollowsTheme" xml:space="preserve"><value>По умолчанию: следует теме.</value></data>
+  <data name="TextField_DenseMargin" xml:space="preserve"><value>Плотный отступ</value></data>
+  <data name="TextField_Email" xml:space="preserve"><value>Эл. почта</value></data>
+  <data name="TextField_EmailPattern" xml:space="preserve"><value>Эл. почта (pattern, autocomplete, inputmode)</value></data>
+  <data name="TextField_EnterName" xml:space="preserve"><value>Введите имя...</value></data>
+  <data name="TextField_ErrorExample" xml:space="preserve"><value>Пример ошибки</value></data>
+  <data name="TextField_FilledRegardless" xml:space="preserve"><value>Filled независимо от темы</value></data>
+  <data name="TextField_FilledVariant" xml:space="preserve"><value>Вариант Filled</value></data>
+  <data name="TextField_FilledHelper" xml:space="preserve"><value>Filled: поверхность контейнера и нижний индикатор.</value></data>
+  <data name="TextField_FillsContainer" xml:space="preserve"><value>Заполняет контейнер</value></data>
+  <data name="TextField_Focus" xml:space="preserve"><value>Фокус</value></data>
+  <data name="TextField_FullWidthDefault" xml:space="preserve"><value>Полная ширина (по умолчанию)</value></data>
+  <data name="TextField_Debounce300" xml:space="preserve"><value>Сразу + дебаунс 300 мс</value></data>
+  <data name="TextField_ImperativeFocus" xml:space="preserve"><value>Императивный фокус</value></data>
+  <data name="TextField_InvalidStateOnly" xml:space="preserve"><value>Невалидно (только состояние)</value></data>
+  <data name="TextField_KeepBrief" xml:space="preserve"><value>Пишите кратко.</value></data>
+  <data name="TextField_Name" xml:space="preserve"><value>Имя</value></data>
+  <data name="TextField_OutlinedRegardless" xml:space="preserve"><value>Outlined независимо от темы</value></data>
+  <data name="TextField_OutlinedVariant" xml:space="preserve"><value>Вариант Outlined</value></data>
+  <data name="TextField_OutlinedHelper" xml:space="preserve"><value>Outlined: полная рамка, акцентная рамка при фокусе.</value></data>
+  <data name="TextField_ReadOnly" xml:space="preserve"><value>Только чтение</value></data>
+  <data name="TextField_SelectAll" xml:space="preserve"><value>Выделить все</value></data>
+  <data name="TextField_ShortBio" xml:space="preserve"><value>Коротко о себе...</value></data>
+  <data name="TextField_ShownOnFocus" xml:space="preserve"><value>Показывается только при фокусе (HelperTextOnFocus).</value></data>
+  <data name="TextField_SizedToContent" xml:space="preserve"><value>По размеру содержимого</value></data>
+  <data name="TextField_ErrorRequired" xml:space="preserve"><value>Обязательное поле.</value></data>
+  <data name="TextField_ToggleError" xml:space="preserve"><value>Переключить состояние ошибки</value></data>
+  <data name="TextField_UsesActiveTheme" xml:space="preserve"><value>Использует стиль поля активной темы</value></data>
+  <data name="TextField_ValueNotAllowed" xml:space="preserve"><value>Значение недопустимо</value></data>
+  <data name="TextField_VariantIndependent" xml:space="preserve"><value>Вариант (независим от темы)</value></data>
+  <data name="TextField_WontShareEmail" xml:space="preserve"><value>Мы не делимся вашей почтой.</value></data>
+  <data name="TextField_WithMessage" xml:space="preserve"><value>С сообщением</value></data>
+  <data name="TextArea_AutoGrowMaxHeight" xml:space="preserve"><value>Авторастяжение, MaxHeight 10rem</value></data>
+  <data name="TextArea_AutoGrowSixLines" xml:space="preserve"><value>Авторастяжение, до 6 строк, outlined</value></data>
+  <data name="TextArea_GrowsThenScrolls" xml:space="preserve"><value>Растет до 10rem, затем прокрутка...</value></data>
+  <data name="TextArea_TellUs" xml:space="preserve"><value>Расскажите о себе...</value></data>
+  <data name="TextArea_TypeSeveralLines" xml:space="preserve"><value>Введите несколько строк - растет до 6, затем прокрутка...</value></data>
+  <data name="Numeric_ClampOnBlur" xml:space="preserve"><value>Ограничение 0..10 при потере фокуса</value></data>
+  <data name="Numeric_CurrencyDe" xml:space="preserve"><value>Валюта (C2, de-DE)</value></data>
+  <data name="Numeric_CurrencyEn" xml:space="preserve"><value>Валюта (C2, en-US)</value></data>
+  <data name="Numeric_Decimal" xml:space="preserve"><value>Дробное</value></data>
+  <data name="Numeric_Debounce400" xml:space="preserve"><value>Сразу + дебаунс 400 мс</value></data>
+  <data name="Numeric_Integer" xml:space="preserve"><value>Целое</value></data>
+  <data name="Numeric_OutlinedStepper" xml:space="preserve"><value>Outlined + степпер</value></data>
+  <data name="Numeric_PercentP1" xml:space="preserve"><value>Проценты (P1)</value></data>
+  <data name="Numeric_Percentage" xml:space="preserve"><value>Процент</value></data>
+  <data name="Numeric_Price" xml:space="preserve"><value>Цена</value></data>
+  <data name="Numeric_Quantity" xml:space="preserve"><value>Количество (с очисткой, выделение при фокусе)</value></data>
+  <data name="Numeric_StoredAsPercent" xml:space="preserve"><value>Хранится 0..1; показано в %</value></data>
+  <data name="Numeric_ThousandsEn" xml:space="preserve"><value>Тысячи (N0, en-US)</value></data>
+  <data name="Numeric_Type999" xml:space="preserve"><value>Введите 999, потеря фокуса -&gt; 10</value></data>
+  <data name="Numeric_Weight" xml:space="preserve"><value>Вес</value></data>
+  <data name="Numeric_Kilogram" xml:space="preserve"><value>кг</value></data>
+  <data name="Masked_CardNumber" xml:space="preserve"><value>Номер карты</value></data>
+  <data name="Masked_Date" xml:space="preserve"><value>Дата</value></data>
+  <data name="Masked_DateAutoApply" xml:space="preserve"><value>Дата (AutoApply=false)</value></data>
+  <data name="Masked_IpPreset" xml:space="preserve"><value>IP-адрес (пресет)</value></data>
+  <data name="Masked_Phone" xml:space="preserve"><value>Телефон</value></data>
+  <data name="Masked_PhoneNumber" xml:space="preserve"><value>Номер телефона</value></data>
+  <data name="Masked_SsnPreset" xml:space="preserve"><value>SSN (пресет)</value></data>
+  <data name="Masked_TypeSlashes" xml:space="preserve"><value>Введите слэши вручную</value></data>
+  <data name="Otp_ConfirmCode" xml:space="preserve"><value>Подтвердите код (подойдет любой, кроме 123456)</value></data>
+  <data name="Otp_EnterCodeHelper" xml:space="preserve"><value>Введите 6-значный код из сообщения.</value></data>
+  <data name="Otp_VerificationCode" xml:space="preserve"><value>Код подтверждения</value></data>
+  <data name="Otp_InvalidCode" xml:space="preserve"><value>Неверный код. Ожидается 123456.</value></data>
+  <data name="Otp_ValuePrefix" xml:space="preserve"><value>Значение:</value></data>
+  <data name="Otp_ValueFormat" xml:space="preserve"><value>Значение: {0}</value></data>
+  <data name="Otp_CompleteFormat" xml:space="preserve"><value>Готово: {0}</value></data>
+  <data name="Otp_PinFormat" xml:space="preserve"><value>PIN: {0}</value></data>
+  <data name="Otp_Empty" xml:space="preserve"><value>(пусто)</value></data>
+  <data name="TagField_AddTags" xml:space="preserve"><value>Добавить теги...</value></data>
+  <data name="TagField_AddUpTo4" xml:space="preserve"><value>Добавьте до 4 навыков...</value></data>
+  <data name="TagField_AssigneesAsync" xml:space="preserve"><value>Исполнители (асинхронные подсказки)</value></data>
+  <data name="TagField_ErrorAtLeastOne" xml:space="preserve"><value>Нужен хотя бы один тег</value></data>
+  <data name="TagField_ColoredChips" xml:space="preserve"><value>Цветные чипы, дубликаты разрешены</value></data>
+  <data name="TagField_CompactTags" xml:space="preserve"><value>Компактные теги...</value></data>
+  <data name="TagField_PressEnter" xml:space="preserve"><value>Нажмите Enter или запятую, чтобы добавить тег</value></data>
+  <data name="TagField_Readonly" xml:space="preserve"><value>Только чтение</value></data>
+  <data name="TagField_SkillsMax4" xml:space="preserve"><value>Навыки (максимум 4)</value></data>
+  <data name="TagField_SkillsStatic" xml:space="preserve"><value>Навыки (статичные подсказки)</value></data>
+  <data name="TagField_Technologies" xml:space="preserve"><value>Технологии</value></data>
+  <data name="TagField_TypeAndEnter" xml:space="preserve"><value>Введите и нажмите Enter...</value></data>
+  <data name="TagField_WithError" xml:space="preserve"><value>С ошибкой</value></data>
+  <data name="TagField_SummaryFormat" xml:space="preserve"><value>Технологии: {0} | Навыки: {1}</value></data>
+  <data name="Autocomplete_Assignee" xml:space="preserve"><value>Исполнитель</value></data>
+  <data name="Autocomplete_AsyncHelper" xml:space="preserve"><value>Асинхронный SearchFunc: результаты загружаются по мере ввода (шаблон удаленного источника).</value></data>
+  <data name="Autocomplete_City" xml:space="preserve"><value>Город</value></data>
+  <data name="Autocomplete_CityAsync" xml:space="preserve"><value>Город (асинхронный поиск)</value></data>
+  <data name="Autocomplete_CustomItemTemplate" xml:space="preserve"><value>Свой шаблон элемента с аватаром и почтой</value></data>
+  <data name="Autocomplete_FuzzyHelper" xml:space="preserve"><value>Нечеткий ранжинг: 'lo' ставит London выше Los Angeles; 'snfr' все равно находит San Francisco.</value></data>
+  <data name="Autocomplete_SelectOrType" xml:space="preserve"><value>Выберите или начните вводить для фильтра</value></data>
+  <data name="Autocomplete_TypeLetters" xml:space="preserve"><value>Введите несколько букв...</value></data>
+  <data name="Autocomplete_SelectedPrefix" xml:space="preserve"><value>Выбрано:</value></data>
+  <data name="Autocomplete_SelectedFormat" xml:space="preserve"><value>Выбрано: {0}</value></data>
+  <data name="Splitter_Console" xml:space="preserve"><value>Консоль</value></data>
+  <data name="Splitter_Customized" xml:space="preserve"><value>Настроено</value></data>
+  <data name="Splitter_Editor" xml:space="preserve"><value>Редактор</value></data>
+  <data name="Splitter_Horizontal" xml:space="preserve"><value>Горизонтально</value></data>
+  <data name="Splitter_Left" xml:space="preserve"><value>Слева</value></data>
+  <data name="Splitter_Navigator" xml:space="preserve"><value>Навигатор</value></data>
+  <data name="Splitter_Preview" xml:space="preserve"><value>Просмотр</value></data>
+  <data name="Splitter_Right" xml:space="preserve"><value>Справа</value></data>
+  <data name="Splitter_Vertical" xml:space="preserve"><value>Вертикально</value></data>
+  <data name="Splitter_FirstPaneText" xml:space="preserve"><value>Первая панель. Перетащите разделитель вправо или влево.</value></data>
+  <data name="Splitter_SecondPaneText" xml:space="preserve"><value>Вторая панель занимает оставшееся место.</value></data>
+  <data name="Splitter_FirstPaneBound" xml:space="preserve"><value>Первая панель сохраняет связанную долю при изменении размера контейнера.</value></data>
+  <data name="Splitter_SecondPaneRest" xml:space="preserve"><value>Вторая панель занимает остальное.</value></data>
+  <data name="Splitter_FirstPaneFormat" xml:space="preserve"><value>Первая панель: {0}</value></data>
+  <data name="Splitter_FractionFormat" xml:space="preserve"><value>Доля: {0}</value></data>
+  <data name="LayoutShell_Dashboard" xml:space="preserve"><value>Обзор</value></data>
+  <data name="LayoutShell_Users" xml:space="preserve"><value>Пользователи</value></data>
+  <data name="LayoutShell_Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="LayoutShell_Revenue" xml:space="preserve"><value>Выручка</value></data>
+  <data name="LayoutShell_Orders" xml:space="preserve"><value>Заказы</value></data>
+  <data name="LayoutShell_MyApp" xml:space="preserve"><value>Мое приложение</value></data>
+  <data name="LayoutShell_Menu" xml:space="preserve"><value>Меню</value></data>
+  <data name="LayoutShell_ManualBindText" xml:space="preserve"><value>Ручная привязка</value></data>
+  <data name="LayoutShell_DrawerState" xml:space="preserve"><value>Состоянием панели управляет родитель.</value></data>
+  <data name="LayoutShell_DrawerOpenFormat" xml:space="preserve"><value>Панель открыта: {0}</value></data>
+  <data name="Demo_SizeLargeGrid" xml:space="preserve"><value>Большой (сетка Xs..Xl)</value></data>
+  <data name="Demo_SizeSmallGrid" xml:space="preserve"><value>Маленький (сетка Xs..Xl)</value></data>
+  <data name="Checkbox_IndeterminateFormat" xml:space="preserve"><value>Неопределенное (bool? = {0})</value></data>
+  <data name="Switch_StatusFormat" xml:space="preserve"><value>Уведомления: {0} | Темная тема: {1}</value></data>
+  <data name="SwitchIcons_StatusFormat" xml:space="preserve"><value>Wi-Fi: {0} | Синхронизация: {1} | Тема: {2}</value></data>
+  <data name="Demo_Dark" xml:space="preserve"><value>темная</value></data>
+  <data name="Demo_Light" xml:space="preserve"><value>светлая</value></data>
+  <data name="Slider_BasicStatusFormat" xml:space="preserve"><value>Громкость: {0} | Непрозрачность: {1} | Масштаб: {2}%</value></data>
+  <data name="Slider_InitStatusFormat" xml:space="preserve"><value>Баланс: {0} | Смещение: {1}</value></data>
+  <data name="Slider_WheelStatusFormat" xml:space="preserve"><value>Наведите и прокрутите колесо; удерживайте Ctrl для верхней ручки. Громкость: {0} | Диапазон: {1} - {2}</value></data>
+  <data name="Select_ClearableStatusFormat" xml:space="preserve"><value>Выбрано: {0} / {1}</value></data>
+  <data name="Select_SelectedFormat" xml:space="preserve"><value>Выбрано: {0}</value></data>
+  <data name="Select_FilterFormat" xml:space="preserve"><value>Фильтр: {0} / {1} / {2}</value></data>
+  <data name="MultiSelect_SelectedFormat" xml:space="preserve"><value>Выбрано: {0}</value></data>
+  <data name="MultiSelect_CodesFormat" xml:space="preserve"><value>Коды: {0}</value></data>
+  <data name="Choice_StatusFormat" xml:space="preserve"><value>Область: {0} · Коммит: {1} · Размер: {2}</value></data>
+  <data name="Numeric_LiveFormat" xml:space="preserve"><value>Текущее: {0}</value></data>
+  <data name="Numeric_ValueFormat" xml:space="preserve"><value>Значение: {0}</value></data>
+  <data name="Masked_StatusFormat" xml:space="preserve"><value>Телефон: {0} · Карта: {1} · Дата: {2} · Вручную: {3} · IP: {4} · SSN: {5} · Контролируемое: {6}</value></data>
+  <data name="Demo_True" xml:space="preserve"><value>Да</value></data>
+  <data name="Demo_False" xml:space="preserve"><value>Нет</value></data>
+  <data name="TextField_LiveValueFormat" xml:space="preserve"><value>Текущее значение: {0}</value></data>
+  <data name="TextField_Editing" xml:space="preserve"><value>Редактирование...</value></data>
+  <data name="TextField_NativePatternHelp" xml:space="preserve"><value>Нативная проверка pattern; почтовая клавиатура на мобильных.</value></data>
+  <data name="Otp_ErrorIncorrectCode" xml:space="preserve"><value>Неверный код.</value></data>
 </root>

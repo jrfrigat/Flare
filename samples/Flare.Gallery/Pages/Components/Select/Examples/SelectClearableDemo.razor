@@ -4,16 +4,16 @@
     <FlareSelect TValue="string" @bind-Value="_status"
                  Items="_statuses"
                  Clearable="true"
-                 Label="Status" />
+                 Label="@GalleryStrings.Select_Status" />
 
     <FlareSelect TValue="string" @bind-Value="_searchable"
                  Items="_statuses"
                  Clearable="true"
                  Searchable="true"
-                 Label="Status (searchable)" />
+                 Label="@GalleryStrings.Select_StatusSearchable" />
 
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
-        Selected: @(_status ?? "-") / @(_searchable ?? "-")
+        @string.Format(GalleryStrings.Select_ClearableStatusFormat, _status ?? "-", _searchable ?? "-")
     </FlareText>
 </FlareStack>
 

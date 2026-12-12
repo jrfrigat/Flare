@@ -1,0 +1,57 @@
+@implements IDisposable
+@inject ISnackbarService Snackbar
+@inject SnackbarDemoSettings Settings
+
+@* The provider lives in the layout, so this demo drives that one through a gallery service. A second
+   provider would subscribe to the same snackbar service and render every message twice. The choice is
+   reset when the page is left, so it does not follow the reader into other sections. *@
+<FlareStack Gap="FlareSpacing.Medium" MaxWidth="28rem">
+    <FlareSelect TValue="SnackbarPosition" Value="_position" ValueChanged="SetPosition"
+                 Items="_positions" ItemLabel="@PositionLabel"
+                 Label="@GalleryStrings.Snackbar_PositionLabel" data-testid="snackbar-demo-position" />
+    <FlareNumericField TValue="int" Value="_maxVisible" ValueChanged="SetMaxVisible"
+                       Min="1" Max="6" ShowStepper="true"
+                       Label="@GalleryStrings.Snackbar_MaxVisibleLabel" data-testid="snackbar-demo-max" />
+    <FlareButton OnClick="ShowFour" data-testid="snackbar-demo-show">@GalleryStrings.Snackbar_PositionButton</FlareButton>
+</FlareStack>
+
+@code {
+    private static readonly SnackbarPosition[] _positions = Enum.GetValues<SnackbarPosition>();
+    private SnackbarPosition _position = SnackbarPosition.BottomCenter;
+    private int _maxVisible = 5;
+
+    private static string PositionLabel(SnackbarPosition position) => position switch
+    {
+        SnackbarPosition.TopLeft => GalleryStrings.Snackbar_PosTopLeft,
+        SnackbarPosition.TopCenter => GalleryStrings.Snackbar_PosTopCenter,
+        SnackbarPosition.TopRight => GalleryStrings.Snackbar_PosTopRight,
+        SnackbarPosition.BottomLeft => GalleryStrings.Snackbar_PosBottomLeft,
+        SnackbarPosition.BottomCenter => GalleryStrings.Snackbar_PosBottomCenter,
+        SnackbarPosition.BottomRight => GalleryStrings.Snackbar_PosBottomRight,
+        _ => position.ToString(),
+    };
+
+    private void SetPosition(SnackbarPosition position)
+    {
+        _position = position;
+        Settings.Set(_position, _maxVisible);
+    }
+
+    private void SetMaxVisible(int maxVisible)
+    {
+        _maxVisible = maxVisible;
+        Settings.Set(_position, _maxVisible);
+    }
+
+    // Four persistent messages make the stack limit visible: with a limit of two, only the last two
+    // remain on screen.
+    private void ShowFour()
+    {
+        Snackbar.Show(GalleryStrings.Snackbar_SuccessMessage, SnackbarSeverity.Success, durationMs: 0);
+        Snackbar.Show(GalleryStrings.Snackbar_InfoMessage, SnackbarSeverity.Info, durationMs: 0);
+        Snackbar.Show(GalleryStrings.Snackbar_WarningMessage, SnackbarSeverity.Warning, durationMs: 0);
+        Snackbar.Show(GalleryStrings.Snackbar_ErrorMessage, SnackbarSeverity.Error, durationMs: 0);
+    }
+
+    public void Dispose() => Settings.Reset();
+}

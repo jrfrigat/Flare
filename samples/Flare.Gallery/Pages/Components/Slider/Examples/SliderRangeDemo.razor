@@ -2,9 +2,9 @@
    All slider features apply: sizes, colors, steps, indicator, vertical. *@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="30rem">
     <FlareSlider Range="true" @bind-Value="_priceLow" @bind-ValueEnd="_priceHigh"
-                 Label="Price range" Min="0" Max="500" Step="10" Format="C0" />
+                 Label="@GalleryStrings.Slider_PriceRange" Min="0" Max="500" Step="10" Format="C0" />
     <FlareSlider Range="true" @bind-Value="_lvlLow" @bind-ValueEnd="_lvlHigh"
-                 Label="Levels" Min="0" Max="100" Step="10"
+                 Label="@GalleryStrings.Slider_Levels" Min="0" Max="100" Step="10"
                  Color="FlareColor.Tertiary" Stepper="true" Indicator="true" />
     <FlareStack Row Wrap Gap="FlareSpacing.Large">
         <FlareSlider Range="true" Vertical="true" @bind-Value="_vLow" @bind-ValueEnd="_vHigh"

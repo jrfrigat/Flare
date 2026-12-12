@@ -2,17 +2,17 @@
     <FlareStack Gap="FlareSpacing.Small">
         <FlareRadioGroup TValue="string" @bind-Value="_dynamic" Label="@GalleryStrings.Radio_Dynamic"
                          Disabled="@_disabled" Size="@(_disabled ? FlareSize.Sm : FlareSize.Lg)" Inline="true">
-            <FlareRadio TValue="string" Value="@("one")" Label="One" />
-            <FlareRadio TValue="string" Value="@("two")" Label="Two" />
-            <FlareRadio TValue="string" Value="@("three")" Label="Three" />
+            <FlareRadio TValue="string" Value="@("one")" Label="@GalleryStrings.Radio_One" />
+            <FlareRadio TValue="string" Value="@("two")" Label="@GalleryStrings.Radio_Two" />
+            <FlareRadio TValue="string" Value="@("three")" Label="@GalleryStrings.Radio_Three" />
         </FlareRadioGroup>
         <FlareSwitch @bind-Value="_disabled" Label="@GalleryStrings.Radio_DynamicSwitch" />
     </FlareStack>
 
     <FlareRadioGroup TValue="string" @bind-Value="_choice" Label="@GalleryStrings.Radio_Error"
                      ErrorText="@GalleryStrings.Forms_Err_NameRequired">
-        <FlareRadio TValue="string" Value="@("first")" Label="First" />
-        <FlareRadio TValue="string" Value="@("second")" Label="Second" />
+        <FlareRadio TValue="string" Value="@("first")" Label="@GalleryStrings.Radio_First" />
+        <FlareRadio TValue="string" Value="@("second")" Label="@GalleryStrings.Radio_Second" />
     </FlareRadioGroup>
 </FlareStack>
 

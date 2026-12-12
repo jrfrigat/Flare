@@ -1,21 +1,21 @@
 <FlareStack Row Wrap Gap="FlareSpacing.Medium" MaxWidth="32rem">
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="int" @bind-Value="_numInt" Label="Integer" Min="0" Max="100" Step="1" />
+        <FlareNumericField TValue="int" @bind-Value="_numInt" Label="@GalleryStrings.Numeric_Integer" Min="0" Max="100" Step="1" />
     </FlareStack>
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="double" @bind-Value="_numDouble" Label="Decimal" Min="-10" Max="10" Step="0.5" Format="F2" />
+        <FlareNumericField TValue="double" @bind-Value="_numDouble" Label="@GalleryStrings.Numeric_Decimal" Min="-10" Max="10" Step="0.5" Format="F2" />
     </FlareStack>
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="int" @bind-Value="_numStep" Label="Outlined + stepper" Variant="InputVariant.Outlined" ShowStepper="true" Min="0" Max="100" />
+        <FlareNumericField TValue="int" @bind-Value="_numStep" Label="@GalleryStrings.Numeric_OutlinedStepper" Variant="InputVariant.Outlined" ShowStepper="true" Min="0" Max="100" />
     </FlareStack>
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="int" @bind-Value="_numLive" Label="Immediate + debounce 400ms" Immediate="true" DebounceInterval="400" Min="0" Max="1000" />
+        <FlareNumericField TValue="int" @bind-Value="_numLive" Label="@GalleryStrings.Numeric_Debounce400" Immediate="true" DebounceInterval="400" Min="0" Max="1000" />
     </FlareStack>
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="int" @bind-Value="_numSm" Label="Small (Xs..Xl grid)" Size="FlareSize.Sm" Min="0" Max="100" />
+        <FlareNumericField TValue="int" @bind-Value="_numSm" Label="@GalleryStrings.Demo_SizeSmallGrid" Size="FlareSize.Sm" Min="0" Max="100" />
     </FlareStack>
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="int" @bind-Value="_numLg" Label="Large (Xs..Xl grid)" Size="FlareSize.Lg" Min="0" Max="100" />
+        <FlareNumericField TValue="int" @bind-Value="_numLg" Label="@GalleryStrings.Demo_SizeLargeGrid" Size="FlareSize.Lg" Min="0" Max="100" />
     </FlareStack>
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
         <FlareNumericField TValue="long" @bind-Value="_numLong" Label="@GalleryStrings.NumericField_LongPrecision" />
@@ -30,7 +30,7 @@
     </FlareStack>
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">
-    Live: @_numLive
+    @string.Format(GalleryStrings.Numeric_LiveFormat, _numLive)
 </FlareText>
 
 @code {

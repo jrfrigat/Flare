@@ -2,13 +2,13 @@
     <FlareStack MaxWidth="24rem">
         <FlareSelect TValue="CountryItem"
                      @bind-Value="_selectedCountry"
-                     Label="Country"
+                     Label="@GalleryStrings.Demo_Country"
                      Items="_countries"
                      ItemLabel="@(c => c.Name)"
                      GroupBy="@(c => c.Continent)" />
     </FlareStack>
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
-        Selected: @_selectedCountry?.Name
+        @string.Format(GalleryStrings.Select_SelectedFormat, _selectedCountry?.Name)
     </FlareText>
 </FlareStack>
 

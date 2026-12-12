@@ -1,8 +1,8 @@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="24rem">
-    <FlareSelect TValue="string" @bind-Value="_priority" Label="Priority"
-                 HelperText="Choose how urgent this task is" Items="_priorities" ItemLabel="PriorityLabel" NullOption="Select…" />
+    <FlareSelect TValue="string" @bind-Value="_priority" Label="@GalleryStrings.Demo_Priority"
+                 HelperText="@GalleryStrings.Select_UrgencyHelper" Items="_priorities" ItemLabel="PriorityLabel" NullOption="@GalleryStrings.Select_Placeholder" />
 
-    <FlareSelect TValue="string" Label="Country" ErrorText="This field is required" Items="_countries" ItemLabel="CountryLabel" NullOption="Select…" />
+    <FlareSelect TValue="string" Label="@GalleryStrings.Demo_Country" ErrorText="@GalleryStrings.Select_ErrorRequired" Items="_countries" ItemLabel="CountryLabel" NullOption="@GalleryStrings.Select_Placeholder" />
 </FlareStack>
 
 @code {

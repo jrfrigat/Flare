@@ -1,12 +1,12 @@
 <FlareStack Row Wrap Gap="FlareSpacing.Medium" MaxWidth="40rem">
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="double" @bind-Value="_price" Label="Price" Prefix="€" Min="0" Max="9999" Step="0.01" Format="F2" />
+        <FlareNumericField TValue="double" @bind-Value="_price" Label="@GalleryStrings.Numeric_Price" Prefix="€" Min="0" Max="9999" Step="0.01" Format="F2" />
     </FlareStack>
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="double" @bind-Value="_weight" Label="Weight" Suffix="kg" Min="0" Max="500" Step="0.5" Format="F1" />
+        <FlareNumericField TValue="double" @bind-Value="_weight" Label="@GalleryStrings.Numeric_Weight" Suffix="@GalleryStrings.Numeric_Kilogram" Min="0" Max="500" Step="0.5" Format="F1" />
     </FlareStack>
     <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="12rem">
-        <FlareNumericField TValue="int" @bind-Value="_percent" Label="Percentage" Suffix="%" Min="0" Max="100" Step="1" />
+        <FlareNumericField TValue="int" @bind-Value="_percent" Label="@GalleryStrings.Numeric_Percentage" Suffix="%" Min="0" Max="100" Step="1" />
     </FlareStack>
 </FlareStack>
 

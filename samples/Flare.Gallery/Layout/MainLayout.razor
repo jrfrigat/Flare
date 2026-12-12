@@ -7,6 +7,7 @@
 @inject IBrowserViewportService Viewport
 @inject Flare.Gallery.Services.RailLabelService RailLabels
 @inject Flare.Gallery.Services.NavigationMotionService NavMotion
+@inject Flare.Gallery.Services.SnackbarDemoSettings SnackbarDemo
 @using Flare.Gallery.Models
 @using Microsoft.JSInterop
 
@@ -73,7 +74,7 @@
 </FlareLayout>
 
 <FlareDialogProvider />
-<FlareSnackbarProvider />
+<FlareSnackbarProvider Position="@SnackbarDemo.Position" MaxVisible="@SnackbarDemo.MaxVisible" />
 <FlareMessageBoxProvider />
 
 @code {
@@ -114,6 +115,8 @@
         // Re-render the shell when a navigation preference changes in Settings.
         RailLabels.Changed += OnRailLabelsChanged;
         NavMotion.Changed += OnNavigationMotionChanged;
+        // The snackbar demo drives the provider from the page; a change moves the provider's stack.
+        SnackbarDemo.Changed += OnSnackbarDemoChanged;
         // Highlight the rail trigger for the current route's section, updated on every navigation.
         _routeSection = GallerySections.FromPath(NavManager.ToBaseRelativePath(NavManager.Uri));
         // Open the matching secondary panel on direct load / reload, not just on a trigger click.
@@ -157,6 +160,7 @@
     }
 
     private void OnRailLabelsChanged() => InvokeAsync(StateHasChanged);
+    private void OnSnackbarDemoChanged() => InvokeAsync(StateHasChanged);
 
     // FlareLayout swaps its motion class on this re-render; the drawers keep their state, so the
     // switch applies to the next open or close without a reload.
@@ -202,6 +206,7 @@
         VersionCheck.NewVersionAvailable -= OnNewVersionAsync;
         RailLabels.Changed -= OnRailLabelsChanged;
         NavMotion.Changed -= OnNavigationMotionChanged;
+        SnackbarDemo.Changed -= OnSnackbarDemoChanged;
         NavManager.LocationChanged -= OnLocationChanged;
     }
 

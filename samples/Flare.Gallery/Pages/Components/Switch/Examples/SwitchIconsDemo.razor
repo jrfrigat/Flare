@@ -1,18 +1,21 @@
 <FlareStack Gap="FlareSpacing.Medium" Align="FlareAlignItems.Start">
-    <FlareSwitch @bind-Value="_wifi" Label="Wi-Fi (check / close)">
+    <FlareSwitch @bind-Value="_wifi" Label="@GalleryStrings.Switch_WifiIcons">
         <SelectedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Check" /></SelectedIcon>
         <UnselectedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Close" /></UnselectedIcon>
     </FlareSwitch>
-    <FlareSwitch @bind-Value="_sync" Label="Sync (check when on)">
+    <FlareSwitch @bind-Value="_sync" Label="@GalleryStrings.Switch_Sync">
         <SelectedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Check" /></SelectedIcon>
     </FlareSwitch>
-    <FlareSwitch @bind-Value="_theme" Label="Theme (sun / moon)">
+    <FlareSwitch @bind-Value="_theme" Label="@GalleryStrings.Switch_ThemeIcons">
         <SelectedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.DarkMode" /></SelectedIcon>
         <UnselectedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.LightMode" /></UnselectedIcon>
     </FlareSwitch>
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">
-    Wi-Fi: @_wifi | Sync: @_sync | Theme: @(_theme ? "dark" : "light")
+    @string.Format(GalleryStrings.SwitchIcons_StatusFormat,
+        _wifi ? GalleryStrings.Demo_True : GalleryStrings.Demo_False,
+        _sync ? GalleryStrings.Demo_True : GalleryStrings.Demo_False,
+        _theme ? GalleryStrings.Demo_Dark : GalleryStrings.Demo_Light)
 </FlareText>
 
 @code {

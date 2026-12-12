@@ -1,8 +1,8 @@
 @* StartIcon / EndIcon render Material Symbols flanking the track. *@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="30rem">
-    <FlareSlider @bind-Value="_volume" Label="Volume"
+    <FlareSlider @bind-Value="_volume" Label="@GalleryStrings.Slider_Volume"
                  StartIcon="@MaterialDesign3Icons.Regular.VolumeMute" EndIcon="@MaterialDesign3Icons.Regular.VolumeUp" />
-    <FlareSlider @bind-Value="_brightness" Label="Brightness" Size="FlareSize.Md"
+    <FlareSlider @bind-Value="_brightness" Label="@GalleryStrings.Slider_Brightness" Size="FlareSize.Md"
                  StartIcon="@MaterialDesign3Icons.Regular.Brightness5" EndIcon="@MaterialDesign3Icons.Regular.Brightness7" />
 </FlareStack>
 

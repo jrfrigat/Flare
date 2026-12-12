@@ -1,6 +1,6 @@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="28rem">
-    <FlareSelect TValue="string" Variant="InputVariant.Filled" Label="Filled (shared with FlareField)" @bind-Value="_filled" Items="_options" ItemLabel="OptionLabel" />
-    <FlareSelect TValue="string" Variant="InputVariant.Outlined" Label="Outlined" @bind-Value="_outlined" Items="_options" ItemLabel="OptionLabel" />
+    <FlareSelect TValue="string" Variant="InputVariant.Filled" Label="@GalleryStrings.Select_FilledShared" @bind-Value="_filled" Items="_options" ItemLabel="OptionLabel" />
+    <FlareSelect TValue="string" Variant="InputVariant.Outlined" Label="@GalleryStrings.Select_Outlined" @bind-Value="_outlined" Items="_options" ItemLabel="OptionLabel" />
 </FlareStack>
 
 @code {

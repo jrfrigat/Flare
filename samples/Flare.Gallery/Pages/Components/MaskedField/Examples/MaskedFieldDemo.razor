@@ -1,10 +1,10 @@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="28rem">
-    <FlareMaskedField @bind-Value="_phone" Mask="+# (###) ###-##-##" Label="Phone" Placeholder="Phone number" />
-    <FlareMaskedField @bind-Value="_card" Mask="####-####-####-####" Label="Card number" Placeholder="Card number" />
-    <FlareMaskedField @bind-Value="_date" Mask="##/##/####" Label="Date" Placeholder="DD/MM/YYYY" />
-    <FlareMaskedField @bind-Value="_dateManual" Mask="##/##/####" Label="Date (AutoApply=false)" Placeholder="Type slashes yourself" AutoApply="false" />
-    <FlareMaskedField @bind-Value="_ip" Preset="MaskPreset.IpAddress" Label="IP address (preset)" />
-    <FlareMaskedField @bind-Value="_ssn" Preset="MaskPreset.Ssn" Label="SSN (preset)" />
+    <FlareMaskedField @bind-Value="_phone" Mask="+# (###) ###-##-##" Label="@GalleryStrings.Masked_Phone" Placeholder="@GalleryStrings.Masked_PhoneNumber" />
+    <FlareMaskedField @bind-Value="_card" Mask="####-####-####-####" Label="@GalleryStrings.Masked_CardNumber" Placeholder="@GalleryStrings.Masked_CardNumber" />
+    <FlareMaskedField @bind-Value="_date" Mask="##/##/####" Label="@GalleryStrings.Masked_Date" Placeholder="DD/MM/YYYY" />
+    <FlareMaskedField @bind-Value="_dateManual" Mask="##/##/####" Label="@GalleryStrings.Masked_DateAutoApply" Placeholder="@GalleryStrings.Masked_TypeSlashes" AutoApply="false" />
+    <FlareMaskedField @bind-Value="_ip" Preset="MaskPreset.IpAddress" Label="@GalleryStrings.Masked_IpPreset" />
+    <FlareMaskedField @bind-Value="_ssn" Preset="MaskPreset.Ssn" Label="@GalleryStrings.Masked_SsnPreset" />
     <FlareMaskedField @bind-Value="_controlled" Mask="###-###" Label="@GalleryStrings.InputMask_Controlled" Placeholder="123-456" />
     <FlareStack Row Gap="FlareSpacing.Small">
         <FlareButton Variant="ButtonVariant.Outlined" Size="FlareSize.Sm" OnClick="@(() => _controlled = "123456")">@GalleryStrings.Services_DynamicLoad</FlareButton>
@@ -12,7 +12,7 @@
     </FlareStack>
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.5rem">
-    Phone: @_phone · Card: @_card · Date: @_date · Manual: @_dateManual · IP: @_ip · SSN: @_ssn · Controlled: @_controlled
+    @string.Format(GalleryStrings.Masked_StatusFormat, _phone, _card, _date, _dateManual, _ip, _ssn, _controlled)
 </FlareText>
 
 @code {

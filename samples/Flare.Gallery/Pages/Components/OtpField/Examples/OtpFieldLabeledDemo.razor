@@ -1,13 +1,13 @@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="26rem">
     <FlareOtpField @bind-Value="_code" Length="6"
-                   Label="Verification code"
-                   HelperText="Enter the 6-digit code we sent to your phone."
+                   Label="@GalleryStrings.Otp_VerificationCode"
+                   HelperText="@GalleryStrings.Otp_EnterCodeHelper"
                    AutoComplete="one-time-code" />
 
     <FlareOtpField @bind-Value="_confirm" Length="6"
-                   Label="Confirm code (try anything but 123456)"
+                   Label="@GalleryStrings.Otp_ConfirmCode"
                    Required="true"
-                   ErrorText="@(_confirm.Length == 6 && _confirm != "123456" ? "That code is incorrect." : null)" />
+                   ErrorText="@(_confirm.Length == 6 && _confirm != "123456" ? GalleryStrings.Otp_ErrorIncorrectCode : null)" />
 
     <FlareOtpField Value="123456" ReadOnly="true" Label="@GalleryStrings.OtpField_ReadOnly"
                    AutoComplete="one-time-code" />

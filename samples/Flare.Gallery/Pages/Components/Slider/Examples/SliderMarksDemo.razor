@@ -1,11 +1,11 @@
 @* Marks places labeled ticks under the track at specific values (value -> label).
    A mark highlights when it falls inside the selected span. Works in range and vertical too. *@
 <FlareStack Gap="FlareSpacing.XLarge" MaxWidth="32rem">
-    <FlareSlider @bind-Value="_quality" Label="Quality" Min="0" Max="100" Step="25"
+    <FlareSlider @bind-Value="_quality" Label="@GalleryStrings.Slider_Quality" Min="0" Max="100" Step="25"
                  Stepper="true" Marks="_qualityMarks" />
 
     <FlareSlider Range="true" @bind-Value="_priceLow" @bind-ValueEnd="_priceHigh"
-                 Label="Price range" Min="0" Max="1000" Step="50" Format="C0"
+                 Label="@GalleryStrings.Slider_PriceRange" Min="0" Max="1000" Step="50" Format="C0"
                  Color="FlareColor.Tertiary" Marks="_priceMarks" />
 
     <FlareStack Row Wrap Gap="FlareSpacing.XLarge">

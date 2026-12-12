@@ -6,11 +6,11 @@
                       ValuesChanged="v => _selectedFruits = v.ToList()"
                       Chips="true"
                       Searchable="true"
-                      Label="Select fruits (chips)" />
+                      Label="@GalleryStrings.MultiSelect_SelectFruits" />
     @if (_selectedFruits.Any())
     {
         <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
-            Selected: @string.Join(", ", _selectedFruits)
+            @string.Format(GalleryStrings.MultiSelect_SelectedFormat, string.Join(", ", _selectedFruits))
         </FlareText>
     }
 </FlareStack>

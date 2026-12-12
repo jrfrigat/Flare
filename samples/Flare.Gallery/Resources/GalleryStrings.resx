@@ -6185,4 +6185,277 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Rtl_ChoiceGroup" xml:space="preserve"><value>Plan</value></data>
   <data name="Rtl_ChoiceA" xml:space="preserve"><value>Option A</value></data>
   <data name="Rtl_ChoiceB" xml:space="preserve"><value>Option B</value></data>
+  <data name="Snackbar_PositionTitle" xml:space="preserve"><value>Position and stack limit</value></data>
+  <data name="Snackbar_PositionDesc" xml:space="preserve"><value>Where the stack appears and how many messages it keeps; the oldest leaves first.</value></data>
+  <data name="Snackbar_PositionLabel" xml:space="preserve"><value>Position</value></data>
+  <data name="Snackbar_MaxVisibleLabel" xml:space="preserve"><value>Max visible messages</value></data>
+  <data name="Snackbar_PositionButton" xml:space="preserve"><value>Show four messages</value></data>
+  <data name="Snackbar_PosTopLeft" xml:space="preserve"><value>Top left</value></data>
+  <data name="Snackbar_PosTopCenter" xml:space="preserve"><value>Top center</value></data>
+  <data name="Snackbar_PosTopRight" xml:space="preserve"><value>Top right</value></data>
+  <data name="Snackbar_PosBottomLeft" xml:space="preserve"><value>Bottom left</value></data>
+  <data name="Snackbar_PosBottomCenter" xml:space="preserve"><value>Bottom center</value></data>
+  <data name="Snackbar_PosBottomRight" xml:space="preserve"><value>Bottom right</value></data>
+  <data name="Demo_Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Demo_Country" xml:space="preserve"><value>Country</value></data>
+  <data name="Demo_Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Demo_Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="Demo_Large" xml:space="preserve"><value>Large</value></data>
+  <data name="Demo_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Demo_Small" xml:space="preserve"><value>Small</value></data>
+  <data name="Demo_Bio" xml:space="preserve"><value>Bio</value></data>
+  <data name="Demo_RequiredField" xml:space="preserve"><value>Required field</value></data>
+  <data name="Demo_NoMatchingUsers" xml:space="preserve"><value>No matching users</value></data>
+  <data name="Demo_SearchUsers" xml:space="preserve"><value>Search users…</value></data>
+  <data name="Demo_TypeToSearch" xml:space="preserve"><value>Type to search…</value></data>
+  <data name="Demo_LabelBefore" xml:space="preserve"><value>Label before (Start)</value></data>
+  <data name="Demo_SizeExtraSmall" xml:space="preserve"><value>Extra small (xs)</value></data>
+  <data name="Demo_SizeSmall" xml:space="preserve"><value>Small (sm)</value></data>
+  <data name="Demo_SizeMedium" xml:space="preserve"><value>Medium (md, default)</value></data>
+  <data name="Demo_SizeLarge" xml:space="preserve"><value>Large (lg)</value></data>
+  <data name="Demo_SizeExtraLarge" xml:space="preserve"><value>Extra large (xl)</value></data>
+  <data name="Checkbox_CustomIcons" xml:space="preserve"><value>Custom icons (heart)</value></data>
+  <data name="Checkbox_OptionA" xml:space="preserve"><value>Option A</value></data>
+  <data name="Checkbox_OptionB" xml:space="preserve"><value>Option B</value></data>
+  <data name="Checkbox_SecondaryColor" xml:space="preserve"><value>Secondary color</value></data>
+  <data name="Radio_Alpha" xml:space="preserve"><value>Alpha</value></data>
+  <data name="Radio_Beta" xml:space="preserve"><value>Beta</value></data>
+  <data name="Radio_Designer" xml:space="preserve"><value>Designer</value></data>
+  <data name="Radio_Developer" xml:space="preserve"><value>Developer</value></data>
+  <data name="Radio_Enterprise" xml:space="preserve"><value>Enterprise</value></data>
+  <data name="Radio_First" xml:space="preserve"><value>First</value></data>
+  <data name="Radio_Free" xml:space="preserve"><value>Free</value></data>
+  <data name="Radio_LargeGrid" xml:space="preserve"><value>Large size (Xs..Xl grid)</value></data>
+  <data name="Radio_One" xml:space="preserve"><value>One</value></data>
+  <data name="Radio_PlanStacked" xml:space="preserve"><value>Plan (stacked)</value></data>
+  <data name="Radio_Pro" xml:space="preserve"><value>Pro</value></data>
+  <data name="Radio_QA" xml:space="preserve"><value>QA</value></data>
+  <data name="Radio_Second" xml:space="preserve"><value>Second</value></data>
+  <data name="Radio_TertiaryColorLabelBefore" xml:space="preserve"><value>Tertiary color + label before</value></data>
+  <data name="Radio_Three" xml:space="preserve"><value>Three</value></data>
+  <data name="Radio_Two" xml:space="preserve"><value>Two</value></data>
+  <data name="Switch_DarkMode" xml:space="preserve"><value>Dark mode</value></data>
+  <data name="Switch_LockedSetting" xml:space="preserve"><value>Locked setting</value></data>
+  <data name="Switch_Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Switch_Sync" xml:space="preserve"><value>Sync (check when on)</value></data>
+  <data name="Switch_TertiaryColor" xml:space="preserve"><value>Tertiary color</value></data>
+  <data name="Switch_ThemeIcons" xml:space="preserve"><value>Theme (sun / moon)</value></data>
+  <data name="Switch_WifiIcons" xml:space="preserve"><value>Wi-Fi (check / close)</value></data>
+  <data name="Slider_Brightness" xml:space="preserve"><value>Brightness</value></data>
+  <data name="Slider_CustomColor" xml:space="preserve"><value>Custom #E91E63</value></data>
+  <data name="Slider_DragHelper" xml:space="preserve"><value>Drag to adjust the screen brightness</value></data>
+  <data name="Slider_ErrorLabel" xml:space="preserve"><value>Error</value></data>
+  <data name="Slider_LevelStepper" xml:space="preserve"><value>Level (step 25, stepper + indicator)</value></data>
+  <data name="Slider_Levels" xml:space="preserve"><value>Levels</value></data>
+  <data name="Slider_NowPlaying" xml:space="preserve"><value>Now playing</value></data>
+  <data name="Slider_Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Slider_OutputLevel" xml:space="preserve"><value>Output level</value></data>
+  <data name="Slider_PriceRange" xml:space="preserve"><value>Price range</value></data>
+  <data name="Slider_PrimaryLabel" xml:space="preserve"><value>Primary (default)</value></data>
+  <data name="Slider_Quality" xml:space="preserve"><value>Quality</value></data>
+  <data name="Slider_RangeWheel" xml:space="preserve"><value>Range (wheel = low, Ctrl+wheel = high)</value></data>
+  <data name="Slider_RatingStepper" xml:space="preserve"><value>Rating (step 1, stepper)</value></data>
+  <data name="Slider_SecondaryLabel" xml:space="preserve"><value>Secondary</value></data>
+  <data name="Slider_SpeakerBalance" xml:space="preserve"><value>Speaker balance (L / R)</value></data>
+  <data name="Slider_SuccessLabel" xml:space="preserve"><value>Success</value></data>
+  <data name="Slider_Temperature" xml:space="preserve"><value>Temperature (indicator bubble)</value></data>
+  <data name="Slider_TertiaryLabel" xml:space="preserve"><value>Tertiary</value></data>
+  <data name="Slider_Threshold" xml:space="preserve"><value>Threshold</value></data>
+  <data name="Slider_TrimZero" xml:space="preserve"><value>Trim around 0</value></data>
+  <data name="Slider_ErrorMinimum" xml:space="preserve"><value>Value is below the allowed minimum</value></data>
+  <data name="Slider_XLargeLabel" xml:space="preserve"><value>XLarge</value></data>
+  <data name="Slider_XSmallDefault" xml:space="preserve"><value>XSmall (default)</value></data>
+  <data name="Slider_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Select_AllIngredients" xml:space="preserve"><value>All ingredients</value></data>
+  <data name="Select_AnyCake" xml:space="preserve"><value>Any cake</value></data>
+  <data name="Select_AnySize" xml:space="preserve"><value>Any size</value></data>
+  <data name="Select_CakeSearchable" xml:space="preserve"><value>Cake (searchable)</value></data>
+  <data name="Select_UrgencyHelper" xml:space="preserve"><value>Choose how urgent this task is</value></data>
+  <data name="Select_PriorityPlaceholder" xml:space="preserve"><value>Choose priority</value></data>
+  <data name="Select_FilledShared" xml:space="preserve"><value>Filled (shared with FlareField)</value></data>
+  <data name="Select_Ingredient" xml:space="preserve"><value>Ingredient</value></data>
+  <data name="Select_LimitedHeight" xml:space="preserve"><value>Limited height</value></data>
+  <data name="Select_NoHeightCap" xml:space="preserve"><value>No height cap</value></data>
+  <data name="Select_NotAvailable" xml:space="preserve"><value>Not available</value></data>
+  <data name="Select_Outlined" xml:space="preserve"><value>Outlined</value></data>
+  <data name="Select_Resizable" xml:space="preserve"><value>Resizable</value></data>
+  <data name="Select_SearchCountry" xml:space="preserve"><value>Search a country...</value></data>
+  <data name="Select_SelectRole" xml:space="preserve"><value>Select role…</value></data>
+  <data name="Select_Placeholder" xml:space="preserve"><value>Select…</value></data>
+  <data name="Select_Servings" xml:space="preserve"><value>Servings</value></data>
+  <data name="Select_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Select_StatusSearchable" xml:space="preserve"><value>Status (searchable)</value></data>
+  <data name="Select_ErrorRequired" xml:space="preserve"><value>This field is required</value></data>
+  <data name="MultiSelect_ChooseOneOrMore" xml:space="preserve"><value>Choose one or more.</value></data>
+  <data name="MultiSelect_CountriesGrouped" xml:space="preserve"><value>Countries (grouped by region)</value></data>
+  <data name="MultiSelect_Frameworks" xml:space="preserve"><value>Frameworks</value></data>
+  <data name="MultiSelect_Languages" xml:space="preserve"><value>Languages</value></data>
+  <data name="MultiSelect_PickLanguages" xml:space="preserve"><value>Pick languages</value></data>
+  <data name="MultiSelect_ErrorAtLeastOne" xml:space="preserve"><value>Please select at least one option.</value></data>
+  <data name="MultiSelect_SearchLanguages" xml:space="preserve"><value>Search languages...</value></data>
+  <data name="MultiSelect_SelectCountries" xml:space="preserve"><value>Select countries</value></data>
+  <data name="MultiSelect_SelectFruits" xml:space="preserve"><value>Select fruits (chips)</value></data>
+  <data name="Choice_FinishedStage" xml:space="preserve"><value>A finished stage commits on its own</value></data>
+  <data name="Choice_PendingCommit" xml:space="preserve"><value>A pending commit waits for your approval</value></data>
+  <data name="Choice_Allow" xml:space="preserve"><value>Allow</value></data>
+  <data name="Choice_AskMe" xml:space="preserve"><value>Ask me</value></data>
+  <data name="Choice_BlockRun" xml:space="preserve"><value>Block the run</value></data>
+  <data name="Choice_BothRunsProceed" xml:space="preserve"><value>Both runs proceed; overlapping edits are merged</value></data>
+  <data name="Choice_CommitAutomatically" xml:space="preserve"><value>Commit automatically</value></data>
+  <data name="Choice_CommitPolicy" xml:space="preserve"><value>Commit policy (two columns)</value></data>
+  <data name="Choice_HalfDay" xml:space="preserve"><value>Half a day or less</value></data>
+  <data name="Choice_NotAvailableYet" xml:space="preserve"><value>Not available yet</value></data>
+  <data name="Choice_OneFileHour" xml:space="preserve"><value>One file, under an hour</value></data>
+  <data name="Choice_ScopeOverlap" xml:space="preserve"><value>Scope-overlap policy</value></data>
+  <data name="Choice_OverlappingWaits" xml:space="preserve"><value>The overlapping card waits until the conflicting run finishes</value></data>
+  <data name="Choice_RunStartsApproval" xml:space="preserve"><value>The run starts only after you approve it</value></data>
+  <data name="Choice_WarnAndAsk" xml:space="preserve"><value>Warn and ask</value></data>
+  <data name="Choice_WithDisabledOption" xml:space="preserve"><value>With a disabled option</value></data>
+  <data name="TextField_Blur" xml:space="preserve"><value>Blur</value></data>
+  <data name="TextField_BoundToSwitch" xml:space="preserve"><value>Bound to switch</value></data>
+  <data name="TextField_DefaultVariant" xml:space="preserve"><value>Default variant</value></data>
+  <data name="TextField_DefaultFollowsTheme" xml:space="preserve"><value>Default: follows the theme.</value></data>
+  <data name="TextField_DenseMargin" xml:space="preserve"><value>Dense margin</value></data>
+  <data name="TextField_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="TextField_EmailPattern" xml:space="preserve"><value>Email (pattern + autocomplete + inputmode)</value></data>
+  <data name="TextField_EnterName" xml:space="preserve"><value>Enter name…</value></data>
+  <data name="TextField_ErrorExample" xml:space="preserve"><value>Error example</value></data>
+  <data name="TextField_FilledRegardless" xml:space="preserve"><value>Filled regardless of theme</value></data>
+  <data name="TextField_FilledVariant" xml:space="preserve"><value>Filled variant</value></data>
+  <data name="TextField_FilledHelper" xml:space="preserve"><value>Filled: surface container + bottom indicator.</value></data>
+  <data name="TextField_FillsContainer" xml:space="preserve"><value>Fills the container</value></data>
+  <data name="TextField_Focus" xml:space="preserve"><value>Focus</value></data>
+  <data name="TextField_FullWidthDefault" xml:space="preserve"><value>Full width (default)</value></data>
+  <data name="TextField_Debounce300" xml:space="preserve"><value>Immediate + debounce 300ms</value></data>
+  <data name="TextField_ImperativeFocus" xml:space="preserve"><value>Imperative focus</value></data>
+  <data name="TextField_InvalidStateOnly" xml:space="preserve"><value>Invalid (state only)</value></data>
+  <data name="TextField_KeepBrief" xml:space="preserve"><value>Keep it brief.</value></data>
+  <data name="TextField_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="TextField_OutlinedRegardless" xml:space="preserve"><value>Outlined regardless of theme</value></data>
+  <data name="TextField_OutlinedVariant" xml:space="preserve"><value>Outlined variant</value></data>
+  <data name="TextField_OutlinedHelper" xml:space="preserve"><value>Outlined: full border, brand outline on focus.</value></data>
+  <data name="TextField_ReadOnly" xml:space="preserve"><value>Read-only</value></data>
+  <data name="TextField_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="TextField_ShortBio" xml:space="preserve"><value>Short bio…</value></data>
+  <data name="TextField_ShownOnFocus" xml:space="preserve"><value>Shown only while focused (HelperTextOnFocus).</value></data>
+  <data name="TextField_SizedToContent" xml:space="preserve"><value>Sized to content</value></data>
+  <data name="TextField_ErrorRequired" xml:space="preserve"><value>This field is required.</value></data>
+  <data name="TextField_ToggleError" xml:space="preserve"><value>Toggle error state</value></data>
+  <data name="TextField_UsesActiveTheme" xml:space="preserve"><value>Uses the active theme's field style</value></data>
+  <data name="TextField_ValueNotAllowed" xml:space="preserve"><value>Value is not allowed</value></data>
+  <data name="TextField_VariantIndependent" xml:space="preserve"><value>Variant (theme-independent)</value></data>
+  <data name="TextField_WontShareEmail" xml:space="preserve"><value>We won't share your email.</value></data>
+  <data name="TextField_WithMessage" xml:space="preserve"><value>With message</value></data>
+  <data name="TextArea_AutoGrowMaxHeight" xml:space="preserve"><value>Auto-grow, MaxHeight 10rem</value></data>
+  <data name="TextArea_AutoGrowSixLines" xml:space="preserve"><value>Auto-grow, max 6 lines, outlined</value></data>
+  <data name="TextArea_GrowsThenScrolls" xml:space="preserve"><value>Grows up to 10rem, then scrolls...</value></data>
+  <data name="TextArea_TellUs" xml:space="preserve"><value>Tell us about yourself…</value></data>
+  <data name="TextArea_TypeSeveralLines" xml:space="preserve"><value>Type several lines — grows up to 6, then scrolls…</value></data>
+  <data name="Numeric_ClampOnBlur" xml:space="preserve"><value>Clamp 0..10 on blur</value></data>
+  <data name="Numeric_CurrencyDe" xml:space="preserve"><value>Currency (C2, de-DE)</value></data>
+  <data name="Numeric_CurrencyEn" xml:space="preserve"><value>Currency (C2, en-US)</value></data>
+  <data name="Numeric_Decimal" xml:space="preserve"><value>Decimal</value></data>
+  <data name="Numeric_Debounce400" xml:space="preserve"><value>Immediate + debounce 400ms</value></data>
+  <data name="Numeric_Integer" xml:space="preserve"><value>Integer</value></data>
+  <data name="Numeric_OutlinedStepper" xml:space="preserve"><value>Outlined + stepper</value></data>
+  <data name="Numeric_PercentP1" xml:space="preserve"><value>Percent (P1)</value></data>
+  <data name="Numeric_Percentage" xml:space="preserve"><value>Percentage</value></data>
+  <data name="Numeric_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Numeric_Quantity" xml:space="preserve"><value>Quantity (clearable, select-on-focus)</value></data>
+  <data name="Numeric_StoredAsPercent" xml:space="preserve"><value>Stored 0..1; shown as %</value></data>
+  <data name="Numeric_ThousandsEn" xml:space="preserve"><value>Thousands (N0, en-US)</value></data>
+  <data name="Numeric_Type999" xml:space="preserve"><value>Type 999, blur -&gt; 10</value></data>
+  <data name="Numeric_Weight" xml:space="preserve"><value>Weight</value></data>
+  <data name="Numeric_Kilogram" xml:space="preserve"><value>kg</value></data>
+  <data name="Masked_CardNumber" xml:space="preserve"><value>Card number</value></data>
+  <data name="Masked_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Masked_DateAutoApply" xml:space="preserve"><value>Date (AutoApply=false)</value></data>
+  <data name="Masked_IpPreset" xml:space="preserve"><value>IP address (preset)</value></data>
+  <data name="Masked_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Masked_PhoneNumber" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Masked_SsnPreset" xml:space="preserve"><value>SSN (preset)</value></data>
+  <data name="Masked_TypeSlashes" xml:space="preserve"><value>Type slashes yourself</value></data>
+  <data name="Otp_ConfirmCode" xml:space="preserve"><value>Confirm code (try anything but 123456)</value></data>
+  <data name="Otp_EnterCodeHelper" xml:space="preserve"><value>Enter the 6-digit code we sent to your phone.</value></data>
+  <data name="Otp_VerificationCode" xml:space="preserve"><value>Verification code</value></data>
+  <data name="Otp_InvalidCode" xml:space="preserve"><value>Invalid code. Expected 123456.</value></data>
+  <data name="Otp_ValuePrefix" xml:space="preserve"><value>Value:</value></data>
+  <data name="Otp_ValueFormat" xml:space="preserve"><value>Value: {0}</value></data>
+  <data name="Otp_CompleteFormat" xml:space="preserve"><value>Complete: {0}</value></data>
+  <data name="Otp_PinFormat" xml:space="preserve"><value>PIN: {0}</value></data>
+  <data name="Otp_Empty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="TagField_AddTags" xml:space="preserve"><value>Add tags…</value></data>
+  <data name="TagField_AddUpTo4" xml:space="preserve"><value>Add up to 4 skills…</value></data>
+  <data name="TagField_AssigneesAsync" xml:space="preserve"><value>Assignees (async suggestions)</value></data>
+  <data name="TagField_ErrorAtLeastOne" xml:space="preserve"><value>At least one tag is required</value></data>
+  <data name="TagField_ColoredChips" xml:space="preserve"><value>Colored chips, duplicates allowed</value></data>
+  <data name="TagField_CompactTags" xml:space="preserve"><value>Compact tags…</value></data>
+  <data name="TagField_PressEnter" xml:space="preserve"><value>Press Enter or comma to add a tag</value></data>
+  <data name="TagField_Readonly" xml:space="preserve"><value>Readonly</value></data>
+  <data name="TagField_SkillsMax4" xml:space="preserve"><value>Skills (max 4)</value></data>
+  <data name="TagField_SkillsStatic" xml:space="preserve"><value>Skills (static suggestions)</value></data>
+  <data name="TagField_Technologies" xml:space="preserve"><value>Technologies</value></data>
+  <data name="TagField_TypeAndEnter" xml:space="preserve"><value>Type and press Enter…</value></data>
+  <data name="TagField_WithError" xml:space="preserve"><value>With error</value></data>
+  <data name="TagField_SummaryFormat" xml:space="preserve"><value>Technologies: {0} | Skills: {1}</value></data>
+  <data name="Autocomplete_Assignee" xml:space="preserve"><value>Assignee</value></data>
+  <data name="Autocomplete_AsyncHelper" xml:space="preserve"><value>Async SearchFunc: results load as you type (the remote-source pattern).</value></data>
+  <data name="Autocomplete_City" xml:space="preserve"><value>City</value></data>
+  <data name="Autocomplete_CityAsync" xml:space="preserve"><value>City (async search)</value></data>
+  <data name="Autocomplete_CustomItemTemplate" xml:space="preserve"><value>Custom item template with avatar + email</value></data>
+  <data name="Autocomplete_FuzzyHelper" xml:space="preserve"><value>Fuzzy ranking: 'lo' puts London above Los Angeles; 'snfr' still finds San Francisco.</value></data>
+  <data name="Autocomplete_SelectOrType" xml:space="preserve"><value>Select or type to filter</value></data>
+  <data name="Autocomplete_TypeLetters" xml:space="preserve"><value>Type a few letters...</value></data>
+  <data name="Autocomplete_SelectedPrefix" xml:space="preserve"><value>Selected:</value></data>
+  <data name="Autocomplete_SelectedFormat" xml:space="preserve"><value>Selected: {0}</value></data>
+  <data name="Splitter_Console" xml:space="preserve"><value>Console</value></data>
+  <data name="Splitter_Customized" xml:space="preserve"><value>Customized</value></data>
+  <data name="Splitter_Editor" xml:space="preserve"><value>Editor</value></data>
+  <data name="Splitter_Horizontal" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="Splitter_Left" xml:space="preserve"><value>Left</value></data>
+  <data name="Splitter_Navigator" xml:space="preserve"><value>Navigator</value></data>
+  <data name="Splitter_Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="Splitter_Right" xml:space="preserve"><value>Right</value></data>
+  <data name="Splitter_Vertical" xml:space="preserve"><value>Vertical</value></data>
+  <data name="Splitter_FirstPaneText" xml:space="preserve"><value>First pane. Drag the divider to the right or left.</value></data>
+  <data name="Splitter_SecondPaneText" xml:space="preserve"><value>Second pane fills the remaining space.</value></data>
+  <data name="Splitter_FirstPaneBound" xml:space="preserve"><value>The first pane keeps the bound fraction when the container changes size.</value></data>
+  <data name="Splitter_SecondPaneRest" xml:space="preserve"><value>The second pane fills the rest.</value></data>
+  <data name="Splitter_FirstPaneFormat" xml:space="preserve"><value>First pane: {0}</value></data>
+  <data name="Splitter_FractionFormat" xml:space="preserve"><value>Fraction: {0}</value></data>
+  <data name="LayoutShell_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="LayoutShell_Users" xml:space="preserve"><value>Users</value></data>
+  <data name="LayoutShell_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="LayoutShell_Revenue" xml:space="preserve"><value>Revenue</value></data>
+  <data name="LayoutShell_Orders" xml:space="preserve"><value>Orders</value></data>
+  <data name="LayoutShell_MyApp" xml:space="preserve"><value>My App</value></data>
+  <data name="LayoutShell_Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="LayoutShell_ManualBindText" xml:space="preserve"><value>Manual bind</value></data>
+  <data name="LayoutShell_DrawerState" xml:space="preserve"><value>Drawer state is driven by the parent.</value></data>
+  <data name="LayoutShell_DrawerOpenFormat" xml:space="preserve"><value>Drawer open: {0}</value></data>
+  <data name="Demo_SizeLargeGrid" xml:space="preserve"><value>Large (Xs..Xl grid)</value></data>
+  <data name="Demo_SizeSmallGrid" xml:space="preserve"><value>Small (Xs..Xl grid)</value></data>
+  <data name="Checkbox_IndeterminateFormat" xml:space="preserve"><value>Indeterminate (bool? = {0})</value></data>
+  <data name="Switch_StatusFormat" xml:space="preserve"><value>Notifications: {0} | Dark mode: {1}</value></data>
+  <data name="SwitchIcons_StatusFormat" xml:space="preserve"><value>Wi-Fi: {0} | Sync: {1} | Theme: {2}</value></data>
+  <data name="Demo_Dark" xml:space="preserve"><value>dark</value></data>
+  <data name="Demo_Light" xml:space="preserve"><value>light</value></data>
+  <data name="Slider_BasicStatusFormat" xml:space="preserve"><value>Volume: {0} | Opacity: {1} | Zoom: {2}%</value></data>
+  <data name="Slider_InitStatusFormat" xml:space="preserve"><value>Balance: {0} | Trim: {1}</value></data>
+  <data name="Slider_WheelStatusFormat" xml:space="preserve"><value>Hover and turn the wheel; hold Ctrl to move the high handle. Volume: {0} | Range: {1} - {2}</value></data>
+  <data name="Select_ClearableStatusFormat" xml:space="preserve"><value>Selected: {0} / {1}</value></data>
+  <data name="Select_SelectedFormat" xml:space="preserve"><value>Selected: {0}</value></data>
+  <data name="Select_FilterFormat" xml:space="preserve"><value>Filter: {0} / {1} / {2}</value></data>
+  <data name="MultiSelect_SelectedFormat" xml:space="preserve"><value>Selected: {0}</value></data>
+  <data name="MultiSelect_CodesFormat" xml:space="preserve"><value>Codes: {0}</value></data>
+  <data name="Choice_StatusFormat" xml:space="preserve"><value>Scope: {0} · Commit: {1} · Size: {2}</value></data>
+  <data name="Numeric_LiveFormat" xml:space="preserve"><value>Live: {0}</value></data>
+  <data name="Numeric_ValueFormat" xml:space="preserve"><value>Value: {0}</value></data>
+  <data name="Masked_StatusFormat" xml:space="preserve"><value>Phone: {0} · Card: {1} · Date: {2} · Manual: {3} · IP: {4} · SSN: {5} · Controlled: {6}</value></data>
+  <data name="Demo_True" xml:space="preserve"><value>True</value></data>
+  <data name="Demo_False" xml:space="preserve"><value>False</value></data>
+  <data name="TextField_LiveValueFormat" xml:space="preserve"><value>Live value: {0}</value></data>
+  <data name="TextField_Editing" xml:space="preserve"><value>Editing…</value></data>
+  <data name="TextField_NativePatternHelp" xml:space="preserve"><value>Native pattern validation; email keyboard on mobile.</value></data>
+  <data name="Otp_ErrorIncorrectCode" xml:space="preserve"><value>That code is incorrect.</value></data>
 </root>

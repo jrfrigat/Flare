@@ -1,11 +1,11 @@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="28rem">
-    <FlareSlider @bind-Value="_volume" MouseWheel="true" Label="Volume" Min="0" Max="100" Step="5"
+    <FlareSlider @bind-Value="_volume" MouseWheel="true" Label="@GalleryStrings.Slider_Volume" Min="0" Max="100" Step="5"
                  StartIcon="@MaterialDesign3Icons.Regular.VolumeMute" EndIcon="@MaterialDesign3Icons.Regular.VolumeUp" ShowValue="true" />
     <FlareSlider @bind-Value="_low" @bind-ValueEnd="_high" MouseWheel="true" Range="true"
-                 Label="Range (wheel = low, Ctrl+wheel = high)" Min="0" Max="100" Step="5" ShowValue="true" />
+                 Label="@GalleryStrings.Slider_RangeWheel" Min="0" Max="100" Step="5" ShowValue="true" />
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.75rem">
-    Hover and turn the wheel; hold Ctrl to move the high handle. Volume: @_volume | Range: @_low - @_high
+    @string.Format(GalleryStrings.Slider_WheelStatusFormat, _volume, _low, _high)
 </FlareText>
 
 @code {

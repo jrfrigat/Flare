@@ -1,9 +1,9 @@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="32rem">
-    <FlareTagField @bind-Values="_tags" Label="Colored chips, duplicates allowed"
+    <FlareTagField @bind-Values="_tags" Label="@GalleryStrings.TagField_ColoredChips"
                    AllowDuplicates="true" ChipColor="ColorFor"
-                   Placeholder="Add tags…" />
-    <FlareTagField Values="@_fixed" Label="Disabled" Disabled="true" />
-    <FlareTagField TValue="string" Label="With error" ErrorText="At least one tag is required" />
+                   Placeholder="@GalleryStrings.TagField_AddTags" />
+    <FlareTagField Values="@_fixed" Label="@GalleryStrings.Demo_Disabled" Disabled="true" />
+    <FlareTagField TValue="string" Label="@GalleryStrings.TagField_WithError" ErrorText="@GalleryStrings.TagField_ErrorAtLeastOne" />
 </FlareStack>
 
 @code {

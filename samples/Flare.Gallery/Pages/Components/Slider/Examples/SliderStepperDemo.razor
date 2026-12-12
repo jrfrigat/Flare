@@ -1,10 +1,10 @@
 @* Stepper shows stop indicators at each Step; Indicator shows a value bubble on interaction. *@
 <FlareStack Gap="FlareSpacing.Large" MaxWidth="30rem">
-    <FlareSlider @bind-Value="_rating" Label="Rating (step 1, stepper)"
+    <FlareSlider @bind-Value="_rating" Label="@GalleryStrings.Slider_RatingStepper"
                  Min="0" Max="10" Step="1" Stepper="true" />
-    <FlareSlider @bind-Value="_level" Label="Level (step 25, stepper + indicator)"
+    <FlareSlider @bind-Value="_level" Label="@GalleryStrings.Slider_LevelStepper"
                  Min="0" Max="100" Step="25" Stepper="true" Indicator="true" />
-    <FlareSlider @bind-Value="_temp" Label="Temperature (indicator bubble)"
+    <FlareSlider @bind-Value="_temp" Label="@GalleryStrings.Slider_Temperature"
                  Min="16" Max="30" Step="0.5" Format="0.0" Indicator="true" />
 </FlareStack>
 

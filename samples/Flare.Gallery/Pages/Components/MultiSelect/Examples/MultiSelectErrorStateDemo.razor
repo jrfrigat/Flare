@@ -4,8 +4,8 @@
                       ItemLabel="x => x"
                       Values="_selectedError"
                       ValuesChanged="v => _selectedError = v.ToList()"
-                      Label="Required field"
-                      ErrorText="Please select at least one option." />
+                      Label="@GalleryStrings.Demo_RequiredField"
+                      ErrorText="@GalleryStrings.MultiSelect_ErrorAtLeastOne" />
 </FlareStack>
 
 @code {
