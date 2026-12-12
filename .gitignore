@@ -89,6 +89,9 @@ src/Flare.Components/wwwroot/css/flare-components.css
 
 # Generated: each theme's CSS bundle, concatenated from its components.imports.css
 src/Flare.Theme.*/wwwroot/css/components.css
+
+# Generated: IDE launch profiles for test hosts carry machine-specific ports
+tests/**/Properties/launchSettings.json
 /.aiko/
 /.mcp.json
 /.cursor/

@@ -30,6 +30,7 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
         await Expect(active).ToHaveCSSAsync("padding-top", "12px");
         await Expect(active).ToHaveCSSAsync("padding-bottom", "12px");
         await Expect(active).ToHaveCSSAsync("gap", "6px");
+        await Expect(active).ToHaveCSSAsync("border-top-left-radius", "4px");
         await Expect(inactive).ToHaveCSSAsync("font-weight", "400");
         await Expect(inactive).ToHaveCSSAsync("color", "rgb(66, 66, 66)");
         await Expect(light.Locator($".{Css.Classes.Tabs.BarWrap}")).ToHaveCSSAsync("border-bottom-width", "0px");
@@ -55,6 +56,8 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
         Assert.Equal("2px", await inactive.EvaluateAsync<string>(
             "el => getComputedStyle(el, '::before').height"));
         await Expect(inactive).ToHaveCSSAsync("background-color", "rgba(0, 0, 0, 0)");
+        // The selected tab takes the theme's active fill; Fluent leaves it transparent.
+        await Expect(active).ToHaveCSSAsync("background-color", "rgba(0, 0, 0, 0)");
     }
 
     [Fact]

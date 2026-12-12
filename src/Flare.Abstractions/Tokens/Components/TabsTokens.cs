@@ -63,8 +63,8 @@ public sealed record TabsTokens
     /// <summary>Bar divider color.</summary>
     [CssVar(Tabs.DividerColor)] public string DividerColor { get; init; } = Var(Css.Tokens.Color.SurfaceVariant);
 
-    /// <summary>Corner radius of a default (non-variant) tab. The variants carry their own shape: the
-    /// segmented pill, the outlined folder tab and the vertical strip each name theirs.</summary>
+    /// <summary>Corner radius of a default (non-variant) tab. The segmented pill and the outlined
+    /// folder tab carry radius tokens of their own.</summary>
     [CssVar(Tabs.TabRadius)] public string TabRadius { get; init; } = Var(Css.Tokens.Shape.Small);
 
     /// <summary>Background of the active default (non-variant) tab. Defaults to the <see cref="TrackBg"/>
