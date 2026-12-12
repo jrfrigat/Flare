@@ -37,16 +37,32 @@ public static class TokensToCss
     /// <summary>Static CSS for one palette (light + dark + optional high-contrast color schemes).</summary>
     public static string PaletteCss(Palette palette)
     {
+        PaletteTokens.Validate(palette);
         var sb = new StringBuilder();
-        Rule(sb, $".flare-palette-{palette.Id}", palette.Light.FlattenColors());
+        Rule(sb, $".flare-palette-{palette.Id}", WithOverrides(palette.Light.FlattenColors(), palette.Tokens));
         // Without its own high-contrast scheme a palette falls back to dark (Palette.ForMode); the dark rule
         // then names the high-contrast class as well, so the fallback costs a selector, not a copy of the tokens.
         var dark = $".flare-palette-{palette.Id}.flare-mode-dark";
         var highContrast = $".flare-palette-{palette.Id}.flare-mode-high-contrast";
-        Rule(sb, palette.HighContrast is null ? $"{dark}, {highContrast}" : dark, palette.Dark.FlattenColors());
+        Rule(sb, palette.HighContrast is null ? $"{dark}, {highContrast}" : dark,
+            WithOverrides(palette.Dark.FlattenColors(), palette.DarkTokens));
         if (palette.HighContrast is { } hc)
-            Rule(sb, highContrast, hc.FlattenColors());
+            Rule(sb, highContrast,
+                WithOverrides(hc.FlattenColors(), palette.HighContrastTokens ?? palette.DarkTokens));
         return sb.ToString();
+    }
+
+    // A theme's own variables are emitted into the theme rule; the palette's maps are emitted into the
+    // (later) palette rule, so they win the cascade by order. The theme defaults must therefore name
+    // roles, not literals, or a palette without an entry could not follow the active palette.
+    private static Dictionary<string, string> WithOverrides(
+        IReadOnlyDictionary<string, string> roles, IReadOnlyDictionary<string, string>? overrides)
+    {
+        if (overrides is not { Count: > 0 }) return new Dictionary<string, string>(roles);
+        var merged = new Dictionary<string, string>(roles, StringComparer.Ordinal);
+        foreach (var (key, value) in overrides)
+            merged[key] = value;
+        return merged;
     }
 
     /// <summary>
@@ -57,6 +73,9 @@ public static class TokensToCss
     public static string Bundle(IEnumerable<ITheme> themes, IEnumerable<Palette> palettes)
     {
         var sb = new StringBuilder();
+        // Themes first, then palettes: a palette's theme-private maps win over the theme defaults by
+        // cascade order (both selectors are single classes on the same root). Changing this order
+        // silently disables the override contract.
         foreach (var t in themes.OrderBy(t => ThemeLineage.Ids(t).Count)) sb.Append(ThemeCss(t));
         foreach (var p in palettes) sb.Append(PaletteCss(p));
         return sb.ToString();

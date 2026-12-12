@@ -238,6 +238,63 @@ public class ThemeServiceTests
         Assert.Equal("2px", injector.Custom[Css.Tokens.CardField.Radius]);
     }
 
+    // The palette is the color axis: its private map replaces the theme's default in the injected
+    // design, and the mode picks the map. This is what makes a foreign palette recolor a theme's own
+    // surfaces without the consumer overriding the theme.
+    [Fact]
+    public async Task PaletteTokenMap_IsMergedIntoTheInjectedDesignPerMode()
+    {
+        var injector = new FakeInjector();
+        var palette = Pal("p1") with
+        {
+            Tokens = new Dictionary<string, string> { ["--flare-test-token"] = "light-value" },
+            DarkTokens = new Dictionary<string, string> { ["--flare-test-token"] = "dark-value" },
+        };
+        var service = new ThemeService(injector, new FakeTheme("t1"), palette, ThemeMode.Light,
+            ThemeDelivery.Inject);
+
+        await service.SetModeAsync(ThemeMode.Light);
+        Assert.Equal("light-value", injector.LastDesign!.Extended["--flare-test-token"]);
+
+        await service.SetModeAsync(ThemeMode.Dark);
+        Assert.Equal("dark-value", injector.LastDesign!.Extended["--flare-test-token"]);
+    }
+
+    [Fact]
+    public async Task PaletteTokenMap_OverridesTheThemeExtendedValue()
+    {
+        var injector = new FakeInjector();
+        var theme = new FakeTheme("t1")
+        {
+            Design = Design() with
+            {
+                Extended = new Dictionary<string, string> { ["--flare-test-token"] = "theme-value" },
+            },
+        };
+        var palette = Pal("p1") with
+        {
+            Tokens = new Dictionary<string, string> { ["--flare-test-token"] = "palette-value" },
+        };
+        var service = new ThemeService(injector, theme, palette, ThemeMode.Light,
+            ThemeDelivery.Inject);
+
+        await service.SetPaletteAsync("p1");
+
+        Assert.Equal("palette-value", injector.LastDesign!.Extended["--flare-test-token"]);
+    }
+
+    [Fact]
+    public void RegisterPalette_RejectsAMalformedThemePrivateMap()
+    {
+        var service = Make(out _);
+        var bad = Pal("bad") with
+        {
+            Tokens = new Dictionary<string, string> { ["not-a-flare-token"] = "x" },
+        };
+
+        Assert.Throws<ArgumentException>(() => service.RegisterPalette(bad));
+    }
+
     [Fact]
     public void Constructor_SetsDefaults()
     {

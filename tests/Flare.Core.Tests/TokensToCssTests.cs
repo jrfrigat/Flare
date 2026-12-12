@@ -174,6 +174,53 @@ public class TokensToCssTests
         Assert.True(dark >= 0 && hc > dark, "the high-contrast rule must follow the dark rule it overrides");
     }
 
+    // A palette may carry theme-private overrides: a theme's own token defaults to a role, and the
+    // palette's value replaces it inside the palette rule (which the bundle emits after the theme).
+    [Fact]
+    public void PaletteCss_EmitsThemePrivateTokenMaps()
+    {
+        var css = TokensToCss.PaletteCss(new Palette
+        {
+            Id = "ocean", Name = "Ocean", Light = Colors("#0000FF"), Dark = Colors("#88AAFF"),
+            Tokens = new Dictionary<string, string> { ["--flare-test-token"] = "#123456" },
+            DarkTokens = new Dictionary<string, string> { ["--flare-test-token"] = "#654321" },
+        });
+
+        var darkStart = css.IndexOf($".flare-palette-ocean.{Css.Classes.Theme.ModeDark}", StringComparison.Ordinal);
+        Assert.True(darkStart > 0);
+        Assert.Contains("--flare-test-token:#123456;", css[..darkStart]);
+        Assert.Contains("--flare-test-token:#654321;", css[darkStart..]);
+    }
+
+    [Fact]
+    public void PaletteCss_HighContrastTokensReplaceTheDarkMapInTheHighContrastRule()
+    {
+        var css = TokensToCss.PaletteCss(new Palette
+        {
+            Id = "ocean", Name = "Ocean", Light = Colors("#0000FF"), Dark = Colors("#88AAFF"),
+            HighContrast = Colors("#FFFF00"),
+            Tokens = new Dictionary<string, string> { ["--flare-test-token"] = "light" },
+            DarkTokens = new Dictionary<string, string> { ["--flare-test-token"] = "dark" },
+            HighContrastTokens = new Dictionary<string, string> { ["--flare-test-token"] = "high-contrast" },
+        });
+
+        var hcStart = css.IndexOf($".flare-palette-ocean.{Css.Classes.Theme.ModeHighContrast}{{", StringComparison.Ordinal);
+        Assert.True(hcStart > 0);
+        Assert.Contains("--flare-test-token:high-contrast;", css[hcStart..]);
+    }
+
+    [Fact]
+    public void PaletteCss_RejectsAThemePrivateMapThatNamesAColorRole()
+    {
+        var palette = new Palette
+        {
+            Id = "ocean", Name = "Ocean", Light = Colors("#0000FF"), Dark = Colors("#88AAFF"),
+            Tokens = new Dictionary<string, string> { [Css.Tokens.Color.Primary] = "#123456" },
+        };
+
+        Assert.Throws<ArgumentException>(() => TokensToCss.PaletteCss(palette));
+    }
+
     // The progress track used to be painted with the secondary-container role directly, so a theme could only
     // recolor it by changing that role for everything else too.
     [Fact]

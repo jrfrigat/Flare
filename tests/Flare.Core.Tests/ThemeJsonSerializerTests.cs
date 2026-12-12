@@ -22,6 +22,25 @@ public sealed class ThemeJsonSerializerTests
         Assert.Equal(palette, restored);
     }
 
+    // The theme-private maps are part of the palette's public surface: an imported palette must keep
+    // them, or a saved custom palette would silently lose its overrides.
+    [Fact]
+    public void APaletteKeepsItsThemePrivateTokenMapsAcrossARoundTrip()
+    {
+        var palette = PaletteFactory.FromColors("brand", "Brand", "#6750A4") with
+        {
+            Tokens = new Dictionary<string, string> { ["--flare-test-token"] = "light" },
+            DarkTokens = new Dictionary<string, string> { ["--flare-test-token"] = "dark" },
+            HighContrastTokens = new Dictionary<string, string> { ["--flare-test-token"] = "high-contrast" },
+        };
+
+        var restored = ThemeJsonSerializer.ImportPalette(ThemeJsonSerializer.ExportPalette(palette));
+
+        Assert.Equal(palette.Tokens, restored.Tokens);
+        Assert.Equal(palette.DarkTokens, restored.DarkTokens);
+        Assert.Equal(palette.HighContrastTokens, restored.HighContrastTokens);
+    }
+
     [Fact]
     public void PaletteJsonKeepsTheCamelCaseNames()
     {

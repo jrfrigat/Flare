@@ -47,6 +47,9 @@ public sealed class ThemeService : IThemeService
     {
         _injector = injector;
         _theme = defaultTheme;
+        // Catch a malformed theme-private token map before it reaches the DOM: the map is a public
+        // extension point, so the boundary is the registration, not every render.
+        PaletteTokens.Validate(defaultPalette);
         _palette = defaultPalette;
         _mode = defaultMode;
         Delivery = delivery;
@@ -106,6 +109,7 @@ public sealed class ThemeService : IThemeService
     /// <summary>Registers a color palette so it can be activated by id.</summary>
     public void RegisterPalette(Palette palette)
     {
+        PaletteTokens.Validate(palette);
         lock (_lock)
         {
             if (_palettes.All(p => p.Id != palette.Id))
@@ -195,6 +199,7 @@ public sealed class ThemeService : IThemeService
 
     private async Task UpsertDynamicPaletteAsync(Palette dynamic)
     {
+        PaletteTokens.Validate(dynamic);
         lock (_lock)
         {
             _palettes.RemoveAll(p => p.Id == Palette.DynamicId);
@@ -275,6 +280,16 @@ public sealed class ThemeService : IThemeService
             var design = _theme.Design;
             if (IsDark && _theme.ExtendedDarkOverride is { } darkExt)
                 design = design with { Extended = darkExt };
+            // The palette is the color axis: a theme's private token defaults to a role, and the
+            // palette's map replaces that default for this mode. Applying it after the theme's dark
+            // override keeps both the mode flip and the palette's own values.
+            if (PaletteTokens.For(_palette, _mode, _systemDark) is { Count: > 0 } paletteTokens)
+            {
+                var merged = new Dictionary<string, string>(design.Extended, StringComparer.Ordinal);
+                foreach (var (key, value) in paletteTokens)
+                    merged[key] = value;
+                design = design with { Extended = merged };
+            }
             await _injector.InjectAsync(design, ResolveColors());
         }
 

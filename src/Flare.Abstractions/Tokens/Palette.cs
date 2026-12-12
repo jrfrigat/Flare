@@ -40,6 +40,26 @@ public sealed record Palette
     public ColorScheme? HighContrast { get; init; }
 
     /// <summary>
+    /// Theme-private CSS variables this palette overrides in light mode. The names come from the
+    /// theme's own token set (for example <c>FluentCssVars</c>); a theme that does not know a name
+    /// ignores it. A theme's private color token defaults to a palette role, so a palette without an
+    /// entry still follows the palette. Color roles themselves belong in <see cref="ColorScheme"/>.
+    /// </summary>
+    public IReadOnlyDictionary<string, string>? Tokens { get; init; }
+
+    /// <summary>
+    /// Dark-mode overrides of <see cref="Tokens"/>. The high-contrast mode falls back to this map when
+    /// <see cref="HighContrastTokens"/> is not set.
+    /// </summary>
+    public IReadOnlyDictionary<string, string>? DarkTokens { get; init; }
+
+    /// <summary>
+    /// High-contrast overrides of <see cref="Tokens"/>, used only when the palette also defines a
+    /// <see cref="HighContrast"/> scheme; otherwise high contrast uses <see cref="DarkTokens"/>.
+    /// </summary>
+    public IReadOnlyDictionary<string, string>? HighContrastTokens { get; init; }
+
+    /// <summary>
     /// Optional href of a static CSS asset shipping this palette (build-time delivery).
     /// Null for palettes generated/registered at runtime (delivered via injected style).
     /// </summary>
