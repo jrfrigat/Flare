@@ -96,7 +96,7 @@
                                                 @onkeydown="args => TabKeyAsync(args, group, tabKey)">
                                             @if (legacyTemplate is not null)
                                             {
-                                                <span @onclick="() => { }" @onclick:stopPropagation="true">
+                                                <span @onclick="() => { }" @onclick:stopPropagation>
                                                     <FlareDragHandle Class="@DockCss.Grip">&#x22EE;</FlareDragHandle>
                                                 </span>
                                                 @if (adaptiveTabs)
@@ -169,7 +169,7 @@
                 var group = entry.Group!;
                 var targetsId = ZoneId(group.Key, "targets");
                 <div @key="targetsId" class="@DockCss.Targets @OverlayClass(entry)" style="@entry.BodyStyle"
-                     hidden="@entry.Collapsed" aria-hidden="true">
+                     hidden="@entry.Collapsed" aria-hidden>
                     @foreach (var zone in BodyZones.Where(AllowsZone))
                     {
                         <FlareDropZone @key="zone" Target="@ZoneId(group.Key, zone)" Class="@DockCss.Target"

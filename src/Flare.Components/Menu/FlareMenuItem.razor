@@ -22,7 +22,7 @@
        @attributes="AdditionalAttributes">
         @if (Checked.HasValue)
         {
-            <span class="@Css.Classes.Menu.ItemCheck" aria-hidden="true">
+            <span class="@Css.Classes.Menu.ItemCheck" aria-hidden>
                 @if (Checked.Value)
                 {
                     <FlareIconView Value="FlareIcons.Check" Class="@Css.Classes.Menu.ItemCheckIcon" />
@@ -36,7 +36,7 @@
         <span class="@Css.Classes.Menu.ItemLabel">@ChildContent</span>
         @if (!string.IsNullOrWhiteSpace(Shortcut))
         {
-            <span class="@Css.Classes.Menu.ItemShortcut" id="@_shortcutId" aria-hidden="true">@Shortcut</span>
+            <span class="@Css.Classes.Menu.ItemShortcut" id="@_shortcutId" aria-hidden>@Shortcut</span>
         }
     </a>
 }
@@ -56,7 +56,7 @@ else
             @attributes="AdditionalAttributes">
         @if (Checked.HasValue)
         {
-            <span class="@Css.Classes.Menu.ItemCheck" aria-hidden="true">
+            <span class="@Css.Classes.Menu.ItemCheck" aria-hidden>
                 @if (Checked.Value)
                 {
                     <FlareIconView Value="FlareIcons.Check" Class="@Css.Classes.Menu.ItemCheckIcon" />
@@ -70,7 +70,7 @@ else
         <span class="@Css.Classes.Menu.ItemLabel">@ChildContent</span>
         @if (!string.IsNullOrWhiteSpace(Shortcut))
         {
-            <span class="@Css.Classes.Menu.ItemShortcut" id="@_shortcutId" aria-hidden="true">@Shortcut</span>
+            <span class="@Css.Classes.Menu.ItemShortcut" id="@_shortcutId" aria-hidden>@Shortcut</span>
         }
     </button>
 }
@@ -94,7 +94,7 @@ else
     /// <summary>Alias for <see cref="IconColor"/>; when set (non-default) it overrides <see cref="IconColor"/>.</summary>
     [Parameter] public FlareColor LeadingIconColor { get; set; } = FlareColor.Default;
     /// <summary>Whether clicking the item closes the menu. Set <see langword="false"/> to keep the menu open
-    /// for a toggle-style or multi-action item. Default <see langword="true"/>.</summary>
+    /// for a toggle-style or multi-action item. Default <see langword/>.</summary>
     [Parameter] public bool AutoClose { get; set; } = true;
     /// <summary>Callback raised when the menu item is clicked.</summary>
     [Parameter] public EventCallback OnClick { get; set; }
@@ -103,7 +103,7 @@ else
     /// it as the item's description, so the shortcut is announced with the label.</summary>
     [Parameter] public string? Shortcut { get; set; }
     /// <summary>Makes the item checkable. <see langword="null"/> (the default) renders a plain
-    /// <c>menuitem</c>; <see langword="true"/> or <see langword="false"/> renders a
+    /// <c>menuitem</c>; <see langword/> or <see langword="false"/> renders a
     /// <c>menuitemcheckbox</c> whose <c>aria-checked</c> reports the value. The state is controlled:
     /// clicking raises <see cref="OnClick"/> without flipping it, and the host updates the value. A
     /// checkable item reserves a leading check slot in both states, so its label does not move when the

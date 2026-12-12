@@ -28,7 +28,7 @@
     @* Screen-reader announcements for sort/filter/page changes. *@
     <div role="status" aria-live="polite" class="@Css.Classes.Visually.Hidden">@_ariaAnnouncement</div>
     <!-- Column descriptors render nothing visually -->
-    <CascadingValue Value="@this" IsFixed="true">
+    <CascadingValue Value="@this" IsFixed>
         @Columns
         @Grouping
     </CascadingValue>
@@ -137,8 +137,8 @@
                        into every nested field - datagrid.css used to copy four of its six declarations
                        instead, and silently dropped the two focus ones. *@
                     <tr class="@Css.Classes.DataGrid.FilterRow @Css.Classes.Input.VariantOutlined"
-                        @onkeydown:stopPropagation="true"
-                        @onmouseup:stopPropagation="true">
+                        @onkeydown:stopPropagation
+                        @onmouseup:stopPropagation>
                         @if (RowDetailTemplate != null)
                         {
                             <th class="@Css.Classes.DataGrid.FilterTh"></th>
@@ -225,7 +225,7 @@
                         {
                             <td class="@Css.Classes.DataGrid.DetailToggle">
                                 <button type="button" class="@Css.Classes.DataGrid.DetailBtn"
-                                        @onclick:stopPropagation="true"
+                                        @onclick:stopPropagation
                                         @onclick="@(() => ToggleRowDetail(rowKey))"
                                         aria-expanded="@(isExpandedDetail ? "true" : "false")">
                                     <FlareIconView Value="@(isExpandedDetail ? FlareIcons.ExpandLess : FlareIcons.ExpandMore)" />
@@ -234,7 +234,7 @@
                         }
                         @if (SelectionMode == SelectionMode.Multiple)
                         {
-                            <td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdSelect" @onclick:stopPropagation="true"><FlareCheckbox TValue="bool" Value="@selected" ValueChanged="@((bool _) => HandleRowClickAsync(item))" /></td>
+                            <td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdSelect" @onclick:stopPropagation><FlareCheckbox TValue="bool" Value="@selected" ValueChanged="@((bool _) => HandleRowClickAsync(item))" /></td>
                         }
                         @for (var colIdx = 0; colIdx < bodyColumns.Count; colIdx++)
                         {
@@ -273,9 +273,9 @@
                                           tabindex="0"
                                           aria-expanded="@(expanded ? "true" : "false")"
                                           aria-label="@(CoreText[expanded ? "Tree_Collapse" : "Tree_Expand"])"
-                                          @onclick:stopPropagation="true"
+                                          @onclick:stopPropagation
                                           @onclick="@(() => ToggleExpandAsync(item))"
-                                          @onkeydown:stopPropagation="true"
+                                          @onkeydown:stopPropagation
                                           @onkeydown="@(async e => { if (e.Key is "Enter" or " ") await ToggleExpandAsync(item); })">
                                         <FlareIconView Value="@(expanded ? Tree!.ExpandedIcon : Tree!.CollapsedIcon)" />
                                     </span>
@@ -311,7 +311,7 @@
                         }
                         @if (inlineEditEnabled)
                         {
-                            <td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdEditActions" @onclick:stopPropagation="true">
+                            <td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdEditActions" @onclick:stopPropagation>
                                 @RenderEditActions(item)
                             </td>
                         }
@@ -413,7 +413,7 @@
                             </tr>
                         }
                     }
-                    <tr aria-hidden="true">
+                    <tr aria-hidden>
                         <td class="@Css.Classes.DataGrid.SentinelCell">
                             <div @ref="_infiniteSentinel" class="@Css.Classes.DataGrid.Sentinel"></div>
                         </td>
@@ -447,7 +447,7 @@
                         <tr>
                             <td colspan="@(_bandedColumnCount == 0 ? 1 : _bandedColumnCount)" class="@Css.Classes.DataGrid.Empty">
                                 @if (EmptyStateContent is not null) { @EmptyStateContent }
-                                else { <FlareEmptyState Title="@CoreText["DataGrid_NoData"]" Compact="true" /> }
+                                else { <FlareEmptyState Title="@CoreText["DataGrid_NoData"]" Compact /> }
                             </td>
                         </tr>
                     }
@@ -532,7 +532,7 @@
                                 }
                                 else
                                 {
-                                    <FlareEmptyState Title="@CoreText["DataGrid_NoData"]" Compact="true" />
+                                    <FlareEmptyState Title="@CoreText["DataGrid_NoData"]" Compact />
                                 }
                             </td>
                         </tr>
@@ -606,7 +606,7 @@
                               Values="@SelectedFilterValues(ctx.Key)"
                               ValuesChanged="@(v => OnSelectFilterChanged(ctx.Key, v))"
                               Placeholder="@(FilterPlaceholder ?? CoreText["DataGrid_FilterPlaceholder"])"
-                              Chips="true" Searchable="true" />
+                              Chips Searchable />
         }
         else if (ctx.Type == ColumnFilterType.Number)
         {
@@ -724,7 +724,7 @@
                       tabindex="0"
                       aria-label="@CoreText["DataGrid_ResizeColumn", string.IsNullOrWhiteSpace(col.Title) ? col.Key : col.Title]"
                       aria-valuemin="40"
-                      @onclick:stopPropagation="true"></span>
+                      @onclick:stopPropagation></span>
             }
             @if (FilterMode == DataGridFilterMode.Menu && col.Filterable)
             {

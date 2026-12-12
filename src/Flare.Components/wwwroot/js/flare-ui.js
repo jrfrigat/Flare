@@ -197,7 +197,7 @@ export function registerTabScroller(root, dotNetRef) {
         const focused = document.activeElement;
         const target = focused?.matches?.('[role="tab"]') && focused.closest('[role="tablist"]') === bar
             ? focused
-            : bar.querySelector('[role="tab"][aria-selected="true"]');
+            : bar.querySelector('[role="tab"][aria-selected]');
         if (target) revealTab(bar, target);
     };
     const onResize = () => { revealCurrent(); onScroll(); };

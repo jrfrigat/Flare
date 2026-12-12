@@ -11,9 +11,9 @@
     <CascadingValue Value="ActiveCloseContext">
     <div data-flare-backdrop data-flare-top-layer="modal" class="@_scrimClass" @onclick="HandleScrimClick"
          @ref="_scrimEl">
-        <div class="@BuildCssClass(_sizeClass, _positionClass, _draggableClass, _fillClass, _hasCloseClass, PanelClass)" style="@Style" @onclick:stopPropagation="true"
+        <div class="@BuildCssClass(_sizeClass, _positionClass, _draggableClass, _fillClass, _hasCloseClass, PanelClass)" style="@Style" @onclick:stopPropagation
              @attributes="AdditionalAttributes"
-             role="dialog" aria-modal="true" tabindex="-1"
+             role="dialog" aria-modal tabindex="-1"
              aria-labelledby="@(string.IsNullOrEmpty(Title) ? null : _titleId)"
              aria-label="@(string.IsNullOrEmpty(Title) ? AriaLabel : null)"
              aria-describedby="@_contentId"
@@ -21,7 +21,7 @@
              @ref="_dialogEl">
             @if (ShowGrabber && Position == DialogPosition.Bottom)
             {
-                <div class="@Css.Classes.Dialog.Grabber" aria-hidden="true"></div>
+                <div class="@Css.Classes.Dialog.Grabber" aria-hidden></div>
             }
             @if (ShowCloseButton)
             {
@@ -32,7 +32,7 @@
             }
             @if (IconContent is not null)
             {
-                <div class="@Css.Classes.Dialog.Icon" aria-hidden="true">@IconContent</div>
+                <div class="@Css.Classes.Dialog.Icon" aria-hidden>@IconContent</div>
             }
             @if (_showHeader)
             {
@@ -105,7 +105,7 @@
     [Parameter] public bool CloseOnScrimClick { get; set; } = true;
     /// <summary>Closes the dialog when the Escape key is pressed.</summary>
     [Parameter] public bool CloseOnEsc { get; set; } = true;
-    /// <summary>Dismisses the dialog automatically when the app navigates to a new route. Default <see langword="true"/>.</summary>
+    /// <summary>Dismisses the dialog automatically when the app navigates to a new route. Default <see langword/>.</summary>
     [Parameter] public bool CloseOnNavigation { get; set; } = true;
     /// <summary>Shows a built-in close (X) button in the top corner of the panel.</summary>
     [Parameter] public bool ShowCloseButton { get; set; }
@@ -114,7 +114,7 @@
     /// <summary>Lets the user resize the dialog from a bottom-right gripper.</summary>
     [Parameter] public bool Resizable { get; set; }
     /// <summary>Optional guard consulted before UI, programmatic or internal-navigation closure. Return
-    /// <see langword="true"/> to allow the close or <see langword="false"/> to veto it (e.g. to keep the
+    /// <see langword/> to allow the close or <see langword="false"/> to veto it (e.g. to keep the
     /// dialog open while there are unsaved changes).</summary>
     [Parameter] public Func<DialogCloseReason, ValueTask<bool>>? BeforeClose { get; set; }
     /// <summary>Shares registered close guards with a service handle. Null creates a context owned

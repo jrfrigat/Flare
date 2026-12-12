@@ -47,7 +47,7 @@
                 @if (tab.Closeable)
                 {
                     <button type="button" class="@Css.Classes.Tabs.TabClose" tabindex="-1" disabled="@tab.Disabled"
-                            @onclick="@(() => CloseTab(tab))" @onclick:stopPropagation="true" aria-label="@($"{CoreText["Aria_CloseTab"]}: {tab.Label}")">
+                            @onclick="@(() => CloseTab(tab))" @onclick:stopPropagation aria-label="@($"{CoreText["Aria_CloseTab"]}: {tab.Label}")">
                         <FlareIconView Value="FlareIcons.Close" />
                     </button>
                 }

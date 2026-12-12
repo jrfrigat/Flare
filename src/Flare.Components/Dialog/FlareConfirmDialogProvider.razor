@@ -5,14 +5,14 @@
 @inject IOverlayJsService Overlay
 @inject IScrollService Scroll
 
-<CascadingValue Value="this" IsFixed="true">
+<CascadingValue Value="this" IsFixed>
     @ChildContent
     @if (_current is { } request)
     {
         <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Confirmdialog.Backdrop"
              @onclick="@(() => Respond(request, false))" @ref="_backdropEl">
-            <div class="@Css.Classes.Confirmdialog.Root" @onclick:stopPropagation="true"
-                 role="alertdialog" aria-modal="true"
+            <div class="@Css.Classes.Confirmdialog.Root" @onclick:stopPropagation
+                 role="alertdialog" aria-modal
                  aria-labelledby="@_titleId"
                  aria-describedby="@_bodyId"
                  tabindex="-1"

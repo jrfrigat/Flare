@@ -17,7 +17,7 @@
          @onfocusin="HandleItemsFocusIn" @onfocusout="HandleItemsFocusOut">
         <div class="@Css.Classes.Navigation.GroupItemsInner">
             @* Cascade self so descendant links (and nested groups) can auto-expand this group. *@
-            <CascadingValue Value="this" IsFixed="true">
+            <CascadingValue Value="this" IsFixed>
                 @ChildContent
             </CascadingValue>
         </div>

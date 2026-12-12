@@ -87,16 +87,16 @@
                        @oninput="HandleInputAsync"
                        @onfocus="OnInputFocus"
                        @onkeydown="HandleKeyDownAsync"
-                       @onkeydown:stopPropagation="true"
+                       @onkeydown:stopPropagation
                        @attributes="(Searchable ? FieldInputAttributes.Forwardable(InputAttributes) : null)" />
             }
             @if (Clearable && !Disabled && !ReadOnly && Current is not null)
             {
                 <button type="button" class="@Css.Classes.Autocomplete.Clear"
                         tabindex="-1" aria-label="@CoreText["Input_Clear"]"
-                        @onclick="HandleClearAsync" @onclick:stopPropagation="true"
-                        @onmousedown:preventDefault="true">
-                    <span aria-hidden="true">&#x2715;</span>
+                        @onclick="HandleClearAsync" @onclick:stopPropagation
+                        @onmousedown:preventDefault>
+                    <span aria-hidden>&#x2715;</span>
                 </button>
             }
             @* A real button, not a decorative glyph. The container's click only ever OPENS in the
@@ -106,10 +106,10 @@
                differently by every screen reader. Not focusable, so hiding it strands nothing. *@
             <button type="button" class="@Css.Classes.Input.Arrow"
                     tabindex="-1"
-                    aria-hidden="true"
+                    aria-hidden
                     disabled="@(Disabled || ReadOnly)"
-                    @onmousedown:preventDefault="true"
-                    @onclick="ToggleOpenAsync" @onclick:stopPropagation="true">
+                    @onmousedown:preventDefault
+                    @onclick="ToggleOpenAsync" @onclick:stopPropagation>
                 <FlareIconView Value="@(_state.IsOpen ? FlareIcons.ExpandLess : FlareIcons.ExpandMore)" />
             </button>
         </div>
@@ -127,14 +127,14 @@
                                  IsDisabled="_state.Collection.IsDisabled"
                                  Label="ResolveLabel"
                                  ItemTemplate="RowTemplate"
-                                 ShowCheck="true"
+                                 ShowCheck
                                  OptionClass="@Css.Classes.Select.Option"
-                                 Virtualize="true"
+                                 Virtualize
                                  VirtualizeThreshold="VirtualizeThreshold"
                                  AriaLabelledBy="@(_hasLabel ? _labelId : null)"
                                  OnSelect="HandleSelectAsync"
                                  OnHighlight="HandleHover"
-                                 PreventMouseDownDefault="true">
+                                 PreventMouseDownDefault>
                     <EmptyContent>
                         @if (Searchable && !string.IsNullOrEmpty(_state.Input))
                         {

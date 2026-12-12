@@ -2,7 +2,7 @@
 @inherits FlareComponentBase
 
 <div class="@BuildCssClass(_fillClass)" style="@Style" @attributes="AdditionalAttributes">
-    <CascadingValue Value="@this" IsFixed="true">
+    <CascadingValue Value="@this" IsFixed>
         @ChildContent
     </CascadingValue>
 </div>

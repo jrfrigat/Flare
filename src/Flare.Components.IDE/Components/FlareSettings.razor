@@ -4,7 +4,7 @@
 <FlareSplitPane Class="@BuildCssClass()" Style="@Style" Fraction="0.25" MaxSize="22rem" @attributes="AdditionalAttributes">
     <FirstPaneContent>
         <div class="@Css.Classes.Ide.Settings.Navigation">
-            <FlareTextField Size="FlareSize.Sm" Type="search" Immediate="true"
+            <FlareTextField Size="FlareSize.Sm" Type="search" Immediate
                             Label="@IdeText["Settings_Search"]" Value="@_query" ValueChanged="SetQuery" />
             <div class="@Css.Classes.Ide.Settings.CategoryList">
                 @if (_visible.Count > 0)

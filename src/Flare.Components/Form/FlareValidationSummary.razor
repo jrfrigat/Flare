@@ -22,7 +22,7 @@
                            control, not just to its position in the page, so a long form is navigable
                            from the summary with Tab and Enter. *@
                         <a class="@Css.Classes.Validation.SummaryLink" href="#@targetId"
-                           @onclick="() => FocusFieldAsync(targetId)" @onclick:preventDefault="true">@message</a>
+                           @onclick="() => FocusFieldAsync(targetId)" @onclick:preventDefault>@message</a>
                     }
                 </li>
             }

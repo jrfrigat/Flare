@@ -10,8 +10,8 @@
 <ul class="@BuildCssClass()"
     data-flare-file-drop-ignore
     style="@Style"
-    @ondragover:preventDefault="true"
-    @ondrop:preventDefault="true"
+    @ondragover:preventDefault
+    @ondrop:preventDefault
     @attributes="AdditionalAttributes">
     @foreach (var item in Items)
     {

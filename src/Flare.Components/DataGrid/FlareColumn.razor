@@ -7,7 +7,7 @@
    produces no visible markup here - the grid renders the composite grid in the column's cell. *@
 @if (Composite is not null)
 {
-    <CascadingValue Name="CompositeHost" Value="@((FlareColumnBase)this)" IsFixed="true">
+    <CascadingValue Name="CompositeHost" Value="@((FlareColumnBase)this)" IsFixed>
         @Composite
     </CascadingValue>
 }

@@ -14,7 +14,7 @@
         data-flare-caption="@_kindValue"
         @onclick="OnClick"
         @onmousedown="HandleMouseDown"
-        @onmousedown:stopPropagation="true"
+        @onmousedown:stopPropagation
         @attributes="AdditionalAttributes">
     <span class="@Css.Classes.Ide.CaptionButton.Icon">
         @if (ChildContent is not null)

@@ -89,26 +89,26 @@
                        @oninput="HandleInputAsync"
                        @onfocus="OnInputFocus"
                        @onkeydown="HandleKeyDownAsync"
-                       @onkeydown:stopPropagation="true"
+                       @onkeydown:stopPropagation
                        @attributes="(Searchable ? FieldInputAttributes.Forwardable(InputAttributes) : null)" />
             }
             @if (Clearable && !Disabled && !ReadOnly && _selected.Count > 0)
             {
                 <button type="button" class="@Css.Classes.Autocomplete.Clear"
                         tabindex="-1" aria-label="@CoreText["Input_Clear"]"
-                        @onclick="HandleClearAsync" @onclick:stopPropagation="true"
-                        @onmousedown:preventDefault="true">
-                    <span aria-hidden="true">&#x2715;</span>
+                        @onclick="HandleClearAsync" @onclick:stopPropagation
+                        @onmousedown:preventDefault>
+                    <span aria-hidden>&#x2715;</span>
                 </button>
             }
             @* A real button - see FlareSelect: the container click only ever opens in searchable mode. *@
             @* Decorative, and deliberately absent from the accessibility tree - see FlareSelect. *@
             <button type="button" class="@Css.Classes.Input.Arrow"
                     tabindex="-1"
-                    aria-hidden="true"
+                    aria-hidden
                     disabled="@(Disabled || ReadOnly)"
-                    @onmousedown:preventDefault="true"
-                    @onclick="ToggleOpenAsync" @onclick:stopPropagation="true">
+                    @onmousedown:preventDefault
+                    @onclick="ToggleOpenAsync" @onclick:stopPropagation>
                 <FlareIconView Value="@(_state.IsOpen ? FlareIcons.ExpandLess : FlareIcons.ExpandMore)" />
             </button>
         </div>
@@ -126,15 +126,15 @@
                                  IsDisabled="_state.Collection.IsDisabled"
                                  Label="ResolveLabel"
                                  ItemTemplate="ItemTemplate"
-                                 ShowCheckbox="true"
-                                 Multiselectable="true"
+                                 ShowCheckbox
+                                 Multiselectable
                                  OptionClass="@Css.Classes.Multiselect.Option"
-                                 Virtualize="true"
+                                 Virtualize
                                  VirtualizeThreshold="VirtualizeThreshold"
                                  AriaLabelledBy="@(_hasLabel ? _labelId : null)"
                                  OnSelect="HandleSelectAsync"
                                  OnHighlight="HandleHover"
-                                 PreventMouseDownDefault="true">
+                                 PreventMouseDownDefault>
                     <HeaderContent>
                         @if (ShowSelectAll && _state.Collection.Count > 0)
                         {
@@ -144,12 +144,12 @@
                                  aria-selected="@(tri == TriState.All ? "true" : "false")"
                                  aria-checked="@(tri == TriState.All ? "true" : tri == TriState.Some ? "mixed" : "false")"
                                  @onclick="ToggleSelectAllAsync"
-                                 @onclick:stopPropagation="true"
+                                 @onclick:stopPropagation
                                  @onmousedown:preventDefault="Searchable">
                                 <span class="@Css.Classes.Listbox.Checkbox"
                                       data-checked="@(tri == TriState.All ? "true" : null)"
                                       data-indeterminate="@(tri == TriState.Some ? "true" : null)"
-                                      aria-hidden="true"></span>
+                                      aria-hidden></span>
                                 <span>@CoreText["MultiSelect_SelectAll"]</span>
                             </div>
                         }

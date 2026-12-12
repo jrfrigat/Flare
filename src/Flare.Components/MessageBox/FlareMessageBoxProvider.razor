@@ -10,10 +10,10 @@
 {
     <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Msgbox.Scrim"
          @onclick="@(() => Respond(req, req.Kind == MessageBoxKind.Alert))" @ref="_scrimEl">
-        <div class="@Css.Classes.Msgbox.Root" @onclick:stopPropagation="true"
+        <div class="@Css.Classes.Msgbox.Root" @onclick:stopPropagation
              @onkeydown="@(e => OnKeyDown(req, e))"
              role="@(req.Kind == MessageBoxKind.Alert ? "alertdialog" : "dialog")"
-             aria-modal="true"
+             aria-modal
              aria-labelledby="@_titleId"
              aria-describedby="@_contentId"
              tabindex="-1"

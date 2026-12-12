@@ -176,11 +176,11 @@
                  aria-setsize="@_optionCount"
                  aria-posinset="@(row.OptionIndex + 1)"
                  @onclick="() => OnSelect.InvokeAsync(item)"
-                 @onclick:stopPropagation="true"
+                 @onclick:stopPropagation
                  @onmousemove="() => OnHighlight.InvokeAsync(row.OptionIndex)">
                 @if (ShowCheckbox)
                 {
-                    <span class="@Css.Classes.Listbox.Checkbox" data-checked="@(sel ? "true" : null)" aria-hidden="true"></span>
+                    <span class="@Css.Classes.Listbox.Checkbox" data-checked="@(sel ? "true" : null)" aria-hidden></span>
                 }
                 @if (ItemTemplate is not null)
                 {

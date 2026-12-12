@@ -5,7 +5,7 @@
 @* Bands render no visible markup of their own: they cascade themselves so nested FlareColumn /
    FlareColumnBand children register into Children (in declaration order). The grid reads that tree
    to build the banded header. *@
-<CascadingValue Value="this" IsFixed="true">
+<CascadingValue Value="this" IsFixed>
     @ChildContent
 </CascadingValue>
 

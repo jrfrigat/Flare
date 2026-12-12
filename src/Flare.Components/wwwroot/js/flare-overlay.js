@@ -76,14 +76,14 @@ export function removePopupLayer(id) {
     }
 }
 
-// The focused trigger of an open popup still reports aria-expanded="true" before the popup registers its
+// The focused trigger of an open popup still reports aria-expanded before the popup registers its
 // layer, which crosses a Blazor round trip. The C# key handler closes the list in that window, so the
 // dialog underneath must not read the same Escape as its own. Only a control that OWNS a popup counts:
 // a disclosure - an accordion header, a tree item, a detail row - also carries aria-expanded, and Escape
 // there closes the dialog.
 const _focusedPopupOwner = (e) => {
     if (!(e.target instanceof Element)) return false;
-    const owner = e.target.closest('[aria-expanded="true"]');
+    const owner = e.target.closest('[aria-expanded]');
     if (!owner) return false;
     return owner.hasAttribute('aria-haspopup')
         || owner.getAttribute('role') === 'combobox'
@@ -219,7 +219,7 @@ export function trapFocus(id, dialogEl, background = false) {
     if (stacked) return;
 
     // A roving grid or composite widget owns its starting cursor. Do not focus navigation first.
-    const initial = dialogEl.querySelector('[data-flare-initial-focus="true"]:not([disabled])');
+    const initial = dialogEl.querySelector('[data-flare-initial-focus]:not([disabled])');
     if (initial && visibleFocusTarget(initial)) initial.focus({ preventScroll: true });
     else focusFirstInDialog(dialogEl);
 }

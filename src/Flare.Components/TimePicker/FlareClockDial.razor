@@ -31,7 +31,7 @@
 </div>
 
 <div class="@Css.Classes.ClockDial.Dial" role="slider" tabindex="0" @ref="_dial"
-     data-flare-initial-focus="true"
+     data-flare-initial-focus
      aria-valuetext="@_valueText"
      aria-label="@(_mode == DialMode.Hour ? CoreText["TimePicker_Hours"] : CoreText["TimePicker_Minutes"])"
      aria-valuemin="@(_mode == DialMode.Hour && !Is24Hour ? 1 : 0)"

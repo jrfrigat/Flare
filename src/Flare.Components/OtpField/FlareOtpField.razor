@@ -41,7 +41,7 @@
                        @onfocus="@(() => _active = idx)"
                        @onblur="@(() => _active = -1)"
                        @onpaste="@(e => OnPaste(e, idx))"
-                       @onpaste:preventDefault="true" />
+                       @onpaste:preventDefault />
             }
         </div>
     </Field>

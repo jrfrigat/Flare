@@ -7,10 +7,10 @@
               OnValidSubmit="HandleValidSubmit"
               OnInvalidSubmit="HandleInvalidSubmit">
         <DataAnnotationsValidator />
-        <CascadingValue Value="this" IsFixed="true">
+        <CascadingValue Value="this" IsFixed>
             @* Fields register their control ids here so the validation summary can link a message to
                the field that produced it. *@
-            <CascadingValue Value="_fieldRegistry" IsFixed="true">
+            <CascadingValue Value="_fieldRegistry" IsFixed>
                 <FlareSizeScope Size="@Size">
                     @ChildContent
                 </FlareSizeScope>

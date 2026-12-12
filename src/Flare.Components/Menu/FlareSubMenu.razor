@@ -8,7 +8,7 @@
          @onmouseenter="ShowSubmenu"
          @onmouseleave="ScheduleHide"
          @onclick="OpenFromPointerAsync"
-         @onclick:stopPropagation="true"
+         @onclick:stopPropagation
          aria-haspopup="menu"
          aria-expanded="@_open.ToString().ToLowerInvariant()"
          aria-controls="@_panelId"
@@ -35,9 +35,9 @@
              @onfocusin="HandlePanelFocusIn"
              @onfocusout="HandlePanelFocusOut"
              @onkeydown="HandleSubmenuKeyDown"
-             @onkeydown:stopPropagation="true"
-             @onkeydown:preventDefault="true">
-            <CascadingValue Value="_menuContext" IsFixed="true">
+             @onkeydown:stopPropagation
+             @onkeydown:preventDefault>
+            <CascadingValue Value="_menuContext" IsFixed>
                 <CascadingValue Value="@_focusedItem" Name="MenuFocusedItem">
                     @ChildContent
                 </CascadingValue>

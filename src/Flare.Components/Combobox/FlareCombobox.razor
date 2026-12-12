@@ -51,8 +51,8 @@
             {
                 <button type="button" class="@Css.Classes.Autocomplete.Clear"
                         tabindex="-1" aria-label="@CoreText["Input_Clear"]"
-                        @onmousedown:preventDefault="true" @onclick="HandleClearAsync">
-                    <span aria-hidden="true">&#x2715;</span>
+                        @onmousedown:preventDefault @onclick="HandleClearAsync">
+                    <span aria-hidden>&#x2715;</span>
                 </button>
             }
             @if (_searching)
@@ -72,7 +72,7 @@
                         aria-expanded="@(_state.IsOpen ? "true" : "false")"
                         aria-controls="@(_state.IsOpen ? _listboxId : null)"
                         disabled="@(Disabled || ReadOnly)"
-                        @onmousedown:preventDefault="true"
+                        @onmousedown:preventDefault
                         @onclick="ToggleOpenAsync">
                     <FlareIconView Value="@(_state.IsOpen ? FlareIcons.ExpandLess : FlareIcons.ExpandMore)" />
                 </button>
@@ -92,13 +92,13 @@
                                  IsDisabled="_state.Collection.IsDisabled"
                                  Label="ResolveLabel"
                                  ItemTemplate="ItemTemplate"
-                                 ShowCheck="true"
-                                 Virtualize="true"
+                                 ShowCheck
+                                 Virtualize
                                  VirtualizeThreshold="VirtualizeThreshold"
                                  AriaLabelledBy="@(_hasLabel ? _labelId : null)"
                                  OnSelect="HandleSelectAsync"
                                  OnHighlight="HandleHover"
-                                 PreventMouseDownDefault="true">
+                                 PreventMouseDownDefault>
                     <EmptyContent>
                         @if (!_searching && !string.IsNullOrEmpty(_state.Input))
                         {

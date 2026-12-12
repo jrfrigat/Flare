@@ -12,7 +12,7 @@
     @* Keyed by request identity (records compare by value, and a double click queues two equal ones) so
        the next queued request opens a fresh dialog: Escape, focus trap and focus are set up on open. *@
     <FlareDialog @key="System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(req)"
-                 Visible="true"
+                 Visible
                  Title="@req.Title"
                  VisibleChanged="@(visible => HandleRequestVisibleChanged(req, visible))">
         <ChildContent>
@@ -40,8 +40,8 @@
     @* The instance is cascaded around the whole dialog, not only its body, so a control passed
        through DialogOptions.HeaderContent can close the dialog the same way the body does. The key
        moves to the wrapper because that is now the top-level element of the loop iteration. *@
-    <CascadingValue @key="dialog.Id" Value="dialog" IsFixed="true">
-        <FlareDialog Visible="true"
+    <CascadingValue @key="dialog.Id" Value="dialog" IsFixed>
+        <FlareDialog Visible
                      Title="@(dialog.Options.TitleProvider is { } title ? title() : dialog.Title)"
                      AriaLabel="@dialog.Options.AriaLabel"
                      HeaderContent="@dialog.Options.HeaderContent"

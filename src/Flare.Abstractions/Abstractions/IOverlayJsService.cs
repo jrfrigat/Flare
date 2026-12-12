@@ -27,7 +27,7 @@ public interface IOverlayJsService : IAsyncDisposable
     /// <summary>Traps Tab focus within <paramref name="container"/> and focuses its first focusable element.</summary>
     /// <param name="id">A stable id identifying this focus trap.</param>
     /// <param name="container">The element to trap focus within.</param>
-    /// <param name="background">When <see langword="true"/> and another trap is already active, the trap
+    /// <param name="background">When <see langword/> and another trap is already active, the trap
     /// is stacked under it and does not take focus: the element above (a modal layer) keeps the keyboard
     /// until it closes. Used when a surface that is already open turns into a modal underneath a dialog.</param>
     ValueTask TrapFocusAsync(string id, ElementReference container, bool background = false);

@@ -15,9 +15,9 @@
 *@
 @* The scoped service is created once; the subtree follows the scoped theme through its own holder and version
    (see ThemeState), so a render of the scope's parent does not re-render every component in it. *@
-<CascadingValue Value="@_state" IsFixed="true">
+<CascadingValue Value="@_state" IsFixed>
 <CascadingValue Value="@_snapshot.Version" Name="@ThemeState.VersionName" IsFixed="false">
-<CascadingValue Value="@_scoped" IsFixed="true">
+<CascadingValue Value="@_scoped" IsFixed>
     <CascadingValue Value="@_snapshot" IsFixed="false">
         <div class="@_cssClass" style="@Style" data-flare-theme="@_theme.Id">
             @ChildContent

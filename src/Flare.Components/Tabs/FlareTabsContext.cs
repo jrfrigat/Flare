@@ -1,7 +1,7 @@
 namespace Flare.Components;
 
 /// <summary>
-/// Cascading context passed from FlareTabs to FlareTab children with IsFixed="true".
+/// Cascading context passed from FlareTabs to FlareTab children with IsFixed.
 /// Carries a snapshot of the active tab and a callback to activate a tab.
 /// NOTE: Because tabs register themselves by object reference, the context is rebuilt
 /// whenever the active tab changes so children receive an updated snapshot.

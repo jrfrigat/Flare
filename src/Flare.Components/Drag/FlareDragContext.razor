@@ -3,7 +3,7 @@
 @inherits FlareLocalizedComponentBase
 @inject Flare.Components.Services.IDragDropJsService DragDrop
 
-<CascadingValue Value="_coordinator" IsFixed="true">
+<CascadingValue Value="_coordinator" IsFixed>
     <div @ref="_root" class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes">
         @ChildContent
         @if (KeyboardReorder)

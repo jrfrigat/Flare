@@ -18,8 +18,8 @@
              @onkeydown="HandleMenuKeyDown" @onkeydown:preventDefault="_ownsKeyboard"
              @onkeydown:stopPropagation="@(ParentMenuContext is not null)">
             @* Panel content starts a new menu scope. Its menus are independent of the bar. *@
-            <CascadingValue TValue="FlareMenuBarContext" Value="null" IsFixed="true">
-                <CascadingValue Value="_menuContext" IsFixed="true">
+            <CascadingValue TValue="FlareMenuBarContext" Value="null" IsFixed>
+                <CascadingValue Value="_menuContext" IsFixed>
                     <CascadingValue Value="@_focusedItem" Name="MenuFocusedItem">
                         @ChildContent
                     </CascadingValue>

@@ -24,7 +24,7 @@
     <div class="@Css.Classes.Slider.Row">
         @if (StartIcon is not null)
         {
-            <span class="@Css.Classes.Slider.Icon @Css.Classes.Slider.IconStart" aria-hidden="true">
+            <span class="@Css.Classes.Slider.Icon @Css.Classes.Slider.IconStart" aria-hidden>
                 <FlareIconView Value="StartIcon" />
             </span>
         }
@@ -32,7 +32,7 @@
              @onwheel="HandleWheel" @onwheel:preventDefault="@(MouseWheel && !Disabled)">
             <div class="@Css.Classes.Slider.TrackWrap"
                  style="--_pct:@(_lowPct.ToString("F2", CultureInfo.InvariantCulture))%;--_pct-end:@(_highPct.ToString("F2", CultureInfo.InvariantCulture))%;--_init:@(_initPercent.ToString("F2", CultureInfo.InvariantCulture))%">
-                <div class="@Css.Classes.Slider.Rail" aria-hidden="true">
+                <div class="@Css.Classes.Slider.Rail" aria-hidden>
                     @foreach (var seg in _segments)
                     {
                         <span class="@(seg.Active ? $"{Css.Classes.Slider.Seg} {Css.Classes.Slider.SegActive}" : $"{Css.Classes.Slider.Seg} {Css.Classes.Slider.SegInactive}")"
@@ -88,7 +88,7 @@
 
                 @if (Stepper)
                 {
-                    <div class="@Css.Classes.Slider.Ticks" aria-hidden="true">
+                    <div class="@Css.Classes.Slider.Ticks" aria-hidden>
                         @foreach (var stop in _stops)
                         {
                             <span class="@(stop.Active ? $"{Css.Classes.Slider.Tick} {Css.Classes.Slider.TickActive}" : Css.Classes.Slider.Tick)"
@@ -99,7 +99,7 @@
 
                 @if (_marks.Count > 0)
                 {
-                    <div class="@Css.Classes.Slider.Marks" aria-hidden="true">
+                    <div class="@Css.Classes.Slider.Marks" aria-hidden>
                         @foreach (var mark in _marks)
                         {
                             <span class="@(mark.Active ? $"{Css.Classes.Slider.Mark} {Css.Classes.Slider.MarkActive}" : Css.Classes.Slider.Mark)"
@@ -110,17 +110,17 @@
 
                 @if (Indicator)
                 {
-                    <div class="@Css.Classes.Slider.Bubble" aria-hidden="true">@_lowText</div>
+                    <div class="@Css.Classes.Slider.Bubble" aria-hidden>@_lowText</div>
                     @if (Range)
                     {
-                        <div class="@Css.Classes.Slider.Bubble @Css.Classes.Slider.BubbleHigh" aria-hidden="true">@_highText</div>
+                        <div class="@Css.Classes.Slider.Bubble @Css.Classes.Slider.BubbleHigh" aria-hidden>@_highText</div>
                     }
                 }
             </div>
         </div>
         @if (EndIcon is not null)
         {
-            <span class="@Css.Classes.Slider.Icon @Css.Classes.Slider.IconEnd" aria-hidden="true">
+            <span class="@Css.Classes.Slider.Icon @Css.Classes.Slider.IconEnd" aria-hidden>
                 <FlareIconView Value="EndIcon" />
             </span>
         }
@@ -137,7 +137,7 @@
        their bands. IsFixed: the collection instance never changes identity. *@
     @if (Zones is not null)
     {
-        <CascadingValue TValue="IFlareZoneHost" Value="_zones" IsFixed="true">@Zones</CascadingValue>
+        <CascadingValue TValue="IFlareZoneHost" Value="_zones" IsFixed>@Zones</CascadingValue>
     }
 </div>
 

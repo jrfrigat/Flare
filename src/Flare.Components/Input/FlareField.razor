@@ -17,7 +17,7 @@
    fragment that renders nothing is still not null. That built an empty support row whose column gap made
    every text field 4px taller than the select beside it. *@
 @{
-    RenderFragment _counter = @<span class="@Css.Classes.Input.Counter" aria-hidden="true">@_charCount@(MaxLength > 0 ? $"/{MaxLength}" : null)</span>;
+    RenderFragment _counter = @<span class="@Css.Classes.Input.Counter" aria-hidden>@_charCount@(MaxLength > 0 ? $"/{MaxLength}" : null)</span>;
 }
 
 <FlareFieldChrome Variant="Variant" Size="EffectiveSize"
@@ -78,7 +78,7 @@
                         aria-label="@(CoreText["Input_Clear"])"
                         tabindex="-1"
                         @onclick="HandleClear">
-                    <span aria-hidden="true">&#x2715;</span>
+                    <span aria-hidden>&#x2715;</span>
                 </button>
             }
             @if (TrailingIcon is not null)

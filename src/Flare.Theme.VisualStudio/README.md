@@ -82,7 +82,7 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   stroke toward the shell's text colour, and a disabled field dims all four sides to the divider. The
   Xs..Xl ramp is 24/24/28/36/44px - the same as the buttons, a Flare decision (2026-11-22) that
   replaces the measured 20/22/23/26/30px ladder; the text follows the same grid, and a label sits
-  above the well unless `FloatingLabel="true"` is set.
+  above the well unless `FloatingLabel` is set.
 - **Selection popups are the VS 2026 dropdown.** The Select, MultiSelect and Combobox triggers are the
   theme's fields; the open list is the measured menu - a 6px `#2C2C2C` panel with 22px rows on a 24px
   pitch and 4px hover pills. A selected row takes the accent fill and its on-accent label, and the

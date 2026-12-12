@@ -10,9 +10,9 @@
 
 <span class="@Css.Classes.DataGrid.FilterWidget"
       @ref="_widgetRef"
-      @onclick:stopPropagation="true"
-      @onkeydown:stopPropagation="true"
-      @onmouseup:stopPropagation="true">
+      @onclick:stopPropagation
+      @onkeydown:stopPropagation
+      @onmouseup:stopPropagation>
     <button type="button"
             @ref="_triggerRef"
             class="@Css.Classes.DataGrid.FilterTrigger @(Active ? Css.Classes.DataGrid.FilterTriggerActive : "")"
@@ -42,7 +42,7 @@
         </span>
 
         <div class="@Css.Classes.DataGrid.FilterMenuField">
-            <FlareField TValue="string" Type="search" Size="@ChromeSize" Immediate="true"
+            <FlareField TValue="string" Type="search" Size="@ChromeSize" Immediate
                         Placeholder="@CoreText["DataGrid_Search"]"
                         Value="@_search"
                         ValueChanged="@(v => _search = v ?? "")" />
@@ -86,7 +86,7 @@
         @if (ShowValueField)
         {
             <div class="@Css.Classes.DataGrid.FilterMenuField">
-                <FlareField TValue="string" Size="@ChromeSize" Immediate="true"
+                <FlareField TValue="string" Size="@ChromeSize" Immediate
                             Placeholder="@CoreText["DataGrid_FilterValue"]"
                             Value="@_value"
                             ValueChanged="@(v => _value = v ?? "")" />
@@ -96,7 +96,7 @@
         @if (ShowSecondValueField)
         {
             <div class="@Css.Classes.DataGrid.FilterMenuField">
-                <FlareField TValue="string" Size="@ChromeSize" Immediate="true"
+                <FlareField TValue="string" Size="@ChromeSize" Immediate
                             Placeholder="@CoreText["DataGrid_FilterValue2"]"
                             Value="@_value2"
                             ValueChanged="@(v => _value2 = v ?? "")" />

@@ -8,7 +8,7 @@
     @* The version tells the avatars that the registration counters were reset. Without it a child whose
        own parameters did not change is skipped by Blazor's diff after Max grows, so a previously hidden
        avatar never re-registers and stays hidden. *@
-    <CascadingValue Value="@this" IsFixed="true">
+    <CascadingValue Value="@this" IsFixed>
         <CascadingValue Value="_registrationVersion" Name="FlareAvatarGroupVersion">
             @ChildContent
         </CascadingValue>
@@ -19,7 +19,7 @@
              role="img"
              aria-label="@_overflowLabel"
              title="@_overflowLabel">
-            <span class="@Css.Classes.Avatar.Initials" aria-hidden="true">+@_overflow</span>
+            <span class="@Css.Classes.Avatar.Initials" aria-hidden>+@_overflow</span>
         </div>
     }
 </div>
