@@ -1,0 +1,36 @@
+@* Open/OpenChanged make the tooltip a controlled surface; the six aligned placements finish the
+   twelve-position set. *@
+<FlareStack Gap="FlareSpacing.Large">
+    <FlareStack Row Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+        <FlareButton OnClick="@(() => _open = !_open)">@GalleryStrings.Tooltip_ControlledToggle</FlareButton>
+        <FlareTooltip Content="@GalleryStrings.Tooltip_ControlledContent" Open="_open" OpenChanged="@(v => _open = v)">
+            <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Tooltip_ControlledAnchor</FlareButton>
+        </FlareTooltip>
+    </FlareStack>
+
+    <FlareStack Row Justify="FlareJustifyContent.Center" Gap="FlareSpacing.Small" Wrap
+                Padding="FlareSpacing.Custom" PaddingValue="3rem 1.5rem">
+        <FlareTooltip Content="@GalleryStrings.Tooltip_Aligned" Placement="Placement.TopEnd">
+            <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Tooltip_TopEndButton</FlareButton>
+        </FlareTooltip>
+        <FlareTooltip Content="@GalleryStrings.Tooltip_Aligned" Placement="Placement.BottomStart">
+            <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Tooltip_BottomStartButton</FlareButton>
+        </FlareTooltip>
+        <FlareTooltip Content="@GalleryStrings.Tooltip_Aligned" Placement="Placement.LeftStart">
+            <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Tooltip_LeftStartButton</FlareButton>
+        </FlareTooltip>
+        <FlareTooltip Content="@GalleryStrings.Tooltip_Aligned" Placement="Placement.LeftEnd">
+            <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Tooltip_LeftEndButton</FlareButton>
+        </FlareTooltip>
+        <FlareTooltip Content="@GalleryStrings.Tooltip_Aligned" Placement="Placement.RightStart">
+            <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Tooltip_RightStartButton</FlareButton>
+        </FlareTooltip>
+        <FlareTooltip Content="@GalleryStrings.Tooltip_Aligned" Placement="Placement.RightEnd">
+            <FlareButton Variant="ButtonVariant.Outlined">@GalleryStrings.Tooltip_RightEndButton</FlareButton>
+        </FlareTooltip>
+    </FlareStack>
+</FlareStack>
+
+@code {
+    private bool _open;
+}

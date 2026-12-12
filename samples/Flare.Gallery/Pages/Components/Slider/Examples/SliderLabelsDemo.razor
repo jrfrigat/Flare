@@ -1,0 +1,26 @@
+@* LabelContent replaces the plain caption with arbitrary markup; the range form takes a caption for
+   each end, and For names the model property the value edits. *@
+<FlareStack Gap="FlareSpacing.Large" MaxWidth="24rem">
+    <FlareSlider @bind-Value="_model.Volume" For="@(() => _model.Volume)">
+        <LabelContent>
+            <FlareStack Row Justify="FlareJustifyContent.SpaceBetween" Gap="FlareSpacing.Small">
+                <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Slider_Volume</FlareText>
+                <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelMedium">@_model.Volume</FlareText>
+            </FlareStack>
+        </LabelContent>
+    </FlareSlider>
+    <FlareSlider @bind-Value="_from" @bind-ValueEnd="_to" Range="true"
+                 Label="@GalleryStrings.Slider_Range"
+                 RangeStartLabel="@GalleryStrings.Slider_From" RangeEndLabel="@GalleryStrings.Slider_To" />
+</FlareStack>
+
+@code {
+    private readonly VolumeModel _model = new();
+    private double _from = 20;
+    private double _to = 70;
+
+    private sealed class VolumeModel
+    {
+        public double Volume { get; set; } = 40;
+    }
+}

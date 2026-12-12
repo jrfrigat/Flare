@@ -1,0 +1,17 @@
+@* A right-to-left region built from the same controls: labels, icons, selection and pagination all
+   mirror through the shared logical properties. The wrapper only sets the dir attribute. *@
+<FlareStack dir="rtl" Gap="FlareSpacing.Medium" MaxWidth="26rem">
+    <FlareTextField Label="@GalleryStrings.Rtl_Field" />
+    <FlareSelect TValue="string" Items="_roles" ItemLabel="x => x" Label="@GalleryStrings.Rtl_Select" />
+    <FlareRadioGroup TValue="string" @bind-Value="_plan" Label="@GalleryStrings.Rtl_ChoiceGroup" Inline="true">
+        <FlareRadio TValue="string" Value="@("a")" Label="@GalleryStrings.Rtl_ChoiceA" />
+        <FlareRadio TValue="string" Value="@("b")" Label="@GalleryStrings.Rtl_ChoiceB" />
+    </FlareRadioGroup>
+    <FlarePagination Current="_page" CurrentChanged="@(p => _page = p)" TotalPages="5" />
+</FlareStack>
+
+@code {
+    private readonly List<string> _roles = ["Engineer", "Designer", "QA"];
+    private string? _plan = "a";
+    private int _page = 2;
+}

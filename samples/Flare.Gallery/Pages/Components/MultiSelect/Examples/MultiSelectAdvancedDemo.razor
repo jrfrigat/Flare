@@ -1,0 +1,32 @@
+@* The advanced selection surface: a selection cap with its rejection callback, a custom chip, a
+   disabled item and a rank function for the search. *@
+<FlareStack Gap="FlareSpacing.Medium" MaxWidth="24rem">
+    <FlareMultiSelect TValue="string"
+                      Items="_items"
+                      ItemLabel="x => x"
+                      Values="_selected"
+                      ValuesChanged="v => _selected = v.ToList()"
+                      Label="@GalleryStrings.MultiSelect_AdvancedLabel"
+                      Chips="true"
+                      Searchable="true"
+                      MaxSelections="3"
+                      OnMaxSelectionsReached="@(() => _limitHit = true)"
+                      ItemDisabled="@(x => x == "Peach")"
+                      RankFunc="@((item, query) => item.StartsWith(query, StringComparison.OrdinalIgnoreCase) ? 2 : 0)">
+        <ChipTemplate Context="item">
+            <FlareText Typo="TypographyScale.LabelMedium">@item</FlareText>
+        </ChipTemplate>
+    </FlareMultiSelect>
+    @if (_limitHit)
+    {
+        <FlareText Color="FlareColor.Error" Typo="TypographyScale.BodySmall">
+            @GalleryStrings.MultiSelect_MaxReached
+        </FlareText>
+    }
+</FlareStack>
+
+@code {
+    private readonly List<string> _items = ["Apple", "Banana", "Cherry", "Date", "Elderberry", "Fig", "Peach"];
+    private List<string> _selected = [];
+    private bool _limitHit;
+}

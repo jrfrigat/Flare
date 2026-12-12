@@ -1,0 +1,37 @@
+@* An alert body is a RenderFragment, so it can hold the actions the message asks for. Dismissible
+   shows the close control; OnDismiss reports the dismissal back to the page. *@
+<FlareStack Gap="FlareSpacing.Small" MaxWidth="32rem">
+    @if (_visible)
+    {
+        <FlareAlert Severity="AlertSeverity.Info" Title="@GalleryStrings.Alert_ActionsTitle"
+                    Dismissible="true" ShowCloseButton="true"
+                    OnClose="@Dismiss" OnDismiss="@Dismiss">
+            <ChildContent>
+                <FlareStack Gap="FlareSpacing.Small">
+                    <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Alert_ActionsMessage</FlareText>
+                    <FlareStack Row Gap="FlareSpacing.Small">
+                        <FlareButton Size="FlareSize.Sm" OnClick="Dismiss">@GalleryStrings.Alert_ActionsUpdate</FlareButton>
+                        <FlareButton Size="FlareSize.Sm" Variant="ButtonVariant.Text" OnClick="Dismiss">@GalleryStrings.Alert_ActionsLater</FlareButton>
+                    </FlareStack>
+                </FlareStack>
+            </ChildContent>
+        </FlareAlert>
+    }
+    @if (_dismissed)
+    {
+        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
+            @GalleryStrings.Alert_ActionsDismissed
+        </FlareText>
+    }
+</FlareStack>
+
+@code {
+    private bool _visible = true;
+    private bool _dismissed;
+
+    private void Dismiss()
+    {
+        _visible = false;
+        _dismissed = true;
+    }
+}

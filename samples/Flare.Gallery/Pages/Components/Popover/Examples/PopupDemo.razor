@@ -1,0 +1,24 @@
+@* FlarePopup is the low-level anchored panel the select family builds on: the caller supplies the
+   trigger element and the dismissal root, and the component owns fixed placement and outside
+   dismissal. *@
+<FlareStack @ref="_root" Gap="FlareSpacing.Small" MaxWidth="22rem">
+    <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Popup_AnchorLabel</FlareText>
+    <FlareTextInput @ref="_anchor" @bind-Value="_text"
+                    Placeholder="@GalleryStrings.Popup_Placeholder" AriaLabel="@GalleryStrings.Popup_AnchorLabel" />
+    <FlareButton OnClick="@(() => _open = !_open)">@GalleryStrings.Popup_Open</FlareButton>
+    <FlarePopup Open="_open"
+                Anchor="@(_anchor?.Element ?? default)"
+                DismissRoot="@(_root?.RootElement ?? default)"
+                OnDismiss="@(() => _open = false)">
+        <FlarePaper Outlined Padding="FlareSpacing.Medium">
+            <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Popup_Content</FlareText>
+        </FlarePaper>
+    </FlarePopup>
+</FlareStack>
+
+@code {
+    private FlareStack? _root;
+    private FlareTextInput? _anchor;
+    private string? _text;
+    private bool _open;
+}

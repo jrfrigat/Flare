@@ -18141,5 +18141,119 @@ namespace Flare.Gallery.Resources {
         public static string DockDemo_ZonesEdges { get { return ResourceManager.GetString("DockDemo_ZonesEdges", resourceCulture); } }
         /// <summary>Tab row only</summary>
         public static string DockDemo_ZonesNone { get { return ResourceManager.GetString("DockDemo_ZonesNone", resourceCulture); } }
+        /// <summary>Field chrome</summary>
+        public static string Field_ChromeTitle => ResourceManager.GetString("Field_ChromeTitle", resourceCulture);
+        /// <summary>Floating labels, leading and trailing adornments, a character counter and password strength.</summary>
+        public static string Field_ChromeDesc => ResourceManager.GetString("Field_ChromeDesc", resourceCulture);
+        /// <summary>Email</summary>
+        public static string Field_ChromeFloating => ResourceManager.GetString("Field_ChromeFloating", resourceCulture);
+        /// <summary>you@example.com</summary>
+        public static string Field_EmailPlaceholder => ResourceManager.GetString("Field_EmailPlaceholder", resourceCulture);
+        /// <summary>Amount</summary>
+        public static string Field_ChromeAdorned => ResourceManager.GetString("Field_ChromeAdorned", resourceCulture);
+        /// <summary>$</summary>
+        public static string Field_Currency => ResourceManager.GetString("Field_Currency", resourceCulture);
+        /// <summary>USD</summary>
+        public static string Field_CurrencyCode => ResourceManager.GetString("Field_CurrencyCode", resourceCulture);
+        /// <summary>Password</summary>
+        public static string Field_Password => ResourceManager.GetString("Field_Password", resourceCulture);
+        /// <summary>12 characters or more</summary>
+        public static string Field_PasswordHint => ResourceManager.GetString("Field_PasswordHint", resourceCulture);
+        /// <summary>Labels and model binding</summary>
+        public static string Slider_LabelsTitle => ResourceManager.GetString("Slider_LabelsTitle", resourceCulture);
+        /// <summary>LabelContent, range captions and a For-bound value.</summary>
+        public static string Slider_LabelsDesc => ResourceManager.GetString("Slider_LabelsDesc", resourceCulture);
+        /// <summary>Volume</summary>
+        public static string Slider_Volume => ResourceManager.GetString("Slider_Volume", resourceCulture);
+        /// <summary>From</summary>
+        public static string Slider_From => ResourceManager.GetString("Slider_From", resourceCulture);
+        /// <summary>To</summary>
+        public static string Slider_To => ResourceManager.GetString("Slider_To", resourceCulture);
+        /// <summary>Selection limits and templates</summary>
+        public static string MultiSelect_AdvancedTitle => ResourceManager.GetString("MultiSelect_AdvancedTitle", resourceCulture);
+        /// <summary>MaxSelections, OnMaxSelectionsReached, ChipTemplate, ItemDisabled and RankFunc.</summary>
+        public static string MultiSelect_AdvancedDesc => ResourceManager.GetString("MultiSelect_AdvancedDesc", resourceCulture);
+        /// <summary>Pick up to three</summary>
+        public static string MultiSelect_AdvancedLabel => ResourceManager.GetString("MultiSelect_AdvancedLabel", resourceCulture);
+        /// <summary>The limit of three is reached.</summary>
+        public static string MultiSelect_MaxReached => ResourceManager.GetString("MultiSelect_MaxReached", resourceCulture);
+        /// <summary>Sizes, position and close guards</summary>
+        public static string Dialog_OptionsTitle => ResourceManager.GetString("Dialog_OptionsTitle", resourceCulture);
+        /// <summary>Xs/Xl panels, a bottom sheet in inline mode, and a dialog that ignores Esc and the scrim.</summary>
+        public static string Dialog_OptionsDesc => ResourceManager.GetString("Dialog_OptionsDesc", resourceCulture);
+        /// <summary>Xs</summary>
+        public static string Dialog_OptionsOpenXs => ResourceManager.GetString("Dialog_OptionsOpenXs", resourceCulture);
+        /// <summary>Xl</summary>
+        public static string Dialog_OptionsOpenXl => ResourceManager.GetString("Dialog_OptionsOpenXl", resourceCulture);
+        /// <summary>Bottom sheet</summary>
+        public static string Dialog_OptionsOpenBottom => ResourceManager.GetString("Dialog_OptionsOpenBottom", resourceCulture);
+        /// <summary>Guarded close</summary>
+        public static string Dialog_OptionsOpenGuarded => ResourceManager.GetString("Dialog_OptionsOpenGuarded", resourceCulture);
+        /// <summary>The panel size, position and close policy change with the button you pressed.</summary>
+        public static string Dialog_OptionsBody => ResourceManager.GetString("Dialog_OptionsBody", resourceCulture);
+        /// <summary>Esc and the scrim are ignored; use the close action.</summary>
+        public static string Dialog_OptionsGuardedHint => ResourceManager.GetString("Dialog_OptionsGuardedHint", resourceCulture);
+        /// <summary>Actions and dismissal</summary>
+        public static string Alert_ActionsTitle => ResourceManager.GetString("Alert_ActionsTitle", resourceCulture);
+        /// <summary>An alert body with action buttons and an OnDismiss callback.</summary>
+        public static string Alert_ActionsDesc => ResourceManager.GetString("Alert_ActionsDesc", resourceCulture);
+        /// <summary>A new version of the app is available.</summary>
+        public static string Alert_ActionsMessage => ResourceManager.GetString("Alert_ActionsMessage", resourceCulture);
+        /// <summary>Update</summary>
+        public static string Alert_ActionsUpdate => ResourceManager.GetString("Alert_ActionsUpdate", resourceCulture);
+        /// <summary>Later</summary>
+        public static string Alert_ActionsLater => ResourceManager.GetString("Alert_ActionsLater", resourceCulture);
+        /// <summary>The alert was dismissed.</summary>
+        public static string Alert_ActionsDismissed => ResourceManager.GetString("Alert_ActionsDismissed", resourceCulture);
+        /// <summary>Controlled and aligned</summary>
+        public static string Tooltip_ControlledTitle => ResourceManager.GetString("Tooltip_ControlledTitle", resourceCulture);
+        /// <summary>Open/OpenChanged plus the remaining aligned placements.</summary>
+        public static string Tooltip_ControlledDesc => ResourceManager.GetString("Tooltip_ControlledDesc", resourceCulture);
+        /// <summary>Toggle tooltip</summary>
+        public static string Tooltip_ControlledToggle => ResourceManager.GetString("Tooltip_ControlledToggle", resourceCulture);
+        /// <summary>Anchor</summary>
+        public static string Tooltip_ControlledAnchor => ResourceManager.GetString("Tooltip_ControlledAnchor", resourceCulture);
+        /// <summary>Open state controlled by the page</summary>
+        public static string Tooltip_ControlledContent => ResourceManager.GetString("Tooltip_ControlledContent", resourceCulture);
+        /// <summary>Aligned placement</summary>
+        public static string Tooltip_Aligned => ResourceManager.GetString("Tooltip_Aligned", resourceCulture);
+        /// <summary>Top end</summary>
+        public static string Tooltip_TopEndButton => ResourceManager.GetString("Tooltip_TopEndButton", resourceCulture);
+        /// <summary>Bottom start</summary>
+        public static string Tooltip_BottomStartButton => ResourceManager.GetString("Tooltip_BottomStartButton", resourceCulture);
+        /// <summary>Left start</summary>
+        public static string Tooltip_LeftStartButton => ResourceManager.GetString("Tooltip_LeftStartButton", resourceCulture);
+        /// <summary>Left end</summary>
+        public static string Tooltip_LeftEndButton => ResourceManager.GetString("Tooltip_LeftEndButton", resourceCulture);
+        /// <summary>Right start</summary>
+        public static string Tooltip_RightStartButton => ResourceManager.GetString("Tooltip_RightStartButton", resourceCulture);
+        /// <summary>Right end</summary>
+        public static string Tooltip_RightEndButton => ResourceManager.GetString("Tooltip_RightEndButton", resourceCulture);
+        /// <summary>Anchored popup</summary>
+        public static string Popup_Title => ResourceManager.GetString("Popup_Title", resourceCulture);
+        /// <summary>FlarePopup positions a custom panel under a trigger and owns outside dismissal.</summary>
+        public static string Popup_Desc => ResourceManager.GetString("Popup_Desc", resourceCulture);
+        /// <summary>Open popup</summary>
+        public static string Popup_Open => ResourceManager.GetString("Popup_Open", resourceCulture);
+        /// <summary>Anchor field</summary>
+        public static string Popup_AnchorLabel => ResourceManager.GetString("Popup_AnchorLabel", resourceCulture);
+        /// <summary>Type here</summary>
+        public static string Popup_Placeholder => ResourceManager.GetString("Popup_Placeholder", resourceCulture);
+        /// <summary>This panel is a FlarePopup anchored to the field above.</summary>
+        public static string Popup_Content => ResourceManager.GetString("Popup_Content", resourceCulture);
+        /// <summary>Right-to-left</summary>
+        public static string Rtl_Title => ResourceManager.GetString("Rtl_Title", resourceCulture);
+        /// <summary>The same field, selection and navigation mirrored for an RTL page.</summary>
+        public static string Rtl_Desc => ResourceManager.GetString("Rtl_Desc", resourceCulture);
+        /// <summary>Name</summary>
+        public static string Rtl_Field => ResourceManager.GetString("Rtl_Field", resourceCulture);
+        /// <summary>Role</summary>
+        public static string Rtl_Select => ResourceManager.GetString("Rtl_Select", resourceCulture);
+        /// <summary>Plan</summary>
+        public static string Rtl_ChoiceGroup => ResourceManager.GetString("Rtl_ChoiceGroup", resourceCulture);
+        /// <summary>Option A</summary>
+        public static string Rtl_ChoiceA => ResourceManager.GetString("Rtl_ChoiceA", resourceCulture);
+        /// <summary>Option B</summary>
+        public static string Rtl_ChoiceB => ResourceManager.GetString("Rtl_ChoiceB", resourceCulture);
     }
 }

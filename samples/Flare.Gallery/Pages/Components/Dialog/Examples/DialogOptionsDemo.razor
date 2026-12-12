@@ -1,0 +1,41 @@
+@* Size presets, the bottom-sheet position and the close guard are properties of the inline dialog. *@
+<FlareStack Row Wrap Gap="FlareSpacing.Small">
+    <FlareButton OnClick="@(() => Open(DialogSize.Xs, DialogPosition.Center, false))">@GalleryStrings.Dialog_OptionsOpenXs</FlareButton>
+    <FlareButton OnClick="@(() => Open(DialogSize.Xl, DialogPosition.Center, false))">@GalleryStrings.Dialog_OptionsOpenXl</FlareButton>
+    <FlareButton OnClick="@(() => Open(DialogSize.Md, DialogPosition.Bottom, false))">@GalleryStrings.Dialog_OptionsOpenBottom</FlareButton>
+    <FlareButton Variant="ButtonVariant.Outlined" OnClick="@(() => Open(DialogSize.Md, DialogPosition.Center, true))">@GalleryStrings.Dialog_OptionsOpenGuarded</FlareButton>
+</FlareStack>
+
+<FlareDialog @bind-Visible="_visible" Title="@GalleryStrings.Dialog_OptionsTitle"
+             Size="_size" Position="_position" ShowCloseButton="true"
+             CloseOnEsc="@(!_guarded)" CloseOnScrimClick="@(!_guarded)">
+    <ChildContent>
+        <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodyMedium">
+            @GalleryStrings.Dialog_OptionsBody
+        </FlareText>
+        @if (_guarded)
+        {
+            <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
+                @GalleryStrings.Dialog_OptionsGuardedHint
+            </FlareText>
+        }
+    </ChildContent>
+    <ActionsContent>
+        <FlareButton Variant="ButtonVariant.Filled" OnClick="@(() => _visible = false)">@GalleryStrings.Dialog_ConfirmButton</FlareButton>
+    </ActionsContent>
+</FlareDialog>
+
+@code {
+    private bool _visible;
+    private DialogSize _size = DialogSize.Md;
+    private DialogPosition _position = DialogPosition.Center;
+    private bool _guarded;
+
+    private void Open(DialogSize size, DialogPosition position, bool guarded)
+    {
+        _size = size;
+        _position = position;
+        _guarded = guarded;
+        _visible = true;
+    }
+}

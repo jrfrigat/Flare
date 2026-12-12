@@ -6128,4 +6128,61 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Ide_Settings_WorkspaceHelp" xml:space="preserve">
     <value>Restore the documents that were open when the workspace last closed.</value>
   </data>
+  <data name="Field_ChromeTitle" xml:space="preserve"><value>Field chrome</value></data>
+  <data name="Field_ChromeDesc" xml:space="preserve"><value>Floating labels, leading and trailing adornments, a character counter and password strength.</value></data>
+  <data name="Field_ChromeFloating" xml:space="preserve"><value>Email</value></data>
+  <data name="Field_EmailPlaceholder" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="Field_ChromeAdorned" xml:space="preserve"><value>Amount</value></data>
+  <data name="Field_Currency" xml:space="preserve"><value>$</value></data>
+  <data name="Field_CurrencyCode" xml:space="preserve"><value>USD</value></data>
+  <data name="Field_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Field_PasswordHint" xml:space="preserve"><value>12 characters or more</value></data>
+  <data name="Slider_LabelsTitle" xml:space="preserve"><value>Labels and model binding</value></data>
+  <data name="Slider_LabelsDesc" xml:space="preserve"><value>LabelContent, range captions and a For-bound value.</value></data>
+  <data name="Slider_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Slider_From" xml:space="preserve"><value>From</value></data>
+  <data name="Slider_To" xml:space="preserve"><value>To</value></data>
+  <data name="MultiSelect_AdvancedTitle" xml:space="preserve"><value>Selection limits and templates</value></data>
+  <data name="MultiSelect_AdvancedDesc" xml:space="preserve"><value>MaxSelections, OnMaxSelectionsReached, ChipTemplate, ItemDisabled and RankFunc.</value></data>
+  <data name="MultiSelect_AdvancedLabel" xml:space="preserve"><value>Pick up to three</value></data>
+  <data name="MultiSelect_MaxReached" xml:space="preserve"><value>The limit of three is reached.</value></data>
+  <data name="Dialog_OptionsTitle" xml:space="preserve"><value>Sizes, position and close guards</value></data>
+  <data name="Dialog_OptionsDesc" xml:space="preserve"><value>Xs/Xl panels, a bottom sheet in inline mode, and a dialog that ignores Esc and the scrim.</value></data>
+  <data name="Dialog_OptionsOpenXs" xml:space="preserve"><value>Xs</value></data>
+  <data name="Dialog_OptionsOpenXl" xml:space="preserve"><value>Xl</value></data>
+  <data name="Dialog_OptionsOpenBottom" xml:space="preserve"><value>Bottom sheet</value></data>
+  <data name="Dialog_OptionsOpenGuarded" xml:space="preserve"><value>Guarded close</value></data>
+  <data name="Dialog_OptionsBody" xml:space="preserve"><value>The panel size, position and close policy change with the button you pressed.</value></data>
+  <data name="Dialog_OptionsGuardedHint" xml:space="preserve"><value>Esc and the scrim are ignored; use the close action.</value></data>
+  <data name="Alert_ActionsTitle" xml:space="preserve"><value>Actions and dismissal</value></data>
+  <data name="Alert_ActionsDesc" xml:space="preserve"><value>An alert body with action buttons and an OnDismiss callback.</value></data>
+  <data name="Alert_ActionsMessage" xml:space="preserve"><value>A new version of the app is available.</value></data>
+  <data name="Alert_ActionsUpdate" xml:space="preserve"><value>Update</value></data>
+  <data name="Alert_ActionsLater" xml:space="preserve"><value>Later</value></data>
+  <data name="Alert_ActionsDismissed" xml:space="preserve"><value>The alert was dismissed.</value></data>
+  <data name="Tooltip_ControlledTitle" xml:space="preserve"><value>Controlled and aligned</value></data>
+  <data name="Tooltip_ControlledDesc" xml:space="preserve"><value>Open/OpenChanged plus the remaining aligned placements.</value></data>
+  <data name="Tooltip_ControlledToggle" xml:space="preserve"><value>Toggle tooltip</value></data>
+  <data name="Tooltip_ControlledAnchor" xml:space="preserve"><value>Anchor</value></data>
+  <data name="Tooltip_ControlledContent" xml:space="preserve"><value>Open state controlled by the page</value></data>
+  <data name="Tooltip_Aligned" xml:space="preserve"><value>Aligned placement</value></data>
+  <data name="Tooltip_TopEndButton" xml:space="preserve"><value>Top end</value></data>
+  <data name="Tooltip_BottomStartButton" xml:space="preserve"><value>Bottom start</value></data>
+  <data name="Tooltip_LeftStartButton" xml:space="preserve"><value>Left start</value></data>
+  <data name="Tooltip_LeftEndButton" xml:space="preserve"><value>Left end</value></data>
+  <data name="Tooltip_RightStartButton" xml:space="preserve"><value>Right start</value></data>
+  <data name="Tooltip_RightEndButton" xml:space="preserve"><value>Right end</value></data>
+  <data name="Popup_Title" xml:space="preserve"><value>Anchored popup</value></data>
+  <data name="Popup_Desc" xml:space="preserve"><value>FlarePopup positions a custom panel under a trigger and owns outside dismissal.</value></data>
+  <data name="Popup_Open" xml:space="preserve"><value>Open popup</value></data>
+  <data name="Popup_AnchorLabel" xml:space="preserve"><value>Anchor field</value></data>
+  <data name="Popup_Placeholder" xml:space="preserve"><value>Type here</value></data>
+  <data name="Popup_Content" xml:space="preserve"><value>This panel is a FlarePopup anchored to the field above.</value></data>
+  <data name="Rtl_Title" xml:space="preserve"><value>Right-to-left</value></data>
+  <data name="Rtl_Desc" xml:space="preserve"><value>The same field, selection and navigation mirrored for an RTL page.</value></data>
+  <data name="Rtl_Field" xml:space="preserve"><value>Name</value></data>
+  <data name="Rtl_Select" xml:space="preserve"><value>Role</value></data>
+  <data name="Rtl_ChoiceGroup" xml:space="preserve"><value>Plan</value></data>
+  <data name="Rtl_ChoiceA" xml:space="preserve"><value>Option A</value></data>
+  <data name="Rtl_ChoiceB" xml:space="preserve"><value>Option B</value></data>
 </root>

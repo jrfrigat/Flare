@@ -1,0 +1,23 @@
+@* The field chrome options: a floating label, leading/trailing adornments, a live character count
+   and the password-strength meter. *@
+<FlareStack Gap="FlareSpacing.Medium" MaxWidth="24rem">
+    <FlareTextField @bind-Value="_email" Label="@GalleryStrings.Field_ChromeFloating"
+                    Placeholder="@GalleryStrings.Field_EmailPlaceholder"
+                    FloatingLabel="true" ShowCharacterCount="true" MaxLength="60" />
+    <FlareTextField @bind-Value="_amount" Label="@GalleryStrings.Field_ChromeAdorned">
+        <AdornmentStart>
+            <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Field_Currency</FlareText>
+        </AdornmentStart>
+        <AdornmentEnd>
+            <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Field_CurrencyCode</FlareText>
+        </AdornmentEnd>
+    </FlareTextField>
+    <FlarePasswordField @bind-Value="_password" Label="@GalleryStrings.Field_Password"
+                        HelperText="@GalleryStrings.Field_PasswordHint" ShowStrength="true" />
+</FlareStack>
+
+@code {
+    private string? _email;
+    private string? _amount;
+    private string? _password;
+}

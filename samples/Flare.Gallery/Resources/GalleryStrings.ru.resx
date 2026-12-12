@@ -6128,4 +6128,61 @@
   <data name="Ide_Settings_WorkspaceHelp" xml:space="preserve">
     <value>Восстанавливает документы, открытые на момент закрытия рабочей области.</value>
   </data>
+  <data name="Field_ChromeTitle" xml:space="preserve"><value>Оформление поля</value></data>
+  <data name="Field_ChromeDesc" xml:space="preserve"><value>Плавающая подпись, адорнменты по краям, счетчик символов и индикатор надежности пароля.</value></data>
+  <data name="Field_ChromeFloating" xml:space="preserve"><value>Эл. почта</value></data>
+  <data name="Field_EmailPlaceholder" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="Field_ChromeAdorned" xml:space="preserve"><value>Сумма</value></data>
+  <data name="Field_Currency" xml:space="preserve"><value>$</value></data>
+  <data name="Field_CurrencyCode" xml:space="preserve"><value>USD</value></data>
+  <data name="Field_Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Field_PasswordHint" xml:space="preserve"><value>12 символов или больше</value></data>
+  <data name="Slider_LabelsTitle" xml:space="preserve"><value>Подписи и привязка к модели</value></data>
+  <data name="Slider_LabelsDesc" xml:space="preserve"><value>LabelContent, подписи диапазона и значение, привязанное через For.</value></data>
+  <data name="Slider_Volume" xml:space="preserve"><value>Громкость</value></data>
+  <data name="Slider_From" xml:space="preserve"><value>От</value></data>
+  <data name="Slider_To" xml:space="preserve"><value>До</value></data>
+  <data name="MultiSelect_AdvancedTitle" xml:space="preserve"><value>Лимиты выбора и шаблоны</value></data>
+  <data name="MultiSelect_AdvancedDesc" xml:space="preserve"><value>MaxSelections, OnMaxSelectionsReached, ChipTemplate, ItemDisabled и RankFunc.</value></data>
+  <data name="MultiSelect_AdvancedLabel" xml:space="preserve"><value>Выберите до трех</value></data>
+  <data name="MultiSelect_MaxReached" xml:space="preserve"><value>Достигнут лимит в три.</value></data>
+  <data name="Dialog_OptionsTitle" xml:space="preserve"><value>Размеры, позиция и защита закрытия</value></data>
+  <data name="Dialog_OptionsDesc" xml:space="preserve"><value>Панели Xs/Xl, нижняя панель во встроенном режиме и диалог, игнорирующий Esc и затемнение.</value></data>
+  <data name="Dialog_OptionsOpenXs" xml:space="preserve"><value>Xs</value></data>
+  <data name="Dialog_OptionsOpenXl" xml:space="preserve"><value>Xl</value></data>
+  <data name="Dialog_OptionsOpenBottom" xml:space="preserve"><value>Нижняя панель</value></data>
+  <data name="Dialog_OptionsOpenGuarded" xml:space="preserve"><value>Защищенное закрытие</value></data>
+  <data name="Dialog_OptionsBody" xml:space="preserve"><value>Размер панели, позиция и правила закрытия зависят от нажатой кнопки.</value></data>
+  <data name="Dialog_OptionsGuardedHint" xml:space="preserve"><value>Esc и затемнение игнорируются; используйте кнопку закрытия.</value></data>
+  <data name="Alert_ActionsTitle" xml:space="preserve"><value>Действия и закрытие</value></data>
+  <data name="Alert_ActionsDesc" xml:space="preserve"><value>Тело alert с кнопками действий и колбэком OnDismiss.</value></data>
+  <data name="Alert_ActionsMessage" xml:space="preserve"><value>Доступна новая версия приложения.</value></data>
+  <data name="Alert_ActionsUpdate" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Alert_ActionsLater" xml:space="preserve"><value>Позже</value></data>
+  <data name="Alert_ActionsDismissed" xml:space="preserve"><value>Alert закрыт.</value></data>
+  <data name="Tooltip_ControlledTitle" xml:space="preserve"><value>Управляемый и выровненный</value></data>
+  <data name="Tooltip_ControlledDesc" xml:space="preserve"><value>Open/OpenChanged и оставшиеся выровненные позиции.</value></data>
+  <data name="Tooltip_ControlledToggle" xml:space="preserve"><value>Переключить подсказку</value></data>
+  <data name="Tooltip_ControlledAnchor" xml:space="preserve"><value>Якорь</value></data>
+  <data name="Tooltip_ControlledContent" xml:space="preserve"><value>Открытие управляется страницей</value></data>
+  <data name="Tooltip_Aligned" xml:space="preserve"><value>Выровненная позиция</value></data>
+  <data name="Tooltip_TopEndButton" xml:space="preserve"><value>Сверху справа</value></data>
+  <data name="Tooltip_BottomStartButton" xml:space="preserve"><value>Снизу слева</value></data>
+  <data name="Tooltip_LeftStartButton" xml:space="preserve"><value>Слева сверху</value></data>
+  <data name="Tooltip_LeftEndButton" xml:space="preserve"><value>Слева снизу</value></data>
+  <data name="Tooltip_RightStartButton" xml:space="preserve"><value>Справа сверху</value></data>
+  <data name="Tooltip_RightEndButton" xml:space="preserve"><value>Справа снизу</value></data>
+  <data name="Popup_Title" xml:space="preserve"><value>Привязанный попап</value></data>
+  <data name="Popup_Desc" xml:space="preserve"><value>FlarePopup позиционирует произвольную панель под триггером и закрывает ее по клику снаружи.</value></data>
+  <data name="Popup_Open" xml:space="preserve"><value>Открыть попап</value></data>
+  <data name="Popup_AnchorLabel" xml:space="preserve"><value>Поле-якорь</value></data>
+  <data name="Popup_Placeholder" xml:space="preserve"><value>Введите здесь</value></data>
+  <data name="Popup_Content" xml:space="preserve"><value>Эта панель - FlarePopup, привязанный к полю выше.</value></data>
+  <data name="Rtl_Title" xml:space="preserve"><value>Справа налево</value></data>
+  <data name="Rtl_Desc" xml:space="preserve"><value>Те же поле, выбор и навигация, зеркально для RTL-страницы.</value></data>
+  <data name="Rtl_Field" xml:space="preserve"><value>Имя</value></data>
+  <data name="Rtl_Select" xml:space="preserve"><value>Роль</value></data>
+  <data name="Rtl_ChoiceGroup" xml:space="preserve"><value>План</value></data>
+  <data name="Rtl_ChoiceA" xml:space="preserve"><value>Вариант A</value></data>
+  <data name="Rtl_ChoiceB" xml:space="preserve"><value>Вариант B</value></data>
 </root>
