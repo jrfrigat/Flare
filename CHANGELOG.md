@@ -14,6 +14,7 @@ All notable changes to Flare are documented here. This project adheres to
 - The row-state tokens `RowState<State>Color`, `RowState<State>Tint` and `RowStateDeletedDecoration` default to the existing semantic roles - error for `Deleted`/`Error`, warning, info, success and on-surface-variant for `Muted` - with 8% tints, so a theme overrides them without changing the palette.
 - Table group headings take their own `GroupLabel*` typography role, defaulting to the header tokens, so a theme can style a group label apart from a column heading.
 - `Palette.Tokens`, `Palette.DarkTokens` and `Palette.HighContrastTokens` let a palette override a theme's own color tokens per mode. A theme's private color now defaults to a palette role, so any theme works with any palette without a manual override; the built-in palettes of Fluent UI 2, Aero, Liquid Glass and Visual Studio carry their exact design-language values.
+- `DataGridTokens.WrapperRadius` and `TableTokens.ContainerRadius` set the corner radius of the grid and table scroll containers. Both default to the theme's medium shape, so a consumer theme can square the containers without overriding an internal class.
 
 ### Changed
 
@@ -26,6 +27,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 - A DataGrid column filter popup keeps its place when the corner grip resizes it instead of disappearing.
 - Checkbox and radio state halos are painted as ink overflow: a form that ends with one no longer grows a spurious scrollbar in an `overflow: auto` container, and the halo stays visible.
+- A bordered `FlareDataGrid` with a sticky header paints its column dividers on both sides of the header-body boundary with one mechanism, so the lines line up at fractional DPI, and the resize affordance is a one-pixel line on the divider instead of a wider bar that shifted the visible edge.
 
 ### Breaking changes
 

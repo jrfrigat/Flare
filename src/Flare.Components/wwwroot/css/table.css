@@ -1,6 +1,6 @@
 .flare-table-container {
     overflow-x: auto;
-    border-radius: var(--flare-shape-medium);
+    border-radius: var(--flare-table-container-radius);
     border: var(--flare-border-divider);
 }
 

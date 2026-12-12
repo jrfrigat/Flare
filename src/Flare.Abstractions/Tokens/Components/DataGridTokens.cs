@@ -40,6 +40,9 @@ public sealed record DataGridTokens
     /// <summary>Size of the tree-toggle icon.</summary>
     [CssVar(DataGridField.TreeToggleSize)] public required string TreeToggleSize { get; init; }
 
+    /// <summary>Corner radius of the grid's scroll container; defaults to the theme's medium shape.</summary>
+    [CssVar(DataGridField.WrapperRadius)] public string WrapperRadius { get; init; } = Var(Css.Tokens.Shape.Medium);
+
     /// <summary>Minimum height of a data row at the default and larger size steps. A table row treats
     /// this as a floor, so a wrapped cell can still grow; <c>Xs</c>/<c>Sm</c> stay content-sized.</summary>
     [CssVar(DataGridField.RowHeight)] public required string RowHeight { get; init; }

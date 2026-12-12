@@ -16,7 +16,7 @@
   flex: 1 1 auto;
   min-block-size: 0;
   border: var(--flare-border-divider);
-  border-radius: var(--flare-shape-medium);
+  border-radius: var(--flare-datagrid-wrapper-radius);
   /* An exact-width table can be narrower than the wrapper; the uncovered part is still grid
      surface, not a hole inside the border. */
   background: var(--flare-color-surface);
@@ -381,6 +381,10 @@ thead th.flare-datagrid__th { height: var(--_dg-header-height); }
   position: relative;
 }
 
+/* The hit area straddles the last --flare-datagrid-resize-handle-width pixels of the header and paints
+   nothing itself: the column divider is already drawn by the cell, and a wide handle bar read as a
+   thicker divider shifted away from the boundary. The indicator is one border-width wide and sits on
+   the divider line itself, so revealing it never moves the visible edge. */
 .flare-datagrid__resize-handle {
   position: absolute;
   right: 0;
@@ -388,28 +392,44 @@ thead th.flare-datagrid__th { height: var(--_dg-header-height); }
   bottom: 0;
   width: var(--flare-datagrid-resize-handle-width);
   cursor: col-resize;
-  background: var(--flare-color-outline-variant);
-  transition: opacity var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
+  background: none;
+}
+
+.flare-datagrid__resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--flare-border-width);
+  background: var(--flare-color-outline);
+  transition: opacity var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard),
+              background-color var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
 }
 
 /* Hidden until the header is hovered - but only where hovering exists. On a touch screen there is no
-   hover to reveal it with, so the handle stays visible: an affordance nothing can uncover is an
+   hover to reveal it with, so the indicator stays visible: an affordance nothing can uncover is an
    affordance nobody finds. */
 @media (hover: hover) {
-  .flare-datagrid__resize-handle {
+  .flare-datagrid__resize-handle::after {
     opacity: 0;
   }
 
-  .flare-datagrid__th:hover .flare-datagrid__resize-handle {
+  .flare-datagrid__th:hover .flare-datagrid__resize-handle::after {
     opacity: 1;
+    background: var(--flare-color-primary);
   }
 }
 
 /* The handle is a real keyboard control: hover may not have uncovered it, so focus has to. */
 .flare-datagrid__resize-handle:focus-visible {
-  opacity: 1;
   outline: 2px solid var(--flare-color-primary);
   outline-offset: -1px;
+}
+
+.flare-datagrid__resize-handle:focus-visible::after {
+  opacity: 1;
+  background: var(--flare-color-primary);
 }
 
 .flare-datagrid__group-header td {
@@ -1225,15 +1245,20 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   color: var(--flare-color-on-surface);
 }
 
-/* Bordered: column dividers */
-.flare-datagrid--bordered .flare-datagrid__th,
-.flare-datagrid--bordered .flare-datagrid__td {
-  border-right: var(--flare-border-divider);
+/* Bordered: column dividers are painted by the CELL, not by a collapsed table border. A collapsed border
+   is centred on the grid line and is owned by the table, while the sticky header has to paint its own
+   dividers so they travel with the sticky cells. Both sides use the same inset shadow, so the header and
+   body lines land on the same pixels at any DPI; a body cell no longer keeps a border-right of its own. */
+.flare-datagrid--bordered .flare-datagrid__th:not(:last-child),
+.flare-datagrid--bordered .flare-datagrid__td:not(:last-child) {
+  border-right: none;
+  box-shadow: inset calc(-1 * var(--flare-border-width)) 0 0 var(--flare-color-outline-variant);
 }
 
-.flare-datagrid--bordered .flare-datagrid__th:last-child,
-.flare-datagrid--bordered .flare-datagrid__td:last-child {
-  border-right: none;
+/* The sticky header's own bottom edge is the inset shadow drawn below; the collapsed border must not
+   remain on top of it (the bordered cell rule outranks the generic sticky rule). */
+.flare-datagrid--bordered .flare-datagrid__wrapper--sticky-head thead th {
+  border-bottom: none;
 }
 
 /* Same collapsed-border problem as the sticky header's own edge, one axis over: on a bordered scrolling
