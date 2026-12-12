@@ -13,7 +13,7 @@ public sealed class DialogResult
     }
 
     /// <summary>
-    /// <see langword/> when the dialog was dismissed or cancelled rather than confirmed
+    /// <see langword="true"/> when the dialog was dismissed or cancelled rather than confirmed
     /// (for example via the cancel button, the scrim, or the Escape key).
     /// </summary>
     public bool Cancelled { get; }

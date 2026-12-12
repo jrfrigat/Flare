@@ -8,7 +8,7 @@
 {
     @* The spacer carries the label-mode modifier too: in wrap mode the bar's height is derived from
        its tokens, and the spacer has to reserve exactly that derived height. *@
-    <div class="@_spacerClass" aria-hidden></div>
+    <div class="@_spacerClass" aria-hidden="true"></div>
 }
 <nav class="@BuildCssClass(_positionClass, _labelsClass)" style="@Style"
      aria-label="@(string.IsNullOrEmpty(AriaLabel) ? CoreText["Nav_BottomNavigation"] : AriaLabel)"

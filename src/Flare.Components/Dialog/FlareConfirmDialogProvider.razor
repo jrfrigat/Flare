@@ -12,7 +12,7 @@
         <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Confirmdialog.Backdrop"
              @onclick="@(() => Respond(request, false))" @ref="_backdropEl">
             <div class="@Css.Classes.Confirmdialog.Root" @onclick:stopPropagation
-                 role="alertdialog" aria-modal
+                 role="alertdialog" aria-modal="true"
                  aria-labelledby="@_titleId"
                  aria-describedby="@_bodyId"
                  tabindex="-1"

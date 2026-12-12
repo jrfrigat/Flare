@@ -28,7 +28,7 @@
                         <button type="button" class="@Css.Classes.Breadcrumb.Expander"
                                 aria-label="@(CoreText["Breadcrumb_Expand"])"
                                 @onclick="Expand">...</button>
-                        <span class="@Css.Classes.Breadcrumb.Separator" aria-hidden>@Separator</span>
+                        <span class="@Css.Classes.Breadcrumb.Separator" aria-hidden="true">@Separator</span>
                     </li>
                 }
                 if (collapse && i >= _before && i < total - _after)
@@ -63,7 +63,7 @@
                     }
                     @if (!isLast)
                     {
-                        <span class="@Css.Classes.Breadcrumb.Separator" aria-hidden>@Separator</span>
+                        <span class="@Css.Classes.Breadcrumb.Separator" aria-hidden="true">@Separator</span>
                     }
                 </li>
             }

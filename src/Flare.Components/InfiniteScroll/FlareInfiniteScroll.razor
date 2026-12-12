@@ -5,7 +5,7 @@
 
 <div class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes">
     @ChildContent
-    <div @ref="_sentinel" class="@Css.Classes.Infinite.ScrollSentinel" aria-hidden></div>
+    <div @ref="_sentinel" class="@Css.Classes.Infinite.ScrollSentinel" aria-hidden="true"></div>
     @if (_loading)
     {
         <div class="@Css.Classes.Infinite.ScrollLoading">

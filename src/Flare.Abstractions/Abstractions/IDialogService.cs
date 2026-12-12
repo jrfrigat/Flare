@@ -24,7 +24,7 @@ public sealed record DialogRequest(
 public interface IDialogService
 {
     /// <summary>
-    /// Shows a confirm dialog. Returns <see langword/> when confirmed,
+    /// Shows a confirm dialog. Returns <see langword="true"/> when confirmed,
     /// <see langword="false"/> when the cancel button is clicked, or <see langword="null"/> when dismissed
     /// without an answer (a scrim click, Escape, or navigation to another route).
     /// </summary>

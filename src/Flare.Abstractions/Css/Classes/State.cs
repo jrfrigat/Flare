@@ -13,7 +13,7 @@ public static class State
     public const string LayerFocus = "flare-state-layer-focus";
     /// <summary>The <c>flare-state-layer-pressed</c> CSS class (overlay while <c>:active</c>).</summary>
     public const string LayerPressed = "flare-state-layer-pressed";
-    /// <summary>The <c>flare-state-layer-dragged</c> CSS class (overlay while <c>aria-grabbed</c>).</summary>
+    /// <summary>The <c>flare-state-layer-dragged</c> CSS class (overlay while <c>aria-grabbed="true"</c>).</summary>
     public const string LayerDragged = "flare-state-layer-dragged";
     /// <summary>The <c>flare-state-disabled</c> CSS class (dims the element and blocks pointer events).</summary>
     public const string Disabled = "flare-state-disabled";

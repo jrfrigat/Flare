@@ -5,7 +5,7 @@
    entries) and a content area. Toggle with Open; the back arrow raises OpenChanged(false). *@
 @if (Open)
 {
-    <div class="@Css.Classes.Ide.Backstage.Root" role="dialog" aria-modal style="@Style" @attributes="AdditionalAttributes">
+    <div class="@Css.Classes.Ide.Backstage.Root" role="dialog" aria-modal="true" style="@Style" @attributes="AdditionalAttributes">
         <div class="@Css.Classes.Ide.Backstage.Nav">
             <button type="button" class="@Css.Classes.Ide.Backstage.Back" aria-label="@EffectiveCloseLabel" @onclick="CloseAsync">
                 <FlareIconView Value="FlareIcons.ArrowBack" />

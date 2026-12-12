@@ -27,7 +27,7 @@
         }
         @if (ChildContent is not null)
         {
-            <div class="@Css.Classes.Progress.Content" aria-hidden>@ChildContent</div>
+            <div class="@Css.Classes.Progress.Content" aria-hidden="true">@ChildContent</div>
         }
     </div>
 }
@@ -42,7 +42,7 @@ else if (Variant == LinearProgressVariant.Query)
         <div class="@Css.Classes.Progress.Bar"></div>
         @if (ChildContent is not null)
         {
-            <div class="@Css.Classes.Progress.Content" aria-hidden>@ChildContent</div>
+            <div class="@Css.Classes.Progress.Content" aria-hidden="true">@ChildContent</div>
         }
     </div>
 }
@@ -83,7 +83,7 @@ else
         }
         @if (ChildContent is not null)
         {
-            <div class="@Css.Classes.Progress.Content" aria-hidden>@ChildContent</div>
+            <div class="@Css.Classes.Progress.Content" aria-hidden="true">@ChildContent</div>
         }
     </div>
 }

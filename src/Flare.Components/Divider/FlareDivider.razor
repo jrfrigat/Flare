@@ -3,7 +3,7 @@
 
 @if (Vertical)
 {
-    <div class="@BuildCssClass(Css.Classes.Divider.Vertical, _insetClass)" style="@Style" aria-hidden @attributes="AdditionalAttributes"></div>
+    <div class="@BuildCssClass(Css.Classes.Divider.Vertical, _insetClass)" style="@Style" aria-hidden="true" @attributes="AdditionalAttributes"></div>
 }
 else if (ChildContent is not null || !string.IsNullOrEmpty(Text))
 {
@@ -16,7 +16,7 @@ else if (ChildContent is not null || !string.IsNullOrEmpty(Text))
 }
 else
 {
-    <hr class="@BuildCssClass(_insetClass)" style="@Style" aria-hidden @attributes="AdditionalAttributes" />
+    <hr class="@BuildCssClass(_insetClass)" style="@Style" aria-hidden="true" @attributes="AdditionalAttributes" />
 }
 
 @code {

@@ -61,7 +61,7 @@ public sealed class DialogParameters : IEnumerable<KeyValuePair<string, object?>
 
     /// <summary>Removes the parameter <paramref name="name"/>.</summary>
     /// <param name="name">The parameter name to remove.</param>
-    /// <returns><see langword/> when the parameter was present and removed.</returns>
+    /// <returns><see langword="true"/> when the parameter was present and removed.</returns>
     public bool Remove(string name) => _values.Remove(name);
 
     /// <summary>Determines whether the bag contains a parameter named <paramref name="name"/>.</summary>
@@ -71,7 +71,7 @@ public sealed class DialogParameters : IEnumerable<KeyValuePair<string, object?>
     /// <summary>Tries to get the value bound to <paramref name="name"/>.</summary>
     /// <param name="name">The parameter name to look up.</param>
     /// <param name="value">The bound value when present, otherwise null.</param>
-    /// <returns><see langword/> when the parameter was present.</returns>
+    /// <returns><see langword="true"/> when the parameter was present.</returns>
     public bool TryGetValue(string name, out object? value) => _values.TryGetValue(name, out value);
 
     // Snapshot in the shape DynamicComponent.Parameters requires (IDictionary&lt;string, object&gt;).

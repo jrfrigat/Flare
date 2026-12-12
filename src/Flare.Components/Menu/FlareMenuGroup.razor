@@ -4,7 +4,7 @@
 <div class="@BuildCssClass()" role="group" aria-label="@Label" style="@Style" @attributes="AdditionalAttributes">
     @if (!string.IsNullOrEmpty(Label))
     {
-        <div class="@Css.Classes.Menu.GroupLabel" aria-hidden>@Label</div>
+        <div class="@Css.Classes.Menu.GroupLabel" aria-hidden="true">@Label</div>
     }
     @ChildContent
 </div>
