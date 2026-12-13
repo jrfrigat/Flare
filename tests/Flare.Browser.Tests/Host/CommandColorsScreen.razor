@@ -16,15 +16,17 @@
                 </ChildContent>
             </FlareMenu>
         </FlareMenuBar>
-        <FlareMenu AriaLabel="Other commands">
-            <Activator>
-                <FlareButton Variant="ButtonVariant.Text" id="menu-command"
-                             @attributes="context.Attributes">Actions</FlareButton>
-            </Activator>
-            <ChildContent>
-                <FlareMenuItem>Refresh</FlareMenuItem>
-            </ChildContent>
-        </FlareMenu>
+        <FlareToolbar>
+            <FlareMenu AriaLabel="Other commands">
+                <Activator>
+                    <FlareButton Variant="ButtonVariant.Text" id="menu-command"
+                                 @attributes="context.Attributes">Actions</FlareButton>
+                </Activator>
+                <ChildContent>
+                    <FlareMenuItem>Refresh</FlareMenuItem>
+                </ChildContent>
+            </FlareMenu>
+        </FlareToolbar>
         <FlareToolbar>
             <FlareButton Variant="ButtonVariant.Text" id="toolbar-text">Default text</FlareButton>
             <FlareButton Variant="ButtonVariant.Filled" id="toolbar-filled">Default filled</FlareButton>
