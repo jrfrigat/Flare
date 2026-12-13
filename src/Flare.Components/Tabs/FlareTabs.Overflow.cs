@@ -63,7 +63,20 @@ public partial class FlareTabs
         var hash = new HashCode();
         hash.Add(_currentIndex);
         hash.Add(_tabs.Count);
-        foreach (var tab in _tabs) hash.Add(tab);
+        foreach (var tab in _tabs)
+        {
+            hash.Add(tab);
+            // A label, badge or icon change can change a tab's width without replacing its element;
+            // the fold window has to be measured again for it.
+            hash.Add(tab.Label);
+            hash.Add(tab.Badge);
+            hash.Add(tab.BadgeDot);
+            hash.Add(tab.Disabled);
+            hash.Add(tab.Closeable);
+            hash.Add(tab.Tooltip);
+            hash.Add(tab.LeadingIcon);
+            hash.Add(tab.ChildContent);
+        }
         if (_internalOrder is { } order)
             foreach (var key in order) hash.Add(key);
         return hash.ToHashCode();
