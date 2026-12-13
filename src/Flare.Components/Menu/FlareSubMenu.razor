@@ -106,13 +106,23 @@
         _ => PanelPlacement.RightStart,
     };
 
-    private string _activatorClass => string.Join(' ', new[]
+    // The two structural classes never change, so the common trigger - enabled and not focused -
+    // returns the ready string without an array, a Where iterator or a join.
+    private static readonly string ActivatorBaseClass =
+        string.Concat(Css.Classes.Menu.Item, " ", Css.Classes.Menu.SubmenuActivator);
+
+    internal string _activatorClass
     {
-        Css.Classes.Menu.Item,
-        Css.Classes.Menu.SubmenuActivator,
-        Disabled ? Css.Classes.Menu.ItemDisabled : null,
-        ReferenceEquals(ParentFocusedItem, this) ? Css.Classes.Menu.ItemFocused : null,
-    }.Where(c => !string.IsNullOrEmpty(c)));
+        get
+        {
+            var disabled = Disabled;
+            var focused = ReferenceEquals(ParentFocusedItem, this);
+            if (!disabled && !focused) return ActivatorBaseClass;
+            if (disabled && focused)
+                return string.Concat(ActivatorBaseClass, " ", Css.Classes.Menu.ItemDisabled, " ", Css.Classes.Menu.ItemFocused);
+            return string.Concat(ActivatorBaseClass, " ", disabled ? Css.Classes.Menu.ItemDisabled : Css.Classes.Menu.ItemFocused);
+        }
+    }
 
     private bool _open;
     private bool _wasOpen;
