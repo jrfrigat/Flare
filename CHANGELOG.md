@@ -3,6 +3,20 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.70.0] - 2026-12-13
+
+### Changed
+
+- `FlareDataGrid` keeps its column projection, data pipeline, paged window, table width, header classes and grouped lines between renders instead of rebuilding them, and computes Sum/Average/Min/Max aggregates in one pass. It reads `Items` again when the collection reference or its `Count` changes; a list edited in place without a count change is not re-read, so give the grid a new list after such an edit.
+- `FlareSelect`, `FlareMultiSelect` and `FlareCombobox` keep the options parsed from their child content and the source list last handed to the engine; a new child-content fragment or a new source list reference is what makes them rebuild. Selection and highlight no longer repaint when the value did not change, and moving the pointer inside one option no longer raises a highlight on every pixel.
+- `FlareDockWorkspace` rebuilds its layout only when `Layout`, `Items` or a layout-related delegate changes, a splitter drag no longer re-runs the dock's JS layout work on every pointer move, and dock headers are no longer re-observed on every sync. A layout edited in place must be replaced with a new object for the dock to re-read it.
+- Tab overflow is measured again only when the strip content or the active tab changes, so a re-render no longer re-applies the fold. The `FlareGantt` axis is rebuilt only when `Range`, `Scale` or the culture changes, and its visible ticks, non-working spans and captions are filtered once per drawn window and data change instead of on every render; `Regions` and `Markers` are reference data, so replace the collection after an in-place edit.
+- `FlareIcon` and `FlareIconView` reuse their render fragment and merged descriptor between renders. The splitter, resizable container and overlay build their inline styles without a list, the submenu trigger keeps its class while its state does not change, and the meter builds its accessible label together with its segment snapshot.
+
+### Fixed
+
+- Turning `Virtualize` off on a running `FlareGantt` now draws the whole axis again instead of keeping the last virtualized window.
+
 ## [0.69.0] - 2026-12-13
 
 ### Added
