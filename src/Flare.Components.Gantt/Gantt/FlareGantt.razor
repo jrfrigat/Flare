@@ -18,27 +18,26 @@
             }
             @RenderScale(@<text>
                 <div class="@Css.Classes.Gantt.Scale" style="width:@GanttFormat.Px(Width)">
-                    @{ var captions = AxisCaptions().ToList(); }
-                    @if (captions.Count > 0)
+                    @if (VisibleCaptions.Count > 0)
                     {
                         <div class="@Css.Classes.Gantt.AxisCaptions">
-                            @foreach (var caption in captions)
+                            @foreach (var caption in VisibleCaptions)
                             {
                                 <div class="@AxisCaptionClass(caption)" style="@AxisCaptionStyle(caption)" title="@caption.Label" data-kind="@caption.Kind">@caption.Label</div>
                             }
                         </div>
                     }
-                    @if (_major.Count > 0)
+                    @if (VisibleMajor.Count > 0)
                     {
                         <div class="@($"{Css.Classes.Gantt.ScaleRow} {Css.Classes.Gantt.ScaleRowMajor}")" aria-hidden="true">
-                            @foreach (var tick in _major.Where(InView))
+                            @foreach (var tick in VisibleMajor)
                             {
                                 <div class="@Css.Classes.Gantt.Tick" style="left:@GanttFormat.Px(tick.Offset * EffectiveUnitWidth);width:@GanttFormat.Px(tick.Width * EffectiveUnitWidth)">@tick.Label</div>
                             }
                         </div>
                     }
                     <div class="@Css.Classes.Gantt.ScaleRow" aria-hidden="true">
-                        @foreach (var tick in _ticks.Where(InView))
+                        @foreach (var tick in VisibleTicks)
                         {
                             <div class="@TickClass(tick)" style="left:@GanttFormat.Px(tick.Offset * EffectiveUnitWidth);width:@GanttFormat.Px(tick.Width * EffectiveUnitWidth)">
                                 <span>@tick.Label</span>
@@ -202,6 +201,10 @@
     private double _box;
     private GanttSpan? _requested;
     private GanttSpan? _lastRange;
+    private bool _axisBuilt;
+    private GanttScale _lastScale;
+    private CultureInfo? _axisCulture;
+    private Func<DateOnly, bool>? _lastNonWorking;
     private double _pendingShift;
 
     /// <summary>The axis built from <see cref="Range"/>, <see cref="Scale"/> and <see cref="Culture"/>.</summary>
@@ -218,11 +221,94 @@
     /// <summary>The selected item key.</summary>
     public string? Selected => _selected;
 
-    /// <summary>Header cells of the axis, built once per render of the chart.</summary>
-    internal IReadOnlyList<GanttTick> Ticks => _ticks;
-
     /// <summary>Non-working stretches of the range, merged; empty unless the scale is hours or days.</summary>
     public IReadOnlyList<GanttSpan> NonWorkingSpans { get; private set; } = [];
+
+    // The visible sets are filtered once per drawn window and data change, not once per render: the
+    // axis can hold hundreds of ticks while a drag re-renders the chart many times. They are read
+    // through the properties below, because the scale region and the panels re-render on their own
+    // when the scroll moves the drawn window, without the chart rendering again.
+    private (double From, double To)? _visibleKey;
+    private double _visibleUnitWidth = double.NaN;
+    private IReadOnlyList<GanttTick>? _visibleTicksSource;
+    private IReadOnlyList<GanttTick>? _visibleMajorSource;
+    private IReadOnlyList<GanttSpan>? _visibleNonWorkingSource;
+    private IEnumerable<GanttRegion>? _visibleRegionsSource;
+    private IEnumerable<GanttMarker>? _visibleMarkersSource;
+    private IReadOnlyList<GanttTick> _visibleTicks = [];
+    private IReadOnlyList<GanttTick> _visibleMajor = [];
+    private IReadOnlyList<GanttSpan> _visibleNonWorking = [];
+    private List<GanttAxisCaption> _visibleCaptions = [];
+
+    /// <summary>Header cells within the drawn window, shared with the panels' grid lines.</summary>
+    internal IReadOnlyList<GanttTick> VisibleTicks
+    {
+        get { EnsureVisible(); return _visibleTicks; }
+    }
+
+    private IReadOnlyList<GanttTick> VisibleMajor
+    {
+        get { EnsureVisible(); return _visibleMajor; }
+    }
+
+    private List<GanttAxisCaption> VisibleCaptions
+    {
+        get { EnsureVisible(); return _visibleCaptions; }
+    }
+
+    /// <summary>Non-working spans within the drawn window. Internal so the panel reuses the root's cache.</summary>
+    internal IReadOnlyList<GanttSpan> VisibleNonWorkingSpans
+    {
+        get { EnsureVisible(); return _visibleNonWorking; }
+    }
+
+    /// <summary>Number of visible-set rebuilds. Internal diagnostic for performance tests.</summary>
+    internal int VisibleRebuilds { get; private set; }
+
+    private void EnsureVisible()
+    {
+        var key = _drawn is { } drawn ? (drawn.From, drawn.To) : ((double From, double To)?)null;
+        var unitWidth = EffectiveUnitWidth;
+        if (key == _visibleKey &&
+            unitWidth == _visibleUnitWidth &&
+            ReferenceEquals(_ticks, _visibleTicksSource) &&
+            ReferenceEquals(_major, _visibleMajorSource) &&
+            ReferenceEquals(NonWorkingSpans, _visibleNonWorkingSource) &&
+            ReferenceEquals(Regions, _visibleRegionsSource) &&
+            ReferenceEquals(Markers, _visibleMarkersSource))
+        {
+            return;
+        }
+
+        _visibleKey = key;
+        _visibleUnitWidth = unitWidth;
+        _visibleTicksSource = _ticks;
+        _visibleMajorSource = _major;
+        _visibleNonWorkingSource = NonWorkingSpans;
+        _visibleRegionsSource = Regions;
+        _visibleMarkersSource = Markers;
+        _visibleTicks = FilterVisible(_ticks);
+        _visibleMajor = FilterVisible(_major);
+        _visibleNonWorking = FilterVisibleSpans(NonWorkingSpans);
+        _visibleCaptions = AxisCaptionsCore().ToList();
+        VisibleRebuilds++;
+    }
+
+    private IReadOnlyList<GanttTick> FilterVisible(IReadOnlyList<GanttTick> ticks)
+    {
+        var visible = new List<GanttTick>(ticks.Count);
+        foreach (var tick in ticks)
+            if (InView(tick)) visible.Add(tick);
+        return visible;
+    }
+
+    private IReadOnlyList<GanttSpan> FilterVisibleSpans(IReadOnlyList<GanttSpan> spans)
+    {
+        var visible = new List<GanttSpan>(spans.Count);
+        foreach (var span in spans)
+            if (InView(span)) visible.Add(span);
+        return visible;
+    }
 
     /// <summary>Horizontal position of <paramref name="moment"/> in pixels.</summary>
     public double X(DateTime moment) => Axis.Offset(moment) * EffectiveUnitWidth;
@@ -353,7 +439,7 @@
 
     // Captions moved to the axis header. Only chart-level items qualify: a panel-level item has no axis of its
     // own, so its caption stays inside the panel.
-    private IEnumerable<GanttAxisCaption> AxisCaptions()
+    private IEnumerable<GanttAxisCaption> AxisCaptionsCore()
     {
         foreach (var region in Regions ?? [])
         {
@@ -499,41 +585,55 @@
         // The width a reset returns to follows the parameters: a changed default or width reaches Home and
         // double click, instead of the value the chart happened to mount with.
         _sideDefault = DefaultSideWidth ?? SideWidth;
-        var before = Axis;
-        Axis = new GanttAxis(Range, Scale, Culture ?? FormattingCulture);
-        if (_lastRange is { } last && last != Range)
+        var culture = Culture ?? FormattingCulture;
+        // A parent re-render sets the same parameters again; rebuilding the axis and its ticks then would
+        // invalidate the visible sets for data that did not change.
+        var axisChanged = !_axisBuilt || _lastRange != Range || _lastScale != Scale || !ReferenceEquals(culture, _axisCulture);
+        if (axisChanged)
         {
-            // The axis grew on the left: everything moved right by the added width; the scroll follows after rendering.
-            if (Range.Start < last.Start && before.Scale == Scale)
+            var before = Axis;
+            Axis = new GanttAxis(Range, Scale, culture);
+            if (_lastRange is { } last && last != Range)
             {
-                var shift = Axis.Offset(last.Start) * EffectiveUnitWidth;
-                _pendingShift += shift;
-                if (_drawn is { } drawn) _drawn = (drawn.From + shift, drawn.To + shift);
-                if (_view is { } view) _view = (view.Left + shift, view.Width);
+                // The axis grew on the left: everything moved right by the added width; the scroll follows after rendering.
+                if (Range.Start < last.Start && before.Scale == Scale)
+                {
+                    var shift = Axis.Offset(last.Start) * EffectiveUnitWidth;
+                    _pendingShift += shift;
+                    if (_drawn is { } drawn) _drawn = (drawn.From + shift, drawn.To + shift);
+                    if (_view is { } view) _view = (view.Left + shift, view.Width);
+                }
+                else _requested = null;
             }
-            else _requested = null;
+            _ticks = Axis.Ticks();
+            _major = Axis.MajorTicks();
+            _axisBuilt = true;
+            _lastScale = Scale;
+            _axisCulture = culture;
         }
         _lastRange = Range;
-        _ticks = Axis.Ticks();
-        _major = Axis.MajorTicks();
         // The parameter wins only when it changes, so an uncontrolled chart keeps the selection made inside it.
         if (SelectedKey != _selectedParameter) _selected = _selectedParameter = SelectedKey;
         // The same for the column width: a dragged width stays until the parameter itself changes.
         if (SideWidth != _sideParameter) _side = _sideParameter = SideWidth;
-        _nonWorkingDays = [];
-        var spans = new List<GanttSpan>();
-        if (NonWorking is not null && Scale is GanttScale.Hour or GanttScale.Day && Range.End > Range.Start)
+        if (axisChanged || !ReferenceEquals(NonWorking, _lastNonWorking))
         {
-            for (var day = DateOnly.FromDateTime(Range.Start); day.ToDateTime(TimeOnly.MinValue) < Range.End; day = day.AddDays(1))
+            _lastNonWorking = NonWorking;
+            _nonWorkingDays = [];
+            var spans = new List<GanttSpan>();
+            if (NonWorking is not null && Scale is GanttScale.Hour or GanttScale.Day && Range.End > Range.Start)
             {
-                if (!NonWorking(day)) continue;
-                _nonWorkingDays.Add(day);
-                var span = GanttSpan.Day(day);
-                if (spans.Count > 0 && spans[^1].End == span.Start) spans[^1] = spans[^1] with { End = span.End };
-                else spans.Add(span);
+                for (var day = DateOnly.FromDateTime(Range.Start); day.ToDateTime(TimeOnly.MinValue) < Range.End; day = day.AddDays(1))
+                {
+                    if (!NonWorking(day)) continue;
+                    _nonWorkingDays.Add(day);
+                    var span = GanttSpan.Day(day);
+                    if (spans.Count > 0 && spans[^1].End == span.Start) spans[^1] = spans[^1] with { End = span.End };
+                    else spans.Add(span);
+                }
             }
+            NonWorkingSpans = spans;
         }
-        NonWorkingSpans = spans;
     }
 
     /// <summary>Selects <paramref name="key"/> (or clears with null) and refreshes every panel.</summary>

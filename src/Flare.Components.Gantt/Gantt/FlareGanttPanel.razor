@@ -14,11 +14,11 @@
          @ref="_rowKeyboardRoot" aria-rowcount="@_rows.Count" data-flare-tree-offset="@RowFocusOffset">
         @* Behind the rows: unit grid, non-working time and panel-wide regions. *@
         <div class="@Css.Classes.Gantt.Overlay" style="width:@width" aria-hidden="true">
-            @foreach (var span in gantt.NonWorkingSpans.Where(gantt.InView))
+            @foreach (var span in gantt.VisibleNonWorkingSpans)
             {
                 <div class="@Css.Classes.Gantt.NonWorking" style="@SpanStyle(span)"></div>
             }
-            @foreach (var tick in gantt.Ticks.Where(gantt.InView))
+            @foreach (var tick in gantt.VisibleTicks)
             {
                 <div class="@Css.Classes.Gantt.GridLine" style="left:@GanttFormat.Px(tick.Offset * gantt.EffectiveUnitWidth)"></div>
             }
