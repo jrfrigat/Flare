@@ -64,8 +64,9 @@
                     @GalleryStrings.Splitter_GripHoverText
                 </FlareText>
             </FlareStack>
-            @* The gutter and grip are transparent at rest; hovering or focusing shows only the grip. *@
-            <FlareSplitter Style="--flare-splitter-color:transparent;--flare-splitter-grip-color:transparent;--flare-splitter-grip-hover-color:var(--flare-color-primary)" />
+            @* The gutter stays transparent; the grip itself turns primary on hover or focus. *@
+            <FlareSplitter Color="transparent" HoverColor="transparent"
+                           GripHoverColor="var(--flare-color-primary)" />
             <FlareStack FlexGrow="1" FlexBasis="0" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
                 <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Editor</FlareText>
                 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">

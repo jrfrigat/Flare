@@ -111,11 +111,13 @@ public class FlareSplitterTests : FlareTestContext
         var cut = Render<FlareSplitter>(p => p
             .Add(x => x.Size, "14px")
             .Add(x => x.Color, $"var({Css.Tokens.Color.SurfaceContainerHigh})")
-            .Add(x => x.HoverColor, $"var({Css.Tokens.Color.PrimaryContainer})"));
+            .Add(x => x.HoverColor, $"var({Css.Tokens.Color.PrimaryContainer})")
+            .Add(x => x.GripHoverColor, $"var({Css.Tokens.Color.Primary})"));
 
         var style = cut.Find($".{Css.Classes.Splitter.Root}").GetAttribute("style");
         Assert.Contains($"{Css.Tokens.Splitter.GutterSize}:14px", style);
         Assert.Contains($"{Css.Tokens.Splitter.Color}:var({Css.Tokens.Color.SurfaceContainerHigh})", style);
         Assert.Contains($"{Css.Tokens.Splitter.HoverColor}:var({Css.Tokens.Color.PrimaryContainer})", style);
+        Assert.Contains($"{Css.Tokens.Splitter.GripHoverColor}:var({Css.Tokens.Color.Primary})", style);
     }
 }

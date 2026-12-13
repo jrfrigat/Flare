@@ -6425,7 +6425,7 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Splitter_FirstPaneFormat" xml:space="preserve"><value>First pane: {0}</value></data>
   <data name="Splitter_FractionFormat" xml:space="preserve"><value>Fraction: {0}</value></data>
   <data name="Splitter_GripHoverTitle" xml:space="preserve"><value>Grip on hover</value></data>
-  <data name="Splitter_GripHoverText" xml:space="preserve"><value>The gutter and grip are transparent at rest; hovering or focusing shows only the grip, in the primary colour.</value></data>
+  <data name="Splitter_GripHoverText" xml:space="preserve"><value>The gutter stays transparent; the grip itself turns the primary colour on hover or keyboard focus.</value></data>
   <data name="LayoutShell_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
   <data name="LayoutShell_Users" xml:space="preserve"><value>Users</value></data>
   <data name="LayoutShell_Settings" xml:space="preserve"><value>Settings</value></data>

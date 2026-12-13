@@ -12,6 +12,7 @@
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | Fully custom centre content, overriding Icon and the default grip bar. |
 | `Color` | `string?` | `` | Parameter |  | Handle color (CSS color) shown when idle. Null uses the theme's handle color (the --flare-splitter-color token). |
 | `DefaultValue` | `double?` | `` | Parameter |  | The size, in pixels, that Home and a double click restore when Value is set; the minimum when null. |
+| `GripHoverColor` | `string?` | `` | Parameter |  | Grip color (CSS color) shown on hover or keyboard focus. Null uses the theme's grip hover color (the --flare-splitter-grip-hover-color token), which defaults to the theme's grip color. |
 | `HoverColor` | `string?` | `` | Parameter |  | Handle color (CSS color) shown on hover/focus. Null uses the theme's hover color (the --flare-splitter-hover-color token). |
 | `HoverIcon` | `FlareIcon?` | `` | Parameter |  | Icon swapped in on hover/focus (only when Icon is set) - any provider. |
 | `Icon` | `FlareIcon?` | `` | Parameter |  | Icon shown in the centre of the handle, replacing the default grip bar - any provider. |

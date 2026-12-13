@@ -95,6 +95,11 @@
     /// <c>--flare-splitter-hover-color</c> token).</summary>
     [Parameter] public string? HoverColor { get; set; }
 
+    /// <summary>Grip color (CSS color) shown on hover or keyboard focus. Null uses the theme's grip
+    /// hover color (the <c>--flare-splitter-grip-hover-color</c> token), which defaults to the theme's
+    /// grip color.</summary>
+    [Parameter] public string? GripHoverColor { get; set; }
+
     /// <summary>Icon shown in the centre of the handle, replacing the default grip bar - any provider.</summary>
     [Parameter] public FlareIcon? Icon { get; set; }
 
@@ -143,6 +148,7 @@
             if (!string.IsNullOrEmpty(Size)) parts.Add($"{Css.Tokens.Splitter.GutterSize}:{Sanitize(Size)}");
             if (!string.IsNullOrEmpty(Color)) parts.Add($"{Css.Tokens.Splitter.Color}:{Sanitize(Color)}");
             if (!string.IsNullOrEmpty(HoverColor)) parts.Add($"{Css.Tokens.Splitter.HoverColor}:{Sanitize(HoverColor)}");
+            if (!string.IsNullOrEmpty(GripHoverColor)) parts.Add($"{Css.Tokens.Splitter.GripHoverColor}:{Sanitize(GripHoverColor)}");
             if (!string.IsNullOrEmpty(Style)) parts.Add(Style);
             return string.Join(";", parts);
         }

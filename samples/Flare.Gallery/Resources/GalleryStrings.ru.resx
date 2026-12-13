@@ -6425,7 +6425,7 @@
   <data name="Splitter_FirstPaneFormat" xml:space="preserve"><value>Первая панель: {0}</value></data>
   <data name="Splitter_FractionFormat" xml:space="preserve"><value>Доля: {0}</value></data>
   <data name="Splitter_GripHoverTitle" xml:space="preserve"><value>Рукоятка при наведении</value></data>
-  <data name="Splitter_GripHoverText" xml:space="preserve"><value>Желоб и рукоятка прозрачны в покое; при наведении или фокусе появляется только рукоятка основным цветом.</value></data>
+  <data name="Splitter_GripHoverText" xml:space="preserve"><value>Желоб прозрачен; рукоятка становится основной при наведении или фокусе с клавиатуры.</value></data>
   <data name="LayoutShell_Dashboard" xml:space="preserve"><value>Обзор</value></data>
   <data name="LayoutShell_Users" xml:space="preserve"><value>Пользователи</value></data>
   <data name="LayoutShell_Settings" xml:space="preserve"><value>Настройки</value></data>
