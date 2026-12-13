@@ -7,6 +7,15 @@
     display: inline-flex;
 }
 
+/* An open menu keeps the activator's hover layer: the pointer usually moves into the panel and the
+   focus moves with it, but the title that owns the open menu must still read as active. The state
+   is on the focusable element the activator slot renders, so this does not depend on where the panel
+   sits in the DOM. Pressed and keyboard-focus states keep their own layer. */
+.flare-menu__activator .flare-btn[aria-expanded="true"]:not(:active, :focus-visible)::before {
+    background: var(--flare-state-hover-layer);
+    opacity: 1;
+}
+
 .flare-menu__backdrop {
     position: fixed;
     inset: 0;
