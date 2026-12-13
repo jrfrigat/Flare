@@ -165,7 +165,7 @@ internal sealed class DockGeometry
             var atStart = tabs.Placement == TabsPlacement.Left;
             var stripX = atStart ? x : $"calc({x} + {w} - {stripSize})";
             stripStyle = Position(stripX, paneY, stripSize, paneHeight);
-            var bodyX = atStart ? $"calc({x} + {stripSize})" : x;
+            var bodyX = atStart && showTabs ? $"calc({x} + {stripSize})" : x;
             var bodyWidth = showTabs ? $"calc({w} - {stripSize})" : w;
             body = Position(bodyX, paneY, bodyWidth, paneHeight);
         }

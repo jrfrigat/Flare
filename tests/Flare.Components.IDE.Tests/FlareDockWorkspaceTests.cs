@@ -426,6 +426,20 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
         Assert.NotEmpty(cut.FindAll(".flare-dock__target"));
     }
 
+    [Fact]
+    public void HiddenLeftTabStrip_KeepsTheGroupBodyAtTheGroupOrigin()
+    {
+        var cut = RenderWorkspace(new DockGroup("first", ["a"], "a"), _ => { },
+            groupTabs: _ => new DockGroupTabs(TabsPlacement.Left),
+            showTabStrip: _ => false);
+
+        var style = cut.Find(".flare-dock__targets").GetAttribute("style") ?? string.Empty;
+
+        var start = style.Split(';').Single(part => part.StartsWith("inset-inline-start:", StringComparison.Ordinal));
+        Assert.DoesNotContain("+", start);
+        Assert.DoesNotContain("header", start);
+    }
+
     private IRenderedComponent<FlareDockWorkspace> RenderWorkspace(DockNode layout, Action<DockLayoutChange>? onChange,
         Func<DockAction, string?, string, bool>? canRequest = null,
         DockDropZones dropZones = DockDropZones.All,
@@ -433,7 +447,9 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
         RenderFragment<DockItem>? tabTemplate = null,
         RenderFragment<DockItem>? tabActions = null,
         RenderFragment<DockItem>? tabMarkers = null,
-        bool showDropGuide = true) =>
+        bool showDropGuide = true,
+        Func<DockGroup, DockGroupTabs>? groupTabs = null,
+        Func<DockGroup, bool>? showTabStrip = null) =>
         Render<FlareDockWorkspace>(p =>
         {
             p.Add(x => x.Layout, layout)
@@ -453,6 +469,10 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
                 p.Add(x => x.OnChangeRequested, EventCallback.Factory.Create(this, onChange));
             if (canRequest is not null)
                 p.Add(x => x.CanRequest, canRequest);
+            if (groupTabs is not null)
+                p.Add(x => x.GroupTabs, groupTabs);
+            if (showTabStrip is not null)
+                p.Add(x => x.ShowTabStripForGroup, showTabStrip);
         });
 
     private static AngleSharp.Dom.IElement FindHeader(IRenderedComponent<FlareDockWorkspace> cut, string label) =>
