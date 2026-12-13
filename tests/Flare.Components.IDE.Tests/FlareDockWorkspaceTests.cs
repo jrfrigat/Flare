@@ -79,6 +79,48 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
     }
 
     [Fact]
+    public void AnOpenStartOverlayRendersAHandleOverThePane()
+    {
+        var layout = new DockSplit("split", DockAxis.Horizontal,
+            new DockGroup("first", ["a"], "a"), new DockGroup("last", ["b"], "b"));
+        var cut = RenderWorkspace(layout, _ => { },
+            startPanel: new DockSidePanel("split", DockSidePanelMode.Overlay));
+
+        var splitter = Assert.Single(cut.FindAll(".flare-dock__splitter"));
+        Assert.Contains("flare-dock__overlay", splitter.ClassList);
+        var handle = Assert.Single(cut.FindComponents<FlareSplitter>()).Instance;
+        Assert.False(handle.Reverse);
+        Assert.Contains("--flare-dock-preview-", handle.ValueVariable);
+    }
+
+    [Fact]
+    public void AClosedSidePanelRendersNoHandle()
+    {
+        var layout = new DockSplit("split", DockAxis.Horizontal,
+            new DockGroup("first", ["a"], "a"), new DockGroup("last", ["b"], "b"));
+        var cut = RenderWorkspace(layout, _ => { },
+            startPanel: new DockSidePanel("split", DockSidePanelMode.Collapsed));
+
+        Assert.Empty(cut.FindAll(".flare-dock__splitter"));
+    }
+
+    [Fact]
+    public void TrailingOverlaysReverseTheHandleDirection()
+    {
+        var horizontal = new DockSplit("split", DockAxis.Horizontal,
+            new DockGroup("first", ["a"], "a"), new DockGroup("last", ["b"], "b"));
+        var side = RenderWorkspace(horizontal, _ => { },
+            endPanel: new DockSidePanel("split", DockSidePanelMode.Overlay));
+        Assert.True(Assert.Single(side.FindComponents<FlareSplitter>()).Instance.Reverse);
+
+        var vertical = new DockSplit("split", DockAxis.Vertical,
+            new DockGroup("first", ["a"], "a"), new DockGroup("last", ["b"], "b"));
+        var bottom = RenderWorkspace(vertical, _ => { },
+            bottomPanel: new DockSidePanel("split", DockSidePanelMode.Overlay));
+        Assert.True(Assert.Single(bottom.FindComponents<FlareSplitter>()).Instance.Reverse);
+    }
+
+    [Fact]
     public void TabsExposeAPointerDragHandle()
     {
         var group = new DockGroup("first", ["a", "b"], "a");
@@ -449,7 +491,10 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
         RenderFragment<DockItem>? tabMarkers = null,
         bool showDropGuide = true,
         Func<DockGroup, DockGroupTabs>? groupTabs = null,
-        Func<DockGroup, bool>? showTabStrip = null) =>
+        Func<DockGroup, bool>? showTabStrip = null,
+        DockSidePanel? startPanel = null,
+        DockSidePanel? endPanel = null,
+        DockSidePanel? bottomPanel = null) =>
         Render<FlareDockWorkspace>(p =>
         {
             p.Add(x => x.Layout, layout)
@@ -473,6 +518,9 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
                 p.Add(x => x.GroupTabs, groupTabs);
             if (showTabStrip is not null)
                 p.Add(x => x.ShowTabStripForGroup, showTabStrip);
+            if (startPanel is not null) p.Add(x => x.StartPanel, startPanel);
+            if (endPanel is not null) p.Add(x => x.EndPanel, endPanel);
+            if (bottomPanel is not null) p.Add(x => x.BottomPanel, bottomPanel);
         });
 
     private static AngleSharp.Dom.IElement FindHeader(IRenderedComponent<FlareDockWorkspace> cut, string label) =>

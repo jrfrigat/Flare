@@ -31,7 +31,7 @@
                         {
                             <FlareSplitter Orientation="@(split.Axis == DockAxis.Horizontal
                                     ? FlareSplitter.SplitterOrientation.Horizontal : FlareSplitter.SplitterOrientation.Vertical)"
-                                Size="@($"{_gutter}px")" Value="@entry.Size"
+                                Size="@($"{_gutter}px")" Value="@entry.Size" Reverse="@entry.Reverse"
                                 MinSize="@Pixels(entry.Min)" MaxSize="@Pixels(entry.Max)"
                                 ValueScope="@($"#{_canvasId}")" ValueVariable="@DockGeometry.Preview(entry.Id)"
                                 OnSizeChanged="@(value => ResizeAsync(entry, value))" />

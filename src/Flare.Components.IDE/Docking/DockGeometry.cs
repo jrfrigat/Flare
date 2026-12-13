@@ -14,7 +14,7 @@ internal sealed class DockGeometry
     internal sealed record Entry(string Id, string Style, DockGroup? Group = null, DockSplit? Split = null,
         string? Item = null, double Size = 0, double Min = 0, double Max = 0, double Available = 0,
         string? BodyStyle = null, DockGroupTabs? Tabs = null, bool Collapsed = false, bool Overlay = false,
-        RenderFragment? Caption = null, bool ShowTabs = true);
+        RenderFragment? Caption = null, bool ShowTabs = true, bool Reverse = false);
 
     internal sealed record Rail(DockPanelSide Side, DockSidePanelMode Mode, string Style);
 
@@ -250,9 +250,13 @@ internal sealed class DockGeometry
         var otherX = atStart ? $"calc({x} + {rail}px)" : x;
         var otherW = $"calc({w} - {rail}px)";
         var otherWidth = Math.Max(1, width - rail);
+        var minOverlay = Math.Min(sizes[branch.Key].Width, otherWidth);
+        // The handle sits on the overlay edge, so the overlay stops one gutter short of the canvas.
+        var maxOverlay = Math.Max(minOverlay, otherWidth - gutter);
         var preferred = (width - gutter) * (atStart ? split.Fraction : 1 - split.Fraction);
-        var overlayWidth = Math.Clamp(preferred, Math.Min(sizes[branch.Key].Width, otherWidth), otherWidth);
-        var overlayW = $"{CssNumber(overlayWidth)}px";
+        var overlayWidth = Math.Clamp(preferred, minOverlay, maxOverlay);
+        var overlayId = $"{id(split.Key)}-overlay";
+        var overlayW = $"var({Preview(overlayId)}, {CssNumber(overlayWidth)}px)";
         var overlayX = atStart ? otherX : $"calc({railX} - {overlayW})";
 
         var firstEntry = Entries.Count;
@@ -270,6 +274,16 @@ internal sealed class DockGeometry
             Entries[index] = entry with { Collapsed = collapsed || entry.Collapsed, Overlay = !collapsed };
         }
 
+        if (!collapsed)
+        {
+            var splitterX = atStart
+                ? $"calc({overlayX} + {overlayW})"
+                : $"calc({railX} - {overlayW} - {gutter}px)";
+            Entries.Add(new(overlayId, Position(splitterX, y, $"{gutter}px", h), Split: split,
+                Size: overlayWidth, Min: minOverlay, Max: maxOverlay,
+                Available: width - gutter, Overlay: true, Reverse: !atStart));
+        }
+
         Add(other, id, sizes, css, otherX, y, otherW, h, otherWidth, height, gutter);
     }
 
@@ -285,9 +299,12 @@ internal sealed class DockGeometry
         var other = split.First;
         var otherH = $"calc({h} - {rail}px)";
         var otherHeight = Math.Max(1, height - rail);
+        var minOverlay = Math.Min(sizes[branch.Key].Height, otherHeight);
+        var maxOverlay = Math.Max(minOverlay, otherHeight - gutter);
         var preferred = (height - gutter) * (1 - split.Fraction);
-        var overlayHeight = Math.Clamp(preferred, Math.Min(sizes[branch.Key].Height, otherHeight), otherHeight);
-        var overlayH = $"{CssNumber(overlayHeight)}px";
+        var overlayHeight = Math.Clamp(preferred, minOverlay, maxOverlay);
+        var overlayId = $"{id(split.Key)}-overlay";
+        var overlayH = $"var({Preview(overlayId)}, {CssNumber(overlayHeight)}px)";
         var overlayY = $"calc({y} + {h} - {rail}px - {overlayH})";
 
         var firstEntry = Entries.Count;
@@ -303,6 +320,13 @@ internal sealed class DockGeometry
         {
             var entry = Entries[index];
             Entries[index] = entry with { Collapsed = collapsed || entry.Collapsed, Overlay = !collapsed };
+        }
+
+        if (!collapsed)
+        {
+            Entries.Add(new(overlayId, Position(x, $"calc({overlayY} - {gutter}px)", w, $"{gutter}px"),
+                Split: split, Size: overlayHeight, Min: minOverlay, Max: maxOverlay,
+                Available: height - gutter, Overlay: true, Reverse: true));
         }
 
         Add(other, id, sizes, css, x, y, w, otherH, width, otherHeight, gutter);

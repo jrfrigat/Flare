@@ -276,6 +276,7 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
             return;
 
         var fraction = Math.Clamp(width, entry.Min, entry.Max) / entry.Available;
+        if (entry.Reverse) fraction = 1 - fraction;
         if (fraction > 0 && fraction < 1 && Math.Abs(width - entry.Size) >= 0.5)
             await ProposeAsync(DockAction.Resize, null, split.Key, DockLayoutOperations.Resize(_accepted, split, fraction));
     }
