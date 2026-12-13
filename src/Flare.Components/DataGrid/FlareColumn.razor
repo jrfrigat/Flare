@@ -92,7 +92,8 @@
     /// <summary>This column's stable identity: explicit Id, else SortKey, else Title.</summary>
     internal override string ColumnKey => Id ?? SortKey ?? Title;
 
-    private string? _lastTitle;
+    private int _parameterSignature;
+    private bool _parametersInitialized;
 
     protected override void OnInitialized()
     {
@@ -103,7 +104,6 @@
             return;
         }
 
-        _lastTitle = Title;
         Grid?.AddColumn(this);
         // Header structure: a column inside a band reports to it; otherwise it is a top-level header node.
         if (Band is not null) Band.AddChild(this);
@@ -112,10 +112,49 @@
 
     protected override void OnParametersSet()
     {
-        // The grid projects this component into its internal column model. A localized header changes
-        // Title without touching structure, so the cached projection has to be invalidated by hand.
-        if (Row is not null || Title == _lastTitle) return;
-        _lastTitle = Title;
+        // The grid projects this component into its internal column model. Every projected parameter
+        // can change without touching the component structure (a localized title, a new width, a new
+        // accessor), so the grid is told whenever any of them does. A hash keeps the check O(1) and
+        // lets the grid skip the projection on a parent render that changed nothing.
+        if (Row is not null) return;
+        var hash = new HashCode();
+        hash.Add(Title);
+        hash.Add(TitleContent);
+        hash.Add(Width);
+        hash.Add(Frozen);
+        hash.Add(FrozenRight);
+        hash.Add(Id);
+        hash.Add(Field);
+        hash.Add(Type);
+        hash.Add(Format);
+        hash.Add(NullText);
+        hash.Add(Align);
+        hash.Add(Template);
+        hash.Add(EditTemplate);
+        hash.Add(Sortable);
+        hash.Add(SortKey);
+        hash.Add(Filterable);
+        hash.Add(FilterType);
+        hash.Add(FilterOptions);
+        hash.Add(Resizable);
+        hash.Add(Editable);
+        hash.Add(FilterDebounceMs);
+        hash.Add(ClassFunc);
+        hash.Add(StyleFunc);
+        hash.Add(SortComparison);
+        hash.Add(FilterFunc);
+        hash.Add(Composite);
+        hash.Add(CompositeMode);
+        hash.Add(ColSpan);
+        var signature = hash.ToHashCode();
+        if (!_parametersInitialized)
+        {
+            _parametersInitialized = true;
+            _parameterSignature = signature;
+            return;
+        }
+        if (signature == _parameterSignature) return;
+        _parameterSignature = signature;
         Grid?.NotifyStructureChanged();
     }
 

@@ -86,6 +86,17 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
 
     // Cache enumeration count to avoid double-enumeration on each render cycle.
     private int? _itemsCount;
+
+    // The data inputs the client pipeline was last built from. A parameter set that repeats them keeps
+    // the sorted projection, the distinct-value cache and the announced row count instead of dropping
+    // them and running the whole filter/sort pipeline again.
+    private IEnumerable<TItem>? _itemsSeen;
+    private IQueryable<TItem>? _queryableSeen;
+    private Func<TItem, bool>? _quickFilterSeen;
+    private DataGridTreeConfig<TItem>? _treeSeen;
+    private int? _itemsCountSeen;
+    private bool _dataInputsSeen;
+    private IEnumerable<DataGridColumn<TItem>>? _columnDefinitionsSeen;
     // Infinite scroll takes precedence over the known-total virtual window.
     private bool _infiniteMode => _effectiveInfiniteScroll && _provider is not null;
     private bool _shouldVirtualize => _effectiveVirtual;
@@ -305,10 +316,26 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     {
         SyncContext();
         UpdatePresentationMode();
-        SyncExpandedItems();
-        // Client (in-memory) mode recomputes on every parameter change; provider modes manage the
+        var expandedChanged = SyncExpandedItems();
+        // Client (in-memory) mode recomputes only when a data input really changed: another source
+        // reference, another count, quick filter or tree configuration. A parent render that repeats
+        // the same inputs keeps the projection and the distinct-value cache. Provider modes manage the
         // cache via their load methods (and infinite scroll accumulates across pages).
-        if (_provider is null)
+        var itemCount = Items is ICollection<TItem> collection ? collection.Count : (int?)null;
+        var dataChanged = !_dataInputsSeen
+            || !ReferenceEquals(Items, _itemsSeen)
+            || !ReferenceEquals(Queryable, _queryableSeen)
+            || !ReferenceEquals(QuickFilter, _quickFilterSeen)
+            || !ReferenceEquals(Tree, _treeSeen)
+            || expandedChanged
+            || itemCount != _itemsCountSeen;
+        _dataInputsSeen = true;
+        _itemsSeen = Items;
+        _queryableSeen = Queryable;
+        _quickFilterSeen = QuickFilter;
+        _treeSeen = Tree;
+        _itemsCountSeen = itemCount;
+        if (_provider is null && dataChanged)
         {
             InvalidateData();
             FollowResultCount();
@@ -319,16 +346,23 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         {
             _columnOrder.Clear();
             _columnOrder.AddRange(ColumnOrder);
+            MarkColumnsDirty();
         }
         // Controlled column visibility: mirror the parameter into the internal hidden set.
         if (HiddenColumns is not null && !_hiddenColumns.SetEquals(HiddenColumns))
         {
             _hiddenColumns.Clear();
             foreach (var key in HiddenColumns) _hiddenColumns.Add(key);
+            MarkColumnsDirty();
         }
-        // A column's own parameters (Sortable/Width/...) can change without the grid knowing, so mark
-        // the projection dirty on every parameter set; EnsureColumnsBuilt rebuilds it once before render.
-        MarkColumnsDirty();
+        // A FlareColumn reports its own parameter changes; the grid only watches the definitions it
+        // owns and the controlled order/visibility above. A parameter set that changes nothing leaves
+        // the projection alone.
+        if (!ReferenceEquals(ColumnDefinitions, _columnDefinitionsSeen))
+        {
+            _columnDefinitionsSeen = ColumnDefinitions;
+            MarkColumnsDirty();
+        }
         RebuildGroupKeys();
         if (!_pageSizeInitialized)
         {

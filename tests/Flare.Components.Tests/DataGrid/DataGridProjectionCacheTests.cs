@@ -28,9 +28,9 @@ public sealed class DataGridProjectionCacheTests : FlareTestContext
         b.CloseComponent();
     };
 
-    // A render the grid causes for ITSELF must not re-run the pipeline. A parameter set still does -
-    // that is the net that catches an application mutating its own list - so this has to be a
-    // grid-internal render, and selecting a row is the simplest one.
+    // A render the grid causes for ITSELF must not re-run the pipeline. A parameter set that repeats
+    // the same source does not either; a changed reference or count does. Selecting a row is the
+    // simplest grid-internal render.
     [Fact]
     public void AGridInternalRenderDoesNotReRunThePipeline()
     {

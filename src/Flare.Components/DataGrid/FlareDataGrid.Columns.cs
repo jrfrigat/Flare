@@ -10,14 +10,74 @@ public partial class FlareDataGrid<TItem>
     // Set when the column/band structure changes; the projection is rebuilt lazily (EnsureColumnsBuilt)
     // so a burst of N self-registering columns costs one rebuild instead of N (was O(N^2) on first render).
     private bool _columnsDirty = true;
+    // Fingerprint of the parameters the projection was last built from; see ColumnStructureSignature.
+    private int _columnsSignature;
+    private bool _columnsBuilt;
+
+    /// <summary>Number of column projections built so far. Internal diagnostic for performance tests.</summary>
+    internal int ColumnRebuildCount { get; private set; }
 
     private void MarkColumnsDirty() => _columnsDirty = true;
 
     // Rebuilds the projected columns if a structural change marked them dirty. Called at the top of the
-    // render (and the data pipeline) so every read sees an up-to-date column set.
+    // render (and the data pipeline) so every read sees an up-to-date column set. A parameter set marks
+    // them dirty because a column's own parameters can change without the grid hearing about it; the
+    // signature check keeps that cheap: an unchanged set clears the flag without rebuilding.
     private void EnsureColumnsBuilt()
     {
-        if (_columnsDirty) RebuildGridColumns();
+        if (!_columnsDirty) return;
+        var signature = ColumnStructureSignature();
+        if (_columnsBuilt && signature == _columnsSignature)
+        {
+            _columnsDirty = false;
+            return;
+        }
+        RebuildGridColumns();
+    }
+
+    // Cheap O(cols) fingerprint of everything RebuildGridColumns projects: each column component's
+    // parameters, the header-node structure and the controlled order/visibility. Delegates and
+    // fragments compare by reference, which is exactly what the projection stores.
+    private int ColumnStructureSignature()
+    {
+        var hash = new HashCode();
+        hash.Add(ColumnDefinitions);
+        foreach (var column in _columns)
+        {
+            hash.Add(column);
+            hash.Add(column.Title);
+            hash.Add(column.TitleContent);
+            hash.Add(column.Id);
+            hash.Add(column.Field);
+            hash.Add(column.Type);
+            hash.Add(column.Format);
+            hash.Add(column.NullText);
+            hash.Add(column.Align);
+            hash.Add(column.Template);
+            hash.Add(column.EditTemplate);
+            hash.Add(column.Sortable);
+            hash.Add(column.SortKey);
+            hash.Add(column.Filterable);
+            hash.Add(column.FilterType);
+            hash.Add(column.FilterOptions);
+            hash.Add(column.Frozen);
+            hash.Add(column.FrozenRight);
+            hash.Add(column.Width);
+            hash.Add(column.Resizable);
+            hash.Add(column.Editable);
+            hash.Add(column.FilterDebounceMs);
+            hash.Add(column.ClassFunc);
+            hash.Add(column.StyleFunc);
+            hash.Add(column.SortComparison);
+            hash.Add(column.FilterFunc);
+            hash.Add(column.CompositeMode);
+            hash.Add(column.ColSpan);
+            hash.Add(column.CompositeRevision);
+        }
+        foreach (var node in _headerNodes) hash.Add(node);
+        foreach (var key in _columnOrder) hash.Add(key);
+        foreach (var key in _hiddenColumns) hash.Add(key);
+        return hash.ToHashCode();
     }
 
     internal void AddColumn(FlareColumn<TItem> col)
@@ -257,8 +317,10 @@ public partial class FlareDataGrid<TItem>
         // two columns that would share a sort key, a filter slot and a visibility entry.
         if (ColumnDefinitions is not null)
         {
+            var keys = new HashSet<string>(list.Count, StringComparer.Ordinal);
+            foreach (var c in list) keys.Add(c.Key);
             foreach (var def in ColumnDefinitions)
-                if (!list.Any(c => c.Key == def.Key))
+                if (keys.Add(def.Key))
                     list.Add(def);
         }
         // Order columns to match the header leaf order (authoritative, and robust against
@@ -266,20 +328,16 @@ public partial class FlareDataGrid<TItem>
         if (_headerNodes.Count > 0)
         {
             var leafOrder = FlattenLeafOrder();
-            list = [.. list.OrderBy(c =>
-            {
-                var i = leafOrder.IndexOf(c.Key);
-                return i < 0 ? int.MaxValue : i;
-            })];
+            var leafIndex = new Dictionary<string, int>(leafOrder.Count, StringComparer.Ordinal);
+            for (var i = 0; i < leafOrder.Count; i++) leafIndex.TryAdd(leafOrder[i], i);
+            list = [.. list.OrderBy(c => leafIndex.TryGetValue(c.Key, out var index) ? index : int.MaxValue)];
         }
         // Apply the user/host column order overlay (stable: unlisted columns keep relative order at the end).
         if (_columnOrder.Count > 0)
         {
-            list = [.. list.OrderBy(c =>
-            {
-                var i = _columnOrder.IndexOf(c.Key);
-                return i < 0 ? int.MaxValue : i;
-            })];
+            var orderIndex = new Dictionary<string, int>(_columnOrder.Count, StringComparer.Ordinal);
+            for (var i = 0; i < _columnOrder.Count; i++) orderIndex.TryAdd(_columnOrder[i], i);
+            list = [.. list.OrderBy(c => orderIndex.TryGetValue(c.Key, out var index) ? index : int.MaxValue)];
         }
 
         _gridColumns = list;
@@ -288,6 +346,9 @@ public partial class FlareDataGrid<TItem>
         InvalidateSelectorCache();
         _layoutSignature = string.Join("|", _visibleColumnsCache
             .Select(c => $"{c.Key}:{c.Width}:{c.Frozen}:{c.FrozenRight}"));
+        _columnsSignature = ColumnStructureSignature();
+        _columnsBuilt = true;
+        ColumnRebuildCount++;
     }
 
     private List<DataGridColumn<TItem>> _visibleColumnsCache = [];

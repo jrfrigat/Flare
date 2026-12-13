@@ -13,9 +13,11 @@ public partial class FlareDataGrid<TItem>
 
     // Mirrors a controlled ExpandedItems into the key set. An equal set is left alone, so a parent
     // that passes the same collection on every render does not overwrite a click it has not seen yet.
-    private void SyncExpandedItems()
+    // Returns true when the controlled set really moved: the flattened tree depends on it, so the
+    // data projection has to be dropped.
+    private bool SyncExpandedItems()
     {
-        if (ExpandedItems is null) return;
+        if (ExpandedItems is null) return false;
         var keys = new HashSet<object?>();
         foreach (var item in ExpandedItems)
         {
@@ -24,12 +26,13 @@ public partial class FlareDataGrid<TItem>
             if (key is not null) _itemsByKey[key] = item;
         }
 
-        if (keys.SetEquals(_expandedKeys)) return;
+        if (keys.SetEquals(_expandedKeys)) return false;
         _expandedKeys.Clear();
         foreach (var key in keys) _expandedKeys.Add(key);
         // Drop instances no longer named by the controlled set; the map is only a key-to-row view.
         foreach (var stale in _itemsByKey.Keys.Where(k => !_expandedKeys.Contains(k)).ToList())
             _itemsByKey.Remove(stale);
+        return true;
     }
 
     private async Task ToggleExpandAsync(TItem item)

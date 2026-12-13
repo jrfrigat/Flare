@@ -6,7 +6,10 @@ namespace Flare.Components;
 // server-side change events). Split out of FlareDataGrid.razor for readability.
 public partial class FlareDataGrid<TItem>
 {
-    /// <summary>In-memory data source bound to the grid.</summary>
+    /// <summary>In-memory data source bound to the grid. The grid treats another collection reference
+    /// or a changed <see cref="ICollection{TItem}.Count"/> as new data; a list edited in place without
+    /// changing its count is not re-read on a parent render, so give the grid a new list (or change its
+    /// count) after such an edit.</summary>
     [Parameter] public IEnumerable<TItem>? Items { get; set; }
     /// <summary>Server-side data provider for paging and sorting.</summary>
     [Parameter] public Func<DataGridRequest, Task<DataGridResult<TItem>>>? ItemsProvider { get; set; }

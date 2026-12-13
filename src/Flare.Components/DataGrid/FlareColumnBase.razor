@@ -57,10 +57,19 @@
     /// <summary>Composite rows under this column (declaration order). Non-empty = composite host.</summary>
     internal IReadOnlyList<FlareColumnRow> CompositeRows => _compositeRows.OrderBy(r => r.DeclarationOrder).ToList();
 
+    /// <summary>Increments whenever a composite row is added or removed, so the grid's projection
+    /// signature notices a structure change that arrives after the host column itself was projected.</summary>
+    internal int CompositeRevision { get; private set; }
+
     internal void AddCompositeRow(FlareColumnRow row)
     {
-        if (!_compositeRows.Contains(row)) _compositeRows.Add(row);
+        if (_compositeRows.Contains(row)) return;
+        _compositeRows.Add(row);
+        CompositeRevision++;
     }
 
-    internal void RemoveCompositeRow(FlareColumnRow row) => _compositeRows.Remove(row);
+    internal void RemoveCompositeRow(FlareColumnRow row)
+    {
+        if (_compositeRows.Remove(row)) CompositeRevision++;
+    }
 }
