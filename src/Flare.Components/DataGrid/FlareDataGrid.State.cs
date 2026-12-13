@@ -480,12 +480,36 @@ public partial class FlareDataGrid<TItem>
     // The rows this render is responsible for: one page when paging, the whole filtered set otherwise.
     // A window rather than a Skip/Take chain - the same rows are read several times per render (the
     // aggregate footer, select-all, the group builder, the row loop), and each read would re-walk the
-    // skipped prefix. An IList also lets Virtualize reach its window in one step.
-    private IList<TItem> _pageItems => _provider is not null
-        ? (_sortedCache ?? [])
-        : _paged
-            ? new ListWindow<TItem>(SortedUnpaged(), _page * _effectivePageSize, _effectivePageSize)
-            : SortedUnpaged();
+    // skipped prefix. An IList also lets Virtualize reach its window in one step. The window itself is
+    // cached: every read of the property used to allocate a new ListWindow over the same page.
+    private IList<TItem>? _pageWindow;
+    private IReadOnlyList<TItem>? _pageWindowSource;
+    private int _pageWindowPage = -1;
+    private int _pageWindowSize = -1;
+
+    /// <summary>Number of page windows created so far. Internal diagnostic for performance tests.</summary>
+    internal int PageWindowBuilds { get; private set; }
+
+    private IList<TItem> _pageItems
+    {
+        get
+        {
+            if (_provider is not null) return (IList<TItem>?)_sortedCache ?? Array.Empty<TItem>();
+            var source = SortedUnpaged();
+            if (!_paged) return source;
+            if (_pageWindow is not null && ReferenceEquals(source, _pageWindowSource) &&
+                _pageWindowPage == _page && _pageWindowSize == _effectivePageSize)
+            {
+                return _pageWindow;
+            }
+            _pageWindowSource = source;
+            _pageWindowPage = _page;
+            _pageWindowSize = _effectivePageSize;
+            _pageWindow = new ListWindow<TItem>(source, _page * _effectivePageSize, _effectivePageSize);
+            PageWindowBuilds++;
+            return _pageWindow;
+        }
+    }
 
     // Frozen sticky class for a body cell: left-frozen, right-frozen, or none.
     private static string _tdFrozenClass(DataGridColumn<TItem> col) =>
@@ -493,19 +517,38 @@ public partial class FlareDataGrid<TItem>
         : col.FrozenRight ? Css.Classes.DataGrid.TdFrozenRight
         : "";
 
+    // Header classes depend only on the column set, so they are built once per RebuildGridColumns
+    // instead of once per header cell per render.
     private string _thClass(DataGridColumn<TItem> col) =>
-        Css.Classes.DataGrid.Th +
-        (col.Sortable ? " " + Css.Classes.DataGrid.ThSortable : "") +
-        (col.Frozen ? " " + Css.Classes.DataGrid.ThFrozen : "") +
-        (col.FrozenRight ? " " + Css.Classes.DataGrid.ThFrozenRight : "") +
-        (AlignClass(col) is { Length: > 0 } a ? " " + a : "");
+        _headerClasses.TryGetValue(col, out var cached) ? cached : BuildThClass(col);
+
+    private string BuildThClass(DataGridColumn<TItem> col)
+    {
+        HeaderClassBuilds++;
+        var result = Css.Classes.DataGrid.Th;
+        if (col.Sortable) result = string.Concat(result, " ", Css.Classes.DataGrid.ThSortable);
+        if (col.Frozen) result = string.Concat(result, " ", Css.Classes.DataGrid.ThFrozen);
+        if (col.FrozenRight) result = string.Concat(result, " ", Css.Classes.DataGrid.ThFrozenRight);
+        var align = AlignClass(col);
+        if (align.Length > 0) result = string.Concat(result, " ", align);
+        return result;
+    }
+
+    /// <summary>Number of header classes built so far. Internal diagnostic for performance tests.</summary>
+    internal int HeaderClassBuilds { get; private set; }
 
     private string? _ariaSort(DataGridColumn<TItem> col)
     {
         if (!col.Sortable) return null;
-        var state = _sortStack.FirstOrDefault(s => s.Column.Key == col.Key);
-        if (state.Column is null) return "none";
-        return state.Direction == SortDirection.Ascending ? "ascending" : "descending";
+        // A loop instead of FirstOrDefault: the LINQ predicate closure was allocated for every
+        // header cell on every render, and the answer is one of three constant strings.
+        for (var i = 0; i < _sortStack.Count; i++)
+        {
+            var state = _sortStack[i];
+            if (state.Column.Key != col.Key) continue;
+            return state.Direction == SortDirection.Ascending ? "ascending" : "descending";
+        }
+        return "none";
     }
 
     private string ComputeAggregate(AggregateDefinition<TItem> agg, IList<TItem> src)

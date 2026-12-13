@@ -121,57 +121,55 @@ public partial class FlareDataGrid<TItem>
     // A flat table with an explicit Width uses fixed layout, so the width comes from the header and
     // does not follow the widest cell. Banded and composite headers keep their own layout: fixed
     // layout splits a band cell's colspan width equally and would ignore the leaf widths.
-    private bool _hasVisibleColumnWidth
-    {
-        get
-        {
-            if (_hasBands || _hasBandedComposite) return false;
-            foreach (var column in _gridColumns)
-            {
-                if (column.IsComposite || _hiddenColumns.Contains(column.Key)) continue;
-                if (!string.IsNullOrWhiteSpace(column.Width)) return true;
-            }
-            return false;
-        }
-    }
+    private bool _hasVisibleColumnWidthCache;
+    private bool _visibleColumnWidthsExactCache;
+    private string? _exactTableWidthStyleCache;
+
+    private bool _hasVisibleColumnWidth => _hasVisibleColumnWidthCache;
 
     // Every visible column declares a plain length: the table keeps exactly their sum. Filling the
     // wrapper instead would divide the spare width over every column, widening compact ones. A
     // composite host column is excluded from the sum today, so a grid that has one can never be
     // "exact" - making it exact from the flat columns alone set the table to e.g. 90px when a 280px
     // card column sat beside it, leaving the grid narrow and detached from the wrapper's width.
-    private bool _visibleColumnWidthsExact
-    {
-        get
-        {
-            if (_hasBands || _hasBandedComposite) return false;
-            var visible = 0;
-            foreach (var column in _gridColumns)
-            {
-                if (_hiddenColumns.Contains(column.Key)) continue;
-                if (column.IsComposite) return false;
-                visible++;
-                if (!IsPlainLength(column.Width)) return false;
-            }
-            return visible > 0;
-        }
-    }
+    private bool _visibleColumnWidthsExact => _visibleColumnWidthsExactCache;
 
     // The sum is written as a calc() width, so the table is definite: max-content would follow the
     // header labels and the filter editors and widen the columns past their declared width.
-    private string? _exactTableWidthStyle
+    private string? _exactTableWidthStyle => _exactTableWidthStyleCache;
+
+    // All three width decisions depend only on the projected column set and the hidden set, so they
+    // are made once per RebuildGridColumns. The markup reads them several times per render; the old
+    // computed properties re-scanned every column and rebuilt the calc() string each time.
+    private void BuildWidthCaches()
     {
-        get
+        _hasVisibleColumnWidthCache = false;
+        _visibleColumnWidthsExactCache = false;
+        _exactTableWidthStyleCache = null;
+        if (_hasBands || _hasBandedComposite) return;
+
+        var visible = 0;
+        var exact = true;
+        var widths = new List<string>();
+        foreach (var column in _gridColumns)
         {
-            if (!_visibleColumnWidthsExact) return null;
-            var widths = new List<string>();
-            foreach (var column in _gridColumns)
+            if (_hiddenColumns.Contains(column.Key)) continue;
+            if (!column.IsComposite)
             {
-                if (column.IsComposite || _hiddenColumns.Contains(column.Key)) continue;
-                widths.Add(column.Width!.Trim());
+                if (!string.IsNullOrWhiteSpace(column.Width)) _hasVisibleColumnWidthCache = true;
+                visible++;
+                if (IsPlainLength(column.Width)) widths.Add(column.Width!.Trim());
+                else exact = false;
             }
-            return $"width:calc({string.Join(" + ", widths)})";
+            else
+            {
+                exact = false;
+            }
         }
+
+        _visibleColumnWidthsExactCache = exact && visible > 0;
+        if (_visibleColumnWidthsExactCache)
+            _exactTableWidthStyleCache = $"width:calc({string.Join(" + ", widths)})";
     }
 
     private static readonly string[] LengthUnits =
@@ -341,7 +339,10 @@ public partial class FlareDataGrid<TItem>
         }
 
         _gridColumns = list;
+        _headerClasses.Clear();
+        foreach (var column in list) _headerClasses[column] = BuildThClass(column);
         _visibleColumnsCache = list.Where(c => !_hiddenColumns.Contains(c.Key)).ToList();
+        BuildWidthCaches();
         _columnStrategies = null; // depends only on the column set; rebuilt lazily
         InvalidateSelectorCache();
         _layoutSignature = string.Join("|", _visibleColumnsCache
@@ -352,6 +353,7 @@ public partial class FlareDataGrid<TItem>
     }
 
     private List<DataGridColumn<TItem>> _visibleColumnsCache = [];
+    private readonly Dictionary<DataGridColumn<TItem>, string> _headerClasses = new();
 
     // Cached per-column strategy bundle. Depends only on _gridColumns, so it is computed once per
     // column-set change (cleared in RebuildGridColumns) instead of on every pipeline run.
