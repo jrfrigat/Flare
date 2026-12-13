@@ -419,8 +419,10 @@ export function removeButtonGroupCollapse(root) {
 const TABS_HIDDEN_ATTR = 'data-flare-tabs-hidden';
 const _tabsCollapsers = new Map();
 
-function _applyTabsFold(root, dotNetRef, activeIndex) {
+function _applyTabsFold(root, state) {
     if (!root || !root.isConnected) return;
+    const dotNetRef = state?.dotNetRef;
+    const activeIndex = state?.activeIndex ?? -1;
     const bar = root.querySelector('.flare-tabs__bar');
     if (!bar) return;
     const more = root.querySelector('.flare-tabs__more');
@@ -460,18 +462,34 @@ function _applyTabsFold(root, dotNetRef, activeIndex) {
     for (let i = 0; i < items.length; i++) {
         if (i < start || i >= end) items[i].setAttribute(TABS_HIDDEN_ATTR, '');
     }
-    if (dotNetRef) dotNetRef.invokeMethodAsync('OnTabsOverflowChanged', start, end - start).catch(() => { });
+    if (!dotNetRef) return;
+    // The window is unchanged: the shell already holds it, and reporting again would re-render the
+    // whole tab bar for a measurement that decided nothing.
+    const count = end - start;
+    if (state.lastStart === start && state.lastCount === count) return;
+    state.lastStart = start;
+    state.lastCount = count;
+    dotNetRef.invokeMethodAsync('OnTabsOverflowChanged', start, count).catch(() => { });
 }
 
 export function registerTabsCollapse(root, dotNetRef) {
     if (!root) return;
     removeTabsCollapse(root);
-    const state = { activeIndex: -1, dotNetRef, observer: null };
-    const run = () => _applyTabsFold(root, state.dotNetRef, state.activeIndex);
+    const state = {
+        activeIndex: -1, dotNetRef, observer: null, mutations: null, frame: 0,
+        lastStart: -1, lastCount: -1,
+    };
+    const run = () => _applyTabsFold(root, state);
     const ro = new ResizeObserver(run);
     ro.observe(root);
     if (root.parentElement) ro.observe(root.parentElement);
     state.observer = ro;
+    // A render can add, remove or replace tab items without resizing the root. The fold attributes
+    // live on those items, so a structural change has to re-apply them.
+    if (typeof MutationObserver !== 'undefined') {
+        state.mutations = new MutationObserver(run);
+        state.mutations.observe(root, { childList: true, subtree: true });
+    }
     _tabsCollapsers.set(root, state);
     // No first pass from here: the component asks for one as soon as this call returns, and the
     // observer schedules another only when the layout actually changes.
@@ -480,17 +498,30 @@ export function registerTabsCollapse(root, dotNetRef) {
 export function applyTabsOverflow(root, dotNetRef, activeIndex) {
     if (!root) return;
     const state = _tabsCollapsers.get(root);
-    if (state) {
-        state.activeIndex = activeIndex;
-        state.dotNetRef = dotNetRef;
+    if (!state) {
+        _applyTabsFold(root, { dotNetRef, activeIndex, lastStart: -1, lastCount: -1 });
+        return;
     }
-    _applyTabsFold(root, dotNetRef, activeIndex);
+    state.activeIndex = activeIndex;
+    state.dotNetRef = dotNetRef;
+    if (state.frame) return;
+    if (typeof requestAnimationFrame !== 'function') {
+        _applyTabsFold(root, state);
+        return;
+    }
+    // One measurement per frame, however many renders asked for it.
+    state.frame = requestAnimationFrame(() => {
+        state.frame = 0;
+        _applyTabsFold(root, state);
+    });
 }
 
 export function removeTabsCollapse(root) {
     const state = _tabsCollapsers.get(root);
     if (!state) return;
+    if (state.frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(state.frame);
     state.observer?.disconnect();
+    state.mutations?.disconnect();
     _tabsCollapsers.delete(root);
 }
 

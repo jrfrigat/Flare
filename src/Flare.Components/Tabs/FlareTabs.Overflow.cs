@@ -13,6 +13,8 @@ public partial class FlareTabs
     private bool _tabsFitRegistered;
     private int _overflowStart;
     private int _overflowVisible = int.MaxValue;
+    private int _foldSignature;
+    private bool _foldSignatureSeen;
     private string _overflowLabel => OverflowLabel ?? CoreText["Aria_MoreActions"];
     private int _hiddenCount => _overflowVisible >= _tabs.Count ? 0 : Math.Max(0, _tabs.Count - _overflowVisible);
 
@@ -26,6 +28,7 @@ public partial class FlareTabs
         {
             if (!_tabsFoldRegistered) return;
             _tabsFoldRegistered = false;
+            _foldSignatureSeen = false;
             try { await Ui.RemoveTabsCollapseAsync(_rootRef); }
             catch (JSDisconnectedException) { }
             catch (JSException) { }
@@ -39,12 +42,31 @@ public partial class FlareTabs
             {
                 await Ui.RegisterTabsCollapseAsync(_rootRef, _dotNetRef!);
                 _tabsFoldRegistered = true;
+                _foldSignatureSeen = false;
             }
+            // The fold window depends on the active tab, the tab set and their order. A render that
+            // changes none of them does not need another measurement; the JS observer covers size
+            // and DOM changes.
+            var signature = TabsFoldSignature();
+            if (_foldSignatureSeen && signature == _foldSignature) return;
+            _foldSignature = signature;
+            _foldSignatureSeen = true;
             await Ui.ApplyTabsOverflowAsync(_rootRef, _dotNetRef!, _currentIndex);
         }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
         catch (InvalidOperationException) { }
+    }
+
+    private int TabsFoldSignature()
+    {
+        var hash = new HashCode();
+        hash.Add(_currentIndex);
+        hash.Add(_tabs.Count);
+        foreach (var tab in _tabs) hash.Add(tab);
+        if (_internalOrder is { } order)
+            foreach (var key in order) hash.Add(key);
+        return hash.ToHashCode();
     }
 
     // The Fit measurer needs no .NET callback: the shared module writes the compact data attribute and
