@@ -586,7 +586,7 @@ export function registerSiblingSplitter(gutter, orientation, minSize, maxSize, d
     // Reflect the (possibly auto-detected) axis on the element so the handle renders correctly.
     _flareSplitterReflect(gutter, _flareSplitterHoriz(gutter, orientation));
 
-    let horiz = true, prev = null, next = null, prevSize = 0, total = 0;
+    let horiz = true, prev = null, next = null, prevSize = 0, total = 0, startSize = 0;
     const measure = () => {
         prev = gutter.previousElementSibling; next = gutter.nextElementSibling;
         if (!prev || !next) return false;
@@ -618,6 +618,7 @@ export function registerSiblingSplitter(gutter, orientation, minSize, maxSize, d
             if (!prev || !next) return;
             horiz = _flareSplitterHoriz(gutter, orientation); // re-resolve in case the layout changed
             prevSize = horiz ? prev.getBoundingClientRect().width : prev.getBoundingClientRect().height;
+            startSize = prevSize;
             const nextSize = horiz ? next.getBoundingClientRect().width : next.getBoundingClientRect().height;
             total = prevSize + nextSize;
             document.body.style.cursor = horiz ? 'col-resize' : 'row-resize';
@@ -625,10 +626,18 @@ export function registerSiblingSplitter(gutter, orientation, minSize, maxSize, d
         onMove(dx, dy) {
             if (!prev || !next) return;
             const along = horiz ? dx : dy;
+            // The browser resizes the neighbours live; .NET needs one value when the drag ends, not a
+            // round trip for every pointer event.
             _flareApplySiblingSize(gutter, prev, next, horiz, prevSize + _flareVisualSign(gutter, horiz) * along, total,
-                _flareParsePx(limit('flareSplitterMin', minSize)), _flareParsePx(limit('flareSplitterMax', maxSize)), dotNetRef);
+                _flareParsePx(limit('flareSplitterMin', minSize)), _flareParsePx(limit('flareSplitterMax', maxSize)), null);
         },
-        onEnd() { document.body.style.cursor = ''; },
+        onEnd() {
+            document.body.style.cursor = '';
+            if (!prev || !next) return;
+            const size = horiz ? prev.getBoundingClientRect().width : prev.getBoundingClientRect().height;
+            if (Math.round(size) === Math.round(startSize)) return;
+            dotNetRef?.invokeMethodAsync('OnSplitChanged', Math.round(size) + 'px').catch(() => { });
+        },
     });
     _splitters.keep(gutter, _flareWatchAxis(gutter, orientation, () => {
         off(); gutter.removeEventListener('keydown', keyboard);

@@ -104,6 +104,18 @@ function observeTabFit(canvas) {
 
 // The header is as tall as the theme's tabs; the body needs that height in CSS. Measure each header
 // and publish it on the canvas, where the pane styles read it. Nothing here decides a height.
+// The canvas style without the live splitter preview: those properties change on every pointer move
+// and say nothing about a header.
+function headerStyleSignature(canvas) {
+    const parts = [];
+    for (let index = 0; index < canvas.style.length; index++) {
+        const property = canvas.style.item(index);
+        if (property.startsWith('--flare-dock-preview-')) continue;
+        parts.push(property + ':' + canvas.style.getPropertyValue(property));
+    }
+    return parts.join(';');
+}
+
 function syncHeaders(canvas, state) {
     if (!canvas) return;
     for (const header of canvas.querySelectorAll('[data-flare-dock-header]')) {
@@ -158,7 +170,8 @@ export function register(canvas, callback) {
     unregister(canvas);
     if (!canvas || !callback) return;
     const state = { resize: null, keyboard: null, focus: null, direction: [], outside: null,
-        headerResize: null, headerStyle: null, tabFit: null, observedHeaders: new Set() };
+        headerResize: null, headerStyle: null, headerStyleSignature: '', tabFit: null,
+        observedHeaders: new Set() };
     const syncTabFit = () => {
         if (canvas.hasAttribute('data-flare-dock-adaptive-tabs')) {
             state.tabFit ??= observeTabFit(canvas);
@@ -191,8 +204,17 @@ export function register(canvas, callback) {
         state.headerResize = new ResizeObserver(() => syncHeaders(canvas, state));
     }
     if (typeof MutationObserver !== 'undefined') {
-        state.headerStyle = new MutationObserver(() => {
-            syncTabFit();
+        // A splitter drag writes its live preview variable on the canvas style on every pointer move.
+        // Measuring every header for those writes turned the drag into a layout-thrash; only a change
+        // outside the preview variables (a Blazor re-render replacing the style, a header measurement)
+        // needs the header sync.
+        state.headerStyleSignature = headerStyleSignature(canvas);
+        state.headerStyle = new MutationObserver(records => {
+            const adaptive = records.some(record => record.attributeName === 'data-flare-dock-adaptive-tabs');
+            if (adaptive) syncTabFit();
+            const signature = headerStyleSignature(canvas);
+            if (!adaptive && signature === state.headerStyleSignature) return;
+            state.headerStyleSignature = signature;
             syncHeaders(canvas, state);
         });
         state.headerStyle.observe(canvas, {

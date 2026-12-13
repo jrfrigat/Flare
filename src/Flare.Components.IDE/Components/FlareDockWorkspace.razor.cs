@@ -108,8 +108,39 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
     private IJSObjectReference? _module;
     private ElementReference _canvas;
 
+    // The inputs the accepted layout, catalog, index and geometry were built from. A parent render
+    // that repeats them must not validate the whole tree and rebuild every CSS string and entry.
+    private bool _parametersSeen;
+    private DockNode? _layoutSeen;
+    private IReadOnlyList<DockItem>? _itemsSeen;
+    private Func<DockGroup, DockGroupTabs>? _groupTabsSeen;
+    private DockSidePanel? _startPanelSeen;
+    private DockSidePanel? _endPanelSeen;
+    private DockSidePanel? _bottomPanelSeen;
+    private Func<DockGroup, RenderFragment?>? _captionSeen;
+    private Func<DockGroup, bool>? _stripSeen;
+
     protected override void OnParametersSet()
     {
+        if (_parametersSeen &&
+            ReferenceEquals(Layout, _layoutSeen) && ReferenceEquals(Items, _itemsSeen) &&
+            Equals(GroupTabs, _groupTabsSeen) && ReferenceEquals(StartPanel, _startPanelSeen) &&
+            ReferenceEquals(EndPanel, _endPanelSeen) && ReferenceEquals(BottomPanel, _bottomPanelSeen) &&
+            Equals(GroupCaptionTemplate, _captionSeen) && Equals(ShowTabStripForGroup, _stripSeen))
+        {
+            return;
+        }
+
+        _parametersSeen = true;
+        _layoutSeen = Layout;
+        _itemsSeen = Items;
+        _groupTabsSeen = GroupTabs;
+        _startPanelSeen = StartPanel;
+        _endPanelSeen = EndPanel;
+        _bottomPanelSeen = BottomPanel;
+        _captionSeen = GroupCaptionTemplate;
+        _stripSeen = ShowTabStripForGroup;
+
         var catalog = new Dictionary<string, DockItem>(StringComparer.Ordinal);
         foreach (var item in Items)
         {
