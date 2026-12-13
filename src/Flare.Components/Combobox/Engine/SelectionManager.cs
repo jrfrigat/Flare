@@ -49,11 +49,26 @@ public sealed class SelectionManager<TItem>
     /// <param name="items">The new selected items, in order (null clears).</param>
     public void Set(IEnumerable<TItem>? items)
     {
+        // The shell pushes its controlled value on every parameter set. An equal selection keeps the
+        // existing order list and set instead of clearing them and allocating a new HashSet.
+        if (SelectionEquals(items)) return;
         _order.Clear();
         _set = new HashSet<TItem>(_policy.Comparer);
         if (items is null) return;
         foreach (var i in items)
             if (_set.Add(i)) _order.Add(i);
+    }
+
+    private bool SelectionEquals(IEnumerable<TItem>? items)
+    {
+        if (items is null) return _order.Count == 0;
+        if (items is IReadOnlyCollection<TItem> collection && collection.Count != _order.Count) return false;
+        using var enumerator = items.GetEnumerator();
+        foreach (var current in _order)
+        {
+            if (!enumerator.MoveNext() || !_policy.Comparer.Equals(current, enumerator.Current)) return false;
+        }
+        return !enumerator.MoveNext();
     }
 
     /// <summary>

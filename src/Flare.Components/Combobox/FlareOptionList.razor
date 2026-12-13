@@ -177,7 +177,7 @@
                  aria-posinset="@(row.OptionIndex + 1)"
                  @onclick="() => OnSelect.InvokeAsync(item)"
                  @onclick:stopPropagation
-                 @onmousemove="() => OnHighlight.InvokeAsync(row.OptionIndex)">
+                 @onmouseenter="() => OnHighlight.InvokeAsync(row.OptionIndex)">
                 @if (ShowCheckbox)
                 {
                     <span class="@Css.Classes.Listbox.Checkbox" data-checked="@(sel ? "true" : null)" aria-hidden="true"></span>

@@ -156,6 +156,9 @@ public sealed class ComboboxState<TItem>
 
     private void SetHighlight(int index, bool scroll)
     {
+        // Hover fires while the pointer moves inside one option. Re-raising for the index that is
+        // already highlighted re-rendered the shell and the whole list on every pointer event.
+        if (!scroll && index == HighlightedIndex) return;
         HighlightedIndex = index;
         if (scroll && index >= 0) ScrollRequested?.Invoke(index);
         Raise();

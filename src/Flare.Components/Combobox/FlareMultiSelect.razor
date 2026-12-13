@@ -259,6 +259,10 @@
     private bool _focusQueued;
     private bool _wasOpen;
     private DeclaredOptionSet<TValue>? _declared;
+    private RenderFragment? _declaredContent;
+    private IReadOnlyList<TValue>? _sourceCache;
+    private DeclaredOptionSet<TValue>? _sourceDeclared;
+    private IEnumerable<TValue>? _sourceItemsCacheFor;
 
     // The live selection for display (the engine is the source of truth once open).
     private IReadOnlyList<TValue> _selected => _state.Selection.Selected;
@@ -326,7 +330,11 @@
 
         // An empty declarative set is not a source: a wrapper forwarding @ChildContent produces a
         // non-null fragment even with no children, and "no options declared" must leave Items in charge.
-        _declared = DeclaredOptions.ParseOrNull<TValue>(ChildContent, EqualityComparer<TValue>.Default);
+        if (!ReferenceEquals(ChildContent, _declaredContent))
+        {
+            _declaredContent = ChildContent;
+            _declared = DeclaredOptions.ParseOrNull<TValue>(ChildContent, EqualityComparer<TValue>.Default);
+        }
         _state.SetSource(SourceItems());
 
         // Two-way Open is only honored when the consumer controls it (binds OpenChanged); otherwise the
@@ -345,8 +353,17 @@
 
     private IReadOnlyList<TValue> SourceItems()
     {
-        if (_declared is not null) return _declared.Values;
-        return Items is null ? System.Array.Empty<TValue>() : Items as IReadOnlyList<TValue> ?? Items.ToList();
+        var declared = _declared;
+        if (_sourceCache is not null && ReferenceEquals(declared, _sourceDeclared) &&
+            ReferenceEquals(Items, _sourceItemsCacheFor))
+            return _sourceCache;
+
+        _sourceDeclared = declared;
+        _sourceItemsCacheFor = Items;
+        _sourceCache = declared is not null
+            ? declared.Values
+            : Items is null ? System.Array.Empty<TValue>() : Items as IReadOnlyList<TValue> ?? Items.ToList();
+        return _sourceCache;
     }
 
     private string ResolveLabel(TValue item)

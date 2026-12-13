@@ -50,7 +50,11 @@ public sealed class ListCollection<TItem>
     /// <param name="items">The new source items (null is treated as empty).</param>
     public void SetSource(IReadOnlyList<TItem>? items)
     {
-        _source = items ?? Array.Empty<TItem>();
+        var source = items ?? Array.Empty<TItem>();
+        // A parent render that hands over the same list must not re-group, re-filter and re-allocate
+        // the ordered and filtered projections.
+        if (ReferenceEquals(source, _source)) return;
+        _source = source;
         BuildOrdered();
         Refilter();
     }
