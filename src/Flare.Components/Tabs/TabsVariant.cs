@@ -36,4 +36,9 @@ public enum TabsVariant
 
     /// <summary>Bordered card / folder tabs that connect to the panel below (classic "card" tabs).</summary>
     Outlined,
+
+    /// <summary>Text-like tabs with a thin indicator line on the tab's outer edge - the edge away from
+    /// the panel. The line is neutral at rest and takes the accent on hover and on the active tab.
+    /// Intended for dock rails; the edge follows the bar placement (top, bottom, left or right).</summary>
+    TextIndicator,
 }

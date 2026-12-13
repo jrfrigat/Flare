@@ -18,6 +18,7 @@ Visual style of a FlareTabs bar, independent of the active theme. Each theme res
 | `Tonal` | `5` | Active tab filled with a soft tonal pill. |
 | `Filled` | `6` | Active tab filled with the solid accent as a pill / segmented control. |
 | `Outlined` | `7` | Bordered card / folder tabs that connect to the panel below (classic "card" tabs). |
+| `TextIndicator` | `8` | Text-like tabs with a thin indicator line on the tab's outer edge - the edge away from the panel. The line is neutral at rest and takes the accent on hover and on the active tab. Intended for dock rails; the edge follows the bar placement (top, bottom, left or right). |
 
 ## Used by components
 

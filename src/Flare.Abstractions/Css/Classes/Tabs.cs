@@ -21,6 +21,8 @@ public static class Tabs
     public const string Secondary = "flare-tabs--secondary";
     /// <summary>The <c>flare-tabs--text</c> CSS class.</summary>
     public const string Text = "flare-tabs--text";
+    /// <summary>The <c>flare-tabs--text-indicator</c> CSS class.</summary>
+    public const string TextIndicator = "flare-tabs--text-indicator";
     /// <summary>The <c>flare-tabs--tonal</c> CSS class.</summary>
     public const string Tonal = "flare-tabs--tonal";
     /// <summary>The <c>flare-tabs--filled</c> CSS class.</summary>

@@ -164,6 +164,7 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
         TabsVariant.Primary => Css.Classes.Tabs.Primary,
         TabsVariant.Secondary => Css.Classes.Tabs.Secondary,
         TabsVariant.Text => Css.Classes.Tabs.Text,
+        TabsVariant.TextIndicator => Css.Classes.Tabs.TextIndicator,
         TabsVariant.Tonal => Css.Classes.Tabs.Tonal,
         TabsVariant.Filled => Css.Classes.Tabs.Filled,
         TabsVariant.Outlined => Css.Classes.Tabs.Outlined,

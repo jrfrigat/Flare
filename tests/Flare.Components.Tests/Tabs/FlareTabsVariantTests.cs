@@ -12,6 +12,7 @@ public class FlareTabsVariantTests : FlareTestContext
     [InlineData(TabsVariant.Underline, Css.Classes.Tabs.Underline)]
     [InlineData(TabsVariant.Primary, Css.Classes.Tabs.Primary)]
     [InlineData(TabsVariant.Text, Css.Classes.Tabs.Text)]
+    [InlineData(TabsVariant.TextIndicator, Css.Classes.Tabs.TextIndicator)]
     [InlineData(TabsVariant.Tonal, Css.Classes.Tabs.Tonal)]
     [InlineData(TabsVariant.Filled, Css.Classes.Tabs.Filled)]
     [InlineData(TabsVariant.Outlined, Css.Classes.Tabs.Outlined)]

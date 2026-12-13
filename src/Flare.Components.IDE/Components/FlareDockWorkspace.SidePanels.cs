@@ -26,7 +26,9 @@ public partial class FlareDockWorkspace
     /// The panel is collapsed to a rail at the bottom edge, or overlays the first branch while unpinned.</summary>
     [Parameter] public DockSidePanel? BottomPanel { get; set; }
 
-    /// <summary>Supplies the controls or labels displayed in a collapsed side rail.</summary>
+    /// <summary>Supplies the controls or labels displayed in a collapsed side rail. A tab strip built
+    /// with <see cref="TabsVariant.TextIndicator"/> takes the rail's outer-edge indicator line from
+    /// the IDE stylesheet.</summary>
     [Parameter] public RenderFragment<DockPanelSide>? SideRailTemplate { get; set; }
 
     /// <summary>Supplies host actions at the end of a group's tab strip.</summary>

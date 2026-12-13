@@ -256,6 +256,59 @@
 .flare-tabs--text .flare-tabs__tab--active { border-bottom-color: transparent; font-weight: var(--flare-tabs-active-weight); }
 .flare-tabs--text .flare-tabs__tab--active::after { display: none; }
 
+/* Text with indicator: a text-like tab whose only chrome is a thin line on the OUTER edge - the edge
+   away from the panel. Neutral at rest, accent on hover and on the active tab. The bar placement
+   decides the edge: top bar -> top, bottom bar -> bottom, left rail -> left, right rail -> right. */
+.flare-tabs--text-indicator .flare-tabs__bar-wrap { border-bottom: none; }
+.flare-tabs--text-indicator .flare-tabs__tab {
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* The line is the only feedback; the button's state wash would be a second, boxy indicator. */
+.flare-tabs--text-indicator .flare-tabs__tab::before { content: none; }
+.flare-tabs--text-indicator .flare-tabs__tab::after {
+  content: '';
+  position: absolute;
+  display: block;
+  background: var(--flare-color-outline-variant);
+  pointer-events: none;
+  transition: background-color var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
+}
+/* Top bar (default): the outer edge is the top. */
+.flare-tabs--text-indicator:not(.flare-tabs--bottom):not(.flare-tabs--vertical) .flare-tabs__tab::after {
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--flare-tabs-indicator-thickness);
+}
+/* Bottom bar: the outer edge is the bottom. */
+.flare-tabs--text-indicator.flare-tabs--bottom .flare-tabs__tab::after {
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--flare-tabs-indicator-thickness);
+}
+/* Left rail: the outer edge is the left. */
+.flare-tabs--text-indicator.flare-tabs--vertical:not(.flare-tabs--right) .flare-tabs__tab::after {
+  inset-inline-start: 0;
+  inset-block: 0;
+  inline-size: var(--flare-tabs-indicator-thickness);
+}
+/* Right rail: the outer edge is the right. */
+.flare-tabs--text-indicator.flare-tabs--vertical.flare-tabs--right .flare-tabs__tab::after {
+  inset-inline-end: 0;
+  inset-block: 0;
+  inline-size: var(--flare-tabs-indicator-thickness);
+}
+/* Accent line on hover and on the active/expanded tab. */
+.flare-tabs--text-indicator .flare-tabs__tab:hover:not(:disabled):not([aria-disabled="true"])::after,
+.flare-tabs--text-indicator .flare-tabs__tab--active::after,
+.flare-tabs--text-indicator .flare-tabs__tab[aria-expanded="true"]::after {
+  background: var(--flare-tabs-indicator-color);
+}
+.flare-tabs--text-indicator .flare-tabs__tab--active { font-weight: var(--flare-tabs-active-weight); }
+
 /* Tonal / Filled: rounded pill tabs in an optional track (segmented control), no divider. */
 .flare-tabs--tonal .flare-tabs__bar-wrap,
 .flare-tabs--filled .flare-tabs__bar-wrap { border-bottom: none; }

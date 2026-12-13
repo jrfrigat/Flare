@@ -2952,7 +2952,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"OverlayDismissed", @"EventCallback<DockPanelSide>", null, @"Requests dismissal when the user presses Escape or clicks outside an overlaid branch.", null, false, true, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"ShowDropGuide", @"bool", @"true", @"Whether the base guide is painted while a tab is dragged over a drop zone. False keeps the zones active and the move possible but draws no candidate or over highlight, so a host can present its own guide without overriding the workspace's internal classes.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"ShowTabStripForGroup", @"Func<DockGroup, bool>?", null, @"Controls whether each group's tab strip is visible. Groups show their tab strip by default.", null, false, false, false, @"FlareDockWorkspace"),
-                new ApiParameterInfo(@"SideRailTemplate", @"RenderFragment<DockPanelSide>?", null, @"Supplies the controls or labels displayed in a collapsed side rail.", null, false, false, false, @"FlareDockWorkspace"),
+                new ApiParameterInfo(@"SideRailTemplate", @"RenderFragment<DockPanelSide>?", null, @"Supplies the controls or labels displayed in a collapsed side rail. A tab strip built with TextIndicator takes the rail's outer-edge indicator line from the IDE stylesheet.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"StartPanel", @"DockSidePanel?", null, @"Controls the presentation of the start branch of a horizontal split.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabActionsTemplate", @"RenderFragment<DockItem>?", null, @"Optionally renders actions for a tab beside the tab button, outside it. A host command belongs here so it can be a real button; the strip starts a drag only from the grip, so an action never begins one.", null, false, false, false, @"FlareDockWorkspace"),
                 new ApiParameterInfo(@"TabLabelTemplate", @"RenderFragment<DockItem>?", null, @"Replaces the content after the draggable icon, including the title and badge. The leading icon comes from Icon, or defaults to a vertical ellipsis. When both templates are supplied, this template takes precedence over TabTemplate.", null, false, false, false, @"FlareDockWorkspace"),
@@ -11635,6 +11635,7 @@ public static class ComponentApiRegistry
                 new ApiEnumMember(@"Tonal", @"5", @"Active tab filled with a soft tonal pill."),
                 new ApiEnumMember(@"Filled", @"6", @"Active tab filled with the solid accent as a pill / segmented control."),
                 new ApiEnumMember(@"Outlined", @"7", @"Bordered card / folder tabs that connect to the panel below (classic ""card"" tabs)."),
+                new ApiEnumMember(@"TextIndicator", @"8", @"Text-like tabs with a thin indicator line on the tab's outer edge - the edge away from the panel. The line is neutral at rest and takes the accent on hover and on the active tab. Intended for dock rails; the edge follows the bar placement (top, bottom, left or right)."),
             },
             new string[]
             {
