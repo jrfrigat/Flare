@@ -3,6 +3,21 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.69.0] - 2026-12-13
+
+### Added
+
+- The default tab is themeable without app CSS: `TabsTokens.TabRadius` sets its corner radius (`Shape.Small` by default) and `TabsTokens.ActiveBg` paints the selected tab (`TrackBg` by default), and the default underline reads `IndicatorColor`/`IndicatorThickness` instead of a hardcoded primary. A theme can square the tabs, fill the selected one with the document surface and hide the line; Flare's bundled themes keep their current look.
+- `TabsVariant.TextIndicator` adds a text-like tab drawn with a single line on the strip's outer edge - neutral at rest, the accent colour on hover and while selected, with no state wash. The IDE stylesheet places that line on the edge of a collapsed dock rail, so a rail and its pane can carry the same tabs.
+- `FlareCaptionButton` renders a built-in Flare glyph chosen by `CaptionButtonKind` (`Minimize`, `Maximize`, `Restore`, `Close` in `FlareIcons`) when the caller passes neither `Icon` nor `ChildContent`. `Icon` still accepts any provider and `ChildContent` still wins, so the IDE package no longer needs an icon package for its window chrome.
+- The splitter grip gets a hover colour of its own: `SplitterTokens.GripHoverColor` defaults to `GripColor`, so existing themes do not change, and `:hover`/`:focus-visible` paint only the grip bar instead of the whole gutter; the pressed and dragged state keeps `GripPressedColor`. `FlareSplitter.GripHoverColor` sets it for one instance.
+- An unpinned side or bottom dock panel can be resized: an open overlay now carries a splitter on its edge, follows the pointer while dragged, and applies a clamped fraction; the start panel drags in the ordinary direction and end/bottom panels in the reversed one. Collapsed rails and pinned panels keep their previous behaviour.
+
+### Fixed
+
+- A dock group whose left or right tab strip is hidden no longer offsets its body by the strip's size, so the pane starts at the group origin.
+- A menu activator keeps its hover state layer while its menu is open instead of losing it when the pointer leaves the button.
+
 ## [0.68.0] - 2026-12-12
 
 ### Added
