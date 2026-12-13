@@ -89,6 +89,23 @@ public class FlareSplitterTests : FlareTestContext
     }
 
     [Fact]
+    public void GripHoverColor_DefaultsToTheGripColor()
+    {
+        var tokens = new Flare.Abstractions.Tokens.Components.SplitterTokens
+        {
+            GutterSize = "8px",
+            GripThickness = "2px",
+            GripLength = "24px",
+            Color = "transparent",
+            IconSize = "16px",
+            GripPressedThickness = "2px",
+            GripPressedLength = "24px"
+        };
+
+        Assert.Equal($"var({Css.Tokens.Splitter.GripColor})", tokens.GripHoverColor);
+    }
+
+    [Fact]
     public void SizeAndColors_SetCssVariables()
     {
         var cut = Render<FlareSplitter>(p => p

@@ -55,6 +55,26 @@
         </FlareStack>
     </FlarePaper>
 
+    <FlareText Typo="TypographyScale.TitleMedium">@GalleryStrings.Splitter_GripHoverTitle</FlareText>
+    <FlarePaper Outlined Padding="FlareSpacing.None">
+        <FlareStack Row Height="14rem" Overflow="hidden">
+            <FlareStack Width="40%" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Navigator</FlareText>
+                <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
+                    @GalleryStrings.Splitter_GripHoverText
+                </FlareText>
+            </FlareStack>
+            @* The gutter and grip are transparent at rest; hovering or focusing shows only the grip. *@
+            <FlareSplitter Style="--flare-splitter-color:transparent;--flare-splitter-grip-color:transparent;--flare-splitter-grip-hover-color:var(--flare-color-primary)" />
+            <FlareStack FlexGrow="1" FlexBasis="0" Padding="FlareSpacing.Custom" PaddingValue="1rem" Overflow="auto" Gap="FlareSpacing.None">
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Splitter_Editor</FlareText>
+                <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
+                    @GalleryStrings.Splitter_SecondPaneText
+                </FlareText>
+            </FlareStack>
+        </FlareStack>
+    </FlarePaper>
+
     <FlareText Typo="TypographyScale.TitleMedium">FlareSplitPane</FlareText>
     <FlarePaper Outlined Padding="FlareSpacing.None">
         <FlareStack Height="14rem" Overflow="hidden">

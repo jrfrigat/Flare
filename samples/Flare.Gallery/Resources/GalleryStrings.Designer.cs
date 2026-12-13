@@ -18733,6 +18733,10 @@ namespace Flare.Gallery.Resources {
         public static string Splitter_FirstPaneFormat => ResourceManager.GetString("Splitter_FirstPaneFormat", resourceCulture);
         /// <summary>Fraction: {0}</summary>
         public static string Splitter_FractionFormat => ResourceManager.GetString("Splitter_FractionFormat", resourceCulture);
+        /// <summary>Grip on hover</summary>
+        public static string Splitter_GripHoverTitle => ResourceManager.GetString("Splitter_GripHoverTitle", resourceCulture);
+        /// <summary>The gutter and grip are transparent at rest; hovering or focusing shows only the grip, in the primary colour.</summary>
+        public static string Splitter_GripHoverText => ResourceManager.GetString("Splitter_GripHoverText", resourceCulture);
         /// <summary>Dashboard</summary>
         public static string LayoutShell_Dashboard => ResourceManager.GetString("LayoutShell_Dashboard", resourceCulture);
         /// <summary>Users</summary>
