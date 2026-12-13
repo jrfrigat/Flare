@@ -43,27 +43,24 @@
 
     private string _absoluteClass => Absolute ? Css.Classes.Overlay.Absolute : string.Empty;
 
-    private string? _style
+    internal string? _style
     {
         get
         {
-            var parts = new List<string>(2);
-            if (ZIndex is { } z) parts.Add($"z-index:{z}");
-            if (Style is not null) parts.Add(Style);
-            return parts.Count > 0 ? string.Join(';', parts) : null;
+            var layer = ZIndex is { } z ? $"z-index:{z}" : null;
+            if (layer is null) return Style;
+            return Style is null ? layer : string.Concat(layer, ";", Style);
         }
     }
 
     // The scrim is decoration behind the content, so Opacity lives here and never on the root.
-    private string? _scrimStyle
+    internal string? _scrimStyle
     {
         get
         {
-            var parts = new List<string>(2);
-            if (Opacity is { } o)
-                parts.Add($"opacity:{o.ToString("F2", CultureInfo.InvariantCulture)}");
-            if (!Dark) parts.Add("background:transparent");
-            return parts.Count > 0 ? string.Join(';', parts) : null;
+            var opacity = Opacity is { } o ? $"opacity:{o.ToString("F2", CultureInfo.InvariantCulture)}" : null;
+            if (Dark) return opacity;
+            return opacity is null ? "background:transparent" : string.Concat(opacity, ";", "background:transparent");
         }
     }
 

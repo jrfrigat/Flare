@@ -88,9 +88,10 @@
         await OnResized.InvokeAsync(newSize);
     }
 
-    private string BuildStyle()
+    // Most containers set nothing, so that case returns the empty style without building a list.
+    internal string BuildStyle()
     {
-        var parts = new List<string>();
+        string? result = null;
         if (!string.IsNullOrEmpty(InitialSize))
         {
             // GS-3: sanitize user-supplied CSS value before injection
@@ -98,11 +99,11 @@
             if (!string.IsNullOrEmpty(safeSize))
             {
                 var prop = Edge is ResizableEdge.Right or ResizableEdge.Left ? "width" : "height";
-                parts.Add($"{prop}:{safeSize}");
+                result = $"{prop}:{safeSize}";
             }
         }
-        if (!string.IsNullOrEmpty(Style)) parts.Add(Style);
-        return string.Join(";", parts);
+        if (!string.IsNullOrEmpty(Style)) result = result is null ? Style : string.Concat(result, ";", Style);
+        return result ?? string.Empty;
     }
 
     public override async ValueTask DisposeAsync()

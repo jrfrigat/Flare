@@ -140,19 +140,29 @@
     protected override string ComponentCssClass => Css.Classes.Splitter.Root;
 
     // Inline only the customization that was set; everything else falls back to the CSS token defaults.
-    private string _rootStyle
+    // Most handles set nothing, so that case returns the empty style without building a list.
+    internal string _rootStyle
     {
         get
         {
-            var parts = new List<string>(4);
-            if (!string.IsNullOrEmpty(Size)) parts.Add($"{Css.Tokens.Splitter.GutterSize}:{Sanitize(Size)}");
-            if (!string.IsNullOrEmpty(Color)) parts.Add($"{Css.Tokens.Splitter.Color}:{Sanitize(Color)}");
-            if (!string.IsNullOrEmpty(HoverColor)) parts.Add($"{Css.Tokens.Splitter.HoverColor}:{Sanitize(HoverColor)}");
-            if (!string.IsNullOrEmpty(GripHoverColor)) parts.Add($"{Css.Tokens.Splitter.GripHoverColor}:{Sanitize(GripHoverColor)}");
-            if (!string.IsNullOrEmpty(Style)) parts.Add(Style);
-            return string.Join(";", parts);
+            var hasSize = !string.IsNullOrEmpty(Size);
+            var hasColor = !string.IsNullOrEmpty(Color);
+            var hasHover = !string.IsNullOrEmpty(HoverColor);
+            var hasGrip = !string.IsNullOrEmpty(GripHoverColor);
+            var hasStyle = !string.IsNullOrEmpty(Style);
+            if (!hasSize && !hasColor && !hasHover && !hasGrip && !hasStyle) return string.Empty;
+
+            string? result = null;
+            if (hasSize) result = $"{Css.Tokens.Splitter.GutterSize}:{Sanitize(Size!)}";
+            if (hasColor) result = Append(result, $"{Css.Tokens.Splitter.Color}:{Sanitize(Color!)}");
+            if (hasHover) result = Append(result, $"{Css.Tokens.Splitter.HoverColor}:{Sanitize(HoverColor!)}");
+            if (hasGrip) result = Append(result, $"{Css.Tokens.Splitter.GripHoverColor}:{Sanitize(GripHoverColor!)}");
+            if (hasStyle) result = Append(result, Style!);
+            return result!;
         }
     }
+
+    private static string Append(string? first, string part) => first is null ? part : string.Concat(first, ";", part);
 
     private static string? Number(double? value) =>
         value is { } v ? Math.Round(v).ToString(System.Globalization.CultureInfo.InvariantCulture) : null;
