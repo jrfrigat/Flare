@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Flare.Components; // FlareColor (Flare.Theming assembly, Flare.Components namespace)
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
@@ -36,8 +37,12 @@ public abstract record FlareIcon
     /// <summary>Emits this icon's markup into the render tree. Implemented per provider.</summary>
     protected abstract void Build(RenderTreeBuilder builder);
 
+    // The fragment is the method-group delegate, which a call site would otherwise allocate on every
+    // render. Weak, so an icon built per render still goes away with the rest of the render.
+    private static readonly ConditionalWeakTable<FlareIcon, RenderFragment> Fragments = new();
+
     /// <summary>Returns a <see cref="RenderFragment"/> that renders this icon.</summary>
-    public RenderFragment Render() => Build;
+    public RenderFragment Render() => Fragments.GetValue(this, static icon => icon.Build);
 
     // Note: there is deliberately NO implicit string -> FlareIcon conversion. Resolving an icon from a name
     // string would defeat trimming (the whole SVG catalog would have to be kept) and reintroduce a runtime
@@ -50,22 +55,43 @@ public abstract record FlareIcon
     /// <summary>Joins the icon class list: root class, optional provider modifier, color role class, caller class.</summary>
     protected string BuildClass(string? modifier)
     {
-        var parts = new List<string>(4) { Css.Classes.Icon.Root };
-        if (!string.IsNullOrEmpty(modifier)) parts.Add(modifier);
-        if (Color.CssClass is { } roleClass) parts.Add(roleClass);
-        if (!string.IsNullOrEmpty(Class)) parts.Add(Class);
-        return parts.Count == 1 ? Css.Classes.Icon.Root : string.Join(' ', parts);
+        var root = Css.Classes.Icon.Root;
+        var role = Color.CssClass;
+        var hasModifier = !string.IsNullOrEmpty(modifier);
+        var hasExtra = !string.IsNullOrEmpty(Class);
+        if (!hasModifier && role is null && !hasExtra) return root;
+        // One final string instead of a List and a Join; the switch keeps each shape to one Concat.
+        return (hasModifier, role is not null, hasExtra) switch
+        {
+            (true, true, true) => string.Concat(root, " ", modifier, " ", role, " ", Class),
+            (true, true, false) => string.Concat(root, " ", modifier, " ", role),
+            (true, false, true) => string.Concat(root, " ", modifier, " ", Class),
+            (true, false, false) => string.Concat(root, " ", modifier),
+            (false, true, true) => string.Concat(root, " ", role, " ", Class),
+            (false, true, false) => string.Concat(root, " ", role),
+            _ => string.Concat(root, " ", Class),
+        };
     }
 
     /// <summary>Builds the inline style: font-size (Size), local color token (custom color), a provider extra, then caller Style.</summary>
     protected string? BuildStyle(string? extra)
     {
-        var parts = new List<string>(4);
-        if (!string.IsNullOrEmpty(Size)) parts.Add($"font-size:{Size}");
-        if (Color.IsCustom) parts.Add($"{Css.Tokens.LocalColor.Main}:{Color.Value}");
-        if (!string.IsNullOrEmpty(extra)) parts.Add(extra);
-        if (!string.IsNullOrEmpty(Style)) parts.Add(Style);
-        return parts.Count > 0 ? string.Join(';', parts) : null;
+        var hasSize = !string.IsNullOrEmpty(Size);
+        var hasColor = Color.IsCustom;
+        var hasExtra = !string.IsNullOrEmpty(extra);
+        var hasStyle = !string.IsNullOrEmpty(Style);
+        if (!hasSize && !hasColor && !hasExtra && !hasStyle) return null;
+
+        string? result = null;
+        if (hasSize) result = $"font-size:{Size}";
+        if (hasColor)
+        {
+            var color = $"{Css.Tokens.LocalColor.Main}:{Color.Value}";
+            result = result is null ? color : result + ";" + color;
+        }
+        if (hasExtra) result = result is null ? extra : result + ";" + extra;
+        if (hasStyle) result = result is null ? Style : result + ";" + Style;
+        return result;
     }
 
     /// <summary>Adds the aria-hidden or role/aria-label attributes. Uses <paramref name="seq"/> and <paramref name="seq"/>+1.</summary>

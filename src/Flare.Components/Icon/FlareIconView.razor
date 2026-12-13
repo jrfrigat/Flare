@@ -3,7 +3,7 @@
 
 @if (!Morphing)
 {
-    @BuildEffective(Value).Render()
+    @Effective(Value).Render()
 }
 else
 {
@@ -16,7 +16,7 @@ else
         @for (var i = _outgoing is null ? 1 : 0; i < 2; i++)
         {
             var exiting = i == 0;
-            <span class="@SlotClass(exiting)" aria-hidden="@(exiting ? "true" : null)" @key="_swapCount - 1 + i">@BuildEffective(exiting ? _outgoing : Value).Render()</span>
+            <span class="@SlotClass(exiting)" aria-hidden="@(exiting ? "true" : null)" @key="_swapCount - 1 + i">@Effective(exiting ? _outgoing : Value).Render()</span>
         }
     </span>
 }
@@ -134,21 +134,72 @@ else
         _swapCount++;
     }
 
-    // Merge the caller-facing overrides onto the descriptor. A view-level value wins over the descriptor's;
-    // an unset view value keeps the descriptor's. A null icon renders an empty icon.
-    private FlareIcon BuildEffective(FlareIcon? value)
+    private FlareIcon? _effective;
+    private FlareIcon? _effectiveBase;
+    private string? _effectiveSizeCss;
+    private FlareColor _effectiveColor;
+    private string? _effectiveAriaLabel;
+    private string? _effectiveClass;
+    private string? _effectiveStyle;
+    private IReadOnlyDictionary<string, object>? _effectiveAttributes;
+    private bool _effectiveSeen;
+    private string? _cachedSizeCss;
+    private int? _cachedSizePx;
+
+    // Merge the caller-facing overrides onto the descriptor. A view-level value wins over the
+    // descriptor's; an unset view value keeps the descriptor's. A null icon renders an empty icon.
+    // With no view override the descriptor IS the effective icon, so a descriptor reused across
+    // renders is never copied; with overrides the merged copy is reused until an input moves.
+    private FlareIcon Effective(FlareIcon? value)
     {
         var icon = value ?? FlareIcons.Empty;
-        return icon with
+        var sizeCss = SizeCss;
+        if (!HasViewOverrides(sizeCss)) return icon;
+
+        if (_effectiveSeen && ReferenceEquals(icon, _effectiveBase) &&
+            _effectiveSizeCss == sizeCss && _effectiveColor == Color &&
+            _effectiveAriaLabel == AriaLabel && _effectiveClass == Class &&
+            _effectiveStyle == Style && ReferenceEquals(_effectiveAttributes, AdditionalAttributes))
         {
-            Size = _sizeCss ?? icon.Size,
+            return _effective!;
+        }
+
+        _effectiveSeen = true;
+        _effectiveBase = icon;
+        _effectiveSizeCss = sizeCss;
+        _effectiveColor = Color;
+        _effectiveAriaLabel = AriaLabel;
+        _effectiveClass = Class;
+        _effectiveStyle = Style;
+        _effectiveAttributes = AdditionalAttributes;
+        _effective = icon with
+        {
+            Size = sizeCss ?? icon.Size,
             Color = Color.IsDefault ? icon.Color : Color,
             AriaLabel = AriaLabel ?? icon.AriaLabel,
             Class = Class ?? icon.Class,
             Style = Style ?? icon.Style,
             Attributes = AdditionalAttributes ?? icon.Attributes,
         };
+        return _effective;
     }
 
-    private string? _sizeCss => Size ?? (SizePx is int px ? $"{px}px" : null);
+    private bool HasViewOverrides(string? sizeCss) =>
+        sizeCss is not null || !Color.IsDefault || AriaLabel is not null ||
+        Class is not null || Style is not null || AdditionalAttributes is not null;
+
+    private string? SizeCss
+    {
+        get
+        {
+            if (Size is not null) return Size;
+            if (SizePx is not int px) return null;
+            if (_cachedSizePx != px)
+            {
+                _cachedSizePx = px;
+                _cachedSizeCss = $"{px}px";
+            }
+            return _cachedSizeCss;
+        }
+    }
 }
