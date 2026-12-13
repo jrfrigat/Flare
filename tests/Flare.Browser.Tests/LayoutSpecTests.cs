@@ -36,7 +36,10 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     public async Task FluentCardKeepsTheOutlineAppearanceAndChangesOnlyItsStroke()
     {
         await using var context = await fixture.Browser.NewContextAsync();
-        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'fluent2');");
+        await context.AddInitScriptAsync(
+            "localStorage.setItem('flare-theme', 'fluent2');" +
+            "localStorage.setItem('flare-palette', 'fluent-blue');" +
+            "localStorage.setItem('flare-mode', 'light');");
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/card-activation");
         await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("fluent2")} #selectable-card");
@@ -214,22 +217,19 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
     public async Task FluentDividerDrawsItsStroke2LineAtTheTwelvePixelInset()
     {
         await using var context = await fixture.Browser.NewContextAsync();
-        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'fluent2');");
+        await context.AddInitScriptAsync(
+            "localStorage.setItem('flare-theme', 'fluent2');" +
+            "localStorage.setItem('flare-palette', 'fluent-blue');" +
+            "localStorage.setItem('flare-mode', 'light');");
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/layout-spec");
         await page.WaitForSelectorAsync("#inset-divider");
         await page.WaitForFunctionAsync(
             "() => getComputedStyle(document.querySelector('#inset-divider'))?.marginInlineStart === '12px'");
 
-        var values = await page.EvaluateAsync<string[]>(
-            """
-            () => {
-                const full = getComputedStyle(document.querySelector('#full-divider'));
-                return [full.borderTopColor, full.borderTopWidth];
-            }
-            """);
-
         // colorNeutralStroke2 is #E0E0E0 in the light theme; the line is the theme's thin stroke.
-        Assert.Equal(new[] { "rgb(224, 224, 224)", "1px" }, values);
+        var full = page.Locator("#full-divider");
+        await Expect(full).ToHaveCSSAsync("border-top-color", "rgb(224, 224, 224)");
+        await Expect(full).ToHaveCSSAsync("border-top-width", "1px");
     }
 }
