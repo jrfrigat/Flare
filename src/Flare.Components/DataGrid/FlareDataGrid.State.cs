@@ -516,13 +516,26 @@ public partial class FlareDataGrid<TItem>
             return agg.Format is not null ? result.ToString(agg.Format) : result.ToString("N0");
         }
         if (agg.ValueSelector is null) return string.Empty;
-        var values = src.Select(agg.ValueSelector).ToList();
+        // One pass over the group: an aggregate over a thousand rows used to allocate and fill a
+        // List<double> first. Sum/Min/Max/Average all read the same values.
+        var sum = 0d;
+        var min = double.MaxValue;
+        var max = double.MinValue;
+        var count = 0;
+        foreach (var item in src)
+        {
+            var value = agg.ValueSelector(item);
+            sum += value;
+            count++;
+            if (value < min) min = value;
+            if (value > max) max = value;
+        }
         double computed = agg.Type switch
         {
-            AggregateType.Sum => values.Sum(),
-            AggregateType.Average => values.Count > 0 ? values.Average() : 0,
-            AggregateType.Min => values.Count > 0 ? values.Min() : 0,
-            AggregateType.Max => values.Count > 0 ? values.Max() : 0,
+            AggregateType.Sum => sum,
+            AggregateType.Average => count > 0 ? sum / count : 0,
+            AggregateType.Min => count > 0 ? min : 0,
+            AggregateType.Max => count > 0 ? max : 0,
             _ => 0,
         };
         return agg.Format is not null ? computed.ToString(agg.Format) : computed.ToString("N2");

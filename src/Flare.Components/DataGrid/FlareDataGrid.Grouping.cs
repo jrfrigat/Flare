@@ -7,17 +7,67 @@ public partial class FlareDataGrid<TItem>
     // Separator used to build a stable, collision-resistant group path across nesting levels.
     private const string GroupPathSeparator = "";
 
+    private List<object>? _groupedCache;
+    private IReadOnlyList<TItem>? _groupedSource;
+    private int _groupedPage;
+    private int _groupedPageSize;
+    private int _groupedShape;
+
+    /// <summary>Number of grouped line sets built so far. Internal diagnostic for performance tests.</summary>
+    internal int GroupLinesBuildCount { get; private set; }
+
     // Flatten the current page items into render lines: nested group headers (respecting the
-    // collapsed set) followed by the data rows that belong to each leaf group.
+    // collapsed set) followed by the data rows that belong to each leaf group. The result is cached
+    // until the source, the page window, the collapsed set or the grouping configuration changes -
+    // a render for selection, focus or a detail row reused it instead of regrouping the whole page.
     private void BuildGroupedLines()
     {
-        _groupedLines = [];
         var groups = _effectiveGroups;
-        if (groups.Count == 0) return;
-        AddGroupLevel(_pageItems.ToList(), 0, "");
+        if (groups.Count == 0)
+        {
+            _groupedLines = [];
+            return;
+        }
+
+        var source = _provider is not null ? _sortedCache ?? NoRows : SortedUnpaged();
+        var shape = GroupShape(groups);
+        if (_groupedCache is not null && ReferenceEquals(source, _groupedSource) &&
+            _groupedPage == _page && _groupedPageSize == _effectivePageSize && _groupedShape == shape)
+        {
+            _groupedLines = _groupedCache;
+            return;
+        }
+
+        _groupedLines = [];
+        AddGroupLevel(_pageItems, 0, "");
+        _groupedCache = _groupedLines;
+        _groupedSource = source;
+        _groupedPage = _page;
+        _groupedPageSize = _effectivePageSize;
+        _groupedShape = shape;
+        GroupLinesBuildCount++;
     }
 
-    private void AddGroupLevel(List<TItem> items, int level, string parentPath)
+    private static readonly IReadOnlyList<TItem> NoRows = Array.Empty<TItem>();
+
+    // Cheap fingerprint of the grouping configuration. Group components are compared by reference;
+    // their selector, per-level aggregates and header template are the parts that change the lines.
+    private int GroupShape(IReadOnlyList<DataGridGroup<TItem>> groups)
+    {
+        var hash = new HashCode();
+        hash.Add(Aggregates);
+        foreach (var group in groups)
+        {
+            hash.Add(group);
+            hash.Add(group.Key);
+            hash.Add(group.Selector);
+            hash.Add(group.Aggregates);
+            hash.Add(group.HeaderTemplate);
+        }
+        return hash.ToHashCode();
+    }
+
+    private void AddGroupLevel(IEnumerable<TItem> items, int level, string parentPath)
     {
         var groups = _effectiveGroups;
         var group = groups[level];
@@ -53,6 +103,7 @@ public partial class FlareDataGrid<TItem>
     {
         if (!_collapsedGroups.Remove(path))
             _collapsedGroups.Add(path);
+        _groupedCache = null;
     }
 
     // Sync the server-provider group-key list with the registered grouping levels.
@@ -67,6 +118,7 @@ public partial class FlareDataGrid<TItem>
     {
         if (_groupComponents.Contains(group)) return;
         _groupComponents.Add(group);
+        _groupedCache = null;
         RebuildGroupKeys();
         InvalidateData();
         // Groups self-register from the <Grouping> fragment while the grid's render is still in flight,
@@ -78,6 +130,7 @@ public partial class FlareDataGrid<TItem>
     internal void UnregisterGroup(DataGridGroup<TItem> group)
     {
         if (!_groupComponents.Remove(group)) return;
+        _groupedCache = null;
         RebuildGroupKeys();
         InvalidateData();
         StateHasChanged();

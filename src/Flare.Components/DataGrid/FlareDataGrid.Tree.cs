@@ -83,18 +83,69 @@ public partial class FlareDataGrid<TItem>
 #pragma warning restore CS8714
 
     // The column that carries the tree toggle: ToggleColumnTitle picks it by title; null or an unknown
-    // title falls back to the first column, which is where the toggle has always been.
-    private DataGridColumn<TItem>? TreeToggleColumn =>
-        Tree?.ToggleColumnTitle is { Length: > 0 } title
-            ? _gridColumns.FirstOrDefault(c => string.Equals(c.Title, title, StringComparison.Ordinal)) ?? _gridColumns.FirstOrDefault()
-            : _gridColumns.FirstOrDefault();
+    // title falls back to the first column, which is where the toggle has always been. Resolved once
+    // per column rebuild instead of once per cell - the old property walked every column twice for
+    // every cell in the grid.
+    private DataGridColumn<TItem>? _treeToggleColumn;
+    private int _treeToggleColumnVersion = -1;
+    private DataGridTreeConfig<TItem>? _treeToggleTree;
+
+    private DataGridColumn<TItem>? TreeToggleColumn
+    {
+        get
+        {
+            EnsureColumnsBuilt();
+            if (_treeToggleColumnVersion != ColumnRebuildCount || !ReferenceEquals(_treeToggleTree, Tree))
+            {
+                _treeToggleColumn = Tree?.ToggleColumnTitle is { Length: > 0 } title
+                    ? _gridColumns.FirstOrDefault(c => string.Equals(c.Title, title, StringComparison.Ordinal)) ?? _gridColumns.FirstOrDefault()
+                    : _gridColumns.FirstOrDefault();
+                _treeToggleColumnVersion = ColumnRebuildCount;
+                _treeToggleTree = Tree;
+            }
+            return _treeToggleColumn;
+        }
+    }
+
+    // Indent pixels are read from the config once per Tree instance, and the style strings are built
+    // per depth during the flatten - a toggle cell then reads a ready string instead of parsing one.
+    private DataGridTreeConfig<TItem>? _indentForTree;
+    private int _treeIndentPixels = 24;
+    private string[] _treeIndentStyles = [];
+
+    private int TreeIndentPixels
+    {
+        get
+        {
+            if (!ReferenceEquals(_indentForTree, Tree))
+            {
+                _indentForTree = Tree;
+                _treeIndentPixels = int.TryParse(Tree?.IndentWidth.Replace("px", ""), out var width) && width > 0 ? width : 24;
+            }
+            return _treeIndentPixels;
+        }
+    }
+
+    private void BuildTreeIndentStyles(int maxDepth)
+    {
+        if (maxDepth <= 0)
+        {
+            _treeIndentStyles = [];
+            return;
+        }
+        var pixels = TreeIndentPixels;
+        var styles = new string[maxDepth + 1];
+        styles[0] = "";
+        for (var depth = 1; depth <= maxDepth; depth++)
+            styles[depth] = $"padding-left:{depth * pixels}px";
+        _treeIndentStyles = styles;
+    }
 
     private string GetTreeIndentStyle(DataGridColumn<TItem> col, TItem item)
     {
-        if (Tree is null || _gridColumns.Count == 0 || !ReferenceEquals(col, TreeToggleColumn)) return "";
-        if (!_treeDepths.TryGetValue(item, out var depth) || depth == 0) return "";
-        var px = int.TryParse(Tree.IndentWidth.Replace("px", ""), out var w) ? w : 24;
-        return $"padding-left:{depth * px}px";
+        if (Tree is null || !ReferenceEquals(col, TreeToggleColumn)) return "";
+        if (!_treeDepths.TryGetValue(item, out var depth) || depth == 0 || depth >= _treeIndentStyles.Length) return "";
+        return _treeIndentStyles[depth];
     }
 
     private int TreeDepthOf(TItem item) => _treeDepths.TryGetValue(item, out var depth) ? depth : 0;
@@ -151,6 +202,7 @@ public partial class FlareDataGrid<TItem>
     private List<TreeNode<TItem>> FlattenTree(IEnumerable<TItem> items)
     {
         _treeDepths.Clear();
+        _treeIndentStyles = [];
         if (Tree is null)
             return items.Select(item => new TreeNode<TItem> { Item = item, Depth = 0, HasChildren = false, IsExpanded = false }).ToList();
 
@@ -177,14 +229,17 @@ public partial class FlareDataGrid<TItem>
                 _expandedKeys.Add(key);
             return _expandedKeys.Contains(key);
         });
+        var maxDepth = 0;
         foreach (var row in rows)
         {
             _treeDepths[row.Item] = row.Depth;
+            if (row.Depth > maxDepth) maxDepth = row.Depth;
             var key = KeyOf(row.Item);
             // Only an expanded row's instance is ever needed again; keeping every visible row would
             // hold the whole data set in memory for a page-controlled grid.
             if (key is not null && _expandedKeys.Contains(key)) _itemsByKey[key] = row.Item;
         }
+        BuildTreeIndentStyles(maxDepth);
         return rows;
     }
 }
