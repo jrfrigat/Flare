@@ -105,7 +105,11 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
 
         var wrapper = page.Locator($"#wide-grid .{DataGrid.Wrapper}");
         await Expect(wrapper).ToBeVisibleAsync();
-        await page.Locator("#wide-grid table").HoverAsync();
+        // Hover a narrow left cell, not the whole 1320px table: Playwright scrolls a wide hover
+        // target into view and that horizontal scroll is not what this wheel test is measuring.
+        var firstCell = page.Locator("#wide-grid tbody td").First;
+        await Expect(firstCell).ToBeVisibleAsync();
+        await firstCell.HoverAsync();
 
         await page.Mouse.WheelAsync(0, 120);
         await page.WaitForFunctionAsync(
@@ -114,7 +118,7 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
         Assert.False(await page.EvaluateAsync<bool>("() => !!window.flareWheelSeen.plain"));
         Assert.False(await page.EvaluateAsync<bool>("() => !!window.flareWheelSeen.alt"));
 
-        await page.Locator("#wide-grid table").HoverAsync();
+        await firstCell.HoverAsync();
         await page.Keyboard.DownAsync("Alt");
         await page.Mouse.WheelAsync(0, 120);
         await page.Keyboard.UpAsync("Alt");
