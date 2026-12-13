@@ -37,4 +37,26 @@ public sealed class GanttVisibleCacheTests : GanttTestBase
         Assert.True(cut.Instance.VisibleRebuilds > builds,
             "A new range produces new ticks and has to be filtered again.");
     }
+
+    [Fact]
+    public void TurningVirtualizeOffBringsEveryTickBack()
+    {
+        var cut = Chart(p => p.Add(x => x.Rows, new[] { new Node("r") }),
+            g => g.Add(x => x.Virtualize, true));
+        Assert.Empty(cut.FindAll(".flare-gantt__scale-row:not(.flare-gantt__scale-row--major) .flare-gantt__tick"));
+
+        cut.InvokeAsync(() => cut.Instance.Horizontal(240, 80));
+        var window = cut.FindAll(".flare-gantt__scale-row:not(.flare-gantt__scale-row--major) .flare-gantt__tick").Count;
+        Assert.Equal(6, window);
+
+        // The drawn window belongs to the virtualized session: with Virtualize off the whole axis is drawn,
+        // not the last window the cached visible set was built for.
+        cut.Render(p => p.Add(x => x.Virtualize, false));
+        Assert.Equal(14, cut.FindAll(".flare-gantt__scale-row:not(.flare-gantt__scale-row--major) .flare-gantt__tick").Count);
+
+        // On again with no report yet: the whole-axis set is not a virtualized window, so nothing is drawn
+        // until the reattached script reports the view.
+        cut.Render(p => p.Add(x => x.Virtualize, true));
+        Assert.Empty(cut.FindAll(".flare-gantt__scale-row:not(.flare-gantt__scale-row--major) .flare-gantt__tick"));
+    }
 }
