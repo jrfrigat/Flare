@@ -120,10 +120,20 @@ function syncHeaders(canvas, state) {
         if (canvas.style.getPropertyValue(property) !== value)
             canvas.style.setProperty(property, value);
     }
-    if (state) {
-        state.headerResize?.disconnect();
-        for (const header of canvas.querySelectorAll('[data-flare-dock-header]'))
-            state.headerResize?.observe(header);
+    if (state?.headerResize) {
+        // Observe incrementally: re-observing an already observed header from this function's own
+        // ResizeObserver callback schedules a fresh initial notification and loops forever.
+        const current = new Set(canvas.querySelectorAll('[data-flare-dock-header]'));
+        for (const header of state.observedHeaders) {
+            if (current.has(header)) continue;
+            state.headerResize.unobserve(header);
+            state.observedHeaders.delete(header);
+        }
+        for (const header of current) {
+            if (state.observedHeaders.has(header)) continue;
+            state.headerResize.observe(header);
+            state.observedHeaders.add(header);
+        }
     }
 }
 
@@ -148,7 +158,7 @@ export function register(canvas, callback) {
     unregister(canvas);
     if (!canvas || !callback) return;
     const state = { resize: null, keyboard: null, focus: null, direction: [], outside: null,
-        headerResize: null, headerStyle: null, tabFit: null };
+        headerResize: null, headerStyle: null, tabFit: null, observedHeaders: new Set() };
     const syncTabFit = () => {
         if (canvas.hasAttribute('data-flare-dock-adaptive-tabs')) {
             state.tabFit ??= observeTabFit(canvas);
