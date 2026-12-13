@@ -288,4 +288,36 @@ public class FlareMeterTests : FlareTestContext
         Assert.Equal(2, cut.FindAll($".{Css.Classes.Meter.Seg}").Count);
         Assert.Equal("DB; Other", cut.Find($".{Css.Classes.Meter.Root}").GetAttribute("aria-label"));
     }
+
+    // A parent render that changes nothing must not rebuild the snapshot: the accessible label is built
+    // with the views, not on every render, and reads back as the same string instance.
+    [Fact]
+    public void ARepeatedRender_KeepsTheBuiltLabel()
+    {
+        var cut = Render<FlareMeter>(p => p.Add(x => x.ChildContent, TwoSegments));
+        var label = cut.Instance._ariaLabel;
+        var builds = cut.Instance.AriaLabelBuilds;
+        Assert.Equal("DB; Other", label);
+
+        cut.Render();
+        cut.Render();
+
+        Assert.Equal(builds, cut.Instance.AriaLabelBuilds);
+        Assert.Same(label, cut.Instance._ariaLabel);
+    }
+
+    // The guard above must not hide a real invalidation: a display parameter still rebuilds the label.
+    [Fact]
+    public void ChangingTheFormat_RebuildsTheLabel()
+    {
+        var cut = Render<FlareMeter>(p => p
+            .Add(x => x.ShowValues, true)
+            .Add(x => x.ChildContent, TwoSegments));
+        var builds = cut.Instance.AriaLabelBuilds;
+
+        cut.Render(p => p.Add(x => x.Format, "0.0"));
+
+        Assert.True(cut.Instance.AriaLabelBuilds > builds);
+        Assert.Contains("DB 75.0", cut.Instance._ariaLabel);
+    }
 }

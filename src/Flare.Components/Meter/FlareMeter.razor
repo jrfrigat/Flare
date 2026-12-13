@@ -83,12 +83,19 @@
 
     public FlareMeter() => _zones = new ZoneCollection(OnZonesChanged);
 
-    // One snapshot per render: the flex factors, the legend and the accessible label all read the same
-    // list instead of normalizing and formatting the same set three times. A segment registering,
-    // leaving or changing its Value/Color/Label invalidates it through the zone collection; the
-    // parameters that change how it is written (ShowValues, Format) - and a plain parent re-render -
-    // invalidate it in OnParametersSet.
+    // One snapshot: the flex factors, the legend and the accessible label all read the same list
+    // instead of normalizing and formatting the same set three times. A segment registering, leaving
+    // or changing its Value/Color/Label invalidates it through the zone collection; the parameters
+    // that change how it is written (ShowValues, Format, the formatting culture) invalidate it in
+    // OnParametersSet, while a plain parent re-render with the same values keeps it.
     private IReadOnlyList<SegView>? _viewsCache;
+    private string? _ariaLabelCache;
+    private bool? _showValuesSeen;
+    private string? _formatSeen;
+    private CultureInfo? _cultureSeen;
+
+    /// <summary>Number of accessible-label rebuilds. Internal diagnostic for performance tests.</summary>
+    internal int AriaLabelBuilds { get; private set; }
 
     private void OnZonesChanged()
     {
@@ -96,7 +103,15 @@
         StateHasChanged();
     }
 
-    protected override void OnParametersSet() => _viewsCache = null;
+    protected override void OnParametersSet()
+    {
+        var culture = FormattingCulture;
+        if (_showValuesSeen == ShowValues && _formatSeen == Format && ReferenceEquals(_cultureSeen, culture)) return;
+        _showValuesSeen = ShowValues;
+        _formatSeen = Format;
+        _cultureSeen = culture;
+        _viewsCache = null;
+    }
 
     private IReadOnlyList<SegView> _views => _viewsCache ??= BuildViews();
 
@@ -181,6 +196,7 @@
                 DisplayValue = display,
             });
         }
+        _ariaLabelCache = BuildAriaLabel(list);
         return list;
     }
 
@@ -189,15 +205,28 @@
     // no label there is nothing else to say, so the value stands in regardless.
     // Segments are joined with "; " because a culture that uses the decimal comma (ru: "0,25") would
     // otherwise separate values and segments with the same character.
-    private string? _ariaLabel
+    private string? BuildAriaLabel(List<SegView> views)
+    {
+        AriaLabelBuilds++;
+        string? joined = null;
+        foreach (var v in views)
+        {
+            var part = string.IsNullOrEmpty(v.Label)
+                ? v.DisplayValue
+                : ShowValues ? $"{v.Label} {v.DisplayValue}" : v.Label!;
+            joined = joined is null ? part : string.Concat(joined, "; ", part);
+        }
+        return string.IsNullOrEmpty(joined) ? null : joined;
+    }
+
+    // Built with the views, not per render: a plain render reads the string already prepared by the
+    // snapshot. The accessor ensures the snapshot exists even if the markup asks for the label first.
+    internal string? _ariaLabel
     {
         get
         {
-            var parts = _views.Select(v => string.IsNullOrEmpty(v.Label)
-                ? v.DisplayValue
-                : ShowValues ? $"{v.Label} {v.DisplayValue}" : v.Label!);
-            var joined = string.Join("; ", parts);
-            return string.IsNullOrEmpty(joined) ? null : joined;
+            _ = _views;
+            return _ariaLabelCache;
         }
     }
 }
