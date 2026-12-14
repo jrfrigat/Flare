@@ -240,7 +240,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private DataGridPersistence<TItem>? _persistence;
     private bool _persistenceLoaded;
     // Widths the user dragged, by column key; they override the declared Width and persist with the state.
-    private readonly Dictionary<string, double> _columnWidths = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, ColumnWidthOverride> _columnWidths = new(StringComparer.Ordinal);
     private DotNetObjectReference<FlareDataGrid<TItem>>? _resizeRef;
     // When any column is frozen the table must be allowed to exceed the wrapper width
     // (so it scrolls horizontally and the sticky columns have something to pin over).
@@ -681,7 +681,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
                     foreach (var (key, width) in saved.ColumnWidths)
                     {
                         if (!string.IsNullOrEmpty(key) && double.IsFinite(width) && width > 0)
-                            _columnWidths[key] = width;
+                            _columnWidths[key] = ColumnWidthOverride.FromPixels(width);
                     }
                 }
                 // Restore page size. Mark it initialized so OnParametersSet's default-page-size
@@ -792,8 +792,8 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     {
         if (string.IsNullOrEmpty(key) || !double.IsFinite(width) || width <= 0) return;
         var rounded = Math.Round(width, 2);
-        if (_columnWidths.TryGetValue(key, out var current) && Math.Abs(current - rounded) < 0.5) return;
-        _columnWidths[key] = rounded;
+        if (_columnWidths.TryGetValue(key, out var current) && Math.Abs(current.Pixels - rounded) < 0.5) return;
+        _columnWidths[key] = ColumnWidthOverride.FromPixels(rounded);
         RebuildGridColumns();
         await SaveStateAsync();
         StateHasChanged();

@@ -129,9 +129,15 @@ public partial class FlareDataGrid<TItem>
 
     // The user's dragged width for a column wins over the declared Width; null falls back to it.
     private string? ColumnWidth(DataGridColumn<TItem> column) =>
-        _columnWidths.TryGetValue(column.Key, out var width) && width > 0
-            ? FormattableString.Invariant($"{width:0.##}px")
-            : column.Width;
+        _columnWidths.TryGetValue(column.Key, out var width) ? width.Css : column.Width;
+
+    // A user-dragged width and the CSS it renders as. The header reads Css on every render, so it is
+    // formatted once when the width appears, not per render.
+    private readonly record struct ColumnWidthOverride(double Pixels, string Css)
+    {
+        public static ColumnWidthOverride FromPixels(double pixels) =>
+            new(pixels, FormattableString.Invariant($"{pixels:0.##}px"));
+    }
 
     // Every visible column declares a plain length: the table keeps exactly their sum. Filling the
     // wrapper instead would divide the spare width over every column, widening compact ones. A

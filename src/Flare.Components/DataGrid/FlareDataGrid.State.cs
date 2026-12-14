@@ -187,12 +187,20 @@ public partial class FlareDataGrid<TItem>
             Filters = new Dictionary<string, string>(_filters),
             ColumnOrder = _gridColumns.Select(c => c.Key).ToList(),
             HiddenColumns = [.. _hiddenColumns],
-            ColumnWidths = _columnWidths.Count > 0 ? new Dictionary<string, double>(_columnWidths) : null,
+            ColumnWidths = _columnWidths.Count > 0 ? BuildPersistedColumnWidths() : null,
             Page = _page,
             PageSize = _effectivePageSize,
         };
 
         await _persistence.SaveAsync(state);
+    }
+
+    // The persisted shape stays key -> pixels; the cached CSS text is a rendering detail.
+    private Dictionary<string, double> BuildPersistedColumnWidths()
+    {
+        var widths = new Dictionary<string, double>(_columnWidths.Count, StringComparer.Ordinal);
+        foreach (var (key, width) in _columnWidths) widths[key] = width.Pixels;
+        return widths;
     }
 
     // Screen-reader live-region text. Updated on sort/filter/page changes; rendered into an
