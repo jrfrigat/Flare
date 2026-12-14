@@ -239,9 +239,12 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     // State persistence (localStorage)
     private DataGridPersistence<TItem>? _persistence;
     private bool _persistenceLoaded;
+    // Widths the user dragged, by column key; they override the declared Width and persist with the state.
+    private readonly Dictionary<string, double> _columnWidths = new(StringComparer.Ordinal);
+    private DotNetObjectReference<FlareDataGrid<TItem>>? _resizeRef;
     // When any column is frozen the table must be allowed to exceed the wrapper width
     // (so it scrolls horizontally and the sticky columns have something to pin over).
-    private bool _hasFrozen => _columns.Any(c => c.Frozen || c.FrozenRight);
+    private bool _hasFrozen => _gridColumns.Any(c => c.Frozen || c.FrozenRight);
     // Last layout signature pushed to JS (resize handles / frozen offsets), to skip redundant interop.
     private string? _lastSyncedLayout;
 
@@ -672,6 +675,15 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
                     foreach (var k in saved.HiddenColumns)
                         _hiddenColumns.Add(k);
                 }
+                if (saved.ColumnWidths is { Count: > 0 })
+                {
+                    _columnWidths.Clear();
+                    foreach (var (key, width) in saved.ColumnWidths)
+                    {
+                        if (!string.IsNullOrEmpty(key) && double.IsFinite(width) && width > 0)
+                            _columnWidths[key] = width;
+                    }
+                }
                 // Restore page size. Mark it initialized so OnParametersSet's default-page-size
                 // step does not clobber the restored value (OnParametersSet runs after this).
                 if (saved.PageSize > 0)
@@ -713,14 +725,15 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         if (_layoutSignature != _lastSyncedLayout)
         {
             _lastSyncedLayout = _layoutSignature;
-            if (_columns.Any(c => c.Resizable))
+            if (_gridColumns.Any(c => c.Resizable))
             {
-                try { await Grid.InitResizeHandlesAsync(_tableRef); }
+                _resizeRef ??= DotNetObjectReference.Create(this);
+                try { await Grid.InitResizeHandlesAsync(_tableRef, _resizeRef); }
                 catch (InvalidOperationException) { }
                 catch (JSDisconnectedException) { }
                 catch (JSException) { }
             }
-            if (_columns.Any(c => c.Frozen || c.FrozenRight))
+            if (_gridColumns.Any(c => c.Frozen || c.FrozenRight))
             {
                 try { await Grid.UpdateFrozenOffsetsAsync(_tableRef); }
                 catch (InvalidOperationException) { }
@@ -771,6 +784,21 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         _infiniteObservedSentinelId = null;
     }
 
+    /// <summary>Stores a width the user dragged on a column and persists the grid layout.</summary>
+    /// <param name="key">The stable key of the resized column.</param>
+    /// <param name="width">The new width in pixels.</param>
+    [JSInvokable]
+    public Task OnColumnResized(string key, double width) => InvokeAsync(async () =>
+    {
+        if (string.IsNullOrEmpty(key) || !double.IsFinite(width) || width <= 0) return;
+        var rounded = Math.Round(width, 2);
+        if (_columnWidths.TryGetValue(key, out var current) && Math.Abs(current - rounded) < 0.5) return;
+        _columnWidths[key] = rounded;
+        RebuildGridColumns();
+        await SaveStateAsync();
+        StateHasChanged();
+    });
+
     /// <summary>Tears down JS interop and observers.</summary>
     public override async ValueTask DisposeAsync()
     {
@@ -781,6 +809,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         await DisposePresentationWatchAsync();
         await DisposeInfiniteObserverAsync();
         _infiniteRef?.Dispose();
+        _resizeRef?.Dispose();
         await base.DisposeAsync();
     }
 

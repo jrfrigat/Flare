@@ -13,8 +13,8 @@ public sealed class DataGridJsService : FlareJsModule, IDataGridJsService
         : base(js, "./_content/Flare.Components/js/flare-components.js") { }
 
     /// <inheritdoc />
-    public ValueTask InitResizeHandlesAsync(ElementReference table) =>
-        InvokeVoidAsync("FlareDataGrid.initAllResizeHandles", table);
+    public ValueTask InitResizeHandlesAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(ElementReference table, DotNetObjectReference<T> dotNetRef) where T : class
+        => InvokeVoidAsync("FlareDataGrid.initAllResizeHandles", table, dotNetRef);
 
     /// <inheritdoc />
     public ValueTask UpdateFrozenOffsetsAsync(ElementReference table) =>

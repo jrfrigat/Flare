@@ -121,9 +121,16 @@ export const FlareLazy = (() => {
 })();
 
 export const FlareDataGrid = {
-    initResize(thEl) {
+    initResize(thEl, dotNetRef) {
         const handle = thEl.querySelector('.flare-datagrid__resize-handle');
         if (!handle) return;
+        // The key travels with the header cell so the grid can persist the width it ends up with.
+        const columnKey = thEl.dataset.flareColumnKey || '';
+        const notify = width => {
+            if (!dotNetRef || !columnKey || !(width > 0)) return;
+            try { dotNetRef.invokeMethodAsync('OnColumnResized', columnKey, Math.round(width)).catch(() => { }); }
+            catch (_) { }
+        };
         // Focusable separator: the range the pointer drags by is also what the keyboard reports.
         const reflect = width => {
             // A grid in a hidden pane has no layout yet; reporting 0 would contradict the 40px floor.
@@ -140,24 +147,31 @@ export const FlareDataGrid = {
 
             let startW = 0;
             let startTableW = 0;
+            let lastW = 0;
             let table = null;
             let exact = false;
             startDrag(handle, {
                 cursor: 'col-resize',
                 onStart() {
                     startW = thEl.offsetWidth;
+                    lastW = startW;
                     table = thEl.closest('table');
                     startTableW = table.offsetWidth;
                     exact = table.classList.contains('flare-datagrid__table--widths-exact');
                 },
                 onMove(dx) {
                     const width = Math.max(40, startW + dx);
+                    lastW = width;
                     thEl.style.width = width + 'px';
                     // An exact-width table is as wide as the sum of its columns; the drag has to move the
                     // table too, or the spare width returns to the columns and the column cannot shrink.
                     if (exact) table.style.width = startTableW + width - startW + 'px';
                     FlareDataGrid.updateFrozenOffsets(table);   // sticky offsets stay right during the drag
                     reflect(width);
+                },
+                onEnd() {
+                    // A press that never moved is not a resize; a real drag is reported once it ends.
+                    if (lastW !== startW) notify(lastW);
                 },
             });
 
@@ -179,12 +193,13 @@ export const FlareDataGrid = {
                 }
                 FlareDataGrid.updateFrozenOffsets(tableEl);
                 reflect(width);
+                notify(width);
             });
         }
         reflect(thEl.offsetWidth);
     },
-    initAllResizeHandles(tableEl) {
-        tableEl?.querySelectorAll('th').forEach(th => FlareDataGrid.initResize(th));
+    initAllResizeHandles(tableEl, dotNetRef) {
+        tableEl?.querySelectorAll('th').forEach(th => FlareDataGrid.initResize(th, dotNetRef));
     },
     // Cumulative sticky offsets for left-frozen columns: each frozen cell's `left` is
     // the summed width of the frozen cells before it in its row (so multiple frozen

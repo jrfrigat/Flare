@@ -56,6 +56,8 @@ public sealed class DataGridPersistedState
     public List<string>? ColumnOrder { get; set; }
     /// <summary>Hidden column keys.</summary>
     public List<string>? HiddenColumns { get; set; }
+    /// <summary>Column widths in pixels by column key, as last dragged or resized by the user.</summary>
+    public Dictionary<string, double>? ColumnWidths { get; set; }
     /// <summary>Current page index.</summary>
     public int Page { get; set; }
     /// <summary>Rows per page.</summary>

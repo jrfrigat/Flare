@@ -207,6 +207,16 @@ Returns: `Task`.
 Re-projects columns and re-renders when the header structure (columns/bands) changes.
 Returns: `void`.
 
+### `OnColumnResized(string key, double width)`
+
+Stores a width the user dragged on a column and persists the grid layout.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | The stable key of the resized column. |
+| `width` | `double` | The new width in pixels. |
+
 ### `RefreshAsync()`
 
 Re-runs the query: reloads the page from the items provider, or re-filters and re-sorts the local Items.

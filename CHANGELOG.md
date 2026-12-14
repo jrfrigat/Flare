@@ -3,6 +3,16 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- A `FlareDataGrid` column the user resizes keeps that width in the grid's persisted state (`DataGridPersistedState.ColumnWidths`) and gets it back on the next load, together with the persisted order and hidden columns. Pointer and keyboard resizes are both stored.
+
+### Fixed
+
+- A grid whose columns come from `ColumnDefinitions` now gets its column resize handles and frozen-column offsets wired up; both checks looked only at declarative `FlareColumn` children.
+
 ## [0.70.0] - 2026-12-13
 
 ### Changed

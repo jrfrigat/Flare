@@ -691,9 +691,10 @@
     private RenderFragment RenderColumnHeaderTh(DataGridColumn<TItem> col, int rowSpan) =>
     @<th role="columnheader"
         class="@_thClass(col) @(ReorderableColumns ? Css.Classes.Drag.Item : "")"
-        style="@(col.Width is not null ? $"width:{col.Width}" : null)"
+        style="@(ColumnWidth(col) is { } width ? $"width:{width}" : null)"
         rowspan="@(rowSpan > 1 ? rowSpan.ToString() : null)"
         aria-sort="@_ariaSort(col)"
+        data-flare-column-key="@col.Key"
         data-flare-drag="@(ReorderableColumns ? ColumnDragId(col.Key) : null)"
         data-flare-drag-group="@(ReorderableColumns ? ColumnZone : null)"
         @onclick="@(async (e) => await OnHeaderClick(col, e))">

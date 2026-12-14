@@ -2313,6 +2313,12 @@ public static class ComponentApiRegistry
                     }),
                 new ApiMethodInfo(@"NotifyStructureChanged", @"NotifyStructureChanged()", @"void", null, @"Re-projects columns and re-renders when the header structure (columns/bands) changes.",
                     System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"OnColumnResized", @"OnColumnResized(string key, double width)", @"Task", null, @"Stores a width the user dragged on a column and persists the grid layout.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"key", @"string", @"The stable key of the resized column."),
+                        new ApiMethodParameter(@"width", @"double", @"The new width in pixels."),
+                    }),
                 new ApiMethodInfo(@"RefreshAsync", @"RefreshAsync()", @"Task", null, @"Re-runs the query: reloads the page from the items provider, or re-filters and re-sorts the local Items.",
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"RemoveBand", @"RemoveBand(FlareColumnBand band)", @"void", null, @"Unregisters a top-level band on dispose.",

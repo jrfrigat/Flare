@@ -187,6 +187,7 @@ public partial class FlareDataGrid<TItem>
             Filters = new Dictionary<string, string>(_filters),
             ColumnOrder = _gridColumns.Select(c => c.Key).ToList(),
             HiddenColumns = [.. _hiddenColumns],
+            ColumnWidths = _columnWidths.Count > 0 ? new Dictionary<string, double>(_columnWidths) : null,
             Page = _page,
             PageSize = _effectivePageSize,
         };

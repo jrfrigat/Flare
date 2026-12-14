@@ -12,7 +12,9 @@ namespace Flare.Components.Services;
 public interface IDataGridJsService
 {
     /// <summary>Attaches column-resize drag handlers to every header cell in <paramref name="table"/>.</summary>
-    ValueTask InitResizeHandlesAsync(ElementReference table);
+    /// <param name="table">The grid's table element.</param>
+    /// <param name="dotNetRef">Reference whose <c>OnColumnResized</c> is invoked with the column key and new width in pixels.</param>
+    ValueTask InitResizeHandlesAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(ElementReference table, DotNetObjectReference<T> dotNetRef) where T : class;
 
     /// <summary>Recomputes the cumulative left/right offsets for frozen (sticky) columns in <paramref name="table"/>.</summary>
     ValueTask UpdateFrozenOffsetsAsync(ElementReference table);

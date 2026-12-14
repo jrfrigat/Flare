@@ -127,6 +127,12 @@ public partial class FlareDataGrid<TItem>
 
     private bool _hasVisibleColumnWidth => _hasVisibleColumnWidthCache;
 
+    // The user's dragged width for a column wins over the declared Width; null falls back to it.
+    private string? ColumnWidth(DataGridColumn<TItem> column) =>
+        _columnWidths.TryGetValue(column.Key, out var width) && width > 0
+            ? FormattableString.Invariant($"{width:0.##}px")
+            : column.Width;
+
     // Every visible column declares a plain length: the table keeps exactly their sum. Filling the
     // wrapper instead would divide the spare width over every column, widening compact ones. A
     // composite host column is excluded from the sum today, so a grid that has one can never be
@@ -156,9 +162,10 @@ public partial class FlareDataGrid<TItem>
             if (_hiddenColumns.Contains(column.Key)) continue;
             if (!column.IsComposite)
             {
-                if (!string.IsNullOrWhiteSpace(column.Width)) _hasVisibleColumnWidthCache = true;
+                var width = ColumnWidth(column);
+                if (!string.IsNullOrWhiteSpace(width)) _hasVisibleColumnWidthCache = true;
                 visible++;
-                if (IsPlainLength(column.Width)) widths.Add(column.Width!.Trim());
+                if (IsPlainLength(width)) widths.Add(width!.Trim());
                 else exact = false;
             }
             else
@@ -346,7 +353,7 @@ public partial class FlareDataGrid<TItem>
         _columnStrategies = null; // depends only on the column set; rebuilt lazily
         InvalidateSelectorCache();
         _layoutSignature = string.Join("|", _visibleColumnsCache
-            .Select(c => $"{c.Key}:{c.Width}:{c.Frozen}:{c.FrozenRight}"));
+            .Select(c => $"{c.Key}:{ColumnWidth(c)}:{c.Frozen}:{c.FrozenRight}"));
         _columnsSignature = ColumnStructureSignature();
         _columnsBuilt = true;
         ColumnRebuildCount++;
