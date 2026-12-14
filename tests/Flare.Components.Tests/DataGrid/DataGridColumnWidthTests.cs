@@ -1,6 +1,7 @@
 using Bunit;
 using Flare.Components;
 using Microsoft.AspNetCore.Components;
+using System.Text.Json;
 
 namespace Flare.Components.Tests;
 
@@ -79,4 +80,29 @@ public sealed class DataGridColumnWidthTests : FlareTestContext
         Assert.Equal(2, Calls(module, FrozenOffsets));
         cut.WaitForAssertion(() => Assert.Contains("width:180px", HeaderStyle(cut, 0)));
     }
+
+    [Fact]
+    public async Task Reset_ReturnsTheColumnToItsDeclaredWidthAndDropsTheSavedKey()
+    {
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, _rows)
+            .Add(x => x.Columns, Columns(declaredWidths: true))
+            .Add(x => x.PersistStateKey, "reset-key"));
+
+        await cut.InvokeAsync(() => cut.Instance.OnColumnResized("Name", 180));
+        cut.WaitForAssertion(() => Assert.Contains("width:180px", HeaderStyle(cut, 0)));
+
+        using (var saved = JsonDocument.Parse(LastSavedState()))
+            Assert.Equal(180, saved.RootElement.GetProperty("columnWidths").GetProperty("Name").GetDouble());
+
+        await cut.InvokeAsync(() => cut.Instance.ResetColumnWidth("Name"));
+
+        cut.WaitForAssertion(() => Assert.Contains("width:120px", HeaderStyle(cut, 0)));
+        using (var saved = JsonDocument.Parse(LastSavedState()))
+            Assert.Equal(JsonValueKind.Null, saved.RootElement.GetProperty("columnWidths").ValueKind);
+    }
+
+    private string LastSavedState() =>
+        (string)JSInterop.Invocations["localStorage.setItem"]
+            .Last(i => (string?)i.Arguments[0] == "reset-key").Arguments[1]!;
 }

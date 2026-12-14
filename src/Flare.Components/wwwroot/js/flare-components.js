@@ -200,6 +200,17 @@ export const FlareDataGrid = {
                 reflect(width);
                 notify(width);
             });
+
+            // Double-click clears the saved width and returns the column to its declared width. The key
+            // is read at call time, like notify: Blazor reuses the header cell when columns move.
+            handle.addEventListener('dblclick', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                const columnKey = thEl.dataset.flareColumnKey || '';
+                if (!dotNetRef || !columnKey) return;
+                try { dotNetRef.invokeMethodAsync('ResetColumnWidth', columnKey).catch(() => { }); }
+                catch (_) { }
+            });
         }
         reflect(thEl.offsetWidth);
     },

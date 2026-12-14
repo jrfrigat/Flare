@@ -816,6 +816,18 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         StateHasChanged();
     });
 
+    /// <summary>Clears a width the user set by resizing and returns the column to its declared width.</summary>
+    /// <param name="key">The stable key of the column.</param>
+    [JSInvokable]
+    public Task ResetColumnWidth(string key) => InvokeAsync(async () =>
+    {
+        if (string.IsNullOrEmpty(key) || !_columnWidths.Remove(key)) return;
+        // The JS side applied nothing here, so the layout sync has to follow this render.
+        RebuildGridColumns();
+        await SaveStateAsync();
+        StateHasChanged();
+    });
+
     /// <summary>Tears down JS interop and observers.</summary>
     public override async ValueTask DisposeAsync()
     {

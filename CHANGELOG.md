@@ -8,6 +8,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Added
 
 - A `FlareDataGrid` column the user resizes keeps that width in the grid's persisted state (`DataGridPersistedState.ColumnWidths`) and gets it back on the next load, together with the persisted order and hidden columns. Pointer and keyboard resizes are both stored.
+- Double-clicking a `FlareDataGrid` column resize handle clears the user's width and returns the column to its declared width.
 
 ### Fixed
 
