@@ -146,6 +146,10 @@ export const FlareDataGrid = {
         if (!handle.dataset.flareResize) {
             handle.dataset.flareResize = '1'; // idempotent: attach once
 
+            // The header cell is also a column-reorder drag item. A press on the resize handle is a
+            // width gesture only, so stop it before the grid's drag context on the root sees it.
+            handle.addEventListener('pointerdown', e => e.stopPropagation());
+
             let startW = 0;
             let startTableW = 0;
             let lastW = 0;

@@ -313,6 +313,8 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
 
     private int _currentPageSize;
     private bool _pageSizeInitialized;
+    // The PageSize parameter seen on the previous set, so a later explicit change wins over a restored size.
+    private int? _pageSizeParameterSeen;
 
     /// <summary>Recomputes derived column/row state when parameters change.</summary>
     protected override void OnParametersSet()
@@ -372,6 +374,13 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
             _currentPageSize = PageSize;
             _pageSizeInitialized = true;
         }
+        else if (_pageSizeParameterSeen is { } seen && PageSize != seen)
+        {
+            // A host-supplied PageSize changed after load: it wins over the restored saved size.
+            _currentPageSize = PageSize;
+            _page = 0;
+        }
+        _pageSizeParameterSeen = PageSize;
         // Update item count used by virtualization threshold check.
         // Use ICollection.Count when available to avoid full enumeration.
         if (Items is ICollection<TItem> coll)

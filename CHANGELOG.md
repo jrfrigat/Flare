@@ -12,6 +12,8 @@ All notable changes to Flare are documented here. This project adheres to
 ### Fixed
 
 - A grid whose columns come from `ColumnDefinitions` now gets its column resize handles and frozen-column offsets wired up; both checks looked only at declarative `FlareColumn` children.
+- A press on a `FlareDataGrid` column resize handle no longer also starts a column-reorder drag in a grid that has `ReorderableColumns` on.
+- A grid with persisted state follows an explicit `PageSize` change made after load instead of keeping the restored size.
 
 ## [0.70.0] - 2026-12-13
 
