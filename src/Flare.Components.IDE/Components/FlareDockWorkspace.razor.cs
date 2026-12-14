@@ -54,6 +54,10 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
     /// Right-click, the context-menu key, or Shift+F10 opens that menu.</summary>
     [Parameter] public bool UseTabContextMenu { get; set; }
 
+    /// <summary>Replaces the contents of the tab context menu. When supplied, the host owns every
+    /// menu entry and decides which of the context actions to invoke.</summary>
+    [Parameter] public RenderFragment<DockTabContext>? TabContextMenuTemplate { get; set; }
+
     /// <summary>Provides a localized accessible label for a group.</summary>
     [Parameter] public Func<DockGroup, string>? GroupLabel { get; set; }
 

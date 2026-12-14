@@ -16,7 +16,7 @@ public partial class FlareDockWorkspace
     private async Task OpenTabContextMenuAsync(string key, MouseEventArgs args)
     {
         if (_tabContextMenu is not { } menu || !_index.Owners.TryGetValue(key, out var group) ||
-            (!CanCloseTab(group, key) && !TabActions(group, key).Any()))
+            (TabContextMenuTemplate is null && !CanCloseTab(group, key) && !TabActions(group, key).Any()))
         {
             return;
         }
@@ -40,6 +40,32 @@ public partial class FlareDockWorkspace
 
     private bool CanCloseTab(DockGroup group, string key) =>
         _catalog[key].CanClose && MayRequest(DockAction.Close, key, group.Key);
+
+    private bool CanSplitTab(DockGroup group, string key) =>
+        group.Items.Length > 1 && MayRequest(DockAction.Split, key, group.Key);
+
+    internal DockTabContext? CreateTabContext(string key, DockGroup group)
+    {
+        if (!_catalog.TryGetValue(key, out var item))
+        {
+            return null;
+        }
+
+        return new DockTabContext(this, item, group, CanSplitTab(group, key))
+        {
+            CanClose = CanCloseTab(group, key)
+        };
+    }
+
+    internal Task CloseContextTabAsync(DockTabContext context) =>
+        _index.Owners.TryGetValue(context.Key, out var group)
+            ? CloseAsync(group, context.Key)
+            : Task.CompletedTask;
+
+    internal Task SplitContextTabAsync(DockTabContext context, DockAxis axis) =>
+        _index.Owners.TryGetValue(context.Key, out var group)
+            ? SplitAsync(context.Key, group, axis, false)
+            : Task.CompletedTask;
 
     private string CloseTabLabel(string key) => string.Format(Text("Dock_CloseTab"), _catalog[key].Title);
 

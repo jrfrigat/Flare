@@ -186,19 +186,29 @@
                        OnToggle="TabContextMenuToggled">
                 @if (_contextTab is { } key && _index.Owners.TryGetValue(key, out var group))
                 {
-                    var hasActions = false;
-                    @foreach (var action in TabActions(group, key))
+                    @if (TabContextMenuTemplate is { } tabContextTemplate)
                     {
-                        hasActions = true;
-                        <FlareMenuItem OnClick="action.Invoke">@action.Label</FlareMenuItem>
-                    }
-                    @if (CanCloseTab(group, key))
-                    {
-                        @if (hasActions)
+                        @if (CreateTabContext(key, group) is { } tabContext)
                         {
-                            <FlareMenuSeparator />
+                            @tabContextTemplate(tabContext)
                         }
-                        <FlareMenuItem OnClick="() => CloseAsync(group, key)">@CloseTabLabel(key)</FlareMenuItem>
+                    }
+                    else
+                    {
+                        var hasActions = false;
+                        @foreach (var action in TabActions(group, key))
+                        {
+                            hasActions = true;
+                            <FlareMenuItem OnClick="action.Invoke">@action.Label</FlareMenuItem>
+                        }
+                        @if (CanCloseTab(group, key))
+                        {
+                            @if (hasActions)
+                            {
+                                <FlareMenuSeparator />
+                            }
+                            <FlareMenuItem OnClick="() => CloseAsync(group, key)">@CloseTabLabel(key)</FlareMenuItem>
+                        }
                     }
                 }
             </FlareMenu>
