@@ -309,8 +309,9 @@ public partial class FlareDataGrid<TItem>
     /// <summary>Raised with the full set of hidden column keys whenever a column is shown or hidden.</summary>
     [Parameter] public EventCallback<IReadOnlyCollection<string>> HiddenColumnsChanged { get; set; }
 
-    /// <summary>When set, the grid persists sort/filter/column state to localStorage under this key.
-    /// State is restored on component init and saved on every user change.</summary>
+    /// <summary>When set, the grid persists sort, filter and column state (order, hidden columns,
+    /// user-resized widths) to localStorage under this key. State is restored on component init and
+    /// saved on every user change.</summary>
     [Parameter] public string? PersistStateKey { get; set; }
 
     // Fire on every user change so a host can rebuild an API query or persist layout. When an

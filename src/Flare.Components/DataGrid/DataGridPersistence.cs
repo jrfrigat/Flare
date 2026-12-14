@@ -4,8 +4,9 @@ using System.Text.Json.Serialization.Metadata;
 namespace Flare.Components;
 
 /// <summary>
-/// Persists DataGrid state (sorts, filters, column order, page size, hidden columns) to browser
-/// localStorage via <see cref="IBrowserStorage"/>. Enables users to return to their preferred view.
+/// Persists DataGrid state (sorts, filters, column order, hidden columns, column widths, page size,
+/// current page) to browser localStorage via <see cref="IBrowserStorage"/>. Enables users to return
+/// to their preferred view.
 /// </summary>
 /// <remarks>
 /// State (de)serialization and the SSR/quota/corrupt-payload safety net live in the

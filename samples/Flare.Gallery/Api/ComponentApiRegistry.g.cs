@@ -2217,7 +2217,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"OnStateChanged", @"EventCallback<DataGridState>", null, @"Raised after any sort/filter/group/page/page-size change, with the complete grid state.", null, false, true, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"OverscanCount", @"int?", null, @"Number of extra rows to render above/below the visible area (also fetched for ItemsProvider). null (default): use 20 - pre-loads 20 rows in each direction for smooth scrolling.> 0: custom overscan count for fine-tuning.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"PageSize", @"int", @"0", @"Number of rows on a page, or 0 (the default) for no paging at all: every row goes into one page and the grid scrolls inside whatever height it was given. Paging and scrolling are independent - a paged grid still scrolls when its page is taller than Height. Composes with Virtual: a virtualized grid recycles the rows of its current page. InfiniteScroll is the exception - loading the next page on scroll IS a paging strategy, so it replaces the pager. With an ItemsProvider or Queryable, 0 means one request for the whole set unless Virtual is on, which fetches a window at a time. That is what ""no paging"" has to mean against a remote source, so set a page size, Virtual or InfiniteScroll when the source is large.", null, false, false, false, @"FlareDataGrid"),
-                new ApiParameterInfo(@"PersistStateKey", @"string?", null, @"When set, the grid persists sort/filter/column state to localStorage under this key. State is restored on component init and saved on every user change.", null, false, false, false, @"FlareDataGrid"),
+                new ApiParameterInfo(@"PersistStateKey", @"string?", null, @"When set, the grid persists sort, filter and column state (order, hidden columns, user-resized widths) to localStorage under this key. State is restored on component init and saved on every user change.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"PinnedBottomRows", @"IReadOnlyList<TItem>?", null, @"Rows pinned to the bottom of the grid - always shown below the scrolling data, outside sorting, filtering and paging. Sticky in scrolling grids (above any aggregate row).", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"PinnedTopRows", @"IReadOnlyList<TItem>?", null, @"Rows pinned to the top of the grid - always shown above the scrolling data, outside sorting, filtering and paging (e.g. a totals or highlighted row). Sticky in scrolling grids.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"Presentation", @"DataGridPresentation", @"DataGridPresentation.Table", @"Presentation of the records. Table (the default) keeps the ordinary table; Stacked renders each row as a compact record; Auto uses the stacked presentation while the grid's own width is below PresentationBreakpoint.", null, false, false, false, @"FlareDataGrid"),
@@ -2325,6 +2325,11 @@ public static class ComponentApiRegistry
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"band", @"FlareColumnBand", null),
+                    }),
+                new ApiMethodInfo(@"ResetColumnWidth", @"ResetColumnWidth(string key)", @"Task", null, @"Clears a width the user set by resizing and returns the column to its declared width.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"key", @"string", @"The stable key of the column."),
                     }),
                 new ApiMethodInfo(@"ResetQueryAsync", @"ResetQueryAsync()", @"Task", null, @"Clears sorts, filters and paging, returning the grid to the query it started with.",
                     System.Array.Empty<ApiMethodParameter>()),
