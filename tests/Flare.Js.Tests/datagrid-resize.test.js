@@ -1,4 +1,4 @@
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { FlareDataGrid } from '../../src/Flare.Components/wwwroot/js/flare-components.js';
 
 afterEach(() => document.body.replaceChildren());
@@ -71,4 +71,28 @@ it('attaches the keyboard and pointer behaviour once per handle', () => {
     press(handle, 'ArrowRight');
 
     expect(th.style.width).toBe('108px');
+});
+
+it('reports the column key the header cell carries at the time of the resize', () => {
+    const { th, handle } = setup();
+    th.dataset.flareColumnKey = 'City';
+    const dotNetRef = { invokeMethodAsync: vi.fn().mockResolvedValue(undefined) };
+    FlareDataGrid.initResize(th, dotNetRef);
+    // Blazor reused the header cell for another column; the attribute follows the column.
+    th.dataset.flareColumnKey = 'Score';
+
+    press(handle, 'ArrowRight');
+
+    expect(dotNetRef.invokeMethodAsync).toHaveBeenCalledWith('OnColumnResized', 'Score', 108);
+});
+
+it('resets the saved width on a double-click of the handle', () => {
+    const { th, handle } = setup();
+    th.dataset.flareColumnKey = 'Score';
+    const dotNetRef = { invokeMethodAsync: vi.fn().mockResolvedValue(undefined) };
+    FlareDataGrid.initResize(th, dotNetRef);
+
+    handle.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true }));
+
+    expect(dotNetRef.invokeMethodAsync).toHaveBeenCalledWith('ResetColumnWidth', 'Score');
 });
