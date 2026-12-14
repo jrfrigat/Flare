@@ -41,13 +41,14 @@
                 else if (entry.Caption is { } caption)
                 {
                     <div @key="entry.Id" class="@DockCss.Caption @OverlayClass(entry)" style="@entry.Style"
-                         data-flare-dock-header="@entry.Id" hidden="@entry.Collapsed">
+                         data-flare-dock-header="@entry.Id" data-flare-dock-group="@entry.Group?.Key" hidden="@entry.Collapsed">
                         @caption
                     </div>
                 }
                 else if (entry.Item is { } key && entry.Group is { } owner && _catalog.TryGetValue(key, out var item))
                 {
                     <section @key="PanelId(key)" id="@PanelId(key)" role="tabpanel" tabindex="0"
+                             data-flare-dock-group="@owner.Key"
                              aria-labelledby="@(entry.ShowTabs ? TabId(key) : null)"
                              aria-label="@(entry.ShowTabs ? null : item.Title)"
                              hidden="@(entry.Collapsed || owner.ActiveKey != key)"
@@ -68,6 +69,7 @@
                     var legacyTemplate = labelTemplate is null ? TabTemplate : null;
                     <header @key="entry.Id" id="@HeaderId(group.Key)" data-flare-dock-header="@entry.Id"
                             class="@DockCss.Header @Css.Classes.Tabs.Root @Css.Classes.Tabs.BarOnly @(vertical ? Css.Classes.Tabs.Vertical : null) @(tabs.Placement == TabsPlacement.Bottom ? Css.Classes.Tabs.Bottom : null) @(tabs.Placement == TabsPlacement.Right ? Css.Classes.Tabs.Right : null) @TabsVariantClass(tabs.Variant) @(IsRotated(tabs.Rotation) ? Css.Classes.Tabs.Rotated : null) @OverlayClass(entry)"
+                            data-flare-dock-group="@group.Key"
                             data-flare-dock-tab-placement="@TabsPlacementName(tabs.Placement)"
                             data-flare-dock-label-rotation="@LabelRotationName(tabs.Rotation)"
                             data-flare-dock-fit-enabled="@(adaptiveTabs ? "" : null)"

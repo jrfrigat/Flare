@@ -166,11 +166,28 @@ function measureTokens(canvas) {
     return { gutter: width > 0 ? width : 12, groupMin: height > 0 ? height : 96 };
 }
 
+function setFocusedGroup(canvas, state, key) {
+    if (state.focusedGroup === key) return;
+    state.focusedGroup = key;
+    for (const element of canvas.querySelectorAll('[data-flare-dock-group]')) {
+        if (key !== null && element.dataset.flareDockGroup === key)
+            element.setAttribute('data-flare-dock-focused', '');
+        else
+            element.removeAttribute('data-flare-dock-focused');
+    }
+}
+
+function groupFocusTarget(canvas, event) {
+    const active = event.type === 'focusin' ? event.target : event.relatedTarget;
+    if (!(active instanceof Element) || !canvas.contains(active)) return null;
+    return active.closest('[data-flare-dock-group]')?.dataset.flareDockGroup ?? null;
+}
+
 export function register(canvas, callback) {
     unregister(canvas);
     if (!canvas || !callback) return;
     const state = { resize: null, keyboard: null, focus: null, direction: [], outside: null,
-        headerResize: null, headerStyle: null, headerStyleSignature: '', tabFit: null,
+        headerResize: null, headerStyle: null, headerStyleSignature: '', tabFit: null, focusedGroup: null,
         observedHeaders: new Set() };
     const syncTabFit = () => {
         if (canvas.hasAttribute('data-flare-dock-adaptive-tabs')) {
@@ -252,6 +269,14 @@ export function register(canvas, callback) {
         if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) event.preventDefault();
     };
     canvas.addEventListener('keydown', state.keyboard);
+    state.groupFocus = event => setFocusedGroup(canvas, state, groupFocusTarget(canvas, event));
+    canvas.addEventListener('focusin', state.groupFocus);
+    canvas.addEventListener('focusout', state.groupFocus);
+    const initialFocus = document.activeElement;
+    if (initialFocus instanceof Element && canvas.contains(initialFocus)) {
+        const initialGroup = initialFocus.closest('[data-flare-dock-group]');
+        setFocusedGroup(canvas, state, initialGroup?.dataset.flareDockGroup ?? null);
+    }
     // A pointer elsewhere dismisses the tab actions without another round trip to the trigger.
     state.outside = event => {
         if (!canvas.querySelector('[data-flare-dock-actions]')) return;
@@ -275,6 +300,10 @@ export function unregister(canvas) {
     for (const observer of state.direction) observer.disconnect();
     document.removeEventListener('pointerdown', state.outside, true);
     canvas.removeEventListener('keydown', state.keyboard);
+    canvas.removeEventListener('focusin', state.groupFocus);
+    canvas.removeEventListener('focusout', state.groupFocus);
+    for (const element of canvas.querySelectorAll('[data-flare-dock-focused]'))
+        element.removeAttribute('data-flare-dock-focused');
     workspaces.delete(canvas);
 }
 
