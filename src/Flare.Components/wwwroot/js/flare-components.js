@@ -125,8 +125,9 @@ export const FlareDataGrid = {
         const handle = thEl.querySelector('.flare-datagrid__resize-handle');
         if (!handle) return;
         // The key travels with the header cell so the grid can persist the width it ends up with.
-        const columnKey = thEl.dataset.flareColumnKey || '';
+        // It is read at report time: Blazor reuses header cells when columns are reordered or hidden.
         const notify = width => {
+            const columnKey = thEl.dataset.flareColumnKey || '';
             if (!dotNetRef || !columnKey || !(width > 0)) return;
             try { dotNetRef.invokeMethodAsync('OnColumnResized', columnKey, Math.round(width)).catch(() => { }); }
             catch (_) { }
