@@ -793,8 +793,16 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         if (string.IsNullOrEmpty(key) || !double.IsFinite(width) || width <= 0) return;
         var rounded = Math.Round(width, 2);
         if (_columnWidths.TryGetValue(key, out var current) && Math.Abs(current.Pixels - rounded) < 0.5) return;
+        // The JS gesture already applied this width to the header, the table width, the frozen offsets
+        // and the aria range, so the layout sync after the render would only repeat it. It is still
+        // needed when the width changes the layout mode itself - the first width on a table that was
+        // not fixed, or the width that makes every column sized - so then leave the sync to run.
+        var hadWidth = _hasVisibleColumnWidth;
+        var wasExact = _visibleColumnWidthsExact;
         _columnWidths[key] = ColumnWidthOverride.FromPixels(rounded);
         RebuildGridColumns();
+        if (hadWidth == _hasVisibleColumnWidth && wasExact == _visibleColumnWidthsExact)
+            _lastSyncedLayout = _layoutSignature;
         await SaveStateAsync();
         StateHasChanged();
     });
