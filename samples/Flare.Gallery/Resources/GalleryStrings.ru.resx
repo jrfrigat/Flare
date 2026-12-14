@@ -3814,6 +3814,9 @@
   <data name="Lazy_Subtitle" xml:space="preserve">
     <value>FlareLazy откладывает построение поддерева, пока оно не приблизится к видимой области - можно отрисовать страницу из тяжелых элементов, а реально существовать будут только видимые.</value>
   </data>
+  <data name="Lazy_StaticSsrNote" xml:space="preserve">
+    <value>FlareLazy нужен интерактивный режим рендера. При статическом SSR (без интерактивного режима) он сразу выводит содержимое, потому что IntersectionObserver не работает; в интерактивном приложении он работает лениво, в том числе после prerender.</value>
+  </data>
   <data name="Lazy_Defer" xml:space="preserve">
     <value>Отложенный рендер по прокрутке</value>
   </data>

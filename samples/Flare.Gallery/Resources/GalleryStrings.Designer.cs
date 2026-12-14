@@ -7095,6 +7095,15 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to FlareLazy needs an interactive render mode. Under static SSR (no interactive render mode) it renders its content immediately, because no IntersectionObserver can run; in an interactive app it lazy-loads as usual, including after prerendering..
+        /// </summary>
+        public static string Lazy_StaticSsrNote {
+            get {
+                return ResourceManager.GetString("Lazy_StaticSsrNote", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на FlareLazy defers building a subtree until it scrolls near the viewport - render a page of heavy items while only the visible ones actually exist..
         /// </summary>
         public static string Lazy_Subtitle {

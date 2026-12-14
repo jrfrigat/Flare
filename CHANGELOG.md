@@ -10,6 +10,7 @@ All notable changes to Flare are documented here. This project adheres to
 - A `FlareDataGrid` column the user resizes keeps that width in the grid's persisted state (`DataGridPersistedState.ColumnWidths`) and gets it back on the next load, together with the persisted order and hidden columns. Pointer and keyboard resizes are both stored.
 - Double-clicking a `FlareDataGrid` column resize handle clears the user's width and returns the column to its declared width.
 - `FlareTextArea` has a `FillHeight` mode: the field spends the height its parent gives it, the well and the textarea stretch to the bottom and the text scrolls inside; `AutoGrow`, `MaxLines`, `MaxHeight` and `Resize` step aside.
+- `FlareLazy` renders its content immediately under static SSR (no interactive render mode) instead of leaving the placeholder forever, and keeps its lazy behaviour in interactive apps and during their prerender.
 
 ### Changed
 

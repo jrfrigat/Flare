@@ -1,10 +1,13 @@
-@* Requires interactive render mode (not compatible with static SSR). *@
+@* Under static SSR (no interactive render mode) no IntersectionObserver can ever run, so the
+   content is rendered immediately. With an interactive render mode - or during its prerender - the
+   content waits until it scrolls near the viewport; the prerender and the first interactive render
+   both show the placeholder, so hydration does not replace what the server sent. *@
 @namespace Flare.Components
 @inherits FlareComponentBase
 @implements IAsyncDisposable
 
 <div @ref="_el" class="@BuildCssClass()" style="@_style" @attributes="AdditionalAttributes">
-    @if (_revealed)
+    @if (_showsContent)
     {
         @ChildContent
     }
@@ -17,13 +20,18 @@
 @code {
     [Inject] private Flare.Components.Services.ILazyJsService Lazy { get; set; } = default!;
 
-    /// <summary>Content that is only rendered once this element scrolls near the viewport.</summary>
+    /// <summary>Content that is only rendered once this element scrolls near the viewport. Under static
+    /// SSR (no interactive render mode) there is no observer to reveal it, so the content is rendered
+    /// immediately; in an interactive app, including its prerender, it waits for the viewport.
+    /// Static SSR is detected through <c>RendererInfo</c> and the assigned render mode, which need
+    /// .NET 9 or later; on .NET 8 the lazy placeholder behavior is kept.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     /// <summary>
     /// Optional content shown in place of <see cref="ChildContent"/> until it is revealed
     /// (e.g. a <c>FlareSkeleton</c>). When unset the wrapper is empty until reveal; combine with
     /// <see cref="MinHeight"/> so the page reserves space and the observer fires progressively.
+    /// Not shown under static SSR, where <see cref="ChildContent"/> is rendered immediately.
     /// </summary>
     [Parameter] public RenderFragment? PlaceholderContent { get; set; }
 
@@ -37,6 +45,7 @@
     /// Minimum height (any CSS length) the wrapper reserves while the content is hidden, so the
     /// layout does not collapse before reveal. Dropped once <see cref="ChildContent"/> is shown
     /// (unless <see cref="KeepRendered"/> is false). Ignored when a <see cref="PlaceholderContent"/> sizes itself.
+    /// Under static SSR the content is shown at once, so no space is reserved.
     /// </summary>
     [Parameter] public string? MinHeight { get; set; }
 
@@ -50,7 +59,8 @@
     /// </summary>
     [Parameter] public bool KeepRendered { get; set; } = true;
 
-    /// <summary>Raised the first time (and, when <see cref="KeepRendered"/> is false, each time) the content becomes visible.</summary>
+    /// <summary>Raised the first time (and, when <see cref="KeepRendered"/> is false, each time) the content becomes visible.
+    /// Not raised under static SSR, where the content is rendered immediately and no observer runs.</summary>
     [Parameter] public EventCallback OnRevealed { get; set; }
 
     /// <summary>
@@ -68,13 +78,26 @@
     private bool _initialized;
     private DotNetObjectReference<FlareLazy>? _objRef;
 
+    // False only in static SSR, where no interactive renderer will ever take over and no observer can
+    // run, so the content is rendered at once. During the prerender of an interactive app the render
+    // mode is already assigned (AssignedRenderMode), so that pass stays lazy like the interactive one.
+#if NET9_0_OR_GREATER
+    private bool _isOrWillBeInteractive => RendererInfo.IsInteractive || AssignedRenderMode is not null;
+#else
+    // ComponentBase exposes neither RendererInfo nor AssignedRenderMode before .NET 9, so static SSR
+    // cannot be told apart from a prerender there; the lazy behaviour stays as it was.
+    private bool _isOrWillBeInteractive => true;
+#endif
+
+    private bool _showsContent => _revealed || !_isOrWillBeInteractive;
+
     // Reserve space while hidden so the page does not collapse (which would make every instance
     // intersect at once) and the observer fires progressively as the user scrolls.
     private string? _style
     {
         get
         {
-            var reserve = !_revealed && MinHeight is not null ? $"min-height:{MinHeight}" : null;
+            var reserve = !_showsContent && MinHeight is not null ? $"min-height:{MinHeight}" : null;
             var parts = new[] { reserve, Style }.Where(s => !string.IsNullOrEmpty(s));
             var joined = string.Join(';', parts);
             return joined.Length > 0 ? joined : null;
@@ -108,10 +131,15 @@
 
     public override async ValueTask DisposeAsync()
     {
-        try { await Lazy.RemoveAsync(_el); }
-        catch (InvalidOperationException) { }
-        catch (JSDisconnectedException) { }
-        catch (JSException) { }
+        // Static SSR and the prerender pass never initialized an observer, so there is nothing in JS to
+        // remove and no JS runtime to ask.
+        if (_initialized)
+        {
+            try { await Lazy.RemoveAsync(_el); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
         _objRef?.Dispose();
         await base.DisposeAsync();
     }

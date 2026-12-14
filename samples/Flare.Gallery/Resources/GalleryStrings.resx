@@ -3814,6 +3814,9 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Lazy_Subtitle" xml:space="preserve">
     <value>FlareLazy defers building a subtree until it scrolls near the viewport - render a page of heavy items while only the visible ones actually exist.</value>
   </data>
+  <data name="Lazy_StaticSsrNote" xml:space="preserve">
+    <value>FlareLazy needs an interactive render mode. Under static SSR (no interactive render mode) it renders its content immediately, because no IntersectionObserver can run; in an interactive app it lazy-loads as usual, including after prerendering.</value>
+  </data>
   <data name="Lazy_Defer" xml:space="preserve">
     <value>Defer on scroll</value>
   </data>
