@@ -1,4 +1,6 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
+using Flare.Css;
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
 
@@ -12,11 +14,12 @@ namespace Flare.Browser.Tests;
 /// </summary>
 public sealed class ModalContainmentTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
-    private const string Drawer = ".flare-drawer";
-    private const string DrawerScrim = ".flare-drawer-scrim";
-    private const string LayoutScrim = ".flare-layout__scrim";
-    private const string LayoutDrawer = ".flare-layout-drawer";
-    private const string Overlay = ".flare-overlay";
+    private const string Drawer = "." + Css.Classes.Drawer.Root;
+    private const string DrawerScrim = "." + Css.Classes.Drawer.Scrim;
+    private const string LayoutScrim = "." + Css.Classes.Layout.Scrim;
+    private const string LayoutDrawer = "." + Css.Classes.Layout.Drawer;
+    private const string Overlay = "." + Css.Classes.Overlay.Root;
+    private const string AbsoluteOverlay = "." + Css.Classes.Overlay.Absolute;
 
     [Fact]
     public async Task DrawerInsideLazy_CoversViewport_ClosesOnScrimClick_AndOnEscape()
@@ -46,7 +49,7 @@ public sealed class ModalContainmentTests(BrowserFixture fixture) : IClassFixtur
         // A click on the scrim outside the panel closes the drawer.
         await page.Mouse.ClickAsync(880, 350);
         await Expect(page.Locator(DrawerScrim)).ToBeHiddenAsync();
-        await Expect(page.Locator(Drawer)).Not.ToHaveClassAsync(new System.Text.RegularExpressions.Regex("flare-drawer--open"));
+        await Expect(page.Locator(Drawer)).Not.ToHaveClassAsync(new Regex(Css.Classes.Drawer.Open));
 
         await page.Locator("#open-drawer").ClickAsync();
         await WaitForTopLayerAsync(page, DrawerScrim);
@@ -80,7 +83,7 @@ public sealed class ModalContainmentTests(BrowserFixture fixture) : IClassFixtur
 
         await page.Mouse.ClickAsync(880, 650);
         await Expect(page.Locator(LayoutScrim)).ToBeHiddenAsync();
-        await Expect(page.Locator(LayoutDrawer)).Not.ToHaveClassAsync(new System.Text.RegularExpressions.Regex("flare-layout-drawer--open"));
+        await Expect(page.Locator(LayoutDrawer)).Not.ToHaveClassAsync(new Regex(Css.Classes.Layout.DrawerOpenMod));
     }
 
     [Fact]
@@ -113,12 +116,12 @@ public sealed class ModalContainmentTests(BrowserFixture fixture) : IClassFixtur
         var page = await OpenAsync(context);
 
         await page.Locator("#open-absolute").ClickAsync();
-        var overlay = page.Locator($"{Overlay}--absolute");
+        var overlay = page.Locator(AbsoluteOverlay);
         await Expect(overlay).ToBeVisibleAsync();
         Assert.Null(await overlay.GetAttributeAsync("popover"));
 
         var host = await BoxAsync(page, "#absolute-host");
-        var box = await BoxAsync(page, $"{Overlay}--absolute");
+        var box = await BoxAsync(page, AbsoluteOverlay);
         Assert.InRange(Math.Abs(box.X - host.X), 0, 1);
         Assert.InRange(Math.Abs(box.Y - host.Y), 0, 1);
         Assert.InRange(Math.Abs(box.Width - host.Width), 0, 1);
