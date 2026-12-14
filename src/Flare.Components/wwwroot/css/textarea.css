@@ -21,3 +21,22 @@
   max-height: calc(var(--flare-textarea-max-lines, 1000) * 1lh);
   overflow-y: auto;
 }
+
+/* FillHeight: the field spends the height its parent gives it (the root carries the shared
+   .flare-fill). The well takes the space the label and the support row leave, and the control
+   stretches to the well's inner height and scrolls inside it. align-self: stretch rather than
+   height: 100% keeps the well's border and the control's own padding intact - a definite-height
+   child of a scroller drops the scroller's end padding. The well keeps its shared size-step floor
+   (the field never collapses below its size); the control's min-block-size: 0 lets the content
+   shrink inside that. */
+.flare-textarea--fill .flare-input__field {
+  flex: 1 1 0;
+  block-size: auto;
+}
+
+.flare-textarea--fill .flare-textarea__control {
+  align-self: stretch;
+  min-block-size: 0;
+  resize: none;
+  overflow-y: auto;
+}

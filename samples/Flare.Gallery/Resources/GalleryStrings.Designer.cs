@@ -8734,6 +8734,42 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Fill height.
+        /// </summary>
+        public static string TextArea_Fill {
+            get {
+                return ResourceManager.GetString("TextArea_Fill", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to FillHeight makes the field spend the height its container gives it (here a 16rem stack) and scroll inside. Rows, AutoGrow, MaxLines and Resize step aside..
+        /// </summary>
+        public static string TextArea_FillDesc {
+            get {
+                return ResourceManager.GetString("TextArea_FillDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This box is 16rem tall; the field below fills the rest..
+        /// </summary>
+        public static string TextArea_FillHint {
+            get {
+                return ResourceManager.GetString("TextArea_FillHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Prompt - fills the 16rem box.
+        /// </summary>
+        public static string TextArea_FillLabel {
+            get {
+                return ResourceManager.GetString("TextArea_FillLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Resize, clearable &amp; spellcheck.
         /// </summary>
         public static string TextArea_Resize {

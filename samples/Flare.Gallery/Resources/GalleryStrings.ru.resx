@@ -1690,6 +1690,18 @@
     <value>Ты - ревьюер этого проекта.
 Прочитай карточку, проверь тесты и сообщи, что осталось.</value>
   </data>
+  <data name="TextArea_Fill" xml:space="preserve">
+    <value>Заполнение высоты</value>
+  </data>
+  <data name="TextArea_FillDesc" xml:space="preserve">
+    <value>FillHeight заставляет поле занять высоту, которую дает контейнер (здесь блок 16rem), и прокручивать текст внутри. Rows, AutoGrow, MaxLines и Resize уступают.</value>
+  </data>
+  <data name="TextArea_FillHint" xml:space="preserve">
+    <value>Этот блок высотой 16rem; поле ниже заполняет остаток.</value>
+  </data>
+  <data name="TextArea_FillLabel" xml:space="preserve">
+    <value>Промпт - заполняет блок 16rem</value>
+  </data>
   <data name="TextArea_Resize" xml:space="preserve">
     <value>Изменение размера, очистка и проверка орфографии</value>
   </data>

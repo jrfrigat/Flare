@@ -1,0 +1,25 @@
+@using Flare.Gallery.Resources
+
+@* FillHeight makes the field spend the height its container gives it. The stack below has a
+   definite height (16rem); the textarea fills what the heading leaves and scrolls inside, with the
+   resize handle off even though Resize asks for it. Without a definite-height ancestor the field
+   falls back to its Rows. *@
+<FlareStack Gap="FlareSpacing.Small" MaxWidth="32rem" Height="16rem">
+    <FlareText Typo="TypographyScale.LabelLarge">@GalleryStrings.TextArea_FillHint</FlareText>
+    <FlareTextArea @bind-Value="_prompt" Label="@GalleryStrings.TextArea_FillLabel"
+                   FillHeight="true" Mono="true" MaxLines="3" Resize="TextAreaResize.Both" />
+</FlareStack>
+
+@code {
+    private string? _prompt = string.Join('\n',
+    [
+        "FillHeight makes this textarea spend the height of the 16rem box.",
+        "The well and the control stretch to the bottom of the field,",
+        "and the text scrolls inside - the resize handle stays off.",
+        string.Empty,
+        "Scroll inside this box and see the padding stay intact.",
+        "Line 6",
+        "Line 7",
+        "Line 8",
+    ]);
+}

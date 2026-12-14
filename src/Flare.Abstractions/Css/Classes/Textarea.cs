@@ -11,4 +11,7 @@ public static class Textarea
     public const string Control = "flare-textarea__control";
     /// <summary>The <c>flare-textarea--autogrow</c> CSS class: auto-resizes the control to its content.</summary>
     public const string Autogrow = "flare-textarea--autogrow";
+    /// <summary>The <c>flare-textarea--fill</c> CSS class: passes the height the field was given down
+    /// through the well into the textarea.</summary>
+    public const string Fill = "flare-textarea--fill";
 }

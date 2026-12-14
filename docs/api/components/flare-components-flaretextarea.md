@@ -8,9 +8,10 @@
 
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
-| `AutoGrow` | `bool` | `false` | Parameter |  | Auto-resizes the textarea height to fit its content (zero-JS, via CSS field-sizing). |
+| `AutoGrow` | `bool` | `false` | Parameter |  | Auto-resizes the textarea height to fit its content (zero-JS, via CSS field-sizing). Ignored when FillHeight is set. |
 | `Clearable` | `bool` | `false` | Parameter |  | Shows a clear (x) button inside the field when it has a value. |
 | `DebounceInterval` | `int` | `0` | Parameter |  | Debounce in milliseconds for Immediate updates. 0 = no debounce. |
+| `FillHeight` | `bool` | `false` | Parameter |  | Makes the field spend the height its parent gives it instead of growing by Rows: the well and the textarea stretch to the bottom of the field and the text scrolls inside. Needs an ancestor with a height of its own, with every link in between at a definite height - the same contract as the containers' FillHeight. Wins over AutoGrow, MaxLines, MaxHeight and Resize, and is ignored when Style declares a height of its own. |
 | `For` | `Expression<Func<string?>>?` | `` | Parameter |  | Expression used to bind and validate the field. |
 | `Immediate` | `bool` | `false` | Parameter |  | When true, the value updates on every keystroke (oninput) rather than only on change/blur. |
 | `MaxHeight` | `string?` | `` | Parameter |  | Maximum height of the control as a CSS length. Wins over MaxLines when both are set; null keeps the line-based cap. |
@@ -22,7 +23,7 @@
 | `OnFocus` | `EventCallback<FocusEventArgs>` | `` | Callback |  | Invoked when the textarea gains focus. |
 | `OnKeyDown` | `EventCallback<KeyboardEventArgs>` | `` | Callback |  | Invoked on keydown in the textarea (e.g. to handle Ctrl+Enter submit shortcuts). |
 | `OnKeyUp` | `EventCallback<KeyboardEventArgs>` | `` | Callback |  | Invoked on keyup in the textarea. |
-| `Resize` | `TextAreaResize` | `TextAreaResize.Default` | Parameter |  | User-drag resize affordance (CSS resize). Ignored while AutoGrow is on. |
+| `Resize` | `TextAreaResize` | `TextAreaResize.Default` | Parameter |  | User-drag resize affordance (CSS resize). Ignored while AutoGrow is on or FillHeight is set. |
 | `Rows` | `int` | `4` | Parameter |  | Number of visible text rows. |
 | `ShowCharacterCount` | `bool` | `false` | Parameter |  | Shows a character counter in the supporting-text row. Auto-enabled when MaxLength is set. |
 | `Spellcheck` | `bool?` | `` | Parameter |  | The HTML spellcheck attribute; null (default) leaves the browser default. |

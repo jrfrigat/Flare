@@ -1690,6 +1690,18 @@
     <value>You are the reviewer of this project.
 Read the card, check the tests, and report what is left.</value>
   </data>
+  <data name="TextArea_Fill" xml:space="preserve">
+    <value>Fill height</value>
+  </data>
+  <data name="TextArea_FillDesc" xml:space="preserve">
+    <value>FillHeight makes the field spend the height its container gives it (here a 16rem stack) and scroll inside. Rows, AutoGrow, MaxLines and Resize step aside.</value>
+  </data>
+  <data name="TextArea_FillHint" xml:space="preserve">
+    <value>This box is 16rem tall; the field below fills the rest.</value>
+  </data>
+  <data name="TextArea_FillLabel" xml:space="preserve">
+    <value>Prompt - fills the 16rem box</value>
+  </data>
   <data name="TextArea_Resize" xml:space="preserve">
     <value>Resize, clearable &amp; spellcheck</value>
   </data>

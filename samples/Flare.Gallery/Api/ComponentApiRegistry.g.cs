@@ -8107,9 +8107,10 @@ public static class ComponentApiRegistry
             null,
             new ApiParameterInfo[]
             {
-                new ApiParameterInfo(@"AutoGrow", @"bool", @"false", @"Auto-resizes the textarea height to fit its content (zero-JS, via CSS field-sizing).", null, false, false, false, @"FlareTextArea"),
+                new ApiParameterInfo(@"AutoGrow", @"bool", @"false", @"Auto-resizes the textarea height to fit its content (zero-JS, via CSS field-sizing). Ignored when FillHeight is set.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"Clearable", @"bool", @"false", @"Shows a clear (x) button inside the field when it has a value.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"DebounceInterval", @"int", @"0", @"Debounce in milliseconds for Immediate updates. 0 = no debounce.", null, false, false, false, @"FlareTextArea"),
+                new ApiParameterInfo(@"FillHeight", @"bool", @"false", @"Makes the field spend the height its parent gives it instead of growing by Rows: the well and the textarea stretch to the bottom of the field and the text scrolls inside. Needs an ancestor with a height of its own, with every link in between at a definite height - the same contract as the containers' FillHeight. Wins over AutoGrow, MaxLines, MaxHeight and Resize, and is ignored when Style declares a height of its own.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"For", @"Expression<Func<string?>>?", null, @"Expression used to bind and validate the field.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"Immediate", @"bool", @"false", @"When true, the value updates on every keystroke (oninput) rather than only on change/blur.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Maximum height of the control as a CSS length. Wins over MaxLines when both are set; null keeps the line-based cap.", null, false, false, false, @"FlareTextArea"),
@@ -8121,7 +8122,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"OnFocus", @"EventCallback<FocusEventArgs>", null, @"Invoked when the textarea gains focus.", null, false, true, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"OnKeyDown", @"EventCallback<KeyboardEventArgs>", null, @"Invoked on keydown in the textarea (e.g. to handle Ctrl+Enter submit shortcuts).", null, false, true, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"OnKeyUp", @"EventCallback<KeyboardEventArgs>", null, @"Invoked on keyup in the textarea.", null, false, true, false, @"FlareTextArea"),
-                new ApiParameterInfo(@"Resize", @"TextAreaResize", @"TextAreaResize.Default", @"User-drag resize affordance (CSS resize). Ignored while AutoGrow is on.", null, false, false, false, @"FlareTextArea"),
+                new ApiParameterInfo(@"Resize", @"TextAreaResize", @"TextAreaResize.Default", @"User-drag resize affordance (CSS resize). Ignored while AutoGrow is on or FillHeight is set.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"Rows", @"int", @"4", @"Number of visible text rows.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"ShowCharacterCount", @"bool", @"false", @"Shows a character counter in the supporting-text row. Auto-enabled when MaxLength is set.", null, false, false, false, @"FlareTextArea"),
                 new ApiParameterInfo(@"Spellcheck", @"bool?", null, @"The HTML spellcheck attribute; null (default) leaves the browser default.", null, false, false, false, @"FlareTextArea"),
