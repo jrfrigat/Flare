@@ -92,6 +92,7 @@
                                                 @oncontextmenu="TabContextMenuHandler(tabKey)"
                                                 @oncontextmenu:preventDefault="@UseTabContextMenu"
                                                 data-flare-tab-icon="@(adaptiveTabs && (legacyTemplate is null || tab.Icon is not null) ? "" : null)"
+                                                data-flare-drag-handle
                                                 tabindex="@TabIndex(group, tabKey)" @onclick="() => ActivateAsync(group, tabKey)"
                                                 @onkeydown="args => TabKeyAsync(args, group, tabKey)">
                                             @if (legacyTemplate is not null)

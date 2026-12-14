@@ -940,8 +940,10 @@ button.flare-editor-breadcrumb-bar__segment-button {
     content: "";
 }
 
-/* The grip is the only place a tab starts a drag, so the rest of the tab keeps the browser's
-   horizontal panning on a touch screen. */
+/* The tab itself starts a drag, so it never hands a touch press to the browser's horizontal
+   panning; the grip stays as the visible affordance. */
+.flare-dock__tab[data-flare-drag-handle] { touch-action: none; }
+
 .flare-dock__grip {
     display: inline-flex;
     align-items: center;
