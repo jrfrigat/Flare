@@ -1,10 +1,14 @@
 @namespace Flare.Components
 @inherits FlareComponentBase
+@implements IAsyncDisposable
 @using System.Globalization
+@using Microsoft.JSInterop
+@inject Flare.Components.Services.IOverlayJsService Overlay
 
 @if (Open)
 {
-    <div data-flare-backdrop class="@BuildCssClass(_absoluteClass)"
+    <div data-flare-backdrop data-flare-top-layer="modal" @ref="_rootEl"
+         class="@BuildCssClass(_absoluteClass)"
          style="@_style"
          @onclick="HandleClickAsync"
          @attributes="AdditionalAttributes">
@@ -73,5 +77,47 @@
     private async Task HandleBackdropClickAsync()
     {
         if (OnBackdropClick.HasDelegate) await OnBackdropClick.InvokeAsync();
+    }
+
+    private ElementReference _rootEl;
+    private bool _raised;
+
+    // A fixed overlay covers the viewport, so it is raised into the top layer while open: an ancestor
+    // with containment (content-visibility, container-type, transform) would otherwise confine both
+    // the scrim and the content. Absolute is positioned inside its parent on purpose and stays there.
+    private bool _shouldRaise => Open && !Absolute;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_shouldRaise == _raised) return;
+        if (_shouldRaise)
+        {
+            _raised = true;
+            try { await Overlay.RaiseToTopLayerAsync(_rootEl); }
+            catch (InvalidOperationException) { _raised = false; }
+            catch (JSDisconnectedException) { _raised = false; }
+            catch (JSException) { _raised = false; }
+        }
+        else
+        {
+            _raised = false;
+            try { await Overlay.DropFromTopLayerAsync(_rootEl); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
+    }
+
+    public override async ValueTask DisposeAsync()
+    {
+        if (_raised)
+        {
+            _raised = false;
+            try { await Overlay.DropFromTopLayerAsync(_rootEl); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
+        await base.DisposeAsync();
     }
 }

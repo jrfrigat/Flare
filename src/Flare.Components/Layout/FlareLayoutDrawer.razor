@@ -13,6 +13,7 @@
      role="@(_isModalOverlay ? "dialog" : null)"
      aria-modal="@(_isModalOverlay ? "true" : null)"
      aria-label="@(_isModalOverlay ? AriaLabel : null)"
+     data-flare-top-layer="modal"
      @ref="_navEl"
      @onmouseenter="OnPointerEnter" @onmouseleave="OnPointerLeave"
      @onfocusin="OnFocusIn" @onfocusout="OnFocusOut"
@@ -137,6 +138,10 @@
 
     /// <summary>True when the drawer is currently a floating overlay that is open (so the scrim shows).</summary>
     public bool IsOverlayOpen(bool isMobile) => _open && FloatingWhen(isMobile);
+
+    /// <summary>The drawer's root element, which the layout raises into the top layer while this drawer
+    /// is a floating overlay.</summary>
+    internal ElementReference NavElement => _navEl;
 
 
     private bool _visible => Floating ? _open : TrackWidth(IsMobileNow) != "0";

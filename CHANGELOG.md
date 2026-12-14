@@ -21,6 +21,7 @@ All notable changes to Flare are documented here. This project adheres to
 - A grid whose columns come from `ColumnDefinitions` now gets its column resize handles and frozen-column offsets wired up; both checks looked only at declarative `FlareColumn` children.
 - A press on a `FlareDataGrid` column resize handle no longer also starts a column-reorder drag in a grid that has `ReorderableColumns` on.
 - A grid with persisted state follows an explicit `PageSize` change made after load instead of keeping the restored size.
+- `FlareDrawer`, the `FlareLayout` drawer scrim and `FlareOverlay` now open in the browser's top layer, so an ancestor with containment (a lazy wrapper, a query container, a transform) no longer clips the scrim or confines the panel.
 
 ## [0.70.0] - 2026-12-13
 

@@ -1,8 +1,10 @@
 @namespace Flare.Components
 @implements IAsyncDisposable
 @inherits FlareComponentBase
+@using Microsoft.JSInterop
 @inject IBrowserViewportService Viewport
 @inject NavigationManager Nav
+@inject Flare.Components.Services.IOverlayJsService Overlay
 
 @* Application shell. Compose it from a FlareLayoutAppBar, one or more FlareLayoutDrawer (each owning
    its own @bind-Open), and a FlareLayoutContent. The layout reserves a grid track for every in-flow
@@ -14,7 +16,8 @@
         @ChildContent
         @* Scrim: dims the content and closes any floating drawer on tap. Hidden by CSS unless a
            drawer is currently a floating overlay, so it never blocks clicks otherwise. *@
-        <div data-flare-backdrop class="@Css.Classes.Layout.Scrim" @onclick="OnScrimClickAsync" aria-hidden="true"></div>
+        <div data-flare-backdrop data-flare-top-layer="modal" class="@Css.Classes.Layout.Scrim" @ref="_scrimEl"
+             @onclick="OnScrimClickAsync" aria-hidden="true"></div>
     </div>
 </CascadingValue>
 
@@ -62,6 +65,10 @@
     private readonly FlareLayoutContext _ctx = new();
     private IAsyncDisposable? _subscription;
     private bool _isMobile;
+    private ElementReference _scrimEl;
+    private bool _scrimRaised;
+    private readonly List<FlareLayoutDrawer> _raisedDrawers = new();
+    private readonly List<FlareLayoutDrawer> _overlayOpen = new();
     // The parameter can change after mount; the watcher follows it rather than being a first-render
     // decision. The flag also stops the reset render below from subscribing again in a loop.
     private bool _responsiveActive;
@@ -74,6 +81,8 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        await SyncOverlayTopLayerAsync();
+
         if (Responsive == _responsiveActive) return;
         _responsiveActive = Responsive;
 
@@ -124,6 +133,62 @@
 
     private void OnContextStateChanged() => InvokeAsync(StateHasChanged);
 
+    // The floating drawers and the shared scrim live inside the layout's subtree, so an ancestor with
+    // containment (content-visibility, container-type, transform) would confine them. The shell raises
+    // them into the top layer - scrim first, then the open drawers - because a child renders (and runs
+    // OnAfterRender) before its parent: a drawer raising its own panel first would land under the
+    // scrim. A drawer opened later is shown later, so the show order is the stacking order.
+    private async Task SyncOverlayTopLayerAsync()
+    {
+        _ctx.CollectOverlayOpenDrawers(_overlayOpen);
+
+        for (var i = _raisedDrawers.Count - 1; i >= 0; i--)
+        {
+            var drawer = _raisedDrawers[i];
+            if (_overlayOpen.Contains(drawer)) continue;
+            _raisedDrawers.RemoveAt(i);
+            await TryDropAsync(drawer.NavElement);
+        }
+
+        if (_overlayOpen.Count == 0)
+        {
+            if (_scrimRaised)
+            {
+                _scrimRaised = false;
+                await TryDropAsync(_scrimEl);
+            }
+            return;
+        }
+
+        if (!_scrimRaised)
+        {
+            if (!await TryRaiseAsync(_scrimEl)) return;
+            _scrimRaised = true;
+        }
+
+        foreach (var drawer in _overlayOpen)
+        {
+            if (_raisedDrawers.Contains(drawer)) continue;
+            if (await TryRaiseAsync(drawer.NavElement)) _raisedDrawers.Add(drawer);
+        }
+    }
+
+    private async Task<bool> TryRaiseAsync(ElementReference element)
+    {
+        try { await Overlay.RaiseToTopLayerAsync(element); return true; }
+        catch (InvalidOperationException) { return false; }
+        catch (JSDisconnectedException) { return false; }
+        catch (JSException) { return false; }
+    }
+
+    private async Task TryDropAsync(ElementReference element)
+    {
+        try { await Overlay.DropFromTopLayerAsync(element); }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+    }
+
     private async Task OnScrimClickAsync()
     {
         await _ctx.CloseOverlaysAsync();
@@ -136,6 +201,14 @@
         if (_subscription is not null)
         {
             try { await _subscription.DisposeAsync(); } catch { }
+        }
+        foreach (var drawer in _raisedDrawers)
+            await TryDropAsync(drawer.NavElement);
+        _raisedDrawers.Clear();
+        if (_scrimRaised)
+        {
+            _scrimRaised = false;
+            await TryDropAsync(_scrimEl);
         }
         await base.DisposeAsync();
     }

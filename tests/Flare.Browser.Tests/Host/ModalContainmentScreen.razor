@@ -1,0 +1,57 @@
+@page "/modal-containment"
+
+@* Every modal surface sits inside both containment sources at once: a query container outside a lazy
+   wrapper, the chain the Gallery's demo tiles use. A fixed scrim or panel that stays in the normal
+   stacking flow is clipped to this box; one raised to the top layer covers the viewport. *@
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main data-ready-theme="md3-expressive">
+        <div class="@Css.Classes.QueryContainer.Root">
+            <FlareLazy MinHeight="300px">
+                <div id="lazy-content">
+                    <button id="open-drawer" @onclick="() => _drawerOpen = true">Open drawer</button>
+                    <FlareDrawer @bind-Open="_drawerOpen" AriaLabel="Contained drawer">
+                        <ChildContent><p id="drawer-body">Drawer body</p></ChildContent>
+                    </FlareDrawer>
+
+                    <button id="open-overlay" @onclick="() => _overlayOpen = true">Open overlay</button>
+                    <span id="overlay-closed">@_overlayClosed</span>
+                    <FlareOverlay Open="_overlayOpen" OnBackdropClick="CloseOverlay">
+                        <div id="overlay-content">Overlay content</div>
+                    </FlareOverlay>
+
+                    <div id="absolute-host" style="position:relative;width:240px;height:120px">
+                        <button id="open-absolute" @onclick="() => _absoluteOpen = true">Open absolute</button>
+                        <FlareOverlay Open="_absoluteOpen" Absolute="true">
+                            <div id="absolute-content">Absolute content</div>
+                        </FlareOverlay>
+                    </div>
+
+                    <button id="toggle-layout-drawer" @onclick="() => _layoutDrawerOpen = !_layoutDrawerOpen">Toggle layout drawer</button>
+                    <FlareLayout Responsive="false">
+                        <FlareLayoutDrawer @bind-Open="_layoutDrawerOpen" Variant="DrawerVariant.Temporary"
+                                           AriaLabel="Contained layout drawer">
+                            <ChildContent><p id="layout-drawer-body">Layout drawer body</p></ChildContent>
+                        </FlareLayoutDrawer>
+                        <FlareLayoutContent>
+                            <p id="layout-content">Layout content</p>
+                        </FlareLayoutContent>
+                    </FlareLayout>
+                </div>
+            </FlareLazy>
+        </div>
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private bool _drawerOpen;
+    private bool _overlayOpen;
+    private int _overlayClosed;
+    private bool _absoluteOpen;
+    private bool _layoutDrawerOpen;
+
+    private void CloseOverlay()
+    {
+        _overlayClosed++;
+        _overlayOpen = false;
+    }
+}

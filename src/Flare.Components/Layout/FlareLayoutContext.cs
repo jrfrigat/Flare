@@ -99,6 +99,14 @@ public sealed class FlareLayoutContext
     /// <summary>True when any drawer is currently shown as a floating overlay (so the scrim is active).</summary>
     public bool AnyOverlayOpen => _drawers.Any(d => d.IsOverlayOpen(_isMobile));
 
+    // Collects the drawers currently floating over the content, for the shell's top-layer sync.
+    internal void CollectOverlayOpenDrawers(List<FlareLayoutDrawer> into)
+    {
+        into.Clear();
+        foreach (var drawer in _drawers)
+            if (drawer.IsOverlayOpen(_isMobile)) into.Add(drawer);
+    }
+
     /// <summary>Closes every drawer that is currently a floating overlay (e.g. on scrim tap).</summary>
     public async Task CloseOverlaysAsync()
     {

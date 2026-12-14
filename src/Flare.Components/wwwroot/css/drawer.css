@@ -6,6 +6,20 @@
   animation: flare-scrim-in var(--flare-motion-drawer-enter-duration) var(--flare-motion-easing-linear);
 }
 
+/* Raised to the top layer with popover="manual" while the drawer is a modal overlay, so no ancestor's
+   containment (content-visibility, container-type, transform) can clip it. The browser's [popover]
+   defaults would shrink the full-viewport scrim to fit-content and add a border, padding and text
+   colour; the scrim owns all of those. */
+.flare-drawer-scrim[popover] {
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+}
+
 .flare-drawer {
   position: fixed;
   /* Sheet/drawer container = surface-container-low */
@@ -22,6 +36,20 @@
   transition: transform var(--flare-motion-duration-enter-medium) var(--flare-motion-easing-standard),
               visibility 0s var(--flare-motion-duration-enter-medium);
   overflow: hidden;
+}
+
+/* The panel is raised as its own popover while it is a modal overlay. Clear the browser's [popover]
+   defaults without out-specifying the anchor rules below, which set the sides, width and height:
+   :where() keeps this at one class of specificity, and inset: auto lets the anchors decide (the UA's
+   inset: 0 would over-constrain left/right under RTL). */
+.flare-drawer:where([popover]) {
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: inherit;
 }
 
 /* Anchors */

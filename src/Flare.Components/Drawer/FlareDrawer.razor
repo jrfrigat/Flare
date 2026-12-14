@@ -10,7 +10,8 @@
    nothing. *@
 @if (Open && Variant is DrawerVariant.Temporary or DrawerVariant.Responsive)
 {
-    <div data-flare-backdrop class="@BuildScrimCssClass()" @onclick="CloseDrawer" aria-hidden="true" />
+    <div data-flare-backdrop data-flare-top-layer="modal" class="@BuildScrimCssClass()" @ref="_scrimEl"
+         @onclick="CloseDrawer" aria-hidden="true" />
 }
 
 <div class="@BuildCssClass(_anchorClass, _openClass, _variantClass, _autoCloseClass, _contentPadClass)"
@@ -20,6 +21,7 @@
      aria-modal="@(_dialogLike ? "true" : null)"
      aria-label="@(AriaLabel ?? CoreText["Drawer_Label"])"
      inert="@_closedOverlay"
+     data-flare-top-layer="modal"
      @onfocusin="HandleFocusIn"
      @onfocusout="HandleFocusOut"
      @ref="_drawerEl"
@@ -235,6 +237,9 @@
     }
 
     private ElementReference _drawerEl;
+    private ElementReference _scrimEl;
+    // Whether the scrim and the panel are currently raised into the browser's top layer.
+    private bool _raised;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -335,6 +340,28 @@
             try { await ReleaseScrollLockAsync(); } catch { }
         }
 
+        // The scrim and the panel are siblings inside this component's subtree, so an ancestor with
+        // containment (content-visibility, container-type, transform) would clip both. Raised as manual
+        // popovers while modal - the scrim first so the panel sits above it - and dropped when the modal
+        // state ends. Best-effort: under SSR the JS runtime is unavailable.
+        if (modal && !_raised)
+        {
+            _raised = true;
+            try
+            {
+                await Overlay.RaiseToTopLayerAsync(_scrimEl);
+                await Overlay.RaiseToTopLayerAsync(_drawerEl);
+            }
+            catch (InvalidOperationException) { _raised = false; }
+            catch (JSDisconnectedException) { _raised = false; }
+            catch (JSException) { _raised = false; }
+        }
+        else if (!modal && _raised)
+        {
+            _raised = false;
+            await DropTopLayerAsync();
+        }
+
         if (modal && !_modalActive)
         {
             try
@@ -378,6 +405,14 @@
         if (held is not null) await held.DisposeAsync();
     }
 
+    // Drops the panel, then the scrim. A scrim already removed by the render is detached; the JS side
+    // tolerates that (the top layer lets go of a removed element on its own).
+    private async Task DropTopLayerAsync()
+    {
+        try { await Overlay.DropFromTopLayerAsync(_drawerEl); } catch (InvalidOperationException) { } catch (JSDisconnectedException) { } catch (JSException) { }
+        try { await Overlay.DropFromTopLayerAsync(_scrimEl); } catch (InvalidOperationException) { } catch (JSDisconnectedException) { } catch (JSException) { }
+    }
+
     private async Task CloseDrawer()
     {
         if (CloseOnScrimClick)
@@ -401,6 +436,11 @@
             try { await ReleaseScrollLockAsync(); } catch { }
             try { await Overlay.RemoveDialogEscAsync(_id); } catch { }
             try { await Overlay.ReleaseFocusTrapAsync(_id); } catch { }
+            if (_raised)
+            {
+                _raised = false;
+                await DropTopLayerAsync();
+            }
             _dotNetRef?.Dispose();
             _dotNetRef = null;
         }

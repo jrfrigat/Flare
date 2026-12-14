@@ -5,6 +5,21 @@
     z-index: var(--flare-overlay-scrim-layer);
 }
 
+/* Raised to the top layer with popover="manual" while open (not in Absolute mode), so a contained
+   ancestor cannot clip the fixed overlay. The browser's [popover] defaults would shrink it to
+   fit-content, paint a Canvas background over the viewport and add a border and padding; the overlay
+   owns all of those. */
+.flare-overlay[popover] {
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+    background: transparent;
+}
+
 /* Decoration behind the content: the scrim paint and the component's Opacity belong to this layer,
    so content never turns semi-transparent with it. */
 .flare-overlay__scrim {
