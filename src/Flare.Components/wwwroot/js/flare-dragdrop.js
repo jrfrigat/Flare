@@ -120,11 +120,15 @@ function _hitTest(drag, x, y) {
 
     const zone = drag.zones.get(zoneEl);
     const placement = zone.placement;
-    const itemEl = el.closest(ITEM);
+    const closestItem = el.closest(ITEM);
 
     // Over the item being dragged: there is nowhere for it to go, so nothing is indicated and a drop
     // here is a no-op rather than a move to a position it already occupies.
-    if (itemEl === drag.sourceEl) return null;
+    if (closestItem === drag.sourceEl) return null;
+
+    // An item inside a nested zone this drag does not target is background of the outer zone, not one
+    // of its items: its own zone hides it from _ownItems, and it must not leak in as an over item.
+    const itemEl = closestItem && closestItem.closest(ZONE) === zoneEl ? closestItem : null;
 
     // The index is reported in the list WITHOUT the dragged item, so it is the index the item ends up
     // at - which is what a reorder callback wants, and what an index counted in the current DOM (where
@@ -132,7 +136,7 @@ function _hitTest(drag, x, y) {
     const items = _ownItems(zoneEl).filter(i => i !== drag.sourceEl);
 
     // Over the zone but not over any item: an ordered zone appends, a container zone just takes it.
-    if (!itemEl || !zoneEl.contains(itemEl)) {
+    if (!itemEl) {
         if (placement === 'into') return { zone, edge: 'into', index: -1, overEl: null };
         return { zone, edge: 'into', index: items.length, overEl: null };
     }
