@@ -112,12 +112,26 @@ function _zoneFor(drag, el) {
 }
 
 function _hitTest(drag, x, y) {
-    const el = document.elementFromPoint(x, y);
-    if (!el) return null;
+    const top = document.elementFromPoint(x, y);
+    if (!top) return null;
 
-    const zoneEl = _zoneFor(drag, el);
-    if (!zoneEl) return null;
+    const topZone = _zoneFor(drag, top);
+    if (topZone) return _hitTestInZone(drag, top, topZone, x, y);
 
+    // A transparent auto-hide backdrop (for example a dock overlay-dismiss button) sits above the
+    // canvas without owning a zone. Look below it for a zone the drag belongs to, unless the blocker
+    // is a dialog, a modal backdrop or an open popover, which must keep eating the drop.
+    if (typeof document.elementsFromPoint !== 'function') return null;
+    if (top.closest('[data-flare-backdrop], [role="dialog"], [popover]')) return null;
+    for (const el of document.elementsFromPoint(x, y)) {
+        if (el === top) continue;
+        const zoneEl = _zoneFor(drag, el);
+        if (zoneEl) return _hitTestInZone(drag, el, zoneEl, x, y);
+    }
+    return null;
+}
+
+function _hitTestInZone(drag, el, zoneEl, x, y) {
     const zone = drag.zones.get(zoneEl);
     const placement = zone.placement;
     const closestItem = el.closest(ITEM);

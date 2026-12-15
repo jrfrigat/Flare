@@ -14,6 +14,7 @@ afterEach(() => {
     document.body.replaceChildren();
     vi.unstubAllGlobals();
     delete document.elementFromPoint;
+    delete document.elementsFromPoint;
     drag.hooks.clear();
 });
 
@@ -194,6 +195,37 @@ it('keeps the ordered outer zone position for an item inside a nested foreign zo
     drag.hooks.get(context.outer).onEnd({ clientX: 80, clientY: 120 });
     expect(callback.invokeMethodAsync.mock.calls.find(([name]) => name === 'OnDropAsync'))
         .toEqual(['OnDropAsync', 'source', 'canvas', 1, 'into', null, 80, 120]);
+});
+
+it('reaches the drop zone under a transparent auto-hide dismissal backdrop', () => {
+    const context = nestedZoneBoard('into');
+    const blocker = document.createElement('button');
+    blocker.className = 'flare-dock__overlay-dismiss';
+    context.outer.append(blocker);
+    document.elementFromPoint = () => blocker;
+    document.elementsFromPoint = () => [blocker, context.zone];
+
+    const callback = startNestedZoneDrag(context, () => blocker);
+
+    expect(context.zone.classList.contains('flare-drop-zone--over')).toBe(true);
+    drag.hooks.get(context.outer).onEnd({ clientX: 80, clientY: 120 });
+    expect(callback.invokeMethodAsync.mock.calls.find(([name]) => name === 'OnDropAsync'))
+        .toEqual(['OnDropAsync', 'source', 'canvas', -1, 'into', null, 80, 120]);
+});
+
+it('does not drop through a dialog or modal backdrop', () => {
+    const context = nestedZoneBoard('into');
+    const blocker = document.createElement('div');
+    blocker.setAttribute('role', 'dialog');
+    context.outer.append(blocker);
+    document.elementFromPoint = () => blocker;
+    document.elementsFromPoint = () => [blocker, context.zone];
+
+    const callback = startNestedZoneDrag(context, () => blocker);
+
+    expect(context.zone.classList.contains('flare-drop-zone--over')).toBe(false);
+    drag.hooks.get(context.outer).onEnd({ clientX: 80, clientY: 120 });
+    expect(callback.invokeMethodAsync.mock.calls.find(([name]) => name === 'OnDropAsync')).toBeUndefined();
 });
 
 it('keeps a nested zone of the same group as the nearest target', () => {
