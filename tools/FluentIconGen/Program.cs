@@ -2,8 +2,8 @@ using System.Reflection;
 using System.Text;
 
 // Generates the FluentUIIcons catalog for Flare.Icons.FluentUI.Svg from the real Microsoft Fluent UI System
-// Icons package (Regular + Filled, Size24). Icons that exist in the package only at Size20 are added from
-// that size with their own viewBox so the 24-grid catalog still exposes them.
+// Icons package (Regular + Filled, Size24). A short explicit list of icons the package ships only at Size20
+// is merged in from that size with its own viewBox so the 24-grid catalog still exposes them.
 
 var regularAsm = typeof(Microsoft.FluentUI.AspNetCore.Components.Icons.Regular.Size24.Home).Assembly;
 var filledAsm = typeof(Microsoft.FluentUI.AspNetCore.Components.Icons.Filled.Size24.Home).Assembly;
@@ -97,7 +97,8 @@ sb.AppendLine("{");
 
 void EmitClass(string cls, List<(string Name, string Svg, string? ViewBox)> items, bool filledFlag)
 {
-    sb.AppendLine($"    /// <summary>{cls} (outline) Fluent icons.</summary>");
+    var variant = filledFlag ? string.Empty : " (outline)";
+    sb.AppendLine($"    /// <summary>{cls}{variant} Fluent icons.</summary>");
     sb.AppendLine($"    public static class {cls}");
     sb.AppendLine("    {");
     foreach (var (name, svg, viewBox) in items)
@@ -117,7 +118,8 @@ sb.AppendLine("}");
 
 var outPath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..",
     "src", "Flare.Icons.FluentUI.Svg", "FluentUIIcons.g.cs"));
-File.WriteAllText(outPath, sb.ToString());
+// Emit LF on every OS so the generated file does not churn between Windows and Linux checkouts.
+File.WriteAllText(outPath, sb.ToString().Replace("\r\n", "\n", StringComparison.Ordinal));
 
 Console.WriteLine($"Regular: {regular.Count}, Filled: {filled.Count}");
 Console.WriteLine($"Missing (skipped): {(missing.Count == 0 ? "(none)" : string.Join(", ", missing))}");

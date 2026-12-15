@@ -67,6 +67,10 @@ need more room. Widen the group to restore the labels.
 Use `TabLabelTemplate` to customize the contents after the icon. The full `TabTemplate`
 keeps its separate grip and uses `DockItem.Icon` or a short title in the compact view.
 Use `TabMarkerTemplate` for indicators that should stay visible and `TabActionsTemplate` for tab controls.
+Set `UseTabContextMenu` to move tab actions from the end of each strip into a menu opened from a tab
+with right-click, the context-menu key or Shift+F10. Supply `TabContextMenuTemplate` to replace that
+menu's entries: the template receives a `DockTabContext` with the tab item, its group, whether closing
+and splitting are allowed, and `CloseAsync`/`SplitAsync` actions.
 
 The application owns the accepted layout. It can reject a request by keeping its current
 layout. After an asynchronous confirmation, check that the request's `Previous` layout

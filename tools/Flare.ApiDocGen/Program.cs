@@ -145,6 +145,7 @@ string[] supportingTypeNames =
     "Flare.Components.IDE.DockSplit",
     "Flare.Components.IDE.DockItem",
     "Flare.Components.IDE.DockLayoutChange",
+    "Flare.Components.IDE.DockTabContext",
 ];
 
 var allTypes = assemblies

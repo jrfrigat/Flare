@@ -51,10 +51,7 @@ public partial class FlareDockWorkspace
             return null;
         }
 
-        return new DockTabContext(this, item, group, CanSplitTab(group, key))
-        {
-            CanClose = CanCloseTab(group, key)
-        };
+        return new DockTabContext(this, item, group, CanCloseTab(group, key), CanSplitTab(group, key));
     }
 
     internal Task CloseContextTabAsync(DockTabContext context) =>

@@ -29,7 +29,8 @@ Renders and coordinates dynamic tab groups and nested splits within one Blazor r
 | `ShowTabStripForGroup` | `Func<DockGroup, bool>?` | `` | Parameter |  | Controls whether each group's tab strip is visible. Groups show their tab strip by default. |
 | `SideRailTemplate` | `RenderFragment<DockPanelSide>?` | `` | Parameter |  | Supplies the controls or labels displayed in a collapsed side rail. A tab strip built with TextIndicator takes the rail's outer-edge indicator line from the IDE stylesheet. |
 | `StartPanel` | `DockSidePanel?` | `` | Parameter |  | Controls the presentation of the start branch of a horizontal split. |
-| `TabActionsTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Optionally renders actions for a tab beside the tab button, outside it. A host command belongs here so it can be a real button; the strip starts a drag only from the grip, so an action never begins one. |
+| `TabActionsTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Optionally renders actions for a tab beside the tab button, outside it. A host command belongs here so it can be a real button; the tab itself starts a drag, so an action beside it never begins one. |
+| `TabContextMenuTemplate` | `RenderFragment<DockTabContext>?` | `` | Parameter |  | With UseTabContextMenu enabled, replaces the contents of the tab context menu. When supplied, the host owns every menu entry and decides which of the context actions to invoke; the template receives a DockTabContext for the invoked tab. |
 | `TabLabelTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Replaces the content after the draggable icon, including the title and badge. The leading icon comes from Icon, or defaults to a vertical ellipsis. When both templates are supplied, this template takes precedence over TabTemplate. |
 | `TabMarkerTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Optionally renders non-interactive markers inside a tab after its content - a pin, a dirty dot, a preview state. The fragment is drawn inside the tab button, so it may contain only phrasing content; put controls in TabActionsTemplate instead. |
 | `TabTemplate` | `RenderFragment<DockItem>?` | `` | Parameter |  | Replaces the full non-interactive tab content and leaves a separate drag grip. Use TabLabelTemplate to keep the draggable item icon outside custom content. |
@@ -45,6 +46,7 @@ Renders and coordinates dynamic tab groups and nested splits within one Blazor r
 - [`DockItem`](../types/flare-components-ide-dockitem.md) — A presentation entry whose key can appear in a dock group.
 - [`DockLayoutChange`](../types/flare-components-ide-docklayoutchange.md) — A workspace transition that the application can accept or reject.
 - [`DockNode`](../types/flare-components-ide-docknode.md) — A workspace layout node with a key unique within the workspace. The workspace understands DockGroup and DockSplit; another derived type is not part of the layout model and makes the whole layout invalid.
+- [`DockTabContext`](../types/flare-components-ide-docktabcontext.md) — Describes the tab whose context menu is open and exposes the workspace actions for it.
 
 ## Methods
 

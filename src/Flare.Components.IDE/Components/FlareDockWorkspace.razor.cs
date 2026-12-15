@@ -46,7 +46,7 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
     [Parameter] public RenderFragment<DockItem>? TabMarkerTemplate { get; set; }
 
     /// <summary>Optionally renders actions for a tab beside the tab button, outside it. A host command
-    /// belongs here so it can be a real button; the strip starts a drag only from the grip, so an action
+    /// belongs here so it can be a real button; the tab itself starts a drag, so an action beside it
     /// never begins one.</summary>
     [Parameter] public RenderFragment<DockItem>? TabActionsTemplate { get; set; }
 
@@ -54,8 +54,9 @@ public partial class FlareDockWorkspace : FlareLocalizedComponentBase
     /// Right-click, the context-menu key, or Shift+F10 opens that menu.</summary>
     [Parameter] public bool UseTabContextMenu { get; set; }
 
-    /// <summary>Replaces the contents of the tab context menu. When supplied, the host owns every
-    /// menu entry and decides which of the context actions to invoke.</summary>
+    /// <summary>With <see cref="UseTabContextMenu"/> enabled, replaces the contents of the tab context
+    /// menu. When supplied, the host owns every menu entry and decides which of the context actions to
+    /// invoke; the template receives a <see cref="DockTabContext"/> for the invoked tab.</summary>
     [Parameter] public RenderFragment<DockTabContext>? TabContextMenuTemplate { get; set; }
 
     /// <summary>Provides a localized accessible label for a group.</summary>

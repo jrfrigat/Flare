@@ -128,8 +128,11 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
 
         var tabs = cut.FindAll("button[role=tab]");
         Assert.Equal(2, tabs.Count);
-        Assert.All(tabs, tab => Assert.NotNull(tab.QuerySelector($"[data-{Css.Classes.Drag.Handle}]")));
-        Assert.All(tabs, tab => Assert.NotNull(tab.QuerySelector($".{Css.Classes.Drag.Handle}")));
+        Assert.All(tabs, tab =>
+        {
+            Assert.True(tab.HasAttribute($"data-{Css.Classes.Drag.Handle}"));
+            Assert.NotNull(tab.QuerySelector($".{Css.Classes.Drag.Handle}"));
+        });
     }
 
     [Fact]
@@ -441,6 +444,8 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
         var action = cut.Find("#action-a");
         Assert.Equal("button", action.TagName.ToLowerInvariant());
         Assert.Null(action.Closest("button[role=tab]"));
+        Assert.False(action.HasAttribute($"data-{Css.Classes.Drag.Handle}"));
+        Assert.Null(action.Closest($"[data-{Css.Classes.Drag.Handle}]"));
         Assert.Contains("flare-dock__tab-actions", action.ParentElement!.ClassName ?? "");
     }
 
