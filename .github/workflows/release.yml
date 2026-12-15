@@ -86,12 +86,39 @@ jobs:
         with:
           user: ${{ vars.NUGET_USER }}
 
+      # Each package (with its .snupkg when one exists beside it) is pushed on its own with a
+      # bounded timeout and a few retries. A single push of every package hit the 300 s default
+      # timeout on a slow response and aborted the rest of the upload; --skip-duplicate makes a
+      # retry and a manual rerun resume safely, while the step timeout keeps the whole publish step
+      # bounded even if nuget.org stops answering.
       - name: Push to NuGet.org
-        run: >
-          dotnet nuget push "artifacts/*.nupkg"
-          --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
-          --source https://api.nuget.org/v3/index.json
-          --skip-duplicate
+        timeout-minutes: 30
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+          failed=()
+          for package in artifacts/*.nupkg; do
+            attempt=1
+            until dotnet nuget push "$package" \
+                --api-key "$NUGET_API_KEY" \
+                --source https://api.nuget.org/v3/index.json \
+                --skip-duplicate \
+                --timeout 300; do
+              if (( attempt >= 3 )); then
+                echo "::error::Failed to push $package after $attempt attempts"
+                failed+=("$package")
+                break
+              fi
+              attempt=$((attempt + 1))
+              echo "Push of $package failed; retrying (attempt $attempt of 3)"
+              sleep 10
+            done
+          done
+          if (( ${#failed[@]} > 0 )); then
+            echo "::error::${#failed[@]} package(s) failed to publish: ${failed[*]}"
+            exit 1
+          fi
 
       - name: Create GitHub Release
         env:
