@@ -6117,6 +6117,10 @@ Read the card, check the tests, and report what is left.</value>
   <data name="DockDemo_ZonesHorizontal" xml:space="preserve"><value>Center and inline edges</value></data>
   <data name="DockDemo_ZonesEdges" xml:space="preserve"><value>Edges only</value></data>
   <data name="DockDemo_ZonesNone" xml:space="preserve"><value>Tab row only</value></data>
+  <data name="DockDemo_ContextMenu" xml:space="preserve"><value>Use the tab context menu (right-click)</value></data>
+  <data name="DockDemo_ContextMenuTemplate" xml:space="preserve"><value>Replace the menu with a custom template</value></data>
+  <data name="DockDemo_MenuClose" xml:space="preserve"><value>Close {0}</value></data>
+  <data name="DockDemo_MenuSplitBelow" xml:space="preserve"><value>Split below</value></data>
   <data name="Ide_Settings_Title" xml:space="preserve">
     <value>Settings document</value>
   </data>

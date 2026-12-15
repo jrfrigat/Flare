@@ -18188,6 +18188,14 @@ namespace Flare.Gallery.Resources {
         public static string DockDemo_ZonesEdges { get { return ResourceManager.GetString("DockDemo_ZonesEdges", resourceCulture); } }
         /// <summary>Tab row only</summary>
         public static string DockDemo_ZonesNone { get { return ResourceManager.GetString("DockDemo_ZonesNone", resourceCulture); } }
+        /// <summary>Use the tab context menu (right-click)</summary>
+        public static string DockDemo_ContextMenu => ResourceManager.GetString("DockDemo_ContextMenu", resourceCulture);
+        /// <summary>Replace the menu with a custom template</summary>
+        public static string DockDemo_ContextMenuTemplate => ResourceManager.GetString("DockDemo_ContextMenuTemplate", resourceCulture);
+        /// <summary>Close {0}</summary>
+        public static string DockDemo_MenuClose => ResourceManager.GetString("DockDemo_MenuClose", resourceCulture);
+        /// <summary>Split below</summary>
+        public static string DockDemo_MenuSplitBelow => ResourceManager.GetString("DockDemo_MenuSplitBelow", resourceCulture);
         /// <summary>Field chrome</summary>
         public static string Field_ChromeTitle => ResourceManager.GetString("Field_ChromeTitle", resourceCulture);
         /// <summary>Floating labels, leading and trailing adornments, a character counter and password strength.</summary>

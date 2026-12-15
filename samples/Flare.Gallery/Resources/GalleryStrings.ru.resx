@@ -6117,6 +6117,10 @@
   <data name="DockDemo_ZonesHorizontal" xml:space="preserve"><value>Центр и боковые края</value></data>
   <data name="DockDemo_ZonesEdges" xml:space="preserve"><value>Только края</value></data>
   <data name="DockDemo_ZonesNone" xml:space="preserve"><value>Только строка вкладок</value></data>
+  <data name="DockDemo_ContextMenu" xml:space="preserve"><value>Контекстное меню вкладок (правый клик)</value></data>
+  <data name="DockDemo_ContextMenuTemplate" xml:space="preserve"><value>Заменить меню своим шаблоном</value></data>
+  <data name="DockDemo_MenuClose" xml:space="preserve"><value>Закрыть {0}</value></data>
+  <data name="DockDemo_MenuSplitBelow" xml:space="preserve"><value>Разделить вниз</value></data>
   <data name="Ide_Settings_Title" xml:space="preserve">
     <value>Документ параметров</value>
   </data>

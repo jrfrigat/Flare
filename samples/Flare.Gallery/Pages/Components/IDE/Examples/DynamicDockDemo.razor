@@ -10,9 +10,14 @@
     <FlareCheckbox TValue="bool" @bind-Value="_showDropGuide" Label="@GalleryStrings.DockDemo_ShowGuide" />
     <FlareCheckbox TValue="bool" @bind-Value="_reportTabsBelow" Label="@GalleryStrings.DockDemo_BottomReportTabs" />
     <FlareCheckbox TValue="bool" @bind-Value="_showReportTabs" Label="@GalleryStrings.DockDemo_ShowReportStrip" />
+    <FlareCheckbox TValue="bool" @bind-Value="_useContextMenu" Label="@GalleryStrings.DockDemo_ContextMenu" />
+    <FlareCheckbox TValue="bool" @bind-Value="_useContextMenuTemplate" Label="@GalleryStrings.DockDemo_ContextMenuTemplate"
+                   Disabled="@(!_useContextMenu)" />
     <FlareStack Height="24rem">
         <FlareDockWorkspace id="dynamic-dock-demo" Layout="_layout" Items="Items" DropZones="_dropZones"
                             ShowDropGuide="_showDropGuide" AdaptiveTabCompression="true"
+                            UseTabContextMenu="_useContextMenu"
+                            TabContextMenuTemplate="@(_useContextMenuTemplate ? CustomTabContextMenu : null)"
                             GroupTabs="PlaceTabs" ShowTabStripForGroup="ShowTabs"
                             GroupCaptionTemplate="GroupCaption" OnChangeRequested="Apply" GroupLabel="DescribeGroup">
             <ContentTemplate Context="item">
@@ -52,6 +57,19 @@
     private bool _showDropGuide = true;
     private bool _reportTabsBelow = true;
     private bool _showReportTabs = true;
+    private bool _useContextMenu;
+    private bool _useContextMenuTemplate;
+
+    private RenderFragment<DockTabContext> CustomTabContextMenu => context => @<text>
+        <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Close" Disabled="@(!context.CanClose)"
+                       OnClick="() => context.CloseAsync()">
+            @string.Format(GalleryStrings.DockDemo_MenuClose, context.Item.Title)
+        </FlareMenuItem>
+        <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SplitscreenBottom" Disabled="@(!context.CanSplit)"
+                       OnClick="() => context.SplitAsync(DockAxis.Vertical)">
+            @GalleryStrings.DockDemo_MenuSplitBelow
+        </FlareMenuItem>
+    </text>;
 
     private bool ShowTabs(DockGroup group) => group.Key != "reports" || _showReportTabs;
 
