@@ -102,12 +102,21 @@ function _edgeOf(itemEl, placement, x, y, row) {
     return offset < size / 2 ? 'before' : 'after';
 }
 
+// The nearest ancestor zone taking part in this drag. A nested zone of another group must not hide an
+// outer zone the drag belongs to from the hit test.
+function _zoneFor(drag, el) {
+    for (let zoneEl = el.closest(ZONE); zoneEl; zoneEl = zoneEl.parentElement?.closest(ZONE)) {
+        if (drag.zones.has(zoneEl)) return zoneEl;
+    }
+    return null;
+}
+
 function _hitTest(drag, x, y) {
     const el = document.elementFromPoint(x, y);
     if (!el) return null;
 
-    const zoneEl = el.closest(ZONE);
-    if (!zoneEl || !drag.zones.has(zoneEl)) return null;
+    const zoneEl = _zoneFor(drag, el);
+    if (!zoneEl) return null;
 
     const zone = drag.zones.get(zoneEl);
     const placement = zone.placement;
