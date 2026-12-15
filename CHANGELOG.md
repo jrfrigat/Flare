@@ -3,6 +3,27 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.72.0] - 2026-12-15
+
+### Added
+
+- `FlareDockWorkspace` tab context menu can be customized: set `UseTabContextMenu` to move tab actions from the strips into a menu opened from a tab with right-click, the context-menu key or Shift+F10, and supply `TabContextMenuTemplate` to replace the menu entries with host content. The template receives a `DockTabContext` with the tab key and item, its group, `CanClose`/`CanSplit` and the workspace's `CloseAsync` and `SplitAsync(DockAxis)` actions.
+- A `FlareTreeView` can supply drag sources to an enclosing `FlareDragContext`: `ExternalDrag` attaches items with non-null `ItemData` to the nearest enclosing context, and `ExternalDragGroup` selects the nearest enclosing context declaring that group. In this mode the tree renders no drag context or drop zones of its own; pointer drag works as before and, when the context's `KeyboardReorder` is on, a focused item joins its keyboard gesture with Alt+ArrowUp/Alt+ArrowDown to pick up, arrows to move, Space to drop and Escape to cancel.
+- `FlareDropEventArgs<TPayload>` reports `ClientX` and `ClientY`, the pointer's viewport position at the drop; both are null for a keyboard move.
+- The Fluent UI SVG icon catalog now includes the size-20-only `PlugConnectedAdd` and `PlugConnectedCheckmark` icons, and the Regular (2585) and Filled (2621) catalogs are refreshed from package 5.1.0 without removing existing icons.
+
+### Changed
+
+- A dock tab can start a drag from anywhere on the tab, not only from its icon or grip.
+- `FlareDockWorkspace` marks the dock group that currently contains focus with `data-flare-dock-focused` on its caption, tabs and pane, so hosts can style the focused group without custom JS.
+- Nested drag contexts resolve a group against the nearest enclosing context that declares it; a nested context with the same group shadows the outer one. `FlareDraggable` and `FlareDropZone` groups follow the same rule and fall back to the nearest context when no enclosing context declares the group.
+- `FlareTreeView` drag parameters (`ExternalDrag`, `ExternalDragGroup`, `Draggable`, `ItemData`) and `FlareDragContext.Group` now take effect when they change after the first render, and an external tree item is only rendered as draggable when an enclosing context actually owns it.
+
+### Fixed
+
+- Pointer drops report the pointer position from the pointerup event rather than the last pointermove.
+- A tree in external drag mode updates its source group and payload when parameters change instead of keeping a stale registration.
+
 ## [0.71.0] - 2026-12-14
 
 ### Added
