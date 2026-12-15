@@ -2,9 +2,19 @@
 @inherits FlareComponentBase
 
 @* One row of a FlarePropertyGrid: a property name and its value. Provide a plain Value string, or
-   ChildContent for a custom editor (e.g. a FlareField / FlareSelect / FlareCheckbox). *@
+   ChildContent for a custom editor (e.g. a FlareField / FlareSelect / FlareCheckbox).
+   NameContent replaces the plain name text when the left column needs styled markup. *@
 <div class="@Css.Classes.Ide.PropGrid.Row" role="row" @attributes="AdditionalAttributes">
-    <div class="@Css.Classes.Ide.PropGrid.Name" role="cell" title="@Name">@Name</div>
+    <div class="@Css.Classes.Ide.PropGrid.Name" role="cell" title="@Name">
+        @if (NameContent is not null)
+        {
+            @NameContent
+        }
+        else
+        {
+            @Name
+        }
+    </div>
     <div class="@Css.Classes.Ide.PropGrid.Value" role="cell">
         @if (ChildContent is not null)
         {
@@ -20,6 +30,9 @@
 @code {
     /// <summary>The property name shown in the left column.</summary>
     [Parameter] public string? Name { get; set; }
+
+    /// <summary>Custom content for the name cell (overrides <see cref="Name"/>), while <see cref="Name"/> stays the tooltip.</summary>
+    [Parameter] public RenderFragment? NameContent { get; set; }
 
     /// <summary>The property value shown when no <see cref="ChildContent"/> editor is supplied.</summary>
     [Parameter] public string? Value { get; set; }
