@@ -171,6 +171,59 @@ public class TreeDragDropTests : FlareTestContext
         Assert.Equal(new[] { DragId(cut, 0), DragId(cut, 1) }, ruling!.Deny);
     }
 
+    [Fact]
+    public async Task AnExternalDragGroupLeavesOwnershipToTheEnclosingContext()
+    {
+        FlareDropEventArgs<string>? dropped = null;
+        var innerDropped = false;
+        var cut = Render<FlareDragContext<string>>(p => p
+            .Add(x => x.Group, "external")
+            .Add(x => x.OnDrop, e => dropped = e)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareDragContext<string>>(0);
+                b.AddAttribute(1, nameof(FlareDragContext<string>.Group), "inner");
+                b.AddAttribute(2, nameof(FlareDragContext<string>.OnDrop), EventCallback.Factory.Create<FlareDropEventArgs<string>>(this, _ => innerDropped = true));
+                b.AddAttribute(3, nameof(FlareDragContext<string>.ChildContent), (RenderFragment)(inner =>
+                {
+                    inner.OpenComponent<FlareTreeView>(0);
+                    inner.AddAttribute(1, nameof(FlareTreeView.ExternalDragGroup), "external");
+                    inner.AddAttribute(2, nameof(FlareTreeView.ChildContent), (RenderFragment)(tree =>
+                    {
+                        tree.OpenComponent<FlareTreeItem>(0);
+                        tree.AddAttribute(1, nameof(FlareTreeItem.Label), "Orders");
+                        tree.AddAttribute(2, nameof(FlareTreeItem.ItemData), "orders");
+                        tree.CloseComponent();
+                        tree.OpenComponent<FlareTreeItem>(10);
+                        tree.AddAttribute(11, nameof(FlareTreeItem.Label), "Folder");
+                        tree.CloseComponent();
+                    }));
+                    inner.CloseComponent();
+                }));
+                b.CloseComponent();
+            }));
+
+        Assert.Empty(cut.FindAll("ul[data-flare-drop]"));
+        var items = cut.FindAll("li[data-flare-drag]");
+        Assert.Single(items);
+        Assert.Equal("external", items[0].GetAttribute("data-flare-drag-group"));
+        Assert.Contains(Css.Classes.Drag.Item, items[0].ClassName);
+
+        var dragId = items[0].GetAttribute("data-flare-drag")!;
+        var outer = cut.Instance;
+        var innerContext = cut.FindComponent<FlareDragContext<string>>();
+
+        Assert.Null(await cut.InvokeAsync(() => outer.OnDragStartAsync(dragId)));
+        await cut.InvokeAsync(() => outer.OnDropAsync(dragId, "canvas", -1, "into", null, 12, 34));
+        Assert.NotNull(dropped);
+        Assert.Equal("orders", dropped!.Payload);
+        Assert.Equal(12d, dropped.ClientX);
+        Assert.Equal(34d, dropped.ClientY);
+
+        await cut.InvokeAsync(() => innerContext.Instance.OnDropAsync(dragId, "canvas", -1, "into", null));
+        Assert.False(innerDropped);
+    }
+
     // A branch is its own zone, so a node dropped between two children lands among THEM rather than
     // among their parent's siblings. Nothing said that before: the tree had one flat set of rows.
     [Fact]

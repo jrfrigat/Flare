@@ -5,30 +5,22 @@
    with Both placement - the thirds of a row, which is where before/inside/after came from in the first
    place. The zone attributes go on the ul rather than on a FlareDropZone, because a div between a ul
    and its li is markup the browser rearranges. *@
-<FlareDragContext TPayload="object"
-                  Group="@DragGroup"
-                  ResolveItem="TryResolveDragItem"
-                  RefusedTargets="RefusedZones"
-                  OnDrop="HandleDropAsync"
-                  OnDragStart="HandleDragStartAsync"
-                  OnDragEnd="HandleDragEndAsync">
-    <ul class="@BuildCssClass()" role="tree"
-        aria-label="@AriaLabel"
-        aria-multiselectable="@(MultiSelect ? "true" : null)"
-        style="@Style"
-        data-flare-drop="@(Draggable ? RootZone : null)"
-        data-flare-drag-group="@(Draggable ? DragGroup : null)"
-        data-flare-drop-placement="both"
-        @attributes="AdditionalAttributes">
-        <CascadingValue Value="1" Name="Level" IsFixed>
-            <CascadingValue Value="_treeContext" IsFixed>
-                @ChildContent
-            </CascadingValue>
-        </CascadingValue>
-    </ul>
-    @* A keyboard move has no preview, so the position is spoken instead. *@
-    <span role="status" aria-live="polite" class="@Css.Classes.Visually.Hidden">@_announcement</span>
-</FlareDragContext>
+@if (ExternalDragGroup is null)
+{
+    <FlareDragContext TPayload="object"
+                      Group="@DragGroup"
+                      ResolveItem="TryResolveDragItem"
+                      RefusedTargets="RefusedZones"
+                      OnDrop="HandleDropAsync"
+                      OnDragStart="HandleDragStartAsync"
+                      OnDragEnd="HandleDragEndAsync">
+        @TreeContent
+    </FlareDragContext>
+}
+else
+{
+    @TreeContent
+}
 
 @code {
     /// <summary>Tree items rendered inside the tree view.</summary>
@@ -49,6 +41,8 @@
     [Parameter] public EventCallback<TreeDragEventArgs> OnItemDragStart { get; set; }
     /// <summary>Callback raised when an item drag ends.</summary>
     [Parameter] public EventCallback OnItemDragEnd { get; set; }
+    /// <summary>Drag group of an enclosing <see cref="FlareDragContext{TPayload}"/>. When set, the tree renders no context of its own and each item whose <see cref="FlareTreeItem.ItemData"/> is not null becomes a drag source in that group; items without item data stay non-draggable. The tree's own reordering stays off in this mode.</summary>
+    [Parameter] public string? ExternalDragGroup { get; set; }
 
     internal const string DragGroup = "flare-tree";
     private const string RootZone = "flare-tree-root";
@@ -72,7 +66,8 @@
         base.OnInitialized();
         _treeContext = new FlareTreeContext
         {
-            Draggable = Draggable,
+            Draggable = Draggable && ExternalDragGroup is null,
+            ExternalDragGroup = ExternalDragGroup,
             DragRegistry = _dragRegistry,
             OnItemDrop = OnItemDrop,
             Announce = (key, arguments) =>
@@ -83,6 +78,25 @@
             },
         };
     }
+
+    private RenderFragment TreeContent => @<text>
+        <ul class="@BuildCssClass()" role="tree"
+            aria-label="@AriaLabel"
+            aria-multiselectable="@(MultiSelect ? "true" : null)"
+            style="@Style"
+            data-flare-drop="@(Draggable && ExternalDragGroup is null ? RootZone : null)"
+            data-flare-drag-group="@(Draggable && ExternalDragGroup is null ? DragGroup : null)"
+            data-flare-drop-placement="both"
+            @attributes="AdditionalAttributes">
+            <CascadingValue Value="1" Name="Level" IsFixed>
+                <CascadingValue Value="_treeContext" IsFixed>
+                    @ChildContent
+                </CascadingValue>
+            </CascadingValue>
+        </ul>
+        @* A keyboard move has no preview, so the position is spoken instead. *@
+        <span role="status" aria-live="polite" class="@Css.Classes.Visually.Hidden">@_announcement</span>
+    </text>;
 
     private bool TryResolveDragItem(string id, out object item) => _dragRegistry.TryGet(id, out item);
 

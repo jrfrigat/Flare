@@ -25,6 +25,8 @@ internal sealed class FlareTreeContext
 
     /// <summary>Whether drag-and-drop reordering is enabled for the tree.</summary>
     public required bool Draggable { get; init; }
+    /// <summary>The drag group of an enclosing context this tree's items drag into, when any.</summary>
+    public required string? ExternalDragGroup { get; init; }
     /// <summary>Maps each item's drag id to the item it stands for.</summary>
     public required TreeDragRegistry DragRegistry { get; init; }
     /// <summary>The drop callback the pointer path raises; the keyboard path raises the same one.</summary>

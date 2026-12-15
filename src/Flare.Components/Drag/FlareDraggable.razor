@@ -39,8 +39,10 @@
     /// <summary>The item's content.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    [CascadingParameter] private DragCoordinator? Coordinator { get; set; }
+    [CascadingParameter] private DragContextScope? Scope { get; set; }
     [CascadingParameter] private FlareDropZone? Owner { get; set; }
+
+    private DragCoordinator? Coordinator => Scope?.Resolve(Group);
 
     protected override string ComponentCssClass => Css.Classes.Drag.Item;
 
@@ -52,7 +54,7 @@
 
     private string? _disabledClass => Disabled ? Css.Classes.Drag.ItemDisabled : null;
     private string? _pickedClass => _picked ? Css.Classes.Drag.ItemPicked : null;
-    private string _group => Group ?? Coordinator?.Group ?? "";
+    private string _group => Group ?? Scope?.Coordinator.Group ?? "";
     private bool _keyboard => Coordinator?.Keyboard == true && !Disabled;
 
     /// <summary>The group this item drags in, resolved against the context's default.</summary>
@@ -81,11 +83,12 @@
 
     protected override void OnParametersSet()
     {
-        if (ReferenceEquals(_registeredWith, Coordinator) && _registeredId == ItemId) return;
+        var coordinator = Coordinator;
+        if (ReferenceEquals(_registeredWith, coordinator) && _registeredId == ItemId) return;
         if (_registeredWith is not null && _registeredId is not null)
             _registeredWith.UnregisterItem(this, _registeredId);
-        Coordinator?.RegisterItem(this);
-        _registeredWith = Coordinator;
+        coordinator?.RegisterItem(this);
+        _registeredWith = coordinator;
         _registeredId = ItemId;
     }
 

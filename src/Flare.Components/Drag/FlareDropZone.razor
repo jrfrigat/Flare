@@ -37,14 +37,16 @@
     /// <summary>The zone's content, normally the <see cref="FlareDraggable"/> items it holds.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    [CascadingParameter] private DragCoordinator? Coordinator { get; set; }
+    [CascadingParameter] private DragContextScope? Scope { get; set; }
 
     protected override string ComponentCssClass => Css.Classes.Drag.Zone;
+
+    private DragCoordinator? Coordinator => Scope?.Resolve(Group);
 
     private DragCoordinator? _registeredWith;
     private string? _registeredTarget;
 
-    private string _group => Group ?? Coordinator?.Group ?? "";
+    private string _group => Group ?? Scope?.Coordinator.Group ?? "";
 
     private string _placement => Placement switch
     {
@@ -58,11 +60,12 @@
 
     protected override void OnParametersSet()
     {
-        if (ReferenceEquals(_registeredWith, Coordinator) && _registeredTarget == Target) return;
+        var coordinator = Coordinator;
+        if (ReferenceEquals(_registeredWith, coordinator) && _registeredTarget == Target) return;
         if (_registeredWith is not null && _registeredTarget is not null)
             _registeredWith.UnregisterZone(this, _registeredTarget);
-        Coordinator?.RegisterZone(this);
-        _registeredWith = Coordinator;
+        coordinator?.RegisterZone(this);
+        _registeredWith = coordinator;
         _registeredTarget = Target;
     }
 

@@ -3,8 +3,9 @@
 @inherits FlareLocalizedComponentBase
 @inject Flare.Components.Services.IDragDropJsService DragDrop
 
-<CascadingValue Value="_coordinator" IsFixed>
-    <div @ref="_root" class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes">
+<CascadingValue Value="_scope" IsFixed>
+    <div @ref="_root" class="@BuildCssClass()" style="@Style"
+         data-flare-drag-context-group="@(Group ?? "")" @attributes="AdditionalAttributes">
         @ChildContent
         @if (KeyboardReorder)
         {
@@ -95,13 +96,19 @@
 
     protected override string ComponentCssClass => Css.Classes.Drag.Context;
 
+    [CascadingParameter] private DragContextScope? ParentScope { get; set; }
+
     private DragCoordinator _coordinator = null!;
+    private DragContextScope _scope = null!;
     private ElementReference _root;
     private DotNetObjectReference<FlareDragContext<TPayload>>? _selfRef;
     private bool _registered;
 
-    protected override void OnInitialized() =>
+    protected override void OnInitialized()
+    {
         _coordinator = new DragCoordinator { Group = Group ?? "" };
+        _scope = new DragContextScope(_coordinator, ParentScope);
+    }
 
     protected override void OnParametersSet()
     {
@@ -175,8 +182,17 @@
     /// drop was into a zone or onto an item rather than between items.</param>
     /// <param name="edge">Where the drop landed relative to the item under the pointer.</param>
     /// <param name="overId">The id of the item under the pointer, when there was one.</param>
+    /// <param name="clientX">The viewport X coordinate of the pointer at the drop, when it came from a pointer.</param>
+    /// <param name="clientY">The viewport Y coordinate of the pointer at the drop, when it came from a pointer.</param>
     [JSInvokable]
-    public async Task OnDropAsync(string sourceId, string targetId, int index, string edge, string? overId)
+    public async Task OnDropAsync(
+        string sourceId,
+        string targetId,
+        int index,
+        string edge,
+        string? overId,
+        double? clientX = null,
+        double? clientY = null)
     {
         if (!OnDrop.HasDelegate || !TryResolve(sourceId, out var payload, out var sourceZone)) return;
 
@@ -191,6 +207,8 @@
             Edge = ParseEdge(edge),
             OverPayload = hasOver ? overPayload : default,
             HasOverPayload = hasOver,
+            ClientX = clientX,
+            ClientY = clientY,
         });
     }
 
@@ -208,6 +226,23 @@
         {
             zone = item.Zone;
             return TryPayload(item, out payload);
+        }
+
+        if (_coordinator.TrySource(id, out var sourcePayload))
+        {
+            if (sourcePayload is TPayload typed)
+            {
+                payload = typed;
+                return true;
+            }
+
+            if (sourcePayload is null && default(TPayload) is null)
+            {
+                payload = default!;
+                return true;
+            }
+
+            return false;
         }
 
         return ResolveItem is not null && ResolveItem(id, out payload);

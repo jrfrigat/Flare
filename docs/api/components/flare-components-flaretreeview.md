@@ -11,6 +11,7 @@
 | `AriaLabel` | `string?` | `` | Parameter |  | Accessible label for the tree, forwarded as aria-label. |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | Tree items rendered inside the tree view. |
 | `Draggable` | `bool` | `false` | Parameter |  | Enables reordering of tree items. Pointer drag-and-drop and a keyboard gesture both raise OnItemDrop. The keyboard gesture is Alt+ArrowUp/Down, which moves the focused item one place among its siblings; plain Space, Enter and the arrow keys keep their select, expand and collapse meaning. |
+| `ExternalDragGroup` | `string?` | `` | Parameter |  | Drag group of an enclosing FlareDragContext. When set, the tree renders no context of its own and each item whose ItemData is not null becomes a drag source in that group; items without item data stay non-draggable. The tree's own reordering stays off in this mode. |
 | `MultiSelect` | `bool` | `false` | Parameter |  | When true, multiple tree items may be selected simultaneously. Exposes aria-multiselectable="true" on the tree root for assistive technologies. |
 | `OnItemDragEnd` | `EventCallback` | `` | Callback |  | Callback raised when an item drag ends. |
 | `OnItemDragStart` | `EventCallback<TreeDragEventArgs>` | `` | Callback |  | Callback raised when an item drag starts. |

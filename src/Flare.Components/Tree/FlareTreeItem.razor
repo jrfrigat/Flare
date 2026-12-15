@@ -12,8 +12,8 @@
     aria-level="@Level"
     tabindex="@(_isTabStop ? 0 : -1)"
     style="@Style"
-    data-flare-drag="@(Draggable ? _dragId : null)"
-    data-flare-drag-group="@(Draggable ? FlareTreeView.DragGroup : null)"
+    data-flare-drag="@(AnyDraggable ? _dragId : null)"
+    data-flare-drag-group="@DragGroupName"
     @ref="_rowElement"
     @onfocus="SetActive"
     @onkeydown="HandleKeyDownAsync"
@@ -22,7 +22,7 @@
     @* An expanded li is as tall as its whole subtree, so the thirds a drop resolves against have to be
        measured on the ROW; this marks it. Without it every point in a 300px branch is in its top third. *@
     <div class="@Css.Classes.Tree.ItemRow @(Selected ? Css.Classes.TreeView.Row : "")"
-         data-flare-drag-hit="@(Draggable ? "true" : null)"
+         data-flare-drag-hit="@(AnyDraggable ? "true" : null)"
          @onclick="HandleRowClickAsync"
          @ondblclick="HandleRowDoubleClickAsync"
          @oncontextmenu="HandleRowContextMenuAsync"
@@ -61,7 +61,7 @@
             <span class="@Css.Classes.TreeView.Trailing"
                   @onkeydown="() => { }" @onkeydown:stopPropagation>@TrailingContent</span>
         }
-        @if (Draggable)
+        @if (AnyDraggable)
         {
             <FlareIconView Value="FlareIcons.DragIndicator" Class="@Css.Classes.TreeView.DragHandle" />
         }
@@ -146,10 +146,21 @@
     /// <summary>The item this one is nested in, or null for a top-level item.</summary>
     [CascadingParameter] private FlareTreeItem? ParentItem { get; set; }
 
+    /// <summary>The cascaded drag contexts, used to resolve an external drag group.</summary>
+    [CascadingParameter] private DragContextScope? DragScope { get; set; }
+
     /// <summary>The rendered parent, exposed to the tree context without widening the parameter surface.</summary>
     internal FlareTreeItem? Parent => ParentItem;
 
     private bool Draggable => TreeContext?.Draggable == true;
+
+    private bool ExternalDraggable => TreeContext?.ExternalDragGroup is not null && ItemData is not null;
+
+    private bool AnyDraggable => Draggable || ExternalDraggable;
+
+    private string? DragGroupName => Draggable
+        ? FlareTreeView.DragGroup
+        : ExternalDraggable ? TreeContext!.ExternalDragGroup : null;
 
     protected override string ComponentCssClass => Css.Classes.TreeView.Item;
 
@@ -157,6 +168,7 @@
     private bool _lastExpanded;
     private readonly string _dragId = $"ft-{Guid.NewGuid():N}";
     private TreeDragRegistry? _registeredWith;
+    private DragCoordinator? _registeredOuter;
     private ElementReference _rowElement;
     private FlareTreeItem? _registeredParent;
     private FlareTreeContext? _keyboardContext;
@@ -175,7 +187,7 @@
     // what lets a refusal name a whole subtree.
     internal string DragId => _dragId;
 
-    private string? _draggableClass => Draggable ? Css.Classes.Drag.Item : null;
+    private string? _draggableClass => AnyDraggable ? Css.Classes.Drag.Item : null;
 
     private bool HasChildren => ChildContent is not null;
 
@@ -193,10 +205,31 @@
         SyncKeyboardRegistration();
 
         var registry = Draggable ? TreeContext?.DragRegistry : null;
-        if (ReferenceEquals(registry, _registeredWith)) return;
-        _registeredWith?.Unregister(_dragId);
-        registry?.Register(_dragId, ItemData ?? this, ParentItem?.DragId);
-        _registeredWith = registry;
+        if (!ReferenceEquals(registry, _registeredWith))
+        {
+            _registeredWith?.Unregister(_dragId);
+            registry?.Register(_dragId, ItemData ?? this, ParentItem?.DragId);
+            _registeredWith = registry;
+        }
+
+        SyncExternalSource();
+    }
+
+    private void SyncExternalSource()
+    {
+        var coordinator = ExternalDraggable && TreeContext?.ExternalDragGroup is { } group
+            ? DragScope?.Resolve(group)
+            : null;
+        if (!ReferenceEquals(coordinator, _registeredOuter))
+        {
+            _registeredOuter?.UnregisterSource(_dragId);
+            _registeredOuter = coordinator;
+        }
+
+        if (coordinator is not null)
+        {
+            coordinator.RegisterSource(_dragId, ItemData);
+        }
     }
 
     // The context's lists are also the tree's keyboard model, so registration follows the rendered
@@ -359,6 +392,8 @@
     public override ValueTask DisposeAsync()
     {
         _registeredWith?.Unregister(_dragId);
+        _registeredOuter?.UnregisterSource(_dragId);
+        _registeredOuter = null;
         if (_keyboardContext is { } context)
         {
             context.ActiveChanged -= OnActiveChanged;

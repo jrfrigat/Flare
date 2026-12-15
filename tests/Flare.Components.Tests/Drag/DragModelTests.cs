@@ -162,6 +162,30 @@ public sealed class DragModelTests : FlareTestContext
         Assert.True(drop.HasOverPayload);
     }
 
+    [Fact]
+    public async Task ADropCarriesThePointerPositionWhenThereWasOne()
+    {
+        FlareDropEventArgs<Card>? drop = null;
+        var cut = RenderBoard(onDrop: e => drop = e);
+
+        await cut.InvokeAsync(() => cut.Instance.OnDropAsync("c1", "done", 0, "before", "c2", 120.5, 340.25));
+
+        Assert.Equal(120.5, drop!.ClientX);
+        Assert.Equal(340.25, drop.ClientY);
+    }
+
+    [Fact]
+    public async Task ADropWithoutAPointerHasNoPointerPosition()
+    {
+        FlareDropEventArgs<Card>? drop = null;
+        var cut = RenderBoard(onDrop: e => drop = e);
+
+        await cut.InvokeAsync(() => cut.Instance.OnDropAsync("c1", "done", 0, "before", "c2"));
+
+        Assert.Null(drop!.ClientX);
+        Assert.Null(drop.ClientY);
+    }
+
     // A drop into a zone rather than between items: there is no item under the pointer, and the index
     // is the one place the caller can read.
     [Fact]

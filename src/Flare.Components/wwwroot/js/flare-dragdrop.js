@@ -25,6 +25,24 @@ const CONTEXT = '.flare-drag-context';
 const HIT = ':scope > [data-flare-drag-hit]';
 const HANDLE = '[data-flare-drag-handle]';
 
+// A context owns the items and zones of its own group. An item whose group names an enclosing
+// context's group belongs to that enclosing context even when a context of another group sits
+// between them; without a matching enclosing context it stays with the nearest one, which is how an
+// explicit group override inside a single context has always behaved.
+function _ownerContext(el, group) {
+    const nearest = el.closest(CONTEXT);
+    if (!nearest) return null;
+    const wanted = group || '';
+    if ((nearest.dataset.flareDragContextGroup || '') === wanted) return nearest;
+    for (let parent = nearest.parentElement; parent; parent = parent.parentElement) {
+        if (parent.classList?.contains('flare-drag-context') &&
+            (parent.dataset.flareDragContextGroup || '') === wanted) {
+            return parent;
+        }
+    }
+    return nearest;
+}
+
 const _contexts = registry();
 
 // Which way a zone lays its items out, so "before/after" means the right edge. MEASURED, not declared:
@@ -256,7 +274,8 @@ export function registerDragContext(root, dotNetRef) {
     // by putting --picked on it; a card you have merely tabbed to must not trap the reader.
     function onRootKey(e) {
         const item = e.target instanceof Element ? e.target.closest(ITEM) : null;
-        if (!item || item.closest(CONTEXT) !== root || item.dataset.flareDragDisabled === 'true') return;
+        if (!item || _ownerContext(item, item.dataset.flareDragGroup || '') !== root ||
+            item.dataset.flareDragDisabled === 'true') return;
         const space = e.key === ' ' || e.key === 'Spacebar';
         const held = item.classList.contains('flare-draggable--picked');
         if (space || (held && (e.key === 'Escape' || e.key.startsWith('Arrow')))) e.preventDefault();
@@ -319,7 +338,7 @@ export function registerDragContext(root, dotNetRef) {
         filter(e) {
             const item = e.target instanceof Element ? e.target.closest(ITEM) : null;
             if (!item || item.dataset.flareDragDisabled === 'true') return false;
-            if (item.closest(CONTEXT) !== root) return false;
+            if (_ownerContext(item, item.dataset.flareDragGroup || '') !== root) return false;
             // An item that declares a handle of its own is picked up only by it; the rest of it keeps
             // its clicks, its text selection and, on a touch screen, its scrolling.
             if (!_hasOwnHandle(item)) return true;
@@ -335,8 +354,9 @@ export function registerDragContext(root, dotNetRef) {
             const group = sourceEl.dataset.flareDragGroup || '';
             const zones = new Map();
             for (const zoneEl of root.querySelectorAll(ZONE)) {
-                if ((zoneEl.dataset.flareDragGroup || '') !== group) continue;
-                if (zoneEl.closest(CONTEXT) !== root) continue;   // belongs to a nested context
+                const zoneGroup = zoneEl.dataset.flareDragGroup || '';
+                if (zoneGroup !== group) continue;
+                if (_ownerContext(zoneEl, zoneGroup) !== root) continue;   // belongs to another context
                 zones.set(zoneEl, {
                     el: zoneEl,
                     id: zoneEl.dataset.flareDrop,
@@ -400,11 +420,13 @@ export function registerDragContext(root, dotNetRef) {
             if (!drag) return;
             const hit = drag.hit;
             const sourceId = drag.sourceId;
+            const pointer = { x: drag.pointer.x, y: drag.pointer.y };
             cleanup();
             if (hit) {
                 dotNetRef.invokeMethodAsync(
                     'OnDropAsync', sourceId, hit.zone.id, hit.index, hit.edge,
-                    hit.overEl ? hit.overEl.dataset.flareDrag : null).catch(() => { });
+                    hit.overEl ? hit.overEl.dataset.flareDrag : null,
+                    pointer.x, pointer.y).catch(() => { });
             }
             dotNetRef.invokeMethodAsync('OnDragEndAsync').catch(() => { });
         },
@@ -470,7 +492,9 @@ export function dragItemOrder(root, group) {
     if (!root) return [];
     const out = [];
     for (const zoneEl of root.querySelectorAll(ZONE)) {
-        if ((zoneEl.dataset.flareDragGroup || '') !== (group || '')) continue;
+        const zoneGroup = zoneEl.dataset.flareDragGroup || '';
+        if (zoneGroup !== (group || '')) continue;
+        if (_ownerContext(zoneEl, zoneGroup) !== root) continue;
         out.push({
             target: zoneEl.dataset.flareDrop,
             items: _ownItems(zoneEl).map(el => el.dataset.flareDrag),

@@ -12,9 +12,37 @@ namespace Flare.Components;
 /// It holds no in-flight drag state. While the pointer is moving, the browser owns the gesture (see
 /// <c>flare-dragdrop.js</c>); this side is asked two questions per drag, at the start and at the drop.
 /// </summary>
+internal sealed class DragContextScope
+{
+    private readonly DragContextScope? _parent;
+
+    public DragContextScope(DragCoordinator coordinator, DragContextScope? parent)
+    {
+        Coordinator = coordinator;
+        _parent = parent;
+    }
+
+    public DragCoordinator Coordinator { get; }
+
+    public DragCoordinator Resolve(string? group)
+    {
+        if (group is null)
+            return Coordinator;
+
+        for (var scope = this; scope is not null; scope = scope._parent)
+        {
+            if (string.Equals(scope.Coordinator.Group, group, StringComparison.Ordinal))
+                return scope.Coordinator;
+        }
+
+        return Coordinator;
+    }
+}
+
 internal sealed class DragCoordinator
 {
     private readonly Dictionary<string, FlareDraggable> _items = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, object?> _sources = new(StringComparer.Ordinal);
     private readonly Dictionary<string, FlareDropZone> _zones = new(StringComparer.Ordinal);
 
     /// <summary>The context's group, inherited by any draggable or zone that does not name its own.</summary>
@@ -31,6 +59,16 @@ internal sealed class DragCoordinator
     public IEnumerable<FlareDropZone> Zones => _zones.Values;
 
     public void RegisterItem(FlareDraggable item) => _items[item.ItemId] = item;
+
+    public void RegisterSource(string id, object? payload) => _sources[id] = payload;
+
+    public void UnregisterSource(string id) => _sources.Remove(id);
+
+    public bool TrySource(string? id, out object? payload)
+    {
+        payload = null;
+        return id is not null && _sources.TryGetValue(id, out payload);
+    }
 
     // The key is passed in rather than read back off the component: an item whose Id parameter changed
     // has to be removed under the id it was REGISTERED with, not the one it now reports.

@@ -3017,7 +3017,7 @@ public static class ComponentApiRegistry
                     {
                         new ApiMethodParameter(@"sourceId", @"string", @"The dragged item's id."),
                     }),
-                new ApiMethodInfo(@"OnDropAsync", @"OnDropAsync(string sourceId, string targetId, int index, string edge, string overId)", @"Task", null, @"Reports where a drag landed. Called by the browser once per completed drop.",
+                new ApiMethodInfo(@"OnDropAsync", @"OnDropAsync(string sourceId, string targetId, int index, string edge, string overId, double? clientX, double? clientY)", @"Task", null, @"Reports where a drag landed. Called by the browser once per completed drop.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"sourceId", @"string", @"The dragged item's id."),
@@ -3025,6 +3025,8 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"index", @"int", @"The position the item takes, counted without the dragged item; -1 when the drop was into a zone or onto an item rather than between items."),
                         new ApiMethodParameter(@"edge", @"string", @"Where the drop landed relative to the item under the pointer."),
                         new ApiMethodParameter(@"overId", @"string", @"The id of the item under the pointer, when there was one."),
+                        new ApiMethodParameter(@"clientX", @"double?", @"The viewport X coordinate of the pointer at the drop, when it came from a pointer."),
+                        new ApiMethodParameter(@"clientY", @"double?", @"The viewport Y coordinate of the pointer at the drop, when it came from a pointer."),
                     }),
                 new ApiMethodInfo(@"OnKeyboardReorderAsync", @"OnKeyboardReorderAsync(string key)", @"Task", null, @"Handles a keyboard move while virtualization has removed the original focused item.",
                     new ApiMethodParameter[]
@@ -8878,6 +8880,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"AriaLabel", @"string?", null, @"Accessible label for the tree, forwarded as aria-label.", null, false, false, false, @"FlareTreeView"),
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"Tree items rendered inside the tree view.", null, false, false, false, @"FlareTreeView"),
                 new ApiParameterInfo(@"Draggable", @"bool", @"false", @"Enables reordering of tree items. Pointer drag-and-drop and a keyboard gesture both raise OnItemDrop. The keyboard gesture is Alt+ArrowUp/Down, which moves the focused item one place among its siblings; plain Space, Enter and the arrow keys keep their select, expand and collapse meaning.", null, false, false, false, @"FlareTreeView"),
+                new ApiParameterInfo(@"ExternalDragGroup", @"string?", null, @"Drag group of an enclosing FlareDragContext. When set, the tree renders no context of its own and each item whose ItemData is not null becomes a drag source in that group; items without item data stay non-draggable. The tree's own reordering stays off in this mode.", null, false, false, false, @"FlareTreeView"),
                 new ApiParameterInfo(@"MultiSelect", @"bool", @"false", @"When true, multiple tree items may be selected simultaneously. Exposes aria-multiselectable=""true"" on the tree root for assistive technologies.", null, false, false, false, @"FlareTreeView"),
                 new ApiParameterInfo(@"OnItemDragEnd", @"EventCallback", null, @"Callback raised when an item drag ends.", null, false, true, false, @"FlareTreeView"),
                 new ApiParameterInfo(@"OnItemDragStart", @"EventCallback<TreeDragEventArgs>", null, @"Callback raised when an item drag starts.", null, false, true, false, @"FlareTreeView"),

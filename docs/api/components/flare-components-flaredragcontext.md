@@ -38,7 +38,7 @@ Returns: `Task<DragTargetRuling>`.
 | --- | --- | --- |
 | `sourceId` | `string` | The dragged item's id. |
 
-### `OnDropAsync(string sourceId, string targetId, int index, string edge, string overId)`
+### `OnDropAsync(string sourceId, string targetId, int index, string edge, string overId, double? clientX, double? clientY)`
 
 Reports where a drag landed. Called by the browser once per completed drop.
 Returns: `Task`.
@@ -50,6 +50,8 @@ Returns: `Task`.
 | `index` | `int` | The position the item takes, counted without the dragged item; -1 when the drop was into a zone or onto an item rather than between items. |
 | `edge` | `string` | Where the drop landed relative to the item under the pointer. |
 | `overId` | `string` | The id of the item under the pointer, when there was one. |
+| `clientX` | `double?` | The viewport X coordinate of the pointer at the drop, when it came from a pointer. |
+| `clientY` | `double?` | The viewport Y coordinate of the pointer at the drop, when it came from a pointer. |
 
 ### `OnKeyboardReorderAsync(string key)`
 

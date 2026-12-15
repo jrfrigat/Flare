@@ -83,6 +83,12 @@ public sealed class FlareDropEventArgs<TPayload>
     /// <summary>Whether an item was under the pointer at the drop, which is what makes
     /// <see cref="OverPayload"/> meaningful even for a payload type whose default is not null.</summary>
     public bool HasOverPayload { get; init; }
+
+    /// <summary>The viewport X coordinate of the pointer when the item was dropped, or <see langword="null"/> for a keyboard move.</summary>
+    public double? ClientX { get; init; }
+
+    /// <summary>The viewport Y coordinate of the pointer when the item was dropped, or <see langword="null"/> for a keyboard move.</summary>
+    public double? ClientY { get; init; }
 }
 
 /// <summary>
