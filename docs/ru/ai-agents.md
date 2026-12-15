@@ -262,7 +262,9 @@ inline/batch-редактирование, выделение, переупор�
 `FlareRibbon` (+ `FlareRibbonTab`, `FlareRibbonGroup`, `FlareRibbonButton`, `FlareRibbonDropdown`,
 `FlareRibbonSeparator`).
 
-**Перетаскивание:** `FlareDragContext`, `FlareDraggable`, `FlareDropZone`.
+**Перетаскивание:** `FlareDragContext`, `FlareDraggable`, `FlareDropZone`. Элементы дерева подключаются к
+объемлющему контексту через `FlareTreeView.ExternalDrag` / `ExternalDragGroup` (указателем и, при
+`KeyboardReorder` контекста, с клавиатуры через Alt+ArrowUp/Down), а drop указателем передает `ClientX` / `ClientY`.
 
 **Отдельные пакеты:** `FlareKanban`, `FlareVideoPlayer`, `FlareRichTextEditor`, `FlareCarousel`,
 `FlareTransfer`, `FlareQrCode`, `FlareBarcode`, `FlareQueryBuilder`, `FlareQueryEditor`.

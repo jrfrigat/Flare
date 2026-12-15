@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `Accepts` | `Func<object?, bool>?` | `` | Parameter |  | Whether this zone accepts a given payload. Evaluated once when a drag starts, so a zone that says no never lights up and never takes a drop. Use it for what only the caller knows - a tree node cannot be dropped into its own descendant, a column is full, a card is locked. |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | The zone's content, normally the FlareDraggable items it holds. |
-| `Group` | `string?` | `` | Parameter |  | Which drags this zone takes part in. Defaults to the enclosing context's group. |
+| `Group` | `string?` | `` | Parameter |  | Which drags this zone takes part in. Defaults to the enclosing context's group. In nested contexts a group that matches an enclosing context assigns the zone to the nearest context that declares it; two contexts with the same group shadow each other, nearest winning. When no enclosing context declares the group, the nearest context keeps the zone. |
 | `Placement` | `DropPlacement` | `DropPlacement.Into` | Parameter |  | What the zone accepts, and therefore what a drop into it resolves to. |
 | `Target` | `string` | `""` | Parameter |  | Identifies this zone in OnDrop. A column id, a folder key, a list name - whatever the caller needs back to perform the move. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |

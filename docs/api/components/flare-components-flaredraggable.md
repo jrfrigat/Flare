@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | The item's content. |
 | `Disabled` | `bool` | `false` | Parameter |  | Whether the item refuses to be picked up. |
-| `Group` | `string?` | `` | Parameter |  | Which drags this item takes part in. Defaults to the enclosing context's group. Zones of another group never light up for it, so one context can hold two unrelated sets of things. |
+| `Group` | `string?` | `` | Parameter |  | Which drags this item takes part in. Defaults to the enclosing context's group. Zones of another group never light up for it, so one context can hold two unrelated sets of things. In nested contexts a group that matches an enclosing context assigns the item to the nearest context that declares it; two contexts with the same group shadow each other, nearest winning. When no enclosing context declares the group, the nearest context keeps the item. |
 | `Id` | `string?` | `` | Parameter |  | Stable identity for this item. Generated when omitted; supply one when the same logical item is re-rendered into a different element and a drag must survive it. |
 | `Payload` | `object?` | `` | Parameter |  | The value handed to OnDrop when this item is dropped. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |

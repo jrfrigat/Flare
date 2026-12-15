@@ -458,4 +458,161 @@ public sealed class DragModelTests : FlareTestContext
         Assert.True(handle.HasAttribute($"data-{Css.Classes.Drag.Handle}"));
         Assert.Equal("true", handle.GetAttribute("aria-hidden"));
     }
+
+    // -- Nested contexts ------------------------------------------------------
+    // A context owns the items and zones of its group, and a group that names an enclosing context
+    // reaches past a closer context of another group. Both the DOM attribute the browser reads and
+    // the C# registry have to agree on that owner.
+
+    private static RenderFragment InnerBoard(RenderFragment content) => b =>
+    {
+        b.OpenComponent<FlareDragContext<Card>>(0);
+        b.AddAttribute(1, nameof(FlareDragContext<Card>.Group), "inner");
+        b.AddAttribute(2, nameof(FlareDragContext<Card>.ChildContent), content);
+        b.CloseComponent();
+    };
+
+    [Fact]
+    public async Task ANestedContextClaimsItemsAndZonesThatNameItsGroup()
+    {
+        FlareDropEventArgs<Card>? outerDrop = null;
+        var innerDropped = false;
+        var cut = Render<FlareDragContext<Card>>(p => p
+            .Add(x => x.Group, "outer")
+            .Add(x => x.OnDrop, e => outerDrop = e)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareDragContext<Card>>(0);
+                b.AddAttribute(1, nameof(FlareDragContext<Card>.Group), "inner");
+                b.AddAttribute(2, nameof(FlareDragContext<Card>.OnDrop),
+                    EventCallback.Factory.Create<FlareDropEventArgs<Card>>(this, _ => innerDropped = true));
+                b.AddAttribute(3, nameof(FlareDragContext<Card>.ChildContent), (RenderFragment)(inner =>
+                {
+                    inner.OpenComponent<FlareDropZone>(0);
+                    inner.AddAttribute(1, nameof(FlareDropZone.Target), "canvas");
+                    inner.AddAttribute(2, nameof(FlareDropZone.Group), "outer");
+                    inner.AddAttribute(3, nameof(FlareDropZone.ChildContent), (RenderFragment)(zone =>
+                    {
+                        zone.OpenComponent<FlareDraggable>(0);
+                        zone.AddAttribute(1, nameof(FlareDraggable.Id), "c1");
+                        zone.AddAttribute(2, nameof(FlareDraggable.Group), "outer");
+                        zone.AddAttribute(3, nameof(FlareDraggable.Payload), _first);
+                        zone.CloseComponent();
+                    }));
+                    inner.CloseComponent();
+                }));
+                b.CloseComponent();
+            }));
+
+        Assert.Equal("outer", cut.Find("[data-flare-drag='c1']").GetAttribute("data-flare-drag-group"));
+        Assert.Equal("outer", cut.Find("[data-flare-drop='canvas']").GetAttribute("data-flare-drag-group"));
+
+        Assert.Null(await cut.Instance.OnDragStartAsync("c1"));
+        await cut.InvokeAsync(() => cut.Instance.OnDropAsync("c1", "canvas", 0, "before", null));
+        Assert.NotNull(outerDrop);
+        Assert.Equal(_first, outerDrop!.Payload);
+        Assert.Equal("canvas", outerDrop.SourceTargetId);
+
+        var inner = cut.FindComponent<FlareDragContext<Card>>();
+        var ruling = await cut.InvokeAsync(() => inner.Instance.OnDragStartAsync("c1"));
+        Assert.Empty(ruling!.Allow!);
+        await cut.InvokeAsync(() => inner.Instance.OnDropAsync("c1", "canvas", 0, "before", null));
+        Assert.False(innerDropped);
+    }
+
+    [Fact]
+    public async Task ANestedContextWithTheSameGroupShadowsTheOuterOne()
+    {
+        var outerDropped = false;
+        FlareDropEventArgs<Card>? innerDrop = null;
+        var content = (RenderFragment)(inner =>
+        {
+            inner.OpenComponent<FlareDropZone>(0);
+            inner.AddAttribute(1, nameof(FlareDropZone.Target), "canvas");
+            inner.AddAttribute(2, nameof(FlareDropZone.ChildContent), (RenderFragment)(zone =>
+            {
+                zone.OpenComponent<FlareDraggable>(0);
+                zone.AddAttribute(1, nameof(FlareDraggable.Id), "c1");
+                zone.AddAttribute(2, nameof(FlareDraggable.Payload), _first);
+                zone.CloseComponent();
+            }));
+            inner.CloseComponent();
+        });
+        var cut = Render<FlareDragContext<Card>>(p => p
+            .Add(x => x.Group, "group")
+            .Add(x => x.OnDrop, _ => outerDropped = true)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareDragContext<Card>>(0);
+                b.AddAttribute(1, nameof(FlareDragContext<Card>.Group), "group");
+                b.AddAttribute(2, nameof(FlareDragContext<Card>.OnDrop),
+                    EventCallback.Factory.Create<FlareDropEventArgs<Card>>(this, e => innerDrop = e));
+                b.AddAttribute(3, nameof(FlareDragContext<Card>.ChildContent), content);
+                b.CloseComponent();
+            }));
+
+        Assert.Equal(2, cut.FindAll($".{Css.Classes.Drag.Context}").Count);
+        var outerRuling = await cut.InvokeAsync(() => cut.Instance.OnDragStartAsync("c1"));
+        Assert.Empty(outerRuling!.Allow!);
+
+        var inner = cut.FindComponent<FlareDragContext<Card>>();
+        Assert.Null(await cut.InvokeAsync(() => inner.Instance.OnDragStartAsync("c1")));
+        await cut.InvokeAsync(() => inner.Instance.OnDropAsync("c1", "canvas", 0, "before", null));
+        Assert.NotNull(innerDrop);
+        Assert.False(outerDropped);
+    }
+
+    [Fact]
+    public async Task AnUnmatchedGroupStaysWithTheNearestContext()
+    {
+        var cut = Render<FlareDragContext<Card>>(p => p
+            .Add(x => x.Group, "outer")
+            .Add(x => x.ChildContent, InnerBoard(b =>
+            {
+                b.OpenComponent<FlareDraggable>(0);
+                b.AddAttribute(1, nameof(FlareDraggable.Id), "c1");
+                b.AddAttribute(2, nameof(FlareDraggable.Group), "missing");
+                b.AddAttribute(3, nameof(FlareDraggable.Payload), _first);
+                b.CloseComponent();
+            })));
+
+        var inner = cut.FindComponent<FlareDragContext<Card>>();
+        Assert.Null(await cut.InvokeAsync(() => inner.Instance.OnDragStartAsync("c1")));
+        var outerRuling = await cut.InvokeAsync(() => cut.Instance.OnDragStartAsync("c1"));
+        Assert.Empty(outerRuling!.Allow!);
+    }
+
+    [Fact]
+    public async Task ChangingTheContextGroupUpdatesTheDomAndOwnership()
+    {
+        var item = (RenderFragment)(b =>
+        {
+            b.OpenComponent<FlareDraggable>(0);
+            b.AddAttribute(1, nameof(FlareDraggable.Id), "c1");
+            b.AddAttribute(2, nameof(FlareDraggable.Group), "first");
+            b.AddAttribute(3, nameof(FlareDraggable.Payload), _first);
+            b.CloseComponent();
+        });
+        var content = (RenderFragment)(b =>
+        {
+            b.OpenComponent<FlareDragContext<Card>>(0);
+            b.AddAttribute(1, nameof(FlareDragContext<Card>.Group), "inner");
+            b.AddAttribute(2, nameof(FlareDragContext<Card>.ChildContent), item);
+            b.CloseComponent();
+        });
+        var cut = Render<FlareDragContext<Card>>(p => p
+            .Add(x => x.Group, "first")
+            .Add(x => x.ChildContent, content));
+
+        Assert.Equal("first", cut.Instance.Group);
+        Assert.Null(await cut.Instance.OnDragStartAsync("c1"));
+        var inner = cut.FindComponent<FlareDragContext<Card>>();
+        Assert.Empty((await cut.InvokeAsync(() => inner.Instance.OnDragStartAsync("c1")))!.Allow!);
+
+        cut.Render(p => p.Add(x => x.Group, "second").Add(x => x.ChildContent, content));
+
+        Assert.Equal("second", cut.Find($".{Css.Classes.Drag.Context}").GetAttribute("data-flare-drag-context-group"));
+        Assert.Empty((await cut.Instance.OnDragStartAsync("c1"))!.Allow!);
+        Assert.Null(await cut.InvokeAsync(() => inner.Instance.OnDragStartAsync("c1")));
+    }
 }

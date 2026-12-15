@@ -6480,4 +6480,15 @@
   <data name="TextField_Editing" xml:space="preserve"><value>Редактирование...</value></data>
   <data name="TextField_NativePatternHelp" xml:space="preserve"><value>Нативная проверка pattern; почтовая клавиатура на мобильных.</value></data>
   <data name="Otp_ErrorIncorrectCode" xml:space="preserve"><value>Неверный код.</value></data>
+  <data name="Tree_ExternalDrag" xml:space="preserve"><value>Внешний drag в объемлющий контекст</value></data>
+  <data name="Tree_ExternalDragTree" xml:space="preserve"><value>Объекты</value></data>
+  <data name="Tree_ExternalDragDrop" xml:space="preserve"><value>Назначение</value></data>
+  <data name="Tree_ExternalDragOrders" xml:space="preserve"><value>Заказы</value></data>
+  <data name="Tree_ExternalDragInvoices" xml:space="preserve"><value>Счета</value></data>
+  <data name="Tree_ExternalDragShipments" xml:space="preserve"><value>Отгрузки</value></data>
+  <data name="Tree_ExternalDragCustomers" xml:space="preserve"><value>Клиенты</value></data>
+  <data name="Tree_ExternalDragEmpty" xml:space="preserve"><value>Перетащите элемент дерева сюда.</value></data>
+  <data name="Tree_ExternalDragHint" xml:space="preserve"><value>Перетащите элемент дерева на панель или установите фокус на строку и нажмите Alt+ArrowUp или Alt+ArrowDown, чтобы поднять ее; стрелки перемещают между позициями, пробел опускает, escape отменяет. Панель показывает payload и координаты указателя, переданные с drop.</value></data>
+  <data name="Tree_ExternalDragDroppedFormat" xml:space="preserve"><value>Опущено {0} на {1} в точке указателя ({2}, {3}).</value></data>
+  <data name="Tree_ExternalDragKeyboardFormat" xml:space="preserve"><value>Опущено {0} на {1} с клавиатуры.</value></data>
 </root>

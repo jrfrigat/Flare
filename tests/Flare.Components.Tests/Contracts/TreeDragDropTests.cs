@@ -1,4 +1,6 @@
+using Flare.Components.Services;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Flare.Components.Tests;
 
@@ -243,5 +245,216 @@ public class TreeDragDropTests : FlareTestContext
         Assert.Equal(
             cut.FindAll("li[data-flare-drag]")[0].GetAttribute("data-flare-drag"),
             zones[1].GetAttribute("data-flare-drop"));
+    }
+
+    // -- External sources -----------------------------------------------------
+    private const string Module = "./_content/Flare.Components/js/flare-dragdrop.js";
+
+    private static RenderFragment OneItem(string label, object? data) => b =>
+    {
+        b.OpenComponent<FlareTreeItem>(0);
+        b.AddAttribute(1, nameof(FlareTreeItem.Label), label);
+        b.AddAttribute(2, nameof(FlareTreeItem.ItemData), data);
+        b.CloseComponent();
+    };
+
+    [Fact]
+    public async Task ExternalDragUsesTheNearestEnclosingContextWhenNoGroupIsNamed()
+    {
+        FlareDropEventArgs<string>? dropped = null;
+        var cut = Render<FlareDragContext<string>>(p => p
+            .Add(x => x.OnDrop, e => dropped = e)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareDropZone>(0);
+                b.AddAttribute(1, nameof(FlareDropZone.Target), "canvas");
+                b.CloseComponent();
+                b.OpenComponent<FlareTreeView>(10);
+                b.AddAttribute(11, nameof(FlareTreeView.ExternalDrag), true);
+                b.AddAttribute(12, nameof(FlareTreeView.ChildContent), OneItem("Orders", "orders"));
+                b.CloseComponent();
+            }));
+
+        var item = cut.Find("li[data-flare-drag]");
+        Assert.Equal("", item.GetAttribute("data-flare-drag-group"));
+        var dragId = item.GetAttribute("data-flare-drag")!;
+
+        Assert.Null(await cut.InvokeAsync(() => cut.Instance.OnDragStartAsync(dragId)));
+        await cut.InvokeAsync(() => cut.Instance.OnDropAsync(dragId, "canvas", -1, "into", null, 5, 6));
+        Assert.NotNull(dropped);
+        Assert.Equal("orders", dropped!.Payload);
+        Assert.Equal(5d, dropped.ClientX);
+        Assert.Equal(6d, dropped.ClientY);
+    }
+
+    [Fact]
+    public void ExternalDragWithoutAnEnclosingContextRendersNoDragSource()
+    {
+        var cut = Render<FlareTreeView>(p => p
+            .Add(x => x.ExternalDrag, true)
+            .Add(x => x.ChildContent, OneItem("Orders", "orders")));
+
+        Assert.Empty(cut.FindAll("li[data-flare-drag]"));
+        Assert.Empty(cut.FindAll("ul[data-flare-drop]"));
+        Assert.DoesNotContain(cut.FindAll("li"), li => li.ClassList.Contains(Css.Classes.Drag.Item));
+    }
+
+    [Fact]
+    public async Task AnEmptyExternalDragGroupNamesTheDefaultGroup()
+    {
+        FlareDropEventArgs<string>? dropped = null;
+        var cut = Render<FlareDragContext<string>>(p => p
+            .Add(x => x.OnDrop, e => dropped = e)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareDropZone>(0);
+                b.AddAttribute(1, nameof(FlareDropZone.Target), "canvas");
+                b.CloseComponent();
+                b.OpenComponent<FlareTreeView>(10);
+                b.AddAttribute(11, nameof(FlareTreeView.ExternalDragGroup), "");
+                b.AddAttribute(12, nameof(FlareTreeView.ChildContent), OneItem("Orders", "orders"));
+                b.CloseComponent();
+            }));
+
+        var item = cut.Find("li[data-flare-drag]");
+        Assert.Equal("", item.GetAttribute("data-flare-drag-group"));
+        var dragId = item.GetAttribute("data-flare-drag")!;
+
+        Assert.Null(await cut.InvokeAsync(() => cut.Instance.OnDragStartAsync(dragId)));
+        await cut.InvokeAsync(() => cut.Instance.OnDropAsync(dragId, "canvas", -1, "into", null));
+        Assert.Equal("orders", dropped!.Payload);
+    }
+
+    [Fact]
+    public async Task TogglingExternalDragGroupMovesTheItemsBetweenContexts()
+    {
+        FlareDropEventArgs<string>? dropped = null;
+        var cut = Render<FlareDragContext<string>>(p => p
+            .Add(x => x.Group, "external")
+            .Add(x => x.OnDrop, e => dropped = e)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareDropZone>(0);
+                b.AddAttribute(1, nameof(FlareDropZone.Target), "canvas");
+                b.CloseComponent();
+                b.OpenComponent<FlareTreeView>(10);
+                b.AddAttribute(11, nameof(FlareTreeView.Draggable), true);
+                b.AddAttribute(12, nameof(FlareTreeView.ChildContent), OneItem("Orders", "orders"));
+                b.CloseComponent();
+            }));
+
+        var tree = cut.FindComponent<FlareTreeView>();
+        var ownId = cut.Find("li[data-flare-drag]").GetAttribute("data-flare-drag")!;
+        Assert.Equal("flare-tree", cut.Find("li[data-flare-drag]").GetAttribute("data-flare-drag-group"));
+        Assert.NotEmpty(cut.FindAll("ul[data-flare-drop]"));
+
+        tree.Render(p => p.Add(x => x.ExternalDragGroup, "external"));
+
+        var item = cut.Find("li[data-flare-drag]");
+        Assert.Equal("external", item.GetAttribute("data-flare-drag-group"));
+        Assert.Empty(cut.FindAll("ul[data-flare-drop]"));
+        var externalId = item.GetAttribute("data-flare-drag")!;
+        Assert.Empty((await cut.Instance.OnDragStartAsync(ownId))!.Allow!);
+        Assert.Null(await cut.Instance.OnDragStartAsync(externalId));
+
+        await cut.InvokeAsync(() => cut.Instance.OnDropAsync(externalId, "canvas", -1, "into", null));
+        Assert.Equal("orders", dropped!.Payload);
+
+        tree.Render(p => p.Add(x => x.ExternalDragGroup, (string?)null));
+
+        Assert.Equal("flare-tree", cut.Find("li[data-flare-drag]").GetAttribute("data-flare-drag-group"));
+        Assert.NotEmpty(cut.FindAll("ul[data-flare-drop]"));
+        Assert.Empty((await cut.Instance.OnDragStartAsync(externalId))!.Allow!);
+    }
+
+    [Fact]
+    public async Task ChangingItemDataUpdatesAndThenRemovesTheExternalSource()
+    {
+        FlareDropEventArgs<string>? dropped = null;
+        var cut = Render<FlareDragContext<string>>(p => p
+            .Add(x => x.Group, "external")
+            .Add(x => x.OnDrop, e => dropped = e)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareDropZone>(0);
+                b.AddAttribute(1, nameof(FlareDropZone.Target), "canvas");
+                b.CloseComponent();
+                b.OpenComponent<FlareTreeView>(10);
+                b.AddAttribute(11, nameof(FlareTreeView.ExternalDragGroup), "external");
+                b.AddAttribute(12, nameof(FlareTreeView.ChildContent), OneItem("Orders", "orders"));
+                b.CloseComponent();
+            }));
+
+        var dragId = cut.Find("li[data-flare-drag]").GetAttribute("data-flare-drag")!;
+        var item = cut.FindComponent<FlareTreeItem>();
+        item.Render(p => p.Add(x => x.ItemData, "invoices"));
+
+        await cut.InvokeAsync(() => cut.Instance.OnDropAsync(dragId, "canvas", -1, "into", null));
+        Assert.Equal("invoices", dropped!.Payload);
+
+        item.Render(p => p.Add(x => x.ItemData, (object?)null));
+        Assert.Empty(cut.FindAll("li[data-flare-drag]"));
+        Assert.Empty((await cut.Instance.OnDragStartAsync(dragId))!.Allow!);
+    }
+
+    [Fact]
+    public async Task KeyboardDragPicksATreeSourceUpAndDropsItIntoTheEnclosingContext()
+    {
+        var module = JSInterop.SetupModule(Module);
+        module.Setup<DragZoneOrder[]>("dragItemOrder", _ => true).SetResult(
+            [new DragZoneOrder("canvas", [])]);
+        FlareDropEventArgs<string>? dropped = null;
+        var cut = Render<FlareDragContext<string>>(p => p
+            .Add(x => x.Group, "external")
+            .Add(x => x.OnDrop, e => dropped = e)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareDropZone>(0);
+                b.AddAttribute(1, nameof(FlareDropZone.Target), "canvas");
+                b.CloseComponent();
+                b.OpenComponent<FlareTreeView>(10);
+                b.AddAttribute(11, nameof(FlareTreeView.ExternalDragGroup), "external");
+                b.AddAttribute(12, nameof(FlareTreeView.ChildContent), OneItem("Orders", "orders"));
+                b.CloseComponent();
+            }));
+
+        var item = cut.Find("li[data-flare-drag]");
+        Assert.Equal("Alt+ArrowUp Alt+ArrowDown", item.GetAttribute("aria-keyshortcuts"));
+        item.KeyDown(new KeyboardEventArgs { Key = "ArrowDown", AltKey = true });
+
+        Assert.Contains(Css.Classes.Drag.ItemPicked, cut.Find("li[data-flare-drag]").ClassName);
+        Assert.Contains("Picked up.", cut.FindAll("[role=status]").Last().TextContent);
+
+        cut.Find("li[data-flare-drag]").KeyDown(new KeyboardEventArgs { Key = " " });
+        await Task.Yield();
+
+        Assert.NotNull(dropped);
+        Assert.Equal("orders", dropped!.Payload);
+        Assert.Equal("canvas", dropped.TargetId);
+        Assert.Equal(DropEdge.Into, dropped.Edge);
+        Assert.Null(dropped.ClientX);
+        Assert.Null(dropped.ClientY);
+    }
+
+    [Fact]
+    public void KeyboardDragIsOffWhenTheEnclosingContextDisablesIt()
+    {
+        var module = JSInterop.SetupModule(Module);
+        module.Setup<DragZoneOrder[]>("dragItemOrder", _ => true).SetResult([]);
+        var cut = Render<FlareDragContext<string>>(p => p
+            .Add(x => x.Group, "external")
+            .Add(x => x.KeyboardReorder, false)
+            .Add(x => x.ChildContent, b =>
+            {
+                b.OpenComponent<FlareTreeView>(10);
+                b.AddAttribute(11, nameof(FlareTreeView.ExternalDragGroup), "external");
+                b.AddAttribute(12, nameof(FlareTreeView.ChildContent), OneItem("Orders", "orders"));
+                b.CloseComponent();
+            }));
+
+        var item = cut.Find("li[data-flare-drag]");
+        Assert.Null(item.GetAttribute("aria-keyshortcuts"));
+        item.KeyDown(new KeyboardEventArgs { Key = "ArrowDown", AltKey = true });
+        Assert.DoesNotContain(Css.Classes.Drag.ItemPicked, cut.Find("li[data-flare-drag]").ClassName);
     }
 }

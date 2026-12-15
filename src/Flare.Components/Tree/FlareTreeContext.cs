@@ -23,19 +23,26 @@ internal sealed class FlareTreeContext
     private readonly List<FlareTreeItem> _roots = [];
     private FlareTreeItem? _active;
 
-    /// <summary>Whether drag-and-drop reordering is enabled for the tree.</summary>
-    public required bool Draggable { get; init; }
-    /// <summary>The drag group of an enclosing context this tree's items drag into, when any.</summary>
-    public required string? ExternalDragGroup { get; init; }
+    /// <summary>Whether the tree owns a drag context and reorders its items itself.</summary>
+    public bool Draggable { get; set; }
+
+    /// <summary>Whether the tree's items are drag sources in an enclosing context instead of the tree's own.</summary>
+    public bool ExternalDrag { get; set; }
+
+    /// <summary>The group of the enclosing context the items join, or null for the nearest enclosing context.</summary>
+    public string? ExternalDragGroup { get; set; }
+
     /// <summary>Maps each item's drag id to the item it stands for.</summary>
     public required TreeDragRegistry DragRegistry { get; init; }
+
     /// <summary>The drop callback the pointer path raises; the keyboard path raises the same one.</summary>
-    public required EventCallback<TreeDropEventArgs> OnItemDrop { get; init; }
+    public EventCallback<TreeDropEventArgs> OnItemDrop { get; set; }
+
     /// <summary>Writes into the view's live region, so a keyboard move with no preview is spoken.</summary>
     public required Action<string, object[]> Announce { get; init; }
 
-    /// <summary>Whether items offer the keyboard gesture: the tree is draggable and an owner listens
-    /// for the move.</summary>
+    /// <summary>Whether items offer the tree's own keyboard reorder gesture: the tree reorders itself
+    /// and an owner listens for the move.</summary>
     public bool KeyboardReorder => Draggable && OnItemDrop.HasDelegate;
 
     /// <summary>The item that owns the tree's single Tab stop. The first registered item takes it until

@@ -1,0 +1,76 @@
+@using System.Globalization
+
+@* The tree renders no drag context of its own: ExternalDragGroup attaches its rows to the enclosing
+   FlareDragContext, which also owns the drop zone. A drop reports the payload and, for a pointer
+   gesture, the viewport position where it landed. Keyboard users can pick a row up with
+   Alt+ArrowUp/Down and walk the enclosing context's slots. *@
+<FlareDragContext TPayload="ExternalItem" Group="gallery-external-tree" OnDrop="Moved">
+    <FlareGrid Gap="FlareSpacing.Large">
+        <FlareCol Xs="12" Md="5">
+            <FlareStack Gap="FlareSpacing.Small">
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Tree_ExternalDragTree</FlareText>
+                <FlareTreeView AriaLabel="@GalleryStrings.Tree_ExternalDragTree"
+                               ExternalDragGroup="gallery-external-tree">
+                    <FlareTreeItem Label="@GalleryStrings.Tree_ExternalDragOrders"
+                                   ItemData="@_orders" Expanded="true">
+                        <ChildContent>
+                            <FlareTreeItem Label="@GalleryStrings.Tree_ExternalDragInvoices" ItemData="@_invoices" />
+                            <FlareTreeItem Label="@GalleryStrings.Tree_ExternalDragShipments" ItemData="@_shipments" />
+                        </ChildContent>
+                    </FlareTreeItem>
+                    <FlareTreeItem Label="@GalleryStrings.Tree_ExternalDragCustomers" ItemData="@_customers" />
+                </FlareTreeView>
+            </FlareStack>
+        </FlareCol>
+        <FlareCol Xs="12" Md="7">
+            <FlareStack Gap="FlareSpacing.Small">
+                <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Tree_ExternalDragDrop</FlareText>
+                <FlareDropZone Target="canvas" Group="gallery-external-tree">
+                    <FlarePaper Elevation="1" Padding="FlareSpacing.Large">
+                        <FlareStack Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+                            <FlareText Typo="TypographyScale.BodyMedium" Color="FlareColor.OnSurfaceVariant">
+                                @(_message ?? GalleryStrings.Tree_ExternalDragEmpty)
+                            </FlareText>
+                        </FlareStack>
+                    </FlarePaper>
+                </FlareDropZone>
+                <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">
+                    @GalleryStrings.Tree_ExternalDragHint
+                </FlareText>
+            </FlareStack>
+        </FlareCol>
+    </FlareGrid>
+</FlareDragContext>
+
+@code {
+    private sealed record ExternalItem(string Label);
+
+    private readonly ExternalItem _orders = new(GalleryStrings.Tree_ExternalDragOrders);
+    private readonly ExternalItem _invoices = new(GalleryStrings.Tree_ExternalDragInvoices);
+    private readonly ExternalItem _shipments = new(GalleryStrings.Tree_ExternalDragShipments);
+    private readonly ExternalItem _customers = new(GalleryStrings.Tree_ExternalDragCustomers);
+
+    private string? _message;
+
+    private void Moved(FlareDropEventArgs<ExternalItem> args)
+    {
+        if (args.ClientX is { } clientX && args.ClientY is { } clientY)
+        {
+            _message = string.Format(
+                CultureInfo.CurrentCulture,
+                GalleryStrings.Tree_ExternalDragDroppedFormat,
+                args.Payload.Label,
+                args.TargetId,
+                clientX.ToString("0", CultureInfo.CurrentCulture),
+                clientY.ToString("0", CultureInfo.CurrentCulture));
+        }
+        else
+        {
+            _message = string.Format(
+                CultureInfo.CurrentCulture,
+                GalleryStrings.Tree_ExternalDragKeyboardFormat,
+                args.Payload.Label,
+                args.TargetId);
+        }
+    }
+}

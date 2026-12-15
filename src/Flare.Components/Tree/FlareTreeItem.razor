@@ -5,11 +5,12 @@
    markup the browser rearranges. What went with the HTML5 handlers - dragstart, dragover, dragleave,
    drop, dragend - is a per-dragover interop round trip that had to be coalesced to stay usable, four
    fields of drag state, three drop-indicator classes, and the reason none of this worked on a phone. *@
-<li class="@BuildCssClass(_draggableClass)" role="treeitem"
+<li class="@BuildCssClass(_draggableClass, _pickedClass)" role="treeitem"
     aria-label="@(LabelContent is not null ? Label : null)"
     aria-expanded="@(HasChildren ? _expanded.ToString().ToLowerInvariant() : null)"
     aria-selected="@Selected.ToString().ToLowerInvariant()"
     aria-level="@Level"
+    aria-keyshortcuts="@_externalKeyboardShortcuts"
     tabindex="@(_isTabStop ? 0 : -1)"
     style="@Style"
     data-flare-drag="@(AnyDraggable ? _dragId : null)"
@@ -134,7 +135,10 @@
     /// custom menu can replace it. Set to false to keep the native menu alongside the callback. Has no
     /// effect when no context-menu callback is set.</summary>
     [Parameter] public bool PreventContextMenuDefault { get; set; } = true;
-    /// <summary>Optional data object associated with this item for drag-and-drop events.</summary>
+    /// <summary>Optional data object associated with this item for drag-and-drop events. When the
+    /// enclosing tree is in external drag mode this is the payload handed to the enclosing
+    /// <see cref="FlareDragContext{TPayload}"/> and must be assignable to its <c>TPayload</c>;
+    /// an item without item data stays non-draggable.</summary>
     [Parameter] public object? ItemData { get; set; }
     /// <summary>Current nesting depth of this item; propagated automatically via CascadingValue.
     /// Level 1 is the top-most level (root items inside FlareTreeView).</summary>
@@ -154,21 +158,31 @@
 
     private bool Draggable => TreeContext?.Draggable == true;
 
-    private bool ExternalDraggable => TreeContext?.ExternalDragGroup is not null && ItemData is not null;
+    private bool ExternalDraggable => _externalGroup is not null;
 
     private bool AnyDraggable => Draggable || ExternalDraggable;
 
-    private string? DragGroupName => Draggable
-        ? FlareTreeView.DragGroup
-        : ExternalDraggable ? TreeContext!.ExternalDragGroup : null;
+    private string? DragGroupName => Draggable ? FlareTreeView.DragGroup : _externalGroup;
+
+    private string? _pickedClass => _picked ? Css.Classes.Drag.ItemPicked : null;
+
+    private string? _externalKeyboardShortcuts =>
+        _externalGroup is not null && _registeredOuter is { Keyboard: true }
+            ? "Alt+ArrowUp Alt+ArrowDown"
+            : null;
+
+    internal string ExternalDragGroupName => _externalGroup ?? "";
 
     protected override string ComponentCssClass => Css.Classes.TreeView.Item;
 
     private bool _expanded;
     private bool _lastExpanded;
+    private bool _picked;
     private readonly string _dragId = $"ft-{Guid.NewGuid():N}";
     private TreeDragRegistry? _registeredWith;
     private DragCoordinator? _registeredOuter;
+    private object? _registeredOuterPayload;
+    private string? _externalGroup;
     private ElementReference _rowElement;
     private FlareTreeItem? _registeredParent;
     private FlareTreeContext? _keyboardContext;
@@ -217,19 +231,49 @@
 
     private void SyncExternalSource()
     {
-        var coordinator = ExternalDraggable && TreeContext?.ExternalDragGroup is { } group
-            ? DragScope?.Resolve(group)
-            : null;
+        var context = TreeContext;
+        var scope = DragScope;
+        if (context is not { ExternalDrag: true } || ItemData is null || scope is null)
+        {
+            ClearExternalSource();
+            return;
+        }
+
+        var group = context.ExternalDragGroup;
+        var coordinator = scope.Resolve(group);
+        _externalGroup = group ?? scope.Coordinator.Group;
+
         if (!ReferenceEquals(coordinator, _registeredOuter))
         {
             _registeredOuter?.UnregisterSource(_dragId);
             _registeredOuter = coordinator;
+            _registeredOuterPayload = null;
         }
 
-        if (coordinator is not null)
+        if (!SamePayload(_registeredOuterPayload, ItemData))
         {
             coordinator.RegisterSource(_dragId, ItemData);
+            _registeredOuterPayload = ItemData;
         }
+    }
+
+    private void ClearExternalSource()
+    {
+        _registeredOuter?.UnregisterSource(_dragId);
+        _registeredOuter = null;
+        _registeredOuterPayload = null;
+        _externalGroup = null;
+    }
+
+    private static bool SamePayload(object? a, object? b) =>
+        ReferenceEquals(a, b) || (a is not null && a.Equals(b));
+
+    /// <summary>Marks the item as held by the enclosing context's keyboard gesture.</summary>
+    internal void SetExternalPicked(bool picked)
+    {
+        if (_picked == picked) return;
+        _picked = picked;
+        StateHasChanged();
     }
 
     // The context's lists are also the tree's keyboard model, so registration follows the rendered
@@ -301,6 +345,7 @@
 
     private async Task HandleKeyDownAsync(KeyboardEventArgs e)
     {
+        if (await HandleExternalDragKeyAsync(e)) return;
         if (await HandleKeyboardReorderAsync(e)) return;
 
         // Modifier chords belong to the host and the browser; the tree's own moves are bare keys.
@@ -366,6 +411,26 @@
         catch (Microsoft.JSInterop.JSException) { }
     }
 
+    // External drag belongs to the enclosing context's keyboard session: Alt+ArrowUp/Down picks the
+    // item up, then the same arrows/space/escape path every keyboard drag uses moves and commits it.
+    private async Task<bool> HandleExternalDragKeyAsync(KeyboardEventArgs e)
+    {
+        if (!ExternalDraggable || _registeredOuter is not { Keyboard: true, ItemKey: { } handler })
+            return false;
+
+        var source = new DragSource(this);
+        if (_registeredOuter.IsKeyboardPicked?.Invoke(source) == true)
+        {
+            if (e.Key == "Tab") return false;
+            await handler(source, e);
+            return true;
+        }
+
+        if (!e.AltKey || e.Key is not ("ArrowUp" or "ArrowDown")) return false;
+        await handler(source, e);
+        return true;
+    }
+
     // A tree item's plain Space/Enter and the arrows already select, expand and collapse, so its
     // reorder gesture adds Alt: Alt+ArrowUp/Down moves it one place among its siblings and raises the
     // same OnItemDrop the pointer path uses. Alt+Space is left alone - Windows opens the window menu on it.
@@ -392,8 +457,7 @@
     public override ValueTask DisposeAsync()
     {
         _registeredWith?.Unregister(_dragId);
-        _registeredOuter?.UnregisterSource(_dragId);
-        _registeredOuter = null;
+        ClearExternalSource();
         if (_keyboardContext is { } context)
         {
             context.ActiveChanged -= OnActiveChanged;

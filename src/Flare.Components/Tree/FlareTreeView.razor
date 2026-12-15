@@ -5,7 +5,7 @@
    with Both placement - the thirds of a row, which is where before/inside/after came from in the first
    place. The zone attributes go on the ul rather than on a FlareDropZone, because a div between a ul
    and its li is markup the browser rearranges. *@
-@if (ExternalDragGroup is null)
+@if (!_treeContext.ExternalDrag)
 {
     <FlareDragContext TPayload="object"
                       Group="@DragGroup"
@@ -33,7 +33,8 @@ else
     /// <summary>Enables reordering of tree items. Pointer drag-and-drop and a keyboard gesture both
     /// raise <see cref="OnItemDrop"/>. The keyboard gesture is Alt+ArrowUp/Down, which moves the focused
     /// item one place among its siblings; plain Space, Enter and the arrow keys keep their select,
-    /// expand and collapse meaning.</summary>
+    /// expand and collapse meaning. Ignored when <see cref="ExternalDrag"/> or <see cref="ExternalDragGroup"/>
+    /// is set.</summary>
     [Parameter] public bool Draggable { get; set; }
     /// <summary>Callback raised when an item is dropped on a valid target. Contains source item and target item.</summary>
     [Parameter] public EventCallback<TreeDropEventArgs> OnItemDrop { get; set; }
@@ -41,7 +42,28 @@ else
     [Parameter] public EventCallback<TreeDragEventArgs> OnItemDragStart { get; set; }
     /// <summary>Callback raised when an item drag ends.</summary>
     [Parameter] public EventCallback OnItemDragEnd { get; set; }
-    /// <summary>Drag group of an enclosing <see cref="FlareDragContext{TPayload}"/>. When set, the tree renders no context of its own and each item whose <see cref="FlareTreeItem.ItemData"/> is not null becomes a drag source in that group; items without item data stay non-draggable. The tree's own reordering stays off in this mode.</summary>
+    /// <summary>
+    /// Attaches the tree's items to an enclosing <see cref="FlareDragContext{TPayload}"/> instead of a
+    /// context of its own. When set (or when <see cref="ExternalDragGroup"/> is set), the tree renders
+    /// no drag context or drop zones, and each item whose <see cref="FlareTreeItem.ItemData"/> is not
+    /// null becomes a drag source in that context; items without item data stay non-draggable.
+    /// <see cref="FlareTreeItem.ItemData"/> must be assignable to the context's <c>TPayload</c>, or the
+    /// drop is refused. <see cref="Draggable"/>, <see cref="OnItemDrop"/>, <see cref="OnItemDragStart"/>
+    /// and <see cref="OnItemDragEnd"/> stay off in this mode, and with no enclosing context the items
+    /// are not draggable.
+    /// <para>
+    /// Pointer dragging works as usual. When the enclosing context has <see cref="FlareDragContext{TPayload}.KeyboardReorder"/>
+    /// on, a focused item joins its keyboard gesture: Alt+ArrowUp or Alt+ArrowDown picks it up, the
+    /// arrows move it between slots, space drops it and escape cancels.
+    /// </para>
+    /// </summary>
+    [Parameter] public bool ExternalDrag { get; set; }
+    /// <summary>
+    /// Drag group of an enclosing <see cref="FlareDragContext{TPayload}"/> the tree's items join.
+    /// Setting it enables the same external drag mode as <see cref="ExternalDrag"/>. The nearest
+    /// enclosing context declaring this group owns the items; an empty string names the default group.
+    /// When null while <see cref="ExternalDrag"/> is set, the nearest enclosing context is used.
+    /// </summary>
     [Parameter] public string? ExternalDragGroup { get; set; }
 
     internal const string DragGroup = "flare-tree";
@@ -54,22 +76,25 @@ else
     private readonly TreeDragRegistry _dragRegistry = new();
 
     // Single cascading context for the whole tree (drag config + callbacks + registry). Built once;
-    // [Parameter]s are applied before OnInitialized, and the cascade is fixed, matching the prior behaviour.
+    // its drag mode is refreshed on every parameter set so toggling the parameters does not leave the
+    // cascade and the markup disagreeing.
     private FlareTreeContext _treeContext = default!;
+
+    private RenderFragment? _treeContent;
+    private RenderFragment TreeContent => _treeContent ??= BuildTreeContent();
 
     private string? _announcementKey;
     private object[] _announcementArguments = [];
     private string _announcement => _announcementKey is null ? "" : CoreText[_announcementKey, _announcementArguments].Value;
+
+    private bool ExternalMode => ExternalDrag || ExternalDragGroup is not null;
 
     protected override void OnInitialized()
     {
         base.OnInitialized();
         _treeContext = new FlareTreeContext
         {
-            Draggable = Draggable && ExternalDragGroup is null,
-            ExternalDragGroup = ExternalDragGroup,
             DragRegistry = _dragRegistry,
-            OnItemDrop = OnItemDrop,
             Announce = (key, arguments) =>
             {
                 _announcementKey = key;
@@ -77,15 +102,30 @@ else
                 StateHasChanged();
             },
         };
+        SyncContext();
     }
 
-    private RenderFragment TreeContent => @<text>
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        SyncContext();
+    }
+
+    private void SyncContext()
+    {
+        _treeContext.Draggable = Draggable && !ExternalMode;
+        _treeContext.ExternalDrag = ExternalMode;
+        _treeContext.ExternalDragGroup = ExternalDragGroup;
+        _treeContext.OnItemDrop = OnItemDrop;
+    }
+
+    private RenderFragment BuildTreeContent() => @<text>
         <ul class="@BuildCssClass()" role="tree"
             aria-label="@AriaLabel"
             aria-multiselectable="@(MultiSelect ? "true" : null)"
             style="@Style"
-            data-flare-drop="@(Draggable && ExternalDragGroup is null ? RootZone : null)"
-            data-flare-drag-group="@(Draggable && ExternalDragGroup is null ? DragGroup : null)"
+            data-flare-drop="@(_treeContext.Draggable ? RootZone : null)"
+            data-flare-drag-group="@(_treeContext.Draggable ? DragGroup : null)"
             data-flare-drop-placement="both"
             @attributes="AdditionalAttributes">
             <CascadingValue Value="1" Name="Level" IsFixed>

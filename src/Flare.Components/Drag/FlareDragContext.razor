@@ -5,7 +5,7 @@
 
 <CascadingValue Value="_scope" IsFixed>
     <div @ref="_root" class="@BuildCssClass()" style="@Style"
-         data-flare-drag-context-group="@(Group ?? "")" @attributes="AdditionalAttributes">
+         data-flare-drag-context-group="@_coordinator.Group" @attributes="AdditionalAttributes">
         @ChildContent
         @if (KeyboardReorder)
         {
@@ -58,7 +58,9 @@
 
     /// <summary>
     /// Default group for the draggables and zones beneath this context. Items only see zones of their
-    /// own group, so one context can hold two unrelated sets of things.
+    /// own group, so one context can hold two unrelated sets of things. In nested contexts a group
+    /// that matches an enclosing context assigns an item or zone to the nearest context that declares
+    /// it; two nested contexts with the same group shadow each other, nearest winning.
     /// </summary>
     [Parameter] public string? Group { get; set; }
 
@@ -80,13 +82,17 @@
     [Parameter] public Func<string, IReadOnlyList<DragZoneOrder>>? ItemOrder { get; set; }
 
     /// <summary>
-    /// Whether <see cref="FlareDraggable"/> items can be reordered from the keyboard: space picks one
+    /// Whether items can be reordered from the keyboard: space picks a <see cref="FlareDraggable"/>
     /// up, the arrows move it, space drops it, escape cancels. On by default - an item that only a
     /// pointer can move is a control half the readers cannot use.
     /// <para>
-    /// It makes every item a tab stop, which is right for a board and wrong for a list of a thousand;
-    /// turn it off there and give the list its own roving focus. Items a host component renders itself
-    /// (a data grid's rows, a tree's nodes) are not covered - their keys already mean something.
+    /// It makes every <see cref="FlareDraggable"/> a tab stop, which is right for a board and wrong
+    /// for a list of a thousand; turn it off there and give the list its own roving focus. Tree items
+    /// attached through <see cref="FlareTreeView.ExternalDrag"/> or
+    /// <see cref="FlareTreeView.ExternalDragGroup"/> join the same gesture using Alt+ArrowUp or
+    /// Alt+ArrowDown, because their plain keys already belong to the tree. Items a host component
+    /// renders itself for its own reordering (a data grid's rows, a tree's nodes in its own context)
+    /// are not covered - their keys already mean something.
     /// </para>
     /// </summary>
     [Parameter] public bool KeyboardReorder { get; set; } = true;
@@ -107,13 +113,16 @@
     protected override void OnInitialized()
     {
         _coordinator = new DragCoordinator { Group = Group ?? "" };
+        _coordinator.ItemKey = HandleItemKeyAsync;
+        _coordinator.IsKeyboardPicked = IsKeyboardPicked;
         _scope = new DragContextScope(_coordinator, ParentScope);
     }
 
     protected override void OnParametersSet()
     {
+        _coordinator.Group = Group ?? "";
         _coordinator.Keyboard = KeyboardReorder;
-        _coordinator.ItemKey = HandleItemKeyAsync;
+        _scope.Parent = ParentScope;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -278,7 +287,7 @@
     // being moved - the same index the pointer path reports, so both paths hand OnDrop the same thing.
     private readonly record struct KeyboardSlot(string Target, int Index, string? OverId);
 
-    private FlareDraggable? _picked;
+    private DragSource? _picked;
     private readonly List<KeyboardSlot> _slots = [];
     private readonly Dictionary<string, int> _slotCounts = new(StringComparer.Ordinal);
     private int _slot;
@@ -292,10 +301,20 @@
     public Task OnKeyboardReorderAsync(string key) => _picked is { } item
         ? HandleItemKeyAsync(item, new KeyboardEventArgs { Key = key }) : Task.CompletedTask;
 
-    private async Task HandleItemKeyAsync(FlareDraggable item, KeyboardEventArgs e)
+    private bool IsKeyboardPicked(DragSource source) => _picked is { } picked && picked.SameAs(source);
+
+    private async Task HandleItemKeyAsync(DragSource item, KeyboardEventArgs e)
     {
         if (!KeyboardReorder || item.Disabled) return;
-        var held = ReferenceEquals(_picked, item);
+        var held = _picked is { } current && current.SameAs(item);
+
+        // A tree item's plain keys belong to the tree, so its keyboard drag starts with the tree's own
+        // reorder modifier instead of Space. Once picked, it follows the same arrows/space/escape path.
+        if (!held && item.IsTreeItem && _picked is null && e.AltKey && e.Key is "ArrowUp" or "ArrowDown")
+        {
+            await PickUpAsync(item);
+            return;
+        }
 
         switch (e.Key)
         {
@@ -315,12 +334,12 @@
         }
     }
 
-    private async Task PickUpAsync(FlareDraggable item)
+    private async Task PickUpAsync(DragSource item)
     {
-        if (!TryResolve(item.ItemId, out var payload, out _)) return;
+        if (!TryResolve(item.Id, out var payload, out _)) return;
 
         IReadOnlyList<DragZoneOrder> order;
-        try { order = ItemOrder?.Invoke(item.GroupName) ?? await DragDrop.ItemOrderAsync(_root, item.GroupName); }
+        try { order = ItemOrder?.Invoke(item.Group) ?? await DragDrop.ItemOrderAsync(_root, item.Group); }
         catch (InvalidOperationException) { return; }
         catch (JSDisconnectedException) { return; }
         catch (JSException) { return; }
@@ -328,26 +347,41 @@
         var allowed = AllowedTargets(payload);
         _slots.Clear();
         _slotCounts.Clear();
+        var sourceId = item.Id;
 
-        foreach (var zone in order)
+        for (var z = 0; z < order.Count; z++)
         {
+            var zone = order[z];
             if (allowed is not null && !allowed.Permits(zone.Target)) continue;
-            var others = zone.Items.Where(i => !string.Equals(i, item.ItemId, StringComparison.Ordinal)).ToList();
-            _slotCounts[zone.Target] = others.Count + 1;
-            for (var i = 0; i <= others.Count; i++)
-                _slots.Add(new KeyboardSlot(zone.Target, i, i < others.Count ? others[i] : null));
+            var items = zone.Items;
+            var sourceAt = IndexIn(items, sourceId);
+            var others = items.Count - (sourceAt >= 0 ? 1 : 0);
+            _slotCounts[zone.Target] = others + 1;
+            for (var i = 0; i <= others; i++)
+            {
+                var overId = i < others
+                    ? items[sourceAt >= 0 && i >= sourceAt ? i + 1 : i]
+                    : null;
+                _slots.Add(new KeyboardSlot(zone.Target, i, overId));
+            }
         }
 
         if (_slots.Count == 0) return;
 
         // Start where the item already sits, so the first arrow press is a step and not a jump.
         _slot = 0;
-        var home = order.FirstOrDefault(z => IndexIn(z.Items, item.ItemId) >= 0);
-        if (home is not null)
+        for (var z = 0; z < order.Count; z++)
         {
-            var at = _slots.FindIndex(x =>
-                string.Equals(x.Target, home.Target, StringComparison.Ordinal) && x.Index == IndexIn(home.Items, item.ItemId));
-            if (at >= 0) _slot = at;
+            var home = order[z];
+            var homeIndex = IndexIn(home.Items, sourceId);
+            if (homeIndex < 0) continue;
+            for (var s = 0; s < _slots.Count; s++)
+                if (string.Equals(_slots[s].Target, home.Target, StringComparison.Ordinal) && _slots[s].Index == homeIndex)
+                {
+                    _slot = s;
+                    break;
+                }
+            break;
         }
 
         _picked = item;
@@ -375,13 +409,12 @@
 
     private async Task CommitAsync()
     {
-        var item = _picked;
-        if (item is null || _slots.Count == 0) return;
+        if (_picked is not { } item || _slots.Count == 0) return;
 
         var slot = _slots[_slot];
         var position = ItemOrder is null ? _slot + 1 : slot.Index + 1;
 
-        if (OnDrop.HasDelegate && TryResolve(item.ItemId, out var payload, out var sourceZone))
+        if (OnDrop.HasDelegate && TryResolve(item.Id, out var payload, out var sourceZone))
         {
             var hasOver = TryResolve(slot.OverId, out var overPayload, out _);
             await OnDrop.InvokeAsync(new FlareDropEventArgs<TPayload>
@@ -401,7 +434,7 @@
 
     private async Task ReleaseAsync(string key, params object[] arguments)
     {
-        _picked?.SetPicked(false);
+        if (_picked is { } picked) picked.SetPicked(false);
         _picked = null;
         _slots.Clear();
         _slotCounts.Clear();
@@ -419,12 +452,12 @@
 
     private async Task ShowHintAsync()
     {
-        if (_picked is null) return;
+        if (_picked is not { } picked) return;
         var slot = _slots[_slot];
         try
         {
-            if (ItemOrder is null) await DragDrop.ShowDropHintAsync(_root, slot.Target, slot.Index, _picked.ItemId);
-            else await DragDrop.ShowDropHintAsync(_root, slot.Target, slot.Index, _picked.ItemId, slot.OverId);
+            if (ItemOrder is null) await DragDrop.ShowDropHintAsync(_root, slot.Target, slot.Index, picked.Id);
+            else await DragDrop.ShowDropHintAsync(_root, slot.Target, slot.Index, picked.Id, slot.OverId);
         }
         catch (InvalidOperationException) { }
         catch (JSDisconnectedException) { }

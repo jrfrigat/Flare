@@ -260,7 +260,9 @@ All real component names (consult the [API Reference](../api/README.md) for each
 `FlareRibbon` (+ `FlareRibbonTab`, `FlareRibbonGroup`, `FlareRibbonButton`, `FlareRibbonDropdown`,
 `FlareRibbonSeparator`).
 
-**Drag and drop:** `FlareDragContext`, `FlareDraggable`, `FlareDropZone`.
+**Drag and drop:** `FlareDragContext`, `FlareDraggable`, `FlareDropZone`. Tree items join an enclosing
+context through `FlareTreeView.ExternalDrag` / `ExternalDragGroup` (pointer and, with the context's
+`KeyboardReorder`, Alt+ArrowUp/Down keyboard drag), and pointer drops carry `ClientX` / `ClientY`.
 
 **Separate packages:** `FlareKanban`, `FlareVideoPlayer`, `FlareRichTextEditor`, `FlareCarousel`,
 `FlareTransfer`, `FlareQrCode`, `FlareBarcode`, `FlareQueryBuilder`, `FlareQueryEditor`.

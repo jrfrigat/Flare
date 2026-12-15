@@ -21,21 +21,23 @@ import { bindKeyboardDrag, showKeyboardHint, endKeyboardHint } from './flare-dra
 
 const ITEM = '[data-flare-drag]';
 const ZONE = '[data-flare-drop]';
-const CONTEXT = '.flare-drag-context';
+const CONTEXT_CLASS = 'flare-drag-context';
+const CONTEXT = '.' + CONTEXT_CLASS;
 const HIT = ':scope > [data-flare-drag-hit]';
 const HANDLE = '[data-flare-drag-handle]';
 
 // A context owns the items and zones of its own group. An item whose group names an enclosing
 // context's group belongs to that enclosing context even when a context of another group sits
-// between them; without a matching enclosing context it stays with the nearest one, which is how an
-// explicit group override inside a single context has always behaved.
+// between them; two contexts with the same group shadow each other, nearest winning. Without a
+// matching enclosing context it stays with the nearest one, which is how an explicit group override
+// inside a single context has always behaved.
 function _ownerContext(el, group) {
     const nearest = el.closest(CONTEXT);
     if (!nearest) return null;
     const wanted = group || '';
     if ((nearest.dataset.flareDragContextGroup || '') === wanted) return nearest;
     for (let parent = nearest.parentElement; parent; parent = parent.parentElement) {
-        if (parent.classList?.contains('flare-drag-context') &&
+        if (parent.classList.contains(CONTEXT_CLASS) &&
             (parent.dataset.flareDragContextGroup || '') === wanted) {
             return parent;
         }
@@ -262,7 +264,7 @@ function _autoScroll(x, y) {
 //   dotNetRef: OnDragStartAsync(sourceId) -> { allow?: string[], deny?: string[] } | null
 //              (null = every zone in the group; allow is the .NET side's list and can only name zones
 //               registered there, deny names zones it knows of but only this side can enumerate)
-//              OnDropAsync(sourceId, targetId, index, edge, overId)
+//              OnDropAsync(sourceId, targetId, index, edge, overId, clientX, clientY)
 //              OnDragEndAsync()   - once at the end of every drag, dropped or not
 export function registerDragContext(root, dotNetRef) {
     if (!root) return;
@@ -416,17 +418,18 @@ export function registerDragContext(root, dotNetRef) {
             update();
         },
         onCancel: abort,
-        onEnd() {
+        onEnd(e) {
             if (!drag) return;
             const hit = drag.hit;
             const sourceId = drag.sourceId;
-            const pointer = { x: drag.pointer.x, y: drag.pointer.y };
+            const clientX = typeof e?.clientX === 'number' ? e.clientX : drag.pointer.x;
+            const clientY = typeof e?.clientY === 'number' ? e.clientY : drag.pointer.y;
             cleanup();
             if (hit) {
                 dotNetRef.invokeMethodAsync(
                     'OnDropAsync', sourceId, hit.zone.id, hit.index, hit.edge,
                     hit.overEl ? hit.overEl.dataset.flareDrag : null,
-                    pointer.x, pointer.y).catch(() => { });
+                    clientX, clientY).catch(() => { });
             }
             dotNetRef.invokeMethodAsync('OnDragEndAsync').catch(() => { });
         },

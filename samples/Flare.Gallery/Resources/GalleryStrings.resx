@@ -6480,4 +6480,15 @@ Read the card, check the tests, and report what is left.</value>
   <data name="TextField_Editing" xml:space="preserve"><value>Editing…</value></data>
   <data name="TextField_NativePatternHelp" xml:space="preserve"><value>Native pattern validation; email keyboard on mobile.</value></data>
   <data name="Otp_ErrorIncorrectCode" xml:space="preserve"><value>That code is incorrect.</value></data>
+  <data name="Tree_ExternalDrag" xml:space="preserve"><value>External drag into an enclosing context</value></data>
+  <data name="Tree_ExternalDragTree" xml:space="preserve"><value>Objects</value></data>
+  <data name="Tree_ExternalDragDrop" xml:space="preserve"><value>Destination</value></data>
+  <data name="Tree_ExternalDragOrders" xml:space="preserve"><value>Orders</value></data>
+  <data name="Tree_ExternalDragInvoices" xml:space="preserve"><value>Invoices</value></data>
+  <data name="Tree_ExternalDragShipments" xml:space="preserve"><value>Shipments</value></data>
+  <data name="Tree_ExternalDragCustomers" xml:space="preserve"><value>Customers</value></data>
+  <data name="Tree_ExternalDragEmpty" xml:space="preserve"><value>Drop a tree item here.</value></data>
+  <data name="Tree_ExternalDragHint" xml:space="preserve"><value>Drag a tree item onto the panel, or focus a row and press Alt+ArrowUp or Alt+ArrowDown to pick it up; the arrows move between slots, space drops it and escape cancels. The panel shows the payload and the pointer coordinates carried by the drop.</value></data>
+  <data name="Tree_ExternalDragDroppedFormat" xml:space="preserve"><value>Dropped {0} on {1} at pointer ({2}, {3}).</value></data>
+  <data name="Tree_ExternalDragKeyboardFormat" xml:space="preserve"><value>Dropped {0} on {1} from the keyboard.</value></data>
 </root>

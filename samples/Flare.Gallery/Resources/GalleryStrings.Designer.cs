@@ -18860,5 +18860,27 @@ namespace Flare.Gallery.Resources {
         public static string TextField_NativePatternHelp => ResourceManager.GetString("TextField_NativePatternHelp", resourceCulture);
         /// <summary>That code is incorrect.</summary>
         public static string Otp_ErrorIncorrectCode => ResourceManager.GetString("Otp_ErrorIncorrectCode", resourceCulture);
+        /// <summary>External drag into an enclosing context</summary>
+        public static string Tree_ExternalDrag => ResourceManager.GetString("Tree_ExternalDrag", resourceCulture);
+        /// <summary>Objects</summary>
+        public static string Tree_ExternalDragTree => ResourceManager.GetString("Tree_ExternalDragTree", resourceCulture);
+        /// <summary>Destination</summary>
+        public static string Tree_ExternalDragDrop => ResourceManager.GetString("Tree_ExternalDragDrop", resourceCulture);
+        /// <summary>Orders</summary>
+        public static string Tree_ExternalDragOrders => ResourceManager.GetString("Tree_ExternalDragOrders", resourceCulture);
+        /// <summary>Invoices</summary>
+        public static string Tree_ExternalDragInvoices => ResourceManager.GetString("Tree_ExternalDragInvoices", resourceCulture);
+        /// <summary>Shipments</summary>
+        public static string Tree_ExternalDragShipments => ResourceManager.GetString("Tree_ExternalDragShipments", resourceCulture);
+        /// <summary>Customers</summary>
+        public static string Tree_ExternalDragCustomers => ResourceManager.GetString("Tree_ExternalDragCustomers", resourceCulture);
+        /// <summary>Drop a tree item here.</summary>
+        public static string Tree_ExternalDragEmpty => ResourceManager.GetString("Tree_ExternalDragEmpty", resourceCulture);
+        /// <summary>Drag a tree item onto the panel, or focus a row and press Alt+ArrowUp or Alt+ArrowDown to pick it up; the arrows move between slots, space drops it and escape cancels. The panel shows the payload and the pointer coordinates carried by the drop.</summary>
+        public static string Tree_ExternalDragHint => ResourceManager.GetString("Tree_ExternalDragHint", resourceCulture);
+        /// <summary>Dropped {0} on {1} at pointer ({2}, {3}).</summary>
+        public static string Tree_ExternalDragDroppedFormat => ResourceManager.GetString("Tree_ExternalDragDroppedFormat", resourceCulture);
+        /// <summary>Dropped {0} on {1} from the keyboard.</summary>
+        public static string Tree_ExternalDragKeyboardFormat => ResourceManager.GetString("Tree_ExternalDragKeyboardFormat", resourceCulture);
     }
 }
