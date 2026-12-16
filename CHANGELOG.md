@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.73.1] - 2026-12-16
+
+### Added
+
+- `FlareDockWorkspace` closes a closable tab on a middle click when the press and release land on the same tab, honoring `CanClose` and `CanRequest`, and suppresses the browser's middle-click autoscroll over dock tabs.
+
 ## [0.73.0] - 2026-12-16
 
 ### Added
