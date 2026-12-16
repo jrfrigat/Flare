@@ -48,6 +48,28 @@ public class IdeSurfacesSmokeTests : FlareTestContext
 
         Assert.NotEmpty(cut.FindAll($".{Css.Classes.Ide.PropGrid.Root}"));
         Assert.NotEmpty(cut.FindAll($".{Css.Classes.Ide.PropGrid.Row}"));
+
+        var name = cut.Find($".{Css.Classes.Ide.PropGrid.Name}");
+        Assert.Equal("Width", name.TextContent.Trim());
+        Assert.Equal("Width", name.GetAttribute("title"));
+    }
+
+    [Fact]
+    public void PropertyGridItem_NameContentReplacesNameAndKeepsTooltip()
+    {
+        var cut = Render<FlarePropertyGridItem>(p => p
+            .Add(x => x.Name, "Text")
+            .Add(x => x.NameContent, b =>
+            {
+                b.OpenElement(0, "em");
+                b.AddContent(1, "Styled");
+                b.CloseElement();
+            }));
+
+        var name = cut.Find($".{Css.Classes.Ide.PropGrid.Name}");
+        Assert.NotNull(name.QuerySelector("em"));
+        Assert.Equal("Styled", name.TextContent.Trim());
+        Assert.Equal("Text", name.GetAttribute("title"));
     }
 
     // The surfaces that stand on their own. One test each rather than a Theory over types, because the

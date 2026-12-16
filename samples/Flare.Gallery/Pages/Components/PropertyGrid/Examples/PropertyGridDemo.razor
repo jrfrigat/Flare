@@ -2,13 +2,22 @@
 
 @* FlarePropertyGrid / FlarePropertyGridItem: a name/value property sheet whose values are plain text
    or any editor. Here each row hosts a real Flare input (field, select, checkbox, switch, numeric)
-   bound to a model, and the property sheet drives the live FlareButton preview on the right. *@
+   bound to a model, and the property sheet drives the live FlareButton preview on the right. The Text
+   row uses NameContent for a styled name while Name stays the tooltip. *@
 <FlareStack Row="true" Wrap="true" Gap="FlareSpacing.Medium" Align="FlareAlignItems.Start">
     <FlareCard Variant="CardVariant.Outlined" Width="320px" Padding="FlareSpacing.None">
         <FlarePropertyGrid Title="button1 (FlareButton)">
         <FlarePropertyGridItem Name="(Name)" Value="button1" />
-        <FlarePropertyGridItem Name="Text">
-            <FlareField TValue="string" Size="FlareSize.Sm" @bind-Value="_text" />
+        <FlarePropertyGridItem Name="@GalleryStrings.Ide_PropertyGrid_StyledNameTooltip">
+            <NameContent>
+                <FlareStack Row="true" Gap="FlareSpacing.XSmall" Align="FlareAlignItems.Center">
+                    <FlareText Element="span" Mono>@GalleryStrings.Ide_PropertyGrid_StyledName</FlareText>
+                    <FlareChip Label="@GalleryStrings.Ide_PropertyGrid_StyledNameType" Size="FlareSize.Sm" Color="FlareColor.Primary" />
+                </FlareStack>
+            </NameContent>
+            <ChildContent>
+                <FlareField TValue="string" Size="FlareSize.Sm" @bind-Value="_text" />
+            </ChildContent>
         </FlarePropertyGridItem>
         <FlarePropertyGridItem Name="Variant">
             <FlareSelect TValue="ButtonVariant" Size="FlareSize.Sm"

@@ -984,6 +984,15 @@
   <data name="Ide_PropertyGrid_Desc" xml:space="preserve">
     <value>FlarePropertyGrid - a name/value property sheet whose values are plain text or any editor.</value>
   </data>
+  <data name="Ide_PropertyGrid_StyledName" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Ide_PropertyGrid_StyledNameTooltip" xml:space="preserve">
+    <value>Button label</value>
+  </data>
+  <data name="Ide_PropertyGrid_StyledNameType" xml:space="preserve">
+    <value>string</value>
+  </data>
   <data name="Ide_Backstage_Title" xml:space="preserve">
     <value>Backstage</value>
   </data>

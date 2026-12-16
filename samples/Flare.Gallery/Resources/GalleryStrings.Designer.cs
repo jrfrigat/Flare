@@ -6184,6 +6184,15 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("Ide_PropertyGrid_Desc", resourceCulture);
             }
         }
+
+        /// <summary>Localized text for the styled Text property name in the property grid demo.</summary>
+        public static string Ide_PropertyGrid_StyledName => ResourceManager.GetString("Ide_PropertyGrid_StyledName", resourceCulture);
+
+        /// <summary>Localized text for the tooltip on the styled Text property row.</summary>
+        public static string Ide_PropertyGrid_StyledNameTooltip => ResourceManager.GetString("Ide_PropertyGrid_StyledNameTooltip", resourceCulture);
+
+        /// <summary>Localized text for the type chip beside the styled property name.</summary>
+        public static string Ide_PropertyGrid_StyledNameType => ResourceManager.GetString("Ide_PropertyGrid_StyledNameType", resourceCulture);
         
         /// <summary>Localized text for settings document.</summary>
         public static string Ide_Settings_Title => ResourceManager.GetString("Ide_Settings_Title", resourceCulture);
