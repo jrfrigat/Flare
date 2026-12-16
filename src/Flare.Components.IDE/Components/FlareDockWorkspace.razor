@@ -13,7 +13,7 @@
                 if (rail.Mode == DockSidePanelMode.Overlay && OverlayDismissed.HasDelegate)
                 {
                     <button @key="@($"{rail.Side}-dismiss")" type="button" tabindex="-1" class="@DockCss.OverlayDismiss"
-                            aria-label="@Text("Dock_DismissOverlay")"
+                            aria-label="@Text("Dock_DismissOverlay")" data-flare-drag-through
                             @onclick="() => DismissOverlayAsync(rail.Side)"></button>
                 }
                 <div @key="rail.Side" id="@RailId(rail.Side)" tabindex="-1" class="@DockCss.Rail"

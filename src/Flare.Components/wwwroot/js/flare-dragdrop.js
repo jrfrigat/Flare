@@ -25,6 +25,7 @@ const CONTEXT_CLASS = 'flare-drag-context';
 const CONTEXT = '.' + CONTEXT_CLASS;
 const HIT = ':scope > [data-flare-drag-hit]';
 const HANDLE = '[data-flare-drag-handle]';
+const THROUGH = '[data-flare-drag-through]';
 const REFUSED_ZONE = Symbol('refused-zone');
 
 // A context owns the items and zones of its own group. An item whose group names an enclosing
@@ -117,22 +118,22 @@ function _hitTest(drag, x, y) {
     const top = document.elementFromPoint(x, y);
     if (!top) return null;
 
-    const topZone = _zoneFor(drag, top);
-    if (topZone === REFUSED_ZONE) return null;
-    if (topZone) return _hitTestInZone(drag, top, topZone, x, y);
-
-    // A transparent auto-hide backdrop (for example a dock overlay-dismiss button) sits above the
-    // canvas without owning a zone. Look below it for a zone the drag belongs to, unless the blocker
-    // is a dialog, a modal backdrop or an open popover, which must keep eating the drop.
+    // A transparent auto-hide backdrop (a dock overlay-dismiss button) sits above the canvas without
+    // owning a zone. Only an element marked data-flare-drag-through is transparent to a drop; the
+    // first element below it that is not marked decides the hit. Everything else blocks the drop.
+    if (!top.closest(THROUGH)) return _hitTarget(drag, top, x, y);
     if (typeof document.elementsFromPoint !== 'function') return null;
-    if (top.closest('[data-flare-backdrop], [role="dialog"], [popover]')) return null;
     for (const el of document.elementsFromPoint(x, y)) {
-        if (el === top) continue;
-        const zoneEl = _zoneFor(drag, el);
-        if (zoneEl === REFUSED_ZONE) return null;
-        if (zoneEl) return _hitTestInZone(drag, el, zoneEl, x, y);
+        if (el.closest(THROUGH)) continue;
+        return _hitTarget(drag, el, x, y);
     }
     return null;
+}
+
+function _hitTarget(drag, el, x, y) {
+    const zoneEl = _zoneFor(drag, el);
+    if (!zoneEl || zoneEl === REFUSED_ZONE) return null;
+    return _hitTestInZone(drag, el, zoneEl, x, y);
 }
 
 function _hitTestInZone(drag, el, zoneEl, x, y) {

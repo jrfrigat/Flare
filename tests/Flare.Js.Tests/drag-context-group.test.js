@@ -273,6 +273,7 @@ it('reaches the drop zone under a transparent auto-hide dismissal backdrop', () 
     const context = nestedZoneBoard('into');
     const blocker = document.createElement('button');
     blocker.className = 'flare-dock__overlay-dismiss';
+    blocker.dataset.flareDragThrough = '';
     context.outer.append(blocker);
     document.elementFromPoint = () => blocker;
     document.elementsFromPoint = () => [blocker, context.zone];
@@ -285,13 +286,12 @@ it('reaches the drop zone under a transparent auto-hide dismissal backdrop', () 
         .toEqual(['OnDropAsync', 'source', 'canvas', -1, 'into', null, 80, 120]);
 });
 
-it('does not drop through a dialog or modal backdrop', () => {
+it('blocks a marked drag-through backdrop when elementsFromPoint is unavailable', () => {
     const context = nestedZoneBoard('into');
-    const blocker = document.createElement('div');
-    blocker.setAttribute('role', 'dialog');
+    const blocker = document.createElement('button');
+    blocker.dataset.flareDragThrough = '';
     context.outer.append(blocker);
     document.elementFromPoint = () => blocker;
-    document.elementsFromPoint = () => [blocker, context.zone];
 
     const callback = startNestedZoneDrag(context, () => blocker);
 
@@ -299,6 +299,30 @@ it('does not drop through a dialog or modal backdrop', () => {
     drag.hooks.get(context.outer).onEnd({ clientX: 80, clientY: 120 });
     expect(callback.invokeMethodAsync.mock.calls.find(([name]) => name === 'OnDropAsync')).toBeUndefined();
 });
+
+const opaqueOverlays = [
+    ['a modal backdrop', () => { const el = document.createElement('div'); el.dataset.flareBackdrop = ''; return el; }],
+    ['a dialog', () => { const el = document.createElement('div'); el.setAttribute('role', 'dialog'); return el; }],
+    ['a native dialog', () => document.createElement('dialog')],
+    ['an open popover', () => { const el = document.createElement('div'); el.setAttribute('popover', 'manual'); return el; }],
+    ['an arbitrary overlay', () => document.createElement('div')],
+];
+
+for (const [label, makeBlocker] of opaqueOverlays) {
+    it(`does not drop through ${label}`, () => {
+        const context = nestedZoneBoard('into');
+        const blocker = makeBlocker();
+        context.outer.append(blocker);
+        document.elementFromPoint = () => blocker;
+        document.elementsFromPoint = () => [blocker, context.zone];
+
+        const callback = startNestedZoneDrag(context, () => blocker);
+
+        expect(context.zone.classList.contains('flare-drop-zone--over')).toBe(false);
+        drag.hooks.get(context.outer).onEnd({ clientX: 80, clientY: 120 });
+        expect(callback.invokeMethodAsync.mock.calls.find(([name]) => name === 'OnDropAsync')).toBeUndefined();
+    });
+}
 
 it('keeps a nested zone of the same group as the nearest target', () => {
     const outer = document.createElement('div');
