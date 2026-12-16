@@ -25,6 +25,7 @@ const CONTEXT_CLASS = 'flare-drag-context';
 const CONTEXT = '.' + CONTEXT_CLASS;
 const HIT = ':scope > [data-flare-drag-hit]';
 const HANDLE = '[data-flare-drag-handle]';
+const REFUSED_ZONE = Symbol('refused-zone');
 
 // A context owns the items and zones of its own group. An item whose group names an enclosing
 // context's group belongs to that enclosing context even when a context of another group sits
@@ -103,10 +104,11 @@ function _edgeOf(itemEl, placement, x, y, row) {
 }
 
 // The nearest ancestor zone taking part in this drag. A nested zone of another group must not hide an
-// outer zone the drag belongs to from the hit test.
+// outer zone the drag belongs to from the hit test; a zone refused for this drag stops the search.
 function _zoneFor(drag, el) {
     for (let zoneEl = el.closest(ZONE); zoneEl; zoneEl = zoneEl.parentElement?.closest(ZONE)) {
         if (drag.zones.has(zoneEl)) return zoneEl;
+        if (drag.refusedZones.has(zoneEl)) return REFUSED_ZONE;
     }
     return null;
 }
@@ -116,6 +118,7 @@ function _hitTest(drag, x, y) {
     if (!top) return null;
 
     const topZone = _zoneFor(drag, top);
+    if (topZone === REFUSED_ZONE) return null;
     if (topZone) return _hitTestInZone(drag, top, topZone, x, y);
 
     // A transparent auto-hide backdrop (for example a dock overlay-dismiss button) sits above the
@@ -126,6 +129,7 @@ function _hitTest(drag, x, y) {
     for (const el of document.elementsFromPoint(x, y)) {
         if (el === top) continue;
         const zoneEl = _zoneFor(drag, el);
+        if (zoneEl === REFUSED_ZONE) return null;
         if (zoneEl) return _hitTestInZone(drag, el, zoneEl, x, y);
     }
     return null;
@@ -414,6 +418,7 @@ export function registerDragContext(root, dotNetRef) {
                 sourceEl,
                 sourceId: sourceEl.dataset.flareDrag,
                 zones,
+                refusedZones: new Set(),
                 preview,
                 indicator: _makeIndicator(),
                 hit: null,
@@ -434,6 +439,7 @@ export function registerDragContext(root, dotNetRef) {
                 for (const [zoneEl, zone] of [...drag.zones]) {
                     if ((!allow || allow.has(zone.id)) && !(deny && deny.has(zone.id))) continue;
                     drag.zones.delete(zoneEl);
+                    drag.refusedZones.add(zoneEl);
                     zoneEl.classList.remove('flare-drop-zone--candidate', 'flare-drop-zone--over');
                 }
             }).catch(() => { });
