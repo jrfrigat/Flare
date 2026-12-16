@@ -5971,6 +5971,7 @@ public static class ComponentApiRegistry
             {
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"A custom value editor (overrides Value), e.g. an input or select.", null, false, false, false, @"FlarePropertyGridItem"),
                 new ApiParameterInfo(@"Name", @"string?", null, @"The property name shown in the left column.", null, false, false, false, @"FlarePropertyGridItem"),
+                new ApiParameterInfo(@"NameContent", @"RenderFragment?", null, @"Custom content for the name cell (overrides Name), while Name stays the tooltip.", null, false, false, false, @"FlarePropertyGridItem"),
                 new ApiParameterInfo(@"Value", @"string?", null, @"The property value shown when no ChildContent editor is supplied.", null, false, false, false, @"FlarePropertyGridItem"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),

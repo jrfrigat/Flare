@@ -10,6 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | A custom value editor (overrides Value), e.g. an input or select. |
 | `Name` | `string?` | `` | Parameter |  | The property name shown in the left column. |
+| `NameContent` | `RenderFragment?` | `` | Parameter |  | Custom content for the name cell (overrides Name), while Name stays the tooltip. |
 | `Value` | `string?` | `` | Parameter |  | The property value shown when no ChildContent editor is supplied. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

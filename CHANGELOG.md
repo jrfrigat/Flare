@@ -3,6 +3,23 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.73.0] - 2026-12-16
+
+### Added
+
+- `FlarePropertyGridItem` accepts `NameContent` to render styled markup in the property name cell while `Name` remains the tooltip text.
+
+### Changed
+
+- Drag hit testing passes through only an element marked with `data-flare-drag-through`; the dock auto-hide dismissal backdrop carries it, while every other overlay (including native dialogs) blocks a drop.
+
+### Fixed
+
+- Drag hit testing finds an enclosing drop zone when the nested zone under the pointer belongs to another drag group, and an item inside that nested foreign zone counts as the outer zone's background rather than one of its items.
+- A foreign nested zone inside an outer drop item still targets that outer item, while a foreign zone inside the dragged item is a no-op.
+- A drop zone refused for the current drag (`CanDrop`, `Accepts`, `RefusedTargets`) stops the hit test instead of falling through to its enclosing zone.
+- A drop reaches the canvas under an auto-hide dock overlay dismissal backdrop instead of being swallowed by it.
+
 ## [0.72.0] - 2026-12-15
 
 ### Added
