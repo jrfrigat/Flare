@@ -46,7 +46,7 @@ public partial class FlareDockWorkspace
 
     private async Task TabMouseUpAsync(MouseEventArgs args, DockGroup group, string key)
     {
-        if (args.Button == 1 && CanCloseTab(group, key))
+        if (args.Button == 1 && _catalog[key].CanClose)
         {
             await CloseAsync(group, key);
         }

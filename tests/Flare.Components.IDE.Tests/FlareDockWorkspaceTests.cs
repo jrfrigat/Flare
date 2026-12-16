@@ -220,6 +220,42 @@ public sealed class FlareDockWorkspaceTests : FlareTestContext
     }
 
     [Fact]
+    public async Task MiddleMouseUpClosesAClosableTabAndCallsCanRequestOnce()
+    {
+        DockLayoutChange? change = null;
+        var checks = 0;
+        var cut = RenderWorkspace(new DockGroup("first", ["a", "b"], "a"),
+            requested => change = requested,
+            (action, key, _) =>
+            {
+                if (action == DockAction.Close && key == "b") checks++;
+                return true;
+            });
+        checks = 0;
+
+        await cut.Find("button[role=tab][aria-label=B]")
+            .TriggerEventAsync("onmouseup", new MouseEventArgs { Button = 1 });
+
+        Assert.Equal(DockAction.Close, change!.Action);
+        Assert.Equal("b", change.ItemKey);
+        Assert.Equal(1, checks);
+    }
+
+    [Fact]
+    public async Task MiddleMouseUpLeavesANonClosableTabOpen()
+    {
+        DockLayoutChange? change = null;
+        var items = new DockItem[] { new("a", "A"), new("b", "B", CanClose: false) };
+        var cut = RenderWorkspace(new DockGroup("first", ["a", "b"], "a"),
+            requested => change = requested, items: items);
+
+        await cut.Find("button[role=tab][aria-label=B]")
+            .TriggerEventAsync("onmouseup", new MouseEventArgs { Button = 1 });
+
+        Assert.Null(change);
+    }
+
+    [Fact]
     public async Task ArrowKeysMoveFocusBetweenTabs()
     {
         var module = JSInterop.SetupModule("./_content/Flare.Components.IDE/js/flare-dock.js");
