@@ -138,15 +138,18 @@ function _hitTest(drag, x, y) {
 function _hitTestInZone(drag, el, zoneEl, x, y) {
     const zone = drag.zones.get(zoneEl);
     const placement = zone.placement;
-    const closestItem = el.closest(ITEM);
+    // An item inside a nested zone this drag does not target is background of the outer zone, not one
+    // of its items: its own zone hides it from _ownItems, and it must not leak in as an over item. An
+    // outer item enclosing that nested zone is still the outer zone's item.
+    let itemEl = el.closest(ITEM);
+    while (itemEl && itemEl.closest(ZONE) !== zoneEl) {
+        if (itemEl === drag.sourceEl) return null;
+        itemEl = itemEl.parentElement?.closest(ITEM);
+    }
 
     // Over the item being dragged: there is nowhere for it to go, so nothing is indicated and a drop
     // here is a no-op rather than a move to a position it already occupies.
-    if (closestItem === drag.sourceEl) return null;
-
-    // An item inside a nested zone this drag does not target is background of the outer zone, not one
-    // of its items: its own zone hides it from _ownItems, and it must not leak in as an over item.
-    const itemEl = closestItem && closestItem.closest(ZONE) === zoneEl ? closestItem : null;
+    if (itemEl === drag.sourceEl) return null;
 
     // The index is reported in the list WITHOUT the dragged item, so it is the index the item ends up
     // at - which is what a reorder callback wants, and what an index counted in the current DOM (where

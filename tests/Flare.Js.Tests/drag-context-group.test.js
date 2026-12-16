@@ -118,7 +118,7 @@ it('leaves a group without an enclosing match with the nearest context', () => {
     expect(drag.hooks.get(nearest).filter({ target: source })).toBe(true);
 });
 
-function nestedZoneBoard(placement) {
+function nestedZoneBoard(placement, innerInItem = false) {
     const outer = document.createElement('div');
     outer.className = 'flare-drag-context';
     outer.dataset.flareDragContextGroup = 'objects';
@@ -146,13 +146,18 @@ function nestedZoneBoard(placement) {
     innerItem.textContent = 'Inner';
     innerZone.append(innerItem);
     innerContext.append(innerZone);
-    zone.append(outerItem, innerContext);
+    if (innerInItem) {
+        outerItem.append(innerContext);
+        zone.append(outerItem);
+    } else {
+        zone.append(outerItem, innerContext);
+    }
     outer.append(source, zone);
     document.body.append(outer);
     return { outer, source, zone, outerItem, innerZone, innerItem };
 }
 
-function startNestedZoneDrag(context, elementFromPoint, ruling = null) {
+function startNestedZoneDrag(context, elementFromPoint, ruling = null, source = context.source) {
     vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
     vi.stubGlobal('cancelAnimationFrame', vi.fn());
     document.elementFromPoint = elementFromPoint;
@@ -160,7 +165,7 @@ function startNestedZoneDrag(context, elementFromPoint, ruling = null) {
         invokeMethodAsync: vi.fn(name => Promise.resolve(name === 'OnDragStartAsync' ? ruling : null))
     };
     registerDragContext(context.outer, callback);
-    drag.hooks.get(context.outer).onStart({ target: context.source, clientX: 1, clientY: 1 });
+    drag.hooks.get(context.outer).onStart({ target: source, clientX: 1, clientY: 1 });
     drag.hooks.get(context.outer).onMove(5, 5, { clientX: 80, clientY: 120 });
     return callback;
 }
@@ -239,6 +244,29 @@ it('keeps the ordered outer zone position for an item inside a nested foreign zo
     drag.hooks.get(context.outer).onEnd({ clientX: 80, clientY: 120 });
     expect(callback.invokeMethodAsync.mock.calls.find(([name]) => name === 'OnDropAsync'))
         .toEqual(['OnDropAsync', 'source', 'canvas', 1, 'into', null, 80, 120]);
+});
+
+it('keeps the enclosing outer item as target when a foreign zone is nested inside it', () => {
+    const context = nestedZoneBoard('between', true);
+    const callback = startNestedZoneDrag(context, () => context.innerItem);
+
+    expect(context.outerItem.classList.contains('flare-draggable--drop-into')).toBe(true);
+    expect(context.innerItem.classList.contains('flare-draggable--drop-into')).toBe(false);
+
+    drag.hooks.get(context.outer).onEnd({ clientX: 80, clientY: 120 });
+    expect(callback.invokeMethodAsync.mock.calls.find(([name]) => name === 'OnDropAsync'))
+        .toEqual(['OnDropAsync', 'source', 'canvas', -1, 'into', 'outer-item', 80, 120]);
+});
+
+it('keeps a nested foreign zone inside the dragged item as a no-op', () => {
+    const context = nestedZoneBoard('into', true);
+    const callback = startNestedZoneDrag(context, () => context.innerItem, null, context.outerItem);
+
+    expect(context.zone.classList.contains('flare-drop-zone--over')).toBe(false);
+    expect(context.outerItem.classList.contains('flare-draggable--drop-into')).toBe(false);
+
+    drag.hooks.get(context.outer).onEnd({ clientX: 80, clientY: 120 });
+    expect(callback.invokeMethodAsync.mock.calls.find(([name]) => name === 'OnDropAsync')).toBeUndefined();
 });
 
 it('reaches the drop zone under a transparent auto-hide dismissal backdrop', () => {
