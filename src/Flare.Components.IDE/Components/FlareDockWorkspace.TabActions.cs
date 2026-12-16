@@ -44,6 +44,14 @@ public partial class FlareDockWorkspace
     private bool CanSplitTab(DockGroup group, string key) =>
         group.Items.Length > 1 && MayRequest(DockAction.Split, key, group.Key);
 
+    private async Task TabMouseUpAsync(MouseEventArgs args, DockGroup group, string key)
+    {
+        if (args.Button == 1 && CanCloseTab(group, key))
+        {
+            await CloseAsync(group, key);
+        }
+    }
+
     internal DockTabContext? CreateTabContext(string key, DockGroup group)
     {
         if (!_catalog.TryGetValue(key, out var item))

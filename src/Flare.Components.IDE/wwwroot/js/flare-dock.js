@@ -186,7 +186,7 @@ function groupFocusTarget(canvas, event) {
 export function register(canvas, callback) {
     unregister(canvas);
     if (!canvas || !callback) return;
-    const state = { resize: null, keyboard: null, focus: null, direction: [], outside: null,
+    const state = { resize: null, keyboard: null, middle: null, focus: null, direction: [], outside: null,
         headerResize: null, headerStyle: null, headerStyleSignature: '', tabFit: null, focusedGroup: null,
         observedHeaders: new Set() };
     const syncTabFit = () => {
@@ -269,6 +269,13 @@ export function register(canvas, callback) {
         if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) event.preventDefault();
     };
     canvas.addEventListener('keydown', state.keyboard);
+    // A middle click closes the tab; suppressing the press default stops the browser's autoscroll
+    // and middle-click paste before the matching mouseup reaches Blazor.
+    state.middle = event => {
+        if (event.button !== 1) return;
+        if (event.target.closest?.('[data-flare-dock-tabs] [role="tab"]')) event.preventDefault();
+    };
+    canvas.addEventListener('mousedown', state.middle);
     state.groupFocus = event => setFocusedGroup(canvas, state, groupFocusTarget(canvas, event));
     canvas.addEventListener('focusin', state.groupFocus);
     canvas.addEventListener('focusout', state.groupFocus);
@@ -300,6 +307,7 @@ export function unregister(canvas) {
     for (const observer of state.direction) observer.disconnect();
     document.removeEventListener('pointerdown', state.outside, true);
     canvas.removeEventListener('keydown', state.keyboard);
+    canvas.removeEventListener('mousedown', state.middle);
     canvas.removeEventListener('focusin', state.groupFocus);
     canvas.removeEventListener('focusout', state.groupFocus);
     for (const element of canvas.querySelectorAll('[data-flare-dock-focused]'))
