@@ -1,0 +1,100 @@
+{
+  "group": "packages",
+  "sourceLineUnion": {
+    "covered": 15626,
+    "valid": 36836,
+    "percent": 42.42
+  },
+  "perTfm": {
+    "net10.0": {
+      "covered": 15624,
+      "valid": 36833,
+      "percent": 42.42,
+      "branchCovered": 4855,
+      "branchValid": 22048
+    },
+    "net11.0": {
+      "covered": 13795,
+      "valid": 35765,
+      "percent": 38.57,
+      "branchCovered": 3789,
+      "branchValid": 20999
+    },
+    "net8.0": {
+      "covered": 13794,
+      "valid": 35763,
+      "percent": 38.57,
+      "branchCovered": 3788,
+      "branchValid": 20993
+    },
+    "net9.0": {
+      "covered": 13795,
+      "valid": 35765,
+      "percent": 38.57,
+      "branchCovered": 3789,
+      "branchValid": 20999
+    }
+  },
+  "categories": {
+    "authored": {
+      "Files": 573,
+      "Covered": 15626,
+      "Valid": 36836
+    },
+    "generated": {
+      "Files": 5,
+      "Covered": 5308,
+      "Valid": 5322
+    },
+    "tool": {
+      "Files": 8,
+      "Covered": 345,
+      "Valid": 770
+    }
+  },
+  "observedModules": [
+    "Flare",
+    "Flare.Abstractions",
+    "Flare.ApiDocGen",
+    "Flare.Components",
+    "Flare.Components.Barcode",
+    "Flare.Components.Carousel",
+    "Flare.Components.Gantt",
+    "Flare.Components.IDE",
+    "Flare.Components.Kanban",
+    "Flare.Components.Media",
+    "Flare.Components.QrCode",
+    "Flare.Components.Query",
+    "Flare.Components.RichTextEditor",
+    "Flare.Components.Scheduler",
+    "Flare.Components.Scheduler.Ical",
+    "Flare.Components.Transfer",
+    "Flare.Icons",
+    "Flare.Infrastructure",
+    "Flare.Theme.Aero",
+    "Flare.Theme.FluentUI2",
+    "Flare.Theme.FluentUI2.Tokens",
+    "Flare.Theme.LiquidGlass",
+    "Flare.Theme.MaterialDesign2",
+    "Flare.Theme.MaterialDesign3",
+    "Flare.Theme.MaterialDesign3.Tokens",
+    "Flare.Theme.MaterialDesign3Expressive",
+    "Flare.Theme.VisualStudio",
+    "Flare.Theming"
+  ],
+  "missingModules": [
+    "Flare.Icons.FluentUI.Svg",
+    "Flare.Icons.FontAwesome.Symbols",
+    "Flare.Icons.MaterialDesign2.Svg",
+    "Flare.Icons.MaterialDesign2.Symbols",
+    "Flare.Icons.MaterialDesign3.Svg",
+    "Flare.Icons.MaterialDesign3.Symbols"
+  ],
+  "missingProjects": [],
+  "missingTfms": [],
+  "partial": false,
+  "inputs": {
+    "files": 42,
+    "projects": 12
+  }
+}
