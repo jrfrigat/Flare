@@ -1219,7 +1219,7 @@
     <value>Cell Selection (Excel-like)</value>
   </data>
   <data name="DataGrid_CellSelectionDesc" xml:space="preserve">
-    <value>Drag or use Shift+Click or Shift+Arrow to select cells. Ctrl+A selects the filtered cells on all pages. Ctrl+C copies the selection as tab-separated text, Ctrl+Shift+C adds column titles, and Ctrl+V pastes. The shortcuts work regardless of keyboard layout. Enable with CellSelection.</value>
+    <value>Drag or use Shift+Click or Shift+Arrow to select cells. Ctrl+A selects filtered cells on all pages. Ctrl+C copies the range as a table and as tab-separated text, or as text alone if HTML copying is unavailable. Ctrl+Shift+C adds column titles, and Ctrl+V pastes. The shortcuts work in any keyboard layout. Enable with CellSelection.</value>
   </data>
   <data name="DataGrid_EditSelected" xml:space="preserve">
     <value>Edit selected</value>

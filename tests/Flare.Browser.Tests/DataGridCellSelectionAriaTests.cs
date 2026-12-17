@@ -9,8 +9,10 @@ namespace Flare.Browser.Tests;
 /// </summary>
 public sealed class DataGridCellSelectionAriaTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
-    [Fact]
-    public async Task GridShortcuts_SelectCopyAndPasteWithoutDependingOnTheTypedLetter()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task GridShortcuts_CopyWithPlainTextFallbackAndPasteWithoutDependingOnTheTypedLetter(bool richWrite)
     {
         await using var context = await fixture.Browser.NewContextAsync(new()
         {
@@ -25,21 +27,55 @@ public sealed class DataGridCellSelectionAriaTests(BrowserFixture fixture) : ICl
         Assert.Equal("", await page.EvaluateAsync<string>("() => getSelection().toString()"));
 
         await page.EvaluateAsync("""
-            () => {
-                const write = navigator.clipboard.writeText.bind(navigator.clipboard);
+            richWrite => {
+                const writeText = navigator.clipboard.writeText.bind(navigator.clipboard);
+                const write = navigator.clipboard.write.bind(navigator.clipboard);
                 navigator.clipboard.writeText = async text => {
-                    await write(text);
-                    document.body.dataset.gridClipboardWritten = 'true';
+                    await writeText(text);
+                    document.body.dataset.gridClipboardWritten = 'plain';
                 };
+                navigator.clipboard.write = async items => {
+                    if (!richWrite) throw new DOMException('Rich write denied', 'NotAllowedError');
+                    await write(items);
+                    document.body.dataset.gridClipboardWritten = 'rich';
+                };
+
+                const host = document.getElementById('page-background');
+                const rich = host.appendChild(document.createElement('div'));
+                rich.id = 'rich-paste';
+                rich.contentEditable = 'true';
+                const plain = host.appendChild(document.createElement('textarea'));
+                plain.id = 'plain-paste';
             }
-            """);
+            """, richWrite);
         await grid.DispatchEventAsync("keydown", new
         {
             code = "KeyC", key = "\u0421", ctrlKey = true, shiftKey = true, bubbles = true, cancelable = true,
         });
-        await Expect(page.Locator("body")).ToHaveAttributeAsync("data-grid-clipboard-written", "true");
-        Assert.Equal("Name\tCity\nAda\tLondon\nGrace\tNew York\nAlan\tManchester",
+        const string expected = "Name\tCity\nAda\tLondon\nGrace\tNew York\nAlan\tManchester";
+        await Expect(page.Locator("body")).ToHaveAttributeAsync("data-grid-clipboard-written", richWrite ? "rich" : "plain");
+        Assert.Equal(expected,
             (await page.EvaluateAsync<string>("() => navigator.clipboard.readText()")).ReplaceLineEndings("\n"));
+        var types = await page.EvaluateAsync<string[]>("async () => (await navigator.clipboard.read())[0].types");
+        Assert.Contains("text/plain", types);
+        Assert.Equal(richWrite, types.Contains("text/html", StringComparer.Ordinal));
+
+        var richTarget = page.Locator("#rich-paste");
+        await richTarget.PressAsync("Control+v");
+        if (richWrite)
+        {
+            await Expect(richTarget.Locator("table th")).ToHaveTextAsync(["Name", "City"]);
+            await Expect(richTarget.Locator("table td")).ToHaveTextAsync(["Ada", "London", "Grace", "New York", "Alan", "Manchester"]);
+        }
+        else
+        {
+            await Expect(richTarget).ToContainTextAsync("Manchester");
+            await Expect(richTarget.Locator("table")).ToHaveCountAsync(0);
+        }
+
+        var plainTarget = page.Locator("#plain-paste");
+        await plainTarget.PressAsync("Control+v");
+        await Expect(plainTarget).ToHaveValueAsync(expected);
 
         var firstCell = grid.GetByRole(AriaRole.Gridcell).First;
         await firstCell.ClickAsync();

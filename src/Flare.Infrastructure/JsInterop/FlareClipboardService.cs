@@ -5,8 +5,8 @@ namespace Flare.Components;
 
 /// <summary>Default <see cref="IFlareClipboard"/> over the browser clipboard.</summary>
 /// <remarks>
-/// Two JS surfaces, deliberately: <c>navigator.clipboard</c> is a browser global reached through the
-/// runtime, while the fallback and the read helper live in the Flare module and are reached through it.
+/// Plain text can use <c>navigator.clipboard.writeText</c> directly; rich writes, the fallback,
+/// and reads use the Flare module.
 /// </remarks>
 public sealed class FlareClipboardService : FlareJsModule, IFlareClipboard
 {
@@ -21,6 +21,18 @@ public sealed class FlareClipboardService : FlareJsModule, IFlareClipboard
     {
         try { await _js.InvokeVoidAsync("navigator.clipboard.writeText", text); }
         catch { await InvokeVoidAsync("FlareClipboardFallback.copy", text); }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask CopyHtmlAsync(string text, string html)
+    {
+        try
+        {
+            if (await InvokeAsync<bool>("FlareClipboardFallback.tryCopyHtml", text, html)) return;
+        }
+        catch (JSException) { }
+
+        await CopyAsync(text);
     }
 
     /// <summary>Reads the current text contents of the system clipboard.</summary>

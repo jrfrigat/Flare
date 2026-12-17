@@ -11,8 +11,10 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
     private sealed class CapturingClipboard : IFlareClipboard
     {
         public string? Text;
+        public string? Html;
         public string ReadText = string.Empty;
-        public ValueTask CopyAsync(string text) { Text = text; return default; }
+        public ValueTask CopyAsync(string text) { Text = text; Html = null; return default; }
+        public ValueTask CopyHtmlAsync(string text, string html) { Text = text; Html = html; return default; }
         public ValueTask<string> ReadAsync() => new(ReadText);
     }
 
@@ -85,7 +87,7 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
     }
 
     [Fact]
-    public async Task CtrlC_CopiesRangeAsTsv()
+    public async Task CtrlC_CopiesRangeAsTsvAndHtmlWithoutHeaders()
     {
         var clip = new CapturingClipboard();
         var cut = RenderGrid(clip);
@@ -95,6 +97,7 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
         await cut.Instance.HandleGridShortcutAsync("KeyC", false);
 
         Assert.Equal("r1\t1\nr2\t3", clip.Text);
+        Assert.Equal("<table><tbody><tr><td>r1</td><td>1</td></tr><tr><td>r2</td><td>3</td></tr></tbody></table>", clip.Html);
     }
 
     [Fact]
@@ -111,6 +114,8 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
         await cut.Instance.HandleGridShortcutAsync("KeyC", true);
 
         Assert.Equal("A\tB\n1\t2\n3\t4", clip.Text);
+        Assert.Equal("<table><thead><tr><th scope=\"col\">A</th><th scope=\"col\">B</th></tr></thead>" +
+            "<tbody><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></tbody></table>", clip.Html);
     }
 
     [Theory]
@@ -149,6 +154,8 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
         await cut.Instance.HandleGridShortcutAsync("KeyC", true);
 
         Assert.Equal("Data\tData\n2\tr1\n6\tr3", clip.Text);
+        Assert.Equal("<table><thead><tr><th scope=\"col\">Data</th><th scope=\"col\">Data</th></tr></thead>" +
+            "<tbody><tr><td>2</td><td>r1</td></tr><tr><td>6</td><td>r3</td></tr></tbody></table>", clip.Html);
         Assert.Equal(_rows[1], Assert.Single(selectedRows));
 
         Key(cut, "Escape");
@@ -160,17 +167,36 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
     {
         var clip = new CapturingClipboard();
         Services.AddSingleton<IFlareClipboard>(clip);
-        var value = "\u0442\u0435\u0441\u0442\tone\r\ntwo";
+        var value = "\u0442\u0435\u0441\u0442\t<img src=x>\r\n&\"'";
         var cut = Render<FlareDataGrid<Row>>(p => p
             .Add(x => x.Items, [new Row(value, 0, 0)])
             .Add(x => x.CellSelection, true)
-            .Add(x => x.Columns, Cols()));
+            .Add(x => x.ColumnDefinitions, [new DataGridColumn<Row> { Title = "<Name>", Value = row => row.Name }]));
         Assert.False(await cut.Instance.CopyCellRangeAsync());
         Key(cut, "ArrowDown");
         Assert.True(await cut.Instance.CopyCellRangeAsync());
         Assert.Equal(value, clip.Text);
         Assert.True(await cut.Instance.CopyCellRangeAsync(true));
-        Assert.Equal("Name\n" + value, clip.Text);
+        Assert.Equal("<Name>\n" + value, clip.Text);
+        Assert.Equal("<table><thead><tr><th scope=\"col\">&lt;Name&gt;</th></tr></thead><tbody>" +
+            "<tr><td>\u0442\u0435\u0441\u0442&#9;&lt;img src=x&gt;<br>&amp;&quot;&#39;</td></tr></tbody></table>", clip.Html);
+    }
+
+    [Fact]
+    public async Task HtmlOverBudget_StillCopiesCompletePlainText()
+    {
+        var clip = new CapturingClipboard();
+        Services.AddSingleton<IFlareClipboard>(clip);
+        var value = new string('<', 2_000_001);
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, [new Row(value, 0, 0)])
+            .Add(x => x.CellSelection, true)
+            .Add(x => x.Columns, Cols()));
+        Key(cut, "ArrowDown");
+
+        Assert.True(await cut.Instance.CopyCellRangeAsync());
+        Assert.Null(clip.Html);
+        Assert.Equal(value, clip.Text);
     }
 
     [Fact]

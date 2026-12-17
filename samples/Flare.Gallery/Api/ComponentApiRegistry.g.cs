@@ -2177,7 +2177,7 @@ public static class ComponentApiRegistry
             {
                 new ApiParameterInfo(@"Aggregates", @"IReadOnlyList<AggregateDefinition<TItem>>?", null, @"Aggregate definitions rendered as a footer row (Sum/Count/Average/Min/Max per column).", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"Bordered", @"bool", @"false", @"Draws vertical borders between columns.", null, false, false, false, @"FlareDataGrid"),
-                new ApiParameterInfo(@"CellSelection", @"bool", @"false", @"Enables Excel-like cell-range selection. With the grid focused, arrow keys move the active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection, click-drag and Shift+Click select with the mouse, and Ctrl+A selects the loaded filtered cells. Ctrl+C copies tab-separated text, Ctrl+Shift+C includes column titles, and Ctrl+V pastes tab-separated text.", null, false, false, false, @"FlareDataGrid"),
+                new ApiParameterInfo(@"CellSelection", @"bool", @"false", @"Enables Excel-like cell-range selection. With the grid focused, arrow keys move the active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection, click-drag and Shift+Click select with the mouse, and Ctrl+A selects the loaded filtered cells. Ctrl+C copies tab-separated text and an HTML table when supported, Ctrl+Shift+C includes column titles, and Ctrl+V pastes tab-separated text.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"ColumnDefinitions", @"IEnumerable<DataGridColumn<TItem>>?", null, @"Columns supplied as data instead of markup - generated from metadata, kept in a field, shared between grids or reordered in C#. Combines with Columns: markup columns come first (their band structure fixes their header positions), then these, and a definition whose Key a markup column already uses is ignored.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"ColumnOrder", @"IReadOnlyList<string>?", null, @"Controlled column display order by column key - Id, else SortKey, else Title (left to right). Columns not listed keep their declared order at the end. When set, treat the grid as controlled and update this value from OnColumnOrderChanged.", null, false, false, false, @"FlareDataGrid"),
                 new ApiParameterInfo(@"ColumnPickerMaxHeight", @"string?", null, @"Maximum height of the built-in column picker panel as a CSS length. Null uses the grid's --flare-datagrid-column-picker-max-height.", null, false, false, false, @"FlareDataGrid"),
@@ -2288,10 +2288,10 @@ public static class ComponentApiRegistry
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"ClearAllFiltersAsync", @"ClearAllFiltersAsync()", @"Task", null, @"Clears all filters.",
                     System.Array.Empty<ApiMethodParameter>()),
-                new ApiMethodInfo(@"CopyCellRangeAsync", @"CopyCellRangeAsync(bool includeHeaders)", @"Task<bool>", @"False without writing to the clipboard if no cells are selected or the result exceeds one million cells or four million UTF-16 code units.", @"Copies selected cells as tab-separated display text, in row and column display order.",
+                new ApiMethodInfo(@"CopyCellRangeAsync", @"CopyCellRangeAsync(bool includeHeaders)", @"Task<bool>", @"False without writing to the clipboard if no cells are selected or the result exceeds one million cells or four million UTF-16 code units.", @"Copies selected cells as tab-separated display text and, when supported, as an HTML table. Both representations use the same row and column order. Large HTML tables fall back to text without truncating the data.",
                     new ApiMethodParameter[]
                     {
-                        new ApiMethodParameter(@"includeHeaders", @"bool", @"Prepend the selected columns' text titles as the first row."),
+                        new ApiMethodParameter(@"includeHeaders", @"bool", @"Include the selected columns' titles as a header row."),
                     }),
                 new ApiMethodInfo(@"FilterByAsync", @"FilterByAsync(string columnKey, string value)", @"Task", null, @"Applies a filter command to the grid.",
                     new ApiMethodParameter[]

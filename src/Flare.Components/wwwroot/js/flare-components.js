@@ -65,6 +65,18 @@ export const flareField = {
 };
 
 export const FlareClipboardFallback = {
+    async tryCopyHtml(text, html) {
+        if (!navigator.clipboard?.write || typeof ClipboardItem !== 'function') return false;
+        try {
+            await navigator.clipboard.write([new ClipboardItem({
+                'text/plain': new Blob([text], { type: 'text/plain' }),
+                'text/html': new Blob([html], { type: 'text/html' }),
+            })]);
+            return true;
+        } catch (_) {
+            return false;
+        }
+    },
     copy: function (text) {
         var ta = document.createElement('textarea');
         ta.value = text;

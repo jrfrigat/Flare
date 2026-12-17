@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Text;
 using Microsoft.JSInterop;
 
@@ -7,6 +8,8 @@ public partial class FlareDataGrid<TItem>
 {
     private const int MaxClipboardCells = 1_000_000;
     private const int MaxClipboardCharacters = 4_000_000;
+    private const int MaxClipboardHtmlCharacters = 8_000_000;
+    private static readonly SearchValues<char> ClipboardHtmlEscapes = SearchValues.Create("&<>\"'\t\r\n");
 
     private int _allCellRowCount;
     private string? _shortcutTableId;
@@ -41,8 +44,10 @@ public partial class FlareDataGrid<TItem>
         return true;
     }
 
-    /// <summary>Copies selected cells as tab-separated display text, in row and column display order.</summary>
-    /// <param name="includeHeaders">Prepend the selected columns' text titles as the first row.</param>
+    /// <summary>Copies selected cells as tab-separated display text and, when supported, as an HTML
+    /// table. Both representations use the same row and column order. Large HTML tables fall back
+    /// to text without truncating the data.</summary>
+    /// <param name="includeHeaders">Include the selected columns' titles as a header row.</param>
     /// <returns>False without writing to the clipboard if no cells are selected or the result
     /// exceeds one million cells or four million UTF-16 code units.</returns>
     public async Task<bool> CopyCellRangeAsync(bool includeHeaders = false)
@@ -66,25 +71,70 @@ public partial class FlareDataGrid<TItem>
             return false;
 
         var text = new StringBuilder();
+        StringBuilder? html = new StringBuilder().Append("<table>");
+        html.Append(includeHeaders ? "<thead>" : "<tbody>");
         for (var r = includeHeaders ? firstRow - 1 : firstRow; r <= lastRow; r++)
         {
+            var header = r < firstRow;
+            html?.Append("<tr>");
             var first = true;
             for (var c = firstColumn; c <= lastColumn; c++)
             {
                 var col = columns[c];
                 if (col.ExcludeFromCellSelection) continue;
-                var value = r < firstRow ? col.Title : CellDisplayText(col, rows[r]);
+                var value = header ? col.Title : CellDisplayText(col, rows[r]);
                 if (value.Length > MaxClipboardCharacters - text.Length - (first ? 0 : 1)) return false;
                 if (!first) text.Append('\t');
                 text.Append(value);
+                if (html is not null && !TryAppendClipboardHtmlCell(html, value, header))
+                    html = null;
                 first = false;
             }
+            html?.Append(header ? "</tr></thead><tbody>" : "</tr>");
             if (r == lastRow) break;
             if (text.Length == MaxClipboardCharacters) return false;
             text.Append('\n');
         }
 
-        await Clipboard.CopyAsync(text.ToString());
+        const string end = "</tbody></table>";
+        var plain = text.ToString();
+        if (html is not null && html.Length <= MaxClipboardHtmlCharacters - end.Length)
+            await Clipboard.CopyHtmlAsync(plain, html.Append(end).ToString());
+        else
+            await Clipboard.CopyAsync(plain);
+        return true;
+    }
+
+    private static bool TryAppendClipboardHtmlCell(StringBuilder html, string text, bool header)
+    {
+        var open = header ? "<th scope=\"col\">" : "<td>";
+        var close = header ? "</th>" : "</td>";
+        var limit = MaxClipboardHtmlCharacters - close.Length;
+        if (text.Length > limit - html.Length - open.Length) return false;
+
+        html.Append(open);
+        ReadOnlySpan<char> rest = text;
+        while (rest.IndexOfAny(ClipboardHtmlEscapes) is var index && index >= 0)
+        {
+            var replacement = rest[index] switch
+            {
+                '&' => "&amp;",
+                '<' => "&lt;",
+                '>' => "&gt;",
+                '"' => "&quot;",
+                '\'' => "&#39;",
+                '\t' => "&#9;",
+                _ => "<br>",
+            };
+            if (index + replacement.Length > limit - html.Length) return false;
+            html.Append(rest[..index]);
+            html.Append(replacement);
+            var consumed = rest[index] == '\r' && index + 1 < rest.Length && rest[index + 1] == '\n' ? 2 : 1;
+            rest = rest[(index + consumed)..];
+        }
+
+        if (rest.Length > limit - html.Length) return false;
+        html.Append(rest).Append(close);
         return true;
     }
 
