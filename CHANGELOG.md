@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- A `FlareDataGrid` column order restored from `PersistStateKey` keeps a column added after the order was stored at its declared place before the following column instead of moving it to the end; an explicit `ColumnOrder` or `SetColumnOrderAsync` still keeps unlisted columns at the end. Columns that share a key are no longer dropped when an order lists that key.
+
 ## [0.73.2] - 2026-12-17
 
 ### Added

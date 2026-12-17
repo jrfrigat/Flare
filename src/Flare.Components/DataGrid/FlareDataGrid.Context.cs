@@ -110,6 +110,7 @@ public partial class FlareDataGrid<TItem>
     {
         _columnOrder.Clear();
         _columnOrder.AddRange(columnKeys);
+        _columnOrderFromSaved = false;
         RebuildGridColumns();
         await RaiseColumnOrderChangedAsync();
     }

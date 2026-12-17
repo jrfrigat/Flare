@@ -312,7 +312,8 @@ public partial class FlareDataGrid<TItem>
 
     /// <summary>When set, the grid persists sort, filter and column state (order, hidden columns,
     /// user-resized widths) to localStorage under this key. State is restored on component init and
-    /// saved on every user change.</summary>
+    /// saved on every user change. A saved column order keeps a column added after the order was stored
+    /// at its declared place before the following column instead of moving it to the end.</summary>
     [Parameter] public string? PersistStateKey { get; set; }
 
     // Fire on every user change so a host can rebuild an API query or persist layout. When an

@@ -219,8 +219,11 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private int _totalHeaderRows => _bandRowCount + 1;
     private List<DataGridColumn<TItem>> _gridColumns = [];
 
-    // Column reorder state (display order overlay by Title; survives RebuildGridColumns).
+    // Column reorder state (display order overlay by key; survives RebuildGridColumns).
     private readonly List<string> _columnOrder = [];
+    // True while _columnOrder was restored from PersistStateKey: a column declared after the order
+    // was stored then keeps its declared place beside the next listed column instead of moving to the end.
+    private bool _columnOrderFromSaved;
     private readonly Dictionary<string, string> _filters = new();
     private SortDirection _sortDir = SortDirection.None;
     private int _page;
@@ -347,12 +350,22 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
             FollowResultCount();
         }
         _selection = SelectedItems ?? _selection;
-        // Controlled column order: sync the internal overlay when the parameter differs.
-        if (ColumnOrder is not null && !ColumnOrder.SequenceEqual(_columnOrder))
+        // Controlled column order: sync the internal overlay when the parameter differs. A controlled
+        // order is explicit, so it keeps the documented rule (unlisted columns go to the end) even when
+        // it repeats a restored saved order.
+        if (ColumnOrder is not null)
         {
-            _columnOrder.Clear();
-            _columnOrder.AddRange(ColumnOrder);
-            MarkColumnsDirty();
+            if (_columnOrderFromSaved)
+            {
+                _columnOrderFromSaved = false;
+                MarkColumnsDirty();
+            }
+            if (!ColumnOrder.SequenceEqual(_columnOrder))
+            {
+                _columnOrder.Clear();
+                _columnOrder.AddRange(ColumnOrder);
+                MarkColumnsDirty();
+            }
         }
         // Controlled column visibility: mirror the parameter into the internal hidden set.
         if (HiddenColumns is not null && !_hiddenColumns.SetEquals(HiddenColumns))
@@ -680,6 +693,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
                 {
                     _columnOrder.Clear();
                     _columnOrder.AddRange(saved.ColumnOrder);
+                    _columnOrderFromSaved = true;
                 }
                 if (saved.HiddenColumns is { Count: > 0 })
                 {

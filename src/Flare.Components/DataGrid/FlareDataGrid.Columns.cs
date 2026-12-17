@@ -76,6 +76,7 @@ public partial class FlareDataGrid<TItem>
         }
         foreach (var node in _headerNodes) hash.Add(node);
         foreach (var key in _columnOrder) hash.Add(key);
+        hash.Add(_columnOrderFromSaved);
         foreach (var key in _hiddenColumns) hash.Add(key);
         return hash.ToHashCode();
     }
@@ -344,12 +345,13 @@ public partial class FlareDataGrid<TItem>
             for (var i = 0; i < leafOrder.Count; i++) leafIndex.TryAdd(leafOrder[i], i);
             list = [.. list.OrderBy(c => leafIndex.TryGetValue(c.Key, out var index) ? index : int.MaxValue)];
         }
-        // Apply the user/host column order overlay. Columns absent from it (declared after the order
-        // was saved) keep their place beside the declared neighbour that follows them, so a new leading
-        // column is not pushed behind a trailing filler column.
+        // Apply the user/host column order overlay. A restored saved order anchors the columns absent
+        // from it (declared after the order was stored) before the next listed column declared after
+        // them, so a new leading column is not pushed behind a trailing filler column. An explicit
+        // order from the host keeps the documented rule: unlisted columns go to the end.
         if (_columnOrder.Count > 0)
         {
-            list = ApplyColumnOrder(list, _columnOrder);
+            list = ApplyColumnOrder(list, _columnOrder, _columnOrderFromSaved);
         }
 
         _gridColumns = list;
@@ -366,46 +368,59 @@ public partial class FlareDataGrid<TItem>
         ColumnRebuildCount++;
     }
 
-    // Orders the declared columns by the saved overlay. Listed columns follow the saved order; an
-    // unlisted column sits immediately before the listed column that follows it in the declaration
-    // with the earliest saved position (or at the end when no listed column follows it).
-    private List<DataGridColumn<TItem>> ApplyColumnOrder(
+    // Orders the declared columns by an order overlay. Listed columns follow the overlay. With
+    // anchorUnlisted, a column whose key is absent (declared after a saved order was stored) sits
+    // immediately before the next listed column declared after it, or at the end when none follows;
+    // without it, absent columns keep their declared relative order at the end. Every column is
+    // returned exactly once, including columns that share a key.
+    private static List<DataGridColumn<TItem>> ApplyColumnOrder(
         List<DataGridColumn<TItem>> columns,
-        IReadOnlyList<string> order)
+        IReadOnlyList<string> order,
+        bool anchorUnlisted)
     {
         var orderIndex = new Dictionary<string, int>(order.Count, StringComparer.Ordinal);
         for (var i = 0; i < order.Count; i++) orderIndex.TryAdd(order[i], i);
 
-        var byKey = new Dictionary<string, DataGridColumn<TItem>>(columns.Count, StringComparer.Ordinal);
-        foreach (var column in columns) byKey.TryAdd(column.Key, column);
+        var byKey = new Dictionary<string, List<DataGridColumn<TItem>>>(columns.Count, StringComparer.Ordinal);
+        foreach (var column in columns)
+        {
+            if (!byKey.TryGetValue(column.Key, out var sameKey)) byKey[column.Key] = sameKey = [];
+            sameKey.Add(column);
+        }
 
         Dictionary<string, List<DataGridColumn<TItem>>>? anchored = null;
-        List<DataGridColumn<TItem>>? trailing = null;
-        for (var i = 0; i < columns.Count; i++)
+        var trailing = new List<DataGridColumn<TItem>>();
+        if (anchorUnlisted)
         {
-            var column = columns[i];
-            if (orderIndex.ContainsKey(column.Key)) continue;
-            string? anchor = null;
-            var anchorIndex = int.MaxValue;
-            for (var j = i + 1; j < columns.Count; j++)
+            string? nextListed = null;
+            for (var i = columns.Count - 1; i >= 0; i--)
             {
-                if (orderIndex.TryGetValue(columns[j].Key, out var savedIndex) && savedIndex < anchorIndex)
+                var column = columns[i];
+                if (orderIndex.ContainsKey(column.Key))
                 {
-                    anchorIndex = savedIndex;
-                    anchor = columns[j].Key;
+                    nextListed = column.Key;
+                    continue;
+                }
+                if (nextListed is null)
+                {
+                    trailing.Add(column);
+                }
+                else
+                {
+                    anchored ??= new(StringComparer.Ordinal);
+                    if (!anchored.TryGetValue(nextListed, out var group)) anchored[nextListed] = group = [];
+                    group.Add(column);
                 }
             }
-
-            if (anchor is null)
-            {
-                (trailing ??= []).Add(column);
-            }
-            else
-            {
-                anchored ??= new(StringComparer.Ordinal);
-                if (!anchored.TryGetValue(anchor, out var group)) anchored[anchor] = group = [];
-                group.Add(column);
-            }
+            // Collected right to left; put the runs back into declared left-to-right order.
+            trailing.Reverse();
+            if (anchored is not null)
+                foreach (var group in anchored.Values) group.Reverse();
+        }
+        else
+        {
+            foreach (var column in columns)
+                if (!orderIndex.ContainsKey(column.Key)) trailing.Add(column);
         }
 
         var result = new List<DataGridColumn<TItem>>(columns.Count);
@@ -414,10 +429,10 @@ public partial class FlareDataGrid<TItem>
             var key = order[index];
             if (orderIndex[key] != index) continue;
             if (anchored is not null && anchored.TryGetValue(key, out var group)) result.AddRange(group);
-            if (byKey.TryGetValue(key, out var column)) result.Add(column);
+            if (byKey.TryGetValue(key, out var listed)) result.AddRange(listed);
         }
 
-        if (trailing is not null) result.AddRange(trailing);
+        result.AddRange(trailing);
         return result;
     }
 
