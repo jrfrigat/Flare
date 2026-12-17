@@ -344,12 +344,12 @@ public partial class FlareDataGrid<TItem>
             for (var i = 0; i < leafOrder.Count; i++) leafIndex.TryAdd(leafOrder[i], i);
             list = [.. list.OrderBy(c => leafIndex.TryGetValue(c.Key, out var index) ? index : int.MaxValue)];
         }
-        // Apply the user/host column order overlay (stable: unlisted columns keep relative order at the end).
+        // Apply the user/host column order overlay. Columns absent from it (declared after the order
+        // was saved) keep their place beside the declared neighbour that follows them, so a new leading
+        // column is not pushed behind a trailing filler column.
         if (_columnOrder.Count > 0)
         {
-            var orderIndex = new Dictionary<string, int>(_columnOrder.Count, StringComparer.Ordinal);
-            for (var i = 0; i < _columnOrder.Count; i++) orderIndex.TryAdd(_columnOrder[i], i);
-            list = [.. list.OrderBy(c => orderIndex.TryGetValue(c.Key, out var index) ? index : int.MaxValue)];
+            list = ApplyColumnOrder(list, _columnOrder);
         }
 
         _gridColumns = list;
@@ -364,6 +364,61 @@ public partial class FlareDataGrid<TItem>
         _columnsSignature = ColumnStructureSignature();
         _columnsBuilt = true;
         ColumnRebuildCount++;
+    }
+
+    // Orders the declared columns by the saved overlay. Listed columns follow the saved order; an
+    // unlisted column sits immediately before the listed column that follows it in the declaration
+    // with the earliest saved position (or at the end when no listed column follows it).
+    private List<DataGridColumn<TItem>> ApplyColumnOrder(
+        List<DataGridColumn<TItem>> columns,
+        IReadOnlyList<string> order)
+    {
+        var orderIndex = new Dictionary<string, int>(order.Count, StringComparer.Ordinal);
+        for (var i = 0; i < order.Count; i++) orderIndex.TryAdd(order[i], i);
+
+        var byKey = new Dictionary<string, DataGridColumn<TItem>>(columns.Count, StringComparer.Ordinal);
+        foreach (var column in columns) byKey.TryAdd(column.Key, column);
+
+        Dictionary<string, List<DataGridColumn<TItem>>>? anchored = null;
+        List<DataGridColumn<TItem>>? trailing = null;
+        for (var i = 0; i < columns.Count; i++)
+        {
+            var column = columns[i];
+            if (orderIndex.ContainsKey(column.Key)) continue;
+            string? anchor = null;
+            var anchorIndex = int.MaxValue;
+            for (var j = i + 1; j < columns.Count; j++)
+            {
+                if (orderIndex.TryGetValue(columns[j].Key, out var savedIndex) && savedIndex < anchorIndex)
+                {
+                    anchorIndex = savedIndex;
+                    anchor = columns[j].Key;
+                }
+            }
+
+            if (anchor is null)
+            {
+                (trailing ??= []).Add(column);
+            }
+            else
+            {
+                anchored ??= new(StringComparer.Ordinal);
+                if (!anchored.TryGetValue(anchor, out var group)) anchored[anchor] = group = [];
+                group.Add(column);
+            }
+        }
+
+        var result = new List<DataGridColumn<TItem>>(columns.Count);
+        for (var index = 0; index < order.Count; index++)
+        {
+            var key = order[index];
+            if (orderIndex[key] != index) continue;
+            if (anchored is not null && anchored.TryGetValue(key, out var group)) result.AddRange(group);
+            if (byKey.TryGetValue(key, out var column)) result.Add(column);
+        }
+
+        if (trailing is not null) result.AddRange(trailing);
+        return result;
     }
 
     private List<DataGridColumn<TItem>> _visibleColumnsCache = [];
