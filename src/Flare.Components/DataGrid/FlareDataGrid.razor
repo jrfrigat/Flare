@@ -90,6 +90,8 @@
                style="@_exactTableWidthStyle"
                aria-rowcount="@_totalRows"
                aria-colcount="@_totalColumnCount"
+               data-flare-grid-shortcuts="@GridShortcutMode"
+               data-flare-grid-range="@(HasClipboardRange ? "" : null)"
                @onkeydown="HandleGridKeyDown"
                @onmouseup="OnCellMouseUp"
                @onmouseleave="OnCellMouseUp">
@@ -240,7 +242,8 @@
                         {
                             var (col, baseClass) = bodyColumns[colIdx];
                             var isFocusCell = _focusRow == rowIdx && _focusCol == colIdx;
-                            var inRange = InCellRange(rowIdx, colIdx);
+                            var selectable = CellSelection && !col.ExcludeFromCellSelection;
+                            var inRange = selectable && InCellRange(rowIdx, colIdx);
                             var cellClass = isEditing || inRange || (CellSelection && isFocusCell) || col.ClassFunc is not null
                                 ? string.Concat(baseClass,
                                     isEditing ? " " + Css.Classes.DataGrid.TdEdit : "",
@@ -248,14 +251,14 @@
                                     CellSelection && isFocusCell ? " " + Css.Classes.DataGrid.CellActive : "")
                                 : baseClass;
                             if (col.ClassFunc?.Invoke(item) is { Length: > 0 } extraCellClass) cellClass += " " + extraCellClass;
-                            var (mouseDown, mouseEnter) = CellSelection ? CellMouseHandlers(rowIdx, colIdx) : default;
+                            var (mouseDown, mouseEnter) = selectable ? CellMouseHandlers(rowIdx, colIdx) : default;
                             var styleFunc = col.StyleFunc;
                             var cellStyle = styleFunc is null && !_treeMode
                                 ? null
                                 : CombineStyle(GetTreeIndentStyle(col, item), styleFunc?.Invoke(item));
                             if (string.IsNullOrEmpty(cellStyle)) cellStyle = null;
                             <td role="gridcell" class="@cellClass"
-                                aria-selected="@(CellSelection ? (inRange ? "true" : "false") : null)"
+                                aria-selected="@(selectable ? (inRange ? "true" : "false") : null)"
                                 data-label="@(_stacked && !string.IsNullOrWhiteSpace(col.Title) ? col.Title : null)"
                                 style="@cellStyle"
                                 tabindex="@(isFocusCell ? "0" : "-1")"

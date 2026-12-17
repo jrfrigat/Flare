@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `FlareDataGrid` can select all loaded filtered cells with Ctrl+A and copy a range with column titles using Ctrl+Shift+C. Ctrl+C still copies without titles. Grid select, copy, and paste shortcuts work across keyboard layouts and leave text editors alone.
+
 ## [0.73.1] - 2026-12-16
 
 ### Added

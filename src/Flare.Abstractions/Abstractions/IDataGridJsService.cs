@@ -25,6 +25,12 @@ public interface IDataGridJsService
     /// <param name="wrapper">The grid's scroll container.</param>
     ValueTask InitHorizontalWheelAsync(ElementReference wrapper);
 
+    /// <summary>Routes focused grid shortcuts and suppresses the browser defaults only when claimed.</summary>
+    /// <param name="table">The grid's table element.</param>
+    /// <param name="dotNetRef">Receiver for <c>OnGridShortcut</c> with the physical key code and Shift state.</param>
+    ValueTask InitShortcutsAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
+        ElementReference table, DotNetObjectReference<T> dotNetRef) where T : class => ValueTask.CompletedTask;
+
     /// <summary>Observes <paramref name="sentinel"/> within <paramref name="root"/> and invokes <c>TriggerLoad</c> on view.</summary>
     /// <param name="sentinel">The bottom sentinel element.</param>
     /// <param name="root">The scroll container (grid wrapper) the sentinel scrolls within.</param>

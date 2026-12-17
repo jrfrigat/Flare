@@ -41,8 +41,8 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
             .Add(x => x.Columns, Cols()));
     }
 
-    private static void Key(IRenderedComponent<FlareDataGrid<Row>> cut, string key, bool shift = false, bool ctrl = false)
-        => cut.Find($".{Css.Classes.DataGrid.Table}").KeyDown(new KeyboardEventArgs { Key = key, ShiftKey = shift, CtrlKey = ctrl });
+    private static void Key(IRenderedComponent<FlareDataGrid<Row>> cut, string key, bool shift = false)
+        => cut.Find($".{Css.Classes.DataGrid.Table}").KeyDown(new KeyboardEventArgs { Key = key, ShiftKey = shift });
 
     [Fact]
     public void ShiftArrow_ExtendsRange_HighlightsCells()
@@ -85,16 +85,131 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
     }
 
     [Fact]
-    public void CtrlC_CopiesRangeAsTsv()
+    public async Task CtrlC_CopiesRangeAsTsv()
     {
         var clip = new CapturingClipboard();
         var cut = RenderGrid(clip);
         Key(cut, "ArrowDown");                 // (0,0)
         Key(cut, "ArrowRight", shift: true);   // -> (0,1): columns Name, A
         Key(cut, "ArrowDown", shift: true);    // -> (1,1): rows r1, r2
-        Key(cut, "c", ctrl: true);
+        await cut.Instance.HandleGridShortcutAsync("KeyC", false);
 
         Assert.Equal("r1\t1\nr2\t3", clip.Text);
+    }
+
+    [Fact]
+    public async Task CtrlShiftC_CopiesReversedRangeWithHeaders()
+    {
+        var clip = new CapturingClipboard();
+        var cut = RenderGrid(clip);
+        Key(cut, "ArrowDown");
+        Key(cut, "ArrowDown");
+        Key(cut, "End");
+        Key(cut, "ArrowUp", shift: true);
+        Key(cut, "ArrowLeft", shift: true);
+
+        await cut.Instance.HandleGridShortcutAsync("KeyC", true);
+
+        Assert.Equal("A\tB\n1\t2\n3\t4", clip.Text);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SelectAll_UsesFilteredPagesAndVisibleColumnOrder(bool virtualize)
+    {
+        var clip = new CapturingClipboard();
+        Services.AddSingleton<IFlareClipboard>(clip);
+        DataGridColumn<Row>[] columns =
+        [
+            new() { Id = "row", Title = "#", Value = row => row.A, ExcludeFromCellSelection = true },
+            new() { Id = "name", Title = "Data", Value = row => row.Name },
+            new() { Id = "b", Title = "Data", Value = row => row.B },
+            new() { Id = "secret", Title = "Hidden", Value = row => row.A },
+        ];
+        var selectedRows = new HashSet<Row> { _rows[1] };
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, _rows)
+            .Add(x => x.PageSize, 1)
+            .Add(x => x.Virtual, virtualize)
+            .Add(x => x.QuickFilter, (Func<Row, bool>)(row => row.A != 3))
+            .Add(x => x.CellSelection, true)
+            .Add(x => x.SelectionMode, SelectionMode.Multiple)
+            .Add(x => x.SelectedItems, selectedRows)
+            .Add(x => x.ColumnDefinitions, columns)
+            .Add(x => x.HiddenColumns, ["secret"])
+            .Add(x => x.ColumnOrder, ["row", "b", "name"]));
+
+        await cut.Instance.HandleGridShortcutAsync("KeyA", false);
+        await cut.InvokeAsync(() => Assert.True(cut.Instance.SelectAllCells()));
+        Assert.Empty(cut.FindAll($"td.{Css.Classes.DataGrid.CellActive}"));
+        Assert.Equal(2, cut.FindAll("td[aria-selected='true']").Count);
+        await cut.InvokeAsync(() => cut.Instance.GoToPageAsync(1));
+        Assert.Equal(2, cut.FindAll("td[aria-selected='true']").Count);
+        await cut.Instance.HandleGridShortcutAsync("KeyC", true);
+
+        Assert.Equal("Data\tData\n2\tr1\n6\tr3", clip.Text);
+        Assert.Equal(_rows[1], Assert.Single(selectedRows));
+
+        Key(cut, "Escape");
+        Assert.Empty(cut.FindAll("td[aria-selected='true']"));
+    }
+
+    [Fact]
+    public async Task CopySingleCell_PreservesDisplayTextAndSeparators()
+    {
+        var clip = new CapturingClipboard();
+        Services.AddSingleton<IFlareClipboard>(clip);
+        var value = "\u0442\u0435\u0441\u0442\tone\r\ntwo";
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, [new Row(value, 0, 0)])
+            .Add(x => x.CellSelection, true)
+            .Add(x => x.Columns, Cols()));
+        Assert.False(await cut.Instance.CopyCellRangeAsync());
+        Key(cut, "ArrowDown");
+        Assert.True(await cut.Instance.CopyCellRangeAsync());
+        Assert.Equal(value, clip.Text);
+        Assert.True(await cut.Instance.CopyCellRangeAsync(true));
+        Assert.Equal("Name\n" + value, clip.Text);
+    }
+
+    [Fact]
+    public async Task OversizeCopy_LeavesClipboardUnchanged()
+    {
+        var clip = new CapturingClipboard { Text = "previous" };
+        Services.AddSingleton<IFlareClipboard>(clip);
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, [new Row(new string('a', 4_000_001), 0, 0)])
+            .Add(x => x.CellSelection, true)
+            .Add(x => x.Columns, Cols()));
+        Key(cut, "ArrowDown");
+
+        Assert.False(await cut.Instance.CopyCellRangeAsync());
+        Assert.Equal("previous", clip.Text);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SelectAll_WithProvider_DoesNotFetchRows(bool virtualize)
+    {
+        var clip = new CapturingClipboard();
+        Services.AddSingleton<IFlareClipboard>(clip);
+        var calls = 0;
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.ItemsProvider, _ =>
+            {
+                calls++;
+                return Task.FromResult(new DataGridResult<Row>(_rows, 100));
+            })
+            .Add(x => x.Virtual, virtualize)
+            .Add(x => x.CellSelection, true)
+            .Add(x => x.Columns, Cols()));
+        var before = calls;
+        await cut.InvokeAsync(() => Assert.Equal(!virtualize, cut.Instance.SelectAllCells()));
+        Assert.Equal(!virtualize, await cut.Instance.CopyCellRangeAsync());
+        Assert.Equal(before, calls);
+        Assert.Equal(virtualize ? null : "r1\t1\t2\nr2\t3\t4\nr3\t5\t6", clip.Text);
     }
 
     [Fact]
@@ -134,7 +249,7 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
             .Add(x => x.Columns, Cols()));
 
         cut.Find($".{Css.Classes.DataGrid.Table}").KeyDown(new KeyboardEventArgs { Key = "ArrowDown" }); // active cell (0,0)
-        await cut.Find($".{Css.Classes.DataGrid.Table}").KeyDownAsync(new KeyboardEventArgs { Key = "v", CtrlKey = true });
+        await cut.Instance.HandleGridShortcutAsync("KeyV", false);
 
         Assert.NotNull(received);
         Assert.Equal(4, received!.Cells.Count);

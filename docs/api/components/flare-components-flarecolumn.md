@@ -17,6 +17,7 @@ One data column of a FlareDataGrid: what to read from a row, how to display and 
 | `CompositeMode` | `CompositeMode` | `CompositeMode.Banded` | Parameter |  | How the composite lays out: Banded (default; each record spans several table rows, fields align across the table) or Card (all fields in one cell as a CSS grid). |
 | `EditTemplate` | `RenderFragment<TItem>?` | `` | Parameter |  | Custom edit template rendered when a cell is in edit mode. |
 | `Editable` | `bool` | `false` | Parameter |  | Marks the column cells as editable. |
+| `ExcludeFromCellSelection` | `bool` | `false` | Parameter |  | Leaves this column out of cell-range selection and copying, for example a row number. |
 | `Field` | `Func<TItem, object?>?` | `` | Parameter |  | Value selector used for sorting and default cell text. |
 | `FilterDebounceMs` | `int?` | `` | Parameter |  | Debounce delay in milliseconds for this column's filter input. Set to 0 for instant filtering. Overrides the grid-level FilterDebounceMs when set. |
 | `FilterFunc` | `Func<TItem, string, bool>?` | `` | Parameter |  | Custom filter predicate for this column, overriding the built-in text/number/date match. Receives the row and the current filter text; return true to keep the row. Use for cross-field or computed filtering that the default per-cell match cannot express. |

@@ -346,6 +346,7 @@ public partial class FlareDataGrid<TItem>
     // The distinct-value cache is derived from the same rows and follows them.
     private void InvalidateData()
     {
+        _allCellRowCount = 0;
         _sortedCache = null;
         _unpagedMemo = null;
         InvalidateDistinctValues();

@@ -33,6 +33,8 @@
     [Parameter] public string? Format { get; set; }
     /// <summary>Text rendered when the cell value is null (default: empty string).</summary>
     [Parameter] public string? NullText { get; set; }
+    /// <summary>Leaves this column out of cell-range selection and copying, for example a row number.</summary>
+    [Parameter] public bool ExcludeFromCellSelection { get; set; }
     /// <summary>Horizontal alignment of this column's header and cells. When null (the default) the
     /// alignment is derived from <see cref="Type"/> (or the inferred data type): numbers align to the
     /// trailing edge, booleans center, everything else leads.</summary>
@@ -128,6 +130,7 @@
         hash.Add(Type);
         hash.Add(Format);
         hash.Add(NullText);
+        hash.Add(ExcludeFromCellSelection);
         hash.Add(Align);
         hash.Add(Template);
         hash.Add(EditTemplate);

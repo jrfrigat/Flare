@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using System.Globalization;
 using System.Reflection;
-using System.Text;
 
 namespace Flare.Components;
 
@@ -23,10 +22,12 @@ public partial class FlareDataGrid<TItem>
     // Mouse down on a cell: start (or, with Shift, extend) a cell-range selection.
     private void OnCellMouseDown(int row, int col, MouseEventArgs e)
     {
-        if (!CellSelection) return;
+        if (!CellSelection || e.Button != 0) return;
+        var start = _allCellRowCount > 0 || !e.ShiftKey || _anchorRow < 0;
+        _allCellRowCount = 0;
         _focusRow = row;
         _focusCol = col;
-        if (!e.ShiftKey || _anchorRow < 0)
+        if (start)
         {
             _anchorRow = row;
             _anchorCol = col;
@@ -48,7 +49,9 @@ public partial class FlareDataGrid<TItem>
     // True when (rowIdx, colIdx) is inside the active cell-range rectangle (CellSelection only).
     private bool InCellRange(int rowIdx, int colIdx)
     {
-        if (!CellSelection || _focusRow < 0 || _anchorRow < 0) return false;
+        if (_allCellRowCount > 0)
+            return rowIdx + (_provider is null ? _rowIndexOffset : 0) < _allCellRowCount;
+        if (_focusRow < 0 || _anchorRow < 0) return false;
         var (r0, r1) = (Math.Min(_anchorRow, _focusRow), Math.Max(_anchorRow, _focusRow));
         var (c0, c1) = (Math.Min(_anchorCol, _focusCol), Math.Max(_anchorCol, _focusCol));
         return rowIdx >= r0 && rowIdx <= r1 && colIdx >= c0 && colIdx <= c1;
@@ -64,32 +67,36 @@ public partial class FlareDataGrid<TItem>
 
     private async Task HandleGridKeyDown(KeyboardEventArgs e)
     {
-        var rows = _pageItems.ToList();
+        if (e.Key is "Control" or "Shift" or "Alt" or "Meta" || e.CtrlKey && e.Code is "KeyA" or "KeyC" or "KeyV")
+            return;
+
+        var rows = _pageItems;
         if (rows.Count == 0) return;
 
-        if (_focusRow < 0) { _focusRow = 0; _focusCol = 0; _anchorRow = 0; _anchorCol = 0; return; }
+        if (_focusRow < 0 && e.Key is not ("Escape" or "PageUp" or "PageDown"))
+        {
+            if (e.Key is not ("ArrowDown" or "ArrowUp" or "ArrowLeft" or "ArrowRight" or "Home" or "End"))
+                return;
+            _allCellRowCount = 0;
+            _focusRow = _focusCol = _anchorRow = _anchorCol = 0;
+            return;
+        }
 
         if (await HandleRowReorderKeyAsync(e, rows)) return;
 
         // Shift held with cell selection extends the range (anchor stays put); otherwise the anchor
         // collapses onto the moved active cell.
-        var extend = CellSelection && e.ShiftKey;
+        var extend = CellSelection && e.ShiftKey && _allCellRowCount == 0;
         var isMove = e.Key is "ArrowDown" or "ArrowUp" or "ArrowRight" or "ArrowLeft" or "Home" or "End";
 
         switch (e.Key)
         {
             case "ArrowDown": _focusRow = Math.Min(_focusRow + 1, rows.Count - 1); break;
             case "ArrowUp": _focusRow = Math.Max(_focusRow - 1, 0); break;
-            case "ArrowRight": _focusCol = Math.Min(_focusCol + 1, _totalColumnCount - 1); break;
+            case "ArrowRight": _focusCol = Math.Min(_focusCol + 1, _visibleColumns.Count - 1); break;
             case "ArrowLeft": _focusCol = Math.Max(_focusCol - 1, 0); break;
             case "Home": _focusCol = 0; break;
-            case "End": _focusCol = _totalColumnCount - 1; break;
-            case "c" or "C" when e.CtrlKey && CellSelection:
-                await CopyCellRangeAsync();
-                return;
-            case "v" or "V" when e.CtrlKey && CellSelection:
-                await PasteCellRangeAsync();
-                return;
+            case "End": _focusCol = _visibleColumns.Count - 1; break;
             case "PageDown": await SetPage(_page + 1); break;
             case "PageUp": await SetPage(_page - 1); break;
             case "Enter" or " ":
@@ -125,22 +132,13 @@ public partial class FlareDataGrid<TItem>
                         _focusCol = -1;
                         _anchorRow = -1;
                         _anchorCol = -1;
+                        _allCellRowCount = 0;
                     }
                     if (SelectionMode != SelectionMode.None)
                     {
                         _selection.Clear();
                         await SelectedItemsChanged.InvokeAsync(_selection);
                     }
-                    StateHasChanged();
-                }
-                break;
-            case "a" when e.CtrlKey:
-                // Ctrl+A: select all visible rows
-                if (SelectionMode == SelectionMode.Multiple)
-                {
-                    foreach (var item in rows)
-                        _selection.Add(item);
-                    await SelectedItemsChanged.InvokeAsync(_selection);
                 }
                 break;
         }
@@ -148,6 +146,7 @@ public partial class FlareDataGrid<TItem>
         // After moving the active cell, collapse the range onto it unless Shift is extending it.
         if (isMove && (!extend || _anchorRow < 0))
         {
+            _allCellRowCount = 0;
             _anchorRow = _focusRow;
             _anchorCol = _focusCol;
         }
@@ -157,7 +156,7 @@ public partial class FlareDataGrid<TItem>
     // mean selection and navigation, so the move adds Alt: Alt+ArrowUp/Down moves the focused row one
     // position and raises OnRowReordered, the convention editors use to move a line. Alt+Space is left
     // alone - Windows opens the window menu on it before the page can refuse.
-    private async Task<bool> HandleRowReorderKeyAsync(KeyboardEventArgs e, List<TItem> rows)
+    private async Task<bool> HandleRowReorderKeyAsync(KeyboardEventArgs e, IList<TItem> rows)
     {
         if (!RowReorderable || !OnRowReordered.HasDelegate || rows.Count == 0) return false;
         if (!e.AltKey || e.Key is not ("ArrowUp" or "ArrowDown")) return false;
@@ -205,35 +204,6 @@ public partial class FlareDataGrid<TItem>
         return true;
     }
 
-    // Copies the current cell-range selection to the clipboard as tab-separated values (rows separated
-    // by newlines), using each column's type/format-aware display text - paste-ready for spreadsheets.
-    private async Task CopyCellRangeAsync()
-    {
-        var rows = _pageItems.ToList();
-        if (_focusRow < 0 || rows.Count == 0) return;
-
-        var visible = _gridColumns.Where(c => !_hiddenColumns.Contains(c.Key)).ToList();
-        if (visible.Count == 0) return;
-
-        var (r0, r1) = (Math.Min(_anchorRow, _focusRow), Math.Max(_anchorRow, _focusRow));
-        var (c0, c1) = (Math.Min(_anchorCol, _focusCol), Math.Max(_anchorCol, _focusCol));
-        r1 = Math.Min(r1, rows.Count - 1);
-        c1 = Math.Min(c1, visible.Count - 1);
-
-        var sb = new StringBuilder();
-        for (var r = r0; r <= r1; r++)
-        {
-            for (var c = c0; c <= c1; c++)
-            {
-                if (c > c0) sb.Append('\t');
-                sb.Append(CellDisplayText(visible[c], rows[r]));
-            }
-            if (r < r1) sb.Append('\n');
-        }
-
-        await Clipboard.CopyAsync(sb.ToString());
-    }
-
     // Pastes the clipboard's tab-separated text into the cells, starting at the top-left of the current
     // selection. An OnPaste handler applies the values; without one, the default writes each cell
     // through the row's writable property or field named by the column key.
@@ -242,13 +212,15 @@ public partial class FlareDataGrid<TItem>
         var text = await Clipboard.ReadAsync();
         if (string.IsNullOrEmpty(text)) return;
 
-        var rows = _pageItems.ToList();
-        if (_focusRow < 0 || rows.Count == 0) return;
-        var visible = _gridColumns.Where(c => !_hiddenColumns.Contains(c.Key)).ToList();
+        var rows = _pageItems;
+        if (!HasClipboardRange || rows.Count == 0) return;
+        var visible = _visibleColumns;
         if (visible.Count == 0) return;
 
-        var startRow = Math.Min(_anchorRow, _focusRow);
-        var startCol = Math.Min(_anchorCol, _focusCol);
+        var startRow = _allCellRowCount > 0 ? 0 : Math.Min(_anchorRow, _focusRow);
+        var startCol = _allCellRowCount > 0 ? visible.FindIndex(static c => !c.ExcludeFromCellSelection)
+            : Math.Min(_anchorCol, _focusCol);
+        if (startCol < 0) return;
 
         var grid = ParseTsv(text);
         var cells = new List<DataGridPasteCell<TItem>>();
@@ -260,7 +232,7 @@ public partial class FlareDataGrid<TItem>
             for (var c = 0; c < line.Length; c++)
             {
                 var tc = startCol + c;
-                if (tc < 0 || tc >= visible.Count) continue;
+                if (tc < 0 || tc >= visible.Count || visible[tc].ExcludeFromCellSelection) continue;
                 cells.Add(new DataGridPasteCell<TItem>(rows[tr], visible[tc].Key, line[c]));
             }
         }

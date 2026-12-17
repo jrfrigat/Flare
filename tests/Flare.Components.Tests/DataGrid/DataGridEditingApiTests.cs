@@ -95,7 +95,7 @@ public class DataGridEditingApiTests : FlareTestContext
     }
 
     [Fact]
-    public void DefaultPaste_WritesWritableRowMembers()
+    public async Task DefaultPaste_WritesWritableRowMembers()
     {
         Services.AddSingleton<IFlareClipboard>(new FakeClipboard("Pasted\t42"));
         var source = new[] { new Row("Alice", 10), new Row("Bob", 20) };
@@ -106,7 +106,7 @@ public class DataGridEditingApiTests : FlareTestContext
 
         var table = cut.Find("table");
         table.KeyDown(new KeyboardEventArgs { Key = "ArrowRight" }); // focus the first cell
-        table.KeyDown(new KeyboardEventArgs { Key = "v", CtrlKey = true });
+        await cut.Instance.HandleGridShortcutAsync("KeyV", false);
 
         Assert.Equal("Pasted", source[0].Name);
         Assert.Equal(42, source[0].Score);
@@ -115,7 +115,7 @@ public class DataGridEditingApiTests : FlareTestContext
     }
 
     [Fact]
-    public void OnPaste_ReplacesTheDefault()
+    public async Task OnPaste_ReplacesTheDefault()
     {
         Services.AddSingleton<IFlareClipboard>(new FakeClipboard("Ignored"));
         DataGridPaste<Row>? paste = null;
@@ -128,7 +128,7 @@ public class DataGridEditingApiTests : FlareTestContext
 
         var table = cut.Find("table");
         table.KeyDown(new KeyboardEventArgs { Key = "ArrowRight" });
-        table.KeyDown(new KeyboardEventArgs { Key = "v", CtrlKey = true });
+        await cut.Instance.HandleGridShortcutAsync("KeyV", false);
 
         Assert.NotNull(paste);
         Assert.Equal("Ignored", paste!.Cells[0].Value);

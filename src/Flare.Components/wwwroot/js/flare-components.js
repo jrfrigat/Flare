@@ -217,6 +217,26 @@ export const FlareDataGrid = {
     initAllResizeHandles(tableEl, dotNetRef) {
         tableEl?.querySelectorAll('th').forEach(th => FlareDataGrid.initResize(th, dotNetRef));
     },
+    initShortcuts(table, dotNetRef) {
+        if (!table || table.dataset.flareGridShortcutsReady) return;
+        table.dataset.flareGridShortcutsReady = '1';
+        table.addEventListener('keydown', e => {
+            if (!e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !e.cancelable || e.defaultPrevented) return;
+            const mode = table.dataset.flareGridShortcuts;
+            if (!mode) return;
+            const target = e.target;
+            if (target.isContentEditable || (target !== table &&
+                (!target.matches('td[role="gridcell"]') || target.closest('table') !== table))) return;
+
+            const selectAll = e.code === 'KeyA' && !e.shiftKey && (mode === 'cells' || mode === 'rows');
+            const range = table.hasAttribute('data-flare-grid-range') &&
+                (e.code === 'KeyC' || (e.code === 'KeyV' && !e.shiftKey));
+            if (!selectAll && !range) return;
+
+            e.preventDefault();
+            dotNetRef.invokeMethodAsync('OnGridShortcut', e.code, e.shiftKey).catch(() => { });
+        });
+    },
     // Cumulative sticky offsets for left-frozen columns: each frozen cell's `left` is
     // the summed width of the frozen cells before it in its row (so multiple frozen
     // columns stack correctly instead of all pinning at 0).

@@ -300,6 +300,7 @@ public partial class FlareDataGrid<TItem>
                 Type = c.Type,
                 Format = c.Format,
                 NullText = c.NullText,
+                ExcludeFromCellSelection = c.ExcludeFromCellSelection,
                 Align = c.Align,
                 CellTemplate = c.Template,
                 EditTemplate = c.EditTemplate,

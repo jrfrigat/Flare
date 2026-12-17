@@ -33,6 +33,8 @@ public sealed class DataGridColumn<TItem>
     public string? Format { get; init; }
     /// <summary>Text rendered when the cell value is null (default: empty string).</summary>
     public string? NullText { get; init; }
+    /// <summary>Leaves this column out of cell-range selection and copying, for example a row number.</summary>
+    public bool ExcludeFromCellSelection { get; init; }
     /// <summary>Horizontal alignment of the header and cells. Null = derive from <see cref="Type"/>
     /// (numbers right, booleans centered, otherwise leading).</summary>
     public ColumnAlign? Align { get; init; }

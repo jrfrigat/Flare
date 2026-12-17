@@ -17,6 +17,7 @@ A column as data: everything FlareDataGrid needs to render, sort, filter and edi
 | `CompositeRows` | `IReadOnlyList<FlareColumnRow>?` | `` | Composite layout rows for a layout-host column (null for a normal data column). |
 | `EditTemplate` | `RenderFragment<TItem>?` | `` | Custom editor renderer used while the row is being inline-edited. |
 | `Editable` | `bool` | `false` | Marks the column's cells as inline-editable. |
+| `ExcludeFromCellSelection` | `bool` | `false` | Leaves this column out of cell-range selection and copying, for example a row number. |
 | `FilterDebounceMs` | `int?` | `` | Debounce delay for this column's filter input (null = use grid default). |
 | `FilterFunc` | `Func<TItem, string, bool>?` | `` | Custom filter predicate for this column: (row, filter text) => keep (overrides the built-in match). |
 | `FilterOptions` | `IEnumerable<string>?` | `` | Explicit option values for a select filter (null = distinct cell values). |

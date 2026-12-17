@@ -1219,7 +1219,7 @@
     <value>Выбор ячеек (как в Excel)</value>
   </data>
   <data name="DataGrid_CellSelectionDesc" xml:space="preserve">
-    <value>Перетаскивание мышью или Shift+Click для выбора ячеек (работают также стрелки / Shift+стрелка), Ctrl+C копирует диапазон как текст с табуляцией, а Ctrl+V записывает его в доступные для записи свойства строки. OnPaste переопределяет вставку по умолчанию. Включается через CellSelection.</value>
+    <value>Выберите ячейки перетаскиванием, Shift+кликом или Shift+стрелками. Ctrl+A выделяет отфильтрованные ячейки на всех страницах. Ctrl+C копирует выделение как текст с табуляцией, Ctrl+Shift+C добавляет заголовки столбцов, а Ctrl+V вставляет данные. Сочетания работают в любой раскладке. Включается через CellSelection.</value>
   </data>
   <data name="DataGrid_EditSelected" xml:space="preserve">
     <value>Редактировать выбранные</value>

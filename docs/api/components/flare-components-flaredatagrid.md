@@ -12,7 +12,7 @@ FlareDataGrid partial: column-band (grouped header) layout logic.
 | --- | --- | --- | --- | --- | --- |
 | `Aggregates` | `IReadOnlyList<AggregateDefinition<TItem>>?` | `` | Parameter |  | Aggregate definitions rendered as a footer row (Sum/Count/Average/Min/Max per column). |
 | `Bordered` | `bool` | `false` | Parameter |  | Draws vertical borders between columns. |
-| `CellSelection` | `bool` | `false` | Parameter |  | Enables Excel-like cell-range selection. With the grid focused, arrow keys move the active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection, click-drag and Shift+Click select with the mouse, Ctrl+C copies the selection to the clipboard as tab-separated text and (when OnPaste is set) Ctrl+V pastes tab-separated text into the cells. |
+| `CellSelection` | `bool` | `false` | Parameter |  | Enables Excel-like cell-range selection. With the grid focused, arrow keys move the active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection, click-drag and Shift+Click select with the mouse, and Ctrl+A selects the loaded filtered cells. Ctrl+C copies tab-separated text, Ctrl+Shift+C includes column titles, and Ctrl+V pastes tab-separated text. |
 | `ColumnDefinitions` | `IEnumerable<DataGridColumn<TItem>>?` | `` | Parameter |  | Columns supplied as data instead of markup - generated from metadata, kept in a field, shared between grids or reordered in C#. Combines with Columns: markup columns come first (their band structure fixes their header positions), then these, and a definition whose Key a markup column already uses is ignored. |
 | `ColumnOrder` | `IReadOnlyList<string>?` | `` | Parameter |  | Controlled column display order by column key - Id, else SortKey, else Title (left to right). Columns not listed keep their declared order at the end. When set, treat the grid as controlled and update this value from OnColumnOrderChanged. |
 | `ColumnPickerMaxHeight` | `string?` | `` | Parameter |  | Maximum height of the built-in column picker panel as a CSS length. Null uses the grid's --flare-datagrid-column-picker-max-height. |
@@ -159,6 +159,15 @@ Returns: `Task`.
 Clears all filters.
 Returns: `Task`.
 
+### `CopyCellRangeAsync(bool includeHeaders)`
+
+Copies selected cells as tab-separated display text, in row and column display order.
+Returns: `Task<bool>` — False without writing to the clipboard if no cells are selected or the result exceeds one million cells or four million UTF-16 code units.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `includeHeaders` | `bool` | Prepend the selected columns' text titles as the first row. |
+
 ### `FilterByAsync(string columnKey, string value)`
 
 Applies a filter command to the grid.
@@ -254,6 +263,11 @@ Returns: `Task`.
 
 Selects every row on the current page.
 Returns: `Task`.
+
+### `SelectAllCells()`
+
+Selects visible data columns across the filtered local rows, including other pages and rows outside the viewport. For a provider, uses only materialized page or infinite-scroll rows. Does not change keyboard focus, row selection, or fetch additional rows.
+Returns: `bool` — False if cell selection is off, there are no selectable cells, or the provider uses windowed virtualization without a materialized row set.
 
 ### `SetColumnOrderAsync(IReadOnlyList<string> columnKeys)`
 

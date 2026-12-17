@@ -1,9 +1,4 @@
-@* Excel-like cell selection: click a cell (or click-drag / Shift+Click) to select, arrow keys move,
-   Shift+Arrow extends, Ctrl+C copies the range and Ctrl+V pastes tab-separated text back into it.
-   The default paste writes writable row properties named by the column keys; an OnPaste handler,
-   when supplied, replaces it for computed or custom columns. *@
-
-<FlareDataGrid TItem="Sales" Items="@_data" CellSelection="true" PageSize="8">
+<FlareDataGrid TItem="Sales" Items="@_data" CellSelection="true" PageSize="3">
     <Columns>
         <FlareColumn Title="Product" Field="@(p => p.Name)" />
         <FlareColumn Title="Q1" Field="@(p => p.Q1)" Type="ColumnDataType.Number" Format="N0" />

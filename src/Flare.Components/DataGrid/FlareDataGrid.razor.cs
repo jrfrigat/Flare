@@ -319,6 +319,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     /// <summary>Recomputes derived column/row state when parameters change.</summary>
     protected override void OnParametersSet()
     {
+        if (!CellSelection) _allCellRowCount = 0;
         SyncContext();
         UpdatePresentationMode();
         var expandedChanged = SyncExpandedItems();
@@ -532,6 +533,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private async Task LoadFromProviderAsync()
     {
         if (_provider is null) return;
+        _allCellRowCount = 0;
         // Virtual + provider: the mounted Virtualize renders the rows and asks for the window itself.
         // Calling the provider here as well would fill a cache nothing renders and leave the grid on
         // the old window, which is what a page change used to show.
@@ -729,6 +731,8 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
             catch (JSException) { }
         }
 
+        await EnsureGridShortcutsAsync();
+
         // Resize handles and frozen-column offsets only change with the column layout (set, order,
         // visibility, width), so sync them when the layout signature changes - not on every render.
         if (_layoutSignature != _lastSyncedLayout)
@@ -839,6 +843,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         await DisposeInfiniteObserverAsync();
         _infiniteRef?.Dispose();
         _resizeRef?.Dispose();
+        _shortcutsRef?.Dispose();
         await base.DisposeAsync();
     }
 

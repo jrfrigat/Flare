@@ -189,8 +189,8 @@ public partial class FlareDataGrid<TItem>
     [Parameter] public SelectionMode SelectionMode { get; set; } = SelectionMode.None;
     /// <summary>Enables Excel-like cell-range selection. With the grid focused, arrow keys move the
     /// active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection, click-drag and
-    /// Shift+Click select with the mouse, Ctrl+C copies the selection to the clipboard as tab-separated
-    /// text and (when <see cref="OnPaste"/> is set) Ctrl+V pastes tab-separated text into the cells.</summary>
+    /// Shift+Click select with the mouse, and Ctrl+A selects the loaded filtered cells. Ctrl+C copies
+    /// tab-separated text, Ctrl+Shift+C includes column titles, and Ctrl+V pastes tab-separated text.</summary>
     [Parameter] public bool CellSelection { get; set; }
     /// <summary>Rows pinned to the top of the grid - always shown above the scrolling data, outside
     /// sorting, filtering and paging (e.g. a totals or highlighted row). Sticky in scrolling grids.</summary>
