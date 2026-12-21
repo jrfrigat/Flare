@@ -316,12 +316,14 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
 
     private int _currentPageSize;
     private bool _pageSizeInitialized;
+    private int _parametersVersion;
     // The PageSize parameter seen on the previous set, so a later explicit change wins over a restored size.
     private int? _pageSizeParameterSeen;
 
     /// <summary>Recomputes derived column/row state when parameters change.</summary>
     protected override void OnParametersSet()
     {
+        _parametersVersion++;
         if (!CellSelection) _allCellRowCount = 0;
         SyncContext();
         UpdatePresentationMode();

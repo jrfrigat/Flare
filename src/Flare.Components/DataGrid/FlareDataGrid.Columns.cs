@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace Flare.Components;
@@ -13,6 +15,20 @@ public partial class FlareDataGrid<TItem>
     // Fingerprint of the parameters the projection was last built from; see ColumnStructureSignature.
     private int _columnsSignature;
     private bool _columnsBuilt;
+
+    private RenderFragment? _columnHost;
+
+    // Cached so the grid's own renders do not allocate another host fragment. The host itself decides
+    // whether external parameters changed, which keeps internal column notifications from re-executing
+    // the caller's descriptor fragment and feeding fresh delegates back into the grid.
+    private RenderFragment ColumnHost => _columnHost ??= builder =>
+    {
+        builder.OpenComponent<FlareDataGridColumnHost>(0);
+        builder.AddComponentParameter(1, nameof(FlareDataGridColumnHost.Columns), Columns);
+        builder.AddComponentParameter(2, nameof(FlareDataGridColumnHost.Grouping), Grouping);
+        builder.AddComponentParameter(3, nameof(FlareDataGridColumnHost.Version), _parametersVersion);
+        builder.CloseComponent();
+    };
 
     /// <summary>Number of column projections built so far. Internal diagnostic for performance tests.</summary>
     internal int ColumnRebuildCount { get; private set; }

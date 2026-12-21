@@ -29,8 +29,7 @@
     <div role="status" aria-live="polite" class="@Css.Classes.Visually.Hidden">@_ariaAnnouncement</div>
     <!-- Column descriptors render nothing visually -->
     <CascadingValue Value="@this" IsFixed>
-        @Columns
-        @Grouping
+        @ColumnHost
     </CascadingValue>
 
     @if (ToolbarContent != null || ShowColumnPicker || _batchEditingItems.Count > 0)
