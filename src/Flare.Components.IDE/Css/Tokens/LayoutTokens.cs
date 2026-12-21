@@ -22,6 +22,10 @@ public static class Layout
     public const string ToolbarPadding = "--flare-ide-toolbar-padding";
     /// <summary>Command-bar padding shorthand in the dense variant.</summary>
     public const string ToolbarDensePadding = "--flare-ide-toolbar-dense-padding";
+    /// <summary>Padding shorthand for one toolbar group.</summary>
+    public const string ToolbarGroupPadding = "--flare-ide-toolbar-group-padding";
+    /// <summary>Border width of one toolbar group.</summary>
+    public const string ToolbarGroupBorderWidth = "--flare-ide-toolbar-group-border-width";
     /// <summary>Command-bar control-well height (the measured 24px total).</summary>
     public const string ToolbarWellHeight = "--flare-ide-toolbar-well-height";
     /// <summary>Menu-bar height.</summary>

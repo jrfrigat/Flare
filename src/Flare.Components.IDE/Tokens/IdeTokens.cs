@@ -105,6 +105,10 @@ public sealed record IdeTokens
     [CssVar(Names.ToolbarGroupSurface)] public string ToolbarGroupSurface { get; init; } = Var(Css.Tokens.Color.Surface);
     /// <summary>Design override for <c>--flare-ide-toolbar-group-gap</c>.</summary>
     [CssVar(Names.ToolbarGroupGap)] public string ToolbarGroupGap { get; init; } = $"var({Names.Spacing1}, {Var(Css.Tokens.Spacing.S1)})";
+    /// <summary>Design override for <c>--flare-ide-toolbar-group-padding</c>.</summary>
+    [CssVar(Names.ToolbarGroupPadding)] public string ToolbarGroupPadding { get; init; } = $"var({Names.BorderWidth}, {Var(Css.Tokens.Border.Width)}) var({Names.Spacing1}, {Var(Css.Tokens.Spacing.S1)})";
+    /// <summary>Design override for <c>--flare-ide-toolbar-group-border-width</c>.</summary>
+    [CssVar(Names.ToolbarGroupBorderWidth)] public string ToolbarGroupBorderWidth { get; init; } = $"var({Names.BorderWidth}, {Var(Css.Tokens.Border.Width)})";
     /// <summary>Design override for <c>--flare-ide-toolbar-gap</c>.</summary>
     [CssVar(Names.ToolbarGap)] public string ToolbarGap { get; init; } = Var(Css.Tokens.Spacing.S2);
     /// <summary>Design override for <c>--flare-ide-toolbar-dense-gap</c>.</summary>

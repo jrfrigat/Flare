@@ -345,8 +345,8 @@
     min-inline-size: 0;
     background: var(--flare-ide-toolbar-group-surface, var(--flare-color-surface));
     gap: var(--flare-ide-toolbar-group-gap, var(--flare-ide-spacing-1, var(--flare-spacing-1)));
-    padding: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-spacing-1, var(--flare-spacing-1));
-    border: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
+    padding: var(--flare-ide-toolbar-group-padding, var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-spacing-1, var(--flare-spacing-1)));
+    border: var(--flare-ide-toolbar-group-border-width, var(--flare-ide-border-width, var(--flare-border-width))) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-toolbar-edge-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
     border-radius: var(--flare-ide-shape-small, var(--flare-shape-small));
 }
 
