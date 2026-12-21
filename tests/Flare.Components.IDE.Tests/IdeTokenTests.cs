@@ -20,5 +20,13 @@ public sealed class IdeTokenTests : FlareTestContext
         Assert.Equal(Var(Flare.Css.Tokens.Spacing.S12), flat[IdeNames.RibbonLargeIconSize]);
         Assert.Equal(Var(Flare.Css.Tokens.Spacing.S8), flat[IdeNames.RibbonCaretSize]);
         Assert.Equal($"calc({Var(Flare.Css.Tokens.Typography.BodySmall.Size)} * 0.02)", flat[IdeNames.ToolPanelTitleTracking]);
+        Assert.Equal(
+            $"var({IdeNames.BorderWidth}, {Var(Flare.Css.Tokens.Border.Width)}) var({IdeNames.Spacing1}, {Var(Flare.Css.Tokens.Spacing.S1)})",
+            flat[IdeNames.ToolbarGroupPadding]);
+        Assert.Equal(
+            $"var({IdeNames.BorderWidth}, {Var(Flare.Css.Tokens.Border.Width)})",
+            flat[IdeNames.ToolbarGroupBorderWidth]);
+        Assert.Equal(Var(Flare.Css.Tokens.Button.IconOnlyIconSize.Xs), flat[IdeNames.ToolbarIconSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Button.IconOnlySize.Xs), flat[IdeNames.ToolbarIconButtonSize]);
     }
 }

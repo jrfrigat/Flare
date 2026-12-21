@@ -107,6 +107,10 @@ select внутри нее рисовался на 896px правее окна �
 | :-- | :-- | :-- |
 | `--flare-ide-menubar-gap` | `MenuBarGap` | Первый шаг базовой шкалы отступов |
 | `--flare-ide-toolbar-group-gap` | `ToolbarGroupGap` | Первый шаг отступов IDE с базовым резервным значением |
+| `--flare-ide-toolbar-group-padding` | `ToolbarGroupPadding` | Ширина границы IDE и первый шаг ее отступов |
+| `--flare-ide-toolbar-group-border-width` | `ToolbarGroupBorderWidth` | Ширина границы IDE |
+| `--flare-ide-toolbar-icon-size` | `ToolbarIconSize` | Размер глифа XS-кнопки-иконки |
+| `--flare-ide-toolbar-icon-button-size` | `ToolbarIconButtonSize` | Размер XS-кнопки-иконки |
 
 Пакет может хранить собственную запись токенов без добавления ее в граф `DesignTokens` ядра.
 Используйте тот же `[CssVar]` и значения по умолчанию через базовые токены. Результат

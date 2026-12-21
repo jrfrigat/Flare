@@ -334,6 +334,21 @@
     min-height: var(--flare-ide-toolbar-dense-height, 28px);
 }
 
+.flare-toolbar .flare-btn--icon-only.flare-btn--xs {
+    --_flare-btn-height: var(--flare-ide-toolbar-icon-button-size, var(--flare-btn-icon-only-size-xs));
+    --_flare-icon-size: var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs));
+}
+
+/* The narrow and wide icon-only variants derive their width from the glyph and their own side space,
+   so they follow the toolbar glyph size instead of the base XS glyph size. */
+.flare-toolbar .flare-btn--icon-only--narrow.flare-btn--xs {
+    width: calc(var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs)) + 2 * var(--flare-btn-icon-only-narrow-space-xs));
+}
+
+.flare-toolbar .flare-btn--icon-only--wide.flare-btn--xs {
+    width: calc(var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs)) + 2 * var(--flare-btn-icon-only-wide-space-xs));
+}
+
 /* A group can carry its own surface so a theme can paint the command-bar fill per group and leave the
    toolbar's backdrop visible in the gaps between them. */
 .flare-toolbar__group {
@@ -345,8 +360,8 @@
     min-inline-size: 0;
     background: var(--flare-ide-toolbar-group-surface, var(--flare-color-surface));
     gap: var(--flare-ide-toolbar-group-gap, var(--flare-ide-spacing-1, var(--flare-spacing-1)));
-    padding: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-spacing-1, var(--flare-spacing-1));
-    border: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
+    padding: var(--flare-ide-toolbar-group-padding, var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-spacing-1, var(--flare-spacing-1)));
+    border: var(--flare-ide-toolbar-group-border-width, var(--flare-ide-border-width, var(--flare-border-width))) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-toolbar-edge-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
     border-radius: var(--flare-ide-shape-small, var(--flare-shape-small));
 }
 
