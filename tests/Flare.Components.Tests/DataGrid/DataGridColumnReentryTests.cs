@@ -69,6 +69,7 @@ public sealed class DataGridColumnReentryTests : FlareTestContext
             .Add(x => x.Items, _rows)
             .Add(x => x.Columns, columns));
         var afterInitialRender = descriptorRenders;
+        Assert.Equal(1, afterInitialRender);
 
         cut.Find("thead th").Click();
 

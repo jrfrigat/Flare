@@ -25,8 +25,16 @@ internal sealed class FlareDataGridColumnHost : ComponentBase
     /// </summary>
     [Parameter] public int Version { get; set; }
 
-    private bool _rendered;
     private int _renderedVersion;
+
+    /// <summary>
+    /// Captures the version of the first render, because the framework calls <c>ShouldRender</c> only
+    /// after that render has already happened.
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        _renderedVersion = Version;
+    }
 
     /// <summary>
     /// Writes the cached descriptor fragments into the render tree.
@@ -41,16 +49,9 @@ internal sealed class FlareDataGridColumnHost : ComponentBase
     /// <summary>
     /// Re-renders only after the owning grid receives external parameters.
     /// </summary>
-    /// <returns>True for the first render and for a changed external parameter version.</returns>
+    /// <returns>True when the external parameter version changed since the descriptor fragments were rendered.</returns>
     protected override bool ShouldRender()
     {
-        if (!_rendered)
-        {
-            _rendered = true;
-            _renderedVersion = Version;
-            return true;
-        }
-
         if (_renderedVersion == Version) return false;
         _renderedVersion = Version;
         return true;
