@@ -107,6 +107,10 @@ same overrides are available on `IdeTokens`.
 | :-- | :-- | :-- |
 | `--flare-ide-menubar-gap` | `MenuBarGap` | Base spacing step 1 |
 | `--flare-ide-toolbar-group-gap` | `ToolbarGroupGap` | IDE spacing step 1, falling back to base spacing step 1 |
+| `--flare-ide-toolbar-group-padding` | `ToolbarGroupPadding` | IDE border width and spacing step 1 |
+| `--flare-ide-toolbar-group-border-width` | `ToolbarGroupBorderWidth` | IDE border width |
+| `--flare-ide-toolbar-icon-size` | `ToolbarIconSize` | XS icon-only glyph size |
+| `--flare-ide-toolbar-icon-button-size` | `ToolbarIconButtonSize` | XS icon-only button size |
 
 A component package can own its token record without adding it to the core `DesignTokens` graph.
 Use the same `[CssVar]` attribute and semantic defaults, then pass `FlattenTokens()` to the existing

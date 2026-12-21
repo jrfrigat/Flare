@@ -339,6 +339,16 @@
     --_flare-icon-size: var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs));
 }
 
+/* The narrow and wide icon-only variants derive their width from the glyph and their own side space,
+   so they follow the toolbar glyph size instead of the base XS glyph size. */
+.flare-toolbar .flare-btn--icon-only--narrow.flare-btn--xs {
+    width: calc(var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs)) + 2 * var(--flare-btn-icon-only-narrow-space-xs));
+}
+
+.flare-toolbar .flare-btn--icon-only--wide.flare-btn--xs {
+    width: calc(var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs)) + 2 * var(--flare-btn-icon-only-wide-space-xs));
+}
+
 /* A group can carry its own surface so a theme can paint the command-bar fill per group and leave the
    toolbar's backdrop visible in the gaps between them. */
 .flare-toolbar__group {
