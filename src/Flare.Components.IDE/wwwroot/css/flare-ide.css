@@ -334,6 +334,11 @@
     min-height: var(--flare-ide-toolbar-dense-height, 28px);
 }
 
+.flare-toolbar .flare-btn--icon-only.flare-btn--xs {
+    --_flare-btn-height: var(--flare-ide-toolbar-icon-button-size, var(--flare-btn-icon-only-size-xs));
+    --_flare-icon-size: var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs));
+}
+
 /* A group can carry its own surface so a theme can paint the command-bar fill per group and leave the
    toolbar's backdrop visible in the gaps between them. */
 .flare-toolbar__group {

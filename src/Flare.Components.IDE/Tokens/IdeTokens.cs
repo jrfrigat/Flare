@@ -109,6 +109,10 @@ public sealed record IdeTokens
     [CssVar(Names.ToolbarGroupPadding)] public string ToolbarGroupPadding { get; init; } = $"var({Names.BorderWidth}, {Var(Css.Tokens.Border.Width)}) var({Names.Spacing1}, {Var(Css.Tokens.Spacing.S1)})";
     /// <summary>Design override for <c>--flare-ide-toolbar-group-border-width</c>.</summary>
     [CssVar(Names.ToolbarGroupBorderWidth)] public string ToolbarGroupBorderWidth { get; init; } = $"var({Names.BorderWidth}, {Var(Css.Tokens.Border.Width)})";
+    /// <summary>Design override for <c>--flare-ide-toolbar-icon-size</c>.</summary>
+    [CssVar(Names.ToolbarIconSize)] public string ToolbarIconSize { get; init; } = Var(Css.Tokens.Button.IconOnlyIconSize.Xs);
+    /// <summary>Design override for <c>--flare-ide-toolbar-icon-button-size</c>.</summary>
+    [CssVar(Names.ToolbarIconButtonSize)] public string ToolbarIconButtonSize { get; init; } = Var(Css.Tokens.Button.IconOnlySize.Xs);
     /// <summary>Design override for <c>--flare-ide-toolbar-gap</c>.</summary>
     [CssVar(Names.ToolbarGap)] public string ToolbarGap { get; init; } = Var(Css.Tokens.Spacing.S2);
     /// <summary>Design override for <c>--flare-ide-toolbar-dense-gap</c>.</summary>

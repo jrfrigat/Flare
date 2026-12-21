@@ -26,5 +26,7 @@ public sealed class IdeTokenTests : FlareTestContext
         Assert.Equal(
             $"var({IdeNames.BorderWidth}, {Var(Flare.Css.Tokens.Border.Width)})",
             flat[IdeNames.ToolbarGroupBorderWidth]);
+        Assert.Equal(Var(Flare.Css.Tokens.Button.IconOnlyIconSize.Xs), flat[IdeNames.ToolbarIconSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Button.IconOnlySize.Xs), flat[IdeNames.ToolbarIconButtonSize]);
     }
 }

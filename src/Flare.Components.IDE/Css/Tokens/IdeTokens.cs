@@ -115,6 +115,10 @@ public static class Vars
     public const string ToolbarGroupPadding = "--flare-ide-toolbar-group-padding";
     /// <summary>Border width of one toolbar group.</summary>
     public const string ToolbarGroupBorderWidth = "--flare-ide-toolbar-group-border-width";
+    /// <summary>Glyph size of an XS icon-only toolbar button.</summary>
+    public const string ToolbarIconSize = "--flare-ide-toolbar-icon-size";
+    /// <summary>Size of an XS icon-only toolbar button.</summary>
+    public const string ToolbarIconButtonSize = "--flare-ide-toolbar-icon-button-size";
     /// <summary>CSS custom property <c>--flare-ide-toolbar-gap</c>.</summary>
     public const string ToolbarGap = "--flare-ide-toolbar-gap";
     /// <summary>CSS custom property <c>--flare-ide-toolbar-dense-gap</c>.</summary>

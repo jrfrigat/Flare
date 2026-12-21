@@ -22,6 +22,10 @@ public static class Layout
     public const string ToolbarPadding = "--flare-ide-toolbar-padding";
     /// <summary>Command-bar padding shorthand in the dense variant.</summary>
     public const string ToolbarDensePadding = "--flare-ide-toolbar-dense-padding";
+    /// <summary>Glyph size of an XS icon-only toolbar button.</summary>
+    public const string ToolbarIconSize = "--flare-ide-toolbar-icon-size";
+    /// <summary>Size of an XS icon-only toolbar button.</summary>
+    public const string ToolbarIconButtonSize = "--flare-ide-toolbar-icon-button-size";
     /// <summary>Padding shorthand for one toolbar group.</summary>
     public const string ToolbarGroupPadding = "--flare-ide-toolbar-group-padding";
     /// <summary>Border width of one toolbar group.</summary>
