@@ -3,6 +3,20 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.73.4] - 2026-12-22
+
+### Added
+
+- `IdeTokens` has `ToolbarGroupPadding`, `ToolbarGroupBorderWidth`, `ToolbarIconSize` and `ToolbarIconButtonSize` (`--flare-ide-toolbar-group-padding`, `--flare-ide-toolbar-group-border-width`, `--flare-ide-toolbar-icon-size`, `--flare-ide-toolbar-icon-button-size`). A toolbar group's padding and border width and an XS icon-only toolbar button's glyph and button size can now be themed; the defaults come from the IDE border width and spacing step and the XS icon-only button tokens. The narrow and wide XS icon-only toolbar buttons follow the glyph size too.
+
+### Changed
+
+- The border of a toolbar group uses `--flare-ide-toolbar-edge-color` with the outline variant as the fallback, the same hook hosts could already set for their own chrome.
+
+### Fixed
+
+- A `FlareDataGrid` re-render caused by its own state no longer re-executes the caller's `Columns` and `Grouping` descriptor fragments; the descriptors render once per external parameter set, so fresh delegates are not fed back into the grid.
+
 ## [0.73.3] - 2026-12-18
 
 ### Fixed
