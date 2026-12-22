@@ -3,6 +3,21 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.74.0] - 2026-12-23
+
+### Added
+
+- `FlareTreeView.Size` (`FlareSize?`) selects the tree's row typography and padding through the shared size scale, like `FlareDataGrid.Size`: null resolves the nearest `FlareSizeScope`, `Md` names the default step without changing it, and `Xs`..`Xl` remap the row tokens to per-size roles. `TreeTokens` gains the active row typography and padding tokens, per-size `RowTypography*` roles and padding tokens, and `IconColor`; the `flare-tree-view--size-*` classes apply them so a theme can configure compact tree typography without consumer CSS overrides.
+- `FlareList.Size` (`FlareSize?`) selects the item typography and padding the same way; `ListTokens` gains the active label weight, line box and letter spacing, per-size `ItemTypography*` roles and padding tokens, and the `flare-list--size-*` classes apply them. `Dense` keeps its compact padding and row heights alongside the size step.
+
+### Changed
+
+- Tree rows and list items now take weight, line-height and letter spacing from the complete BodyLarge role at the default step; previously only font family and size were set and the rest inherited.
+
+### Fixed
+
+- A `FlareTreeItem` icon given an explicit `FlareIcon.Color` (role or custom) keeps that color in every state; only an icon without its own color uses the tree's `IconColor` or the selected-row color.
+
 ## [0.73.8] - 2026-12-22
 
 ### Added
