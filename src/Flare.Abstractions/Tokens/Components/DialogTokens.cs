@@ -25,6 +25,26 @@ public sealed record DialogTokens
     /// <summary>Shadow (<c>box-shadow</c>) lifting the dialog panel off the page; <c>none</c> for a flat panel.</summary>
     [CssVar(DialogPanel.Shadow)] public string Shadow { get; init; } = Var(Css.Tokens.Elevation.Level3);
 
+    /// <summary>Padding inside the dialog header.</summary>
+    [CssVar(DialogPanel.HeaderPadding)] public string HeaderPadding { get; init; } =
+        $"{Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S8)}";
+    /// <summary>Padding inside the scrollable dialog content.</summary>
+    [CssVar(DialogPanel.ContentPadding)] public string ContentPadding { get; init; } =
+        $"{Var(Css.Tokens.Spacing.S0)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)}";
+    /// <summary>Padding inside the dialog actions area.</summary>
+    [CssVar(DialogPanel.ActionsPadding)] public string ActionsPadding { get; init; } =
+        $"{Var(Css.Tokens.Spacing.S0)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)}";
+    /// <summary>Gap between dialog actions.</summary>
+    [CssVar(DialogPanel.ActionsGap)] public string ActionsGap { get; init; } = Var(Css.Tokens.Spacing.S4);
+    /// <summary>Background of the dialog actions area; <c>transparent</c> keeps the panel surface.</summary>
+    [CssVar(DialogPanel.ActionsBg)] public string ActionsBg { get; init; } =
+        $"color-mix(in srgb, {Var(Css.Tokens.Color.Shadow)} 0%, transparent)";
+    /// <summary>Top border width of the dialog actions area; zero removes the rule.</summary>
+    [CssVar(DialogPanel.ActionsBorderWidth)] public string ActionsBorderWidth { get; init; } = Var(Css.Tokens.Spacing.S0);
+    /// <summary>Top border color of the dialog actions area.</summary>
+    [CssVar(DialogPanel.ActionsBorderColor)] public string ActionsBorderColor { get; init; } =
+        Var(Css.Tokens.Color.OutlineVariant);
+
     // The widths are lengths for which no base scale exists, so they carry no default: a theme that does
     // not set them would leave the panel unconstrained. Each size preset reads its own token.
     /// <summary>Minimum width of the dialog panel (a CSS length).</summary>

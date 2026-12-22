@@ -123,7 +123,7 @@
 }
 
 .flare-dialog__header {
-    padding: var(--flare-spacing-12) var(--flare-spacing-12) var(--flare-spacing-8);
+    padding: var(--flare-dialog-header-padding);
 }
 
 .flare-dialog__header--centered { text-align: center; }
@@ -185,7 +185,7 @@
 }
 
 .flare-dialog__content {
-    padding: 0 var(--flare-spacing-12) var(--flare-spacing-12);
+    padding: var(--flare-dialog-content-padding);
     font-family: var(--flare-typescale-body-medium-font);
     font-size: var(--flare-typescale-body-medium-size);
     color: var(--flare-color-on-surface-variant);
@@ -195,8 +195,10 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: var(--flare-spacing-4);
-    padding: 0 var(--flare-spacing-12) var(--flare-spacing-12);
+    gap: var(--flare-dialog-actions-gap);
+    padding: var(--flare-dialog-actions-padding);
+    background-color: var(--flare-dialog-actions-bg);
+    border-top: var(--flare-dialog-actions-border-width) solid var(--flare-dialog-actions-border-color);
 }
 
 /* DialogProvider message text */

@@ -142,6 +142,28 @@ public sealed class FeedbackSpecTokensTests
     }
 
     [Fact]
+    public void DialogSpacingAndFooterTokensKeepTheBaselineDefaults()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        Assert.Equal(
+            $"var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S8})",
+            flat[Css.Tokens.DialogPanel.HeaderPadding]);
+        Assert.Equal(
+            $"var({Css.Tokens.Spacing.S0}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12})",
+            flat[Css.Tokens.DialogPanel.ContentPadding]);
+        Assert.Equal(
+            $"var({Css.Tokens.Spacing.S0}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12})",
+            flat[Css.Tokens.DialogPanel.ActionsPadding]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.DialogPanel.ActionsGap]);
+        Assert.Equal(
+            $"color-mix(in srgb, var({Css.Tokens.Color.Shadow}) 0%, transparent)",
+            flat[Css.Tokens.DialogPanel.ActionsBg]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S0})", flat[Css.Tokens.DialogPanel.ActionsBorderWidth]);
+        Assert.Equal($"var({Css.Tokens.Color.OutlineVariant})", flat[Css.Tokens.DialogPanel.ActionsBorderColor]);
+    }
+
+    [Fact]
     public void Aero_FeedbackMatchesTheThemeLanguage()
     {
         var flat = new AeroTheme().Design.FlattenDesign();

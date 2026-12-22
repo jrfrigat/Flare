@@ -151,6 +151,20 @@ public static class DialogPanel
     public const string Color = "--flare-dialog-color";
     /// <summary>CSS custom-property name for the dialog panel shadow.</summary>
     public const string Shadow = "--flare-dialog-shadow";
+    /// <summary>CSS custom-property name for the dialog header padding.</summary>
+    public const string HeaderPadding = "--flare-dialog-header-padding";
+    /// <summary>CSS custom-property name for the dialog content padding.</summary>
+    public const string ContentPadding = "--flare-dialog-content-padding";
+    /// <summary>CSS custom-property name for the dialog actions padding.</summary>
+    public const string ActionsPadding = "--flare-dialog-actions-padding";
+    /// <summary>CSS custom-property name for the gap between dialog actions.</summary>
+    public const string ActionsGap = "--flare-dialog-actions-gap";
+    /// <summary>CSS custom-property name for the dialog actions background.</summary>
+    public const string ActionsBg = "--flare-dialog-actions-bg";
+    /// <summary>CSS custom-property name for the top border width of the dialog actions area.</summary>
+    public const string ActionsBorderWidth = "--flare-dialog-actions-border-width";
+    /// <summary>CSS custom-property name for the top border color of the dialog actions area.</summary>
+    public const string ActionsBorderColor = "--flare-dialog-actions-border-color";
     /// <summary>CSS custom-property name for the dialog's minimum width.</summary>
     public const string MinWidth = "--flare-dialog-min-width";
     /// <summary>CSS custom-property name for the Xs size preset's maximum width.</summary>
