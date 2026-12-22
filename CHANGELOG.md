@@ -3,6 +3,20 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.73.7] - 2026-12-22
+
+### Added
+
+- `TabsTokens.HoverIndicatorColor` (`--flare-tabs-hover-indicator-color`) sets the color of the `TextIndicator` line under an inactive tab on hover. It defaults to `IndicatorColor`, so a theme can use a quieter preview without changing the selected tab's indicator.
+- `DialogTokens.MinHeight` (`--flare-dialog-min-height`) sets the dialog panel's minimum height and is required like the width bounds; the Material Design 3, Material Design 2 and Fluent UI 2 themes set it to `10rem`.
+
+### Fixed
+
+- A `BarOnly` `FlareTabs` with a negative `ActiveIndex` starts without a selected tab, keeps the first enabled tab as the keyboard tab stop, and closing a tab no longer selects another one.
+- `TextIndicator` tabs use `HoverIndicatorColor` for the inactive hover line, keep their own outer-edge line and active fill in every placement (no second border on bottom or vertical bars), and the Fluent UI 2 and Visual Studio default tab styles no longer restyle them.
+- A dialog opens at its minimum height, and pressing the resize handle pins the rendered box before lifting the size caps, so a `width: 100%` dialog no longer stretches to the viewport; panels that keep their caps, such as popovers and filter menus, stay content-sized until dragged.
+- Collapsed `FlareDockWorkspace` rails lay out their `TextIndicator` tab set with the shared tab geometry: the icon stacks above a vertical label and the bar fills the rail.
+
 ## [0.73.6] - 2026-12-22
 
 ### Added
