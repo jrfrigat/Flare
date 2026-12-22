@@ -177,6 +177,7 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal(
             $"var({Css.Tokens.Spacing.S0}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12})",
             flat[Css.Tokens.DialogPanel.ContentPadding]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S0})", flat[Css.Tokens.DialogPanel.ContentActionsGap]);
         Assert.Equal(
             $"var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S0})",
             flat[Css.Tokens.DialogPanel.IconPadding]);

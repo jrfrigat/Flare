@@ -156,6 +156,8 @@ public static class DialogPanel
     public const string HeaderPadding = "--flare-dialog-header-padding";
     /// <summary>CSS custom-property name for the dialog content padding.</summary>
     public const string ContentPadding = "--flare-dialog-content-padding";
+    /// <summary>CSS custom-property name for the extra space below dialog content when actions are shown.</summary>
+    public const string ContentActionsGap = "--flare-dialog-content-actions-gap";
     /// <summary>CSS custom-property name for the dialog icon padding.</summary>
     public const string IconPadding = "--flare-dialog-icon-padding";
     /// <summary>CSS custom-property name for the dialog divider margin.</summary>

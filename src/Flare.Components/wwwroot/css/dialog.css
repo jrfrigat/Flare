@@ -193,9 +193,10 @@
 }
 
 /* With an actions area the actions block padding owns the gap below the content, so the content's
-   own bottom padding does not add a second space (and a footer band keeps symmetric padding). */
+   own bottom padding does not add a second space. A theme can opt into extra breathing room through
+   the dedicated gap token; its zero default keeps the existing spacing unchanged. */
 .flare-dialog--has-actions > .flare-dialog__content {
-    padding-block-end: 0;
+    padding-block-end: var(--flare-dialog-content-actions-gap);
 }
 
 .flare-dialog__actions {

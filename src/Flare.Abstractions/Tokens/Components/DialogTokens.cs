@@ -33,6 +33,11 @@ public sealed record DialogTokens
     /// edge is dropped: the actions area's block padding owns the gap below the content.</summary>
     [CssVar(DialogPanel.ContentPadding)] public string ContentPadding { get; init; } =
         $"{Var(Css.Tokens.Spacing.S0)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)}";
+    /// <summary>Extra space below the dialog content when an actions area is rendered. Defaults to zero so
+    /// themes that rely on the actions area's block padding keep their spacing; a theme can add breathing
+    /// room between the content and the footer divider without changing the standalone content padding.</summary>
+    [CssVar(DialogPanel.ContentActionsGap)] public string ContentActionsGap { get; init; } =
+        Var(Css.Tokens.Spacing.S0);
     /// <summary>Padding around the optional hero icon above the dialog header.</summary>
     [CssVar(DialogPanel.IconPadding)] public string IconPadding { get; init; } =
         $"{Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S0)}";
