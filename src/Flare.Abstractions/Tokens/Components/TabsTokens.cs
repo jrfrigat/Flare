@@ -43,6 +43,11 @@ public sealed record TabsTokens
     /// pressed steps blend this color with the content color instead of switching it off.</summary>
     [CssVar(Tabs.IndicatorColor)] public string IndicatorColor { get; init; } = Var(Tabs.ActiveColor);
 
+    /// <summary>Color of the <c>TextIndicator</c> line under an inactive tab on hover. Defaults to
+    /// <see cref="IndicatorColor"/>, preserving the existing preview accent; a theme can use a quieter
+    /// neutral without changing the selected tab's indicator.</summary>
+    [CssVar(Tabs.HoverIndicatorColor)] public string HoverIndicatorColor { get; init; } = Var(Tabs.IndicatorColor);
+
     /// <summary>Active-indicator thickness for the <c>Secondary</c> variant. Separate from
     /// <see cref="IndicatorThickness"/> because the two tab levels are meant to be told apart at a
     /// glance, and thickness is half of how a language does that.</summary>

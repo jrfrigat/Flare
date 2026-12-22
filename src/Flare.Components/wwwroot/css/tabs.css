@@ -301,8 +301,11 @@
   inset-block: 0;
   inline-size: var(--flare-tabs-indicator-thickness);
 }
-/* Accent line on hover and on the active/expanded tab. */
-.flare-tabs--text-indicator .flare-tabs__tab:hover:not(:disabled):not([aria-disabled="true"])::after,
+/* Inactive hover previews the line without taking the selected accent. */
+.flare-tabs--text-indicator .flare-tabs__tab:hover:not(:disabled):not([aria-disabled="true"]):not(.flare-tabs__tab--active):not([aria-expanded="true"])::after {
+  background: var(--flare-tabs-hover-indicator-color);
+}
+/* The active/expanded tab keeps the selected accent even while hovered. */
 .flare-tabs--text-indicator .flare-tabs__tab--active::after,
 .flare-tabs--text-indicator .flare-tabs__tab[aria-expanded="true"]::after {
   background: var(--flare-tabs-indicator-color);

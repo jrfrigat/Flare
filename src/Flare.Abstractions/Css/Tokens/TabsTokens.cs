@@ -31,6 +31,8 @@ public static class Tabs
     public const string ActiveColor = "--flare-tabs-active-color";
     /// <summary>CSS custom-property name for the active-indicator color token.</summary>
     public const string IndicatorColor = "--flare-tabs-indicator-color";
+    /// <summary>CSS custom-property name for the <c>TextIndicator</c> hover line color.</summary>
+    public const string HoverIndicatorColor = "--flare-tabs-hover-indicator-color";
     /// <summary>CSS custom-property name for the secondary-variant indicator thickness token.</summary>
     public const string SecondaryIndicatorThickness = "--flare-tabs-secondary-indicator-thickness";
     /// <summary>CSS custom-property name for the secondary-variant active label color token.</summary>
