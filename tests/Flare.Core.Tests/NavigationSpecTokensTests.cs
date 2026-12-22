@@ -45,7 +45,7 @@ public sealed class NavigationSpecTokensTests
         var flat = new MaterialDesign3Theme().Design.FlattenDesign();
 
         Assert.Equal($"var({Css.Tokens.Color.OnSurface})", flat[Css.Tokens.Tabs.InactiveHoverColor]);
-        Assert.Equal("var(--flare-tabs-indicator-color)", flat[Css.Tokens.Tabs.HoverIndicatorColor]);
+        Assert.Equal($"var({Css.Tokens.Tabs.IndicatorColor})", flat[Css.Tokens.Tabs.HoverIndicatorColor]);
     }
 
     [Fact]
