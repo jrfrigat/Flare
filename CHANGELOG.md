@@ -3,6 +3,19 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.73.5] - 2026-12-22
+
+### Changed
+
+- `FlareToolbar` group reordering uses the shared Flare drag-and-drop model instead of native HTML5 drag events, so it works with touch as well; `Reorderable`, `ShowReorderHandles`, `Disabled`, `GroupOrder`, `GroupOrderChanged` and the earlier/later menu items are unchanged.
+- `FlareTabs` tab reordering (`Reorderable`) uses the shared Flare drag-and-drop model instead of native HTML5 drag events: a tab drags from its tab button with a pointer or touch, disabled tabs stay fixed in the order, and controlled `TabOrder` with Alt+Arrow reordering is unchanged.
+- Removed the unused document drag bridge from `flare-ide.js`: `registerDocumentDragSource`, `takeDroppedDocument` and the `data-flare-doc-key`/`data-flare-ide-dock-scope` contract were left behind by the removed `FlareDocumentTabs` and `FlareIdeLayout` components.
+
+### Fixed
+
+- Controls nested inside a draggable item keep Space for themselves when the drag context does not enable keyboard reordering (`KeyboardReorder="false"`), so typing a space in a toolbar search field or pressing Space on a button no longer triggers drag handling.
+- Detecting whether a drop zone lays its items out in a row skips hidden items such as folded tabs instead of measuring them as zero-size first items.
+
 ## [0.73.4] - 2026-12-22
 
 ### Added
