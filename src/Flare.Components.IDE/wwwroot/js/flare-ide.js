@@ -10,59 +10,6 @@ export function registerShortcutCapture(root) {
     return { dispose: () => root.removeEventListener('keydown', keydown) };
 }
 
-// A Blazor drop event cannot read DataTransfer.getData(), so the document key is carried in module
-// state as well: dragstart records it together with the layout that owns the source, the capture-phase
-// drop listener adds the layout that received the drop, and takeDroppedDocument clears the record
-// after one read. A key only resolves inside the layout where the drag both started and ended, so two
-// layouts may use the same document key without moving each other's document.
-const documentType = 'application/x-flare-ide-document';
-let dragSourceRegistered = false;
-let dragged = null;
-let dropped = null;
-
-const dockScopeOf = target =>
-    target instanceof Element ? target.closest('[data-flare-ide-dock-scope]') : null;
-
-const dockScopeId = target =>
-    dockScopeOf(target)?.dataset.flareIdeDockScope ?? null;
-
-export function registerDocumentDragSource() {
-    if (dragSourceRegistered) return;
-    dragSourceRegistered = true;
-
-    document.addEventListener('dragstart', event => {
-        const target = event.target;
-        const source = target instanceof Element ? target.closest('[data-flare-doc-key]') : null;
-        const key = source ? source.dataset.flareDocKey : null;
-        dragged = key ? { key, sourceScope: dockScopeId(source) } : null;
-        dropped = null;
-        if (!key || !event.dataTransfer) return;
-
-        try {
-            event.dataTransfer.effectAllowed = 'move';
-            event.dataTransfer.setData(documentType, key);
-            event.dataTransfer.setData('text/plain', key);
-        } catch {
-            // A synthetic or protected drag can reject setData; module state still carries the key.
-        }
-    }, true);
-
-    document.addEventListener('drop', event => {
-        dropped = dragged ? { ...dragged, targetScope: dockScopeId(event.target) } : null;
-        dragged = null;
-    }, true);
-
-    document.addEventListener('dragend', () => {
-        dragged = null;
-    }, true);
-}
-
-export function takeDroppedDocument(scope) {
-    const drop = dropped;
-    dropped = null;
-    return drop && drop.sourceScope === scope && drop.targetScope === scope ? drop.key : null;
-}
-
 // Auto-hide tool flyout dismissal. The registry is module-level and keyed by layout and side; the
 // document listeners exist only while at least one flyout is open, so a page with no open flyout
 // pays nothing. A press inside the floating body or its rail stays, and a Flare overlay layer (a
