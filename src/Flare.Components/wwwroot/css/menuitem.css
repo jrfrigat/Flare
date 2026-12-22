@@ -99,9 +99,8 @@
     flex-shrink: 0;
 }
 
-/* A checkable item reserves a leading slot in BOTH states: the glyph is rendered only when checked,
-   while the slot itself always takes the icon's width, so the label does not move between checked
-   and unchecked. */
+/* Every item reserves the same leading slot: it holds either an active check, an item icon, or
+   stays empty, so labels start at one stable offset across plain, icon, submenu and checkable rows. */
 .flare-menu-item__check {
     display: inline-flex;
     align-items: center;

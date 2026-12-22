@@ -88,7 +88,8 @@ public class FlareMenuItemTests : FlareTestContext
 
         cut.Find($".{Css.Classes.Menu.Activator}").Click();
 
-        Assert.NotEmpty(cut.FindAll($".{Css.Classes.Menu.ItemIcon}"));
+        var slot = cut.Find($".{Css.Classes.Menu.ItemCheck}");
+        Assert.NotEmpty(slot.QuerySelectorAll($".{Css.Classes.Menu.ItemIcon}"));
     }
 
     [Fact]
@@ -123,8 +124,8 @@ public class FlareMenuItemTests : FlareTestContext
         var item = cut.Find($"button.{Css.Classes.Menu.Item}");
         Assert.Equal("menuitemcheckbox", item.GetAttribute("role"));
         Assert.Equal("true", item.GetAttribute("aria-checked"));
-        Assert.NotEmpty(cut.FindAll($".{Css.Classes.Menu.ItemCheck}"));
-        Assert.NotEmpty(cut.FindAll($".{Css.Classes.Menu.ItemCheckIcon}"));
+        var slot = cut.Find($".{Css.Classes.Menu.ItemCheck}");
+        Assert.NotEmpty(slot.QuerySelectorAll($".{Css.Classes.Menu.ItemCheckIcon}"));
     }
 
     [Fact]
@@ -147,7 +148,7 @@ public class FlareMenuItemTests : FlareTestContext
     }
 
     [Fact]
-    public void PlainItem_KeepsMenuitemRoleWithoutCheckSlot()
+    public void PlainItem_KeepsMenuitemRoleAndLeadingSlot()
     {
         var cut = Render<FlareMenu>(p => p
             .Add(x => x.Activator, MenuActivator("<button>Open</button>"))
@@ -158,8 +159,41 @@ public class FlareMenuItemTests : FlareTestContext
         var item = cut.Find($"button.{Css.Classes.Menu.Item}");
         Assert.Equal("menuitem", item.GetAttribute("role"));
         Assert.Null(item.GetAttribute("aria-checked"));
-        Assert.Empty(cut.FindAll($".{Css.Classes.Menu.ItemCheck}"));
+        Assert.Single(cut.FindAll($".{Css.Classes.Menu.ItemCheck}"));
+        Assert.Empty(cut.FindAll($".{Css.Classes.Menu.ItemIcon}"));
+        Assert.Empty(cut.FindAll($".{Css.Classes.Menu.ItemCheckIcon}"));
         Assert.Empty(cut.FindAll($".{Css.Classes.Menu.ItemShortcut}"));
+    }
+
+    [Fact]
+    public void CheckedTrueWithIcon_UsesTheLeadingSlotForTheCheck()
+    {
+        var cut = Render<FlareMenu>(p => p
+            .Add(x => x.Activator, MenuActivator("<button>Open</button>"))
+            .AddChildContent<FlareMenuItem>(mi => mi
+                .Add(x => x.Checked, true)
+                .Add(x => x.Icon, FlareIcons.Settings)
+                .AddChildContent("Word wrap")));
+
+        cut.Find($".{Css.Classes.Menu.Activator}").Click();
+
+        var slot = cut.Find($".{Css.Classes.Menu.ItemCheck}");
+        Assert.NotEmpty(slot.QuerySelectorAll($".{Css.Classes.Menu.ItemCheckIcon}"));
+        Assert.Empty(slot.QuerySelectorAll($".{Css.Classes.Menu.ItemIcon}"));
+    }
+
+    [Fact]
+    public void Submenu_ReservesTheSameLeadingSlotWithoutAnIcon()
+    {
+        var cut = Render<FlareMenu>(p => p
+            .Add(x => x.Activator, MenuActivator("<button>Open</button>"))
+            .AddChildContent<FlareSubMenu>(sm => sm.Add(x => x.Label, "More")));
+
+        cut.Find($".{Css.Classes.Menu.Activator}").Click();
+
+        var activator = cut.Find($".{Css.Classes.Menu.SubmenuActivator}");
+        Assert.Single(activator.QuerySelectorAll($".{Css.Classes.Menu.ItemCheck}"));
+        Assert.Empty(activator.QuerySelectorAll($".{Css.Classes.Menu.ItemIcon}"));
     }
 
     [Fact]

@@ -14,10 +14,12 @@
          aria-controls="@_panelId"
          aria-disabled="@Disabled.ToString().ToLowerInvariant()"
          role="menuitem">
-        @if (Icon is not null)
-        {
-            <FlareIconView Value="Icon" Class="@Css.Classes.Menu.ItemIcon" />
-        }
+        <span class="@Css.Classes.Menu.ItemCheck" aria-hidden="true">
+            @if (Icon is not null)
+            {
+                <FlareIconView Value="Icon" Class="@Css.Classes.Menu.ItemIcon" />
+            }
+        </span>
         <span class="@Css.Classes.Menu.ItemLabel">@Label</span>
         <FlareIconView Value="FlareIcons.ChevronRight" Class="@Css.Classes.Menu.SubmenuIcon" />
     </div>

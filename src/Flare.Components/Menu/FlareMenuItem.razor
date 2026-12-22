@@ -20,19 +20,16 @@
        @onclick="HandleClick"
        @onclick:preventDefault="@Disabled"
        @attributes="AdditionalAttributes">
-        @if (Checked.HasValue)
-        {
-            <span class="@Css.Classes.Menu.ItemCheck" aria-hidden="true">
-                @if (Checked.Value)
-                {
-                    <FlareIconView Value="FlareIcons.Check" Class="@Css.Classes.Menu.ItemCheckIcon" />
-                }
-            </span>
-        }
-        @if (Icon is not null)
-        {
-            <FlareIconView Value="@Icon" Class="@Css.Classes.Menu.ItemIcon" Color="_effectiveIconColor" />
-        }
+        <span class="@Css.Classes.Menu.ItemCheck" aria-hidden="true">
+            @if (Checked == true)
+            {
+                <FlareIconView Value="FlareIcons.Check" Class="@Css.Classes.Menu.ItemCheckIcon" />
+            }
+            else if (Icon is not null)
+            {
+                <FlareIconView Value="@Icon" Class="@Css.Classes.Menu.ItemIcon" Color="_effectiveIconColor" />
+            }
+        </span>
         <span class="@Css.Classes.Menu.ItemLabel">@ChildContent</span>
         @if (!string.IsNullOrWhiteSpace(Shortcut))
         {
@@ -54,19 +51,16 @@ else
             @ref="_itemEl"
             @onclick="HandleClick"
             @attributes="AdditionalAttributes">
-        @if (Checked.HasValue)
-        {
-            <span class="@Css.Classes.Menu.ItemCheck" aria-hidden="true">
-                @if (Checked.Value)
-                {
-                    <FlareIconView Value="FlareIcons.Check" Class="@Css.Classes.Menu.ItemCheckIcon" />
-                }
-            </span>
-        }
-        @if (Icon is not null)
-        {
-            <FlareIconView Value="@Icon" Class="@Css.Classes.Menu.ItemIcon" Color="_effectiveIconColor" />
-        }
+        <span class="@Css.Classes.Menu.ItemCheck" aria-hidden="true">
+            @if (Checked == true)
+            {
+                <FlareIconView Value="FlareIcons.Check" Class="@Css.Classes.Menu.ItemCheckIcon" />
+            }
+            else if (Icon is not null)
+            {
+                <FlareIconView Value="@Icon" Class="@Css.Classes.Menu.ItemIcon" Color="_effectiveIconColor" />
+            }
+        </span>
         <span class="@Css.Classes.Menu.ItemLabel">@ChildContent</span>
         @if (!string.IsNullOrWhiteSpace(Shortcut))
         {
