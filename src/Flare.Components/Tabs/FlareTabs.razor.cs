@@ -60,8 +60,9 @@ public partial class FlareTabs : FlareContainerBase
     /// </summary>
     [Parameter] public bool Lazy { get; set; }
 
-    /// <summary>Enables dragging a tab to a new position and pressing Alt+ArrowLeft/Right while it is
-    /// focused. The active tab stays selected and keyboard focus follows the moved tab.</summary>
+    /// <summary>Enables reordering tabs through the shared Flare drag model and pressing
+    /// Alt+ArrowLeft/Right while a tab is focused. The active tab stays selected and keyboard focus
+    /// follows the moved tab.</summary>
     [Parameter] public bool Reorderable { get; set; }
 
     /// <summary>Controlled order of tab keys (see <see cref="FlareTab.Key"/>). Unlisted tabs follow in
@@ -98,7 +99,6 @@ public partial class FlareTabs : FlareContainerBase
     private readonly List<FlareTab> _tabs = [];
     private FlareTab? _active;
     private int _currentIndex = -1;
-    private FlareTab? _draggedTab;
     private IReadOnlyList<string>? _internalOrder;
     private IReadOnlyList<string>? _appliedTabOrder;
     // Last ActiveIndex value seen from the parent; lets OnParametersSet tell a parent-driven change
@@ -128,6 +128,17 @@ public partial class FlareTabs : FlareContainerBase
         else if (_retryKeyboardPending)
         {
             _retryKeyboardPending = false;
+            await RegisterKeyboardAsync();
+        }
+        else if (_jsKeyboardRegistered && _keyboardBar.Id != _barRef.Id)
+        {
+            // Toggling Reorderable wraps the bar in a drag context, which replaces the element the
+            // keyboard listener was attached to; move the registration to the new bar.
+            _jsKeyboardRegistered = false;
+            try { await Ui.RemoveTabKeyboardAsync(_keyboardBar); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
             await RegisterKeyboardAsync();
         }
         // Re-applied after EVERY render: the fold is written into an attribute on tab items and on the
@@ -419,19 +430,23 @@ public partial class FlareTabs : FlareContainerBase
         if (_active is not null) _currentIndex = _tabs.IndexOf(_active);
     }
 
-    private void BeginDrag(FlareTab tab)
+    private static string? DragItemClass(FlareTab tab) =>
+        tab.Disabled ? $"{Css.Classes.Drag.Item} {Css.Classes.Drag.ItemDisabled}" : Css.Classes.Drag.Item;
+
+    private bool TryResolveDragTab(string id, out FlareTab tab)
     {
-        if (Reorderable) _draggedTab = tab;
+        for (var i = 0; i < _tabs.Count; i++)
+        {
+            if (!string.Equals(_tabs[i].EffectiveKey, id, StringComparison.Ordinal)) continue;
+            tab = _tabs[i];
+            return true;
+        }
+        tab = null!;
+        return false;
     }
 
-    private void EndDrag() => _draggedTab = null;
-
-    private Task DropAsync(FlareTab target)
-    {
-        var source = _draggedTab;
-        EndDrag();
-        return source is null ? Task.CompletedTask : MoveTabAsync(source, _tabs.IndexOf(target));
-    }
+    private Task OnTabDropAsync(FlareDropEventArgs<FlareTab> args) =>
+        Reorderable ? MoveTabAsync(args.Payload, args.Index) : Task.CompletedTask;
 
     private async Task MoveTabAsync(FlareTab tab, int destination)
     {

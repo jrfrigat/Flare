@@ -8,6 +8,7 @@ public partial class FlareTabs
 {
     // The tablist whose keyboard listener and focus reveal are owned by the script module.
     private ElementReference _barRef;
+    private ElementReference _keyboardBar;
     private DotNetObjectReference<FlareTabs>? _dotNetRef;
     private bool _jsKeyboardRegistered;
     private int _keyboardRegistrationAttempts;
@@ -38,6 +39,7 @@ public partial class FlareTabs
         try
         {
             await Ui.RegisterTabKeyboardAsync(_barRef, _dotNetRef!);
+            _keyboardBar = _barRef;
             _jsKeyboardRegistered = true;
         }
         catch (InvalidOperationException) { _jsKeyboardRegistered = false; }

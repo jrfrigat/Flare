@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
-using Microsoft.AspNetCore.Components.Web;
 
 namespace Flare.Components.Tests;
 
@@ -44,9 +43,10 @@ public class FlareTabsReorderTests : FlareTestContext
     {
         IReadOnlyList<string>? order = null;
         var cut = RenderTabs(null, value => order = value, "a", "b", "c");
+        var context = cut.FindComponent<FlareDragContext<FlareTab>>();
+        var target = cut.Find("[data-flare-drop]").GetAttribute("data-flare-drop")!;
 
-        await cut.FindAll("[role=tab]")[0].TriggerEventAsync("ondragstart", new DragEventArgs());
-        await cut.FindAll("[role=tab]")[2].TriggerEventAsync("ondrop", new DragEventArgs());
+        await cut.InvokeAsync(() => context.Instance.OnDropAsync("a", target, 2, "after", "c"));
 
         Assert.Equal(new[] { "b", "c", "a" }, order);
         Assert.Equal(["B", "C", "A"], cut.FindAll($".{Css.Classes.Tabs.TabButton}").Select(tab => tab.TextContent.Trim()).ToArray());
@@ -66,8 +66,39 @@ public class FlareTabsReorderTests : FlareTestContext
         var cut = RenderTabs(null, null, "a", "b");
 
         var tab = cut.Find("[role=tab]");
-        Assert.Equal("true", tab.GetAttribute("draggable"));
+        Assert.Null(tab.GetAttribute("draggable"));
+        Assert.True(tab.HasAttribute("data-flare-drag-handle"));
         Assert.Equal("Alt+ArrowLeft Alt+ArrowRight", tab.GetAttribute("aria-keyshortcuts"));
-        Assert.Equal("true", cut.Find("[role=tablist]").GetAttribute("data-flare-tab-reorder"));
+        var bar = cut.Find("[role=tablist]");
+        Assert.Equal("true", bar.GetAttribute("data-flare-tab-reorder"));
+        Assert.Equal("between", bar.GetAttribute("data-flare-drop-placement"));
+        var items = cut.FindAll("[data-flare-drag]");
+        Assert.Equal(["a", "b"], items.Select(item => item.GetAttribute("data-flare-drag")));
+    }
+
+    [Fact]
+    public void DisabledTabs_StayInTheOrderButCannotBeDragged()
+    {
+        var cut = Render<FlareTabs>(p =>
+        {
+            p.Add(x => x.Reorderable, true);
+            p.AddChildContent(b =>
+            {
+                b.OpenComponent<FlareTab>(0);
+                b.AddAttribute(1, nameof(FlareTab.Key), "a");
+                b.AddAttribute(2, nameof(FlareTab.Label), "A");
+                b.CloseComponent();
+                b.OpenComponent<FlareTab>(3);
+                b.AddAttribute(4, nameof(FlareTab.Key), "b");
+                b.AddAttribute(5, nameof(FlareTab.Label), "B");
+                b.AddAttribute(6, nameof(FlareTab.Disabled), true);
+                b.CloseComponent();
+            });
+        });
+
+        var items = cut.FindAll("[data-flare-drag]");
+        Assert.Equal(2, items.Count);
+        Assert.Equal("true", items[1].GetAttribute("data-flare-drag-disabled"));
+        Assert.Null(cut.FindAll("[role=tab]")[1].GetAttribute("data-flare-drag-handle"));
     }
 }

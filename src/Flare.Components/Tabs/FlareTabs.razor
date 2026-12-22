@@ -5,55 +5,20 @@
 
 <div @ref="_rootRef" class="@BuildCssClass(_verticalClass, _placementClass, _variantClass, _rotatedClass, _fillClass, _overflowClass, _barOnlyClass, _barTrailingClass)" style="@_rootStyle" @attributes="AdditionalAttributes">
     <FlareScroller Class="@Css.Classes.Tabs.BarWrap" HeaderStart="@HeaderStart" HeaderEnd="@HeaderEnd" TrailingContent="@BarTrailing" Vertical="@_vertical" HideArrows="@(Overflow != TabsOverflow.Scroll)">
-    <div class="@Css.Classes.Tabs.Bar" role="tablist" tabindex="-1" aria-orientation="@(_vertical ? "vertical" : "horizontal")" @ref="_barRef"
-         data-flare-keyboard-fallback="@(_jsKeyboardRegistered ? null : "true")"
-         data-flare-tab-reorder="@(Reorderable ? "true" : null)"
-         @onkeydown="OnFallbackKeyDown">
-        @foreach (var tab in _tabs)
-        {
-            var isActive = tab == _context?.ActiveTab;
-            <div class="@Css.Classes.Tabs.Item" role="presentation" @key="tab">
-            <button type="button" class="@Css.Classes.Tabs.TabButton @(isActive ? Css.Classes.Tabs.TabActive : "")"
-                    id="@tab.TabId"
-                    @ref="_tabElements[tab]"
-                    role="tab"
-                    aria-selected="@(isActive ? "true" : "false")"
-                    aria-controls="@(BarOnly ? null : tab.PanelId)"
-                    aria-label="@tab.Label"
-                    data-flare-tab-icon="@(tab.LeadingIcon is not null ? "true" : null)"
-                    aria-keyshortcuts="@(Reorderable ? "Alt+ArrowLeft Alt+ArrowRight" : null)"
-                    data-closeable="@(tab.Closeable ? "true" : null)"
-                    title="@tab.Tooltip"
-                    tabindex="@(isActive ? 0 : -1)"
-                    disabled="@tab.Disabled"
-                    draggable="@(Reorderable ? "true" : null)"
-                    @ondragstart="@(() => BeginDrag(tab))" @ondragend="EndDrag"
-                    @ondragover:preventDefault="@Reorderable" @ondrop="@(() => DropAsync(tab))"
-                    @onclick="@(() => OnTabClick(tab))">
-                @if (tab.LeadingIcon is not null)
-                {
-                    @tab.LeadingIcon
-                }
-                <span class="@Css.Classes.Tabs.Label">@tab.Label</span>
-                @if (tab.BadgeDot)
-                {
-                    <span class="@Css.Classes.Tabs.Badge @Css.Classes.Tabs.BadgeDot @tab.BadgeColor.CssClass" style="@tab.BadgeColor.StyleMainOn()"></span>
-                }
-                else if (!string.IsNullOrEmpty(tab.Badge))
-                {
-                    <span class="@Css.Classes.Tabs.Badge @tab.BadgeColor.CssClass" style="@tab.BadgeColor.StyleMainOn()">@tab.Badge</span>
-                }
-            </button>
-                @if (tab.Closeable)
-                {
-                    <button type="button" class="@Css.Classes.Tabs.TabClose" tabindex="-1" disabled="@tab.Disabled"
-                            @onclick="@(() => CloseTab(tab))" @onclick:stopPropagation aria-label="@($"{CoreText["Aria_CloseTab"]}: {tab.Label}")">
-                        <FlareIconView Value="FlareIcons.Close" />
-                    </button>
-                }
-            </div>
-        }
-    </div>
+    @if (Reorderable)
+    {
+        <FlareDragContext TPayload="FlareTab"
+                          Group="@TabDragGroup"
+                          ResolveItem="@TryResolveDragTab"
+                          OnDrop="OnTabDropAsync"
+                          KeyboardReorder="false">
+            @TabBar
+        </FlareDragContext>
+    }
+    else
+    {
+        @TabBar
+    }
     @if (Overflow == TabsOverflow.Fold)
     {
         @* The overflow control sits beside the bar, outside role=tablist, because a tablist holds only
@@ -116,3 +81,67 @@
         </div>
     }
 </div>
+
+@code {
+    private const string TabDragGroup = "tabs";
+    private const string TabDragTarget = "tabs-list";
+
+    private RenderFragment? _tabBar;
+    private RenderFragment TabBar => _tabBar ??= BuildTabBar();
+
+    private RenderFragment BuildTabBar() => @<text>
+        <div class="@Css.Classes.Tabs.Bar @(Reorderable ? Css.Classes.Drag.Zone : null)" role="tablist" tabindex="-1" aria-orientation="@(_vertical ? "vertical" : "horizontal")" @ref="_barRef"
+             data-flare-keyboard-fallback="@(_jsKeyboardRegistered ? null : "true")"
+             data-flare-tab-reorder="@(Reorderable ? "true" : null)"
+             data-flare-drop="@(Reorderable ? TabDragTarget : null)"
+             data-flare-drop-placement="@(Reorderable ? "between" : null)"
+             data-flare-drag-group="@(Reorderable ? TabDragGroup : null)"
+             @onkeydown="OnFallbackKeyDown">
+            @foreach (var tab in _tabs)
+            {
+                var isActive = tab == _context?.ActiveTab;
+                <div class="@Css.Classes.Tabs.Item @(Reorderable ? DragItemClass(tab) : null)" role="presentation" @key="tab"
+                     data-flare-drag="@(Reorderable ? tab.EffectiveKey : null)"
+                     data-flare-drag-group="@(Reorderable ? TabDragGroup : null)"
+                     data-flare-drag-disabled="@(Reorderable && tab.Disabled ? "true" : null)">
+                <button type="button" class="@Css.Classes.Tabs.TabButton @(isActive ? Css.Classes.Tabs.TabActive : "") @(Reorderable && !tab.Disabled ? Css.Classes.Drag.Handle : null)"
+                        id="@tab.TabId"
+                        @ref="_tabElements[tab]"
+                        role="tab"
+                        aria-selected="@(isActive ? "true" : "false")"
+                        aria-controls="@(BarOnly ? null : tab.PanelId)"
+                        aria-label="@tab.Label"
+                        data-flare-tab-icon="@(tab.LeadingIcon is not null ? "true" : null)"
+                        aria-keyshortcuts="@(Reorderable ? "Alt+ArrowLeft Alt+ArrowRight" : null)"
+                        data-closeable="@(tab.Closeable ? "true" : null)"
+                        data-flare-drag-handle="@(Reorderable && !tab.Disabled ? "true" : null)"
+                        title="@tab.Tooltip"
+                        tabindex="@(isActive ? 0 : -1)"
+                        disabled="@tab.Disabled"
+                        @onclick="@(() => OnTabClick(tab))">
+                    @if (tab.LeadingIcon is not null)
+                    {
+                        @tab.LeadingIcon
+                    }
+                    <span class="@Css.Classes.Tabs.Label">@tab.Label</span>
+                    @if (tab.BadgeDot)
+                    {
+                        <span class="@Css.Classes.Tabs.Badge @Css.Classes.Tabs.BadgeDot @tab.BadgeColor.CssClass" style="@tab.BadgeColor.StyleMainOn()"></span>
+                    }
+                    else if (!string.IsNullOrEmpty(tab.Badge))
+                    {
+                        <span class="@Css.Classes.Tabs.Badge @tab.BadgeColor.CssClass" style="@tab.BadgeColor.StyleMainOn()">@tab.Badge</span>
+                    }
+                </button>
+                    @if (tab.Closeable)
+                    {
+                        <button type="button" class="@Css.Classes.Tabs.TabClose" tabindex="-1" disabled="@tab.Disabled"
+                                @onclick="@(() => CloseTab(tab))" @onclick:stopPropagation aria-label="@($"{CoreText["Aria_CloseTab"]}: {tab.Label}")">
+                            <FlareIconView Value="FlareIcons.Close" />
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+    </text>;
+}

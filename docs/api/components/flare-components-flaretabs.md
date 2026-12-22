@@ -27,7 +27,7 @@ CSS modifiers derived from the presentation parameters of the tab set.
 | `OverflowLabel` | `string?` | `` | Parameter |  | Accessible label of the overflow button. Null uses the built-in localized label. |
 | `OverflowMenuMaxHeight` | `string?` | `` | Parameter |  | Optional CSS max-height for the folded-tabs overflow menu; a longer list scrolls instead of overflowing the viewport. |
 | `Placement` | `TabsPlacement` | `TabsPlacement.Top` | Parameter |  | Side the tab bar is placed on (Top/Bottom/Left/Right). Left/Right render a vertical bar. Default Top. |
-| `Reorderable` | `bool` | `false` | Parameter |  | Enables dragging a tab to a new position and pressing Alt+ArrowLeft/Right while it is focused. The active tab stays selected and keyboard focus follows the moved tab. |
+| `Reorderable` | `bool` | `false` | Parameter |  | Enables reordering tabs through the shared Flare drag model and pressing Alt+ArrowLeft/Right while a tab is focused. The active tab stays selected and keyboard focus follows the moved tab. |
 | `TabOrder` | `IReadOnlyList<string>?` | `` | Parameter |  | Controlled order of tab keys (see Key). Unlisted tabs follow in declaration order. Null keeps the order inside the component. |
 | `TabOrderChanged` | `EventCallback<IReadOnlyList<string>>` | `` | Callback |  | Invoked with the new key order after a drag or an Alt+Arrow reorder. |
 | `Typo` | `TypographyScale?` | `` | Parameter |  | Type scale applied to the tab labels. Null (default) keeps the theme's label scale. |
