@@ -837,9 +837,51 @@ button.flare-editor-breadcrumb-bar__segment-button {
 
 .flare-dock__rail[data-flare-dock-side="bottom"] { flex-direction: row; }
 
-/* Collapsed rails: host rail markup supplies the text-indicator variant but not the tabs orientation
-   classes, so the rail's side names the outer edge the line sits on. Logical insets keep start/end
-   correct in RTL. */
+/* A TextIndicator tab set is a complete collapsed-rail surface. FlareTabs owns the tab geometry and
+   paint; the rail contributes only placement, the shared spacing scale and the outer-edge line. */
+.flare-dock__rail > .flare-tabs {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.flare-dock__rail > .flare-tabs > .flare-tabs__bar-wrap {
+    border: 0;
+    min-inline-size: 0;
+}
+
+.flare-dock__rail[data-flare-dock-side="bottom"] > .flare-tabs {
+    padding-inline: var(--flare-spacing-2);
+}
+
+.flare-dock__rail[data-flare-dock-side="bottom"] > .flare-tabs .flare-tabs__bar {
+    gap: var(--flare-spacing-1);
+}
+
+.flare-dock__rail > .flare-tabs--vertical {
+    flex-direction: column;
+}
+
+.flare-dock__rail > .flare-tabs--vertical .flare-tabs__bar {
+    min-inline-size: 0;
+    inline-size: 100%;
+    border: 0;
+}
+
+.flare-dock__rail > .flare-tabs--vertical .flare-tabs__tab {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--flare-tabs-label-gap);
+    inline-size: 100%;
+    padding: var(--flare-tabs-tab-vertical-padding-block) 0;
+}
+
+.flare-dock__rail > .flare-tabs--vertical .flare-tabs__label {
+    transform: none;
+    writing-mode: vertical-rl;
+}
+
+/* Collapsed rails: the rail's side names the outer edge the TextIndicator line sits on. Logical
+   insets keep start/end correct in RTL even when the host swaps the rail without rebuilding tabs. */
 .flare-dock__canvas > .flare-dock__rail[data-flare-dock-side="start"] .flare-tabs--text-indicator .flare-tabs__tab::after {
     inset-block: 0;
     inset-inline: 0 auto;

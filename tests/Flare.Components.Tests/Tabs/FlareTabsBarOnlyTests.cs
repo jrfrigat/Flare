@@ -60,6 +60,26 @@ public class FlareTabsBarOnlyTests : FlareTestContext
     }
 
     [Fact]
+    public async Task BarOnly_NegativeActiveIndexStartsWithoutSelection()
+    {
+        var active = 0;
+        var cut = Render<FlareTabs>(p => p
+            .Add(x => x.BarOnly, true)
+            .Add(x => x.ActiveIndex, -1)
+            .Add(x => x.ActiveIndexChanged, index => active = index)
+            .Add(x => x.ChildContent, Tabs()));
+
+        Assert.Equal(["false", "false"],
+            cut.FindAll("[role=tab]").Select(tab => tab.GetAttribute("aria-selected")!).ToArray());
+
+        await cut.FindAll("[role=tab]")[1].ClickAsync(new());
+
+        Assert.Equal(1, active);
+        Assert.Equal(["false", "true"],
+            cut.FindAll("[role=tab]").Select(tab => tab.GetAttribute("aria-selected")!).ToArray());
+    }
+
+    [Fact]
     public async Task BarOnly_KeyboardNavigationMovesTheSelection()
     {
         var cut = Render<FlareTabs>(p => p

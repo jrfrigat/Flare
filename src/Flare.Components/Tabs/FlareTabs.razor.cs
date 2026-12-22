@@ -29,7 +29,9 @@ public partial class FlareTabs : FlareContainerBase
     [Parameter] public TabsVariant Variant { get; set; } = TabsVariant.Default;
     /// <summary>Callback fired with the label of a closed tab.</summary>
     [Parameter] public EventCallback<string> OnTabClose { get; set; }
-    /// <summary>Zero-based index of the active tab. Supports two-way binding (<c>@bind-ActiveIndex</c>).</summary>
+    /// <summary>Zero-based index of the active tab. Supports two-way binding (<c>@bind-ActiveIndex</c>).
+    /// In <see cref="BarOnly"/> mode a negative value leaves no tab selected, which lets a host represent
+    /// a collapsed rail without a current item.</summary>
     [Parameter] public int ActiveIndex { get; set; }
     /// <summary>Fired with the new active-tab index whenever the selection changes.</summary>
     [Parameter] public EventCallback<int> ActiveIndexChanged { get; set; }
@@ -81,8 +83,8 @@ public partial class FlareTabs : FlareContainerBase
     /// Renders the tab bar only, without the panel container: <see cref="FlareTab"/> children act as
     /// tab descriptors (label, icon, badge, tooltip, key, closeable) and the host renders the selected
     /// content itself, following <see cref="ActiveIndexChanged"/> or <see cref="ActiveKeyChanged"/>.
-    /// No tabpanel is emitted, so the tabs carry no <c>aria-controls</c> in this mode. Default false
-    /// renders every tab's panel as usual.
+    /// A negative <see cref="ActiveIndex"/> leaves no tab selected in this mode. No tabpanel is emitted,
+    /// so the tabs carry no <c>aria-controls</c>. Default false renders every tab's panel as usual.
     /// </summary>
     [Parameter] public bool BarOnly { get; set; }
 
@@ -332,10 +334,11 @@ public partial class FlareTabs : FlareContainerBase
         StateHasChanged();
     }
 
-    // Selects the tab at the bound ActiveIndex, clamping to the first tab when out of range.
+    // Selects the tab at the bound ActiveIndex. A bar-only set accepts a negative value as no selection;
+    // the regular panel mode keeps clamping out-of-range values to the first enabled tab.
     private void SetActiveByIndex()
     {
-        if (_tabs.Count == 0)
+        if (_tabs.Count == 0 || (BarOnly && ActiveIndex < 0))
         {
             _active = null;
             _currentIndex = -1;

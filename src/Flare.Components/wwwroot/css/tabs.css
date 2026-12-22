@@ -310,7 +310,13 @@
 .flare-tabs--text-indicator .flare-tabs__tab[aria-expanded="true"]::after {
   background: var(--flare-tabs-indicator-color);
 }
-.flare-tabs--text-indicator .flare-tabs__tab--active { font-weight: var(--flare-tabs-active-weight); }
+.flare-tabs--text-indicator .flare-tabs__tab--active {
+  font-weight: var(--flare-tabs-active-weight);
+  background: var(--flare-tabs-active-bg);
+}
+.flare-tabs--text-indicator .flare-tabs__tab--active .flare-icon {
+  color: var(--fc-main, var(--flare-tabs-indicator-color));
+}
 
 /* Tonal / Filled: rounded pill tabs in an optional track (segmented control), no divider. */
 .flare-tabs--tonal .flare-tabs__bar-wrap,
@@ -528,6 +534,14 @@
 .flare-tabs--vertical.flare-tabs--right .flare-tabs__panels {
   padding-left: 0;
   padding-right: var(--flare-spacing-12);
+}
+
+/* TextIndicator owns its outer-edge line through ::after in every orientation. The shared
+   bottom/vertical border model above belongs to the bordered tab variants, not to this variant. */
+.flare-tabs--text-indicator.flare-tabs--bottom .flare-tabs__tab,
+.flare-tabs--text-indicator.flare-tabs--vertical .flare-tabs__tab,
+.flare-tabs--text-indicator.flare-tabs--vertical.flare-tabs--right .flare-tabs__tab {
+  border: none;
 }
 
 .flare-tabs__label {
