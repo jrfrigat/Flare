@@ -85,6 +85,10 @@ public sealed class ThemeIndependenceTests
     /// A <c>*TextTransform</c> member may also default to <c>none</c>: that is the CSS initial value,
     /// the absence of the effect, not a theme's look. Any other bare keyword still fails.
     /// </para>
+    /// <para>
+    /// A background member (<c>*Bg</c> / <c>*Background</c>) may default to <c>transparent</c>: that is
+    /// the absence of paint, letting the surface behind show through, not a theme's colour.
+    /// </para>
     /// </summary>
     [Fact]
     public void AbstractionsTokenRecords_DefaultOnlyToFlareTokens()
@@ -146,6 +150,9 @@ public sealed class ThemeIndependenceTests
         if (value == "auto" && (property.Name.Contains("Height", StringComparison.Ordinal)
                                 || property.Name.Contains("Width", StringComparison.Ordinal))) return true;
         if (value == "none" && property.Name.EndsWith("Decoration", StringComparison.Ordinal)) return true;
+        // transparent on a background token is the absence of paint: the surface behind shows through.
+        if (value == "transparent" && (property.Name.EndsWith("Bg", StringComparison.Ordinal)
+            || property.Name.EndsWith("Background", StringComparison.Ordinal))) return true;
         if (Regex.IsMatch(value, @"(?<![\w-])url\s*\(|\d(?:\.\d+)?\s*deg\b", RegexOptions.IgnoreCase)) return false;
         var references = VarReference.Matches(value);
         if (references.Count == 0) return false;
@@ -196,6 +203,24 @@ public sealed class ThemeIndependenceTests
         public string? RowHeight { get; init; }
         public string? RowHeightDense { get; init; }
         public string? RowStateDeletedDecoration { get; init; }
+    }
+
+    [Theory]
+    [InlineData(nameof(BackgroundProbe.ActionsBg), "transparent", true)]
+    [InlineData(nameof(BackgroundProbe.ActionsBg), "red", false)]
+    [InlineData(nameof(BackgroundProbe.PanelBackground), "transparent", true)]
+    [InlineData(nameof(BackgroundProbe.PanelColor), "transparent", false)]
+    public void BackgroundKeywords_AllowOnlyTransparent(string member, string value, bool allowed)
+    {
+        var property = typeof(BackgroundProbe).GetProperty(member)!;
+        Assert.Equal(allowed, IsFlareTokenDefault(property, value));
+    }
+
+    private sealed class BackgroundProbe
+    {
+        public string? ActionsBg { get; init; }
+        public string? PanelBackground { get; init; }
+        public string? PanelColor { get; init; }
     }
 
     /// <summary>

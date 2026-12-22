@@ -32,6 +32,17 @@ public class FlareDialogTests : FlareTestContext
     }
 
     [Fact]
+    public void ActionsAreaMarksTheDialogAndRendersItsContent()
+    {
+        var cut = Render<FlareDialog>(p => p
+            .Add(x => x.Visible, true)
+            .Add(x => x.ActionsContent, (RenderFragment)(builder => builder.AddContent(0, "OK"))));
+
+        Assert.Contains(Css.Classes.Dialog.HasActions, cut.Find($".{Css.Classes.Dialog.Root}").ClassName);
+        Assert.Equal("OK", cut.Find($".{Css.Classes.Dialog.Actions}").TextContent);
+    }
+
+    [Fact]
     public void HiddenWhenVisibleFalse()
     {
         var cut = Render<FlareDialog>(p => p

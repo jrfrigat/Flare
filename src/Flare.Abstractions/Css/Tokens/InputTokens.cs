@@ -138,9 +138,10 @@ public static class InputField
 /// <summary>CSS variable tokens for the dialog panel.</summary>
 public static class DialogPanel
 {
-    // Dialog scrim/padding/title/content font+color/motion and the per-size widths reuse the shared
+    // Dialog scrim, title/content font+color, motion and the per-size widths reuse the shared
     // color/spacing/typescale tokens (or hardcoded size classes) directly in dialog.css. The panel surface,
-    // text and shadow are the dialog's own, next to its geometry knobs.
+    // text, shadow, section paddings, gaps, close inset and actions area are the dialog's own, next to
+    // its geometry knobs.
     /// <summary>CSS custom-property name for the dialog corner radius.</summary>
     public const string Radius = "--flare-dialog-radius";
     /// <summary>CSS custom-property name for the dialog header/close icon size.</summary>
@@ -155,16 +156,24 @@ public static class DialogPanel
     public const string HeaderPadding = "--flare-dialog-header-padding";
     /// <summary>CSS custom-property name for the dialog content padding.</summary>
     public const string ContentPadding = "--flare-dialog-content-padding";
-    /// <summary>CSS custom-property name for the dialog actions padding.</summary>
-    public const string ActionsPadding = "--flare-dialog-actions-padding";
+    /// <summary>CSS custom-property name for the dialog icon padding.</summary>
+    public const string IconPadding = "--flare-dialog-icon-padding";
+    /// <summary>CSS custom-property name for the dialog divider margin.</summary>
+    public const string DividerMargin = "--flare-dialog-divider-margin";
+    /// <summary>CSS custom-property name for the gap inside the dialog header.</summary>
+    public const string HeaderGap = "--flare-dialog-header-gap";
+    /// <summary>CSS custom-property name for the close button's inset from the panel corner.</summary>
+    public const string CloseInset = "--flare-dialog-close-inset";
+    /// <summary>CSS custom-property name for the block padding of the dialog actions area.</summary>
+    public const string ActionsPaddingBlock = "--flare-dialog-actions-padding-block";
+    /// <summary>CSS custom-property name for the inline padding of the dialog actions area.</summary>
+    public const string ActionsPaddingInline = "--flare-dialog-actions-padding-inline";
     /// <summary>CSS custom-property name for the gap between dialog actions.</summary>
     public const string ActionsGap = "--flare-dialog-actions-gap";
     /// <summary>CSS custom-property name for the dialog actions background.</summary>
     public const string ActionsBg = "--flare-dialog-actions-bg";
-    /// <summary>CSS custom-property name for the top border width of the dialog actions area.</summary>
-    public const string ActionsBorderWidth = "--flare-dialog-actions-border-width";
-    /// <summary>CSS custom-property name for the top border color of the dialog actions area.</summary>
-    public const string ActionsBorderColor = "--flare-dialog-actions-border-color";
+    /// <summary>CSS custom-property name for the rule above the dialog actions, as a border shorthand.</summary>
+    public const string ActionsBorder = "--flare-dialog-actions-border";
     /// <summary>CSS custom-property name for the dialog's minimum width.</summary>
     public const string MinWidth = "--flare-dialog-min-width";
     /// <summary>CSS custom-property name for the Xs size preset's maximum width.</summary>

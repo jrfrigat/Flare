@@ -5,8 +5,9 @@ namespace Flare.Abstractions.Tokens.Components;
 
 /// <summary>
 /// Design tokens for Dialog / ConfirmDialog / MessageBox: the panel surface, its text and shadow, the
-/// size presets, the title typography and the close button's focus ring. Scrim, padding, motion and the
-/// content typography still come from the shared color/spacing/typescale scales.
+/// size presets, section paddings and gaps, the title typography, the close button's inset and focus
+/// ring, and the actions area. Scrim, motion and the content typography still come from the shared
+/// color/typescale scales.
 /// </summary>
 public sealed record DialogTokens
 {
@@ -28,22 +29,34 @@ public sealed record DialogTokens
     /// <summary>Padding inside the dialog header.</summary>
     [CssVar(DialogPanel.HeaderPadding)] public string HeaderPadding { get; init; } =
         $"{Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S8)}";
-    /// <summary>Padding inside the scrollable dialog content.</summary>
+    /// <summary>Padding inside the scrollable dialog content. When an actions area renders, its bottom
+    /// edge is dropped: the actions area's block padding owns the gap below the content.</summary>
     [CssVar(DialogPanel.ContentPadding)] public string ContentPadding { get; init; } =
         $"{Var(Css.Tokens.Spacing.S0)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)}";
-    /// <summary>Padding inside the dialog actions area.</summary>
-    [CssVar(DialogPanel.ActionsPadding)] public string ActionsPadding { get; init; } =
-        $"{Var(Css.Tokens.Spacing.S0)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)}";
+    /// <summary>Padding around the optional hero icon above the dialog header.</summary>
+    [CssVar(DialogPanel.IconPadding)] public string IconPadding { get; init; } =
+        $"{Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S0)}";
+    /// <summary>Margin around the divider between the dialog header and content.</summary>
+    [CssVar(DialogPanel.DividerMargin)] public string DividerMargin { get; init; } =
+        $"{Var(Css.Tokens.Spacing.S0)} {Var(Css.Tokens.Spacing.S12)} {Var(Css.Tokens.Spacing.S8)}";
+    /// <summary>Gap between the title and the host controls in the dialog header.</summary>
+    [CssVar(DialogPanel.HeaderGap)] public string HeaderGap { get; init; } = Var(Css.Tokens.Spacing.S4);
+    /// <summary>Distance from the built-in close button to the panel's top and trailing edges; the
+    /// header also reserves this distance beside the close button.</summary>
+    [CssVar(DialogPanel.CloseInset)] public string CloseInset { get; init; } = Var(Css.Tokens.Spacing.S6);
+    /// <summary>Space above and below the dialog actions area's buttons.</summary>
+    [CssVar(DialogPanel.ActionsPaddingBlock)] public string ActionsPaddingBlock { get; init; } = Var(Css.Tokens.Spacing.S12);
+    /// <summary>Space between the dialog actions area's side edges and its buttons.</summary>
+    [CssVar(DialogPanel.ActionsPaddingInline)] public string ActionsPaddingInline { get; init; } = Var(Css.Tokens.Spacing.S12);
     /// <summary>Gap between dialog actions.</summary>
     [CssVar(DialogPanel.ActionsGap)] public string ActionsGap { get; init; } = Var(Css.Tokens.Spacing.S4);
-    /// <summary>Background of the dialog actions area; <c>transparent</c> keeps the panel surface.</summary>
-    [CssVar(DialogPanel.ActionsBg)] public string ActionsBg { get; init; } =
-        $"color-mix(in srgb, {Var(Css.Tokens.Color.Shadow)} 0%, transparent)";
-    /// <summary>Top border width of the dialog actions area; zero removes the rule.</summary>
-    [CssVar(DialogPanel.ActionsBorderWidth)] public string ActionsBorderWidth { get; init; } = Var(Css.Tokens.Spacing.S0);
-    /// <summary>Top border color of the dialog actions area.</summary>
-    [CssVar(DialogPanel.ActionsBorderColor)] public string ActionsBorderColor { get; init; } =
-        Var(Css.Tokens.Color.OutlineVariant);
+    /// <summary>Background of the dialog actions area, as a CSS <c>background</c> value so a flat colour,
+    /// a gradient or <c>transparent</c> (keeping the panel surface) all work.</summary>
+    [CssVar(DialogPanel.ActionsBg)] public string ActionsBg { get; init; } = "transparent";
+    /// <summary>Rule above the dialog actions area, as a CSS border shorthand. Its default has a zero
+    /// width, so no rule is drawn until a theme gives it the border scale and a width.</summary>
+    [CssVar(DialogPanel.ActionsBorder)] public string ActionsBorder { get; init; } =
+        $"0 {Var(Css.Tokens.Border.Style)} {Var(Css.Tokens.Color.OutlineVariant)}";
 
     // The widths are lengths for which no base scale exists, so they carry no default: a theme that does
     // not set them would leave the panel unconstrained. Each size preset reads its own token.

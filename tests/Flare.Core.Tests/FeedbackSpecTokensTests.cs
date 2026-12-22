@@ -142,9 +142,9 @@ public sealed class FeedbackSpecTokensTests
     }
 
     [Fact]
-    public void DialogSpacingAndFooterTokensKeepTheBaselineDefaults()
+    public void DialogSpacingAndActionsTokensKeepTheBaselineDefaults()
     {
-        var flat = new FluentUI2Theme().Design.FlattenDesign();
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
 
         Assert.Equal(
             $"var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S8})",
@@ -153,14 +153,20 @@ public sealed class FeedbackSpecTokensTests
             $"var({Css.Tokens.Spacing.S0}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12})",
             flat[Css.Tokens.DialogPanel.ContentPadding]);
         Assert.Equal(
-            $"var({Css.Tokens.Spacing.S0}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12})",
-            flat[Css.Tokens.DialogPanel.ActionsPadding]);
-        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.DialogPanel.ActionsGap]);
+            $"var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S0})",
+            flat[Css.Tokens.DialogPanel.IconPadding]);
         Assert.Equal(
-            $"color-mix(in srgb, var({Css.Tokens.Color.Shadow}) 0%, transparent)",
-            flat[Css.Tokens.DialogPanel.ActionsBg]);
-        Assert.Equal($"var({Css.Tokens.Spacing.S0})", flat[Css.Tokens.DialogPanel.ActionsBorderWidth]);
-        Assert.Equal($"var({Css.Tokens.Color.OutlineVariant})", flat[Css.Tokens.DialogPanel.ActionsBorderColor]);
+            $"var({Css.Tokens.Spacing.S0}) var({Css.Tokens.Spacing.S12}) var({Css.Tokens.Spacing.S8})",
+            flat[Css.Tokens.DialogPanel.DividerMargin]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.DialogPanel.HeaderGap]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S6})", flat[Css.Tokens.DialogPanel.CloseInset]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S12})", flat[Css.Tokens.DialogPanel.ActionsPaddingBlock]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S12})", flat[Css.Tokens.DialogPanel.ActionsPaddingInline]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.DialogPanel.ActionsGap]);
+        Assert.Equal("transparent", flat[Css.Tokens.DialogPanel.ActionsBg]);
+        Assert.Equal(
+            $"0 var({Css.Tokens.Border.Style}) var({Css.Tokens.Color.OutlineVariant})",
+            flat[Css.Tokens.DialogPanel.ActionsBorder]);
     }
 
     [Fact]

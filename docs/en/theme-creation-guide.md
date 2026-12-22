@@ -350,7 +350,7 @@ await ThemeService.ApplyDynamicPaletteAsync(new PaletteSeed("#3F51B5"));
 | `ButtonGroupTokens` | Both group models, per size |
 | `ToggleButtonTokens` | The segmented container only |
 | `InputTokens` | Field geometry, the theme's own field, the explicit filled and outlined variants, focus and error |
-| `DialogTokens` | Dialog surface, text, shadow and radius |
+| `DialogTokens` | Dialog surface, text, shadow, radius, section paddings and gaps, close inset and the actions area |
 | `DrawerTokens` | Navigation drawer |
 | `SnackbarTokens` | Snackbar surface, text, action, shadow and geometry, and the error/success/warning/info surfaces |
 | `MenuTokens` | Menu panel, items and groups |

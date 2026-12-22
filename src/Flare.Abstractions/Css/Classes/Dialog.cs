@@ -62,4 +62,6 @@ public static class Dialog
     public const string Resizer = "flare-dialog__resizer";
     /// <summary>The <c>flare-dialog--has-close</c> CSS class applied while the built-in close button renders.</summary>
     public const string HasClose = "flare-dialog--has-close";
+    /// <summary>The <c>flare-dialog--has-actions</c> CSS class applied while the actions area renders.</summary>
+    public const string HasActions = "flare-dialog--has-actions";
 }

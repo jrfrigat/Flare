@@ -350,7 +350,7 @@ await ThemeService.ApplyDynamicPaletteAsync(new PaletteSeed("#3F51B5"));
 | `ButtonGroupTokens` | Обе модели группы, по размерам |
 | `ToggleButtonTokens` | Только сегментированный контейнер |
 | `InputTokens` | Геометрия поля, поле темы по умолчанию, явные варианты filled и outlined, фокус и ошибка |
-| `DialogTokens` | Поверхность, текст, тень и скругление диалога |
+| `DialogTokens` | Поверхность, текст, тень, скругление, отступы и промежутки секций диалога, отступ кнопки закрытия и область действий |
 | `DrawerTokens` | Навигационный drawer |
 | `SnackbarTokens` | Поверхность, текст, действие, тень и геометрия снэкбара, поверхности error/success/warning/info |
 | `MenuTokens` | Панель меню, пункты и группы |

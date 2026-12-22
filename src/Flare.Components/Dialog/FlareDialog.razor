@@ -11,7 +11,7 @@
     <CascadingValue Value="ActiveCloseContext">
     <div data-flare-backdrop data-flare-top-layer="modal" class="@_scrimClass" @onclick="HandleScrimClick"
          @ref="_scrimEl">
-        <div class="@BuildCssClass(_sizeClass, _positionClass, _draggableClass, _fillClass, _hasCloseClass, PanelClass)" style="@Style" @onclick:stopPropagation
+        <div class="@BuildCssClass(_sizeClass, _positionClass, _draggableClass, _fillClass, _hasCloseClass, _hasActionsClass, PanelClass)" style="@Style" @onclick:stopPropagation
              @attributes="AdditionalAttributes"
              role="dialog" aria-modal="true" tabindex="-1"
              aria-labelledby="@(string.IsNullOrEmpty(Title) ? null : _titleId)"
@@ -136,6 +136,7 @@
     private string _positionClass => Position == DialogPosition.Bottom ? Css.Classes.Dialog.PositionBottom : string.Empty;
     private string _draggableClass => Draggable ? Css.Classes.Dialog.Draggable : string.Empty;
     private string _hasCloseClass => ShowCloseButton ? Css.Classes.Dialog.HasClose : string.Empty;
+    private string _hasActionsClass => ActionsContent is not null ? Css.Classes.Dialog.HasActions : string.Empty;
 
     // Its own class rather than the shared `.flare-fill`: the scrim is a ROW flex container, so the
     // shared `flex: 1 1 0` would set the panel's flex-basis on the horizontal axis and take over its

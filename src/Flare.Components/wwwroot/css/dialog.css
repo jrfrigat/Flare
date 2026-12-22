@@ -64,8 +64,8 @@
 /* Built-in header close (X) button, pinned to the top corner of the panel. */
 .flare-dialog__close {
     position: absolute;
-    top: var(--flare-spacing-6);
-    inset-inline-end: var(--flare-spacing-6);
+    top: var(--flare-dialog-close-inset);
+    inset-inline-end: var(--flare-dialog-close-inset);
     z-index: 1;
     display: inline-flex;
     align-items: center;
@@ -119,7 +119,7 @@
     color: var(--flare-color-secondary);
     --_flare-icon-size: var(--flare-dialog-icon-size);
     font-size: var(--_flare-icon-size);
-    padding: var(--flare-spacing-12) var(--flare-spacing-12) 0;
+    padding: var(--flare-dialog-icon-padding);
 }
 
 .flare-dialog__header {
@@ -133,7 +133,7 @@
 .flare-dialog__header--with-content {
     display: flex;
     align-items: center;
-    gap: var(--flare-spacing-4);
+    gap: var(--flare-dialog-header-gap);
 }
 
 .flare-dialog__header--with-content .flare-dialog__title {
@@ -144,7 +144,7 @@
 .flare-dialog__header-content {
     display: flex;
     align-items: center;
-    gap: var(--flare-spacing-4);
+    gap: var(--flare-dialog-header-gap);
     flex: 0 0 auto;
     margin-inline-start: auto;
 }
@@ -152,7 +152,7 @@
 .flare-dialog__divider {
     height: 1px;
     background: var(--flare-color-outline);
-    margin: 0 var(--flare-spacing-12) var(--flare-spacing-8);
+    margin: var(--flare-dialog-divider-margin);
 }
 
 /* Shared overlay-header title (dialog family + empty state): identical headline-small style. */
@@ -181,7 +181,7 @@
 
 /* The close button floats over the corner; the header has to stop before it instead of running under. */
 .flare-dialog--has-close .flare-dialog__header {
-    padding-inline-end: calc(var(--flare-dialog-close-size) + 2 * var(--flare-spacing-6));
+    padding-inline-end: calc(var(--flare-dialog-close-size) + 2 * var(--flare-dialog-close-inset));
 }
 
 .flare-dialog__content {
@@ -191,14 +191,20 @@
     color: var(--flare-color-on-surface-variant);
 }
 
+/* With an actions area the actions block padding owns the gap below the content, so the content's
+   own bottom padding does not add a second space (and a footer band keeps symmetric padding). */
+.flare-dialog--has-actions > .flare-dialog__content {
+    padding-block-end: 0;
+}
+
 .flare-dialog__actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--flare-dialog-actions-gap);
-    padding: var(--flare-dialog-actions-padding);
-    background-color: var(--flare-dialog-actions-bg);
-    border-top: var(--flare-dialog-actions-border-width) solid var(--flare-dialog-actions-border-color);
+    padding: var(--flare-dialog-actions-padding-block) var(--flare-dialog-actions-padding-inline);
+    background: var(--flare-dialog-actions-bg);
+    border-block-start: var(--flare-dialog-actions-border);
 }
 
 /* DialogProvider message text */
@@ -251,6 +257,16 @@
     animation: flare-dialog-sheet-in
         var(--flare-motion-sheet-enter-duration)
         var(--flare-motion-sheet-enter-easing);
+}
+
+/* When the actions area is the last section, it carries the safe-area inset itself so its background
+   and rule reach the bottom edge of the sheet instead of stopping above the home indicator. */
+.flare-dialog--bottom.flare-dialog--has-actions {
+    padding-bottom: 0;
+}
+
+.flare-dialog--bottom .flare-dialog__actions {
+    padding-bottom: calc(var(--flare-dialog-actions-padding-block) + env(safe-area-inset-bottom, 0px));
 }
 
 /* The sheet drag-grabber handle. */
