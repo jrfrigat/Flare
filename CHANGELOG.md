@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.73.8] - 2026-12-22
+
+### Added
+
+- `DialogTokens.ContentActionsGap` (`--flare-dialog-content-actions-gap`) sets the space below the dialog content when an actions area is rendered. It defaults to zero so the actions area's own padding keeps owning the gap; a theme can add breathing room between the content and the footer without changing the standalone content padding.
+
 ## [0.73.7] - 2026-12-22
 
 ### Added
