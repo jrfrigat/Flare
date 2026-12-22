@@ -3,6 +3,13 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.73.6] - 2026-12-22
+
+### Added
+
+- `DialogTokens` covers the dialog's section layout and actions area: `HeaderPadding`, `ContentPadding`, `IconPadding`, `DividerMargin`, `HeaderGap`, `CloseInset`, `ActionsPaddingBlock`, `ActionsPaddingInline`, `ActionsGap`, `ActionsBg` and `ActionsBorder` (`--flare-dialog-*`). Padding, gaps and the close inset default to the existing spacing steps; `ActionsBg` is `transparent` (no fill, so the panel shows through and a gradient works), and `ActionsBorder` is a border shorthand with zero width, so the dialog keeps its look until a theme opts into a footer surface or rule.
+- A dialog with an actions area carries the `flare-dialog--has-actions` class: the content drops its bottom padding so the actions area owns the gap above the buttons, and on a bottom sheet the actions area carries the safe-area inset so its background and rule reach the bottom edge. Default spacing stays as before.
+
 ## [0.73.5] - 2026-12-22
 
 ### Changed
