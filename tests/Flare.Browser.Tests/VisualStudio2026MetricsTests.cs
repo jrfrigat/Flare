@@ -125,13 +125,15 @@ public sealed class VisualStudio2026MetricsTests(BrowserFixture fixture) : IClas
         var first = panel.Locator($".{Css.Classes.Menu.Item}").First;
         await Expect(first).ToHaveCSSAsync("height", "22px");
         await Expect(first).ToHaveCSSAsync("border-radius", "4px");
-        // The first entry has no icon or check, so it reserves the 18px gutter: 12 + 16 + 2.
-        await Expect(first).ToHaveCSSAsync("padding-left", "30px");
+        // Even without an icon or a check, the first entry reserves the 16px leading slot after the
+        // 12px content inset, so its label starts at the same column as the checked row: 12 + 16 + 2.
+        await Expect(first).ToHaveCSSAsync("padding-left", "12px");
+        await Expect(first.Locator($".{Css.Classes.Menu.ItemCheck}")).ToHaveCSSAsync("width", "16px");
         await Expect(first).ToHaveCSSAsync("padding-right", "8px");
         await Expect(first).ToHaveCSSAsync("color", "rgb(255, 255, 255)");
         await Expect(first.Locator($".{Css.Classes.Menu.ItemShortcut}")).ToHaveCSSAsync("color", "rgb(133, 133, 133)");
 
-        // An item that carries a check keeps the 12px content inset before its own slot.
+        // An item that carries a check keeps the same 12px content inset before its slot.
         var checkedRow = panel.Locator($".{Css.Classes.Menu.Item}[aria-checked='true']");
         await Expect(checkedRow).ToHaveCSSAsync("padding-left", "12px");
 
