@@ -5,6 +5,18 @@ public static class TreeView
 {
     /// <summary>The <c>flare-tree-view</c> CSS class.</summary>
     public const string Root = "flare-tree-view";
+    /// <summary>The <c>flare-tree-view--size-xs</c> CSS class: the tree's size step selects the row
+    /// typography and padding tokens.</summary>
+    public const string SizeXs = "flare-tree-view--size-xs";
+    /// <summary>The <c>flare-tree-view--size-sm</c> CSS class.</summary>
+    public const string SizeSm = "flare-tree-view--size-sm";
+    /// <summary>The <c>flare-tree-view--size-md</c> CSS class: names the default step so a theme can
+    /// target it; it does not remap the tokens, so the existing default look is unchanged.</summary>
+    public const string SizeMd = "flare-tree-view--size-md";
+    /// <summary>The <c>flare-tree-view--size-lg</c> CSS class.</summary>
+    public const string SizeLg = "flare-tree-view--size-lg";
+    /// <summary>The <c>flare-tree-view--size-xl</c> CSS class.</summary>
+    public const string SizeXl = "flare-tree-view--size-xl";
     /// <summary>The <c>flare-tree-item</c> CSS class.</summary>
     public const string Item = "flare-tree-item";
     /// <summary>The <c>flare-tree-item__row--selected</c> CSS class.</summary>

@@ -2,9 +2,57 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    font-family: var(--flare-typescale-body-large-font);
-    font-size: var(--flare-typescale-body-large-size);
+    font-family: var(--flare-tree-row-font);
+    font-size: var(--flare-tree-row-size);
+    font-weight: var(--flare-tree-row-weight);
+    line-height: var(--flare-tree-row-line-height);
+    letter-spacing: var(--flare-tree-row-spacing);
     color: var(--flare-color-on-surface);
+}
+
+/* A size class remaps the active row typography and padding tokens to the per-size tokens. Md names
+   the default step but remaps nothing: it keeps the active Row* tokens, so a theme that overrides them
+   owns the default look while a selector can still reach the default step. */
+.flare-tree-view--size-md { }
+
+.flare-tree-view--size-xs {
+    --flare-tree-row-font: var(--flare-tree-row-xs-font);
+    --flare-tree-row-size: var(--flare-tree-row-xs-size);
+    --flare-tree-row-weight: var(--flare-tree-row-xs-weight);
+    --flare-tree-row-line-height: var(--flare-tree-row-xs-height);
+    --flare-tree-row-spacing: var(--flare-tree-row-xs-spacing);
+    --flare-tree-row-padding-block: var(--flare-tree-row-padding-block-xs);
+    --flare-tree-row-padding-inline: var(--flare-tree-row-padding-inline-xs);
+}
+
+.flare-tree-view--size-sm {
+    --flare-tree-row-font: var(--flare-tree-row-sm-font);
+    --flare-tree-row-size: var(--flare-tree-row-sm-size);
+    --flare-tree-row-weight: var(--flare-tree-row-sm-weight);
+    --flare-tree-row-line-height: var(--flare-tree-row-sm-height);
+    --flare-tree-row-spacing: var(--flare-tree-row-sm-spacing);
+    --flare-tree-row-padding-block: var(--flare-tree-row-padding-block-sm);
+    --flare-tree-row-padding-inline: var(--flare-tree-row-padding-inline-sm);
+}
+
+.flare-tree-view--size-lg {
+    --flare-tree-row-font: var(--flare-tree-row-lg-font);
+    --flare-tree-row-size: var(--flare-tree-row-lg-size);
+    --flare-tree-row-weight: var(--flare-tree-row-lg-weight);
+    --flare-tree-row-line-height: var(--flare-tree-row-lg-height);
+    --flare-tree-row-spacing: var(--flare-tree-row-lg-spacing);
+    --flare-tree-row-padding-block: var(--flare-tree-row-padding-block-lg);
+    --flare-tree-row-padding-inline: var(--flare-tree-row-padding-inline-lg);
+}
+
+.flare-tree-view--size-xl {
+    --flare-tree-row-font: var(--flare-tree-row-xl-font);
+    --flare-tree-row-size: var(--flare-tree-row-xl-size);
+    --flare-tree-row-weight: var(--flare-tree-row-xl-weight);
+    --flare-tree-row-line-height: var(--flare-tree-row-xl-height);
+    --flare-tree-row-spacing: var(--flare-tree-row-xl-spacing);
+    --flare-tree-row-padding-block: var(--flare-tree-row-padding-block-xl);
+    --flare-tree-row-padding-inline: var(--flare-tree-row-padding-inline-xl);
 }
 
 .flare-tree-item {
@@ -18,7 +66,7 @@
     display: flex;
     align-items: center;
     gap: var(--flare-spacing-2);
-    padding: var(--flare-spacing-2) var(--flare-spacing-4);
+    padding: var(--flare-tree-row-padding-block) var(--flare-tree-row-padding-inline);
     border-radius: var(--flare-nav-item-radius);
     cursor: pointer;
     user-select: none;
@@ -89,11 +137,13 @@
 .flare-tree-item__icon {
     font-size: var(--flare-tree-icon-size);
     flex-shrink: 0;
-    color: var(--flare-color-on-surface-variant);
+    /* An explicit FlareIcon.Color arrives as --fc-main (role class or inline custom color); only an
+       icon that names no color of its own falls back to the tree's default or selected token. */
+    color: var(--fc-main, var(--flare-tree-icon-color));
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
-.flare-tree-item__row--selected .flare-tree-item__icon { color: var(--flare-tree-selected-color); }
+.flare-tree-item__row--selected .flare-tree-item__icon { color: var(--fc-main, var(--flare-tree-selected-color)); }
 
 .flare-tree-item__label { flex: 1; }
 

@@ -15,6 +15,7 @@
 | `Items` | `IReadOnlyList<TItem>?` | `` | Parameter |  | Data source when Virtual=true. |
 | `MaxHeight` | `string?` | `` | Parameter |  | Max height of the virtualized container (used instead of Height when set). |
 | `OverscanCount` | `int` | `3` | Parameter |  | Number of extra items rendered outside the visible viewport. |
+| `Size` | `FlareSize?` | `` | Parameter |  | Size step that selects the items' typography and padding, and the step controls inside the items inherit. Null (the default) resolves the nearest FlareSizeScope and keeps the default list look when none is set; Md names the default step without changing it. When Dense is also set, Dense keeps the compact padding and row heights while the size still selects the typography. |
 | `Virtual` | `bool` | `false` | Parameter |  | Enables Blazor Virtualize for large datasets. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

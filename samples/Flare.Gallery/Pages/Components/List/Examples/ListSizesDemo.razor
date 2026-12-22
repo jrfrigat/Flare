@@ -1,0 +1,24 @@
+<FlareStack Gap="FlareSpacing.Large">
+    @foreach (var size in _sizes)
+    {
+        <FlareStack Gap="FlareSpacing.Small" MaxWidth="22rem">
+            <FlareText Typo="TypographyScale.TitleSmall">@size</FlareText>
+            <FlareList TItem="object" Size="@size">
+                <FlareListItem Primary="@GalleryStrings.List_Inbox" Secondary="@GalleryStrings.List_InboxSecondary">
+                    <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Inbox" /></Leading>
+                </FlareListItem>
+                <FlareListItem Primary="@GalleryStrings.List_Starred" Secondary="@GalleryStrings.List_StarredSecondary">
+                    <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Star" /></Leading>
+                </FlareListItem>
+                <FlareListItem Primary="@GalleryStrings.List_Sent">
+                    <Leading><FlareIconView Value="@MaterialDesign3Icons.Regular.Send" /></Leading>
+                </FlareListItem>
+            </FlareList>
+        </FlareStack>
+    }
+</FlareStack>
+
+@code {
+    private static readonly FlareSize[] _sizes =
+        [FlareSize.Xs, FlareSize.Sm, FlareSize.Md, FlareSize.Lg, FlareSize.Xl];
+}

@@ -41,6 +41,7 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareFileUploadButton`
 - `FlareForm`
 - `FlareIconButton`
+- `FlareList`
 - `FlareMaskedField`
 - `FlareMenuButton`
 - `FlareMeter`
@@ -70,4 +71,5 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareToggleButton`
 - `FlareToggleGroup`
 - `FlareToolbar`
+- `FlareTreeView`
 - `FlareWeekPicker`

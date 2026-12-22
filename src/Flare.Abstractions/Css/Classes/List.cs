@@ -7,6 +7,18 @@ public static class List
     public const string Root = "flare-list";
     /// <summary>The <c>flare-list--dense</c> CSS class.</summary>
     public const string Dense = "flare-list--dense";
+    /// <summary>The <c>flare-list--size-xs</c> CSS class: the list's size step selects the item
+    /// typography and padding tokens.</summary>
+    public const string SizeXs = "flare-list--size-xs";
+    /// <summary>The <c>flare-list--size-sm</c> CSS class.</summary>
+    public const string SizeSm = "flare-list--size-sm";
+    /// <summary>The <c>flare-list--size-md</c> CSS class: names the default step so a theme can target
+    /// it; it does not remap the tokens, so the existing default look is unchanged.</summary>
+    public const string SizeMd = "flare-list--size-md";
+    /// <summary>The <c>flare-list--size-lg</c> CSS class.</summary>
+    public const string SizeLg = "flare-list--size-lg";
+    /// <summary>The <c>flare-list--size-xl</c> CSS class.</summary>
+    public const string SizeXl = "flare-list--size-xl";
     /// <summary>The <c>flare-list-item</c> CSS class.</summary>
     public const string Item = "flare-list-item";
     /// <summary>The <c>flare-list-item--clickable</c> CSS class.</summary>

@@ -1,0 +1,28 @@
+<FlareStack Gap="FlareSpacing.Large">
+    @foreach (var size in _sizes)
+    {
+        <FlareStack Gap="FlareSpacing.Small">
+            <FlareText Typo="TypographyScale.TitleSmall">@size</FlareText>
+            <FlareTreeView AriaLabel="File explorer" Size="@size">
+                <FlareTreeItem Label="Documents" Icon="@MaterialDesign3Icons.Regular.Folder" Expanded="true">
+                    <ChildContent>
+                        <FlareTreeItem Label="Projects" Icon="@MaterialDesign3Icons.Regular.Folder">
+                            <ChildContent>
+                                <FlareTreeItem Label="Flare.sln" Icon="@MaterialDesign3Icons.Regular.Description" />
+                                <FlareTreeItem Label="README.md" Icon="@MaterialDesign3Icons.Regular.Description" />
+                            </ChildContent>
+                        </FlareTreeItem>
+                        <FlareTreeItem Label="Resume.pdf" Icon="@MaterialDesign3Icons.Regular.PictureAsPdf" />
+                    </ChildContent>
+                </FlareTreeItem>
+                <FlareTreeItem Label="Downloads" Icon="@MaterialDesign3Icons.Regular.Folder" />
+                <FlareTreeItem Label="settings.json" Icon="@MaterialDesign3Icons.Regular.Settings" />
+            </FlareTreeView>
+        </FlareStack>
+    }
+</FlareStack>
+
+@code {
+    private static readonly FlareSize[] _sizes =
+        [FlareSize.Xs, FlareSize.Sm, FlareSize.Md, FlareSize.Lg, FlareSize.Xl];
+}

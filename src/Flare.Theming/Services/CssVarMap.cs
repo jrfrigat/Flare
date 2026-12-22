@@ -144,6 +144,26 @@ public static partial class CssVarMap
         FlattenType(v, Css.Tokens.TableField.HeaderXlFont, Css.Tokens.TableField.HeaderXlWeight, Css.Tokens.TableField.HeaderXlSize, Css.Tokens.TableField.HeaderXlHeight, Css.Tokens.TableField.HeaderXlSpacing, t.Table.HeaderTypographyXl);
         #endregion
 
+        #region TREE
+
+        // Per-size row typography; the active Row* strings are flattened from the [CssVar] attributes.
+        // Md keeps the active row tokens, so a theme that overrides them owns the default tree look.
+        FlattenType(v, Css.Tokens.Tree.RowXsFont, Css.Tokens.Tree.RowXsWeight, Css.Tokens.Tree.RowXsSize, Css.Tokens.Tree.RowXsHeight, Css.Tokens.Tree.RowXsSpacing, t.Tree.RowTypographyXs);
+        FlattenType(v, Css.Tokens.Tree.RowSmFont, Css.Tokens.Tree.RowSmWeight, Css.Tokens.Tree.RowSmSize, Css.Tokens.Tree.RowSmHeight, Css.Tokens.Tree.RowSmSpacing, t.Tree.RowTypographySm);
+        FlattenType(v, Css.Tokens.Tree.RowLgFont, Css.Tokens.Tree.RowLgWeight, Css.Tokens.Tree.RowLgSize, Css.Tokens.Tree.RowLgHeight, Css.Tokens.Tree.RowLgSpacing, t.Tree.RowTypographyLg);
+        FlattenType(v, Css.Tokens.Tree.RowXlFont, Css.Tokens.Tree.RowXlWeight, Css.Tokens.Tree.RowXlSize, Css.Tokens.Tree.RowXlHeight, Css.Tokens.Tree.RowXlSpacing, t.Tree.RowTypographyXl);
+        #endregion
+
+        #region LIST
+
+        // Per-size item label typography; the active ItemLabel* strings are flattened from the [CssVar]
+        // attributes. Md keeps the active label tokens.
+        FlattenType(v, Css.Tokens.ListField.ItemXsFont, Css.Tokens.ListField.ItemXsWeight, Css.Tokens.ListField.ItemXsSize, Css.Tokens.ListField.ItemXsHeight, Css.Tokens.ListField.ItemXsSpacing, t.List.ItemTypographyXs);
+        FlattenType(v, Css.Tokens.ListField.ItemSmFont, Css.Tokens.ListField.ItemSmWeight, Css.Tokens.ListField.ItemSmSize, Css.Tokens.ListField.ItemSmHeight, Css.Tokens.ListField.ItemSmSpacing, t.List.ItemTypographySm);
+        FlattenType(v, Css.Tokens.ListField.ItemLgFont, Css.Tokens.ListField.ItemLgWeight, Css.Tokens.ListField.ItemLgSize, Css.Tokens.ListField.ItemLgHeight, Css.Tokens.ListField.ItemLgSpacing, t.List.ItemTypographyLg);
+        FlattenType(v, Css.Tokens.ListField.ItemXlFont, Css.Tokens.ListField.ItemXlWeight, Css.Tokens.ListField.ItemXlSize, Css.Tokens.ListField.ItemXlHeight, Css.Tokens.ListField.ItemXlSpacing, t.List.ItemTypographyXl);
+        #endregion
+
         foreach (var (k, val) in t.Extended)
             v[k] = val;
 

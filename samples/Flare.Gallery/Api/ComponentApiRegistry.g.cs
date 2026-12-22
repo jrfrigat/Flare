@@ -4512,6 +4512,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"Items", @"IReadOnlyList<TItem>?", null, @"Data source when Virtual=true.", null, false, false, false, @"FlareList"),
                 new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Max height of the virtualized container (used instead of Height when set).", null, false, false, false, @"FlareList"),
                 new ApiParameterInfo(@"OverscanCount", @"int", @"3", @"Number of extra items rendered outside the visible viewport.", null, false, false, false, @"FlareList"),
+                new ApiParameterInfo(@"Size", @"FlareSize?", null, @"Size step that selects the items' typography and padding, and the step controls inside the items inherit. Null (the default) resolves the nearest FlareSizeScope and keeps the default list look when none is set; Md names the default step without changing it. When Dense is also set, Dense keeps the compact padding and row heights while the size still selects the typography.", null, false, false, false, @"FlareList"),
                 new ApiParameterInfo(@"Virtual", @"bool", @"false", @"Enables Blazor Virtualize for large datasets.", null, false, false, false, @"FlareList"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -8895,6 +8896,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"OnItemDragEnd", @"EventCallback", null, @"Callback raised when an item drag ends.", null, false, true, false, @"FlareTreeView"),
                 new ApiParameterInfo(@"OnItemDragStart", @"EventCallback<TreeDragEventArgs>", null, @"Callback raised when an item drag starts.", null, false, true, false, @"FlareTreeView"),
                 new ApiParameterInfo(@"OnItemDrop", @"EventCallback<TreeDropEventArgs>", null, @"Callback raised when an item is dropped on a valid target. Contains source item and target item.", null, false, true, false, @"FlareTreeView"),
+                new ApiParameterInfo(@"Size", @"FlareSize?", null, @"Size step that selects the tree rows' typography and padding, and the step controls inside the rows inherit. Null (the default) resolves the nearest FlareSizeScope and keeps the default tree look when none is set; Md names the default step without changing it.", null, false, false, false, @"FlareTreeView"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -10533,6 +10535,7 @@ public static class ComponentApiRegistry
                 @"FlareFileUploadButton",
                 @"FlareForm",
                 @"FlareIconButton",
+                @"FlareList",
                 @"FlareMaskedField",
                 @"FlareMenuButton",
                 @"FlareMeter",
@@ -10562,6 +10565,7 @@ public static class ComponentApiRegistry
                 @"FlareToggleButton",
                 @"FlareToggleGroup",
                 @"FlareToolbar",
+                @"FlareTreeView",
                 @"FlareWeekPicker",
             });
 

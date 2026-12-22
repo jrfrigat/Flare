@@ -11,6 +11,51 @@
     overflow: hidden;
 }
 
+/* A size class remaps the active item typography and padding tokens to the per-size tokens. Md names
+   the default step but remaps nothing: it keeps the active ItemLabel* and padding tokens, so a theme
+   that overrides them owns the default look while a selector can still reach the default step. */
+.flare-list--size-md { }
+
+.flare-list--size-xs {
+    --flare-list-item-label-font: var(--flare-list-item-xs-font);
+    --flare-list-item-label-size: var(--flare-list-item-xs-size);
+    --flare-list-item-label-weight: var(--flare-list-item-xs-weight);
+    --flare-list-item-label-line-height: var(--flare-list-item-xs-height);
+    --flare-list-item-label-spacing: var(--flare-list-item-xs-spacing);
+    --flare-list-item-padding-block: var(--flare-list-item-padding-block-xs);
+    --flare-list-item-padding-inline: var(--flare-list-item-padding-inline-xs);
+}
+
+.flare-list--size-sm {
+    --flare-list-item-label-font: var(--flare-list-item-sm-font);
+    --flare-list-item-label-size: var(--flare-list-item-sm-size);
+    --flare-list-item-label-weight: var(--flare-list-item-sm-weight);
+    --flare-list-item-label-line-height: var(--flare-list-item-sm-height);
+    --flare-list-item-label-spacing: var(--flare-list-item-sm-spacing);
+    --flare-list-item-padding-block: var(--flare-list-item-padding-block-sm);
+    --flare-list-item-padding-inline: var(--flare-list-item-padding-inline-sm);
+}
+
+.flare-list--size-lg {
+    --flare-list-item-label-font: var(--flare-list-item-lg-font);
+    --flare-list-item-label-size: var(--flare-list-item-lg-size);
+    --flare-list-item-label-weight: var(--flare-list-item-lg-weight);
+    --flare-list-item-label-line-height: var(--flare-list-item-lg-height);
+    --flare-list-item-label-spacing: var(--flare-list-item-lg-spacing);
+    --flare-list-item-padding-block: var(--flare-list-item-padding-block-lg);
+    --flare-list-item-padding-inline: var(--flare-list-item-padding-inline-lg);
+}
+
+.flare-list--size-xl {
+    --flare-list-item-label-font: var(--flare-list-item-xl-font);
+    --flare-list-item-label-size: var(--flare-list-item-xl-size);
+    --flare-list-item-label-weight: var(--flare-list-item-xl-weight);
+    --flare-list-item-label-line-height: var(--flare-list-item-xl-height);
+    --flare-list-item-label-spacing: var(--flare-list-item-xl-spacing);
+    --flare-list-item-padding-block: var(--flare-list-item-padding-block-xl);
+    --flare-list-item-padding-inline: var(--flare-list-item-padding-inline-xl);
+}
+
 .flare-list-item {
     position: relative;
     display: flex;
@@ -22,6 +67,9 @@
     color: var(--flare-list-item-color);
     font-family: var(--flare-list-item-label-font);
     font-size: var(--flare-list-item-label-size);
+    font-weight: var(--flare-list-item-label-weight);
+    line-height: var(--flare-list-item-label-line-height);
+    letter-spacing: var(--flare-list-item-label-spacing);
     border-radius: var(--flare-list-item-radius);
     border-bottom: var(--flare-list-divider);
 }

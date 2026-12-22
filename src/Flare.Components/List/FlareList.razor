@@ -2,9 +2,10 @@
 @typeparam TItem
 @inherits FlareComponentBase
 
+<FlareSizeScope Size="@EffectiveSize">
 @if (Virtual && Items is not null)
 {
-    <div class="@BuildCssClass(_denseClass)"
+    <div class="@BuildCssClass(_denseClass, _sizeClass)"
          style="@_containerStyle"
          role="list"
          @attributes="AdditionalAttributes">
@@ -18,13 +19,14 @@
 }
 else
 {
-    <ul class="@BuildCssClass(_denseClass)"
+    <ul class="@BuildCssClass(_denseClass, _sizeClass)"
         role="list"
         style="@Style"
         @attributes="AdditionalAttributes">
         @ChildContent
     </ul>
 }
+</FlareSizeScope>
 
 @code {
     /// <summary>Child list items rendered inside the list (non-virtual mode).</summary>
@@ -43,10 +45,31 @@ else
     [Parameter] public string? MaxHeight { get; set; }
     /// <summary>Number of extra items rendered outside the visible viewport.</summary>
     [Parameter] public int OverscanCount { get; set; } = 3;
+    /// <summary>Size step that selects the items' typography and padding, and the step controls inside
+    /// the items inherit. Null (the default) resolves the nearest <see cref="FlareSizeScope"/> and
+    /// keeps the default list look when none is set; <see cref="FlareSize.Md"/> names the default step
+    /// without changing it. When <see cref="Dense"/> is also set, Dense keeps the compact padding and
+    /// row heights while the size still selects the typography.</summary>
+    [Parameter] public FlareSize? Size { get; set; }
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize? EffectiveSize => Size ?? FlareSizeResolver.Find(SizeContext);
 
     protected override string ComponentCssClass => Css.Classes.List.Root;
 
     private string _denseClass => Dense ? Css.Classes.List.Dense : string.Empty;
+
+    private string _sizeClass => EffectiveSize switch
+    {
+        FlareSize.Xs => Css.Classes.List.SizeXs,
+        FlareSize.Sm => Css.Classes.List.SizeSm,
+        FlareSize.Lg => Css.Classes.List.SizeLg,
+        FlareSize.Xl => Css.Classes.List.SizeXl,
+        // Md is the default and names itself, so a size-aware stylesheet can reach the default step
+        // instead of having to exclude every other one.
+        _ => Css.Classes.List.SizeMd,
+    };
     private string _containerStyle => string.IsNullOrEmpty(MaxHeight)
         ? $"height:{CssValidator.StripDangerous(Height)};overflow-y:auto;{Style}"
         : $"max-height:{CssValidator.StripDangerous(MaxHeight)};overflow-y:auto;{Style}";

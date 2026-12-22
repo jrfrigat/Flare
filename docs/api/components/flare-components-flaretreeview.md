@@ -17,6 +17,7 @@
 | `OnItemDragEnd` | `EventCallback` | `` | Callback |  | Callback raised when an item drag ends. |
 | `OnItemDragStart` | `EventCallback<TreeDragEventArgs>` | `` | Callback |  | Callback raised when an item drag starts. |
 | `OnItemDrop` | `EventCallback<TreeDropEventArgs>` | `` | Callback |  | Callback raised when an item is dropped on a valid target. Contains source item and target item. |
+| `Size` | `FlareSize?` | `` | Parameter |  | Size step that selects the tree rows' typography and padding, and the step controls inside the rows inherit. Null (the default) resolves the nearest FlareSizeScope and keeps the default tree look when none is set; Md names the default step without changing it. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |

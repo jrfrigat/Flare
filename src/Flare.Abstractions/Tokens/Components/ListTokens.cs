@@ -29,6 +29,22 @@ public sealed record ListTokens
     [CssVar(ListField.ItemPaddingBlockDense)] public string ItemPaddingBlockDense { get; init; } = Var(Css.Tokens.Spacing.S3);
     /// <summary>Space between an item's side edges and its content.</summary>
     [CssVar(ListField.ItemPaddingInline)] public string ItemPaddingInline { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Space above and below an item's content at the xs size.</summary>
+    [CssVar(ListField.ItemPaddingBlockXs)] public string ItemPaddingBlockXs { get; init; } = Var(Css.Tokens.Spacing.S2);
+    /// <summary>Space above and below an item's content at the sm size.</summary>
+    [CssVar(ListField.ItemPaddingBlockSm)] public string ItemPaddingBlockSm { get; init; } = Var(Css.Tokens.Spacing.S4);
+    /// <summary>Space above and below an item's content at the lg size; the step must be larger than the default.</summary>
+    [CssVar(ListField.ItemPaddingBlockLg)] public string ItemPaddingBlockLg { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Space above and below an item's content at the xl size; the step must be larger than lg.</summary>
+    [CssVar(ListField.ItemPaddingBlockXl)] public string ItemPaddingBlockXl { get; init; } = Var(Css.Tokens.Spacing.S10);
+    /// <summary>Space between an item's side edges and its content at the xs size.</summary>
+    [CssVar(ListField.ItemPaddingInlineXs)] public string ItemPaddingInlineXs { get; init; } = Var(Css.Tokens.Spacing.S4);
+    /// <summary>Space between an item's side edges and its content at the sm size.</summary>
+    [CssVar(ListField.ItemPaddingInlineSm)] public string ItemPaddingInlineSm { get; init; } = Var(Css.Tokens.Spacing.S6);
+    /// <summary>Space between an item's side edges and its content at the lg size; the step must be larger than the default.</summary>
+    [CssVar(ListField.ItemPaddingInlineLg)] public string ItemPaddingInlineLg { get; init; } = Var(Css.Tokens.Spacing.S10);
+    /// <summary>Space between an item's side edges and its content at the xl size; the step must be larger than lg.</summary>
+    [CssVar(ListField.ItemPaddingInlineXl)] public string ItemPaddingInlineXl { get; init; } = Var(Css.Tokens.Spacing.S12);
     /// <summary>Space between an item's leading slot, text and trailing slot.</summary>
     [CssVar(ListField.ItemGap)] public string ItemGap { get; init; } = Var(Css.Tokens.Spacing.S8);
     /// <summary>Space between an item's primary line and its supporting text.</summary>
@@ -55,6 +71,12 @@ public sealed record ListTokens
     [CssVar(ListField.ItemLabelFont)] public string ItemLabelFont { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Font);
     /// <summary>Font size of an item's label.</summary>
     [CssVar(ListField.ItemLabelSize)] public string ItemLabelSize { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Size);
+    /// <summary>Font weight of an item's label.</summary>
+    [CssVar(ListField.ItemLabelWeight)] public string ItemLabelWeight { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Weight);
+    /// <summary>Line box of an item's label.</summary>
+    [CssVar(ListField.ItemLabelLineHeight)] public string ItemLabelLineHeight { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Height);
+    /// <summary>Letter spacing of an item's label.</summary>
+    [CssVar(ListField.ItemLabelSpacing)] public string ItemLabelSpacing { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Spacing);
     /// <summary>Foreground of an item.</summary>
     [CssVar(ListField.ItemColor)] public string ItemColor { get; init; } = Var(Css.Tokens.Color.OnSurface);
     /// <summary>Foreground of an item's trailing slot, which most languages mute relative to the label.</summary>
@@ -71,4 +93,37 @@ public sealed record ListTokens
     /// <summary>Size of an icon placed in an item's leading or trailing slot. A larger element there,
     /// such as an avatar or an image, keeps its own size.</summary>
     [CssVar(ListField.ItemIconSize)] public required string ItemIconSize { get; init; }
+
+    /// <summary>Item label typography at the xs size.</summary>
+    public TypeStyle ItemTypographyXs { get; init; } = Style(
+        Css.Tokens.Typography.BodySmall.Font, Css.Tokens.Typography.BodySmall.Weight,
+        Css.Tokens.Typography.BodySmall.Size, Css.Tokens.Typography.BodySmall.Height,
+        Css.Tokens.Typography.BodySmall.Spacing);
+
+    /// <summary>Item label typography at the sm size.</summary>
+    public TypeStyle ItemTypographySm { get; init; } = Style(
+        Css.Tokens.Typography.BodyMedium.Font, Css.Tokens.Typography.BodyMedium.Weight,
+        Css.Tokens.Typography.BodyMedium.Size, Css.Tokens.Typography.BodyMedium.Height,
+        Css.Tokens.Typography.BodyMedium.Spacing);
+
+    /// <summary>Item label typography at the lg size.</summary>
+    public TypeStyle ItemTypographyLg { get; init; } = Style(
+        Css.Tokens.Typography.TitleLarge.Font, Css.Tokens.Typography.TitleLarge.Weight,
+        Css.Tokens.Typography.TitleLarge.Size, Css.Tokens.Typography.TitleLarge.Height,
+        Css.Tokens.Typography.TitleLarge.Spacing);
+
+    /// <summary>Item label typography at the xl size.</summary>
+    public TypeStyle ItemTypographyXl { get; init; } = Style(
+        Css.Tokens.Typography.HeadlineSmall.Font, Css.Tokens.Typography.HeadlineSmall.Weight,
+        Css.Tokens.Typography.HeadlineSmall.Size, Css.Tokens.Typography.HeadlineSmall.Height,
+        Css.Tokens.Typography.HeadlineSmall.Spacing);
+
+    private static TypeStyle Style(string font, string weight, string size, string height, string spacing) => new()
+    {
+        FontFamily = Var(font),
+        FontWeight = Var(weight),
+        FontSize = Var(size),
+        LineHeight = Var(height),
+        LetterSpacing = Var(spacing),
+    };
 }

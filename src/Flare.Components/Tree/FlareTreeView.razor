@@ -65,6 +65,26 @@ else
     /// When null while <see cref="ExternalDrag"/> is set, the nearest enclosing context is used.
     /// </summary>
     [Parameter] public string? ExternalDragGroup { get; set; }
+    /// <summary>Size step that selects the tree rows' typography and padding, and the step controls
+    /// inside the rows inherit. Null (the default) resolves the nearest <see cref="FlareSizeScope"/>
+    /// and keeps the default tree look when none is set; <see cref="FlareSize.Md"/> names the default
+    /// step without changing it.</summary>
+    [Parameter] public FlareSize? Size { get; set; }
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize? EffectiveSize => Size ?? FlareSizeResolver.Find(SizeContext);
+
+    private string _sizeClass => EffectiveSize switch
+    {
+        FlareSize.Xs => Css.Classes.TreeView.SizeXs,
+        FlareSize.Sm => Css.Classes.TreeView.SizeSm,
+        FlareSize.Lg => Css.Classes.TreeView.SizeLg,
+        FlareSize.Xl => Css.Classes.TreeView.SizeXl,
+        // Md is the default and names itself, so a size-aware stylesheet can reach the default step
+        // instead of having to exclude every other one.
+        _ => Css.Classes.TreeView.SizeMd,
+    };
 
     internal const string DragGroup = "flare-tree";
     private const string RootZone = "flare-tree-root";
@@ -120,20 +140,22 @@ else
     }
 
     private RenderFragment BuildTreeContent() => @<text>
-        <ul class="@BuildCssClass()" role="tree"
-            aria-label="@AriaLabel"
-            aria-multiselectable="@(MultiSelect ? "true" : null)"
-            style="@Style"
-            data-flare-drop="@(_treeContext.Draggable ? RootZone : null)"
-            data-flare-drag-group="@(_treeContext.Draggable ? DragGroup : null)"
-            data-flare-drop-placement="both"
-            @attributes="AdditionalAttributes">
-            <CascadingValue Value="1" Name="Level" IsFixed>
-                <CascadingValue Value="_treeContext" IsFixed>
-                    @ChildContent
+        <FlareSizeScope Size="@EffectiveSize">
+            <ul class="@BuildCssClass(_sizeClass)" role="tree"
+                aria-label="@AriaLabel"
+                aria-multiselectable="@(MultiSelect ? "true" : null)"
+                style="@Style"
+                data-flare-drop="@(_treeContext.Draggable ? RootZone : null)"
+                data-flare-drag-group="@(_treeContext.Draggable ? DragGroup : null)"
+                data-flare-drop-placement="both"
+                @attributes="AdditionalAttributes">
+                <CascadingValue Value="1" Name="Level" IsFixed>
+                    <CascadingValue Value="_treeContext" IsFixed>
+                        @ChildContent
+                    </CascadingValue>
                 </CascadingValue>
-            </CascadingValue>
-        </ul>
+            </ul>
+        </FlareSizeScope>
         @* A keyboard move has no preview, so the position is spoken instead. *@
         <span role="status" aria-live="polite" class="@Css.Classes.Visually.Hidden">@_announcement</span>
     </text>;
