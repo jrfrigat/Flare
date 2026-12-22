@@ -55,13 +55,15 @@ public sealed class DragModelTests : FlareTestContext
     private IRenderedComponent<FlareDragContext<Card>> RenderBoard(
         Action<FlareDropEventArgs<Card>>? onDrop = null,
         Func<Card, string, bool>? canDrop = null,
-        DropPlacement placement = DropPlacement.Between)
+        DropPlacement placement = DropPlacement.Between,
+        bool keyboardReorder = true)
     {
         return Render<FlareDragContext<Card>>(p =>
         {
             p.Add(x => x.ChildContent, Board(placement));
             if (onDrop is not null) p.Add(x => x.OnDrop, onDrop);
             if (canDrop is not null) p.Add(x => x.CanDrop, canDrop);
+            p.Add(x => x.KeyboardReorder, keyboardReorder);
         });
     }
 
@@ -89,6 +91,16 @@ public sealed class DragModelTests : FlareTestContext
     {
         var cut = RenderBoard();
         Assert.Equal(Css.Classes.Drag.Context, cut.Find($"div.{Css.Classes.Drag.Context}").ClassName);
+    }
+
+    [Fact]
+    public void TheContextTellsTheBrowserWhenKeyboardReorderingIsOff()
+    {
+        var on = RenderBoard();
+        Assert.Equal("true", on.Find($"div.{Css.Classes.Drag.Context}").GetAttribute("data-flare-drag-keyboard"));
+
+        var off = RenderBoard(keyboardReorder: false);
+        Assert.Null(off.Find($"div.{Css.Classes.Drag.Context}").GetAttribute("data-flare-drag-keyboard"));
     }
 
     [Fact]

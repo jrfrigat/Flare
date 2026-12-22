@@ -56,10 +56,18 @@ const _contexts = registry();
 // a zone holding fewer than two items, where there is no arrangement to read.
 function _isRow(zoneEl, items) {
     if (items && items.length >= 2) {
-        const a = items[0].getBoundingClientRect();
-        const b = items[1].getBoundingClientRect();
-        if (b.top >= a.bottom - 1) return false;
-        if (b.left >= a.right - 1) return true;
+        // Hidden items (folded tabs) measure zero; the first two that actually paint answer for the row.
+        let a = null, b = null;
+        for (const item of items) {
+            const r = item.getBoundingClientRect();
+            if (r.width <= 0 && r.height <= 0) continue;
+            if (!a) a = r;
+            else { b = r; break; }
+        }
+        if (a && b) {
+            if (b.top >= a.bottom - 1) return false;
+            if (b.left >= a.right - 1) return true;
+        }
     }
     const s = getComputedStyle(zoneEl);
     if (s.display === 'flex' || s.display === 'inline-flex')
@@ -310,8 +318,14 @@ export function registerDragContext(root, dotNetRef) {
     // draggable. The arrows stay the page's until an item is actually picked up, which the model says
     // by putting --picked on it; a card you have merely tabbed to must not trap the reader.
     function onRootKey(e) {
-        const item = e.target instanceof Element ? e.target.closest(ITEM) : null;
-        if (!item || _ownerContext(item, item.dataset.flareDragGroup || '') !== root ||
+        // Only a context that opted into keyboard reordering owns Space on its items, and only when
+        // the item itself is focused - keys typed into a control inside a draggable item stay the
+        // control's own.
+        if (root.dataset.flareDragKeyboard !== 'true') return;
+        const target = e.target;
+        if (!(target instanceof Element) || target.closest(ITEM) !== target) return;
+        const item = target;
+        if (_ownerContext(item, item.dataset.flareDragGroup || '') !== root ||
             item.dataset.flareDragDisabled === 'true') return;
         const space = e.key === ' ' || e.key === 'Spacebar';
         const held = item.classList.contains('flare-draggable--picked');

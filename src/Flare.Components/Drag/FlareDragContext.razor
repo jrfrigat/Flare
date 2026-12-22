@@ -5,7 +5,8 @@
 
 <CascadingValue Value="_scope" IsFixed>
     <div @ref="_root" class="@BuildCssClass()" style="@Style"
-         data-flare-drag-context-group="@_coordinator.Group" @attributes="AdditionalAttributes">
+         data-flare-drag-context-group="@_coordinator.Group"
+         data-flare-drag-keyboard="@(KeyboardReorder ? "true" : null)" @attributes="AdditionalAttributes">
         @ChildContent
         @if (KeyboardReorder)
         {
