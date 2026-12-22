@@ -1,8 +1,9 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { registerResizeHandle, removeResizeHandle, registerSiblingSplitter, removeSiblingSplitter } from '../../src/Flare.Components/wwwroot/js/flare-drag.js';
+import { registerDialogResize, registerResizeHandle, removeDialogResize, removeResizeHandle, registerSiblingSplitter, removeSiblingSplitter } from '../../src/Flare.Components/wwwroot/js/flare-drag.js';
 
 const handles = [];
 const splitters = [];
+const dialogHandles = [];
 
 it('uses a configurable step for arrows without changing the default behavior', () => {
     const r = resizable();
@@ -32,7 +33,43 @@ function key(handle, name) {
 afterEach(() => {
     handles.splice(0).forEach(removeResizeHandle);
     splitters.splice(0).forEach(removeSiblingSplitter);
+    dialogHandles.splice(0).forEach(removeDialogResize);
     document.body.replaceChildren();
+});
+
+it('keeps a dialog at its rendered size when the resize handle is pressed', () => {
+    const panel = document.createElement('div');
+    const handle = document.createElement('div');
+    document.body.append(panel, handle);
+    panel.getBoundingClientRect = () => ({
+        left: 100,
+        top: 80,
+        width: parseFloat(panel.style.width) || 360,
+        height: parseFloat(panel.style.height) || 180,
+    });
+    registerDialogResize(handle, panel, '240', '160');
+    dialogHandles.push(handle);
+    const pointer = (type, clientX, clientY, buttons = 1) => new PointerEvent(type, {
+        bubbles: true,
+        pointerType: 'mouse',
+        pointerId: 1,
+        clientX,
+        clientY,
+        buttons,
+    });
+
+    handle.dispatchEvent(pointer('pointerdown', 460, 260));
+
+    expect(panel.style.width).toBe('360px');
+    expect(panel.style.height).toBe('180px');
+    expect(panel.style.maxWidth).toBe('none');
+    expect(panel.style.maxHeight).toBe('none');
+
+    handle.dispatchEvent(pointer('pointermove', 500, 280));
+    expect(panel.style.width).toBe('400px');
+    expect(panel.style.height).toBe('200px');
+
+    handle.dispatchEvent(pointer('pointerup', 500, 280, 0));
 });
 
 function splitter(axis = 'horizontal') {

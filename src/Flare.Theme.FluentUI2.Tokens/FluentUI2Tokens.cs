@@ -1333,6 +1333,7 @@ public class FluentUI2Tokens
         Shadow = "0 0 8px var(--flare-shadow-penumbra), 0 32px 64px var(--flare-shadow-umbra)",
         // Fluent's dialog is 600px wide at its default size, with a 20px/28px title.
         MinWidth = "17.5rem",
+        MinHeight = "10rem",
         MaxWidthXs = "20rem",
         MaxWidthSm = "28rem",
         MaxWidthMd = "37.5rem",

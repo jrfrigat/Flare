@@ -26,6 +26,7 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Shape.ExtraLarge})", flat[Css.Tokens.DialogPanel.Radius]);
         Assert.Equal("28px", flat[Css.Tokens.Shape.ExtraLarge]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.DialogPanel.Shadow]);
+        Assert.Equal("10rem", flat[Css.Tokens.DialogPanel.MinHeight]);
     }
 
     [Fact]
@@ -86,6 +87,7 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Color.Surface})", flat[Css.Tokens.DialogPanel.Bg]);
         Assert.Equal("4px", flat[Css.Tokens.Shape.ExtraSmall]);
         Assert.Equal("17.5rem", flat[Css.Tokens.DialogPanel.MinWidth]);
+        Assert.Equal("10rem", flat[Css.Tokens.DialogPanel.MinHeight]);
         Assert.Equal("35rem", flat[Css.Tokens.DialogPanel.MaxWidthMd]);
 
         // The MDC snackbar: on-surface mixed 80% into surface, 344 to 672px wide.
@@ -106,6 +108,7 @@ public sealed class FeedbackSpecTokensTests
 
         // Dialog and toast sit on colorNeutralBackground1, the same neutral plane as the app bar.
         Assert.Equal($"var({FluentCssVars.NeutralBg1}, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.DialogPanel.Bg]);
+        Assert.Equal("10rem", flat[Css.Tokens.DialogPanel.MinHeight]);
         Assert.Equal($"var({FluentCssVars.NeutralBg1}, var({Css.Tokens.Color.Surface}))", flat[Css.Tokens.SnackbarPanel.Bg]);
         Assert.Equal("0.75rem", flat[Css.Tokens.SnackbarPanel.PaddingBlock]);
         Assert.Equal("0.75rem", flat[Css.Tokens.SnackbarPanel.PaddingInline]);

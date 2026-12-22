@@ -39,6 +39,7 @@
     color: var(--flare-dialog-color);
     border-radius: var(--flare-dialog-radius);
     min-width: var(--flare-dialog-min-width);
+    min-block-size: var(--flare-dialog-min-height);
     max-width: var(--flare-dialog-max-width-md);
     width: 100%;
     max-block-size: calc(100dvh - var(--flare-overlay-viewport-inset));

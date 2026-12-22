@@ -176,6 +176,8 @@ public static class DialogPanel
     public const string ActionsBorder = "--flare-dialog-actions-border";
     /// <summary>CSS custom-property name for the dialog's minimum width.</summary>
     public const string MinWidth = "--flare-dialog-min-width";
+    /// <summary>CSS custom-property name for the dialog's minimum height.</summary>
+    public const string MinHeight = "--flare-dialog-min-height";
     /// <summary>CSS custom-property name for the Xs size preset's maximum width.</summary>
     public const string MaxWidthXs = "--flare-dialog-max-width-xs";
     /// <summary>CSS custom-property name for the Sm size preset's maximum width.</summary>

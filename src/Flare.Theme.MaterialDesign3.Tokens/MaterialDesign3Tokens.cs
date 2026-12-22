@@ -954,6 +954,7 @@ public class MaterialDesign3Tokens
     {
         IconSize = "1.5rem",
         MinWidth = "17.5rem",
+        MinHeight = "10rem",
         MaxWidthXs = "20rem",
         MaxWidthSm = "28rem",
         MaxWidthMd = "35rem",
