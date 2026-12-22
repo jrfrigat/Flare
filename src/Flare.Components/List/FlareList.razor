@@ -48,8 +48,8 @@ else
     /// <summary>Size step that selects the items' typography and padding, and the step controls inside
     /// the items inherit. Null (the default) resolves the nearest <see cref="FlareSizeScope"/> and
     /// keeps the default list look when none is set; <see cref="FlareSize.Md"/> names the default step
-    /// without changing it. When <see cref="Dense"/> is also set, Dense keeps the compact padding and
-    /// row heights while the size still selects the typography.</summary>
+    /// without changing it. When <see cref="Dense"/> is also set, Dense keeps the compact block padding
+    /// and row heights; Size still selects the typography and inline padding.</summary>
     [Parameter] public FlareSize? Size { get; set; }
 
     [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
