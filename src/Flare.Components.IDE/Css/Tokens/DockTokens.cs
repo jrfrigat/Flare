@@ -18,6 +18,35 @@ public sealed record DockTokens
 
     /// <summary>Minimum size of a group. The geometry resolves it to pixels at runtime.</summary>
     [CssVar(DockTokenNames.GroupMin)] public string GroupMin { get; init; } = Var(Css.Tokens.Spacing.S24);
+
+    /// <summary>Background of a dock group's caption at rest. Defaults to the IDE surface variant with
+    /// the base surface variant as its fallback.</summary>
+    [CssVar(DockTokenNames.CaptionBg)]
+    public string CaptionBg { get; init; } = $"var({Css.Tokens.Ide.Vars.SurfaceVariant}, {Var(Css.Tokens.Color.SurfaceVariant)})";
+
+    /// <summary>Text color of a dock group's caption at rest. Defaults to the IDE on-surface variant
+    /// with the base on-surface variant as its fallback.</summary>
+    [CssVar(DockTokenNames.CaptionColor)]
+    public string CaptionColor { get; init; } = $"var({Css.Tokens.Ide.Vars.OnSurfaceVariant}, {Var(Css.Tokens.Color.OnSurfaceVariant)})";
+
+    /// <summary>Background of a dock group's caption while its group holds focus or is shown as an
+    /// overlay. Defaults to <see cref="CaptionBg"/>.</summary>
+    [CssVar(DockTokenNames.CaptionActiveBg)]
+    public string CaptionActiveBg { get; init; } = Var(DockTokenNames.CaptionBg);
+
+    /// <summary>Text color of a dock group's caption while its group holds focus or is shown as an
+    /// overlay. Defaults to <see cref="CaptionColor"/>.</summary>
+    [CssVar(DockTokenNames.CaptionActiveColor)]
+    public string CaptionActiveColor { get; init; } = Var(DockTokenNames.CaptionColor);
+
+    /// <summary>Background of a pane shown as an overlay. Defaults to the IDE surface with the base
+    /// surface as its fallback.</summary>
+    [CssVar(DockTokenNames.OverlayBg)]
+    public string OverlayBg { get; init; } = $"var({Css.Tokens.Ide.Vars.Surface}, {Var(Css.Tokens.Color.Surface)})";
+
+    /// <summary>Shadow of a pane shown as an overlay. Defaults to the base level-2 elevation.</summary>
+    [CssVar(DockTokenNames.OverlayShadow)]
+    public string OverlayShadow { get; init; } = Var(Css.Tokens.Elevation.Level2);
 }
 
 // The package's token names, in the shape Flare.CssAudit reads: a constants class under Css/Tokens.
@@ -27,4 +56,10 @@ internal static class DockTokenNames
     internal const string ActionsMaxSize = "--flare-dock-actions-max-size";
     internal const string Gutter = "--flare-dock-gutter";
     internal const string GroupMin = "--flare-dock-group-min";
+    internal const string CaptionBg = "--flare-dock-caption-bg";
+    internal const string CaptionColor = "--flare-dock-caption-color";
+    internal const string CaptionActiveBg = "--flare-dock-caption-active-bg";
+    internal const string CaptionActiveColor = "--flare-dock-caption-active-color";
+    internal const string OverlayBg = "--flare-dock-overlay-bg";
+    internal const string OverlayShadow = "--flare-dock-overlay-shadow";
 }

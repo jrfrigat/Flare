@@ -190,6 +190,12 @@ internal sealed class DockGeometry
         {
             stripStyle += $"{LocalVars.TabLabelRotation}:{rotation}deg;";
         }
+        if (!string.IsNullOrWhiteSpace(tabs.IconSize))
+        {
+            // The tab wrapper carries the shared tab class, whose icon rule reads the tabs icon token;
+            // scoping it on the group header sizes the icons of this strip only.
+            stripStyle += $"{Css.Tokens.Tabs.IconSize}:{CssValue(tabs.IconSize)};";
+        }
 
         Entries.Add(new(key, stripStyle, Group: group, BodyStyle: body,
             Tabs: tabs, ShowTabs: showTabs));
@@ -333,6 +339,13 @@ internal sealed class DockGeometry
     }
 
     internal static string CssNumber(double value) => value.ToString("0.########", CultureInfo.InvariantCulture);
+
+    // A scoped value lands inside a style attribute, so a semicolon or brace must not end the
+    // declaration or the rule.
+    private static string CssValue(string value) =>
+        value.Trim().Replace(";", string.Empty, StringComparison.Ordinal)
+            .Replace("{", string.Empty, StringComparison.Ordinal)
+            .Replace("}", string.Empty, StringComparison.Ordinal);
 
     internal static string HeaderVar(string id) => $"--flare-dock-{id}-header";
 

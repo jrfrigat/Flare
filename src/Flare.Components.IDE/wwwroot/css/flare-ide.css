@@ -765,9 +765,25 @@ button.flare-editor-breadcrumb-bar__segment-button {
 .flare-dock__caption {
     display: flex;
     min-inline-size: 0;
+    z-index: 1;
+}
+
+.flare-dock__header {
     background: var(--flare-ide-surface-variant, var(--flare-color-surface-variant));
     color: var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant));
-    z-index: 1;
+}
+
+/* A caption is a dock group's title bar: a theme styles its rest state through the caption tokens,
+   and its focused or overlay state through the active pair. The fallbacks keep the neutral IDE
+   surface when nothing sets the tokens; the built-in controls inherit the caption color. */
+.flare-dock__caption {
+    background: var(--flare-dock-caption-bg, var(--flare-ide-surface-variant, var(--flare-color-surface-variant)));
+    color: var(--flare-dock-caption-color, var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant)));
+}
+
+.flare-dock__caption:is([data-flare-dock-focused], .flare-dock__overlay) {
+    background: var(--flare-dock-caption-active-bg, var(--flare-dock-caption-bg, var(--flare-ide-surface-variant, var(--flare-color-surface-variant))));
+    color: var(--flare-dock-caption-active-color, var(--flare-dock-caption-color, var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant))));
 }
 
 .flare-dock__header:has([aria-expanded="true"]) { z-index: 3; }
@@ -919,8 +935,8 @@ button.flare-editor-breadcrumb-bar__segment-button {
 .flare-dock__canvas > .flare-dock__caption.flare-dock__overlay { z-index: 10; }
 .flare-dock__canvas > .flare-dock__targets.flare-dock__overlay { z-index: 11; }
 .flare-dock__pane.flare-dock__overlay {
-    background: var(--flare-ide-surface, var(--flare-color-surface));
-    box-shadow: var(--flare-elevation-2);
+    background: var(--flare-dock-overlay-bg, var(--flare-ide-surface, var(--flare-color-surface)));
+    box-shadow: var(--flare-dock-overlay-shadow, var(--flare-elevation-2));
 }
 
 .flare-dock__tab-zone,

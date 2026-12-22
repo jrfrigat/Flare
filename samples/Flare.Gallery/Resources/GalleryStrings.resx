@@ -6130,6 +6130,9 @@ Read the card, check the tests, and report what is left.</value>
   <data name="DockDemo_ContextMenuTemplate" xml:space="preserve"><value>Replace the menu with a custom template</value></data>
   <data name="DockDemo_MenuClose" xml:space="preserve"><value>Close {0}</value></data>
   <data name="DockDemo_MenuSplitBelow" xml:space="preserve"><value>Split below</value></data>
+  <data name="DockDemo_StatesTitle" xml:space="preserve"><value>Caption states and tab icon size</value></data>
+  <data name="DockDemo_StatesDescription" xml:space="preserve"><value>Focus a group to see its caption take the active tokens, and compare the tab icon size of the two groups. Turn on the custom dock tokens to see a theme override.</value></data>
+  <data name="DockDemo_CustomDockTokens" xml:space="preserve"><value>Use custom dock tokens</value></data>
   <data name="Ide_Settings_Title" xml:space="preserve">
     <value>Settings document</value>
   </data>

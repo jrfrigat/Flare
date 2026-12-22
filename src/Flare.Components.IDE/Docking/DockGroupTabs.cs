@@ -10,4 +10,9 @@ namespace Flare.Components.IDE;
 public sealed record DockGroupTabs(
     TabsPlacement Placement = TabsPlacement.Top,
     TabsVariant Variant = TabsVariant.Default,
-    TabLabelRotation Rotation = TabLabelRotation.None);
+    TabLabelRotation Rotation = TabLabelRotation.None)
+{
+    /// <summary>Glyph size of the icons in this group's tab strip, as any CSS length (for example
+    /// <c>"1rem"</c>). Left null, the strip takes the theme's shared tab icon role.</summary>
+    public string? IconSize { get; init; }
+}

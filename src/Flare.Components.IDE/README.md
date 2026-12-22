@@ -14,7 +14,9 @@ Requires `Flare.Components` and a `Flare.Theme.*` package. Register with
 The chrome's geometry is a set of `--flare-ide-*` variables a host can set per instance; their
 defaults live in the stylesheet, and the theme supplies only the base roles. Typed overrides sit in
 `IdeTokens` and map with `CssVarMap.FlattenTokens`, so a host can retune icon sizes, tracking and
-the geometry without touching the component or the theme.
+the geometry without touching the component or the theme. `DockTokens`, mapped the same way, covers
+the dock: its gutter and group minimum, the caption background and text color at rest and while its
+group is focused or shown as an overlay, and the background and shadow of an overlay pane.
 
 ## Dynamic docking
 
@@ -55,7 +57,8 @@ unpinned, and `Docked` keeps the ordinary split. `SideRailTemplate` draws every 
 
 `GroupTabs` configures one group's tab strip through the `DockGroupTabs` record: `Placement`
 picks the top, bottom, left or right edge, `Variant` applies a `TabsVariant`, and `Rotation`
-turns the labels with a `TabLabelRotation`. A left or right strip is a vertical column with
+turns the labels with a `TabLabelRotation`. `IconSize` sets the icon size of that strip only and
+otherwise takes the theme's shared tab icon role. A left or right strip is a vertical column with
 the pane inset beside it; the group caption stays above both. Groups without an entry use the
 top edge, the default variant and no rotation.
 

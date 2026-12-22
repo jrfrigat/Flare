@@ -18205,6 +18205,12 @@ namespace Flare.Gallery.Resources {
         public static string DockDemo_MenuClose => ResourceManager.GetString("DockDemo_MenuClose", resourceCulture);
         /// <summary>Split below</summary>
         public static string DockDemo_MenuSplitBelow => ResourceManager.GetString("DockDemo_MenuSplitBelow", resourceCulture);
+        /// <summary>Caption states and tab icon size</summary>
+        public static string DockDemo_StatesTitle => ResourceManager.GetString("DockDemo_StatesTitle", resourceCulture);
+        /// <summary>Focus a group to see its caption take the active tokens, and compare the tab icon size of the two groups. Turn on the custom dock tokens to see a theme override.</summary>
+        public static string DockDemo_StatesDescription => ResourceManager.GetString("DockDemo_StatesDescription", resourceCulture);
+        /// <summary>Use custom dock tokens</summary>
+        public static string DockDemo_CustomDockTokens => ResourceManager.GetString("DockDemo_CustomDockTokens", resourceCulture);
         /// <summary>Field chrome</summary>
         public static string Field_ChromeTitle => ResourceManager.GetString("Field_ChromeTitle", resourceCulture);
         /// <summary>Floating labels, leading and trailing adornments, a character counter and password strength.</summary>

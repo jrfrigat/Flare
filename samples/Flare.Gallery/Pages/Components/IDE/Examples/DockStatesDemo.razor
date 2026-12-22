@@ -1,0 +1,77 @@
+@using Flare.Components.IDE
+@using Flare.Theming
+@using static global::Flare.Css.Tokens.Vars
+@inject IThemeService Theme
+@implements IDisposable
+
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareSwitch Label="@GalleryStrings.DockDemo_CustomDockTokens" Value="_enabled" ValueChanged="SetTokens" />
+    <FlareStack Height="18rem">
+        <FlareDockWorkspace id="dock-states-demo" Layout="_layout" Items="Items"
+                            GroupTabs="PlaceTabs" GroupCaptionTemplate="GroupCaption"
+                            OnChangeRequested="Apply" GroupLabel="DescribeGroup">
+            <ContentTemplate Context="item">
+                <FlareStack Padding="FlareSpacing.Medium">
+                    <FlareText Typo="TypographyScale.BodyMedium">@item.Title</FlareText>
+                </FlareStack>
+            </ContentTemplate>
+        </FlareDockWorkspace>
+    </FlareStack>
+</FlareStack>
+
+@code {
+    private const string ToolIconSize = "1rem";
+    private bool _enabled;
+    private ThemeTokenPreview? _preview;
+    private DockNode _layout = new DockSplit("workspace", DockAxis.Horizontal,
+        new DockGroup("documents", ["data", "draft"], "data"),
+        new DockGroup("tools", ["chart"], "chart"), 0.6);
+
+    private IReadOnlyList<DockItem> Items =>
+    [
+        new("data", GalleryStrings.DockDemo_Data, Icon: FlareIcons.Table),
+        new("chart", GalleryStrings.DockDemo_Chart, Icon: FlareIcons.GridOn),
+        new("draft", GalleryStrings.DockDemo_Draft, Icon: FlareIcons.Edit),
+    ];
+
+    private DockGroupTabs PlaceTabs(DockGroup group) =>
+        group.Key == "tools"
+            ? new DockGroupTabs { IconSize = ToolIconSize }
+            : new DockGroupTabs();
+
+    private RenderFragment? GroupCaption(DockGroup group) =>
+        @<FlareText Typo="TypographyScale.LabelSmall">@CaptionTitle(group)</FlareText>;
+
+    private string CaptionTitle(DockGroup group) =>
+        Items.FirstOrDefault(item => item.Key == group.ActiveKey)?.Title ?? DescribeGroup(group);
+
+    private string DescribeGroup(DockGroup group) =>
+        group.Items.Length > 0 ? Items.First(item => item.Key == group.Items[0]).Title : GalleryStrings.DockDemo_Empty;
+
+    private void Apply(DockLayoutChange change)
+    {
+        if (ReferenceEquals(change.Previous, _layout))
+            _layout = change.Proposed;
+    }
+
+    private void SetTokens(bool enabled)
+    {
+        _enabled = enabled;
+        _preview?.Dispose();
+        _preview = null;
+        if (!enabled) return;
+        var values = CssVarMap.FlattenTokens(new DockTokens
+        {
+            CaptionBg = Var(global::Flare.Css.Tokens.Color.SurfaceContainerHigh),
+            CaptionColor = Var(global::Flare.Css.Tokens.Color.OnSurfaceVariant),
+            CaptionActiveBg = Var(global::Flare.Css.Tokens.Color.Primary),
+            CaptionActiveColor = Var(global::Flare.Css.Tokens.Color.OnPrimary),
+            OverlayBg = Var(global::Flare.Css.Tokens.Color.SurfaceContainer),
+            OverlayShadow = Var(global::Flare.Css.Tokens.Elevation.Level3),
+        });
+        _preview = new ThemeTokenPreview(Theme);
+        _preview.Apply(values);
+    }
+
+    public void Dispose() => _preview?.Dispose();
+}

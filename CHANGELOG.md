@@ -9,6 +9,8 @@ All notable changes to Flare are documented here. This project adheres to
 
 - `FlareTreeView.Size` (`FlareSize?`) selects the tree's row typography and padding through the shared size scale, like `FlareDataGrid.Size`: null resolves the nearest `FlareSizeScope`, `Md` names the default step without changing it, and `Xs`..`Xl` remap the row tokens to per-size roles. `TreeTokens` gains the active row typography and padding tokens, per-size `RowTypography*` roles and padding tokens, and `IconColor`; the `flare-tree-view--size-*` classes apply them so a theme can configure compact tree typography without consumer CSS overrides.
 - `FlareList.Size` (`FlareSize?`) selects the item typography and padding the same way; `ListTokens` gains the active label weight, line box and letter spacing, per-size `ItemTypography*` roles and padding tokens, and the `flare-list--size-*` classes apply them. `Dense` keeps its compact padding and row heights alongside the size step.
+- `DockTokens` gains state tokens for the dock workspace: `CaptionBg` and `CaptionColor` (`--flare-dock-caption-bg`, `--flare-dock-caption-color`) style a group caption at rest, `CaptionActiveBg` and `CaptionActiveColor` style it while its group holds focus or is shown as an overlay, and `OverlayBg` and `OverlayShadow` (`--flare-dock-overlay-bg`, `--flare-dock-overlay-shadow`) style a pane shown as an overlay. The defaults keep the current neutral look, and the active pair defaults to the rest pair so a theme can set only the rest colors and style both states.
+- `DockGroupTabs.IconSize` sets the icon size of one group's tab strip without affecting other groups; left unset, the strip uses the theme's shared tab icon size.
 
 ### Changed
 

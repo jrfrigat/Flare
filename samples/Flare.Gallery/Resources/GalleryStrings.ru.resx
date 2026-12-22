@@ -6130,6 +6130,9 @@
   <data name="DockDemo_ContextMenuTemplate" xml:space="preserve"><value>Заменить меню своим шаблоном</value></data>
   <data name="DockDemo_MenuClose" xml:space="preserve"><value>Закрыть {0}</value></data>
   <data name="DockDemo_MenuSplitBelow" xml:space="preserve"><value>Разделить вниз</value></data>
+  <data name="DockDemo_StatesTitle" xml:space="preserve"><value>Состояния заголовков и размер иконок вкладок</value></data>
+  <data name="DockDemo_StatesDescription" xml:space="preserve"><value>Щелкните группу, чтобы ее заголовок получил активные токены, и сравните размер иконок вкладок двух групп. Включите свои токены дока, чтобы увидеть переопределение темы.</value></data>
+  <data name="DockDemo_CustomDockTokens" xml:space="preserve"><value>Свои токены дока</value></data>
   <data name="Ide_Settings_Title" xml:space="preserve">
     <value>Документ параметров</value>
   </data>

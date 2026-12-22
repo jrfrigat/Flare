@@ -10,6 +10,7 @@ Presentation of one dock group's tab strip.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
+| `IconSize` | `string?` | `` | Glyph size of the icons in this group's tab strip, as any CSS length (for example "1rem"). Left null, the strip takes the theme's shared tab icon role. |
 | `Placement` | `TabsPlacement` | `` | The edge of the group that carries the tab strip. Left and Right produce a vertical strip. |
 | `Rotation` | `TabLabelRotation` | `` | The rotation applied to each tab label; 90 and 270 read vertically. |
 | `Variant` | `TabsVariant` | `` | The visual variant of the tab bar. |
