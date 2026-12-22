@@ -4,7 +4,7 @@
         <FlareStack Gap="FlareSpacing.Small">
             <FlareText Typo="TypographyScale.TitleSmall">@size</FlareText>
             <FlareTreeView AriaLabel="File explorer" Size="@size">
-                <FlareTreeItem Label="Documents" Icon="@MaterialDesign3Icons.Regular.Folder" Expanded="true">
+                <FlareTreeItem Label="Documents" Icon="@_accentFolder" Expanded="true">
                     <ChildContent>
                         <FlareTreeItem Label="Projects" Icon="@MaterialDesign3Icons.Regular.Folder">
                             <ChildContent>
@@ -25,4 +25,8 @@
 @code {
     private static readonly FlareSize[] _sizes =
         [FlareSize.Xs, FlareSize.Sm, FlareSize.Md, FlareSize.Lg, FlareSize.Xl];
+
+    // An explicit FlareIcon.Color survives the tree's neutral icon rule.
+    private static readonly FlareIcon _accentFolder =
+        MaterialDesign3Icons.Regular.Folder with { Color = FlareColor.Primary };
 }
