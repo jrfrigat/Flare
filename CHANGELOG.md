@@ -9,6 +9,10 @@ All notable changes to Flare are documented here. This project adheres to
 
 - `DialogTokens.ContentActionsGap` (`--flare-dialog-content-actions-gap`) sets the space below the dialog content when an actions area is rendered. It defaults to zero so the actions area's own padding keeps owning the gap; a theme can add breathing room between the content and the footer without changing the standalone content padding.
 
+### Fixed
+
+- Menu items reserve one leading slot whether they carry a check, an icon or neither, including submenu triggers, so labels line up across plain, icon, submenu and checkable rows and do not shift when a checkable item's state changes. A checked item shows the check in that slot instead of beside its icon.
+
 ## [0.73.7] - 2026-12-22
 
 ### Added
