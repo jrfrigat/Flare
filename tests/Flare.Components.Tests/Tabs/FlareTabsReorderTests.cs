@@ -67,7 +67,7 @@ public class FlareTabsReorderTests : FlareTestContext
 
         var tab = cut.Find("[role=tab]");
         Assert.Null(tab.GetAttribute("draggable"));
-        Assert.True(tab.HasAttribute("data-flare-drag-handle"));
+        Assert.True(tab.HasAttribute($"data-{Css.Classes.Drag.Handle}"));
         Assert.Equal("Alt+ArrowLeft Alt+ArrowRight", tab.GetAttribute("aria-keyshortcuts"));
         var bar = cut.Find("[role=tablist]");
         Assert.Equal("true", bar.GetAttribute("data-flare-tab-reorder"));
@@ -99,6 +99,6 @@ public class FlareTabsReorderTests : FlareTestContext
         var items = cut.FindAll("[data-flare-drag]");
         Assert.Equal(2, items.Count);
         Assert.Equal("true", items[1].GetAttribute("data-flare-drag-disabled"));
-        Assert.Null(cut.FindAll("[role=tab]")[1].GetAttribute("data-flare-drag-handle"));
+        Assert.Null(cut.FindAll("[role=tab]")[1].GetAttribute($"data-{Css.Classes.Drag.Handle}"));
     }
 }
