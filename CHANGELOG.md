@@ -8,7 +8,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Added
 
 - `TabsTokens.HoverIndicatorColor` (`--flare-tabs-hover-indicator-color`) sets the color of the `TextIndicator` line under an inactive tab on hover. It defaults to `IndicatorColor`, so a theme can use a quieter preview without changing the selected tab's indicator.
-- `DialogTokens.MinHeight` (`--flare-dialog-min-height`) sets the dialog panel's minimum height and is required like the width bounds; the Material Design 3, Material Design 2 and Fluent UI 2 themes set it to `10rem`.
+- `DialogTokens.MinHeight` (`--flare-dialog-min-height`) sets the dialog panel's minimum height. It defaults to `auto` (no imposed floor), so existing themes keep compiling; the Material Design 3, Material Design 2 and Fluent UI 2 themes set it to `10rem`.
 
 ### Fixed
 

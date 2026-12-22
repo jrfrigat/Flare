@@ -1,3 +1,4 @@
+using Flare.Abstractions.Tokens.Components;
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
 using Flare.Theme.FluentUI2.Tokens;
@@ -27,6 +28,27 @@ public sealed class FeedbackSpecTokensTests
         Assert.Equal("28px", flat[Css.Tokens.Shape.ExtraLarge]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.DialogPanel.Shadow]);
         Assert.Equal("10rem", flat[Css.Tokens.DialogPanel.MinHeight]);
+    }
+
+    [Fact]
+    public void DialogMinimumHeight_IsOptionalAndDefaultsToNoFloor()
+    {
+        var dialog = new DialogTokens
+        {
+            IconSize = "1rem",
+            MinWidth = "1rem",
+            MaxWidthXs = "1rem",
+            MaxWidthSm = "1rem",
+            MaxWidthMd = "1rem",
+            MaxWidthLg = "1rem",
+            MaxWidthXl = "1rem",
+            CloseSize = "1rem",
+        };
+
+        Assert.Equal("auto", dialog.MinHeight);
+        Assert.Null(typeof(DialogTokens).GetProperty(nameof(DialogTokens.MinHeight))!
+            .GetCustomAttributes(typeof(System.Runtime.CompilerServices.RequiredMemberAttribute), false)
+            .FirstOrDefault());
     }
 
     [Fact]

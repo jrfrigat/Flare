@@ -62,9 +62,11 @@ public sealed record DialogTokens
     // not set them would leave the panel unconstrained. Each size preset reads its own token.
     /// <summary>Minimum width of the dialog panel (a CSS length).</summary>
     [CssVar(DialogPanel.MinWidth)] public required string MinWidth { get; init; }
-    /// <summary>Minimum height of the dialog panel (a CSS length). Applied before resize is registered,
-    /// so a small dialog still opens at a usable height.</summary>
-    [CssVar(DialogPanel.MinHeight)] public required string MinHeight { get; init; }
+    // The minimum height defaults to the identity value `auto`: the component imposes no floor, and a
+    // theme that wants one sets a length (the in-box themes use 10rem).
+    /// <summary>Minimum height of the dialog panel (a CSS length), or <c>auto</c> for no imposed floor.
+    /// Defaults to <c>auto</c>; the in-box themes set a floor so a small dialog opens at a usable height.</summary>
+    [CssVar(DialogPanel.MinHeight)] public string MinHeight { get; init; } = "auto";
     /// <summary>Maximum width of the <see cref="DialogSize.Xs"/> preset.</summary>
     [CssVar(DialogPanel.MaxWidthXs)] public required string MaxWidthXs { get; init; }
     /// <summary>Maximum width of the <see cref="DialogSize.Sm"/> preset.</summary>

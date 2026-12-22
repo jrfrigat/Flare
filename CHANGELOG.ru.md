@@ -9,7 +9,7 @@
 ### Добавлено
 
 - `TabsTokens.HoverIndicatorColor` (`--flare-tabs-hover-indicator-color`) задает цвет линии `TextIndicator` под неактивной вкладкой при наведении. По умолчанию равен `IndicatorColor`, поэтому тема может сделать предпросмотр тише, не меняя индикатор выбранной вкладки.
-- `DialogTokens.MinHeight` (`--flare-dialog-min-height`) задает минимальную высоту панели диалога и, как и границы ширины, обязателен; темы Material Design 3, Material Design 2 и Fluent UI 2 задают его равным `10rem`.
+- `DialogTokens.MinHeight` (`--flare-dialog-min-height`) задает минимальную высоту панели диалога. По умолчанию равен `auto` (компонент не задает минимум), поэтому существующие темы продолжают компилироваться; темы Material Design 3, Material Design 2 и Fluent UI 2 задают его равным `10rem`.
 
 ### Исправлено
 
