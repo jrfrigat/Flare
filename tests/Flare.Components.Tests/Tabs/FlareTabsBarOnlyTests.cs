@@ -71,12 +71,49 @@ public class FlareTabsBarOnlyTests : FlareTestContext
 
         Assert.Equal(["false", "false"],
             cut.FindAll("[role=tab]").Select(tab => tab.GetAttribute("aria-selected")!).ToArray());
+        Assert.Equal(["0", "-1"],
+            cut.FindAll("[role=tab]").Select(tab => tab.GetAttribute("tabindex")!).ToArray());
 
         await cut.FindAll("[role=tab]")[1].ClickAsync(new());
 
         Assert.Equal(1, active);
         Assert.Equal(["false", "true"],
             cut.FindAll("[role=tab]").Select(tab => tab.GetAttribute("aria-selected")!).ToArray());
+    }
+
+    [Fact]
+    public async Task BarOnly_ClosingATabKeepsNoSelectionWhenActiveIndexIsNegative()
+    {
+        var labels = new List<string> { "First", "Second" };
+        var changed = new List<int>();
+        RenderFragment Tabs() => b =>
+        {
+            for (var i = 0; i < labels.Count; i++)
+            {
+                b.OpenComponent<FlareTab>(i * 3);
+                b.AddAttribute(i * 3 + 1, "Label", labels[i]);
+                b.AddAttribute(i * 3 + 2, "Closeable", true);
+                b.CloseComponent();
+            }
+        };
+        var cut = Render<FlareTabs>(p => p
+            .Add(x => x.BarOnly, true)
+            .Add(x => x.ActiveIndex, -1)
+            .Add(x => x.ActiveIndexChanged, index => changed.Add(index))
+            .Add(x => x.OnTabClose, label => labels.Remove(label))
+            .Add(x => x.ChildContent, Tabs()));
+
+        await cut.FindAll($".{Css.Classes.Tabs.TabClose}")[0].ClickAsync(new());
+        cut.Render(p => p
+            .Add(x => x.BarOnly, true)
+            .Add(x => x.ActiveIndex, -1)
+            .Add(x => x.ActiveIndexChanged, index => changed.Add(index))
+            .Add(x => x.OnTabClose, label => labels.Remove(label))
+            .Add(x => x.ChildContent, Tabs()));
+
+        Assert.Empty(changed);
+        Assert.Equal(["false"], cut.FindAll("[role=tab]").Select(t => t.GetAttribute("aria-selected")!).ToArray());
+        Assert.Equal(["0"], cut.FindAll("[role=tab]").Select(t => t.GetAttribute("tabindex")!).ToArray());
     }
 
     [Fact]

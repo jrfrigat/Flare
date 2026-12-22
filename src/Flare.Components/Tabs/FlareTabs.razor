@@ -97,9 +97,10 @@
              data-flare-drop-placement="@(Reorderable ? "between" : null)"
              data-flare-drag-group="@(Reorderable ? TabDragGroup : null)"
              @onkeydown="OnFallbackKeyDown">
+            @{ var activeTab = _context?.ActiveTab; var tabStop = activeTab is { Disabled: false } ? activeTab : _tabs.FirstOrDefault(t => !t.Disabled); }
             @foreach (var tab in _tabs)
             {
-                var isActive = tab == _context?.ActiveTab;
+                var isActive = tab == activeTab;
                 <div class="@Css.Classes.Tabs.Item @(Reorderable ? DragItemClass(tab) : null)" role="presentation" @key="tab"
                      data-flare-drag="@(Reorderable ? tab.EffectiveKey : null)"
                      data-flare-drag-group="@(Reorderable ? TabDragGroup : null)"
@@ -116,7 +117,7 @@
                         data-closeable="@(tab.Closeable ? "true" : null)"
                         data-flare-drag-handle="@(Reorderable && !tab.Disabled ? "true" : null)"
                         title="@tab.Tooltip"
-                        tabindex="@(isActive ? 0 : -1)"
+                        tabindex="@(tab == tabStop ? 0 : -1)"
                         disabled="@tab.Disabled"
                         @onclick="@(() => OnTabClick(tab))">
                     @if (tab.LeadingIcon is not null)

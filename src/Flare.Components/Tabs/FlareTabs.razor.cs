@@ -324,7 +324,7 @@ public partial class FlareTabs : FlareContainerBase
             _closingTab = null;
             var next = _tabs.Skip(Math.Max(0, oldIndex)).FirstOrDefault(t => !t.Disabled)
                 ?? _tabs.Take(Math.Max(0, oldIndex)).LastOrDefault(t => !t.Disabled);
-            if (wasActive || _active is null || _active.Disabled || !_tabs.Contains(_active))
+            if (!(BarOnly && ActiveIndex < 0) && (wasActive || _active is null || _active.Disabled || !_tabs.Contains(_active)))
                 _active = next;
             if (_active is { Disabled: false }) _focusPending = _active;
             else _focusBarPending = true;

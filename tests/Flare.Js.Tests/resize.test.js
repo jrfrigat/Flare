@@ -1,9 +1,10 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { registerDialogResize, registerResizeHandle, removeDialogResize, removeResizeHandle, registerSiblingSplitter, removeSiblingSplitter } from '../../src/Flare.Components/wwwroot/js/flare-drag.js';
+import { registerDialogResize, registerPanelResize, registerResizeHandle, removeDialogResize, removePanelResize, removeResizeHandle, registerSiblingSplitter, removeSiblingSplitter } from '../../src/Flare.Components/wwwroot/js/flare-drag.js';
 
 const handles = [];
 const splitters = [];
 const dialogHandles = [];
+const panelHandles = [];
 
 it('uses a configurable step for arrows without changing the default behavior', () => {
     const r = resizable();
@@ -34,6 +35,7 @@ afterEach(() => {
     handles.splice(0).forEach(removeResizeHandle);
     splitters.splice(0).forEach(removeSiblingSplitter);
     dialogHandles.splice(0).forEach(removeDialogResize);
+    panelHandles.splice(0).forEach(removePanelResize);
     document.body.replaceChildren();
 });
 
@@ -70,6 +72,28 @@ it('keeps a dialog at its rendered size when the resize handle is pressed', () =
     expect(panel.style.height).toBe('200px');
 
     handle.dispatchEvent(pointer('pointerup', 500, 280, 0));
+});
+
+it('leaves a capped panel content-sized when the resize handle is pressed', () => {
+    const panel = document.createElement('div');
+    const handle = document.createElement('div');
+    document.body.append(panel, handle);
+    panel.getBoundingClientRect = () => ({ left: 100, top: 80, width: 360, height: 180 });
+    registerPanelResize(handle, panel, null, null, true);
+    panelHandles.push(handle);
+    handle.dispatchEvent(new PointerEvent('pointerdown', {
+        bubbles: true,
+        pointerType: 'mouse',
+        pointerId: 1,
+        clientX: 460,
+        clientY: 260,
+        buttons: 1,
+    }));
+
+    expect(panel.style.width).toBe('');
+    expect(panel.style.height).toBe('');
+    expect(panel.style.maxWidth).toBe('');
+    expect(panel.style.maxHeight).toBe('');
 });
 
 function splitter(axis = 'horizontal') {

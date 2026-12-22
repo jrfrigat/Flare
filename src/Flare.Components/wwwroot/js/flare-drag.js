@@ -357,10 +357,12 @@ export function registerPanelResize(handle, panel, minWidth, minHeight, respectC
         onStart() {
             const r = panel.getBoundingClientRect();
             start = { w: r.width, h: r.height };
-            // A dialog is width:100% capped by its size preset. Pin the rendered box before lifting
-            // the caps; otherwise pointerdown alone lets width:100% expand to the whole viewport.
-            panel.style.width = r.width + 'px';
-            panel.style.height = r.height + 'px';
+            if (!respectCaps) {
+                // A dialog is width:100% capped by its size preset. Pin the rendered box before lifting
+                // the caps; otherwise pointerdown alone lets width:100% expand to the whole viewport.
+                panel.style.width = r.width + 'px';
+                panel.style.height = r.height + 'px';
+            }
             liftCaps();
         },
         onMove(dx, dy) { if (start) resizeTo(start.w, start.h, dx, dy); },

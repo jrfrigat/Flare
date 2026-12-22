@@ -543,6 +543,11 @@
 .flare-tabs--text-indicator.flare-tabs--vertical.flare-tabs--right .flare-tabs__tab {
   border: none;
 }
+/* The vertical active rule above fills with the generic selected layer; TextIndicator keeps its
+   own active background in vertical strips too. */
+.flare-tabs--text-indicator.flare-tabs--vertical .flare-tabs__tab--active {
+  background-color: var(--flare-tabs-active-bg);
+}
 
 .flare-tabs__label {
   display: inline-block;

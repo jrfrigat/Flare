@@ -25,11 +25,13 @@ public sealed class TabsVariantCssTests
         Assert.Contains(@"var(--flare-tabs-indicator-color)", css, StringComparison.Ordinal);
     }
 
-    [Fact]
-    public void FluentDefaultTabRules_ExcludeTextIndicator()
+    [Theory]
+    [InlineData("Flare.Theme.FluentUI2")]
+    [InlineData("Flare.Theme.VisualStudio")]
+    public void ThemeDefaultTabRules_ExcludeTextIndicator(string theme)
     {
         var css = File.ReadAllText(Path.Combine(
-            FindRepoRoot(), "src", "Flare.Theme.FluentUI2", "wwwroot", "css", "components", "tabs.css"));
+            FindRepoRoot(), "src", theme, "wwwroot", "css", "components", "tabs.css"));
         var selectors = css.Split('\n')
             .Where(line => line.Contains(@".flare-tabs:not(", StringComparison.Ordinal))
             .ToArray();
