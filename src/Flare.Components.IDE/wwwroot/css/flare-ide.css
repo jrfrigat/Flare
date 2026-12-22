@@ -334,6 +334,11 @@
     min-height: var(--flare-ide-toolbar-dense-height, 28px);
 }
 
+/* The drop zone is the ordered list of groups, not a second toolbar row. */
+.flare-toolbar > .flare-drag-context > .flare-drop-zone {
+    display: contents;
+}
+
 .flare-toolbar .flare-btn--icon-only.flare-btn--xs {
     --_flare-btn-height: var(--flare-ide-toolbar-icon-button-size, var(--flare-btn-icon-only-size-xs));
     --_flare-icon-size: var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs));

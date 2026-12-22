@@ -4,37 +4,67 @@
 <div class="@BuildCssClass(Dense ? Css.Classes.Ide.Toolbar.Dense : null)" role="toolbar" style="@Style" @attributes="AdditionalAttributes">
     <FlareSizeScope Size="@Size">
         @ChildContent
-        @for (var index = 0; index < _ordered.Count; index++)
+        @if (CanReorder)
         {
-            var group = _ordered[index];
-            var position = index;
-            <div @key="group.Key" role="group" aria-label="@group.Label" class="@Css.Classes.Ide.Toolbar.Group"
-                 @ondragover:preventDefault="@CanReorder" @ondrop="@(() => DropAsync(position))">
-                @if (Reorderable && ShowReorderHandles)
-                {
-                    <FlareMenu>
-                        <Activator Context="menu">
-                            <button type="button" @ref="_handles[group.Key]" @attributes="menu.Attributes"
-                                    class="@Css.Classes.Ide.Toolbar.Handle" aria-label="@($"{Text["Group_Move"]}: {group.Label}")"
-                                    disabled="@(!CanReorder)" draggable="@(CanReorder ? "true" : null)"
-                                    @ondragstart="@(() => BeginDrag(group))" @ondragend="@EndDrag"></button>
-                        </Activator>
-                        <ChildContent>
-                            <FlareMenuItem Disabled="@(position == 0 || !CanReorder)"
-                                           OnClick="@(() => MoveAsync(group, position - 1))">@Text["Group_Earlier"]</FlareMenuItem>
-                            <FlareMenuItem Disabled="@(position == _ordered.Count - 1 || !CanReorder)"
-                                           OnClick="@(() => MoveAsync(group, position + 1))">@Text["Group_Later"]</FlareMenuItem>
-                        </ChildContent>
-                    </FlareMenu>
-                }
-                @group.Content
-            </div>
+            <FlareDragContext TPayload="IdeToolbarGroup"
+                              Group="@DragGroup"
+                              OnDrop="OnDropAsync"
+                              KeyboardReorder="false">
+                <FlareDropZone Target="@DragTarget" Placement="DropPlacement.Between">
+                    @for (var index = 0; index < _ordered.Count; index++)
+                    {
+                        var group = _ordered[index];
+                        var position = index;
+                        <FlareDraggable @key="group.Key"
+                                        Id="@group.Key"
+                                        Payload="@group"
+                                        Class="@Css.Classes.Ide.Toolbar.Group"
+                                        role="group"
+                                        aria-label="@group.Label">
+                            @HandleFor(group, position)
+                            @group.Content
+                        </FlareDraggable>
+                    }
+                </FlareDropZone>
+            </FlareDragContext>
+        }
+        else
+        {
+            @for (var index = 0; index < _ordered.Count; index++)
+            {
+                var group = _ordered[index];
+                var position = index;
+                <div @key="group.Key" role="group" aria-label="@group.Label" class="@Css.Classes.Ide.Toolbar.Group">
+                    @HandleFor(group, position)
+                    @group.Content
+                </div>
+            }
         }
         @TrailingContent
     </FlareSizeScope>
 </div>
 
 @code {
+    private const string DragGroup = "toolbar-groups";
+    private const string DragTarget = "toolbar-groups-list";
+
+    private RenderFragment? HandleFor(IdeToolbarGroup group, int position) =>
+        Reorderable && ShowReorderHandles
+            ? @<FlareMenu>
+                <Activator Context="menu">
+                    <button type="button" @ref="_handles[group.Key]" @attributes="menu.Attributes"
+                            class="@HandleClass" aria-label="@($"{Text["Group_Move"]}: {group.Label}")"
+                            disabled="@(!CanReorder)" data-flare-drag-handle></button>
+                </Activator>
+                <ChildContent>
+                    <FlareMenuItem Disabled="@(position == 0 || !CanReorder)"
+                                   OnClick="@(() => MoveAsync(group, position - 1))">@Text["Group_Earlier"]</FlareMenuItem>
+                    <FlareMenuItem Disabled="@(position == _ordered.Count - 1 || !CanReorder)"
+                                   OnClick="@(() => MoveAsync(group, position + 1))">@Text["Group_Later"]</FlareMenuItem>
+                </ChildContent>
+            </FlareMenu>
+            : null;
+
     /// <summary>Command buttons and controls with fixed positions.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
@@ -52,7 +82,7 @@
     /// <summary>Groups in their default order. Keys must be unique within the toolbar.</summary>
     [Parameter] public IReadOnlyList<IdeToolbarGroup>? Groups { get; set; }
 
-    /// <summary>Enables group drag handles and accessible move actions.</summary>
+    /// <summary>Enables group reordering through the shared Flare drag model and accessible move actions.</summary>
     [Parameter] public bool Reorderable { get; set; }
 
     /// <summary>Whether each reorderable group renders its drag and move handle.
@@ -75,9 +105,10 @@
     protected override string ComponentCssClass => Css.Classes.Ide.Toolbar.Root;
 
     private Microsoft.Extensions.Localization.IStringLocalizer<IdeStrings> Text => Localizer<IdeStrings>();
+    private static readonly string HandleClass =
+        string.Concat(Css.Classes.Ide.Toolbar.Handle, " ", Css.Classes.Drag.Handle);
     private IReadOnlyList<IdeToolbarGroup> _ordered = [];
     private IReadOnlyList<string>? _internalOrder;
-    private IdeToolbarGroup? _dragged;
     private string? _focusGroup;
     private readonly Dictionary<string, ElementReference> _handles = new(StringComparer.Ordinal);
 
@@ -88,22 +119,10 @@
         _ordered = IdeItemOrder.Apply(Groups ?? [], GroupOrder ?? _internalOrder, static group => group.Key);
         foreach (var key in _handles.Keys.Where(key => !_ordered.Any(group => group.Key == key)).ToArray())
             _handles.Remove(key);
-        if (!CanReorder) EndDrag();
     }
 
-    private void BeginDrag(IdeToolbarGroup group)
-    {
-        if (CanReorder) _dragged = group;
-    }
-
-    private void EndDrag() => _dragged = null;
-
-    private Task DropAsync(int index)
-    {
-        var group = _dragged;
-        EndDrag();
-        return group is null ? Task.CompletedTask : MoveAsync(group, index);
-    }
+    private Task OnDropAsync(FlareDropEventArgs<IdeToolbarGroup> args) =>
+        CanReorder ? MoveAsync(args.Payload, args.Index) : Task.CompletedTask;
 
     private async Task MoveAsync(IdeToolbarGroup group, int index)
     {
