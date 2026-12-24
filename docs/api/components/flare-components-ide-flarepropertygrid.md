@@ -9,6 +9,8 @@
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | The property rows, typically FlarePropertyGridItem components. |
+| `NameColumnWidth` | `string?` | `` | Parameter |  | CSS grid track size of the name column, for example minmax(8rem, 26%). Left null, the column takes the PropGridTokens.NameColumnWidth token or its 40% default. |
+| `Size` | `FlareSize?` | `` | Parameter |  | Size step that selects the rows' typography and padding, and the step the controls inside the rows inherit. Null (the default) resolves the nearest FlareSizeScope and keeps the default property sheet look when none is set; Md names the default step without changing it. |
 | `Title` | `string?` | `` | Parameter |  | Optional category/header text shown above the rows. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |

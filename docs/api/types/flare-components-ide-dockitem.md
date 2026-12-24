@@ -10,6 +10,7 @@ A presentation entry whose key can appear in a dock group.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
+| `AccentColor` | `FlareColor` | `` | Accent color drawn as a stripe along the outer edge of the tab while it is active. The default draws no stripe. |
 | `Badge` | `string?` | `` | Optional badge text shown after the title. |
 | `BadgeColor` | `FlareColor` | `` | Color of the badge or dot. The default keeps the theme's error role. |
 | `BadgeDot` | `bool` | `` | Draws the badge as a small dot instead of text. |

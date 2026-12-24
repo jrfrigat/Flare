@@ -29,6 +29,7 @@ Semantic type-scale roles mapped to semantic HTML elements and CSS utility class
 ## Used by components
 
 - `FlareButton`
+- `FlareColorPicker`
 - `FlareCombobox`
 - `FlareDatePicker`
 - `FlareDateRangePicker`

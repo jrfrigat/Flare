@@ -11,11 +11,15 @@
 | `Disabled` | `bool` | `false` | Parameter |  | Disables the color picker when true. |
 | `For` | `Expression<Func<string?>>?` | `` | Parameter |  | Expression used to bind and validate the field. |
 | `Format` | `ColorFormat` | `ColorFormat.Hex` | Parameter |  | Output format for the color value emitted by ValueChanged. Defaults to Hex. |
+| `FullWidth` | `bool` | `false` | Parameter |  | When true the picker fills the width of its container and the trigger stretches, with its value aligned to the inline start like a field value. The default keeps the inline content width. |
+| `HideLabel` | `bool` | `false` | Parameter |  | Keeps the label in the accessibility tree but hides it visually; use when surrounding content such as a property row already names the field. |
 | `Inline` | `bool` | `false` | Parameter |  | When true the picker is always shown inline; otherwise a popover trigger is used. |
 | `Label` | `string?` | `` | Parameter |  | Label text displayed above the trigger button (non-inline mode). |
+| `Mono` | `bool` | `false` | Parameter |  | Renders the trigger value in the monospace font, for hex and channel values. |
 | `Presets` | `IEnumerable<string>?` | `` | Parameter |  | Preset color swatches shown at the bottom of the picker. |
 | `ShowEyeDropper` | `bool` | `false` | Parameter |  | Shows an eyedropper button to sample a color from the screen (Chrome/Edge only). |
 | `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the trigger button, on the shared Xs..Xl scale. When the caller does not supply it, the nearest FlareSizeScope supplies the step. |
+| `Typo` | `TypographyScale?` | `` | Parameter |  | Overrides the typography of the trigger value with a type-scale role. Left null, the trigger uses the label typography of its Size. |
 | `Value` | `string?` | `` | Parameter |  | Selected color as a hex string (#RRGGBB or #RRGGBBAA). |
 | `ValueChanged` | `EventCallback<string>` | `` | Callback |  | Callback invoked when the selected color changes. |
 | `Variant` | `ButtonVariant` | `ButtonVariant.Outlined` | Parameter |  | Button variant of the trigger. The default Outlined keeps the control-like frame next to form fields; use Text for a quiet toolbar trigger or another variant to match the surrounding commands. |

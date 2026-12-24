@@ -54,6 +54,7 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlarePasswordField`
 - `FlareProgressCircular`
 - `FlareProgressLinear`
+- `FlarePropertyGrid`
 - `FlareRadioGroup`
 - `FlareRating`
 - `FlareSelect`

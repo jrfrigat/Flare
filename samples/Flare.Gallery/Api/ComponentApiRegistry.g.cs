@@ -1610,11 +1610,15 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"Disabled", @"bool", @"false", @"Disables the color picker when true.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"For", @"Expression<Func<string?>>?", null, @"Expression used to bind and validate the field.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Format", @"ColorFormat", @"ColorFormat.Hex", @"Output format for the color value emitted by ValueChanged. Defaults to Hex.", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"FullWidth", @"bool", @"false", @"When true the picker fills the width of its container and the trigger stretches, with its value aligned to the inline start like a field value. The default keeps the inline content width.", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"HideLabel", @"bool", @"false", @"Keeps the label in the accessibility tree but hides it visually; use when surrounding content such as a property row already names the field.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Inline", @"bool", @"false", @"When true the picker is always shown inline; otherwise a popover trigger is used.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Label", @"string?", null, @"Label text displayed above the trigger button (non-inline mode).", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"Mono", @"bool", @"false", @"Renders the trigger value in the monospace font, for hex and channel values.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Presets", @"IEnumerable<string>?", null, @"Preset color swatches shown at the bottom of the picker.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"ShowEyeDropper", @"bool", @"false", @"Shows an eyedropper button to sample a color from the screen (Chrome/Edge only).", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Size", @"FlareSize", @"FlareSize.Md", @"Size of the trigger button, on the shared Xs..Xl scale. When the caller does not supply it, the nearest FlareSizeScope supplies the step.", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"Typo", @"TypographyScale?", null, @"Overrides the typography of the trigger value with a type-scale role. Left null, the trigger uses the label typography of its Size.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Value", @"string?", null, @"Selected color as a hex string (#RRGGBB or #RRGGBBAA).", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"ValueChanged", @"EventCallback<string>", null, @"Callback invoked when the selected color changes.", null, false, true, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Variant", @"ButtonVariant", @"ButtonVariant.Outlined", @"Button variant of the trigger. The default Outlined keeps the control-like frame next to form fields; use Text for a quiet toolbar trigger or another variant to match the surrounding commands.", null, false, false, false, @"FlareColorPicker"),
@@ -5955,6 +5959,8 @@ public static class ComponentApiRegistry
             new ApiParameterInfo[]
             {
                 new ApiParameterInfo(@"ChildContent", @"RenderFragment?", null, @"The property rows, typically FlarePropertyGridItem components.", null, false, false, false, @"FlarePropertyGrid"),
+                new ApiParameterInfo(@"NameColumnWidth", @"string?", null, @"CSS grid track size of the name column, for example minmax(8rem, 26%). Left null, the column takes the PropGridTokens.NameColumnWidth token or its 40% default.", null, false, false, false, @"FlarePropertyGrid"),
+                new ApiParameterInfo(@"Size", @"FlareSize?", null, @"Size step that selects the rows' typography and padding, and the step the controls inside the rows inherit. Null (the default) resolves the nearest FlareSizeScope and keeps the default property sheet look when none is set; Md names the default step without changing it.", null, false, false, false, @"FlarePropertyGrid"),
                 new ApiParameterInfo(@"Title", @"string?", null, @"Optional category/header text shown above the rows.", null, false, false, false, @"FlarePropertyGrid"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -10548,6 +10554,7 @@ public static class ComponentApiRegistry
                 @"FlarePasswordField",
                 @"FlareProgressCircular",
                 @"FlareProgressLinear",
+                @"FlarePropertyGrid",
                 @"FlareRadioGroup",
                 @"FlareRating",
                 @"FlareSelect",
@@ -11906,6 +11913,7 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareButton",
+                @"FlareColorPicker",
                 @"FlareCombobox",
                 @"FlareDatePicker",
                 @"FlareDateRangePicker",
