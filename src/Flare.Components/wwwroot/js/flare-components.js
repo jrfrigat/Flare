@@ -318,6 +318,10 @@ export const FlareDataGrid = {
         if (!wrapperEl || !dotNetRef) return;
         FlareDataGrid._virtualWindowRegistry.drop(wrapperEl);
 
+        // Scroll anchoring would re-anchor on a shifted spacer row and feed the scroll listener back.
+        const previousOverflowAnchor = wrapperEl.style.overflowAnchor;
+        wrapperEl.style.overflowAnchor = 'none';
+
         const state = {
             itemSize: Number.isFinite(itemSize) && itemSize > 0 ? itemSize : 48,
             dotNetRef,
@@ -441,6 +445,7 @@ export const FlareDataGrid = {
             for (const dispose of disposers) dispose();
             resizeObserver?.disconnect();
             mutationObserver?.disconnect();
+            wrapperEl.style.overflowAnchor = previousOverflowAnchor;
             FlareDataGrid._virtualWindowStates.delete(wrapperEl);
         });
         schedule();
