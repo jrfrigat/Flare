@@ -16,6 +16,7 @@ internal static class DockCss
     internal const string TabWrap = "flare-dock__tab-wrap";
     internal const string Grip = "flare-dock__grip";
     internal const string Tab = "flare-dock__tab";
+    internal const string TabAccent = "flare-dock__tab-accent";
     internal const string TabActions = "flare-dock__tab-actions";
     internal const string TabMenu = "flare-dock__tab-menu";
     internal const string Label = "flare-dock__label";

@@ -18,7 +18,10 @@ the geometry without touching the component or the theme. `DockTokens`, mapped t
 the dock: its gutter and group minimum, the caption background and text color at rest and while its
 group is focused or shown as an overlay, and the background and shadow of an overlay pane.
 `SettingsTokens`, mapped the same way, covers the settings document's navigation panel: its
-background, text color and the border along its inline end.
+background, text color and the border along its inline end. A `DockItem` can set an `AccentColor`
+(`FlareColor`): its active tab then draws a stripe along the outer edge of the tab strip, independent
+of the label template, with the thickness taken from `DockTokens.TabAccentSize` (the theme's tab
+indicator thickness by default).
 
 ## Dynamic docking
 

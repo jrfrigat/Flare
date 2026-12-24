@@ -950,6 +950,39 @@ button.flare-editor-breadcrumb-bar__segment-button {
 .flare-dock__tab-actions { display: flex; align-items: center; flex: none; }
 .flare-dock__tab-actions:empty { display: none; }
 
+/* Optional per-item accent stripe on the active tab. It sits in the tab wrapper beside the button,
+   outside the label, so label templates and compact tabs do not displace it. Left and right use
+   physical edges because the dock geometry places vertical strips physically in RTL too. */
+.flare-dock__tab-accent {
+    position: absolute;
+    pointer-events: none;
+    background: var(--fc-main);
+}
+
+.flare-dock__header[data-flare-dock-tab-placement="top"] .flare-dock__tab-accent {
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--flare-dock-tab-accent-size, var(--flare-tabs-indicator-thickness));
+}
+
+.flare-dock__header[data-flare-dock-tab-placement="bottom"] .flare-dock__tab-accent {
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: var(--flare-dock-tab-accent-size, var(--flare-tabs-indicator-thickness));
+}
+
+.flare-dock__header[data-flare-dock-tab-placement="left"] .flare-dock__tab-accent {
+    inset-block: 0;
+    left: 0;
+    inline-size: var(--flare-dock-tab-accent-size, var(--flare-tabs-indicator-thickness));
+}
+
+.flare-dock__header[data-flare-dock-tab-placement="right"] .flare-dock__tab-accent {
+    inset-block: 0;
+    right: 0;
+    inline-size: var(--flare-dock-tab-accent-size, var(--flare-tabs-indicator-thickness));
+}
+
 .flare-dock__label {
     min-inline-size: 0;
     overflow: hidden;

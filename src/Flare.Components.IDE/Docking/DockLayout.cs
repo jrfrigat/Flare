@@ -94,7 +94,12 @@ public sealed record DockItem(
     FlareIcon? Icon = null,
     string? Badge = null,
     bool BadgeDot = false,
-    FlareColor BadgeColor = default);
+    FlareColor BadgeColor = default)
+{
+    /// <summary>Accent color drawn as a stripe along the outer edge of the tab while it is active.
+    /// The default draws no stripe.</summary>
+    public FlareColor AccentColor { get; init; }
+}
 
 /// <summary>Identifies the branch of a split used as a collapsible panel.</summary>
 public enum DockPanelSide

@@ -6145,6 +6145,8 @@ Read the card, check the tests, and report what is left.</value>
   <data name="DockDemo_StatesTitle" xml:space="preserve"><value>Caption states and tab icon size</value></data>
   <data name="DockDemo_StatesDescription" xml:space="preserve"><value>Focus a group to see its caption take the active tokens, and compare the tab icon size of the two groups. Turn on the custom dock tokens to see a theme override.</value></data>
   <data name="DockDemo_CustomDockTokens" xml:space="preserve"><value>Use custom dock tokens</value></data>
+  <data name="DockDemo_AccentTitle" xml:space="preserve"><value>Tab accent color</value></data>
+  <data name="DockDemo_AccentDescription" xml:space="preserve"><value>Give dock items an AccentColor: the active tab draws a stripe along the outer edge of its strip, and switching tabs moves it.</value></data>
   <data name="Ide_Settings_Title" xml:space="preserve">
     <value>Settings document</value>
   </data>

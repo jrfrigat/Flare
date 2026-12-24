@@ -1,0 +1,31 @@
+@using Flare.Components.IDE
+
+<FlareStack Height="12rem">
+    <FlareDockWorkspace Layout="_layout" Items="Items" OnChangeRequested="Apply">
+        <ContentTemplate Context="item">
+            <FlareStack Padding="FlareSpacing.Medium">
+                <FlareText Typo="TypographyScale.BodyMedium">@item.Title</FlareText>
+            </FlareStack>
+        </ContentTemplate>
+    </FlareDockWorkspace>
+</FlareStack>
+
+@code {
+    private DockNode _layout = new DockSplit("accent-split", DockAxis.Horizontal,
+        new DockGroup("accent-docs", ["query", "script", "chart"], "query"),
+        new DockGroup("accent-tools", ["colors"], "colors"), 0.6);
+
+    private IReadOnlyList<DockItem> Items =>
+    [
+        new("query", GalleryStrings.DockDemo_Data) { AccentColor = FlareColor.Custom("#6750A4") },
+        new("script", GalleryStrings.DockDemo_Draft) { AccentColor = FlareColor.Primary },
+        new("chart", GalleryStrings.DockDemo_Chart) { AccentColor = FlareColor.Error },
+        new("colors", GalleryStrings.DockDemo_Empty) { AccentColor = FlareColor.Custom("#2E6C47") },
+    ];
+
+    private void Apply(DockLayoutChange change)
+    {
+        if (ReferenceEquals(change.Previous, _layout))
+            _layout = change.Proposed;
+    }
+}

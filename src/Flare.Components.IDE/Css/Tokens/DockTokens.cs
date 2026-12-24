@@ -47,6 +47,11 @@ public sealed record DockTokens
     /// <summary>Shadow of a pane shown as an overlay. Defaults to the base level-2 elevation.</summary>
     [CssVar(DockTokenNames.OverlayShadow)]
     public string OverlayShadow { get; init; } = Var(Css.Tokens.Elevation.Level2);
+
+    /// <summary>Thickness of the per-tab accent stripe drawn for <see cref="DockItem.AccentColor"/>.
+    /// Defaults to the theme's active tab indicator thickness.</summary>
+    [CssVar(DockTokenNames.TabAccentSize)]
+    public string TabAccentSize { get; init; } = Var(Css.Tokens.Tabs.IndicatorThickness);
 }
 
 // The package's token names, in the shape Flare.CssAudit reads: a constants class under Css/Tokens.
@@ -62,4 +67,5 @@ internal static class DockTokenNames
     internal const string CaptionActiveColor = "--flare-dock-caption-active-color";
     internal const string OverlayBg = "--flare-dock-overlay-bg";
     internal const string OverlayShadow = "--flare-dock-overlay-shadow";
+    internal const string TabAccentSize = "--flare-dock-tab-accent-size";
 }

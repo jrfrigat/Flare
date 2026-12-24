@@ -18259,6 +18259,10 @@ namespace Flare.Gallery.Resources {
         public static string DockDemo_StatesDescription => ResourceManager.GetString("DockDemo_StatesDescription", resourceCulture);
         /// <summary>Use custom dock tokens</summary>
         public static string DockDemo_CustomDockTokens => ResourceManager.GetString("DockDemo_CustomDockTokens", resourceCulture);
+        /// <summary>Tab accent color</summary>
+        public static string DockDemo_AccentTitle => ResourceManager.GetString("DockDemo_AccentTitle", resourceCulture);
+        /// <summary>Give dock items an AccentColor: the active tab draws a stripe along the outer edge of its strip, and switching tabs moves it.</summary>
+        public static string DockDemo_AccentDescription => ResourceManager.GetString("DockDemo_AccentDescription", resourceCulture);
         /// <summary>Field chrome</summary>
         public static string Field_ChromeTitle => ResourceManager.GetString("Field_ChromeTitle", resourceCulture);
         /// <summary>Floating labels, leading and trailing adornments, a character counter and password strength.</summary>

@@ -13,6 +13,7 @@ All notable changes to Flare are documented here. This project adheres to
 - `DockGroupTabs.IconSize` sets the icon size of one group's tab strip without affecting other groups; left unset, the strip uses the theme's shared tab icon size.
 - `SettingsTokens` (`--flare-settings-navigation-bg`, `--flare-settings-navigation-color`, `--flare-settings-navigation-border`) style the `FlareSettings` navigation panel's background, text color and inline-end border; the defaults keep it transparent, inherited and borderless. The settings page content now renders inside a full-height flex column, so a page whose root grows fills the remaining document height without consumer CSS.
 - `FlareColorPicker` gains `FullWidth`, `Typo`, `Mono` and `HideLabel`. `FullWidth` fills the container and stretches the trigger with its value aligned to the inline start (classes `flare-colorpicker--full` and the button's full-width modifier); `Typo` applies a type-scale role to the trigger value; `Mono` renders the value in the monospace font (`flare-colorpicker--mono`); `HideLabel` keeps the label for assistive technology while hiding it visually.
+- `DockItem.AccentColor` draws an accent stripe for the item's active tab along the outer edge of the tab strip, independent of the label template; tabs without a color draw none. `DockTokens.TabAccentSize` (`--flare-dock-tab-accent-size`) sets the stripe thickness and defaults to the theme's active tab indicator thickness.
 
 ### Changed
 
