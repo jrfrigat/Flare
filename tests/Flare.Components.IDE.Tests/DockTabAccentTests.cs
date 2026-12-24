@@ -1,5 +1,6 @@
 using Flare.Components;
 using Flare.Components.IDE;
+using Flare.Css.Tokens;
 using Flare.Theming;
 using Microsoft.AspNetCore.Components;
 using static Flare.Css.Tokens.Vars;
@@ -50,7 +51,7 @@ public sealed class DockTabAccentTests : FlareTestContext
         Assert.Empty(inactive.QuerySelectorAll($".{Accent}"));
         Assert.Empty(active.QuerySelectorAll($".flare-dock__label .{Accent}"));
         Assert.Equal("true", accent.GetAttribute("aria-hidden"));
-        Assert.Contains("--fc-main:#FF8800", accent.GetAttribute("style"));
+        Assert.Contains($"{LocalColor.Main}:#FF8800", accent.GetAttribute("style"));
         Assert.Equal(active, accent.ParentElement);
     }
 
@@ -61,7 +62,7 @@ public sealed class DockTabAccentTests : FlareTestContext
         var cut = RenderDock(new DockGroup("g", ["a"], "a"), items);
         var accent = Assert.Single(cut.FindAll($".{Accent}"));
 
-        Assert.Contains("flare-color-primary", accent.ClassList);
+        Assert.Contains(FlareColor.Primary.CssClass!, accent.ClassList);
         Assert.True(string.IsNullOrEmpty(accent.GetAttribute("style")));
     }
 
@@ -125,9 +126,9 @@ public sealed class DockTabAccentTests : FlareTestContext
         var accent = RuleBlock(css, $".{Accent} {{");
         Assert.Contains("position: absolute;", accent);
         Assert.Contains("pointer-events: none;", accent);
-        Assert.Contains("background: var(--fc-main);", accent);
+        Assert.Contains($"background: var({LocalColor.Main});", accent);
 
-        const string size = "var(--flare-dock-tab-accent-size, var(--flare-tabs-indicator-thickness))";
+        var size = $"var(--flare-dock-tab-accent-size, var({Flare.Css.Tokens.Tabs.IndicatorThickness}))";
         var top = RuleBlock(css, $".flare-dock__header[data-flare-dock-tab-placement=\"top\"] .{Accent} {{");
         Assert.Contains("inset-block-start: 0;", top);
         Assert.Contains("inset-inline: 0;", top);
