@@ -1005,6 +1005,21 @@
   <data name="Ide_PropertyGrid_StyledNameType" xml:space="preserve">
     <value>string</value>
   </data>
+  <data name="Ide_PropertyGrid_SizesTitle" xml:space="preserve">
+    <value>Sizes and name column width</value>
+  </data>
+  <data name="Ide_PropertyGrid_SizesDesc" xml:space="preserve">
+    <value>Size selects the row typography and padding and passes the step to the editors inside; NameColumnWidth sets the name column track.</value>
+  </data>
+  <data name="Ide_PropertyGrid_SizeDefault" xml:space="preserve">
+    <value>Default (Md)</value>
+  </data>
+  <data name="Ide_PropertyGrid_SizeCompact" xml:space="preserve">
+    <value>Compact (Sm)</value>
+  </data>
+  <data name="Ide_PropertyGrid_SizeLarge" xml:space="preserve">
+    <value>Large (Lg)</value>
+  </data>
   <data name="Ide_Backstage_Title" xml:space="preserve">
     <value>Backstage</value>
   </data>

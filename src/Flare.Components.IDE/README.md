@@ -21,7 +21,10 @@ group is focused or shown as an overlay, and the background and shadow of an ove
 background, text color and the border along its inline end. A `DockItem` can set an `AccentColor`
 (`FlareColor`): its active tab then draws a stripe along the outer edge of the tab strip, independent
 of the label template, with the thickness taken from `DockTokens.TabAccentSize` (the theme's tab
-indicator thickness by default).
+indicator thickness by default). `PropGridTokens` covers the property sheet: its root surface and
+frame, title, row borders, padding and colors, name column width, row minimum height, and the
+per-size row typography and padding that `FlarePropertyGrid.Size` selects; `NameColumnWidth` sets
+the name column track of one grid.
 
 ## Dynamic docking
 

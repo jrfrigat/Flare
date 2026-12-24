@@ -569,42 +569,106 @@ button.flare-editor-breadcrumb-bar__segment-button {
     overflow: auto;
 }
 
+/* Property sheet. Every visual value is a PropGridTokens variable; the fallback chains keep the
+   previous IDE and base roles when a host does not map the token record. Size classes remap the
+   active row variables on the grid element itself so the title and cells follow the step; their
+   fallbacks name the base type and spacing tokens, so the size works without the record as well. */
 .flare-propgrid {
     display: flex;
     flex-direction: column;
-    font-size: var(--flare-ide-typescale-body-medium-size, var(--flare-typescale-body-medium-size));
-    font-family: var(--flare-ide-typescale-body-medium-font, var(--flare-typescale-body-medium-font));
-    font-weight: var(--flare-ide-typescale-body-medium-weight, var(--flare-typescale-body-medium-weight));
-    line-height: var(--flare-ide-typescale-body-medium-height, var(--flare-typescale-body-medium-height));
-    letter-spacing: var(--flare-ide-typescale-body-medium-spacing, var(--flare-typescale-body-medium-spacing));
+    background: var(--flare-propgrid-root-bg, transparent);
+    color: var(--flare-propgrid-root-color, inherit);
+    border: var(--flare-propgrid-root-border, none);
+    border-radius: var(--flare-propgrid-root-radius, 0);
+    overflow: var(--flare-propgrid-root-overflow, visible);
+    font-family: var(--flare-propgrid-row-font, var(--flare-ide-typescale-body-medium-font, var(--flare-typescale-body-medium-font)));
+    font-size: var(--flare-propgrid-row-size, var(--flare-ide-typescale-body-medium-size, var(--flare-typescale-body-medium-size)));
+    font-weight: var(--flare-propgrid-row-weight, var(--flare-ide-typescale-body-medium-weight, var(--flare-typescale-body-medium-weight)));
+    line-height: var(--flare-propgrid-row-line-height, var(--flare-ide-typescale-body-medium-height, var(--flare-typescale-body-medium-height)));
+    letter-spacing: var(--flare-propgrid-row-spacing, var(--flare-ide-typescale-body-medium-spacing, var(--flare-typescale-body-medium-spacing)));
+}
+
+.flare-propgrid--size-md { }
+
+.flare-propgrid--size-xs {
+    --flare-propgrid-row-font: var(--flare-propgrid-row-xs-font, var(--flare-ide-typescale-body-small-font, var(--flare-typescale-body-small-font)));
+    --flare-propgrid-row-size: var(--flare-propgrid-row-xs-size, var(--flare-ide-typescale-body-small-size, var(--flare-typescale-body-small-size)));
+    --flare-propgrid-row-weight: var(--flare-propgrid-row-xs-weight, var(--flare-ide-typescale-body-small-weight, var(--flare-typescale-body-small-weight)));
+    --flare-propgrid-row-line-height: var(--flare-propgrid-row-xs-height, var(--flare-ide-typescale-body-small-height, var(--flare-typescale-body-small-height)));
+    --flare-propgrid-row-spacing: var(--flare-propgrid-row-xs-spacing, var(--flare-ide-typescale-body-small-spacing, var(--flare-typescale-body-small-spacing)));
+    --flare-propgrid-row-padding-block: var(--flare-propgrid-row-padding-block-xs, var(--flare-ide-spacing-0, var(--flare-spacing-0)));
+    --flare-propgrid-row-padding-inline: var(--flare-propgrid-row-padding-inline-xs, var(--flare-ide-spacing-2, var(--flare-spacing-2)));
+}
+
+.flare-propgrid--size-sm {
+    --flare-propgrid-row-font: var(--flare-propgrid-row-sm-font, var(--flare-ide-typescale-body-small-font, var(--flare-typescale-body-small-font)));
+    --flare-propgrid-row-size: var(--flare-propgrid-row-sm-size, var(--flare-ide-typescale-body-small-size, var(--flare-typescale-body-small-size)));
+    --flare-propgrid-row-weight: var(--flare-propgrid-row-sm-weight, var(--flare-ide-typescale-body-small-weight, var(--flare-typescale-body-small-weight)));
+    --flare-propgrid-row-line-height: var(--flare-propgrid-row-sm-height, var(--flare-ide-typescale-body-small-height, var(--flare-typescale-body-small-height)));
+    --flare-propgrid-row-spacing: var(--flare-propgrid-row-sm-spacing, var(--flare-ide-typescale-body-small-spacing, var(--flare-typescale-body-small-spacing)));
+    --flare-propgrid-row-padding-block: var(--flare-propgrid-row-padding-block-sm, var(--flare-ide-spacing-0, var(--flare-spacing-0)));
+    --flare-propgrid-row-padding-inline: var(--flare-propgrid-row-padding-inline-sm, var(--flare-ide-spacing-3, var(--flare-spacing-3)));
+}
+
+.flare-propgrid--size-lg {
+    --flare-propgrid-row-font: var(--flare-propgrid-row-lg-font, var(--flare-ide-typescale-body-medium-font, var(--flare-typescale-body-medium-font)));
+    --flare-propgrid-row-size: var(--flare-propgrid-row-lg-size, var(--flare-ide-typescale-body-medium-size, var(--flare-typescale-body-medium-size)));
+    --flare-propgrid-row-weight: var(--flare-propgrid-row-lg-weight, var(--flare-ide-typescale-body-medium-weight, var(--flare-typescale-body-medium-weight)));
+    --flare-propgrid-row-line-height: var(--flare-propgrid-row-lg-height, var(--flare-ide-typescale-body-medium-height, var(--flare-typescale-body-medium-height)));
+    --flare-propgrid-row-spacing: var(--flare-propgrid-row-lg-spacing, var(--flare-ide-typescale-body-medium-spacing, var(--flare-typescale-body-medium-spacing)));
+    --flare-propgrid-row-padding-block: var(--flare-propgrid-row-padding-block-lg, var(--flare-ide-spacing-2, var(--flare-spacing-2)));
+    --flare-propgrid-row-padding-inline: var(--flare-propgrid-row-padding-inline-lg, var(--flare-ide-spacing-5, var(--flare-spacing-5)));
+}
+
+.flare-propgrid--size-xl {
+    --flare-propgrid-row-font: var(--flare-propgrid-row-xl-font, var(--flare-ide-typescale-body-large-font, var(--flare-typescale-body-large-font)));
+    --flare-propgrid-row-size: var(--flare-propgrid-row-xl-size, var(--flare-ide-typescale-body-large-size, var(--flare-typescale-body-large-size)));
+    --flare-propgrid-row-weight: var(--flare-propgrid-row-xl-weight, var(--flare-ide-typescale-body-large-weight, var(--flare-typescale-body-large-weight)));
+    --flare-propgrid-row-line-height: var(--flare-propgrid-row-xl-height, var(--flare-ide-typescale-body-large-height, var(--flare-typescale-body-large-height)));
+    --flare-propgrid-row-spacing: var(--flare-propgrid-row-xl-spacing, var(--flare-ide-typescale-body-large-spacing, var(--flare-typescale-body-large-spacing)));
+    --flare-propgrid-row-padding-block: var(--flare-propgrid-row-padding-block-xl, var(--flare-ide-spacing-3, var(--flare-spacing-3)));
+    --flare-propgrid-row-padding-inline: var(--flare-propgrid-row-padding-inline-xl, var(--flare-ide-spacing-6, var(--flare-spacing-6)));
 }
 
 .flare-propgrid__title {
-    font-weight: var(--flare-ide-typescale-label-small-weight, var(--flare-typescale-label-small-weight));
-    padding: var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-4, var(--flare-spacing-4));
-    background: var(--flare-ide-surface-variant, var(--flare-color-surface-variant));
-    border-bottom: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
+    background: var(--flare-propgrid-title-bg, var(--flare-ide-surface-variant, var(--flare-color-surface-variant)));
+    color: var(--flare-propgrid-title-color, inherit);
+    font-family: var(--flare-propgrid-title-font, var(--flare-propgrid-row-font, var(--flare-ide-typescale-body-medium-font, var(--flare-typescale-body-medium-font))));
+    font-size: var(--flare-propgrid-title-size, var(--flare-propgrid-row-size, var(--flare-ide-typescale-body-medium-size, var(--flare-typescale-body-medium-size))));
+    font-weight: var(--flare-propgrid-title-weight, var(--flare-ide-typescale-label-small-weight, var(--flare-typescale-label-small-weight)));
+    line-height: var(--flare-propgrid-title-line-height, var(--flare-propgrid-row-line-height, var(--flare-ide-typescale-body-medium-height, var(--flare-typescale-body-medium-height))));
+    letter-spacing: var(--flare-propgrid-title-spacing, var(--flare-propgrid-row-spacing, var(--flare-ide-typescale-body-medium-spacing, var(--flare-typescale-body-medium-spacing))));
+    padding: var(--flare-propgrid-title-padding-block, var(--flare-ide-spacing-2, var(--flare-spacing-2))) var(--flare-propgrid-title-padding-inline, var(--flare-ide-spacing-4, var(--flare-spacing-4)));
+    border-bottom: var(--flare-propgrid-title-border-width, var(--flare-ide-border-width, var(--flare-border-width))) var(--flare-propgrid-title-border-style, var(--flare-ide-border-style, var(--flare-border-style))) var(--flare-propgrid-title-border-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
 }
 
 .flare-propgrid__row {
     display: grid;
-    grid-template-columns: 40% 1fr;
+    grid-template-columns: var(--_flare-propgrid-name-column, var(--flare-propgrid-name-column-width, 40%)) minmax(0, 1fr);
     align-items: center;
-    border-bottom: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
+    background: var(--flare-propgrid-row-bg, transparent);
+    border-bottom: var(--flare-propgrid-row-border-width, var(--flare-ide-border-width, var(--flare-border-width))) var(--flare-propgrid-row-border-style, var(--flare-ide-border-style, var(--flare-border-style))) var(--flare-propgrid-row-border-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
     min-height: var(--flare-ide-propgrid-row-min-height, 26px);
 }
 
+.flare-propgrid__row:hover {
+    background: var(--flare-propgrid-row-bg-hover, transparent);
+}
+
 .flare-propgrid__name {
-    padding: var(--flare-ide-spacing-1, var(--flare-spacing-1)) var(--flare-ide-spacing-4, var(--flare-spacing-4));
-    color: var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant));
+    padding-block: var(--flare-propgrid-name-padding-block, var(--flare-propgrid-row-padding-block, var(--flare-ide-spacing-1, var(--flare-spacing-1))));
+    padding-inline: var(--flare-propgrid-name-padding-inline, var(--flare-propgrid-row-padding-inline, var(--flare-ide-spacing-4, var(--flare-spacing-4))));
+    color: var(--flare-propgrid-name-color, var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant)));
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    border-right: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
+    border-inline-end: var(--flare-propgrid-row-border-width, var(--flare-ide-border-width, var(--flare-border-width))) var(--flare-propgrid-row-border-style, var(--flare-ide-border-style, var(--flare-border-style))) var(--flare-propgrid-row-border-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
 }
 
 .flare-propgrid__value {
-    padding: var(--flare-ide-spacing-1, var(--flare-spacing-1)) var(--flare-ide-spacing-4, var(--flare-spacing-4));
+    padding-block: var(--flare-propgrid-value-padding-block, var(--flare-propgrid-row-padding-block, var(--flare-ide-spacing-1, var(--flare-spacing-1))));
+    padding-inline: var(--flare-propgrid-value-padding-inline-start, var(--flare-propgrid-row-padding-inline, var(--flare-ide-spacing-4, var(--flare-spacing-4)))) var(--flare-propgrid-value-padding-inline-end, var(--flare-propgrid-row-padding-inline, var(--flare-ide-spacing-4, var(--flare-spacing-4))));
+    color: var(--flare-propgrid-value-color, inherit);
     min-width: 0;
 }
 

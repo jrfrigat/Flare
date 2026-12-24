@@ -14,6 +14,7 @@ All notable changes to Flare are documented here. This project adheres to
 - `SettingsTokens` (`--flare-settings-navigation-bg`, `--flare-settings-navigation-color`, `--flare-settings-navigation-border`) style the `FlareSettings` navigation panel's background, text color and inline-end border; the defaults keep it transparent, inherited and borderless. The settings page content now renders inside a full-height flex column, so a page whose root grows fills the remaining document height without consumer CSS.
 - `FlareColorPicker` gains `FullWidth`, `Typo`, `Mono` and `HideLabel`. `FullWidth` fills the container and stretches the trigger with its value aligned to the inline start (classes `flare-colorpicker--full` and the button's full-width modifier); `Typo` applies a type-scale role to the trigger value; `Mono` renders the value in the monospace font (`flare-colorpicker--mono`); `HideLabel` keeps the label for assistive technology while hiding it visually.
 - `DockItem.AccentColor` draws an accent stripe for the item's active tab along the outer edge of the tab strip, independent of the label template; tabs without a color draw none. `DockTokens.TabAccentSize` (`--flare-dock-tab-accent-size`) sets the stripe thickness and defaults to the theme's active tab indicator thickness.
+- `FlarePropertyGrid` gains `Size` (`FlareSize?`) and `NameColumnWidth`: the size step selects the rows' typography and padding and passes the step to the controls inside, while `NameColumnWidth` sets the name column track. `PropGridTokens` exposes the property sheet's visual values (root surface and frame, title, row borders, padding and colors, name column width, row minimum height, and per-size row typography and padding) with defaults matching the previous look.
 
 ### Changed
 
@@ -23,6 +24,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 - A `FlareTreeItem` icon given an explicit `FlareIcon.Color` (role or custom) keeps that color in every state; only an icon without its own color uses the tree's `IconColor` or the selected-row color.
 - A closed `FlareColorPicker` now re-renders when a visual parameter such as its class, variant, size, typography or new trigger options changes.
+- `FlarePropertyGrid` and `FlarePropertyGridItem` now apply the caller's `Class` to their root element, and the item applies its `Style` as well.
 
 ## [0.73.8] - 2026-12-22
 

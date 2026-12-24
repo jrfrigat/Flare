@@ -1,0 +1,41 @@
+@using Flare.Components.IDE
+
+<FlareStack Row="true" Wrap="true" Gap="FlareSpacing.Medium" Align="FlareAlignItems.Start">
+    <FlareCard Variant="CardVariant.Outlined" Width="320px" Padding="FlareSpacing.None" Overflow="hidden">
+        <FlarePropertyGrid Title="@GalleryStrings.Ide_PropertyGrid_SizeDefault">
+            <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_FontSize">
+                <FlareNumericField TValue="int" Min="8" Max="32" @bind-Value="_fontSize" />
+            </FlarePropertyGridItem>
+            <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_LineNumbers">
+                <FlareCheckbox @bind-Value="_lineNumbers" />
+            </FlarePropertyGridItem>
+        </FlarePropertyGrid>
+    </FlareCard>
+    <FlareCard Variant="CardVariant.Outlined" Width="320px" Padding="FlareSpacing.None" Overflow="hidden">
+        <FlarePropertyGrid Title="@GalleryStrings.Ide_PropertyGrid_SizeCompact" Size="FlareSize.Sm"
+                           NameColumnWidth="minmax(9rem, 55%)">
+            <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_FontSize">
+                <FlareNumericField TValue="int" Min="8" Max="32" @bind-Value="_fontSize" />
+            </FlarePropertyGridItem>
+            <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_LineNumbers">
+                <FlareCheckbox @bind-Value="_lineNumbers" />
+            </FlarePropertyGridItem>
+        </FlarePropertyGrid>
+    </FlareCard>
+    <FlareCard Variant="CardVariant.Outlined" Width="320px" Padding="FlareSpacing.None" Overflow="hidden">
+        <FlarePropertyGrid Title="@GalleryStrings.Ide_PropertyGrid_SizeLarge" Size="FlareSize.Lg"
+                           NameColumnWidth="minmax(10rem, 45%)">
+            <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_FontSize">
+                <FlareNumericField TValue="int" Min="8" Max="32" @bind-Value="_fontSize" />
+            </FlarePropertyGridItem>
+            <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_LineNumbers">
+                <FlareCheckbox @bind-Value="_lineNumbers" />
+            </FlarePropertyGridItem>
+        </FlarePropertyGrid>
+    </FlareCard>
+</FlareStack>
+
+@code {
+    private int _fontSize = 14;
+    private bool _lineNumbers = true;
+}

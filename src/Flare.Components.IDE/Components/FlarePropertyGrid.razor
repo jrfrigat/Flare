@@ -3,14 +3,16 @@
 
 @* A name/value property sheet (Visual Studio "Properties" window, Access property sheet). Optional
    Title header; rows are FlarePropertyGridItem entries whose value can be plain text or any editor. *@
-<div class="@Css.Classes.Ide.PropGrid.Root" style="@Style" @attributes="AdditionalAttributes">
+<div class="@BuildCssClass(_sizeClass)" style="@_rootStyle" @attributes="AdditionalAttributes">
     @if (!string.IsNullOrEmpty(Title))
     {
         <div class="@Css.Classes.Ide.PropGrid.Title">@Title</div>
     }
-    <div class="@Css.Classes.Ide.PropGrid.Body" role="table">
-        @ChildContent
-    </div>
+    <FlareSizeScope Size="@EffectiveSize">
+        <div class="@Css.Classes.Ide.PropGrid.Body" role="table">
+            @ChildContent
+        </div>
+    </FlareSizeScope>
 </div>
 
 @code {
@@ -20,6 +22,47 @@
     /// <summary>The property rows, typically <c>FlarePropertyGridItem</c> components.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    /// <inheritdoc />
+    /// <summary>Size step that selects the rows' typography and padding, and the step the controls
+    /// inside the rows inherit. Null (the default) resolves the nearest <see cref="FlareSizeScope"/>
+    /// and keeps the default property sheet look when none is set; <see cref="FlareSize.Md"/> names
+    /// the default step without changing it.</summary>
+    [Parameter] public FlareSize? Size { get; set; }
+
+    /// <summary>CSS grid track size of the name column, for example <c>minmax(8rem, 26%)</c>. Left
+    /// null, the column takes the <c>PropGridTokens.NameColumnWidth</c> token or its 40% default.</summary>
+    [Parameter] public string? NameColumnWidth { get; set; }
+
+    [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+
+    private FlareSize? EffectiveSize => Size ?? FlareSizeResolver.Find(SizeContext);
+
+    private string _sizeClass => EffectiveSize switch
+    {
+        FlareSize.Xs => Css.Classes.Ide.PropGrid.SizeXs,
+        FlareSize.Sm => Css.Classes.Ide.PropGrid.SizeSm,
+        FlareSize.Lg => Css.Classes.Ide.PropGrid.SizeLg,
+        FlareSize.Xl => Css.Classes.Ide.PropGrid.SizeXl,
+        // Md is the default and names itself, so a size-aware stylesheet can reach the default step
+        // instead of having to exclude every other one.
+        _ => Css.Classes.Ide.PropGrid.SizeMd,
+    };
+
     protected override string ComponentCssClass => Css.Classes.Ide.PropGrid.Root;
+
+    private string? _rootStyle;
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        var column = string.IsNullOrWhiteSpace(NameColumnWidth) ? null : CssValue(NameColumnWidth);
+        var declaration = string.IsNullOrEmpty(column) ? null : $"--_flare-propgrid-name-column:{column};";
+        _rootStyle = declaration is null ? Style
+            : string.IsNullOrEmpty(Style) ? declaration : declaration + Style;
+    }
+
+    // The track lands inside a style attribute, so a semicolon or brace must not end the declaration.
+    private static string CssValue(string value) =>
+        value.Trim().Replace(";", string.Empty, StringComparison.Ordinal)
+            .Replace("{", string.Empty, StringComparison.Ordinal)
+            .Replace("}", string.Empty, StringComparison.Ordinal);
 }

@@ -6229,6 +6229,21 @@ namespace Flare.Gallery.Resources {
 
         /// <summary>Localized text for the type chip beside the styled property name.</summary>
         public static string Ide_PropertyGrid_StyledNameType => ResourceManager.GetString("Ide_PropertyGrid_StyledNameType", resourceCulture);
+
+        /// <summary>Localized text for sizes and name column width.</summary>
+        public static string Ide_PropertyGrid_SizesTitle => ResourceManager.GetString("Ide_PropertyGrid_SizesTitle", resourceCulture);
+
+        /// <summary>Localized text for size selects the row typography and padding and passes the step to the editors inside; NameColumnWidth sets the name column track.</summary>
+        public static string Ide_PropertyGrid_SizesDesc => ResourceManager.GetString("Ide_PropertyGrid_SizesDesc", resourceCulture);
+
+        /// <summary>Localized text for default (Md).</summary>
+        public static string Ide_PropertyGrid_SizeDefault => ResourceManager.GetString("Ide_PropertyGrid_SizeDefault", resourceCulture);
+
+        /// <summary>Localized text for compact (Sm).</summary>
+        public static string Ide_PropertyGrid_SizeCompact => ResourceManager.GetString("Ide_PropertyGrid_SizeCompact", resourceCulture);
+
+        /// <summary>Localized text for large (Lg).</summary>
+        public static string Ide_PropertyGrid_SizeLarge => ResourceManager.GetString("Ide_PropertyGrid_SizeLarge", resourceCulture);
         
         /// <summary>Localized text for settings document.</summary>
         public static string Ide_Settings_Title => ResourceManager.GetString("Ide_Settings_Title", resourceCulture);

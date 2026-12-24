@@ -1005,6 +1005,21 @@
   <data name="Ide_PropertyGrid_StyledNameType" xml:space="preserve">
     <value>строка</value>
   </data>
+  <data name="Ide_PropertyGrid_SizesTitle" xml:space="preserve">
+    <value>Размеры и ширина колонки имени</value>
+  </data>
+  <data name="Ide_PropertyGrid_SizesDesc" xml:space="preserve">
+    <value>Size выбирает типографику и отступы строк и передает шаг редакторам внутри; NameColumnWidth задает ширину колонки имени.</value>
+  </data>
+  <data name="Ide_PropertyGrid_SizeDefault" xml:space="preserve">
+    <value>По умолчанию (Md)</value>
+  </data>
+  <data name="Ide_PropertyGrid_SizeCompact" xml:space="preserve">
+    <value>Компактный (Sm)</value>
+  </data>
+  <data name="Ide_PropertyGrid_SizeLarge" xml:space="preserve">
+    <value>Крупный (Lg)</value>
+  </data>
   <data name="Ide_Backstage_Title" xml:space="preserve">
     <value>Backstage</value>
   </data>

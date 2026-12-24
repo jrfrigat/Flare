@@ -4,7 +4,7 @@
 @* One row of a FlarePropertyGrid: a property name and its value. Provide a plain Value string, or
    ChildContent for a custom editor (e.g. a FlareField / FlareSelect / FlareCheckbox).
    NameContent replaces the plain name text when the left column needs styled markup. *@
-<div class="@Css.Classes.Ide.PropGrid.Row" role="row" @attributes="AdditionalAttributes">
+<div class="@BuildCssClass()" style="@Style" role="row" @attributes="AdditionalAttributes">
     <div class="@Css.Classes.Ide.PropGrid.Name" role="cell" title="@Name">
         @if (NameContent is not null)
         {
