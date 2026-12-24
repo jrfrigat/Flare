@@ -18,6 +18,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 ### Changed
 
+- The tab panels' block padding at Top and Bottom placement now comes from `TabsTokens.PanelPaddingBlock` (`--flare-tabs-panel-padding-block`), defaulting to the same 16px, so a theme can adjust or remove the gap between the tab bar and the panels without CSS overrides.
 - Tree rows and list items now take weight, line-height and letter spacing from the complete BodyLarge role at the default step; previously only font family and size were set and the rest inherited.
 
 ### Fixed

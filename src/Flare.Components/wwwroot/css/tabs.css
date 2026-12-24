@@ -442,7 +442,7 @@
   font-size: var(--flare-tabs-close-icon-size);
 }
 
-.flare-tabs__panels { padding-top: var(--flare-spacing-8); }
+.flare-tabs__panels { padding-top: var(--flare-tabs-panel-padding-block); }
 
 /* ---- FillHeight: the tab set spends the height it is given instead of its content's ----
    A tab set is a flex column, but its panels container had no share of the free space and the panel
@@ -516,7 +516,7 @@
 .flare-tabs--bottom .flare-tabs__tab--active {
   border-top-color: var(--flare-tabs-indicator-color);
 }
-.flare-tabs--bottom .flare-tabs__panels { padding-top: 0; padding-bottom: var(--flare-spacing-8); }
+.flare-tabs--bottom .flare-tabs__panels { padding-top: 0; padding-bottom: var(--flare-tabs-panel-padding-block); }
 
 .flare-tabs--vertical.flare-tabs--right { flex-direction: row-reverse; }
 .flare-tabs--vertical.flare-tabs--right .flare-tabs__bar {

@@ -123,6 +123,10 @@ public sealed record TabsTokens
     /// a vertical strip usually has less block padding because its density is not driven by a bar height.</summary>
     [CssVar(Tabs.VerticalTabPaddingBlock)] public string VerticalTabPaddingBlock { get; init; } = Var(Tabs.TabPaddingBlock);
 
+    /// <summary>Block padding between the panels and the tab bar at Top or Bottom placement. Defaults to the
+    /// eighth step of the shared spacing scale; vertical placements keep their own inline padding.</summary>
+    [CssVar(Tabs.PanelPaddingBlock)] public string PanelPaddingBlock { get; init; } = Var(Css.Tokens.Spacing.S8);
+
     /// <summary>Glyph size of a tab's leading icon. The icon is the caller's own fragment, so the size
     /// reaches it through the shared icon property rather than a class on the icon.</summary>
     [CssVar(Tabs.IconSize)] public required string IconSize { get; init; }

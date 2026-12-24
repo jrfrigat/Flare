@@ -77,6 +77,8 @@ public static class Tabs
     public const string TabPaddingBlock = "--flare-tabs-tab-padding-block";
     /// <summary>CSS custom-property name for the block padding of a vertical tab.</summary>
     public const string VerticalTabPaddingBlock = "--flare-tabs-tab-vertical-padding-block";
+    /// <summary>CSS custom-property name for the block padding between the panels and the tab bar at Top/Bottom placement.</summary>
+    public const string PanelPaddingBlock = "--flare-tabs-panel-padding-block";
     /// <summary>CSS custom-property name for the glyph size of a tab's leading icon.</summary>
     public const string IconSize = "--flare-tabs-icon-size";
     /// <summary>CSS custom-property name for the scroll-arrow glyph size.</summary>
