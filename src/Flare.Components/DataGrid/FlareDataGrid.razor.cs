@@ -56,15 +56,38 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     {
         get
         {
-            // The stylesheet applies the row-height tokens at Md and above; Xs/Sm rows are content-sized.
-            if (EffectiveSize is not (FlareSize.Xs or FlareSize.Sm))
+            if (EffectiveSize is FlareSize.Xs or FlareSize.Sm)
             {
+                if (ReadContentRowHeightPx(EffectiveSize.Value) is { } contentHeight) return contentHeight;
+            }
+            else
+            {
+                // The stylesheet applies the row-height tokens at Md and above.
                 var token = _effectiveDense ? Css.Tokens.DataGridField.RowHeightDense : Css.Tokens.DataGridField.RowHeight;
                 if (ReadRowHeightPx(token) is { } height) return height;
             }
             return _effectiveDense ? DenseFallbackVirtualItemSize : FallbackVirtualItemSize;
         }
     }
+
+    // Xs/Sm rows are content-sized: the cell line-height, vertical padding on both sides and the bottom border.
+    // Dense padding applies at every size, matching the dense cell rule in the stylesheet.
+    private float? ReadContentRowHeightPx(FlareSize size)
+    {
+        var lineHeight = ReadRowHeightPx(size == FlareSize.Xs
+            ? Css.Tokens.TableField.CellXsHeight
+            : Css.Tokens.TableField.CellSmHeight);
+        var padding = ReadRowHeightPx(_effectiveDense
+            ? Css.Tokens.TableField.CellPaddingVDense
+            : size == FlareSize.Xs
+                ? Css.Tokens.TableField.CellPaddingVXs
+                : Css.Tokens.TableField.CellPaddingVSm);
+        if (lineHeight is not { } lh || padding is not { } pv) return null;
+        var border = ReadRowHeightPx(Css.Tokens.Border.Width) ?? 0f;
+        var total = lh + 2f * pv + border;
+        return float.IsFinite(total) && total > 0 ? total : null;
+    }
+
     private int _effectiveOverscanCount => OverscanCount > 0 ? OverscanCount.Value
         : _effectiveDense ? DenseOverscanCount : DefaultOverscanCount;
 

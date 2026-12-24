@@ -128,7 +128,7 @@ public partial class FlareDataGrid<TItem>
     /// <summary>
     /// Estimated row height in pixels for the virtual scroller.
     /// <list type="bullet">
-    ///   <item><description><c>null</c> (default): reads the theme row-height token for the active size and <see cref="Dense"/> state, falling back to a fixed estimate for content-sized rows.</description></item>
+    ///   <item><description><c>null</c> (default): reads the theme row-height token for the active size and <see cref="Dense"/> state. For content-sized <see cref="FlareSize.Xs"/> and <see cref="FlareSize.Sm"/> rows it computes the row height from the table cell line-height, vertical padding (the dense padding when <see cref="Dense"/> is set) and border width tokens. A fixed estimate is used when the tokens are unavailable.</description></item>
     ///   <item><description><c>&gt; 0</c>: fixed height - faster rendering, use when all rows have the same height.</description></item>
     /// </list>
     /// </summary>
