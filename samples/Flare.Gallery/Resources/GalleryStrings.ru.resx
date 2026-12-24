@@ -927,6 +927,18 @@
   <data name="ColorPicker_Options" xml:space="preserve">
     <value>Пресеты, пипетка, формат и inline</value>
   </data>
+  <data name="ColorPicker_Trigger" xml:space="preserve">
+    <value>Ширина, типографика и подпись триггера</value>
+  </data>
+  <data name="ColorPicker_FullWidth" xml:space="preserve">
+    <value>На всю ширину + моно</value>
+  </data>
+  <data name="ColorPicker_TypoStyle" xml:space="preserve">
+    <value>Меньшая типографика</value>
+  </data>
+  <data name="ColorPicker_HiddenLabel" xml:space="preserve">
+    <value>Скрытая подпись</value>
+  </data>
   <data name="DataGrid_Title" xml:space="preserve">
     <value>Таблица данных</value>
   </data>

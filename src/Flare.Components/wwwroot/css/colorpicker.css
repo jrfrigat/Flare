@@ -19,6 +19,22 @@
     max-inline-size: 100%;
 }
 
+/* FullWidth: the picker fills its container; the stretched trigger reads from the inline start like
+   a field value instead of centering the value. */
+.flare-colorpicker--full {
+    display: flex;
+    inline-size: 100%;
+}
+
+.flare-colorpicker--full .flare-colorpicker__trigger {
+    justify-content: flex-start;
+}
+
+/* Mono: the trigger value in the monospace font, for hex and channel values. */
+.flare-colorpicker--mono .flare-colorpicker__trigger-label {
+    font-family: var(--flare-font-mono);
+}
+
 /* The panel is FlarePopover's paper; this wrapper only lays out the picker's own content. */
 .flare-colorpicker__panel {
     display: flex;

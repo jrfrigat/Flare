@@ -9,6 +9,12 @@ public static class Colorpicker
     public const string Disabled = "flare-colorpicker--disabled";
     /// <summary>The <c>flare-colorpicker--inline</c> CSS class.</summary>
     public const string Inline = "flare-colorpicker--inline";
+    /// <summary>The <c>flare-colorpicker--full</c> CSS class: the picker fills its container and the
+    /// trigger stretches, with its value aligned to the inline start.</summary>
+    public const string Full = "flare-colorpicker--full";
+    /// <summary>The <c>flare-colorpicker--mono</c> CSS class: the trigger value is rendered in the
+    /// monospace font.</summary>
+    public const string Mono = "flare-colorpicker--mono";
     /// <summary>The <c>flare-colorpicker__canvas</c> CSS class.</summary>
     public const string Canvas = "flare-colorpicker__canvas";
     /// <summary>The <c>flare-colorpicker__canvas-wrap</c> CSS class.</summary>

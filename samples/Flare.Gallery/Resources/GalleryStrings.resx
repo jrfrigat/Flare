@@ -927,6 +927,18 @@
   <data name="ColorPicker_Options" xml:space="preserve">
     <value>Presets, eyedropper, format &amp; inline</value>
   </data>
+  <data name="ColorPicker_Trigger" xml:space="preserve">
+    <value>Trigger width, typography &amp; label</value>
+  </data>
+  <data name="ColorPicker_FullWidth" xml:space="preserve">
+    <value>Full width + mono</value>
+  </data>
+  <data name="ColorPicker_TypoStyle" xml:space="preserve">
+    <value>Small type scale</value>
+  </data>
+  <data name="ColorPicker_HiddenLabel" xml:space="preserve">
+    <value>Hidden label</value>
+  </data>
   <data name="DataGrid_Title" xml:space="preserve">
     <value>Data Grid</value>
   </data>

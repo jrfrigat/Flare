@@ -116,4 +116,76 @@ public class FlareColorPickerTests : FlareTestContext
             .Add(x => x.Format, ColorFormat.Hsl));
         Assert.Equal("hsl(210, 100%, 50%)", cut.Find($".{Css.Classes.Colorpicker.TriggerLabel}").TextContent);
     }
+
+    [Fact]
+    public void Default_KeepsTheInlineTrigger()
+    {
+        var cut = Render<FlareColorPicker>(p => p.Add(x => x.Value, "#ff0000"));
+        var root = cut.Find($".{Css.Classes.Colorpicker.Root}");
+        var trigger = cut.Find($".{Css.Classes.Colorpicker.Trigger}");
+
+        Assert.DoesNotContain(Css.Classes.Colorpicker.Full, root.ClassList);
+        Assert.DoesNotContain(Css.Classes.Colorpicker.Mono, root.ClassList);
+        Assert.DoesNotContain(Css.Classes.Button.Full, trigger.ClassList);
+    }
+
+    [Fact]
+    public void FullWidth_StretchesTheRootAndTheTriggerButton()
+    {
+        var cut = Render<FlareColorPicker>(p => p
+            .Add(x => x.Value, "#ff0000")
+            .Add(x => x.FullWidth, true));
+        var root = cut.Find($".{Css.Classes.Colorpicker.Root}");
+        var trigger = cut.Find($".{Css.Classes.Colorpicker.Trigger}");
+
+        Assert.Contains(Css.Classes.Colorpicker.Full, root.ClassList);
+        Assert.Contains(Css.Classes.Button.Full, trigger.ClassList);
+    }
+
+    [Fact]
+    public void Typo_OverridesTheTriggerValueTypography()
+    {
+        var cut = Render<FlareColorPicker>(p => p
+            .Add(x => x.Value, "#ff0000")
+            .Add(x => x.Typo, TypographyScale.BodySmall));
+        var label = cut.Find($".{Css.Classes.Button.Label}");
+
+        Assert.Contains(Css.Classes.Text.BodySmall, label.ClassList);
+    }
+
+    [Fact]
+    public void Mono_AddsTheMonoClassToTheRoot()
+    {
+        var cut = Render<FlareColorPicker>(p => p
+            .Add(x => x.Value, "#ff0000")
+            .Add(x => x.Mono, true));
+
+        Assert.Contains(Css.Classes.Colorpicker.Mono, cut.Find($".{Css.Classes.Colorpicker.Root}").ClassList);
+    }
+
+    [Fact]
+    public void HideLabel_KeepsTheLabelForAssistiveTechnology()
+    {
+        var cut = Render<FlareColorPicker>(p => p
+            .Add(x => x.Value, "#ff0000")
+            .Add(x => x.Label, "Brand color")
+            .Add(x => x.HideLabel, true));
+        var label = cut.Find($"label.{Css.Classes.Colorpicker.Label}");
+        var trigger = cut.Find($".{Css.Classes.Colorpicker.Trigger}");
+
+        Assert.Contains(Css.Classes.Visually.Hidden, label.ClassList);
+        Assert.Equal("Brand color", label.TextContent);
+        Assert.Equal(trigger.Id, label.GetAttribute("for"));
+    }
+
+    [Fact]
+    public void VisibleLabel_IsNotVisuallyHiddenByDefault()
+    {
+        var cut = Render<FlareColorPicker>(p => p
+            .Add(x => x.Value, "#ff0000")
+            .Add(x => x.Label, "Brand color"));
+        var label = cut.Find($"label.{Css.Classes.Colorpicker.Label}");
+
+        Assert.DoesNotContain(Css.Classes.Visually.Hidden, label.ClassList);
+    }
 }

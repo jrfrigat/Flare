@@ -1,0 +1,19 @@
+<FlareStack Row Wrap Gap="FlareSpacing.XLarge" Align="FlareAlignItems.Start">
+    <FlareStack Width="12rem">
+        <FlareColorPicker @bind-Value="_full" Label="@GalleryStrings.ColorPicker_FullWidth"
+                          FullWidth="true" Mono="true" />
+    </FlareStack>
+    <FlareColorPicker @bind-Value="_scaled" Label="@GalleryStrings.ColorPicker_TypoStyle"
+                      Typo="TypographyScale.BodySmall" Mono="true" />
+    <FlareStack Gap="FlareSpacing.XSmall">
+        <FlareText Typo="TypographyScale.LabelMedium">@GalleryStrings.ColorPicker_HiddenLabel</FlareText>
+        <FlareColorPicker @bind-Value="_named" Label="@GalleryStrings.ColorPicker_HiddenLabel"
+                          HideLabel="true" Mono="true" />
+    </FlareStack>
+</FlareStack>
+
+@code {
+    private string? _full = "#6750A4";
+    private string? _scaled = "#2E6C47";
+    private string? _named = "#B3261E";
+}

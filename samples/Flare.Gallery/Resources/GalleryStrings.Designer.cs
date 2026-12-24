@@ -3045,6 +3045,42 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("ColorPicker_Options", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Trigger width, typography &amp; label.
+        /// </summary>
+        public static string ColorPicker_Trigger {
+            get {
+                return ResourceManager.GetString("ColorPicker_Trigger", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Full width + mono.
+        /// </summary>
+        public static string ColorPicker_FullWidth {
+            get {
+                return ResourceManager.GetString("ColorPicker_FullWidth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Small type scale.
+        /// </summary>
+        public static string ColorPicker_TypoStyle {
+            get {
+                return ResourceManager.GetString("ColorPicker_TypoStyle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Hidden label.
+        /// </summary>
+        public static string ColorPicker_HiddenLabel {
+            get {
+                return ResourceManager.GetString("ColorPicker_HiddenLabel", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на Presets.

@@ -10,16 +10,16 @@
 
 @if (Inline)
 {
-    <div class="@BuildCssClass(_disabledClass)" style="@Style" @attributes="AdditionalAttributes">
+    <div class="@BuildCssClass(_disabledClass, _fullClass, _monoClass)" style="@Style" @attributes="AdditionalAttributes">
         @RenderPanel()
     </div>
 }
 else
 {
-    <div class="@BuildCssClass(_disabledClass)" style="@Style" @attributes="AdditionalAttributes">
+    <div class="@BuildCssClass(_disabledClass, _fullClass, _monoClass)" style="@Style" @attributes="AdditionalAttributes">
         @if (!string.IsNullOrEmpty(Label))
         {
-            <label class="@Css.Classes.Colorpicker.Label" for="@_triggerId">@Label</label>
+            <label class="@_labelClass" for="@_triggerId">@Label</label>
         }
         @* The picker is a FlareButton anchored by the shared popover: the button opens it, and the
            popover owns placement, outside-click dismissal and Escape. *@
@@ -33,6 +33,8 @@ else
                              Variant="@Variant"
                              Size="@EffectiveSize"
                              Disabled="@Disabled"
+                             FullWidth="@FullWidth"
+                             Typo="@Typo"
                              OnClick="TogglePanel"
                              id="@_triggerId"
                              aria-haspopup="dialog"
@@ -81,6 +83,17 @@ else
     /// <summary>Size of the trigger button, on the shared Xs..Xl scale. When the caller does not supply
     /// it, the nearest <see cref="FlareSizeScope"/> supplies the step.</summary>
     [Parameter] public FlareSize Size { get; set; } = FlareSize.Md;
+    /// <summary>When true the picker fills the width of its container and the trigger stretches, with
+    /// its value aligned to the inline start like a field value. The default keeps the inline content width.</summary>
+    [Parameter] public bool FullWidth { get; set; }
+    /// <summary>Overrides the typography of the trigger value with a type-scale role. Left null, the
+    /// trigger uses the label typography of its <see cref="Size"/>.</summary>
+    [Parameter] public TypographyScale? Typo { get; set; }
+    /// <summary>Renders the trigger value in the monospace font, for hex and channel values.</summary>
+    [Parameter] public bool Mono { get; set; }
+    /// <summary>Keeps the label in the accessibility tree but hides it visually; use when surrounding
+    /// content such as a property row already names the field.</summary>
+    [Parameter] public bool HideLabel { get; set; }
 
     [CascadingParameter] private EditContext? EditContext { get; set; }
     [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
@@ -103,6 +116,11 @@ else
 
 
     private string _disabledClass => Disabled ? Css.Classes.Colorpicker.Disabled : string.Empty;
+    private string? _fullClass => FullWidth ? Css.Classes.Colorpicker.Full : null;
+    private string? _monoClass => Mono ? Css.Classes.Colorpicker.Mono : null;
+    private string _labelClass => HideLabel
+        ? $"{Css.Classes.Colorpicker.Label} {Css.Classes.Visually.Hidden}"
+        : Css.Classes.Colorpicker.Label;
     private FieldIdentifier _fieldId;
     private readonly string _triggerId = $"flare-colorpicker-{Guid.NewGuid():N}";
 
@@ -187,7 +205,7 @@ else
         // skip the ones whose visible state did not actually change. Bail out (render) when the
         // caller passes pass-through attributes, since those can change outside this signature.
         if (_open || Inline || AdditionalAttributes is not null) return true;
-        var sig = string.Concat(_currentFormatted, "|", Disabled ? "1" : "0", "|", Label, "|", Style);
+        var sig = $"{_currentFormatted}|{Disabled}|{Label}|{Style}|{Class}|{Variant}|{EffectiveSize}|{FullWidth}|{Mono}|{HideLabel}|{Typo}";
         if (sig == _closedSig) return false;
         _closedSig = sig;
         return true;

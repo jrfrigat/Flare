@@ -12,6 +12,7 @@ All notable changes to Flare are documented here. This project adheres to
 - `DockTokens` gains state tokens for the dock workspace: `CaptionBg` and `CaptionColor` (`--flare-dock-caption-bg`, `--flare-dock-caption-color`) style a group caption at rest, `CaptionActiveBg` and `CaptionActiveColor` style it while its group holds focus or is shown as an overlay, and `OverlayBg` and `OverlayShadow` (`--flare-dock-overlay-bg`, `--flare-dock-overlay-shadow`) style a pane shown as an overlay. The defaults keep the current neutral look, and the active pair defaults to the rest pair so a theme can set only the rest colors and style both states.
 - `DockGroupTabs.IconSize` sets the icon size of one group's tab strip without affecting other groups; left unset, the strip uses the theme's shared tab icon size.
 - `SettingsTokens` (`--flare-settings-navigation-bg`, `--flare-settings-navigation-color`, `--flare-settings-navigation-border`) style the `FlareSettings` navigation panel's background, text color and inline-end border; the defaults keep it transparent, inherited and borderless. The settings page content now renders inside a full-height flex column, so a page whose root grows fills the remaining document height without consumer CSS.
+- `FlareColorPicker` gains `FullWidth`, `Typo`, `Mono` and `HideLabel`. `FullWidth` fills the container and stretches the trigger with its value aligned to the inline start (classes `flare-colorpicker--full` and the button's full-width modifier); `Typo` applies a type-scale role to the trigger value; `Mono` renders the value in the monospace font (`flare-colorpicker--mono`); `HideLabel` keeps the label for assistive technology while hiding it visually.
 
 ### Changed
 
@@ -20,6 +21,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Fixed
 
 - A `FlareTreeItem` icon given an explicit `FlareIcon.Color` (role or custom) keeps that color in every state; only an icon without its own color uses the tree's `IconColor` or the selected-row color.
+- A closed `FlareColorPicker` now re-renders when a visual parameter such as its class, variant, size, typography or new trigger options changes.
 
 ## [0.73.8] - 2026-12-22
 
