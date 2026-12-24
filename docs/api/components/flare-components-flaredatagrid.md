@@ -226,6 +226,17 @@ Returns: `Task`.
 | `key` | `string` | The stable key of the resized column. |
 | `width` | `double` | The new width in pixels. |
 
+### `OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)`
+
+Invoked from JS when the window's scroll position, visible row count or measured row height changes; shifts the rendered window to keep the overscan above and below.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `firstVisible` | `int` | Index of the first row at the top of the viewport. |
+| `visibleCount` | `int` | Number of rows the viewport can show, with a one-row margin. |
+| `rowHeight` | `float` | Measured row height in pixels. |
+
 ### `RefreshAsync()`
 
 Re-runs the query: reloads the page from the items provider, or re-filters and re-sorts the local Items.

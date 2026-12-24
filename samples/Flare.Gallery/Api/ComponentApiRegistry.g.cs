@@ -2329,6 +2329,13 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"key", @"string", @"The stable key of the resized column."),
                         new ApiMethodParameter(@"width", @"double", @"The new width in pixels."),
                     }),
+                new ApiMethodInfo(@"OnVirtualWindowScroll", @"OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)", @"Task", null, @"Invoked from JS when the window's scroll position, visible row count or measured row height changes; shifts the rendered window to keep the overscan above and below.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"firstVisible", @"int", @"Index of the first row at the top of the viewport."),
+                        new ApiMethodParameter(@"visibleCount", @"int", @"Number of rows the viewport can show, with a one-row margin."),
+                        new ApiMethodParameter(@"rowHeight", @"float", @"Measured row height in pixels."),
+                    }),
                 new ApiMethodInfo(@"RefreshAsync", @"RefreshAsync()", @"Task", null, @"Re-runs the query: reloads the page from the items provider, or re-filters and re-sorts the local Items.",
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"RemoveBand", @"RemoveBand(FlareColumnBand band)", @"void", null, @"Unregisters a top-level band on dispose.",

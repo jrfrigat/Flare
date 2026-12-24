@@ -510,10 +510,29 @@
                     @* _pageItems, which is the whole filtered set when the grid does not page and the
                        current page when it does. Virtualization recycles whatever set it is handed; it
                        does not decide what that set is. *@
-                    <Virtualize @ref="_virtualizeClientRef" TItem="IndexedRow<TItem>" Items="@(new IndexedRows<TItem>(_pageItems))" SpacerElement="tr" Context="row"
-                                OverscanCount="_effectiveOverscanCount" ItemSize="@_effectiveVirtualItemSize">
-                        @DataRow(row)
-                    </Virtualize>
+                    @if (_useScrollWindow)
+                    {
+                        var rowWindow = GetVirtualWindow();
+                        <tr aria-hidden="true" class="@Css.Classes.DataGrid.VirtualSpacer"
+                            data-flare-virtual-spacer="before"
+                            data-flare-window-start="@rowWindow.Start"
+                            data-flare-window-total="@rowWindow.Total"
+                            style="@VirtualSpacerHeight(rowWindow.Start, rowWindow.RowHeight)"></tr>
+                        @for (var i = rowWindow.Start; i < rowWindow.End; i++)
+                        {
+                            @DataRow(new IndexedRow<TItem>(i, _pageItems[i]))
+                        }
+                        <tr aria-hidden="true" class="@Css.Classes.DataGrid.VirtualSpacer"
+                            data-flare-virtual-spacer="after"
+                            style="@VirtualSpacerHeight(rowWindow.Total - rowWindow.End, rowWindow.RowHeight)"></tr>
+                    }
+                    else
+                    {
+                        <Virtualize @ref="_virtualizeClientRef" TItem="IndexedRow<TItem>" Items="@(new IndexedRows<TItem>(_pageItems))" SpacerElement="tr" Context="row"
+                                    OverscanCount="_effectiveOverscanCount" ItemSize="@_effectiveVirtualItemSize">
+                            @DataRow(row)
+                        </Virtualize>
+                    }
                 }
                 else
                 {

@@ -876,6 +876,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
             await DisposeInfiniteObserverAsync();
         }
 
+        await SyncVirtualWindowAsync();
         await EnsurePresentationWatchAsync();
     }
 
@@ -933,6 +934,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         _providerCts?.Dispose();
         await DisposePresentationWatchAsync();
         await DisposeInfiniteObserverAsync();
+        await DisposeVirtualWindowAsync();
         _infiniteRef?.Dispose();
         _resizeRef?.Dispose();
         _shortcutsRef?.Dispose();

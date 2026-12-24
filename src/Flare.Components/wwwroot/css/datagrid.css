@@ -922,6 +922,12 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   font-size: var(--flare-datagrid-tree-toggle-size);
 }
 
+/* Scroll-extent spacer rows above and below the rendered virtual window; the height is inline. */
+.flare-datagrid__virtual-spacer {
+  padding: 0;
+  border: 0;
+}
+
 /* Infinite-scroll IntersectionObserver sentinel (visually collapsed). */
 .flare-datagrid__sentinel-cell {
   padding: 0;

@@ -307,6 +307,152 @@ export const FlareDataGrid = {
     },
     disposeInfinite(sentinel) {
         FlareDataGrid._infObs.drop(sentinel);
+    },
+    // Scroll-driven row window for the simple client-side virtual path. Unlike Blazor's Virtualize,
+    // which only shifts its window after an IntersectionObserver callback round-trips through .NET,
+    // this reports the visible row every frame so the window moves with the scroll delta and keeps
+    // replenishing the overscan above and below.
+    _virtualWindowRegistry: registry(),
+    _virtualWindowStates: new Map(),
+    initVirtualWindow(wrapperEl, dotNetRef, itemSize) {
+        if (!wrapperEl || !dotNetRef) return;
+        FlareDataGrid._virtualWindowRegistry.drop(wrapperEl);
+
+        const state = {
+            itemSize: Number.isFinite(itemSize) && itemSize > 0 ? itemSize : 48,
+            dotNetRef,
+            raf: 0,
+            disposed: false,
+            inFlight: false,
+            pending: false,
+            pendingFirst: 0,
+            pendingVisible: 0,
+            pendingHeight: 0,
+            lastFirst: -1,
+            lastVisible: -1,
+            lastHeight: 0,
+            schedule: null,
+        };
+
+        const flush = () => {
+            if (state.disposed || state.inFlight || !state.pending) return;
+            const firstVisible = state.pendingFirst;
+            const visibleCount = state.pendingVisible;
+            const rowHeight = state.pendingHeight;
+            state.pending = false;
+            state.inFlight = true;
+            let settled = false;
+            const done = () => {
+                if (settled) return;
+                settled = true;
+                state.inFlight = false;
+                if (!state.disposed) flush();
+            };
+            try {
+                const result = state.dotNetRef.invokeMethodAsync(
+                    'OnVirtualWindowScroll', firstVisible, visibleCount, rowHeight);
+                Promise.resolve(result).catch(() => { }).then(done);
+            } catch (_) {
+                done();
+            }
+        };
+
+        const measure = () => {
+            if (state.disposed || !wrapperEl.isConnected || wrapperEl.clientHeight <= 0) return;
+            const body = wrapperEl.querySelector('table > tbody');
+            if (!body) return;
+            const before = body.querySelector(':scope > tr[data-flare-virtual-spacer="before"]');
+            const after = body.querySelector(':scope > tr[data-flare-virtual-spacer="after"]');
+            if (!before || !after) return;
+
+            const start = Number(before.dataset.flareWindowStart || '0');
+            const total = Number(before.dataset.flareWindowTotal || '0');
+            if (!Number.isFinite(start) || !Number.isFinite(total) || total <= 0) return;
+
+            const rows = body.querySelectorAll(':scope > tr.flare-datagrid__row');
+            let measured = 0;
+            if (rows.length > 0) {
+                let sum = 0;
+                let counted = 0;
+                for (let i = 0; i < rows.length; i++) {
+                    const height = rows[i].getBoundingClientRect().height;
+                    if (height > 0 && Number.isFinite(height)) {
+                        sum += height;
+                        counted++;
+                    }
+                }
+                if (counted > 0) measured = sum / counted;
+            }
+            const rowHeight = measured > 0 && Number.isFinite(measured) ? measured : state.itemSize;
+            if (!(rowHeight > 0) || !Number.isFinite(rowHeight)) return;
+
+            const beforeHeight = parseFloat(before.style.height) || 0;
+            const firstVisible = Math.min(
+                Math.max(start + Math.max(0, Math.floor((wrapperEl.scrollTop - beforeHeight) / rowHeight)), 0),
+                Math.max(0, total - 1));
+            const visibleCount = Math.max(1, Math.ceil(wrapperEl.clientHeight / rowHeight) + 1);
+
+            if (firstVisible === state.lastFirst && visibleCount === state.lastVisible
+                && Math.abs(rowHeight - state.lastHeight) < 0.25) return;
+            state.lastFirst = firstVisible;
+            state.lastVisible = visibleCount;
+            state.lastHeight = rowHeight;
+            state.pendingFirst = firstVisible;
+            state.pendingVisible = visibleCount;
+            state.pendingHeight = rowHeight;
+            state.pending = true;
+            flush();
+        };
+
+        const schedule = () => {
+            if (state.disposed || state.raf) return;
+            state.raf = requestAnimationFrame(() => {
+                state.raf = 0;
+                measure();
+            });
+        };
+        state.schedule = schedule;
+
+        const disposers = [listen(wrapperEl, 'scroll', schedule, { passive: true })];
+        let resizeObserver = null;
+        if (typeof ResizeObserver === 'function') {
+            resizeObserver = new ResizeObserver(schedule);
+            resizeObserver.observe(wrapperEl);
+        }
+        let mutationObserver = null;
+        if (typeof MutationObserver === 'function') {
+            const table = wrapperEl.querySelector('table');
+            mutationObserver = new MutationObserver(schedule);
+            mutationObserver.observe(table || wrapperEl, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['style', 'data-flare-window-start', 'data-flare-window-total'],
+            });
+        }
+
+        FlareDataGrid._virtualWindowStates.set(wrapperEl, state);
+        FlareDataGrid._virtualWindowRegistry.keep(wrapperEl, () => {
+            state.disposed = true;
+            if (state.raf) {
+                cancelAnimationFrame(state.raf);
+                state.raf = 0;
+            }
+            for (const dispose of disposers) dispose();
+            resizeObserver?.disconnect();
+            mutationObserver?.disconnect();
+            FlareDataGrid._virtualWindowStates.delete(wrapperEl);
+        });
+        schedule();
+    },
+    updateVirtualWindowItemSize(wrapperEl, itemSize) {
+        const state = FlareDataGrid._virtualWindowStates.get(wrapperEl);
+        if (!state) return;
+        if (Number.isFinite(itemSize) && itemSize > 0) state.itemSize = itemSize;
+        state.schedule?.();
+    },
+    disposeVirtualWindow(wrapperEl) {
+        FlareDataGrid._virtualWindowRegistry.drop(wrapperEl);
     }
 };
 
