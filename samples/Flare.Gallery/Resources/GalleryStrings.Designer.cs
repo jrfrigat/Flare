@@ -6221,6 +6221,18 @@ namespace Flare.Gallery.Resources {
         /// <summary>Localized text for restore the documents that were open when the workspace last closed.</summary>
         public static string Ide_Settings_WorkspaceHelp => ResourceManager.GetString("Ide_Settings_WorkspaceHelp", resourceCulture);
 
+        /// <summary>Localized text for full-height page.</summary>
+        public static string Ide_Settings_FillPage => ResourceManager.GetString("Ide_Settings_FillPage", resourceCulture);
+
+        /// <summary>Localized text for the page content fills the remaining height of the settings document.</summary>
+        public static string Ide_Settings_FillHelp => ResourceManager.GetString("Ide_Settings_FillHelp", resourceCulture);
+
+        /// <summary>Localized text for filled content.</summary>
+        public static string Ide_Settings_FillTitle => ResourceManager.GetString("Ide_Settings_FillTitle", resourceCulture);
+
+        /// <summary>Localized text for use custom navigation tokens.</summary>
+        public static string Ide_Settings_CustomNavTokens => ResourceManager.GetString("Ide_Settings_CustomNavTokens", resourceCulture);
+
         /// <summary>
         ///   Ищет локализованную строку, похожую на Property Grid.
         /// </summary>

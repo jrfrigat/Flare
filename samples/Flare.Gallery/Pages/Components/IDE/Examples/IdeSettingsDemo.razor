@@ -1,38 +1,55 @@
 @using Flare.Components.IDE
+@using Flare.Theming
+@using static global::Flare.Css.Tokens.Vars
+@inject IThemeService Theme
 @inherits LocalizedPage
+@implements IDisposable
 
-<FlareStack Height="24rem">
-    <FlareSettings Categories="@Categories" @bind-SelectedId="_selected">
-        <PageContent Context="category">
-            @if (category.Id == "appearance")
-            {
-                <FlarePropertyGrid>
-                    <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_FontSize">
-                        <FlareNumericField TValue="int" Size="FlareSize.Sm" Min="8" Max="32"
-                                           InputAttributes="@AccessibleInput(GalleryStrings.Ide_Settings_FontSize)"
-                                           @bind-Value="_fontSize" />
-                    </FlarePropertyGridItem>
-                    <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_LineNumbers">
-                        <FlareCheckbox TValue="bool" Size="FlareSize.Sm"
-                                       InputAttributes="@AccessibleInput(GalleryStrings.Ide_Settings_LineNumbers)"
-                                       @bind-Value="_lineNumbers" />
-                    </FlarePropertyGridItem>
-                </FlarePropertyGrid>
-            }
-            else
-            {
-                <FlareCheckbox TValue="bool" Label="@GalleryStrings.Ide_Settings_RestoreTabs"
-                               @bind-Value="_restoreTabs" />
-            }
-        </PageContent>
-    </FlareSettings>
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareSwitch Label="@GalleryStrings.Ide_Settings_CustomNavTokens" Value="_navTokens" ValueChanged="SetNavigationTokens" />
+    <FlareStack Height="24rem">
+        <FlareSettings Categories="@Categories" @bind-SelectedId="_selected">
+            <PageContent Context="category">
+                @if (category.Id == "appearance")
+                {
+                    <FlarePropertyGrid>
+                        <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_FontSize">
+                            <FlareNumericField TValue="int" Size="FlareSize.Sm" Min="8" Max="32"
+                                               InputAttributes="@AccessibleInput(GalleryStrings.Ide_Settings_FontSize)"
+                                               @bind-Value="_fontSize" />
+                        </FlarePropertyGridItem>
+                        <FlarePropertyGridItem Name="@GalleryStrings.Ide_Settings_LineNumbers">
+                            <FlareCheckbox TValue="bool" Size="FlareSize.Sm"
+                                           InputAttributes="@AccessibleInput(GalleryStrings.Ide_Settings_LineNumbers)"
+                                           @bind-Value="_lineNumbers" />
+                        </FlarePropertyGridItem>
+                    </FlarePropertyGrid>
+                }
+                else if (category.Id == "fill")
+                {
+                    <FlareStack FlexGrow="1" FlexBasis="0" MinHeight="0" Padding="FlareSpacing.Medium"
+                                Background="FlareColor.Primary" Gap="FlareSpacing.Small">
+                        <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.Ide_Settings_FillTitle</FlareText>
+                        <FlareText Typo="TypographyScale.BodySmall">@GalleryStrings.Ide_Settings_FillHelp</FlareText>
+                    </FlareStack>
+                }
+                else
+                {
+                    <FlareCheckbox TValue="bool" Label="@GalleryStrings.Ide_Settings_RestoreTabs"
+                                   @bind-Value="_restoreTabs" />
+                }
+            </PageContent>
+        </FlareSettings>
+    </FlareStack>
 </FlareStack>
 
 @code {
     private int _fontSize = 14;
     private bool _lineNumbers = true;
     private bool _restoreTabs = true;
+    private bool _navTokens;
     private string? _selected = "appearance";
+    private ThemeTokenPreview? _preview;
 
     private IReadOnlyList<FlareSettingsCategory> Categories =>
     [
@@ -51,8 +68,33 @@
         {
             Description = GalleryStrings.Ide_Settings_WorkspaceHelp,
             SearchTerms = [GalleryStrings.Ide_Settings_RestoreTabs]
+        },
+        new("fill", GalleryStrings.Ide_Settings_FillPage)
+        {
+            Description = GalleryStrings.Ide_Settings_FillHelp
         }
     ];
+
+    private void SetNavigationTokens(bool enabled)
+    {
+        _navTokens = enabled;
+        _preview?.Dispose();
+        _preview = null;
+        if (!enabled) return;
+        _preview = new ThemeTokenPreview(Theme);
+        _preview.Apply(CssVarMap.FlattenTokens(new SettingsTokens
+        {
+            NavigationBg = Var(global::Flare.Css.Tokens.Color.SurfaceContainerLow),
+            NavigationColor = Var(global::Flare.Css.Tokens.Color.OnSurface),
+            NavigationBorder = $"{Var(global::Flare.Css.Tokens.Border.Width)} {Var(global::Flare.Css.Tokens.Border.Style)} {Var(global::Flare.Css.Tokens.Color.OutlineVariant)}",
+        }));
+    }
+
+    public override void Dispose()
+    {
+        _preview?.Dispose();
+        base.Dispose();
+    }
 
     private static Dictionary<string, object> AccessibleInput(string label) => new() { ["aria-label"] = label };
 }

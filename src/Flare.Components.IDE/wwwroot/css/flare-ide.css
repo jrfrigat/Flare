@@ -1178,6 +1178,23 @@ button.flare-editor-breadcrumb-bar__segment-button {
     padding: var(--flare-spacing-4);
 }
 
+.flare-settings__navigation {
+    background: var(--flare-settings-navigation-bg, transparent);
+    color: var(--flare-settings-navigation-color, inherit);
+    border-inline-end: var(--flare-settings-navigation-border, none);
+}
+
+/* The page wrapper fills the remaining height so a page whose own root grows (a flex column with a
+   zero basis) can take the space instead of measuring against an auto-height block. */
+.flare-settings__page-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-block-size: 0;
+    min-inline-size: 0;
+}
+
 .flare-settings__category-list,
 .flare-settings__page {
     overflow: auto;

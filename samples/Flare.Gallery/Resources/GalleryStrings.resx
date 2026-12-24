@@ -6160,6 +6160,18 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Ide_Settings_WorkspaceHelp" xml:space="preserve">
     <value>Restore the documents that were open when the workspace last closed.</value>
   </data>
+  <data name="Ide_Settings_FillPage" xml:space="preserve">
+    <value>Full-height page</value>
+  </data>
+  <data name="Ide_Settings_FillHelp" xml:space="preserve">
+    <value>The page content fills the remaining height of the settings document.</value>
+  </data>
+  <data name="Ide_Settings_FillTitle" xml:space="preserve">
+    <value>Filled content</value>
+  </data>
+  <data name="Ide_Settings_CustomNavTokens" xml:space="preserve">
+    <value>Use custom navigation tokens</value>
+  </data>
   <data name="Field_ChromeTitle" xml:space="preserve"><value>Field chrome</value></data>
   <data name="Field_ChromeDesc" xml:space="preserve"><value>Floating labels, leading and trailing adornments, a character counter and password strength.</value></data>
   <data name="Field_ChromeFloating" xml:space="preserve"><value>Email</value></data>

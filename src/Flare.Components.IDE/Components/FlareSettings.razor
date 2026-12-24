@@ -31,7 +31,7 @@
                 {
                     <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@category.Description</FlareText>
                 }
-                <div @key="category.Id">@PageContent?.Invoke(category)</div>
+                <div class="@Css.Classes.Ide.Settings.PageContent" @key="category.Id">@PageContent?.Invoke(category)</div>
             }
             else
             {

@@ -17,6 +17,8 @@ defaults live in the stylesheet, and the theme supplies only the base roles. Typ
 the geometry without touching the component or the theme. `DockTokens`, mapped the same way, covers
 the dock: its gutter and group minimum, the caption background and text color at rest and while its
 group is focused or shown as an overlay, and the background and shadow of an overlay pane.
+`SettingsTokens`, mapped the same way, covers the settings document's navigation panel: its
+background, text color and the border along its inline end.
 
 ## Dynamic docking
 

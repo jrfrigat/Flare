@@ -6160,6 +6160,18 @@
   <data name="Ide_Settings_WorkspaceHelp" xml:space="preserve">
     <value>Восстанавливает документы, открытые на момент закрытия рабочей области.</value>
   </data>
+  <data name="Ide_Settings_FillPage" xml:space="preserve">
+    <value>Страница на всю высоту</value>
+  </data>
+  <data name="Ide_Settings_FillHelp" xml:space="preserve">
+    <value>Содержимое страницы занимает оставшуюся высоту документа параметров.</value>
+  </data>
+  <data name="Ide_Settings_FillTitle" xml:space="preserve">
+    <value>Заполненное содержимое</value>
+  </data>
+  <data name="Ide_Settings_CustomNavTokens" xml:space="preserve">
+    <value>Использовать свои токены навигации</value>
+  </data>
   <data name="Field_ChromeTitle" xml:space="preserve"><value>Оформление поля</value></data>
   <data name="Field_ChromeDesc" xml:space="preserve"><value>Плавающая подпись, адорнменты по краям, счетчик символов и индикатор надежности пароля.</value></data>
   <data name="Field_ChromeFloating" xml:space="preserve"><value>Эл. почта</value></data>

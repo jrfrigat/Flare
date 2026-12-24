@@ -71,4 +71,17 @@ public class FlareSettingsTests : FlareTestContext
         Assert.Contains("Text and colors", cut.Markup, StringComparison.Ordinal);
         Assert.Contains("Page body for appearance", cut.Markup, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void PageContent_RendersInsideTheFillWrapper()
+    {
+        var cut = Render<FlareSettings>(parameters => parameters
+            .Add(x => x.Categories, Categories)
+            .Add(x => x.PageContent, Content));
+
+        var wrapper = cut.Find($".{Css.Classes.Ide.Settings.PageContent}");
+
+        Assert.Equal("Page body for general", wrapper.TextContent.Trim());
+        Assert.Empty(wrapper.QuerySelectorAll("h3"));
+    }
 }
