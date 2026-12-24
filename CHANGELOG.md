@@ -25,6 +25,7 @@ All notable changes to Flare are documented here. This project adheres to
 - A `FlareTreeItem` icon given an explicit `FlareIcon.Color` (role or custom) keeps that color in every state; only an icon without its own color uses the tree's `IconColor` or the selected-row color.
 - A closed `FlareColorPicker` now re-renders when a visual parameter such as its class, variant, size, typography or new trigger options changes.
 - `FlarePropertyGrid` and `FlarePropertyGridItem` now apply the caller's `Class` to their root element, and the item applies its `Style` as well.
+- A virtualized `FlareDataGrid` now takes its default row-height estimate from the theme's row-height token for the active size and `Dense` state (with a 10-row default overscan when dense) instead of a fixed 48px, so dense and themed grids render the right number of rows and scroll extent over large sets. An explicit `VirtualItemSize` still overrides the estimate.
 
 ## [0.73.8] - 2026-12-22
 

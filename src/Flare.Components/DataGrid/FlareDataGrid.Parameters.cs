@@ -128,15 +128,15 @@ public partial class FlareDataGrid<TItem>
     /// <summary>
     /// Estimated row height in pixels for the virtual scroller.
     /// <list type="bullet">
-    ///   <item><description><c>null</c> (default): auto-detect via ResizeObserver - works for variable-height rows.</description></item>
-    ///   <item><description><c>&gt; 0</c>: fixed height - faster rendering, use when all rows have the same height (e.g. 44px for compact tables).</description></item>
+    ///   <item><description><c>null</c> (default): reads the theme row-height token for the active size and <see cref="Dense"/> state, falling back to a fixed estimate for content-sized rows.</description></item>
+    ///   <item><description><c>&gt; 0</c>: fixed height - faster rendering, use when all rows have the same height.</description></item>
     /// </list>
     /// </summary>
     [Parameter] public float? VirtualItemSize { get; set; }
     /// <summary>
     /// Number of extra rows to render above/below the visible area (also fetched for <see cref="ItemsProvider"/>).
     /// <list type="bullet">
-    ///   <item><description><c>null</c> (default): use 20 - pre-loads 20 rows in each direction for smooth scrolling.</description></item>
+    ///   <item><description><c>null</c> (default): 20 rows, or 10 when <see cref="Dense"/> is set.</description></item>
     ///   <item><description><c>&gt; 0</c>: custom overscan count for fine-tuning.</description></item>
     /// </list>
     /// </summary>

@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web.Virtualization;
 using Microsoft.JSInterop;
@@ -42,11 +43,63 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private bool _effectiveVirtual => Virtual ?? (_provider is null && (_hasHeight || FillHeight) && _pageItems.Count > AutoVirtualizeThreshold);
     private bool _effectiveInfiniteScroll => InfiniteScroll;
     private string? _effectiveHeight => Height;
-    // Virtualize rejects a non-positive ItemSize, so fall back to a sensible default row height
-    // (matches the Virtualize default) when VirtualItemSize is unset or non-positive.
+    // Virtualize rejects a non-positive ItemSize. An explicit VirtualItemSize wins; otherwise the
+    // default matches the theme row-height token the stylesheet applies at the active size and density,
+    // so the virtual window and scroll extent agree with the rows actually drawn. Xs/Sm rows stay
+    // content-sized, and an unreadable token falls back to a fixed estimate.
+    private const float FallbackVirtualItemSize = 48f;
+    private const float DenseFallbackVirtualItemSize = 28f;
+    private const int DefaultOverscanCount = 20;
+    private const int DenseOverscanCount = 10;
     private float _effectiveVirtualItemSize => VirtualItemSize > 0 ? VirtualItemSize.Value : DefaultVirtualItemSize;
-    private const float DefaultVirtualItemSize = 48f;
-    private int _effectiveOverscanCount => OverscanCount > 0 ? OverscanCount.Value : 20;
+    private float DefaultVirtualItemSize
+    {
+        get
+        {
+            // The stylesheet applies the row-height tokens at Md and above; Xs/Sm rows are content-sized.
+            if (EffectiveSize is not (FlareSize.Xs or FlareSize.Sm))
+            {
+                var token = _effectiveDense ? Css.Tokens.DataGridField.RowHeightDense : Css.Tokens.DataGridField.RowHeight;
+                if (ReadRowHeightPx(token) is { } height) return height;
+            }
+            return _effectiveDense ? DenseFallbackVirtualItemSize : FallbackVirtualItemSize;
+        }
+    }
+    private int _effectiveOverscanCount => OverscanCount > 0 ? OverscanCount.Value
+        : _effectiveDense ? DenseOverscanCount : DefaultOverscanCount;
+
+    private float? ReadRowHeightPx(string token, int depth = 0)
+    {
+        var raw = ReadTokenRaw(token);
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        raw = raw.Trim();
+        if (depth < 4 && raw.StartsWith("var(", StringComparison.Ordinal) && raw.EndsWith(')'))
+        {
+            var reference = raw[4..^1].Trim();
+            var comma = reference.IndexOf(',');
+            if (comma >= 0) reference = reference[..comma].Trim();
+            return reference.StartsWith("--", StringComparison.Ordinal)
+                ? ReadRowHeightPx(reference, depth + 1)
+                : null;
+        }
+
+        var scale = 1d;
+        if (raw.EndsWith("px", StringComparison.OrdinalIgnoreCase))
+        {
+            raw = raw[..^2].Trim();
+        }
+        else if (raw.EndsWith("rem", StringComparison.OrdinalIgnoreCase))
+        {
+            raw = raw[..^3].Trim();
+            scale = 16d;
+        }
+
+        if (!double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+            || !(value > 0) || !double.IsFinite(value))
+            return null;
+        var px = value * scale;
+        return px is > 0 and <= float.MaxValue ? (float)px : null;
+    }
 
     // Skeleton rows stand in for the page that is loading, so a skeleton grid keeps the height the
     // data page will have. A page size beyond 50 is capped: a thousand placeholders is not a useful
