@@ -153,4 +153,16 @@ public sealed record IdeTokens
     [CssVar(Names.RibbonCaretSize)] public string RibbonCaretSize { get; init; } = Var(Css.Tokens.Spacing.S8);
     /// <summary>Design override for <c>--flare-ide-toolpanel-title-tracking</c>.</summary>
     [CssVar(Names.ToolPanelTitleTracking)] public string ToolPanelTitleTracking { get; init; } = $"calc({Var(Css.Tokens.Typography.BodySmall.Size)} * 0.02)";
+    /// <summary>Design override for <c>--flare-ide-spacing-0</c>.</summary>
+    [CssVar(Names.Spacing0)] public string Spacing0 { get; init; } = Var(Css.Tokens.Spacing.S0);
+    /// <summary>Design override for <c>--flare-ide-typescale-body-large-font</c>.</summary>
+    [CssVar(Names.TypescaleBodyLargeFont)] public string TypescaleBodyLargeFont { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Font);
+    /// <summary>Design override for <c>--flare-ide-typescale-body-large-weight</c>.</summary>
+    [CssVar(Names.TypescaleBodyLargeWeight)] public string TypescaleBodyLargeWeight { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Weight);
+    /// <summary>Design override for <c>--flare-ide-typescale-body-large-size</c>.</summary>
+    [CssVar(Names.TypescaleBodyLargeSize)] public string TypescaleBodyLargeSize { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Size);
+    /// <summary>Design override for <c>--flare-ide-typescale-body-large-height</c>.</summary>
+    [CssVar(Names.TypescaleBodyLargeHeight)] public string TypescaleBodyLargeHeight { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Height);
+    /// <summary>Design override for <c>--flare-ide-typescale-body-large-spacing</c>.</summary>
+    [CssVar(Names.TypescaleBodyLargeSpacing)] public string TypescaleBodyLargeSpacing { get; init; } = Var(Css.Tokens.Typography.BodyLarge.Spacing);
 }

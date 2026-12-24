@@ -157,4 +157,16 @@ public static class Vars
     public const string RibbonCaretSize = "--flare-ide-ribbon-caret-size";
     /// <summary>CSS custom property <c>--flare-ide-toolpanel-title-tracking</c>.</summary>
     public const string ToolPanelTitleTracking = "--flare-ide-toolpanel-title-tracking";
+    /// <summary>CSS custom property <c>--flare-ide-spacing-0</c>.</summary>
+    public const string Spacing0 = "--flare-ide-spacing-0";
+    /// <summary>CSS custom property <c>--flare-ide-typescale-body-large-font</c>.</summary>
+    public const string TypescaleBodyLargeFont = "--flare-ide-typescale-body-large-font";
+    /// <summary>CSS custom property <c>--flare-ide-typescale-body-large-weight</c>.</summary>
+    public const string TypescaleBodyLargeWeight = "--flare-ide-typescale-body-large-weight";
+    /// <summary>CSS custom property <c>--flare-ide-typescale-body-large-size</c>.</summary>
+    public const string TypescaleBodyLargeSize = "--flare-ide-typescale-body-large-size";
+    /// <summary>CSS custom property <c>--flare-ide-typescale-body-large-height</c>.</summary>
+    public const string TypescaleBodyLargeHeight = "--flare-ide-typescale-body-large-height";
+    /// <summary>CSS custom property <c>--flare-ide-typescale-body-large-spacing</c>.</summary>
+    public const string TypescaleBodyLargeSpacing = "--flare-ide-typescale-body-large-spacing";
 }
