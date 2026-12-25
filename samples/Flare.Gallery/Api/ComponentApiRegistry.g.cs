@@ -58,7 +58,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
-                @"FlareDataGridControl",
+                @"FlareDataGridControl<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -90,7 +90,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareDataGridControl",
+                @"FlareDataGridControl<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -125,7 +125,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
-                @"FlareDataGridControl",
+                @"FlareDataGridControl<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -1713,7 +1713,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareColumnBase",
+                @"FlareColumnBase<TItem>",
                 @"FlareColumnBase",
                 @"ComponentBase",
                 @"object",
@@ -2439,7 +2439,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareDataGridControl",
+                @"FlareDataGridControl<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -2471,7 +2471,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareDataGridControl",
+                @"FlareDataGridControl<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -2500,7 +2500,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareDataGridControl",
+                @"FlareDataGridControl<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -6614,7 +6614,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareSchedulerViewBase",
+                @"FlareSchedulerViewBase<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -6659,7 +6659,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
-                @"FlareSchedulerViewBase",
+                @"FlareSchedulerViewBase<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -6688,7 +6688,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareSchedulerViewBase",
+                @"FlareSchedulerViewBase<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -6771,7 +6771,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareSchedulerViewBase",
+                @"FlareSchedulerViewBase<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -6833,7 +6833,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareSchedulerViewBase",
+                @"FlareSchedulerViewBase<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -6871,7 +6871,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
-                @"FlareSchedulerViewBase",
+                @"FlareSchedulerViewBase<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -6902,7 +6902,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareSchedulerViewBase",
+                @"FlareSchedulerViewBase<TItem>",
                 @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
@@ -8270,7 +8270,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
-                @"FlareField",
+                @"FlareField<string>",
                 @"FlareEditableFieldBase",
                 @"FlareFieldBase",
                 @"FlareLocalizedComponentBase",
@@ -8971,7 +8971,7 @@ public static class ComponentApiRegistry
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
-                @"FlareColumnBase",
+                @"FlareColumnBase<TItem>",
                 @"FlareColumnBase",
                 @"ComponentBase",
                 @"object",

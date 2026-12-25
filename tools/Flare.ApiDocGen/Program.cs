@@ -88,10 +88,14 @@ foreach (var component in components)
 {
     foreach (var baseName in component.Inherits)
     {
-        if (!componentNames.Contains(baseName))
+        // A closed or open generic base (FlareField<string>, FlareColumnBase<TItem>) still names its
+        // component definition (FlareField, FlareColumnBase) for the derived-by backlink.
+        var lt = baseName.IndexOf('<');
+        var definitionName = lt > 0 ? baseName[..lt] : baseName;
+        if (!componentNames.Contains(definitionName))
             continue;
-        if (!derived.TryGetValue(baseName, out var set))
-            derived[baseName] = set = new SortedSet<string>(StringComparer.Ordinal);
+        if (!derived.TryGetValue(definitionName, out var set))
+            derived[definitionName] = set = new SortedSet<string>(StringComparer.Ordinal);
         set.Add(component.Name);
     }
 }

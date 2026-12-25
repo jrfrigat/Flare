@@ -42,7 +42,7 @@ Returns: `Task`.
 
 ## Inheritance
 
-- `FlareSchedulerViewBase`
+- `FlareSchedulerViewBase<TItem>`
 - `FlareLocalizedComponentBase`
 - `FlareComponentBase`
 - `ComponentBase`

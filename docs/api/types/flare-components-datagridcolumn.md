@@ -39,7 +39,8 @@ A column as data: everything FlareDataGrid needs to render, sort, filter and edi
 | `Title` | `string` | `""` | Header text shown in the column heading, and the column's name everywhere else it is referred to by name - the export, the filter menu, the column picker, the aggregate rows and the edit dictionaries. Setting TitleContent changes only what the header cell paints; this string is still required and still carries the identity. |
 | `TitleContent` | `RenderFragment?` | `` | Markup painted in the header cell instead of Title - a unit, an icon, a help affordance. Display only: it does not travel to the export, the filter menu or anywhere else the column is named, because those are text. |
 | `Type` | `ColumnDataType` | `ColumnDataType.Auto` | Semantic data type used for type-aware cell rendering and the default filter editor. Auto (default) infers it from the runtime cell value. |
-| `Value` | `Func<TItem, object?>?` | `` | Value accessor used for cell text, sorting and filtering. |
+| `Value` | `Func<TItem, object?>?` | `` | Value accessor used for cell text, sorting and filtering. Null when the column carries a typed ValueAccessor instead. |
+| `ValueAccessor` | `IDataGridColumnValue<TItem>?` | `` | Typed value accessor used for sorting and filtering, usually created with For. When both this and Value are set, Value supplies display text and this accessor supplies the native comparison; when Value is null, cell text, editing and exports read the value through this accessor. |
 | `Width` | `string?` | `` | Fixed CSS width. |
 
 ## Methods

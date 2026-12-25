@@ -31,7 +31,7 @@ Returns: `Task`.
 
 ## Inheritance
 
-- `FlareDataGridControl`
+- `FlareDataGridControl<TItem>`
 - `FlareLocalizedComponentBase`
 - `FlareComponentBase`
 - `ComponentBase`

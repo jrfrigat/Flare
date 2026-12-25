@@ -49,7 +49,7 @@ This component exposes no documented public methods.
 
 ## Inheritance
 
-- `FlareColumnBase`
+- `FlareColumnBase<TItem>`
 - `FlareColumnBase`
 - `ComponentBase`
 - `object`

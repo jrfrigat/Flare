@@ -27,7 +27,7 @@ This component exposes no documented public methods.
 
 ## Inheritance
 
-- `FlareSchedulerViewBase`
+- `FlareSchedulerViewBase<TItem>`
 - `FlareLocalizedComponentBase`
 - `FlareComponentBase`
 - `ComponentBase`

@@ -28,7 +28,7 @@ This component exposes no documented public methods.
 
 ## Inheritance
 
-- `FlareDataGridControl`
+- `FlareDataGridControl<TItem>`
 - `FlareLocalizedComponentBase`
 - `FlareComponentBase`
 - `ComponentBase`

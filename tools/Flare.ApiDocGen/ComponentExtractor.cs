@@ -306,7 +306,12 @@ internal sealed class ComponentExtractor
     {
         var chain = new List<string>();
         for (var b = type.BaseType; b is not null; b = b.BaseType)
-            chain.Add(b == typeof(object) ? "object" : CleanName(b.Name));
+        {
+            if (b == typeof(object)) chain.Add("object");
+            else if (b.IsGenericType)
+                chain.Add($"{CleanName(b.Name)}<{string.Join(", ", b.GetGenericArguments().Select(TypeNameFormatter.Format))}>");
+            else chain.Add(CleanName(b.Name));
+        }
         return chain;
     }
 

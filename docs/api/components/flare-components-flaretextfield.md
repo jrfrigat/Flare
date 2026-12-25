@@ -91,7 +91,7 @@ Returns: `ValueTask`.
 
 ## Inheritance
 
-- `FlareField`
+- `FlareField<string>`
 - `FlareEditableFieldBase`
 - `FlareFieldBase`
 - `FlareLocalizedComponentBase`
