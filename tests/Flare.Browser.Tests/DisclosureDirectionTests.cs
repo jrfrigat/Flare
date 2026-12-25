@@ -138,19 +138,25 @@ public sealed class DisclosureDirectionTests(BrowserFixture fixture) : IClassFix
 
         var item = page.Locator($".{Css.Classes.Menu.Panel} .{Css.Classes.Menu.Item}").First;
         var label = item.Locator($".{Css.Classes.Menu.ItemLabel}");
+        var slot = item.Locator($".{Css.Classes.Menu.ItemCheck}");
         var icon = page.Locator($".{Css.Classes.Menu.SubmenuIcon}");
 
         var align = await item.EvaluateAsync<string>("el => getComputedStyle(el).textAlign");
         Assert.Equal("start", align);
 
         var box = await item.EvaluateAsync<double[]>(BoxAndPaddingScript);
+        var slotBox = await slot.EvaluateAsync<double[]>("el => { const r = el.getBoundingClientRect(); return [r.left, r.right]; }");
+        var gap = await item.EvaluateAsync<double>(
+            "el => { const s = getComputedStyle(el); return parseFloat(s.columnGap) || parseFloat(s.rowGap) || 0; }");
         var labelLines = await LinesAsync(label);
         Assert.Single(labelLines);
 
         if (rtl)
         {
-            Assert.True(Math.Abs(labelLines[0][1] - (box[1] - box[3])) <= 1.5,
-                $"{themeId} item: label right edge {labelLines[0][1]:0.##} is not the start padding edge {box[1] - box[3]:0.##}");
+            Assert.True(Math.Abs(slotBox[1] - (box[1] - box[3])) <= 1.5,
+                $"{themeId} item: leading slot right edge {slotBox[1]:0.##} is not the start padding edge {box[1] - box[3]:0.##}");
+            Assert.True(Math.Abs(labelLines[0][1] - (slotBox[0] - gap)) <= 1.5,
+                $"{themeId} item: label right edge {labelLines[0][1]:0.##} is not after the leading slot {slotBox[0] - gap:0.##}");
             Assert.Equal(new[] { -1, 0, 0, 1 }, await icon.EvaluateAsync<int[]>(MatrixScript));
             var iconBox = await icon.EvaluateAsync<double[]>("el => { const r = el.getBoundingClientRect(); return [r.left, r.right]; }");
             Assert.True(Math.Abs(iconBox[0] - (box[0] + box[2])) <= 1.5,
@@ -162,8 +168,10 @@ public sealed class DisclosureDirectionTests(BrowserFixture fixture) : IClassFix
         }
         else
         {
-            Assert.True(Math.Abs(labelLines[0][0] - (box[0] + box[2])) <= 1.5,
-                $"{themeId} item: label left edge {labelLines[0][0]:0.##} is not the start padding edge {box[0] + box[2]:0.##}");
+            Assert.True(Math.Abs(slotBox[0] - (box[0] + box[2])) <= 1.5,
+                $"{themeId} item: leading slot left edge {slotBox[0]:0.##} is not the start padding edge {box[0] + box[2]:0.##}");
+            Assert.True(Math.Abs(labelLines[0][0] - (slotBox[1] + gap)) <= 1.5,
+                $"{themeId} item: label left edge {labelLines[0][0]:0.##} is not after the leading slot {slotBox[1] + gap:0.##}");
             Assert.Equal(new[] { 1, 0, 0, 1 }, await icon.EvaluateAsync<int[]>(MatrixScript));
             var iconBox = await icon.EvaluateAsync<double[]>("el => { const r = el.getBoundingClientRect(); return [r.left, r.right]; }");
             Assert.True(Math.Abs(iconBox[1] - (box[1] - box[3])) <= 1.5,
