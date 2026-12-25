@@ -3,7 +3,7 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
-## [0.74.0] - 2026-12-23
+## [0.74.0] - 2026-12-25
 
 ### Added
 
