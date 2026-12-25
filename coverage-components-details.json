@@ -1,0 +1,95 @@
+{
+  "group": "components",
+  "sourceLineUnion": {
+    "covered": 19897,
+    "valid": 23921,
+    "percent": 83.18
+  },
+  "perTfm": {
+    "net10.0": {
+      "covered": 19894,
+      "valid": 23918,
+      "percent": 83.18,
+      "branchCovered": 13605,
+      "branchValid": 18096
+    },
+    "net11.0": {
+      "covered": 19894,
+      "valid": 23918,
+      "percent": 83.18,
+      "branchCovered": 13605,
+      "branchValid": 18096
+    },
+    "net8.0": {
+      "covered": 19893,
+      "valid": 23917,
+      "percent": 83.18,
+      "branchCovered": 13601,
+      "branchValid": 18092
+    },
+    "net9.0": {
+      "covered": 19894,
+      "valid": 23918,
+      "percent": 83.18,
+      "branchCovered": 13605,
+      "branchValid": 18096
+    }
+  },
+  "categories": {
+    "authored": {
+      "Files": 447,
+      "Valid": 23921,
+      "Covered": 19897
+    },
+    "generated": {
+      "Files": 6,
+      "Valid": 18470,
+      "Covered": 8
+    }
+  },
+  "observedModules": [
+    "Flare.Abstractions",
+    "Flare.Components",
+    "Flare.Icons",
+    "Flare.Icons.FluentUI.Svg",
+    "Flare.Icons.FontAwesome.Symbols",
+    "Flare.Icons.MaterialDesign3.Svg",
+    "Flare.Icons.MaterialDesign3.Symbols",
+    "Flare.Infrastructure",
+    "Flare.Theming"
+  ],
+  "missingModules": [
+    "Flare",
+    "Flare.Components.Barcode",
+    "Flare.Components.Carousel",
+    "Flare.Components.Gantt",
+    "Flare.Components.IDE",
+    "Flare.Components.Kanban",
+    "Flare.Components.LikeC4",
+    "Flare.Components.Media",
+    "Flare.Components.QrCode",
+    "Flare.Components.Query",
+    "Flare.Components.RichTextEditor",
+    "Flare.Components.Scheduler",
+    "Flare.Components.Scheduler.Ical",
+    "Flare.Components.Transfer",
+    "Flare.Icons.MaterialDesign2.Svg",
+    "Flare.Icons.MaterialDesign2.Symbols",
+    "Flare.Theme.Aero",
+    "Flare.Theme.FluentUI2",
+    "Flare.Theme.FluentUI2.Tokens",
+    "Flare.Theme.LiquidGlass",
+    "Flare.Theme.MaterialDesign2",
+    "Flare.Theme.MaterialDesign3",
+    "Flare.Theme.MaterialDesign3.Tokens",
+    "Flare.Theme.MaterialDesign3Expressive",
+    "Flare.Theme.VisualStudio"
+  ],
+  "missingProjects": [],
+  "missingTfms": [],
+  "partial": false,
+  "inputs": {
+    "files": 4,
+    "projects": 1
+  }
+}
