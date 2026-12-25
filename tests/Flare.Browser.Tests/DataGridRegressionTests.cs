@@ -11,14 +11,13 @@ namespace Flare.Browser.Tests;
 /// </summary>
 public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
-    private async Task<(IBrowserContext Context, IPage Page)> OpenAsync(string route, string? initScript = null)
+    private async Task<(IBrowserContext Context, IPage Page)> OpenAsync(string route)
     {
         var context = await fixture.Browser.NewContextAsync(new()
         {
             ViewportSize = new() { Width = 1280, Height = 900 }
         });
         var page = await context.NewPageAsync();
-        if (initScript is not null) await page.AddInitScriptAsync(initScript);
         await page.GotoAsync($"{fixture.BaseUrl}{route}");
         await page.WaitForSelectorAsync("[data-flare-theme]");
         await page.EvaluateAsync("async () => { await document.fonts.ready; }");
@@ -222,56 +221,6 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
                 null, new() { Timeout = 20_000 });
             await Expect(rows).ToHaveCountAsync(expected);
         }
-    }
-
-    [Fact]
-    public async Task VirtualWindow_FirstPaintStaysSmall_AndScrollingReachesTheLastRow()
-    {
-        const string observe = """
-            (() => {
-                window.__maxVirtualRows = 0;
-                const count = () => {
-                    const grid = document.querySelector('#virtual-grid');
-                    if (!grid) return;
-                    const n = grid.querySelectorAll('tbody tr.flare-datagrid__row').length;
-                    if (n > window.__maxVirtualRows) window.__maxVirtualRows = n;
-                };
-                new MutationObserver(count).observe(document, { childList: true, subtree: true });
-            })();
-            """;
-        var (context, page) = await OpenAsync("/datagrid-regressions", observe);
-        await using var _ = context;
-
-        var grid = page.Locator($"#virtual-grid .{DataGrid.Root}");
-        var rows = grid.Locator($"tbody tr.{DataGrid.Row}");
-        await Expect(rows.First).ToBeVisibleAsync();
-
-        // The first paint is an estimated window, not the old fixed 200 rows.
-        var maxRows = await page.EvaluateAsync<int>("() => window.__maxVirtualRows");
-        Assert.True(maxRows is > 0 and < 60, $"The first paint rendered up to {maxRows} rows.");
-        var before = grid.Locator("tr[data-flare-virtual-spacer='before']");
-        Assert.Equal("500", await before.GetAttributeAsync("data-flare-window-total"));
-
-        var wrapper = grid.Locator($".{DataGrid.Wrapper}");
-        await wrapper.EvaluateAsync("el => { el.scrollTop = el.scrollHeight; }");
-        await page.WaitForFunctionAsync(
-            "() => { const w = document.querySelector('#virtual-grid ." + DataGrid.Wrapper + "');"
-            + " if (!w) return false; const s = w.querySelector('tr[data-flare-virtual-spacer=\"before\"]');"
-            + " return s && Number(s.dataset.flareWindowStart || '0') > 400; }",
-            null, new() { Timeout = 20_000 });
-
-        Assert.InRange(await rows.CountAsync(), 1, 60);
-        await Expect(rows.Last).ToContainTextAsync("Row 500");
-
-        await wrapper.EvaluateAsync("el => { el.scrollTop = 0; }");
-        await page.WaitForFunctionAsync(
-            "() => { const w = document.querySelector('#virtual-grid ." + DataGrid.Wrapper + "');"
-            + " if (!w) return false; const s = w.querySelector('tr[data-flare-virtual-spacer=\"before\"]');"
-            + " return s && Number(s.dataset.flareWindowStart || '0') === 0; }",
-            null, new() { Timeout = 20_000 });
-
-        Assert.InRange(await rows.CountAsync(), 1, 60);
-        await Expect(rows.First).ToContainTextAsync("Row 001");
     }
 
     [Fact]

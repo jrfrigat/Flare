@@ -1,4 +1,3 @@
-using System.Globalization;
 using Flare.Components.Resources;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -495,8 +494,9 @@ public class FlareDataGridColumnPickerTests : FlareTestContext
     //
     // Which set that is depends on the page size, and both answers are asserted here: with no paging the
     // set is everything, and with a page size it is the page - reachable past its end through the pager,
-    // which is the part the bug did not have. The scroll window itself renders only its first window in
-    // bUnit (there is no JS measurement), so the source size is read from the window's total marker.
+    // which is the part the bug did not have.
+    // bUnit has no JS measurement, so Virtualize here renders every item it is given: that is exactly
+    // what makes the count a usable assertion about the SOURCE.
     [Theory]
     [InlineData(null, 100)]
     [InlineData(0, 100)]
@@ -513,11 +513,7 @@ public class FlareDataGridColumnPickerTests : FlareTestContext
             if (pageSize is not null) p.Add(x => x.PageSize, pageSize.Value);
         });
 
-        var rows = cut.FindAll($"tr.{Css.Classes.DataGrid.Row}");
-        var before = cut.Find("tr[data-flare-virtual-spacer='before']");
-        Assert.Equal(expectedRows.ToString(CultureInfo.InvariantCulture), before.GetAttribute("data-flare-window-total"));
-        Assert.InRange(rows.Count, 1, expectedRows);
-        if (expectedRows == 100) Assert.True(rows.Count < expectedRows, "The first render must be a window, not the whole set.");
+        Assert.Equal(expectedRows, cut.FindAll($"tr.{Css.Classes.DataGrid.Row}").Count);
         // Every row past the window is reachable: by scrolling when there is one page, by the pager when
         // there are several.
         if (expectedRows < 100)
@@ -578,7 +574,7 @@ public class FlareDataGridColumnPickerTests : FlareTestContext
         cut.Find($"th.{Css.Classes.DataGrid.Th}").Click();   // descending
 
         var rows = cut.FindAll($"tr.{Css.Classes.DataGrid.Row}");
-        Assert.True(rows.Count is > 0 and < 100, "The grid renders a window, not all 100 rows.");
+        Assert.Equal(100, rows.Count);
         Assert.Contains("R100", rows[0].TextContent);      // the last item is now first
     }
 }

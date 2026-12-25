@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The simple client-side virtual path of `FlareDataGrid` (`Virtual="true"` over a plain item list) is back on Blazor's `Virtualize` with a fixed `ItemSize`; the scroll-driven measured-height virtual window introduced in 0.74.0 is removed from the release and continues on a separate branch until it is stabilized and covered with tests (TASK-1366). The public `OnVirtualWindowGeometry`, `OnVirtualWindowScroll` and `IDataGridJsService` virtual-window methods are removed with it.
+
 ## [0.74.2] - 2026-12-26
 
 ### Fixed

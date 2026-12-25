@@ -6,9 +6,8 @@ namespace Flare.Components.Services;
 
 /// <summary>
 /// Typed JS-interop for <c>FlareDataGrid</c>'s DOM-level helpers in the global <c>flare-components.js</c>
-/// bundle: column-resize handles, sticky (frozen) column offset recalculation, infinite-scroll
-/// observation and the scroll-driven virtual row window. Inject instead of calling
-/// <see cref="IJSRuntime"/> directly.
+/// bundle: column-resize handles, sticky (frozen) column offset recalculation and infinite-scroll
+/// observation. Inject instead of calling <see cref="IJSRuntime"/> directly.
 /// </summary>
 public interface IDataGridJsService
 {
@@ -42,21 +41,4 @@ public interface IDataGridJsService
 
     /// <summary>Stops observing the infinite-scroll <paramref name="sentinel"/>.</summary>
     ValueTask DisposeInfiniteAsync(ElementReference sentinel);
-
-    /// <summary>Attaches the scroll-driven virtual row window to the grid's scroll container.</summary>
-    /// <param name="wrapper">The grid's scroll container.</param>
-    /// <param name="dotNetRef">Reference whose <c>OnVirtualWindowGeometry</c> is invoked with the row
-    /// range and spacer heights computed from measured row heights.</param>
-    /// <param name="itemSize">Fallback row height in pixels until rendered rows are measured.</param>
-    ValueTask InitVirtualWindowAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
-        ElementReference wrapper, DotNetObjectReference<T> dotNetRef, float itemSize) where T : class => ValueTask.CompletedTask;
-
-    /// <summary>Updates the fallback row height of an attached scroll-driven virtual row window.</summary>
-    /// <param name="wrapper">The grid's scroll container.</param>
-    /// <param name="itemSize">Fallback row height in pixels.</param>
-    ValueTask UpdateVirtualWindowItemSizeAsync(ElementReference wrapper, float itemSize) => ValueTask.CompletedTask;
-
-    /// <summary>Detaches the scroll-driven virtual row window from <paramref name="wrapper"/>.</summary>
-    /// <param name="wrapper">The grid's scroll container.</param>
-    ValueTask DisposeVirtualWindowAsync(ElementReference wrapper) => ValueTask.CompletedTask;
 }

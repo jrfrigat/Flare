@@ -226,29 +226,6 @@ Returns: `Task`.
 | `key` | `string` | The stable key of the resized column. |
 | `width` | `double` | The new width in pixels. |
 
-### `OnVirtualWindowGeometry(int start, int end, double beforeHeight, double afterHeight)`
-
-Invoked from JS with the row window and spacer heights computed from the measured heights of the rows, so rows of different heights keep stable positions while scrolling.
-Returns: `Task`.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `start` | `int` | Index of the first row to render. |
-| `end` | `int` | Exclusive index of the last row to render. |
-| `beforeHeight` | `double` | Height in pixels of the spacer row above the window. |
-| `afterHeight` | `double` | Height in pixels of the spacer row below the window. |
-
-### `OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)`
-
-Invoked from JS when the scroll position, visible row count or measured row height changes in the uniform-height window; shifts the rendered window to keep the overscan above and below. JS now reports exact measured geometry through OnVirtualWindowGeometry; this entry point keeps the uniform-height contract available to direct callers.
-Returns: `Task`.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `firstVisible` | `int` | Index of the first row at the top of the viewport. |
-| `visibleCount` | `int` | Number of rows the viewport can show, with a one-row margin. |
-| `rowHeight` | `float` | Row height in pixels, applied to every spacer row. |
-
 ### `RefreshAsync()`
 
 Re-runs the query: reloads the page from the items provider, or re-filters and re-sorts the local Items.
