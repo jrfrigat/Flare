@@ -301,7 +301,7 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
         await page.Mouse.DownAsync();
         await page.Mouse.MoveAsync((float)(box.X + box.Width * 0.35), y, new() { Steps = 12 });
         var draggingWhileSelecting = await page.EvaluateAsync<bool>(
-            "() => !!document.querySelector('.flare-draggable--dragging, .flare-drag-preview')");
+            $"() => !!document.querySelector('.{Drag.ItemDragging}, .{Drag.Preview}')");
         await page.Mouse.UpAsync();
 
         Assert.False(draggingWhileSelecting, "Dragging across the filter input started a drag-and-drop.");
