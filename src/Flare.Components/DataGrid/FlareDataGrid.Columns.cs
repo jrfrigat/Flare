@@ -472,8 +472,8 @@ public partial class FlareDataGrid<TItem>
         var sortSelectors = CompositeSortSelectors();
         var filterSelectors = CompositeFilterSelectors();
         var columnValues = CompositeColumnValues();
-        Dictionary<string, Comparison<TItem>>? comparers = null;
-        Dictionary<string, Func<TItem, string, bool>>? filters = null;
+        var comparers = CompositeSortComparers();
+        var filters = CompositeColumnFilters();
         Dictionary<string, ColumnDataType>? types = null;
         foreach (var c in _gridColumns)
         {
@@ -483,8 +483,8 @@ public partial class FlareDataGrid<TItem>
                 filterSelectors.TryAdd(c.Key, selector);
             }
             if (c.ValueAccessor is { } typed) (columnValues ??= new(StringComparer.Ordinal)).TryAdd(c.Key, typed);
-            if (c.SortComparison is not null) (comparers ??= new(StringComparer.Ordinal))[c.Key] = c.SortComparison;
-            if (c.FilterFunc is not null) (filters ??= new(StringComparer.Ordinal))[c.Key] = c.FilterFunc;
+            if (c.SortComparison is not null) (comparers ??= new(StringComparer.Ordinal)).TryAdd(c.Key, c.SortComparison);
+            if (c.FilterFunc is not null) (filters ??= new(StringComparer.Ordinal)).TryAdd(c.Key, c.FilterFunc);
             // Resolve the type once (Auto samples the data) so the pipeline can compare numbers/dates by value.
             var type = ResolveColumnDataType(c.Key, c.Type);
             if (type is not (ColumnDataType.Text or ColumnDataType.Auto))

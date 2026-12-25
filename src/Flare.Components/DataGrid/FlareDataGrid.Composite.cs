@@ -84,6 +84,30 @@ public partial class FlareDataGrid<TItem>
         return map;
     }
 
+    // Custom comparisons of composite fields, keyed like their synthetic sort columns.
+    private Dictionary<string, Comparison<TItem>>? CompositeSortComparers()
+    {
+        Dictionary<string, Comparison<TItem>>? map = null;
+        foreach (var host in _gridColumns.Where(c => c.IsComposite))
+            foreach (var row in host.CompositeRows!)
+                foreach (var field in row.Fields.Cast<FlareColumnBase<TItem>>())
+                    if (field.Sortable && field.SortComparison is { } comparer)
+                        (map ??= new(StringComparer.Ordinal)).TryAdd(CompositeFieldKey(host, field), comparer);
+        return map;
+    }
+
+    // Custom filter predicates of composite fields, keyed like their synthetic filter columns.
+    private Dictionary<string, Func<TItem, string, bool>>? CompositeColumnFilters()
+    {
+        Dictionary<string, Func<TItem, string, bool>>? map = null;
+        foreach (var host in _gridColumns.Where(c => c.IsComposite))
+            foreach (var row in host.CompositeRows!)
+                foreach (var field in row.Fields.Cast<FlareColumnBase<TItem>>())
+                    if (field.Filterable && field.FilterFunc is { } predicate)
+                        (map ??= new(StringComparer.Ordinal)).TryAdd(CompositeFieldKey(host, field), predicate);
+        return map;
+    }
+
     // Find a composite field by its namespaced filter/sort key ("Host/Field").
     private FlareColumnBase<TItem>? CompositeFieldByKey(string key)
     {
