@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.JSInterop;
 
 namespace Flare.Components;
@@ -7,10 +8,13 @@ namespace Flare.Components;
 // scroll position every frame instead, keeping the overscan above and below the visible rows.
 public partial class FlareDataGrid<TItem>
 {
-    private const int InitialVirtualWindowMinRows = 200;
+    // Before the first JS measurement the viewport is estimated: from a plain CSS Height when one is
+    // given, otherwise from a typical viewport. The scroll extent lives in the spacer rows, so the
+    // initial window only has to cover the visible area (plus overscan) instead of a fixed 200 rows.
+    private const float InitialViewportHeightEstimate = 800f;
+    private const int InitialVirtualWindowMinVisibleRows = 1;
 
-    private int _virtualWindowStart;
-    private int _virtualWindowCapacity;
+    private int _virtualWindowFirstVisible;
     private int _virtualWindowVisibleCount;
     private float _virtualRowHeight;
     private float _virtualWindowItemSize;
@@ -25,17 +29,6 @@ public partial class FlareDataGrid<TItem>
         && !_infiniteMode
         && _provider is null
         && RowDetailTemplate is null;
-
-    private int InitialVirtualWindowCapacity
-    {
-        get
-        {
-            var capacity = 2L * _effectiveOverscanCount + 1;
-            return capacity <= InitialVirtualWindowMinRows
-                ? InitialVirtualWindowMinRows
-                : capacity > int.MaxValue ? int.MaxValue : (int)capacity;
-        }
-    }
 
     private readonly struct VirtualWindow(int start, int end, int total, float rowHeight)
     {
@@ -53,19 +46,61 @@ public partial class FlareDataGrid<TItem>
         if (!(rowHeight > 0f) || !float.IsFinite(rowHeight)) rowHeight = FallbackVirtualItemSize;
         if (total <= 0) return new VirtualWindow(0, 0, 0, rowHeight);
 
-        var capacity = _virtualWindowVisibleCount > 0
-            ? VirtualWindowCapacity(total, _virtualWindowVisibleCount, _effectiveOverscanCount)
-            : InitialVirtualWindowCapacity;
-        if (capacity > total) capacity = total;
-        if (capacity < 1) capacity = 1;
-        var start = Math.Clamp(_virtualWindowStart, 0, total - capacity);
-        return new VirtualWindow(start, start + capacity, total, rowHeight);
+        var visibleCount = _virtualWindowVisibleCount > 0
+            ? _virtualWindowVisibleCount
+            : EstimateInitialVisibleRowCount(rowHeight);
+        return BuildVirtualWindow(total, _virtualWindowFirstVisible, visibleCount, _effectiveOverscanCount, rowHeight);
     }
 
-    private static int VirtualWindowCapacity(int total, int visibleCount, int overscan)
+    // The window covers the visible rows plus overscan on each side that exists: at the top or bottom
+    // of the list the missing side is not rendered, so the first paint and the edges stay lean.
+    private static VirtualWindow BuildVirtualWindow(int total, int firstVisible, int visibleCount, int overscan, float rowHeight)
     {
-        var desired = Math.Max(1L, visibleCount) + 2L * overscan;
-        return (int)Math.Min(total, Math.Min(int.MaxValue, desired));
+        var first = Math.Clamp(firstVisible, 0, Math.Max(0, total - 1));
+        var visible = Math.Max(1, visibleCount);
+        var start = Math.Max(0L, (long)first - overscan);
+        var end = Math.Min((long)total, (long)first + visible + overscan);
+        return new VirtualWindow((int)start, (int)end, total, rowHeight);
+    }
+
+    private int EstimateInitialVisibleRowCount(float rowHeight)
+    {
+        var viewportHeight = InitialViewportHeightEstimate;
+        if (TryReadCssLengthPx(_effectiveHeight, out var height)) viewportHeight = height;
+        if (!(rowHeight > 0f) || !float.IsFinite(rowHeight)) rowHeight = FallbackVirtualItemSize;
+        var rows = Math.Ceiling((double)viewportHeight / rowHeight);
+        if (rows < InitialVirtualWindowMinVisibleRows) rows = InitialVirtualWindowMinVisibleRows;
+        return rows >= int.MaxValue ? int.MaxValue : (int)rows;
+    }
+
+    private static bool TryReadCssLengthPx(string? css, out float pixels)
+    {
+        pixels = 0f;
+        if (string.IsNullOrWhiteSpace(css)) return false;
+        var text = css.AsSpan().Trim();
+        var scale = 1d;
+        if (text.EndsWith("px", StringComparison.OrdinalIgnoreCase))
+        {
+            text = text[..^2].Trim();
+        }
+        else if (text.EndsWith("rem", StringComparison.OrdinalIgnoreCase)
+                 || text.EndsWith("em", StringComparison.OrdinalIgnoreCase))
+        {
+            text = text[..^3].Trim();
+            scale = 16d;
+        }
+        else
+        {
+            return false;
+        }
+
+        if (!double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+            || !(value > 0) || !double.IsFinite(value))
+            return false;
+        var px = value * scale;
+        if (!(px > 0) || px > float.MaxValue) return false;
+        pixels = (float)px;
+        return true;
     }
 
     private static string VirtualSpacerHeight(int rowCount, float rowHeight)
@@ -81,15 +116,12 @@ public partial class FlareDataGrid<TItem>
     {
         if (!_useScrollWindow) return;
         var total = _pageItems.Count;
-        var overscan = _effectiveOverscanCount;
-        var capacity = VirtualWindowCapacity(total, visibleCount, overscan);
-        var maxStart = Math.Max(0, total - capacity);
-        var start = (int)Math.Clamp((long)firstVisible - overscan, 0, maxStart);
+        var first = Math.Clamp(firstVisible, 0, Math.Max(0, total - 1));
+        var visible = Math.Max(1, visibleCount);
 
-        var changed = _virtualWindowStart != start || _virtualWindowCapacity != capacity;
-        _virtualWindowStart = start;
-        _virtualWindowCapacity = capacity;
-        _virtualWindowVisibleCount = visibleCount;
+        var changed = _virtualWindowFirstVisible != first || _virtualWindowVisibleCount != visible;
+        _virtualWindowFirstVisible = first;
+        _virtualWindowVisibleCount = visible;
 
         if (float.IsFinite(rowHeight) && rowHeight >= 1f && rowHeight <= 1000f
             && (_virtualRowHeight <= 0f || Math.Abs(_virtualRowHeight - rowHeight) >= 0.25f))
@@ -144,8 +176,7 @@ public partial class FlareDataGrid<TItem>
         catch (JSException) { }
         _virtualWindowAttached = false;
         _virtualWindowItemSize = 0f;
-        _virtualWindowStart = 0;
-        _virtualWindowCapacity = 0;
+        _virtualWindowFirstVisible = 0;
         _virtualWindowVisibleCount = 0;
         _virtualRowHeight = 0f;
     }

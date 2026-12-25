@@ -21,6 +21,7 @@ All notable changes to Flare are documented here. This project adheres to
 - The tab panels' block padding at Top and Bottom placement now comes from `TabsTokens.PanelPaddingBlock` (`--flare-tabs-panel-padding-block`), defaulting to the same 16px, so a theme can adjust or remove the gap between the tab bar and the panels without CSS overrides.
 - Tree rows and list items now take weight, line-height and letter spacing from the complete BodyLarge role at the default step; previously only font family and size were set and the rest inherited.
 - The simple client-side virtual path of `FlareDataGrid` (no grouping, infinite scroll, provider, banded composite or row detail) now renders its rows through a scroll-driven window that shifts with the scroll position and replenishes the overscan above and below, so fast scrolling no longer exposes empty spacer rows. Grouped, infinite-scroll, provider, banded-composite and row-detail modes keep Blazor's `Virtualize`.
+- The scroll-driven virtual window of `FlareDataGrid` now starts from an estimated visible range instead of a fixed 200 rows - the declared `Height` when it is a plain length, otherwise an 800px viewport estimate, divided by the theme row height - and renders overscan only on the sides that exist at the current scroll position, so the first paint of a wide grid no longer puts thousands of off-screen cells into the DOM. The spacer rows still hold the full scroll extent.
 
 ### Fixed
 
