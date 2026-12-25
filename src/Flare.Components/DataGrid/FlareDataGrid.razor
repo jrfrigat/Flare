@@ -517,14 +517,16 @@
                             data-flare-virtual-spacer="before"
                             data-flare-window-start="@rowWindow.Start"
                             data-flare-window-total="@rowWindow.Total"
-                            style="@VirtualSpacerHeight(rowWindow.Start, rowWindow.RowHeight)"></tr>
+                            data-flare-window-overscan="@_effectiveOverscanCount"
+                            data-flare-window-revision="@_dataRevision"
+                            style="@VirtualSpacerHeight(rowWindow.BeforeHeight)"></tr>
                         @for (var i = rowWindow.Start; i < rowWindow.End; i++)
                         {
                             @DataRow(new IndexedRow<TItem>(i, _pageItems[i]))
                         }
                         <tr aria-hidden="true" class="@Css.Classes.DataGrid.VirtualSpacer"
                             data-flare-virtual-spacer="after"
-                            style="@VirtualSpacerHeight(rowWindow.Total - rowWindow.End, rowWindow.RowHeight)"></tr>
+                            style="@VirtualSpacerHeight(rowWindow.AfterHeight)"></tr>
                     }
                     else
                     {

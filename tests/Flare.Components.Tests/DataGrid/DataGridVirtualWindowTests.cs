@@ -130,4 +130,67 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
         Assert.Contains("R100", cut.FindAll($"tr.{Css.Classes.DataGrid.Row}")[^1].TextContent, StringComparison.Ordinal);
         Assert.True(RowCount(cut) <= 100);
     }
+
+    [Fact]
+    public async Task GeometryCallback_RendersTheExactRangeAndSpacerHeights()
+    {
+        var cut = RenderGrid(height: "400px", itemSize: 40f, overscan: 5);
+
+        await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowGeometry(30, 52, 1234.5, 28900.25));
+
+        var rows = cut.FindAll($"tr.{Css.Classes.DataGrid.Row}");
+        Assert.Equal(22, rows.Count);
+        Assert.Equal("30", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.Contains("R31", rows[0].TextContent, StringComparison.Ordinal);
+        Assert.Contains("R52", rows[^1].TextContent, StringComparison.Ordinal);
+        Assert.Contains("height:1234.5px", SpacerStyle(cut, "before"), StringComparison.Ordinal);
+        Assert.Contains("height:28900.25px", SpacerStyle(cut, "after"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task GeometryCallback_ClampsTheRangeAndRejectsInvalidHeights()
+    {
+        var cut = RenderGrid(height: "400px", itemSize: 40f, overscan: 5);
+
+        // The end past the set is clamped, NaN and negative spacer heights become zero.
+        await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowGeometry(950, 5000, double.NaN, -12.5));
+        Assert.Equal("950", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.Equal(50, RowCount(cut));
+        Assert.Contains("height:0px", SpacerStyle(cut, "before"), StringComparison.Ordinal);
+        Assert.Contains("height:0px", SpacerStyle(cut, "after"), StringComparison.Ordinal);
+
+        // An end before the start still leaves one row so the window can be measured.
+        await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowGeometry(700, 650, 10, 20));
+        Assert.Equal("700", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.Equal(1, RowCount(cut));
+        Assert.Contains("R701", cut.Find($"tr.{Css.Classes.DataGrid.Row}").TextContent, StringComparison.Ordinal);
+        Assert.Contains("height:10px", SpacerStyle(cut, "before"), StringComparison.Ordinal);
+        Assert.Contains("height:20px", SpacerStyle(cut, "after"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task MeasuredGeometry_IsDroppedWhenTheRowSetChanges()
+    {
+        var cut = RenderGrid(height: "400px", itemSize: 40f, overscan: 5);
+        await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowGeometry(30, 45, 1200, 38000));
+        Assert.Equal("30", WindowAttribute(cut, "data-flare-window-start"));
+        var before = cut.Find("tr[data-flare-virtual-spacer='before']");
+        Assert.Equal("5", before.GetAttribute("data-flare-window-overscan"));
+        var revision = before.GetAttribute("data-flare-window-revision");
+
+        var smaller = Data.Take(100).ToList();
+        cut.Render(p => p
+            .Add(x => x.Items, smaller)
+            .Add(x => x.Virtual, true)
+            .Add(x => x.Height, "400px")
+            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.OverscanCount, 5)
+            .Add(x => x.Columns, Columns()));
+
+        // The old geometry belongs to the previous set: the fallback estimate renders instead and
+        // the revision marker moves so JS rebuilds its height cache.
+        Assert.Equal("100", WindowAttribute(cut, "data-flare-window-total"));
+        Assert.Equal("0", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.NotEqual(revision, cut.Find("tr[data-flare-virtual-spacer='before']").GetAttribute("data-flare-window-revision"));
+    }
 }

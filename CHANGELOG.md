@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- The scroll-driven virtual window of `FlareDataGrid` (client-side `Virtual="true"`) now measures every row instead of re-sizing all spacer rows from the average height of the current window, so rows of different heights (wrapped text, content-sized cells, cell templates) scroll smoothly without the visible rows jumping, the window moving back, or the scroll height changing on every scroll step. JS reports the exact row range and spacer heights to .NET through `OnVirtualWindowGeometry` and keeps the top visible row anchored when row heights change.
+
 ## [0.74.1] - 2026-12-25
 
 ### Added

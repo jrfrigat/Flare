@@ -45,8 +45,8 @@ public interface IDataGridJsService
 
     /// <summary>Attaches the scroll-driven virtual row window to the grid's scroll container.</summary>
     /// <param name="wrapper">The grid's scroll container.</param>
-    /// <param name="dotNetRef">Reference whose <c>OnVirtualWindowScroll</c> is invoked with the first
-    /// visible row index, visible row count and measured row height.</param>
+    /// <param name="dotNetRef">Reference whose <c>OnVirtualWindowGeometry</c> is invoked with the row
+    /// range and spacer heights computed from measured row heights.</param>
     /// <param name="itemSize">Fallback row height in pixels until rendered rows are measured.</param>
     ValueTask InitVirtualWindowAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
         ElementReference wrapper, DotNetObjectReference<T> dotNetRef, float itemSize) where T : class => ValueTask.CompletedTask;

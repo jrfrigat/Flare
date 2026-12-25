@@ -1,10 +1,11 @@
 @* Plain client-side virtualization: the whole list is handed to the grid, Virtual="true" renders only
    the rows in view. No pager appears - Virtual and pagination are alternatives, not a pair. This is the
-   configuration a client-side grid falls into by default, so it is the one worth seeing scroll. *@
+   configuration a client-side grid falls into by default, so it is the one worth seeing scroll. Some
+   station names wrap in the narrow column, so row heights vary and the window keeps them steady. *@
 <FlareDataGrid Items="@_readings" Virtual="true" Height="360px" Striped="true">
     <Columns>
         <FlareColumn Title="#" Field="@(r => r.Id)" Width="80px" Frozen="true" />
-        <FlareColumn Title="Station" Field="@(r => r.Station)" Sortable="true" />
+        <FlareColumn Title="Station" Field="@(r => r.Station)" Sortable="true" Width="200px" />
         <FlareColumn Title="Recorded" Field="@(r => r.Recorded.ToString("yyyy-MM-dd HH:mm"))" Sortable="true" SortKey="Recorded" />
         <FlareColumn Title="Temp, C" Field="@(r => r.Celsius.ToString("F1"))" Width="120px" Sortable="true" SortKey="Celsius" />
         <FlareColumn Title="Humidity, %" Field="@(r => r.Humidity)" Width="130px" Sortable="true" />
@@ -15,7 +16,8 @@
     private sealed record Reading(int Id, string Station, DateTime Recorded, double Celsius, int Humidity);
 
     private static readonly string[] _stations =
-        ["Northgate", "Harbour", "Old Mill", "Airport", "Riverside", "Summit", "Depot"];
+        ["Northgate", "Harbour Logistics Terminal", "Old Mill", "Airport Cargo Hub",
+         "Riverside Cold Storage", "Summit", "Depot 7"];
 
     private readonly List<Reading> _readings = BuildReadings();
 

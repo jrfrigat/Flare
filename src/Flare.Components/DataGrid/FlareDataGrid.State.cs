@@ -350,6 +350,10 @@ public partial class FlareDataGrid<TItem>
         _sortedCache = null;
         _unpagedMemo = null;
         InvalidateDistinctValues();
+        // The measured virtual-window geometry belongs to the previous row set; the next render falls
+        // back to the estimate until JS rebuilds its height cache for the revised rows.
+        _dataRevision++;
+        _virtualWindowHasGeometry = false;
     }
 
     private List<TItem> Sorted()

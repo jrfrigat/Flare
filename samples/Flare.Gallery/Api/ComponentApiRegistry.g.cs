@@ -2332,12 +2332,20 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"key", @"string", @"The stable key of the resized column."),
                         new ApiMethodParameter(@"width", @"double", @"The new width in pixels."),
                     }),
-                new ApiMethodInfo(@"OnVirtualWindowScroll", @"OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)", @"Task", null, @"Invoked from JS when the window's scroll position, visible row count or measured row height changes; shifts the rendered window to keep the overscan above and below.",
+                new ApiMethodInfo(@"OnVirtualWindowGeometry", @"OnVirtualWindowGeometry(int start, int end, double beforeHeight, double afterHeight)", @"Task", null, @"Invoked from JS with the row window and spacer heights computed from the measured heights of the rows, so rows of different heights keep stable positions while scrolling.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"start", @"int", @"Index of the first row to render."),
+                        new ApiMethodParameter(@"end", @"int", @"Exclusive index of the last row to render."),
+                        new ApiMethodParameter(@"beforeHeight", @"double", @"Height in pixels of the spacer row above the window."),
+                        new ApiMethodParameter(@"afterHeight", @"double", @"Height in pixels of the spacer row below the window."),
+                    }),
+                new ApiMethodInfo(@"OnVirtualWindowScroll", @"OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)", @"Task", null, @"Invoked from JS when the scroll position, visible row count or measured row height changes in the uniform-height window; shifts the rendered window to keep the overscan above and below. JS now reports exact measured geometry through OnVirtualWindowGeometry; this entry point keeps the uniform-height contract available to direct callers.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"firstVisible", @"int", @"Index of the first row at the top of the viewport."),
                         new ApiMethodParameter(@"visibleCount", @"int", @"Number of rows the viewport can show, with a one-row margin."),
-                        new ApiMethodParameter(@"rowHeight", @"float", @"Measured row height in pixels."),
+                        new ApiMethodParameter(@"rowHeight", @"float", @"Row height in pixels, applied to every spacer row."),
                     }),
                 new ApiMethodInfo(@"RefreshAsync", @"RefreshAsync()", @"Task", null, @"Re-runs the query: reloads the page from the items provider, or re-filters and re-sorts the local Items.",
                     System.Array.Empty<ApiMethodParameter>()),
