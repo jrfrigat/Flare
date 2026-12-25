@@ -104,4 +104,67 @@ public class DataGridColumnDefinitionTests : FlareTestContext
 
         Assert.Equal(["Qty"], cut.FindAll("thead th").Select(th => th.TextContent.Trim()));
     }
+
+    [Fact]
+    public async Task Typed_definition_renders_sorts_filters_and_exports_without_Value()
+    {
+        var definitions = new List<DataGridColumn<Row>>
+        {
+            new() { Title = "Name", Value = r => r.Name },
+            new()
+            {
+                Title = "Qty",
+                ValueAccessor = DataGridColumnValue.For<Row, int>(r => r.Qty),
+                Sortable = true,
+                Filterable = true,
+            },
+        };
+        var ctx = new DataGridContext<Row>();
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, _rows)
+            .Add(x => x.ColumnDefinitions, definitions)
+            .Add(x => x.Context, ctx));
+
+        Assert.Equal("Beta", cut.FindAll("tbody tr")[0].QuerySelectorAll("td")[0].TextContent.Trim());
+        Assert.Equal("2", cut.FindAll("tbody tr")[0].QuerySelectorAll("td")[1].TextContent.Trim());
+
+        await cut.InvokeAsync(() => ctx.SortByAsync("Qty"));
+        Assert.Equal("Alpha", cut.FindAll("tbody tr")[0].QuerySelectorAll("td")[0].TextContent.Trim());
+
+        await cut.InvokeAsync(() => cut.Instance.ApplyAdvancedFilter(new DataGridFilterGroup(
+            false, [new DataGridFilter("Qty", FilterOperator.GreaterThan, "1")], [])));
+        var names = cut.FindAll("tbody tr").Select(r => r.QuerySelectorAll("td")[0].TextContent.Trim());
+        Assert.Equal(["Beta", "Gamma"], names);
+
+        var export = cut.Instance.GetExportData("rows");
+        var qty = export.Columns.Single(c => c.Title == "Qty");
+        Assert.Equal(2, qty.Value(_rows[0]));
+    }
+
+    [Fact]
+    public async Task Value_and_ValueAccessor_ValueDisplays_AccessorSorts()
+    {
+        var definitions = new List<DataGridColumn<Row>>
+        {
+            new() { Title = "Name", Value = r => r.Name },
+            new()
+            {
+                Title = "Qty",
+                Value = _ => "row",
+                ValueAccessor = DataGridColumnValue.For<Row, int>(r => r.Qty),
+                Sortable = true,
+            },
+        };
+        var ctx = new DataGridContext<Row>();
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, _rows)
+            .Add(x => x.ColumnDefinitions, definitions)
+            .Add(x => x.Context, ctx));
+
+        Assert.Equal("row", cut.FindAll("tbody tr")[0].QuerySelectorAll("td")[1].TextContent.Trim());
+
+        await cut.InvokeAsync(() => ctx.SortByAsync("Qty"));
+        Assert.Equal(["Alpha", "Beta", "Gamma"],
+            cut.FindAll("tbody tr").Select(r => r.QuerySelectorAll("td")[0].TextContent.Trim()));
+    }
 }

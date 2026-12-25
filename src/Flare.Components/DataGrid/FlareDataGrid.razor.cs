@@ -156,8 +156,8 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     {
         if (string.IsNullOrEmpty(text)) return null;
         var needle = text;
-        var cols = _gridColumns.Where(c => c.Value is not null && !_hiddenColumns.Contains(c.Key)).ToList();
-        return item => cols.Any(c => (c.Value!(item)?.ToString() ?? "").Contains(needle, StringComparison.OrdinalIgnoreCase));
+        var cols = _gridColumns.Where(c => c.HasValue && !_hiddenColumns.Contains(c.Key)).ToList();
+        return item => cols.Any(c => (c.GetValue(item)?.ToString() ?? "").Contains(needle, StringComparison.OrdinalIgnoreCase));
     }
 
     // Cache enumeration count to avoid double-enumeration on each render cycle.

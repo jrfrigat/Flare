@@ -296,7 +296,7 @@
                                 }
                                 else
                                 {
-                                    var value = col.Value?.Invoke(item);
+                                    var value = col.GetValue(item);
                                     var resolved = DataGridValueFormatter.Resolve(col.Type, value);
                                     if (resolved == ColumnDataType.Boolean && value is bool boolValue)
                                     {

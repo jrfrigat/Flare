@@ -314,7 +314,7 @@ public partial class FlareDataGrid<TItem>
                 TitleContent = c.TitleContent,
                 Id = c.Id,
                 Value = c.ValueSelector,
-                TypedValue = c.TypedValue,
+                ValueAccessor = c.TypedValue,
                 Type = c.Type,
                 Format = c.Format,
                 NullText = c.NullText,
@@ -477,12 +477,12 @@ public partial class FlareDataGrid<TItem>
         Dictionary<string, ColumnDataType>? types = null;
         foreach (var c in _gridColumns)
         {
-            if (c.Value is not null)
+            if (c.EffectiveValue is { } selector)
             {
-                sortSelectors.TryAdd(c.Key, c.Value);   // composite field keys ("Host/Field") never collide
-                filterSelectors.TryAdd(c.Key, c.Value);
+                sortSelectors.TryAdd(c.Key, selector);   // composite field keys ("Host/Field") never collide
+                filterSelectors.TryAdd(c.Key, selector);
             }
-            if (c.TypedValue is { } typed) (columnValues ??= new(StringComparer.Ordinal)).TryAdd(c.Key, typed);
+            if (c.ValueAccessor is { } typed) (columnValues ??= new(StringComparer.Ordinal)).TryAdd(c.Key, typed);
             if (c.SortComparison is not null) (comparers ??= new(StringComparer.Ordinal))[c.Key] = c.SortComparison;
             if (c.FilterFunc is not null) (filters ??= new(StringComparer.Ordinal))[c.Key] = c.FilterFunc;
             // Resolve the type once (Auto samples the data) so the pipeline can compare numbers/dates by value.

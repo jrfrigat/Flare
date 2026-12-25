@@ -27,8 +27,38 @@ public sealed class DataGridColumn<TItem>
     /// <summary>Value accessor used for cell text, sorting and filtering.</summary>
     public Func<TItem, object?>? Value { get; init; }
 
-    // Typed value access projected from a FlareTypedColumn; drives the pipeline's ColumnValues.
-    internal IDataGridColumnValue<TItem>? TypedValue { get; init; }
+    /// <summary>Typed value accessor used for sorting and filtering, usually created with
+    /// <see cref="DataGridColumnValue.For{TItem, TValue}"/>. When both this and <see cref="Value"/> are
+    /// set, <see cref="Value"/> supplies display text and this accessor supplies the native comparison;
+    /// when <see cref="Value"/> is null, cell text, editing and exports read the value through this
+    /// accessor.</summary>
+    public IDataGridColumnValue<TItem>? ValueAccessor { get; init; }
+
+    private Func<TItem, object?>? _effectiveValue;
+    private IDataGridColumnValue<TItem>? _effectiveValueSource;
+
+    // True when the column can read a value for display, editing or export.
+    internal bool HasValue => Value is not null || ValueAccessor is not null;
+
+    // Reads the display value; an explicit Value wins over the typed accessor.
+    internal object? GetValue(TItem item) => Value is not null ? Value(item) : ValueAccessor?.GetValue(item);
+
+    // Boxed selector for the generic pipeline and helpers; cached because cells read it per row.
+    internal Func<TItem, object?>? EffectiveValue
+    {
+        get
+        {
+            if (Value is not null) return Value;
+            var accessor = ValueAccessor;
+            if (accessor is null) return null;
+            if (!ReferenceEquals(_effectiveValueSource, accessor))
+            {
+                _effectiveValueSource = accessor;
+                _effectiveValue = accessor.GetValue;
+            }
+            return _effectiveValue;
+        }
+    }
     /// <summary>Semantic data type used for type-aware cell rendering and the default filter editor.
     /// <see cref="ColumnDataType.Auto"/> (default) infers it from the runtime cell value.</summary>
     public ColumnDataType Type { get; init; } = ColumnDataType.Auto;

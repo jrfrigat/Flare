@@ -9,9 +9,9 @@ public partial class FlareDataGrid<TItem>
     // Type/format-aware display text for a data column's cell (used by export and clipboard copy).
     private string CellDisplayText(DataGridColumn<TItem> col, TItem item)
     {
-        if (col.Value is null) return string.Empty;
+        if (!col.HasValue) return string.Empty;
         var type = ResolveColumnDataType(col.Key, col.Type);
-        return DataGridValueFormatter.FormatText(col.Value(item), type, col.Format, col.NullText, FormattingCulture);
+        return DataGridValueFormatter.FormatText(col.GetValue(item), type, col.Format, col.NullText, FormattingCulture);
     }
 
     /// <summary>
@@ -29,9 +29,9 @@ public partial class FlareDataGrid<TItem>
         var columns = new List<FlareExportColumn<TItem>>();
         foreach (var c in _visibleColumns)
         {
-            if (c.Value is null) continue; // skip composite/template-only (no extractable value)
+            if (!c.HasValue) continue; // skip composite/template-only (no extractable value)
             var col = c;
-            columns.Add(new FlareExportColumn<TItem>(c.Title, c.Value)
+            columns.Add(new FlareExportColumn<TItem>(c.Title, c.EffectiveValue!)
             {
                 Text = row => CellDisplayText(col, row),
             });

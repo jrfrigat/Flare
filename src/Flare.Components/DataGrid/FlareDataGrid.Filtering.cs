@@ -219,7 +219,7 @@ public partial class FlareDataGrid<TItem>
     {
         if (_selectorCache.TryGetValue(key, out var cached)) return cached;
         var col = _gridColumns.FirstOrDefault(c => c.Key == key || c.Title == key);
-        var selector = col?.Value;
+        var selector = col?.EffectiveValue;
         // Composite field keys ("Host/Field") are not in _gridColumns; resolve via the field accessor.
         if (selector is null && key.Contains('/') && CompositeFilterSelectors().TryGetValue(key, out var compSel))
             selector = compSel;

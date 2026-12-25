@@ -11,6 +11,8 @@ internal sealed class TypedColumnValue<TItem, TValue> : IDataGridColumnValue<TIt
 
     public int Compare(TItem x, TItem y) => Comparer<TValue>.Default.Compare(_selector(x), _selector(y));
 
+    public object? GetValue(TItem item) => _selector(item);
+
     public Func<TItem, bool>? CreateFilterPredicate(DataGridFilter filter, ColumnDataType type)
     {
         if (type == ColumnDataType.Number) return CreateNumberFilter(filter);

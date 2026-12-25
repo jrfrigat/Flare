@@ -16,6 +16,12 @@ public interface IDataGridColumnValue<TItem>
     /// value when after, and zero when equal.</returns>
     int Compare(TItem x, TItem y);
 
+    /// <summary>Reads the column value as an object for display, editing and export. A value type is
+    /// boxed; sorting and filtering use the typed operations instead.</summary>
+    /// <param name="item">Row to read.</param>
+    /// <returns>The column value.</returns>
+    object? GetValue(TItem item);
+
     /// <summary>Builds the predicate for one structured filter over this column, or null when the
     /// column's type and filter cannot use a native comparison and the generic text path should run.</summary>
     /// <param name="filter">The filter to apply.</param>

@@ -19,7 +19,7 @@ public partial class FlareDataGrid<TItem>
         else if (col.CellTemplate is not null)
             builder.AddContent(0, col.CellTemplate(item));
         else
-            BuildTypedValue(builder, col.Value?.Invoke(item), col.Type, col.Format, col.NullText);
+            BuildTypedValue(builder, col.GetValue(item), col.Type, col.Format, col.NullText);
     }
 
     // Renders a raw cell value type-aware: a boolean as a read-only checkbox icon, everything else as
@@ -107,7 +107,7 @@ public partial class FlareDataGrid<TItem>
             {
                 builder.AddContent(6, col.EditTemplate(item));
             }
-            else if (col.Value is not null)
+            else if (col.HasValue)
             {
                 var key = col.Title;
                 if (!buffer.ContainsKey(key))
@@ -137,7 +137,7 @@ public partial class FlareDataGrid<TItem>
     // ISO dates/times so the matching typed editor (and the consumer of GetEditValues) can parse them.
     private string EditSeed(DataGridColumn<TItem> col, TItem item)
     {
-        var raw = col.Value?.Invoke(item);
+        var raw = col.GetValue(item);
         if (raw is null) return string.Empty;
         return ResolveColumnDataType(col.Key, col.Type) switch
         {
@@ -336,7 +336,7 @@ public partial class FlareDataGrid<TItem>
     {
         _editingItem = item;
         _editValues.Clear();
-        foreach (var col in _gridColumns.Where(c => c.Editable && c.Value is not null))
+        foreach (var col in _gridColumns.Where(c => c.Editable && c.HasValue))
             _editValues[col.Title] = EditSeed(col, item);
     }
 
@@ -364,7 +364,7 @@ public partial class FlareDataGrid<TItem>
         if (!_batchEditValues.ContainsKey(item))
         {
             _batchEditValues[item] = new Dictionary<string, string>();
-            foreach (var col in _gridColumns.Where(c => c.Editable && c.Value is not null))
+            foreach (var col in _gridColumns.Where(c => c.Editable && c.HasValue))
                 _batchEditValues[item][col.Title] = EditSeed(col, item);
         }
     }
