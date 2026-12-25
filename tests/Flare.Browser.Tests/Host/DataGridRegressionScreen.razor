@@ -67,6 +67,17 @@
                 </Columns>
             </FlareDataGrid>
         </div>
+
+        @* Scroll-driven client virtual window: the first paint must hold a small window, not 200
+           rows, and scrolling to the bottom must reach the last record while keeping the DOM bounded. *@
+        <div id="virtual-grid">
+            <FlareDataGrid Items="@_many" PageSize="0" Height="300px" Virtual="true" OverscanCount="5">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" Sortable="true" />
+                    <FlareColumn Title="Score" Field="@(p => p.Score)" Width="90px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
     </div>
     <div id="page-background" style="min-block-size:400px">Background</div>
 </FlareThemeProvider>
@@ -96,6 +107,16 @@
             Role = i % 2 == 0 ? "Engineer" : "Designer",
             City = i % 3 == 0 ? "Berlin" : "London",
             Score = 60 + i,
+        })
+        .ToList();
+
+    private static readonly List<Person> _many = Enumerable.Range(1, 500)
+        .Select(i => new Person
+        {
+            Name = $"Row {i:000}",
+            Role = i % 2 == 0 ? "Engineer" : "Designer",
+            City = "London",
+            Score = i,
         })
         .ToList();
 
