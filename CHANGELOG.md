@@ -3,6 +3,18 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.74.1] - 2026-12-25
+
+### Added
+
+- `FlareLikeC4` nodes can be dragged on the map with Flare's shared drag-and-drop: grabbing a node by its header moves it, a container moves its contents, routed edges and the scene bounds follow, and moved positions survive view, flow and focus changes until the model changes. The viewer exposes the gesture through `FlareDragContext` and `FlareDropZone`, and `ILikeC4JsView.DragDeltaAsync` reports the pointer travel in scene coordinates.
+
+### Fixed
+
+- Changing the static view in `FlareLikeC4` while a dynamic view (flow) is active now clears the flow and shows the selected view instead of leaving the flow scene in place.
+- The `FlareLikeC4` flow selector now shows its "No flow" null option when no flow is active instead of an empty field.
+- The flow edge animation now advances a whole number of dash periods per cycle, so the dashed path and its arrow no longer twitch when the animation loops.
+
 ## [0.74.0] - 2026-12-25
 
 ### Added
