@@ -95,4 +95,16 @@ public sealed class DataGridTypedColumnTests : FlareTestContext
 
         Assert.Equal("Bob|Dave", FirstColumn(cut));
     }
+
+    [Fact]
+    public async Task TypedColumn_QuickFilterUsesTypedText()
+    {
+        var cut = RenderGrid();
+
+        await cut.InvokeAsync(() => cut.Instance.ApplyQuickFilter("ali"));
+        Assert.Equal("Alice", FirstColumn(cut));
+
+        await cut.InvokeAsync(() => cut.Instance.ApplyQuickFilter("120"));
+        Assert.Equal("Carol", FirstColumn(cut));
+    }
 }

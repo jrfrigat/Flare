@@ -152,12 +152,46 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         }
     }
 
+    private readonly struct QuickTextColumn(IDataGridColumnValue<TItem>? accessor, Func<TItem, object?>? selector)
+    {
+        public IDataGridColumnValue<TItem>? Accessor { get; } = accessor;
+        public Func<TItem, object?>? Selector { get; } = selector;
+    }
+
     private Func<TItem, bool>? BuildQuickTextPredicate(string? text)
     {
         if (string.IsNullOrEmpty(text)) return null;
         var needle = text;
-        var cols = _gridColumns.Where(c => c.HasValue && !_hiddenColumns.Contains(c.Key)).ToList();
-        return item => cols.Any(c => (c.GetValue(item)?.ToString() ?? "").Contains(needle, StringComparison.OrdinalIgnoreCase));
+        var count = 0;
+        foreach (var c in _gridColumns)
+            if (!_hiddenColumns.Contains(c.Key) && (c.Value is not null || c.ValueAccessor is not null)) count++;
+        if (count == 0) return static _ => false;
+
+        var columns = new QuickTextColumn[count];
+        var index = 0;
+        foreach (var c in _gridColumns)
+        {
+            if (_hiddenColumns.Contains(c.Key)) continue;
+            if (c.Value is { } selector) columns[index++] = new(null, selector);
+            else if (c.ValueAccessor is { } accessor) columns[index++] = new(accessor, null);
+        }
+
+        return item =>
+        {
+            for (var i = 0; i < columns.Length; i++)
+            {
+                var column = columns[i];
+                if (column.Accessor is { } accessor)
+                {
+                    if (accessor.ContainsText(item, needle)) return true;
+                }
+                else if ((column.Selector!(item)?.ToString() ?? "").Contains(needle, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        };
     }
 
     // Cache enumeration count to avoid double-enumeration on each render cycle.

@@ -24,6 +24,7 @@ All notable changes to Flare are documented here. This project adheres to
 - Tree rows and list items now take weight, line-height and letter spacing from the complete BodyLarge role at the default step; previously only font family and size were set and the rest inherited.
 - The simple client-side virtual path of `FlareDataGrid` (no grouping, infinite scroll, provider, banded composite or row detail) now renders its rows through a scroll-driven window that shifts with the scroll position and replenishes the overscan above and below, so fast scrolling no longer exposes empty spacer rows. Grouped, infinite-scroll, provider, banded-composite and row-detail modes keep Blazor's `Virtualize`.
 - The scroll-driven virtual window of `FlareDataGrid` now starts from an estimated visible range instead of a fixed 200 rows - the declared `Height` when it is a plain length, otherwise an 800px viewport estimate, divided by the theme row height - and renders overscan only on the sides that exist at the current scroll position, so the first paint of a wide grid no longer puts thousands of off-screen cells into the DOM. The spacer rows still hold the full scroll extent.
+- The `FlareDataGrid` quick filter now reads typed columns through `IDataGridColumnValue<TItem>.ContainsText`, comparing string columns directly instead of formatting every cell, and columns projected from `FlareTypedColumn` carry only a typed accessor (`Value` is null) while `Value` on a definition still wins as the searchable display text.
 
 ### Fixed
 

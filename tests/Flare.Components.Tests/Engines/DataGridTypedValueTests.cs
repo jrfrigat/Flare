@@ -399,6 +399,30 @@ public sealed class DataGridTypedValueTests
     }
 
     [Fact]
+    public void StringContainsText_MatchesAndDoesNotAllocate()
+    {
+        var accessor = DataGridColumnValue.For((TextRow r) => r.Name);
+        Assert.True(accessor.ContainsText(new TextRow(1, "Alpha"), "ph"));
+        Assert.True(accessor.ContainsText(new TextRow(1, "Alpha"), "ALP"));
+        Assert.False(accessor.ContainsText(new TextRow(1, null), "a"));
+        Assert.True(accessor.ContainsText(new TextRow(1, null), ""));
+        Assert.False(accessor.ContainsText(new TextRow(1, ""), "a"));
+        Assert.True(accessor.ContainsText(new TextRow(1, ""), ""));
+
+        var hits = 0;
+        for (var pass = 0; pass < 2; pass++)
+        {
+            var before = GC.GetAllocatedBytesForCurrentThread();
+            for (var i = 0; i < 1000; i++)
+                if (accessor.ContainsText(TextRows[i % TextRows.Length], "a")) hits++;
+            var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            if (pass == 1)
+                Assert.True(allocated < 512, $"ContainsText allocated {allocated} bytes over 1000 calls.");
+        }
+        Assert.True(hits > 0);
+    }
+
+    [Fact]
     public void TypedCompare_DoesNotAllocate()
     {
         var accessor = DataGridColumnValue.For((NumberRow r) => r.Score);

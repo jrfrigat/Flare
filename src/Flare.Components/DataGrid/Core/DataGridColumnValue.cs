@@ -28,6 +28,14 @@ public interface IDataGridColumnValue<TItem>
     /// <param name="type">Resolved data type of the column.</param>
     /// <returns>A predicate evaluated once per row, or null to fall back to the built-in text match.</returns>
     Func<TItem, bool>? CreateFilterPredicate(DataGridFilter filter, ColumnDataType type);
+
+    /// <summary>Returns true when the column's text for a row contains <paramref name="text"/> ignoring
+    /// case. String columns compare the string directly; other values are formatted with
+    /// <c>ToString</c>.</summary>
+    /// <param name="item">Row to test.</param>
+    /// <param name="text">Text to find; an empty text matches every value.</param>
+    /// <returns>True when the row's text contains the search text.</returns>
+    bool ContainsText(TItem item, string text);
 }
 
 /// <summary>Creates typed column value accessors from typed selectors.</summary>

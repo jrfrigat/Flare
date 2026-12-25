@@ -13,6 +13,17 @@ internal sealed class TypedColumnValue<TItem, TValue> : IDataGridColumnValue<TIt
 
     public object? GetValue(TItem item) => _selector(item);
 
+    public bool ContainsText(TItem item, string text)
+    {
+        var value = _selector(item);
+        string? display;
+        if (typeof(TValue) == typeof(string))
+            display = (string?)(object?)value;
+        else
+            display = value?.ToString();
+        return (display ?? "").Contains(text, StringComparison.OrdinalIgnoreCase);
+    }
+
     public Func<TItem, bool>? CreateFilterPredicate(DataGridFilter filter, ColumnDataType type)
     {
         if (type == ColumnDataType.Number) return CreateNumberFilter(filter);

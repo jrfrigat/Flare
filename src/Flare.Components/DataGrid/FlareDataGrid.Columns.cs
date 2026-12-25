@@ -313,7 +313,7 @@ public partial class FlareDataGrid<TItem>
                 Title = c.Title,
                 TitleContent = c.TitleContent,
                 Id = c.Id,
-                Value = c.ValueSelector,
+                Value = c.TypedValue is null ? c.ValueSelector : null,
                 ValueAccessor = c.TypedValue,
                 Type = c.Type,
                 Format = c.Format,

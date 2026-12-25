@@ -166,5 +166,12 @@ public class DataGridColumnDefinitionTests : FlareTestContext
         await cut.InvokeAsync(() => ctx.SortByAsync("Qty"));
         Assert.Equal(["Alpha", "Beta", "Gamma"],
             cut.FindAll("tbody tr").Select(r => r.QuerySelectorAll("td")[0].TextContent.Trim()));
+
+        // Quick filter searches the displayed Value, not the typed accessor's number.
+        await cut.InvokeAsync(() => cut.Instance.ApplyQuickFilter("row"));
+        Assert.Equal(["Alpha", "Beta", "Gamma"],
+            cut.FindAll("tbody tr").Select(r => r.QuerySelectorAll("td")[0].TextContent.Trim()));
+        await cut.InvokeAsync(() => cut.Instance.ApplyQuickFilter("2"));
+        Assert.Empty(cut.FindAll($"tr.{Css.Classes.DataGrid.Row}"));
     }
 }

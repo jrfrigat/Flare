@@ -24,7 +24,8 @@ public sealed class DataGridColumn<TItem>
     public RenderFragment? TitleContent { get; init; }
     /// <summary>Explicit stable identity override (see <c>FlareColumn.Id</c>); null falls back to SortKey/Title.</summary>
     public string? Id { get; init; }
-    /// <summary>Value accessor used for cell text, sorting and filtering.</summary>
+    /// <summary>Value accessor used for cell text, sorting and filtering. Null when the column carries
+    /// a typed <see cref="ValueAccessor"/> instead.</summary>
     public Func<TItem, object?>? Value { get; init; }
 
     /// <summary>Typed value accessor used for sorting and filtering, usually created with
