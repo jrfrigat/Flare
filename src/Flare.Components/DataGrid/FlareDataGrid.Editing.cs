@@ -45,7 +45,7 @@ public partial class FlareDataGrid<TItem>
     private void BuildCompositeCell(RenderTreeBuilder builder, DataGridColumn<TItem> col, TItem item)
     {
         var rows = col.CompositeRows!;
-        var fieldsByRow = rows.Select(r => r.Fields.Cast<FlareColumn<TItem>>().ToList()).ToList();
+        var fieldsByRow = rows.Select(r => r.Fields.Cast<FlareColumnBase<TItem>>().ToList()).ToList();
         var columns = fieldsByRow.Count > 0 ? fieldsByRow.Max(r => r.Sum(f => Math.Max(1, f.ColSpan))) : 1;
 
         var seq = 0;
@@ -71,7 +71,7 @@ public partial class FlareDataGrid<TItem>
                 if (field.Template is not null)
                     builder.AddContent(seq++, field.Template(item));
                 else
-                    BuildTypedValue(builder, field.Field?.Invoke(item), field.Type, field.Format, field.NullText);
+                    BuildTypedValue(builder, field.ValueSelector?.Invoke(item), field.Type, field.Format, field.NullText);
                 builder.CloseElement();
                 builder.CloseElement();
             }

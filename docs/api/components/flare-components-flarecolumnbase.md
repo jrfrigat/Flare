@@ -32,3 +32,4 @@ This component exposes no documented public methods.
 - `FlareColumn`
 - `FlareColumnBand`
 - `FlareColumnRow`
+- `FlareTypedColumn`

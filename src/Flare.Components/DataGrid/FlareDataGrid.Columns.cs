@@ -64,7 +64,7 @@ public partial class FlareDataGrid<TItem>
             hash.Add(column.Title);
             hash.Add(column.TitleContent);
             hash.Add(column.Id);
-            hash.Add(column.Field);
+            hash.Add(column.ValueSelector);
             hash.Add(column.Type);
             hash.Add(column.Format);
             hash.Add(column.NullText);
@@ -97,7 +97,7 @@ public partial class FlareDataGrid<TItem>
         return hash.ToHashCode();
     }
 
-    internal void AddColumn(FlareColumn<TItem> col)
+    internal void AddColumn(FlareColumnBase<TItem> col)
     {
         if (_columns.Contains(col)) return;
         _columns.Add(col);
@@ -109,7 +109,7 @@ public partial class FlareDataGrid<TItem>
         StateHasChanged();
     }
 
-    internal void RemoveColumn(FlareColumn<TItem> col)
+    internal void RemoveColumn(FlareColumnBase<TItem> col)
     {
         if (!_columns.Remove(col)) return;
         MarkColumnsDirty();
@@ -313,7 +313,8 @@ public partial class FlareDataGrid<TItem>
                 Title = c.Title,
                 TitleContent = c.TitleContent,
                 Id = c.Id,
-                Value = c.Field,
+                Value = c.ValueSelector,
+                TypedValue = c.TypedValue,
                 Type = c.Type,
                 Format = c.Format,
                 NullText = c.NullText,
@@ -470,6 +471,7 @@ public partial class FlareDataGrid<TItem>
     {
         var sortSelectors = CompositeSortSelectors();
         var filterSelectors = CompositeFilterSelectors();
+        var columnValues = CompositeColumnValues();
         Dictionary<string, Comparison<TItem>>? comparers = null;
         Dictionary<string, Func<TItem, string, bool>>? filters = null;
         Dictionary<string, ColumnDataType>? types = null;
@@ -480,6 +482,7 @@ public partial class FlareDataGrid<TItem>
                 sortSelectors.TryAdd(c.Key, c.Value);   // composite field keys ("Host/Field") never collide
                 filterSelectors.TryAdd(c.Key, c.Value);
             }
+            if (c.TypedValue is { } typed) (columnValues ??= new(StringComparer.Ordinal)).TryAdd(c.Key, typed);
             if (c.SortComparison is not null) (comparers ??= new(StringComparer.Ordinal))[c.Key] = c.SortComparison;
             if (c.FilterFunc is not null) (filters ??= new(StringComparer.Ordinal))[c.Key] = c.FilterFunc;
             // Resolve the type once (Auto samples the data) so the pipeline can compare numbers/dates by value.
@@ -494,6 +497,7 @@ public partial class FlareDataGrid<TItem>
             SortComparers = comparers,
             ColumnFilters = filters,
             ColumnTypes = types,
+            ColumnValues = columnValues is { Count: > 0 } ? columnValues : null,
         };
     }
 

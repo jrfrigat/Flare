@@ -7,4 +7,4 @@ namespace Flare.Components;
 /// themselves, which the grid draws.
 /// </summary>
 /// <typeparam name="TItem">Row type of the grid this column belongs to.</typeparam>
-public partial class FlareColumn<TItem>;
+public partial class FlareColumn<[System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicProperties | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicFields)] TItem>;

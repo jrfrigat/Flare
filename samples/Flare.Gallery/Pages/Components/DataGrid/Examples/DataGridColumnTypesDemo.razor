@@ -1,16 +1,18 @@
 @* Type-aware columns: boolean renders as a checkbox icon, dates/numbers are culture- and
    format-aware. "Active" sets no Type and is auto-detected from the bool value; the others set
-   Type/Format explicitly. Filter editors are derived from the column type automatically. *@
+   Type/Format explicitly. Filter editors are derived from the column type automatically.
+   "Hire date" and "Salary" use FlareTypedColumn, whose typed Field lets sorting and filtering
+   compare native values instead of boxed objects. *@
 
 <FlareDataGrid Items="@_employees" PageSize="8">
     <Columns>
         <FlareColumn Title="Name" Field="@(e => e.Name)" Sortable="true" Filterable="true" />
         <FlareColumn Title="Active" Field="@(e => e.Active)" Filterable="true" />
         <FlareColumn Title="Department" Field="@(e => e.Department)" Filterable="true" />
-        <FlareColumn Title="Hire date" Field="@(e => e.HireDate)" Type="ColumnDataType.Date"
-                     Sortable="true" Filterable="true" />
-        <FlareColumn Title="Salary" Field="@(e => e.Salary)" Type="ColumnDataType.Number"
-                     Format="N0" Sortable="true" Width="120px" />
+        <FlareTypedColumn Title="Hire date" Field="@(e => e.HireDate)" Type="ColumnDataType.Date"
+                          Sortable="true" Filterable="true" />
+        <FlareTypedColumn Title="Salary" Field="@(e => e.Salary)" Type="ColumnDataType.Number"
+                          Format="N0" Sortable="true" Width="120px" />
     </Columns>
 </FlareDataGrid>
 

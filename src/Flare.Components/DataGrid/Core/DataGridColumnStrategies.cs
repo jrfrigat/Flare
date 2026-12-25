@@ -27,7 +27,14 @@ public sealed record DataGridColumnStrategies<TItem>
     /// by value (not lexically) for equality/range operators.</summary>
     public IReadOnlyDictionary<string, ColumnDataType>? ColumnTypes { get; init; }
 
+    /// <summary>Typed value access per column key, built from a typed column. Sorting compares native
+    /// values without boxing and filtering compares them in their own type instead of formatting every
+    /// row to text. Takes precedence over <see cref="SortSelectors"/> and <see cref="FilterSelectors"/>;
+    /// a custom <see cref="SortComparers"/> or <see cref="ColumnFilters"/> entry still wins.</summary>
+    public IReadOnlyDictionary<string, IDataGridColumnValue<TItem>>? ColumnValues { get; init; }
+
     /// <summary>True when no override is set (lets the pipeline skip strategy lookups entirely).</summary>
     public bool IsEmpty =>
-        SortSelectors is null && FilterSelectors is null && SortComparers is null && ColumnFilters is null;
+        SortSelectors is null && FilterSelectors is null && SortComparers is null && ColumnFilters is null
+        && ColumnTypes is null && ColumnValues is null;
 }

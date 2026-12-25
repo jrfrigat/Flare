@@ -233,6 +233,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareTransfer`](components/flare-components-flaretransfer.md)
 - [`FlareTreeItem`](components/flare-components-flaretreeitem.md)
 - [`FlareTreeView`](components/flare-components-flaretreeview.md)
+- [`FlareTypedColumn`](components/flare-components-flaretypedcolumn.md) — One data column of a FlareDataGrid whose value selector keeps its type: sorting compares the values in their own type and filtering compares native values, so number and date columns do not box or format every row. Everything else - heading, formatting, editing, composite layout, bands, custom comparisons and filter predicates - matches FlareColumn.
 - [`FlareUploadFileList`](components/flare-components-flareuploadfilelist.md)
 - [`FlareValidationSummary`](components/flare-components-flarevalidationsummary.md)
 - [`FlareVideoPlayer`](components/flare-components-flarevideoplayer.md)

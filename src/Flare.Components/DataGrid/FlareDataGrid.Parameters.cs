@@ -296,8 +296,7 @@ public partial class FlareDataGrid<TItem>
 
 
     /// <summary>Shows a built-in "Columns" button in the toolbar that opens a checklist to show/hide
-    /// individual columns. Hidden columns are tracked by their key (<see cref="FlareColumn{TItem}.Id"/> /
-    /// SortKey / Title).</summary>
+    /// individual columns. Hidden columns are tracked by their key (<c>Id</c> / SortKey / Title).</summary>
     [Parameter] public bool ShowColumnPicker { get; set; }
     /// <summary>Maximum height of the built-in column picker panel as a CSS length. Null uses the
     /// grid's <c>--flare-datagrid-column-picker-max-height</c>.</summary>

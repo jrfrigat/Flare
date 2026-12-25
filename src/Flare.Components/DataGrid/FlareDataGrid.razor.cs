@@ -283,7 +283,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
 
     // Two public sources (declarative <FlareColumn>) projected into one
     // internal model so rendering/sorting/filtering have a single path.
-    private readonly List<FlareColumn<TItem>> _columns = [];
+    private readonly List<FlareColumnBase<TItem>> _columns = [];
     // Top-level header nodes (columns and bands). Ordered by DeclarationOrder for stable layout.
     private readonly List<FlareColumnBase> _headerNodes = [];
     // These read caches refreshed by RebuildGridColumns (structure changes only) - see Columns.cs.

@@ -16,3 +16,4 @@ How a composite column (FlareColumn with a Composite) lays out its fields.
 ## Used by components
 
 - `FlareColumn`
+- `FlareTypedColumn`

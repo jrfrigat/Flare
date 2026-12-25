@@ -22,3 +22,4 @@ Semantic data type of a column. Drives type-aware cell rendering (boolean as a c
 ## Used by components
 
 - `FlareColumn`
+- `FlareTypedColumn`

@@ -18,3 +18,4 @@ Inline filter editor rendered in a column's filter-row cell.
 ## Used by components
 
 - `FlareColumn`
+- `FlareTypedColumn`

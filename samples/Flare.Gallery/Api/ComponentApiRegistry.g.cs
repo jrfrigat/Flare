@@ -1677,42 +1677,43 @@ public static class ComponentApiRegistry
             null,
             new ApiParameterInfo[]
             {
-                new ApiParameterInfo(@"Align", @"ColumnAlign?", null, @"Horizontal alignment of this column's header and cells. When null (the default) the alignment is derived from Type (or the inferred data type): numbers align to the trailing edge, booleans center, everything else leads.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"ClassFunc", @"Func<TItem, string>?", null, @"Returns extra CSS class(es) for this column's cell, given the row item. Use for value-driven cell formatting (e.g. red text on negative numbers).", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"ColSpan", @"int", @"1", @"Grid-column span for this field inside a composite row (default 1).", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Composite", @"RenderFragment?", null, @"Composite layout: nested FlareColumnRow rows of field columns. When set, this column is a layout host (no Field). See CompositeMode.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"CompositeMode", @"CompositeMode", @"CompositeMode.Banded", @"How the composite lays out: Banded (default; each record spans several table rows, fields align across the table) or Card (all fields in one cell as a CSS grid).", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"EditTemplate", @"RenderFragment<TItem>?", null, @"Custom edit template rendered when a cell is in edit mode.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Editable", @"bool", @"false", @"Marks the column cells as editable.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"ExcludeFromCellSelection", @"bool", @"false", @"Leaves this column out of cell-range selection and copying, for example a row number.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Field", @"Func<TItem, object?>?", null, @"Value selector used for sorting and default cell text.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"FilterDebounceMs", @"int?", null, @"Debounce delay in milliseconds for this column's filter input. Set to 0 for instant filtering. Overrides the grid-level FilterDebounceMs when set.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"FilterFunc", @"Func<TItem, string, bool>?", null, @"Custom filter predicate for this column, overriding the built-in text/number/date match. Receives the row and the current filter text; return true to keep the row. Use for cross-field or computed filtering that the default per-cell match cannot express.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"FilterOptions", @"IEnumerable<string>?", null, @"Explicit option values for a Select filter. When null, the distinct cell values of the column are used.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"FilterType", @"ColumnFilterType?", null, @"Type of inline filter editor shown when Filterable is true (text box, dropdown, number or date). When null (the default) the editor is derived from Type (or the inferred data type): boolean/enum get a dropdown, numbers a number box, dates a date box.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Filterable", @"bool", @"false", @"Shows a filter input in the column header filter row.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Format", @"string?", null, @"Optional .NET format string applied to the cell value, e.g. ""N2"", ""C"" (currency) or ""yyyy-MM-dd"". Applied with the current culture.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Id", @"string?", null, @"Stable column identity used to key all grid state (sort, filters, visibility, order, persistence) and the server sort/filter key. Defaults to SortKey then Title. Set this only to disambiguate columns that share a title (a localized or duplicated header) on a purely client-side grid.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"NullText", @"string?", null, @"Text rendered when the cell value is null (default: empty string).", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Resizable", @"bool", @"false", @"Allows the user to resize this column by dragging.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"SortComparison", @"Comparison<TItem>?", null, @"Custom row comparison used when this column is sorted, overriding the default comparison of Field values. Receives two rows; return a value like Comparison (negative/zero/positive). Ascending uses the result as-is, descending negates it. Use for domain-specific ordering (e.g. a custom status order) that a property comparison cannot express.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"SortKey", @"string?", null, @"Sort key sent to the server-side items provider.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"SortPriority", @"int", @"0", @"Initial sort priority in multi-column sort order.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Sortable", @"bool", @"false", @"Enables click-to-sort on this column.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"StyleFunc", @"Func<TItem, string>?", null, @"Returns an inline style string for this column's cell, given the row item.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Template", @"RenderFragment<TItem>?", null, @"Custom cell render template overriding Field output.", null, false, false, false, @"FlareColumn"),
-                new ApiParameterInfo(@"Type", @"ColumnDataType", @"ColumnDataType.Auto", @"Semantic data type of the column. Drives type-aware cell rendering (boolean as a checkbox icon, culture- and Format-aware dates and numbers) and the default inline filter editor. The default Auto infers the type from the runtime cell value. Ignored when Template is set.", null, false, false, false, @"FlareColumn"),
+                new ApiParameterInfo(@"Field", @"Func<TItem, object?>?", null, @"Value selector used for sorting and default cell text. The selector returns object?; for a value type (numbers, dates) prefer FlareTypedColumn, which keeps the value typed for sorting and filtering without boxing it.", null, false, false, false, @"FlareColumn"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Captures any unmatched HTML attributes.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Align", @"ColumnAlign?", null, @"Horizontal alignment of this column's header and cells. When null (the default) the alignment is derived from Type (or the inferred data type): numbers align to the trailing edge, booleans center, everything else leads.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"ClassFunc", @"Func<TItem, string>?", null, @"Returns extra CSS class(es) for this column's cell, given the row item. Use for value-driven cell formatting (e.g. red text on negative numbers).", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"ColSpan", @"int", @"1", @"Grid-column span for this field inside a composite row (default 1).", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Composite", @"RenderFragment?", null, @"Composite layout: nested FlareColumnRow rows of field columns. When set, this column is a layout host (no value selector). See CompositeMode.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"CompositeMode", @"CompositeMode", @"CompositeMode.Banded", @"How the composite lays out: Banded (default; each record spans several table rows, fields align across the table) or Card (all fields in one cell as a CSS grid).", null, false, false, false, @"FlareColumnBase"),
                 new ApiParameterInfo(@"CssClass", @"string?", null, @"Custom CSS class for the column/band header.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"EditTemplate", @"RenderFragment<TItem>?", null, @"Custom edit template rendered when a cell is in edit mode.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Editable", @"bool", @"false", @"Marks the column cells as editable.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"ExcludeFromCellSelection", @"bool", @"false", @"Leaves this column out of cell-range selection and copying, for example a row number.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FilterDebounceMs", @"int?", null, @"Debounce delay in milliseconds for this column's filter input. Set to 0 for instant filtering. Overrides the grid-level FilterDebounceMs when set.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FilterFunc", @"Func<TItem, string, bool>?", null, @"Custom filter predicate for this column, overriding the built-in text/number/date match. Receives the row and the current filter text; return true to keep the row. Use for cross-field or computed filtering that the default per-cell match cannot express.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FilterOptions", @"IEnumerable<string>?", null, @"Explicit option values for a Select filter. When null, the distinct cell values of the column are used.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FilterType", @"ColumnFilterType?", null, @"Type of inline filter editor shown when Filterable is true (text box, dropdown, number or date). When null (the default) the editor is derived from Type (or the inferred data type): boolean/enum get a dropdown, numbers a number box, dates a date box.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Filterable", @"bool", @"false", @"Shows a filter input in the column header filter row.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Format", @"string?", null, @"Optional .NET format string applied to the cell value, e.g. ""N2"", ""C"" (currency) or ""yyyy-MM-dd"". Applied with the current culture.", null, false, false, false, @"FlareColumnBase"),
                 new ApiParameterInfo(@"Frozen", @"bool", @"false", @"Sticks this column to the left edge when the table scrolls horizontally.", null, false, false, false, @"FlareColumnBase"),
                 new ApiParameterInfo(@"FrozenRight", @"bool", @"false", @"Sticks this column to the right edge when the table scrolls horizontally.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Id", @"string?", null, @"Stable column identity used to key all grid state (sort, filters, visibility, order, persistence) and the server sort/filter key. Defaults to SortKey then Title. Set this only to disambiguate columns that share a title (a localized or duplicated header) on a purely client-side grid.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"NullText", @"string?", null, @"Text rendered when the cell value is null (default: empty string).", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Resizable", @"bool", @"false", @"Allows the user to resize this column by dragging.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"SortComparison", @"Comparison<TItem>?", null, @"Custom row comparison used when this column is sorted, overriding the default comparison of the value selector. Receives two rows; return a value like Comparison (negative/zero/positive). Ascending uses the result as-is, descending negates it. Use for domain-specific ordering (e.g. a custom status order) that a property comparison cannot express.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"SortKey", @"string?", null, @"Sort key sent to the server-side items provider.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"SortPriority", @"int", @"0", @"Initial sort priority in multi-column sort order.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Sortable", @"bool", @"false", @"Enables click-to-sort on this column.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"StyleFunc", @"Func<TItem, string>?", null, @"Returns an inline style string for this column's cell, given the row item.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Template", @"RenderFragment<TItem>?", null, @"Custom cell render template overriding Field output.", null, false, false, false, @"FlareColumnBase"),
                 new ApiParameterInfo(@"Title", @"string", @"""""", @"Header text displayed in the column/band heading, and the name the column is known by everywhere else - the export, the filter menu, the column picker, aggregates. Still required when TitleContent is set, because those places need text.", null, false, false, false, @"FlareColumnBase"),
                 new ApiParameterInfo(@"TitleContent", @"RenderFragment?", null, @"Markup painted in the heading instead of Title - a unit, an icon, a help affordance. Display only; Title keeps carrying the column's name.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Type", @"ColumnDataType", @"ColumnDataType.Auto", @"Semantic data type of the column. Drives type-aware cell rendering (boolean as a checkbox icon, culture- and Format-aware dates and numbers) and the default inline filter editor. The default Auto infers the type from the runtime cell value. Ignored when Template is set.", null, false, false, false, @"FlareColumnBase"),
                 new ApiParameterInfo(@"Width", @"string?", null, @"Fixed CSS width of the column. It is exact when every visible column declares a plain length such as 96px or 6rem: the header and the cells keep it, a label wider than its column is cut with an ellipsis, and cell content that does not wrap can overflow instead of widening the column. Columns without a Width share the rest of the grid width; when every visible column has one, the table keeps exactly their sum and the remaining grid width stays empty, so leave one column without a Width to fill the grid. A percentage or a CSS function is a share of the table rather than an exact width, and the grid keeps filling its container. Without a Width a column is never narrower than the narrowest its content can be: a header label (one line), a value without spaces, or a row of controls that does not wrap. When those minimums add up to more than the grid's width, the grid scrolls horizontally instead of cutting content off. To fit a narrow screen, let wide cell content wrap (for example a FlareStack with Wrap for a row of action buttons) or give such columns a Width.", null, false, false, false, @"FlareColumnBase"),
             },
             System.Array.Empty<ApiMethodInfo>(),
             new string[]
             {
+                @"FlareColumnBase",
                 @"FlareColumnBase",
                 @"ComponentBase",
                 @"object",
@@ -1774,6 +1775,7 @@ public static class ComponentApiRegistry
                 @"FlareColumn",
                 @"FlareColumnBand",
                 @"FlareColumnRow",
+                @"FlareTypedColumn",
             }
             );
 
@@ -8925,6 +8927,58 @@ public static class ComponentApiRegistry
             System.Array.Empty<string>()
             );
 
+        c[@"FlareTypedColumn"] = new ApiComponentInfo(
+            @"FlareTypedColumn",
+            @"Flare.Components.FlareTypedColumn",
+            @"Flare.Components",
+            @"One data column of a FlareDataGrid whose value selector keeps its type: sorting compares the values in their own type and filtering compares native values, so number and date columns do not box or format every row. Everything else - heading, formatting, editing, composite layout, bands, custom comparisons and filter predicates - matches FlareColumn.",
+            null,
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"Field", @"Func<TItem, TValue>?", null, @"Value selector used for sorting, filtering and default cell text. The selector keeps TValue: sorting compares it with its default comparer and filtering compares native values, without boxing every row or formatting it to text.", null, false, false, false, @"FlareTypedColumn"),
+                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Captures any unmatched HTML attributes.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Align", @"ColumnAlign?", null, @"Horizontal alignment of this column's header and cells. When null (the default) the alignment is derived from Type (or the inferred data type): numbers align to the trailing edge, booleans center, everything else leads.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"ClassFunc", @"Func<TItem, string>?", null, @"Returns extra CSS class(es) for this column's cell, given the row item. Use for value-driven cell formatting (e.g. red text on negative numbers).", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"ColSpan", @"int", @"1", @"Grid-column span for this field inside a composite row (default 1).", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Composite", @"RenderFragment?", null, @"Composite layout: nested FlareColumnRow rows of field columns. When set, this column is a layout host (no value selector). See CompositeMode.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"CompositeMode", @"CompositeMode", @"CompositeMode.Banded", @"How the composite lays out: Banded (default; each record spans several table rows, fields align across the table) or Card (all fields in one cell as a CSS grid).", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"CssClass", @"string?", null, @"Custom CSS class for the column/band header.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"EditTemplate", @"RenderFragment<TItem>?", null, @"Custom edit template rendered when a cell is in edit mode.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Editable", @"bool", @"false", @"Marks the column cells as editable.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"ExcludeFromCellSelection", @"bool", @"false", @"Leaves this column out of cell-range selection and copying, for example a row number.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FilterDebounceMs", @"int?", null, @"Debounce delay in milliseconds for this column's filter input. Set to 0 for instant filtering. Overrides the grid-level FilterDebounceMs when set.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FilterFunc", @"Func<TItem, string, bool>?", null, @"Custom filter predicate for this column, overriding the built-in text/number/date match. Receives the row and the current filter text; return true to keep the row. Use for cross-field or computed filtering that the default per-cell match cannot express.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FilterOptions", @"IEnumerable<string>?", null, @"Explicit option values for a Select filter. When null, the distinct cell values of the column are used.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FilterType", @"ColumnFilterType?", null, @"Type of inline filter editor shown when Filterable is true (text box, dropdown, number or date). When null (the default) the editor is derived from Type (or the inferred data type): boolean/enum get a dropdown, numbers a number box, dates a date box.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Filterable", @"bool", @"false", @"Shows a filter input in the column header filter row.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Format", @"string?", null, @"Optional .NET format string applied to the cell value, e.g. ""N2"", ""C"" (currency) or ""yyyy-MM-dd"". Applied with the current culture.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Frozen", @"bool", @"false", @"Sticks this column to the left edge when the table scrolls horizontally.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"FrozenRight", @"bool", @"false", @"Sticks this column to the right edge when the table scrolls horizontally.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Id", @"string?", null, @"Stable column identity used to key all grid state (sort, filters, visibility, order, persistence) and the server sort/filter key. Defaults to SortKey then Title. Set this only to disambiguate columns that share a title (a localized or duplicated header) on a purely client-side grid.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"NullText", @"string?", null, @"Text rendered when the cell value is null (default: empty string).", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Resizable", @"bool", @"false", @"Allows the user to resize this column by dragging.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"SortComparison", @"Comparison<TItem>?", null, @"Custom row comparison used when this column is sorted, overriding the default comparison of the value selector. Receives two rows; return a value like Comparison (negative/zero/positive). Ascending uses the result as-is, descending negates it. Use for domain-specific ordering (e.g. a custom status order) that a property comparison cannot express.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"SortKey", @"string?", null, @"Sort key sent to the server-side items provider.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"SortPriority", @"int", @"0", @"Initial sort priority in multi-column sort order.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Sortable", @"bool", @"false", @"Enables click-to-sort on this column.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"StyleFunc", @"Func<TItem, string>?", null, @"Returns an inline style string for this column's cell, given the row item.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Template", @"RenderFragment<TItem>?", null, @"Custom cell render template overriding Field output.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Title", @"string", @"""""", @"Header text displayed in the column/band heading, and the name the column is known by everywhere else - the export, the filter menu, the column picker, aggregates. Still required when TitleContent is set, because those places need text.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"TitleContent", @"RenderFragment?", null, @"Markup painted in the heading instead of Title - a unit, an icon, a help affordance. Display only; Title keeps carrying the column's name.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Type", @"ColumnDataType", @"ColumnDataType.Auto", @"Semantic data type of the column. Drives type-aware cell rendering (boolean as a checkbox icon, culture- and Format-aware dates and numbers) and the default inline filter editor. The default Auto infers the type from the runtime cell value. Ignored when Template is set.", null, false, false, false, @"FlareColumnBase"),
+                new ApiParameterInfo(@"Width", @"string?", null, @"Fixed CSS width of the column. It is exact when every visible column declares a plain length such as 96px or 6rem: the header and the cells keep it, a label wider than its column is cut with an ellipsis, and cell content that does not wrap can overflow instead of widening the column. Columns without a Width share the rest of the grid width; when every visible column has one, the table keeps exactly their sum and the remaining grid width stays empty, so leave one column without a Width to fill the grid. A percentage or a CSS function is a share of the table rather than an exact width, and the grid keeps filling its container. Without a Width a column is never narrower than the narrowest its content can be: a header label (one line), a value without spaces, or a row of controls that does not wrap. When those minimums add up to more than the grid's width, the grid scrolls horizontally instead of cutting content off. To fit a narrow screen, let wide cell content wrap (for example a FlareStack with Wrap for a row of action buttons) or give such columns a Width.", null, false, false, false, @"FlareColumnBase"),
+            },
+            System.Array.Empty<ApiMethodInfo>(),
+            new string[]
+            {
+                @"FlareColumnBase",
+                @"FlareColumnBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
         c[@"FlareUploadFileList"] = new ApiComponentInfo(
             @"FlareUploadFileList",
             @"Flare.Components.FlareUploadFileList",
@@ -9795,6 +9849,7 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareColumn",
+                @"FlareTypedColumn",
             });
 
         e[@"ColumnDataType"] = new ApiEnumInfo(
@@ -9817,6 +9872,7 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareColumn",
+                @"FlareTypedColumn",
             });
 
         e[@"ColumnFilterType"] = new ApiEnumInfo(
@@ -9835,6 +9891,7 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareColumn",
+                @"FlareTypedColumn",
             });
 
         e[@"CommitKind"] = new ApiEnumInfo(
@@ -9867,6 +9924,7 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareColumn",
+                @"FlareTypedColumn",
             });
 
         e[@"ConnectorVariant"] = new ApiEnumInfo(

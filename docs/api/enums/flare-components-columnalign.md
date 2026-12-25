@@ -17,3 +17,4 @@ Horizontal text alignment of a column's header and cells. Values are logical (wr
 ## Used by components
 
 - `FlareColumn`
+- `FlareTypedColumn`

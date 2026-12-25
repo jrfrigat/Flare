@@ -106,9 +106,28 @@ public static class DataGridPipeline<[DynamicallyAccessedMembers(DynamicallyAcce
         foreach (var filter in filters)
         {
             if (string.IsNullOrEmpty(filter.Key)) continue;
-            result = result.Where(item => MatchesFilter(item, filter, strategies));
+            result = result.Where(BuildConditionPredicate(filter, strategies));
         }
         return result;
+    }
+
+    // One predicate per filter condition: a typed column value prepares its parsed bounds once, a
+    // column-owned predicate (FilterFunc) closes over the filter text once, and the generic match stays
+    // as the fallback.
+    private static Func<TItem, bool> BuildConditionPredicate(DataGridFilter filter,
+        DataGridColumnStrategies<TItem>? strategies)
+    {
+        if (strategies?.ColumnFilters is { } funcs && funcs.TryGetValue(filter.Key, out var func))
+            return item => func(item, filter.Value ?? "");
+
+        if (strategies?.ColumnValues is { } values && values.TryGetValue(filter.Key, out var accessor))
+        {
+            var type = strategies.ColumnTypes is { } types && types.TryGetValue(filter.Key, out var t)
+                ? t : ColumnDataType.Text;
+            if (accessor.CreateFilterPredicate(filter, type) is { } typed) return typed;
+        }
+
+        return item => MatchesFilter(item, filter, strategies);
     }
 
     private static bool MatchesFilter(TItem item, DataGridFilter filter,
@@ -123,7 +142,6 @@ public static class DataGridPipeline<[DynamicallyAccessedMembers(DynamicallyAcce
         var raw = strategies?.FilterSelectors is { } sels && sels.TryGetValue(filter.Key, out var sel)
             ? sel(item)
             : GetPropertyValue(item, filter.Key);
-        var itemValue = raw?.ToString() ?? "";
         var filterValue = filter.Value ?? "";
 
         // Resolved column type (Number/Date/DateTime/Time/Boolean) enables value comparison instead of
@@ -132,49 +150,77 @@ public static class DataGridPipeline<[DynamicallyAccessedMembers(DynamicallyAcce
 
         return filter.Operator switch
         {
-            FilterOperator.Contains => itemValue.Contains(filterValue, StringComparison.OrdinalIgnoreCase),
-            FilterOperator.StartsWith => itemValue.StartsWith(filterValue, StringComparison.OrdinalIgnoreCase),
-            FilterOperator.EndsWith => itemValue.EndsWith(filterValue, StringComparison.OrdinalIgnoreCase),
+            FilterOperator.Contains => TextOf(raw).Contains(filterValue, StringComparison.OrdinalIgnoreCase),
+            FilterOperator.StartsWith => TextOf(raw).StartsWith(filterValue, StringComparison.OrdinalIgnoreCase),
+            FilterOperator.EndsWith => TextOf(raw).EndsWith(filterValue, StringComparison.OrdinalIgnoreCase),
             FilterOperator.Equals => TypedCompare(raw, filterValue, type) is { } ce
-                ? ce == 0 : string.Equals(itemValue, filterValue, StringComparison.OrdinalIgnoreCase),
+                ? ce == 0 : string.Equals(TextOf(raw), filterValue, StringComparison.OrdinalIgnoreCase),
             FilterOperator.NotEquals => TypedCompare(raw, filterValue, type) is { } cn
-                ? cn != 0 : !string.Equals(itemValue, filterValue, StringComparison.OrdinalIgnoreCase),
-            FilterOperator.GreaterThan => Compare(raw, itemValue, filterValue, type) > 0,
-            FilterOperator.GreaterThanOrEqual => Compare(raw, itemValue, filterValue, type) >= 0,
-            FilterOperator.LessThan => Compare(raw, itemValue, filterValue, type) < 0,
-            FilterOperator.LessThanOrEqual => Compare(raw, itemValue, filterValue, type) <= 0,
-            FilterOperator.Between => Compare(raw, itemValue, filterValue, type) >= 0
-                && Compare(raw, itemValue, filter.Value2 ?? "", type) <= 0,
-            FilterOperator.NotBetween => !(Compare(raw, itemValue, filterValue, type) >= 0
-                && Compare(raw, itemValue, filter.Value2 ?? "", type) <= 0),
-            FilterOperator.IsNull => string.IsNullOrEmpty(itemValue),
-            FilterOperator.IsNotNull => !string.IsNullOrEmpty(itemValue),
-            FilterOperator.In => filter.Values?.Any(v => string.Equals(itemValue, v, StringComparison.OrdinalIgnoreCase)) ?? false,
-            FilterOperator.NotIn => !(filter.Values?.Any(v => string.Equals(itemValue, v, StringComparison.OrdinalIgnoreCase)) ?? false),
+                ? cn != 0 : !string.Equals(TextOf(raw), filterValue, StringComparison.OrdinalIgnoreCase),
+            FilterOperator.GreaterThan => Compare(raw, filterValue, type) > 0,
+            FilterOperator.GreaterThanOrEqual => Compare(raw, filterValue, type) >= 0,
+            FilterOperator.LessThan => Compare(raw, filterValue, type) < 0,
+            FilterOperator.LessThanOrEqual => Compare(raw, filterValue, type) <= 0,
+            FilterOperator.Between => Compare(raw, filterValue, type) >= 0
+                && Compare(raw, filter.Value2 ?? "", type) <= 0,
+            FilterOperator.NotBetween => !(Compare(raw, filterValue, type) >= 0
+                && Compare(raw, filter.Value2 ?? "", type) <= 0),
+            FilterOperator.IsNull => IsMissing(raw),
+            FilterOperator.IsNotNull => !IsMissing(raw),
+            FilterOperator.In => InValues(TextOf(raw), filter.Values),
+            FilterOperator.NotIn => !InValues(TextOf(raw), filter.Values),
             _ => true,
         };
     }
 
-    private static IEnumerable<TItem> ApplyFilterTree(IEnumerable<TItem> source, DataGridFilterGroup group,
-        DataGridColumnStrategies<TItem>? strategies = null)
+    private static string TextOf(object? raw) => raw?.ToString() ?? "";
+
+    // Matches string.IsNullOrEmpty(raw?.ToString() ?? "") without formatting the value twice.
+    private static bool IsMissing(object? raw)
+        => raw is null || (raw is string s ? s.Length == 0 : TextOf(raw).Length == 0);
+
+    private static bool InValues(string itemValue, IReadOnlyList<string>? values)
     {
-        if (group.Or)
-            return source.Where(item => group.Groups.Any(g => MatchesGroup(item, g, strategies)) ||
-                                        group.Conditions.Any(c => MatchesFilter(item, c, strategies)));
-        else
-            return source.Where(item => group.Groups.All(g => MatchesGroup(item, g, strategies)) &&
-                                        group.Conditions.All(c => MatchesFilter(item, c, strategies)));
+        if (values is null) return false;
+        for (var i = 0; i < values.Count; i++)
+            if (string.Equals(itemValue, values[i], StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
     }
 
-    private static bool MatchesGroup(TItem item, DataGridFilterGroup group,
+    private static IEnumerable<TItem> ApplyFilterTree(IEnumerable<TItem> source, DataGridFilterGroup group,
         DataGridColumnStrategies<TItem>? strategies = null)
+        => source.Where(BuildGroupPredicate(group, strategies));
+
+    private static Func<TItem, bool> BuildGroupPredicate(DataGridFilterGroup group,
+        DataGridColumnStrategies<TItem>? strategies)
     {
+        var conditions = new Func<TItem, bool>[group.Conditions.Count];
+        for (var i = 0; i < conditions.Length; i++)
+            conditions[i] = BuildConditionPredicate(group.Conditions[i], strategies);
+        var groups = new Func<TItem, bool>[group.Groups.Count];
+        for (var i = 0; i < groups.Length; i++)
+            groups[i] = BuildGroupPredicate(group.Groups[i], strategies);
+
         if (group.Or)
-            return group.Groups.Any(g => MatchesGroup(item, g, strategies)) ||
-                   group.Conditions.Any(c => MatchesFilter(item, c, strategies));
-        else
-            return group.Groups.All(g => MatchesGroup(item, g, strategies)) &&
-                   group.Conditions.All(c => MatchesFilter(item, c, strategies));
+        {
+            return item =>
+            {
+                foreach (var condition in conditions)
+                    if (condition(item)) return true;
+                foreach (var nested in groups)
+                    if (nested(item)) return true;
+                return false;
+            };
+        }
+
+        return item =>
+        {
+            foreach (var condition in conditions)
+                if (!condition(item)) return false;
+            foreach (var nested in groups)
+                if (!nested(item)) return false;
+            return true;
+        };
     }
 
     private static IEnumerable<TItem> ApplySorts(IEnumerable<TItem> source, IReadOnlyList<DataGridSort> sorts,
@@ -191,6 +237,14 @@ public static class DataGridPipeline<[DynamicallyAccessedMembers(DynamicallyAcce
             if (strategies?.SortComparers is { } comparers && comparers.TryGetValue(sort.Key, out var cmp))
             {
                 var comparer = Comparer<TItem>.Create((a, b) => asc ? cmp(a, b) : cmp(b, a));
+                ordered = ordered is null ? source.OrderBy(x => x, comparer) : ordered.ThenBy(x => x, comparer);
+                continue;
+            }
+
+            // A typed column compares its native values, without boxing keys or values.
+            if (strategies?.ColumnValues is { } values && values.TryGetValue(sort.Key, out var accessor))
+            {
+                var comparer = Comparer<TItem>.Create((a, b) => asc ? accessor.Compare(a, b) : accessor.Compare(b, a));
                 ordered = ordered is null ? source.OrderBy(x => x, comparer) : ordered.ThenBy(x => x, comparer);
                 continue;
             }
@@ -232,6 +286,14 @@ public static class DataGridPipeline<[DynamicallyAccessedMembers(DynamicallyAcce
                 continue;
             }
 
+            if (strategies?.ColumnValues is { } values && values.TryGetValue(sort.Key, out var accessor))
+            {
+                comparisons.Add(asc
+                    ? (a, b) => accessor.Compare(a, b)
+                    : (a, b) => accessor.Compare(b, a));
+                continue;
+            }
+
             var selector = SortSelector(sort.Key, strategies);
             comparisons.Add(asc
                 ? (a, b) => Comparer<object?>.Default.Compare(selector(a), selector(b))
@@ -259,8 +321,8 @@ public static class DataGridPipeline<[DynamicallyAccessedMembers(DynamicallyAcce
 
     // Ordered comparison for range operators: compare the raw value to the filter text by the column's
     // type when possible, otherwise fall back to numeric-or-lexical string comparison.
-    private static int Compare(object? raw, string itemValue, string filterValue, ColumnDataType type)
-        => TypedCompare(raw, filterValue, type) ?? CompareValues(itemValue, filterValue);
+    private static int Compare(object? raw, string filterValue, ColumnDataType type)
+        => TypedCompare(raw, filterValue, type) ?? CompareValues(TextOf(raw), filterValue);
 
     // Compares a raw cell value to a filter string by the column's data type. Returns the sign of
     // (value - filter), or null when the type is not value-comparable or either side fails to parse

@@ -26,6 +26,9 @@ public sealed class DataGridColumn<TItem>
     public string? Id { get; init; }
     /// <summary>Value accessor used for cell text, sorting and filtering.</summary>
     public Func<TItem, object?>? Value { get; init; }
+
+    // Typed value access projected from a FlareTypedColumn; drives the pipeline's ColumnValues.
+    internal IDataGridColumnValue<TItem>? TypedValue { get; init; }
     /// <summary>Semantic data type used for type-aware cell rendering and the default filter editor.
     /// <see cref="ColumnDataType.Auto"/> (default) infers it from the runtime cell value.</summary>
     public ColumnDataType Type { get; init; } = ColumnDataType.Auto;

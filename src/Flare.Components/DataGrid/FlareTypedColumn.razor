@@ -1,0 +1,57 @@
+@namespace Flare.Components
+@typeparam TItem
+@typeparam TValue
+@inherits FlareColumnBase<TItem>
+
+@* A composite-host column renders its layout descriptors (FlareColumnRow) so they register; it
+   produces no visible markup here - the grid renders the composite grid in the column's cell. *@
+@if (Composite is not null)
+{
+    <CascadingValue Name="CompositeHost" Value="@((FlareColumnBase)this)" IsFixed>
+        @Composite
+    </CascadingValue>
+}
+
+@code {
+    private Func<TItem, object?>? _boxedSelector;
+    private Func<TItem, TValue>? _boxedSelectorSource;
+    private IDataGridColumnValue<TItem>? _typedValue;
+    private Func<TItem, TValue>? _typedValueSource;
+
+    /// <summary>Value selector used for sorting, filtering and default cell text. The selector keeps
+    /// <typeparamref name="TValue"/>: sorting compares it with its default comparer and filtering
+    /// compares native values, without boxing every row or formatting it to text.</summary>
+    [Parameter] public Func<TItem, TValue>? Field { get; set; }
+
+    internal override Func<TItem, object?>? ValueSelector
+    {
+        get
+        {
+            var valueSelector = Field;
+            if (valueSelector is null) return null;
+            if (!ReferenceEquals(_boxedSelectorSource, valueSelector))
+            {
+                _boxedSelectorSource = valueSelector;
+                _boxedSelector = item => valueSelector(item);
+            }
+            return _boxedSelector;
+        }
+    }
+
+    internal override IDataGridColumnValue<TItem>? TypedValue
+    {
+        get
+        {
+            var valueSelector = Field;
+            if (valueSelector is null) return null;
+            if (!ReferenceEquals(_typedValueSource, valueSelector))
+            {
+                _typedValueSource = valueSelector;
+                _typedValue = DataGridColumnValue.For(valueSelector);
+            }
+            return _typedValue;
+        }
+    }
+
+    protected override void AddColumnSignature(ref HashCode hash) => hash.Add(Field);
+}

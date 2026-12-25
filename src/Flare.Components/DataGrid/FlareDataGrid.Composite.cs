@@ -29,15 +29,15 @@ public partial class FlareDataGrid<TItem>
 
     // A composite host's own sub-column count = widest row (by summed field colspans).
     private int CompositeHostColumns(DataGridColumn<TItem> host) => host.CompositeRows!
-        .Select(r => r.Fields.Sum(f => Math.Max(1, ((FlareColumn<TItem>)f).ColSpan))).DefaultIfEmpty(1).Max();
+        .Select(r => r.Fields.Sum(f => Math.Max(1, ((FlareColumnBase<TItem>)f).ColSpan))).DefaultIfEmpty(1).Max();
 
     // Fields of a host's row with effective colspans (the last field fills the host's width).
-    private List<(FlareColumn<TItem> Field, int ColSpan)> CompositeRowCells(DataGridColumn<TItem> host, int rowIndex)
+    private List<(FlareColumnBase<TItem> Field, int ColSpan)> CompositeRowCells(DataGridColumn<TItem> host, int rowIndex)
     {
         var rows = host.CompositeRows!;
         if (rowIndex >= rows.Count) return [];
         var width = CompositeHostColumns(host);
-        var fields = rows[rowIndex].Fields.Cast<FlareColumn<TItem>>().ToList();
+        var fields = rows[rowIndex].Fields.Cast<FlareColumnBase<TItem>>().ToList();
         var spans = fields.Select(f => Math.Max(1, f.ColSpan)).ToList();
         var total = spans.Sum();
         if (spans.Count > 0 && total < width) spans[^1] += width - total;
@@ -45,7 +45,7 @@ public partial class FlareDataGrid<TItem>
     }
 
     // A stable, namespaced sort key for a composite field (its Title is not a property name).
-    private static string CompositeFieldKey(DataGridColumn<TItem> host, FlareColumn<TItem> field)
+    private static string CompositeFieldKey(DataGridColumn<TItem> host, FlareColumnBase<TItem> field)
         => $"{host.Title}/{field.SortKey ?? field.Title}";
 
     // Selector map so sortable composite fields sort by their Field accessor.
@@ -54,9 +54,9 @@ public partial class FlareDataGrid<TItem>
         var map = new Dictionary<string, Func<TItem, object?>>();
         foreach (var host in _gridColumns.Where(c => c.IsComposite))
             foreach (var row in host.CompositeRows!)
-                foreach (var field in row.Fields.Cast<FlareColumn<TItem>>())
-                    if (field.Sortable && field.Field is not null)
-                        map[CompositeFieldKey(host, field)] = field.Field;
+                foreach (var field in row.Fields.Cast<FlareColumnBase<TItem>>())
+                    if (field.Sortable && field.ValueSelector is { } selector)
+                        map[CompositeFieldKey(host, field)] = selector;
         return map;
     }
 
@@ -66,19 +66,31 @@ public partial class FlareDataGrid<TItem>
         var map = new Dictionary<string, Func<TItem, object?>>();
         foreach (var host in _gridColumns.Where(c => c.IsComposite))
             foreach (var row in host.CompositeRows!)
-                foreach (var field in row.Fields.Cast<FlareColumn<TItem>>())
-                    if (field.Filterable && field.Field is not null)
-                        map[CompositeFieldKey(host, field)] = field.Field;
+                foreach (var field in row.Fields.Cast<FlareColumnBase<TItem>>())
+                    if (field.Filterable && field.ValueSelector is { } selector)
+                        map[CompositeFieldKey(host, field)] = selector;
+        return map;
+    }
+
+    // Typed accessors of composite fields so typed fields sort and filter without boxing too.
+    private Dictionary<string, IDataGridColumnValue<TItem>>? CompositeColumnValues()
+    {
+        Dictionary<string, IDataGridColumnValue<TItem>>? map = null;
+        foreach (var host in _gridColumns.Where(c => c.IsComposite))
+            foreach (var row in host.CompositeRows!)
+                foreach (var field in row.Fields.Cast<FlareColumnBase<TItem>>())
+                    if ((field.Sortable || field.Filterable) && field.TypedValue is { } value)
+                        (map ??= new(StringComparer.Ordinal)).TryAdd(CompositeFieldKey(host, field), value);
         return map;
     }
 
     // Find a composite field by its namespaced filter/sort key ("Host/Field").
-    private FlareColumn<TItem>? CompositeFieldByKey(string key)
+    private FlareColumnBase<TItem>? CompositeFieldByKey(string key)
     {
         if (!key.Contains('/')) return null;
         foreach (var host in _gridColumns.Where(c => c.IsComposite))
             foreach (var row in host.CompositeRows!)
-                foreach (var field in row.Fields.Cast<FlareColumn<TItem>>())
+                foreach (var field in row.Fields.Cast<FlareColumnBase<TItem>>())
                     if (CompositeFieldKey(host, field) == key)
                         return field;
         return null;
@@ -88,17 +100,17 @@ public partial class FlareDataGrid<TItem>
     private bool _hasBandedCompositeFilter => _gridColumns
         .Where(c => c.IsComposite && c.CompositeMode == CompositeMode.Banded)
         .SelectMany(c => c.CompositeRows!)
-        .SelectMany(r => r.Fields.Cast<FlareColumn<TItem>>())
+        .SelectMany(r => r.Fields.Cast<FlareColumnBase<TItem>>())
         .Any(f => f.Filterable);
 
-    private int CompositeFieldSortIndex(DataGridColumn<TItem> host, FlareColumn<TItem> field)
+    private int CompositeFieldSortIndex(DataGridColumn<TItem> host, FlareColumnBase<TItem> field)
         => _sortStack.FindIndex(s => s.Column.Key == CompositeFieldKey(host, field));
 
     // Sort by a composite field via a synthetic column, reusing the normal sort toggle.
-    private async Task OnCompositeFieldHeaderClick(DataGridColumn<TItem> host, FlareColumn<TItem> field, MouseEventArgs e)
+    private async Task OnCompositeFieldHeaderClick(DataGridColumn<TItem> host, FlareColumnBase<TItem> field, MouseEventArgs e)
     {
         if (!field.Sortable) return;
-        var col = new DataGridColumn<TItem> { Title = field.Title, Value = field.Field, SortKey = CompositeFieldKey(host, field), Sortable = true };
+        var col = new DataGridColumn<TItem> { Title = field.Title, Value = field.ValueSelector, SortKey = CompositeFieldKey(host, field), Sortable = true };
         await OnHeaderClick(col, e);
     }
 
@@ -282,7 +294,7 @@ public partial class FlareDataGrid<TItem>
                             if (span > 1) builder.AddAttribute(seq++, "colspan", span.ToString());
                             AddStateLabel();
                             if (field.Template is not null) builder.AddContent(seq++, field.Template(item));
-                            else builder.AddContent(seq++, field.Field?.Invoke(item)?.ToString());
+                            else builder.AddContent(seq++, field.ValueSelector?.Invoke(item)?.ToString());
                             builder.CloseElement();
                         }
                     }
