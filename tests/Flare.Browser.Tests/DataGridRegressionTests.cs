@@ -273,4 +273,59 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
         Assert.InRange(await rows.CountAsync(), 1, 60);
         await Expect(rows.First).ToContainTextAsync("Row 001");
     }
+
+    [Fact]
+    public async Task FilterMenuInputKeepsTextSelection_AndColumnHeadersStillDrag()
+    {
+        var (context, page) = await OpenAsync("/datagrid-regressions");
+        await using var _ = context;
+
+        var grid = page.Locator($"#filter-reorder-grid .{DataGrid.Root}");
+        await Expect(grid.Locator($"tbody tr.{DataGrid.Row}").First).ToBeVisibleAsync();
+
+        var firstHeader = grid.Locator("th[data-flare-column-key='Name']");
+        await firstHeader.Locator($".{DataGrid.FilterTrigger}").ClickAsync();
+        var menu = grid.Locator($".{DataGrid.FilterMenu}");
+        await Expect(menu).ToBeVisibleAsync();
+
+        var search = menu.Locator("input").First;
+        await Expect(search).ToBeVisibleAsync();
+        await search.FillAsync("HelloWorld");
+
+        // Drag across the input text from its end toward the start: text selection must win over the
+        // column header drag that encloses the filter popup in the DOM.
+        var box = await search.BoundingBoxAsync();
+        Assert.NotNull(box);
+        var y = (float)(box!.Y + box.Height / 2);
+        await page.Mouse.MoveAsync((float)(box.X + box.Width - 8), y);
+        await page.Mouse.DownAsync();
+        await page.Mouse.MoveAsync((float)(box.X + box.Width * 0.35), y, new() { Steps = 12 });
+        var draggingWhileSelecting = await page.EvaluateAsync<bool>(
+            "() => !!document.querySelector('.flare-draggable--dragging, .flare-drag-preview')");
+        await page.Mouse.UpAsync();
+
+        Assert.False(draggingWhileSelecting, "Dragging across the filter input started a drag-and-drop.");
+        var selected = await search.EvaluateAsync<string>(
+            "el => el.value.substring(el.selectionStart ?? 0, el.selectionEnd ?? 0)");
+        Assert.True(selected.Length > 0, "Dragging across the filter input did not select text.");
+
+        await firstHeader.Locator($".{DataGrid.FilterTrigger}").ClickAsync();
+        await Expect(menu).ToHaveCountAsync(0);
+
+        // A drag on the header label itself still reorders columns: name lands after Role.
+        var role = grid.Locator("th[data-flare-column-key='Role']");
+        var nameBox = await firstHeader.BoundingBoxAsync();
+        var roleBox = await role.BoundingBoxAsync();
+        Assert.NotNull(nameBox);
+        Assert.NotNull(roleBox);
+        await page.Mouse.MoveAsync((float)(nameBox!.X + 40), (float)(nameBox.Y + nameBox.Height / 2));
+        await page.Mouse.DownAsync();
+        await page.Mouse.MoveAsync((float)(roleBox!.X + roleBox.Width * 0.85), (float)(roleBox.Y + roleBox.Height / 2),
+            new() { Steps = 15 });
+        await page.Mouse.UpAsync();
+        await page.WaitForFunctionAsync(
+            "() => [...document.querySelectorAll('#filter-reorder-grid th[data-flare-column-key]')]"
+            + ".map(th => th.dataset.flareColumnKey).join(',') === 'Role,Name,City'",
+            null, new() { Timeout = 20_000 });
+    }
 }

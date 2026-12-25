@@ -78,6 +78,18 @@
                 </Columns>
             </FlareDataGrid>
         </div>
+
+        @* Reorderable columns with menu filters: typing and selecting text in a filter field must not
+           start a column drag, while dragging the column header itself must still reorder columns. *@
+        <div id="filter-reorder-grid">
+            <FlareDataGrid Items="@_people" PageSize="6" ReorderableColumns="true" FilterMode="DataGridFilterMode.Menu">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(p => p.Name)" Sortable="true" Filterable="true" Width="180px" />
+                    <FlareColumn Title="Role" Field="@(p => p.Role)" Sortable="true" Filterable="true" Width="160px" />
+                    <FlareColumn Title="City" Field="@(p => p.City)" Width="160px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
     </div>
     <div id="page-background" style="min-block-size:400px">Background</div>
 </FlareThemeProvider>

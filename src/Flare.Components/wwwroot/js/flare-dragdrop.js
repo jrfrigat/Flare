@@ -26,6 +26,7 @@ const CONTEXT = '.' + CONTEXT_CLASS;
 const HIT = ':scope > [data-flare-drag-hit]';
 const HANDLE = '[data-flare-drag-handle]';
 const THROUGH = '[data-flare-drag-through]';
+const IGNORE = '[data-flare-drag-ignore], input, textarea, select, option, button, a[href], label, summary, [role="button"], [role="separator"], [contenteditable="true"]';
 const REFUSED_ZONE = Symbol('refused-zone');
 
 // A context owns the items and zones of its own group. An item whose group names an enclosing
@@ -387,14 +388,21 @@ export function registerDragContext(root, dotNetRef) {
         // gesture of an outer context sees the presses of an inner one bubble through it. The INNERMOST
         // context owns the item, so exactly one of them starts a drag.
         filter(e) {
-            const item = e.target instanceof Element ? e.target.closest(ITEM) : null;
+            const target = e.target instanceof Element ? e.target : null;
+            const item = target ? target.closest(ITEM) : null;
             if (!item || item.dataset.flareDragDisabled === 'true') return false;
             if (_ownerContext(item, item.dataset.flareDragGroup || '') !== root) return false;
             // An item that declares a handle of its own is picked up only by it; the rest of it keeps
             // its clicks, its text selection and, on a touch screen, its scrolling.
-            if (!_hasOwnHandle(item)) return true;
-            const handle = e.target.closest(HANDLE);
-            return !!handle && handle.closest(ITEM) === item;
+            if (_hasOwnHandle(item)) {
+                const handle = target ? target.closest(HANDLE) : null;
+                return !!handle && handle.closest(ITEM) === item;
+            }
+            // An explicit opt-out (a popup or filter widget rendered inside a draggable header) and
+            // controls inside the item keep their own pointer gestures: typing, selecting text in an
+            // input, clicking a button or checkbox, or dragging a panel resizer.
+            if (target && target.closest(IGNORE)) return false;
+            return true;
         },
         onStart(e) {
             const sourceEl = e.target.closest(ITEM);

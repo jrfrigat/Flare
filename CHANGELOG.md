@@ -29,6 +29,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Fixed
 
 - `SortComparison` and `FilterFunc` set on a field inside a composite `FlareColumn` now apply when that field is sorted or filtered in the banded composite header, instead of being ignored.
+- Typing or selecting text in a filter menu field inside a reorderable `FlareDataGrid` header no longer starts a column drag: the shared drag-and-drop gesture ignores presses on interactive controls inside a draggable item and on an explicit `data-flare-drag-ignore` subtree, while header drag and every existing drag handle keep working.
 - A `FlareTreeItem` icon given an explicit `FlareIcon.Color` (role or custom) keeps that color in every state; only an icon without its own color uses the tree's `IconColor` or the selected-row color.
 - A closed `FlareColorPicker` now re-renders when a visual parameter such as its class, variant, size, typography or new trigger options changes.
 - `FlarePropertyGrid` and `FlarePropertyGridItem` now apply the caller's `Class` to their root element, and the item applies its `Style` as well.
