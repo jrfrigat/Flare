@@ -229,8 +229,11 @@
 }
 
 @keyframes flc4-flow {
+    from {
+        stroke-dashoffset: 0;
+    }
     to {
-        stroke-dashoffset: calc(var(--flare-likec4-flow-offset, var(--flare-spacing-16)) * -1);
+        stroke-dashoffset: calc(var(--flare-likec4-flow-offset, calc((var(--flare-spacing-6) + var(--flare-spacing-3)) * 2)) * -1);
     }
 }
 
@@ -413,6 +416,10 @@
     border-style: dashed;
 }
 
+.flare-likec4__node[data-shape="module"].flare-likec4__node--container {
+    border-style: dashed;
+}
+
 .flare-likec4__node--selected .flare-likec4__node-card,
 .flare-likec4__node--selected.flare-likec4__node--container {
     border-color: var(--_selected);
@@ -488,6 +495,33 @@
 
 .flare-likec4__node-card > .flare-likec4__level-label .flare-likec4__level-label-title {
     font-size: var(--flare-likec4-level-label-card-size, clamp(var(--flare-typescale-body-small-size), min(10cqw, 34cqh), var(--flare-typescale-title-medium-size)));
+}
+
+/* Drag and drop: nodes are picked up by their header through the shared Flare drag layer. */
+.flare-likec4 [data-flare-drag-handle] {
+    cursor: grab;
+    touch-action: none;
+}
+
+.flare-likec4 [data-flare-drag-handle]:active {
+    cursor: grabbing;
+}
+
+.flare-likec4__node.flare-draggable--dragging .flare-likec4__node-card,
+.flare-likec4__node.flare-draggable--dragging .flare-likec4__node-header,
+.flare-likec4__node.flare-draggable--dragging .flare-likec4__level-label {
+    pointer-events: none;
+}
+
+.flare-drag-preview.flare-likec4__node {
+    position: fixed;
+    left: auto !important;
+    top: auto !important;
+    pointer-events: none;
+}
+
+.flare-drag-preview.flare-likec4__node * {
+    pointer-events: none;
 }
 
 /* Legend */

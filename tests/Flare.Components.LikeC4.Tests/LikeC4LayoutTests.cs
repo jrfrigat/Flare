@@ -65,6 +65,43 @@ public sealed class LikeC4LayoutTests
     }
 
     [Fact]
+    public void ManualPositionsMoveSubtreesAndExpandTheScene()
+    {
+        var model = LikeC4Parser.Parse(Source);
+        var layout = new LikeC4LayoutEngine();
+        var baseline = layout.Build(model, model.Views[0], null);
+        var orders = baseline.Nodes.Single(node => node.Id == "orders");
+        var api = baseline.Nodes.Single(node => node.Id == "orders.api");
+        var ordersEdge = baseline.Edges.First(edge => edge.FromId == "orders.api" && edge.ToId == "db");
+        var positions = new Dictionary<string, (double X, double Y)>
+        {
+            ["orders"] = (orders.X + 60, orders.Y + 30),
+            ["orders.api"] = (api.X + 60, api.Y + 30),
+            ["db"] = (baseline.Width, baseline.Height - 10)
+        };
+
+        var moved = layout.Build(model, model.Views[0], null, positions: positions);
+
+        var movedOrders = moved.Nodes.Single(node => node.Id == "orders");
+        var movedApi = moved.Nodes.Single(node => node.Id == "orders.api");
+        Assert.Equal(orders.X + 60, movedOrders.X, 2);
+        Assert.Equal(orders.Y + 30, movedOrders.Y, 2);
+        Assert.Equal(api.X + 60, movedApi.X, 2);
+        Assert.Equal(api.Y + 30, movedApi.Y, 2);
+        var movedDb = moved.Nodes.Single(node => node.Id == "db");
+        Assert.Equal(baseline.Width, movedDb.X, 2);
+        Assert.Equal(baseline.Height - 10, movedDb.Y, 2);
+        Assert.True(moved.Width > baseline.Width);
+        Assert.True(moved.Height > baseline.Height);
+        Assert.NotEqual(ordersEdge.Path, moved.Edges.First(edge => edge.FromId == "orders.api" && edge.ToId == "db").Path);
+
+        var focused = layout.Build(model, model.Views[0], null, focusId: "orders.api", positions: positions);
+        var focusedApi = focused.Nodes.Single(node => node.Id == "orders.api");
+        Assert.Equal(api.X + 60, focusedApi.X, 2);
+        Assert.Equal(api.Y + 30, focusedApi.Y, 2);
+    }
+
+    [Fact]
     public void ScopedViewShowsOnlyTheContainerSubtree()
     {
         var model = LikeC4Parser.Parse(Source);

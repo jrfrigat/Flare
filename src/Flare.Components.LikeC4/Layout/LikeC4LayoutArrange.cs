@@ -237,6 +237,64 @@ internal sealed partial class LikeC4LayoutEngine
         }
     }
 
+    private static void ApplyPositions(
+        List<LayoutNode> nodes,
+        IReadOnlyDictionary<string, (double X, double Y)> positions)
+    {
+        foreach (var node in nodes)
+        {
+            ApplyPositions(node, positions);
+        }
+    }
+
+    private static void ApplyPositions(
+        LayoutNode node,
+        IReadOnlyDictionary<string, (double X, double Y)> positions)
+    {
+        if (positions.TryGetValue(node.Element.Id, out var position))
+        {
+            var dx = position.X - node.X;
+            var dy = position.Y - node.Y;
+            if (dx != 0 || dy != 0)
+            {
+                Shift(node, dx, dy);
+            }
+        }
+
+        foreach (var child in node.Children)
+        {
+            ApplyPositions(child, positions);
+        }
+    }
+
+    private static void Shift(LayoutNode node, double dx, double dy)
+    {
+        node.X += dx;
+        node.Y += dy;
+        foreach (var child in node.Children)
+        {
+            Shift(child, dx, dy);
+        }
+    }
+
+    private static void ExpandBounds(List<LayoutNode> nodes, ref double width, ref double height)
+    {
+        foreach (var node in nodes)
+        {
+            ExpandBounds(node, ref width, ref height);
+        }
+    }
+
+    private static void ExpandBounds(LayoutNode node, ref double width, ref double height)
+    {
+        width = Math.Max(width, node.X + node.Width + ScenePadding);
+        height = Math.Max(height, node.Y + node.Height + ScenePadding);
+        foreach (var child in node.Children)
+        {
+            ExpandBounds(child, ref width, ref height);
+        }
+    }
+
     private static void Flatten(
         LayoutNode node,
         List<LikeC4SceneNode> sceneNodes,

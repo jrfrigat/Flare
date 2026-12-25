@@ -19,7 +19,8 @@ internal sealed partial class LikeC4LayoutEngine
         LikeC4DynamicView? flow,
         string? focusId = null,
         int? maxDepth = null,
-        LikeC4StyleResolver? styles = null)
+        LikeC4StyleResolver? styles = null,
+        IReadOnlyDictionary<string, (double X, double Y)>? positions = null)
     {
         ArgumentNullException.ThrowIfNull(model);
         var resolver = styles ?? new LikeC4StyleResolver(model);
@@ -32,7 +33,7 @@ internal sealed partial class LikeC4LayoutEngine
         var byId = all.ToDictionary(item => item.Element.Id, StringComparer.Ordinal);
         if (!string.IsNullOrWhiteSpace(focusId) && byId.ContainsKey(focusId!))
         {
-            return BuildFocused(model, byId, resolver, focusId!);
+            return BuildFocused(model, byId, resolver, focusId!, positions);
         }
 
         LikeC4View? effectiveView = flow is null ? view : null;
@@ -93,6 +94,12 @@ internal sealed partial class LikeC4LayoutEngine
         foreach (var root in roots)
         {
             Place(root, 0, 0);
+        }
+
+        if (positions is { Count: > 0 })
+        {
+            ApplyPositions(roots, positions);
+            ExpandBounds(roots, ref width, ref height);
         }
 
         var sceneNodes = new List<LikeC4SceneNode>();

@@ -34,6 +34,9 @@ override falls back to them at the point of use; a theme needs no LikeC4-specifi
   centered edge labels. The picture never re-lays out while zooming or panning.
 - **Pan and zoom**: wheel zoom around the pointer, drag the background, two-finger pinch, `Fit`, double-click an
   element for its connections, and keyboard `1`-`9` (detail bands), `+` `-`, `F`, `Esc`, `[` `]` (flows).
+- **Drag and drop**: drag a node by its header to reposition it on the map; a container moves with its contents,
+  edges and scene bounds follow, and moved positions stay through view, flow and focus changes until the model
+  changes. The gesture rides on Flare's shared `FlareDragContext` / `FlareDropZone`.
 - **Host-defined zoom levels**: `ZoomLevels` takes any number of `LikeC4ZoomLevel` entries (`Id`, `Title`,
   `MinZoom`, `MaxDepth`, `TargetZoom`, `Compact`, `ShowEdgeLabels`). Without it the viewer uses four defaults
   (overview, containers, components, details), localized at render time. Nodes, edges and labels deeper than

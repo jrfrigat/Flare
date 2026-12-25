@@ -138,6 +138,7 @@ public partial class FlareLikeC4
         _layoutFlowId = null;
         _layoutFocusId = null;
         _layoutMaxDepth = null;
+        _nodePositions.Clear();
     }
 
     private void IndexElements(LikeC4Element element)
@@ -213,7 +214,14 @@ public partial class FlareLikeC4
         _layoutFlowId = flowId;
         _layoutFocusId = _focusId;
         _layoutMaxDepth = maxDepth;
-        _scene = _layout.Build(model, _activeView, _activeFlow, _focusId, maxDepth, _styles);
+        _scene = _layout.Build(
+            model,
+            _activeView,
+            _activeFlow,
+            _focusId,
+            maxDepth,
+            _styles,
+            _nodePositions.Count > 0 ? _nodePositions : null);
         _nodeById = new Dictionary<string, LikeC4SceneNode>(_scene.Nodes.Count, StringComparer.Ordinal);
         foreach (var node in _scene.Nodes)
         {
@@ -346,6 +354,16 @@ public partial class FlareLikeC4
     private async Task ChangeViewAsync(string? viewId)
     {
         await ClearFocusForProjectionAsync();
+        if (_flowId is not null)
+        {
+            _flowId = null;
+            _pendingFit = true;
+            if (FlowIdChanged.HasDelegate)
+            {
+                await FlowIdChanged.InvokeAsync(null);
+            }
+        }
+
         if (ViewIdChanged.HasDelegate)
         {
             await ViewIdChanged.InvokeAsync(viewId);

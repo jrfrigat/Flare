@@ -99,8 +99,8 @@ public sealed record LikeC4Tokens
     [CssVar(Names.Vars.DashDotted)] public string DashDotted { get; init; } = $"{Var(Css.Tokens.Spacing.S1)} {Var(Css.Tokens.Spacing.S2)}";
     /// <summary>Design override for <c>--flare-likec4-flow-dash</c>.</summary>
     [CssVar(Names.Vars.FlowDash)] public string FlowDash { get; init; } = $"{Var(Css.Tokens.Spacing.S6)} {Var(Css.Tokens.Spacing.S3)}";
-    /// <summary>Design override for <c>--flare-likec4-flow-offset</c>.</summary>
-    [CssVar(Names.Vars.FlowOffset)] public string FlowOffset { get; init; } = Var(Css.Tokens.Spacing.S16);
+    /// <summary>Design override for <c>--flare-likec4-flow-offset</c>; a whole number of dash periods keeps the loop seamless.</summary>
+    [CssVar(Names.Vars.FlowOffset)] public string FlowOffset { get; init; } = $"calc(({Var(Css.Tokens.Spacing.S6)} + {Var(Css.Tokens.Spacing.S3)}) * 2)";
     /// <summary>Design override for <c>--flare-likec4-motion-duration</c>.</summary>
     [CssVar(Names.Vars.MotionDuration)] public string MotionDuration { get; init; } = Var(Css.Tokens.Motion.DurationStateChange);
     /// <summary>Design override for <c>--flare-likec4-motion-easing</c>.</summary>

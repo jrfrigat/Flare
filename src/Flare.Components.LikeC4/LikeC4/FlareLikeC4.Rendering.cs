@@ -85,7 +85,7 @@ public partial class FlareLikeC4
 
     private string ViewSelectValue => _viewId ?? _activeView?.Id ?? string.Empty;
 
-    private string FlowSelectValue => _flowId ?? string.Empty;
+    private string? FlowSelectValue => _flowId;
 
     private string NodeClass(LikeC4SceneNode node)
     {

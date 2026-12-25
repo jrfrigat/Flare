@@ -4,7 +4,7 @@ using Microsoft.JSInterop;
 
 namespace Flare.Components.LikeC4.Services;
 
-/// <summary>Typed JS interop for <see cref="FlareLikeC4"/>: pan, zoom, fit, focus and detail bands.</summary>
+/// <summary>Typed JS interop for <see cref="FlareLikeC4"/>: pan, zoom, fit, focus, detail bands and node drag.</summary>
 public interface ILikeC4JsService : IAsyncDisposable
 {
     /// <summary>Attaches the viewer root to the browser module.</summary>
@@ -35,6 +35,12 @@ public interface ILikeC4JsView : IAsyncDisposable
     /// <summary>Switches the zoom level by changing the zoom.</summary>
     /// <param name="targetZoom">The zoom factor to apply; zero or less fits the first level into the viewport.</param>
     ValueTask SetBandAsync(double targetZoom);
+
+    /// <summary>Measures how far a node drag moved the pointer in scene coordinates since the press.</summary>
+    /// <param name="clientX">The viewport X coordinate of the completed drop.</param>
+    /// <param name="clientY">The viewport Y coordinate of the completed drop.</param>
+    /// <returns>The scene-space travel, or <see langword="null"/> when the scene or press cannot be measured.</returns>
+    ValueTask<(double X, double Y)?> DragDeltaAsync(double clientX, double clientY);
 }
 
 /// <inheritdoc cref="ILikeC4JsService" />
@@ -85,6 +91,31 @@ public sealed class LikeC4JsService : FlareJsModule, ILikeC4JsService
         public ValueTask FocusAsync(string elementId) => InvokeAsync("focus", elementId);
 
         public ValueTask SetBandAsync(double targetZoom) => InvokeAsync("setBand", targetZoom);
+
+        public async ValueTask<(double X, double Y)?> DragDeltaAsync(double clientX, double clientY)
+        {
+            try
+            {
+                var delta = await handle.InvokeAsync<double[]?>("dragDelta", clientX, clientY);
+                return delta is { Length: >= 2 } ? (delta[0], delta[1]) : null;
+            }
+            catch (JSDisconnectedException)
+            {
+                return null;
+            }
+            catch (JSException)
+            {
+                return null;
+            }
+            catch (InvalidOperationException)
+            {
+                return null;
+            }
+            catch (TaskCanceledException)
+            {
+                return null;
+            }
+        }
 
         public async ValueTask DisposeAsync()
         {

@@ -117,6 +117,53 @@ public sealed class LikeC4RenderTests : LikeC4TestBase
     }
 
     [Fact]
+    public async Task ChangingViewClearsActiveFlowAndAppliesView()
+    {
+        var viewChanges = new List<string?>();
+        var flowChanges = new List<string?>();
+        var cut = Viewer(p => p
+            .Add(x => x.ViewIdChanged, (string? id) => viewChanges.Add(id))
+            .Add(x => x.FlowIdChanged, (string? id) => flowChanges.Add(id)));
+        cut.Render(p => p.Add(x => x.Source, Sample).Add(x => x.FlowId, "checkout"));
+        cut.WaitForAssertion(() => Assert.Equal(2, cut.FindAll($"path.{Like4Css.EdgeFlow}").Count()));
+
+        await cut.InvokeAsync(() => cut.Instance.SetViewAsync("internals").AsTask());
+
+        Assert.Equal(new string?[] { null }, flowChanges);
+        Assert.Equal(new string?[] { "internals" }, viewChanges);
+        cut.Render(p => p.Add(x => x.Source, Sample)
+            .Add(x => x.FlowId, (string?)null)
+            .Add(x => x.ViewId, "internals"));
+        cut.WaitForAssertion(() =>
+        {
+            Assert.Equal(3, cut.FindAll("[data-flc4-node]").Count);
+            Assert.Empty(cut.FindAll($"path.{Like4Css.EdgeFlow}"));
+        });
+    }
+
+    [Fact]
+    public async Task UncontrolledViewChangeClearsFlowAndFlowSelectShowsNoFlow()
+    {
+        var cut = Viewer();
+        Assert.Contains(LikeC4Strings.NoFlow, cut.FindAll("[role='combobox']")[1].TextContent);
+
+        await cut.InvokeAsync(() => cut.Instance.SetFlowAsync("checkout").AsTask());
+        cut.WaitForAssertion(() =>
+        {
+            Assert.Equal(2, cut.FindAll($"path.{Like4Css.EdgeFlow}").Count());
+            Assert.Contains("Place an order", cut.FindAll("[role='combobox']")[1].TextContent);
+        });
+
+        await cut.InvokeAsync(() => cut.Instance.SetViewAsync("internals").AsTask());
+        cut.WaitForAssertion(() =>
+        {
+            Assert.Equal(3, cut.FindAll("[data-flc4-node]").Count);
+            Assert.Empty(cut.FindAll($"path.{Like4Css.EdgeFlow}"));
+            Assert.Contains(LikeC4Strings.NoFlow, cut.FindAll("[role='combobox']")[1].TextContent);
+        });
+    }
+
+    [Fact]
     public void DoubleClickFocusesConnectionsAndBackHistoryReturns()
     {
         var cut = Viewer();

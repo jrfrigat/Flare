@@ -19,6 +19,20 @@ function findScene(view) {
     return view.root.querySelector("[data-flc4-scene]");
 }
 
+function scenePoint(view, clientX, clientY) {
+    const scene = findScene(view);
+    if (!scene || !(view.zoom > 0)) {
+        return null;
+    }
+
+    const rect = scene.getBoundingClientRect();
+    if (!(rect.width > 0) || !(rect.height > 0)) {
+        return null;
+    }
+
+    return [(clientX - rect.left) / view.zoom, (clientY - rect.top) / view.zoom];
+}
+
 export function attach(root, dotNetReference) {
     detachRoot(root);
     const viewport = root.querySelector("[data-flc4-viewport]");
@@ -41,7 +55,8 @@ export function attach(root, dotNetReference) {
         wheelDelta: 0,
         pointers: new Map(),
         pinch: null,
-        drag: null
+        drag: null,
+        press: null
     };
     viewers.set(root, view);
     viewport.dataset.flc4Ready = "";
@@ -57,6 +72,10 @@ export function attach(root, dotNetReference) {
     }, options);
 
     viewport.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "mouse" || event.button === 0) {
+            view.press = scenePoint(view, event.clientX, event.clientY);
+        }
+
         if (!event.isPrimary && view.pointers.size >= 2) {
             return;
         }
@@ -145,6 +164,7 @@ export function attach(root, dotNetReference) {
         reveal: elementId => revealInRoot(root, elementId),
         focus: elementId => focusInRoot(root, elementId),
         setBand: targetZoom => setBandInRoot(root, targetZoom),
+        dragDelta: (clientX, clientY) => dragDeltaInRoot(root, clientX, clientY),
         dispose: () => detachRoot(root)
     };
 }
@@ -208,6 +228,22 @@ export function setBandInRoot(root, targetZoom) {
     }
 
     setZoom(view, targetZoom, centerX, centerY);
+}
+
+function dragDeltaInRoot(root, clientX, clientY) {
+    const view = viewers.get(root);
+    if (!view || !view.press) {
+        return null;
+    }
+
+    const end = scenePoint(view, clientX, clientY);
+    if (!end) {
+        return null;
+    }
+
+    const start = view.press;
+    view.press = null;
+    return [end[0] - start[0], end[1] - start[1]];
 }
 
 export function focusInRoot(root, elementId) {

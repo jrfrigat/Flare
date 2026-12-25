@@ -120,7 +120,10 @@
                 }
                 else
                 {
-                    <div class="@Css.Classes.LikeC4.Scene" data-flc4-scene style="@SceneStyle">
+                    <FlareDragContext TPayload="LikeC4NodeDragPayload" Group="@_dragGroup" KeyboardReorder="false"
+                                      ResolveItem="@TryResolveNodeDrag" OnDrop="@OnNodeDropAsync">
+                        <FlareDropZone Target="@_sceneDropTarget" Group="@_dragGroup" Placement="DropPlacement.Into"
+                                       Class="@Css.Classes.LikeC4.Scene" Style="@SceneStyle" data-flc4-scene="">
                         <svg class="@Css.Classes.LikeC4.EdgeLayer" width="@SceneWidth" height="@SceneHeight" aria-hidden="true">
                             <defs>
                                 @foreach (var tone in _edgeTones)
@@ -171,6 +174,8 @@
                                  class="@NodeClass(node)"
                                  style="@NodeStyle(node)"
                                  data-flc4-node="@node.Id"
+                                 data-flare-drag="@node.Id"
+                                 data-flare-drag-group="@_dragGroup"
                                  data-depth="@node.Depth"
                                  data-kind="@node.Kind"
                                  data-tone="@node.Tone"
@@ -185,6 +190,7 @@
                                         <div class="@Css.Classes.LikeC4.LevelLabel"
                                              role="button"
                                              tabindex="0"
+                                             data-flare-drag-handle
                                              @onclick="() => OnNodeClickAsync(node)"
                                              @ondblclick="() => OnNodeDoubleClickAsync(node)"
                                              @onkeydown="args => OnNodeKeyDownAsync(args, node)">
@@ -197,6 +203,7 @@
                                         <div class="@Css.Classes.LikeC4.NodeHeader"
                                              role="button"
                                              tabindex="0"
+                                             data-flare-drag-handle
                                              @onclick="() => OnNodeClickAsync(node)"
                                              @ondblclick="() => OnNodeDoubleClickAsync(node)"
                                              @onkeydown="args => OnNodeKeyDownAsync(args, node)">
@@ -215,14 +222,14 @@
                                          @onkeydown="args => OnNodeKeyDownAsync(args, node)">
                                         @if (IsLevelLabel(node))
                                         {
-                                            <div class="@Css.Classes.LikeC4.LevelLabel">
+                                            <div class="@Css.Classes.LikeC4.LevelLabel" data-flare-drag-handle>
                                                 <span class="@Css.Classes.LikeC4.LevelLabelTitle">@node.Title</span>
                                                 <span class="@Css.Classes.LikeC4.NodeKind">@KindLabel(node.Kind)</span>
                                             </div>
                                         }
                                         else
                                         {
-                                            <div class="@Css.Classes.LikeC4.NodeHeader">
+                                            <div class="@Css.Classes.LikeC4.NodeHeader" data-flare-drag-handle>
                                                 <span class="@Css.Classes.LikeC4.NodeTitle">@node.Title</span>
                                                 <span class="@Css.Classes.LikeC4.NodeKind">@KindLabel(node.Kind)</span>
                                             </div>
@@ -248,7 +255,8 @@
                                 }
                             </div>
                         }
-                    </div>
+                        </FlareDropZone>
+                    </FlareDragContext>
                 }
             </div>
             @if (LegendVisible)

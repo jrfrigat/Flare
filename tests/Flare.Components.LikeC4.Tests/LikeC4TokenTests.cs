@@ -38,6 +38,19 @@ public sealed class LikeC4TokenTests
         Assert.Equal($"calc({Var(Flare.Css.Tokens.Spacing.S32)} * 5)", flat[Vars.PanelWidth]);
         Assert.Equal($"{Var(Flare.Css.Tokens.Spacing.S4)} {Var(Flare.Css.Tokens.Spacing.S2)}", flat[Vars.DashDashed]);
         Assert.Equal($"{Var(Flare.Css.Tokens.Spacing.S6)} {Var(Flare.Css.Tokens.Spacing.S3)}", flat[Vars.FlowDash]);
+        Assert.Equal(
+            $"calc(({Var(Flare.Css.Tokens.Spacing.S6)} + {Var(Flare.Css.Tokens.Spacing.S3)}) * 2)",
+            flat[Vars.FlowOffset]);
+    }
+
+    [Fact]
+    public void FlowAnimationTravelsWholeDashPeriods()
+    {
+        var offset = new LikeC4Tokens().FlattenTokens()[Vars.FlowOffset];
+        var expected = $"calc(({Var(Flare.Css.Tokens.Spacing.S6)} + {Var(Flare.Css.Tokens.Spacing.S3)}) * 2)";
+        Assert.Equal(expected, offset);
+        Assert.Contains("stroke-dashoffset: 0;", Css);
+        Assert.Contains($"stroke-dashoffset: calc(var({Vars.FlowOffset}, {expected}) * -1);", Css);
     }
 
     [Fact]

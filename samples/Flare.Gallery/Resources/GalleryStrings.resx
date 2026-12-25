@@ -6554,7 +6554,7 @@ Read the card, check the tests, and report what is left.</value>
     <value>Architecture map with host-defined detail bands</value>
   </data>
   <data name="LikeC4_ViewerHint" xml:space="preserve">
-    <value>Pick a view or a flow in the toolbar, click an element or an edge for details, and double-click an element to show only its connections. Drag the background to pan, use the wheel to zoom, press 1-4 for the detail bands, F to fit and Escape to clear the selection or focus.</value>
+    <value>Pick a view or a flow in the toolbar, click an element or an edge for details, and double-click an element to show only its connections. Drag the background to pan, use the wheel to zoom, press 1-4 for the detail bands, F to fit and Escape to clear the selection or focus. Drag a card by its header to reposition it on the map.</value>
   </data>
   <data name="LikeC4_CompactTitle" xml:space="preserve">
     <value>Compact map inside a card</value>

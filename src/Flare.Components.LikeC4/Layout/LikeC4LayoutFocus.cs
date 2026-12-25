@@ -9,7 +9,8 @@ internal sealed partial class LikeC4LayoutEngine
         LikeC4Model model,
         Dictionary<string, ElementInfo> byId,
         LikeC4StyleResolver styles,
-        string focusId)
+        string focusId,
+        IReadOnlyDictionary<string, (double X, double Y)>? positions = null)
     {
         var outgoing = new HashSet<string>(StringComparer.Ordinal);
         var incoming = new HashSet<string>(StringComparer.Ordinal);
@@ -69,6 +70,16 @@ internal sealed partial class LikeC4LayoutEngine
             focusNode.X + focusNode.Width + FocusGapX,
             ScenePadding + (contentHeight - rightHeight) / 2,
             rightWidth);
+
+        if (positions is { Count: > 0 })
+        {
+            ApplyPositions(focusNode, positions);
+            ApplyPositions(left, positions);
+            ApplyPositions(right, positions);
+            ExpandBounds(focusNode, ref width, ref height);
+            ExpandBounds(left, ref width, ref height);
+            ExpandBounds(right, ref width, ref height);
+        }
 
         var sceneNodes = new List<LikeC4SceneNode>(1 + left.Count + right.Count);
         sceneNodes.Add(ToSceneNode(focusNode));
