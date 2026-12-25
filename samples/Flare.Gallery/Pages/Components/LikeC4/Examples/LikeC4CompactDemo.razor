@@ -1,0 +1,15 @@
+@using Flare.Components.LikeC4
+
+<FlareCard Variant="CardVariant.Outlined">
+    <FlareStack Gap="FlareSpacing.Small">
+        <FlareText Typo="TypographyScale.TitleSmall">@GalleryStrings.LikeC4_CompactTitle</FlareText>
+        <FlareStack Height="22rem">
+            <FlareLikeC4 Source="@LikeC4Samples.Shop"
+                         ShowToolbar="false"
+                         ShowLegend="false"
+                         ShowDetails="false"
+                         AriaLabel="@GalleryStrings.LikeC4_CompactTitle" />
+        </FlareStack>
+        <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@GalleryStrings.LikeC4_CompactHint</FlareText>
+    </FlareStack>
+</FlareCard>

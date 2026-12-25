@@ -150,6 +150,19 @@ string[] supportingTypeNames =
     "Flare.Components.IDE.DockItem",
     "Flare.Components.IDE.DockLayoutChange",
     "Flare.Components.IDE.DockTabContext",
+    "Flare.Components.LikeC4.LikeC4Model",
+    "Flare.Components.LikeC4.LikeC4Specification",
+    "Flare.Components.LikeC4.LikeC4Element",
+    "Flare.Components.LikeC4.LikeC4ElementKindInfo",
+    "Flare.Components.LikeC4.LikeC4Relationship",
+    "Flare.Components.LikeC4.LikeC4RelationshipKindInfo",
+    "Flare.Components.LikeC4.LikeC4TagInfo",
+    "Flare.Components.LikeC4.LikeC4Style",
+    "Flare.Components.LikeC4.LikeC4View",
+    "Flare.Components.LikeC4.LikeC4DynamicView",
+    "Flare.Components.LikeC4.LikeC4DynamicStep",
+    "Flare.Components.LikeC4.LikeC4ZoomLevel",
+    "Flare.Components.LikeC4.LikeC4Selection",
 ];
 
 var allTypes = assemblies

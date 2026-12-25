@@ -1991,6 +1991,7 @@ public static class ComponentApiRegistry
                 @"FlareLayoutContent",
                 @"FlareLayoutDrawer",
                 @"FlareLazy",
+                @"FlareLikeC4",
                 @"FlareLink",
                 @"FlareList",
                 @"FlareListItem",
@@ -4473,6 +4474,84 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
+                @"FlareComponentBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
+        c[@"FlareLikeC4"] = new ApiComponentInfo(
+            @"FlareLikeC4",
+            @"Flare.Components.FlareLikeC4",
+            @"Flare.Components",
+            @"Renders a LikeC4 architecture model with a fixed layout, zoom, flows, legend and details.",
+            null,
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"AriaLabel", @"string?", null, @"Gets or sets the accessible name of the map viewport.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"EmptyText", @"string?", null, @"Gets or sets the text shown when the model has no elements.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"FlowId", @"string?", null, @"Gets or sets the identifier of the active flow (dynamic view).", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"FlowIdChanged", @"EventCallback<string?>", null, @"Raised when the user selects or clears a flow.", null, false, true, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"FocusId", @"string?", null, @"Gets or sets the identifier of the focused element whose connections are shown.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"FocusIdChanged", @"EventCallback<string?>", null, @"Raised when the focused element changes.", null, false, true, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"Model", @"LikeC4Model?", null, @"Gets or sets a prebuilt model. Takes precedence over Source when not null.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"Selection", @"LikeC4Selection?", null, @"Gets or sets the current selection.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"SelectionChanged", @"EventCallback<LikeC4Selection>", null, @"Raised when the user selects an element, a relationship or a flow step.", null, false, true, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"ShowDetails", @"bool", @"true", @"Gets or sets whether the built-in details panel is rendered.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"ShowLegend", @"bool", @"true", @"Gets or sets whether the built-in legend is available.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"ShowToolbar", @"bool", @"true", @"Gets or sets whether the built-in toolbar is rendered.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"Source", @"string?", null, @"Gets or sets the LikeC4 DSL source text. Ignored when Model is supplied.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"ViewId", @"string?", null, @"Gets or sets the identifier of the active static view.", null, false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"ViewIdChanged", @"EventCallback<string?>", null, @"Raised when the user selects another static view.", null, false, true, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"ZoomChanged", @"EventCallback<double>", null, @"Raised when the zoom factor changes.", null, false, true, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"ZoomLevels", @"IReadOnlyList<LikeC4ZoomLevel>?", null, @"Gets or sets the zoom levels (detail bands) of the viewer in ascending zoom order.", @"When omitted or empty the viewer uses four default levels: overview, containers, components and details.", false, false, false, @"FlareLikeC4"),
+                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+            },
+            new ApiMethodInfo[]
+            {
+                new ApiMethodInfo(@"ClearFocusAsync", @"ClearFocusAsync()", @"ValueTask", @"A task that completes when the focus is cleared.", @"Leaves the connections projection and shows the active view again.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"FitAsync", @"FitAsync()", @"ValueTask", @"A task that completes when the viewport is fitted.", @"Fits the whole scene into the viewport.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"FocusAsync", @"FocusAsync(string elementId)", @"ValueTask", @"A task that completes when the viewport moved.", @"Centers and zooms onto an element.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"elementId", @"string", @"The element identifier."),
+                    }),
+                new ApiMethodInfo(@"FocusBackAsync", @"FocusBackAsync()", @"ValueTask", @"A task that completes when the previous focus is applied.", @"Returns to the previously focused element.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"OnZoomChanged", @"OnZoomChanged(double zoom)", @"Task", @"A task that completes when the state is updated.", @"Receives the zoom factor from the browser module.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"zoom", @"double", @"The zoom factor."),
+                    }),
+                new ApiMethodInfo(@"SelectAsync", @"SelectAsync(LikeC4Selection selection)", @"ValueTask", @"A task that completes when the selection is applied.", @"Changes the current selection.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"selection", @"LikeC4Selection", @"The new selection."),
+                    }),
+                new ApiMethodInfo(@"SetFlowAsync", @"SetFlowAsync(string flowId)", @"ValueTask", @"A task that completes when the flow is applied.", @"Switches the active flow (dynamic view).",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"flowId", @"string", @"The flow identifier, or null for no flow."),
+                    }),
+                new ApiMethodInfo(@"SetFocusAsync", @"SetFocusAsync(string elementId)", @"ValueTask", @"A task that completes when the focus projection is applied.", @"Shows only the connections of an element; null leaves the connections projection.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"elementId", @"string", @"The element identifier, or null to show all."),
+                    }),
+                new ApiMethodInfo(@"SetViewAsync", @"SetViewAsync(string viewId)", @"ValueTask", @"A task that completes when the view is applied.", @"Switches the active static view.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"viewId", @"string", @"The view identifier, or null for all elements."),
+                    }),
+            },
+            new string[]
+            {
+                @"FlareLocalizedComponentBase",
                 @"FlareComponentBase",
                 @"ComponentBase",
                 @"object",
@@ -11012,6 +11091,21 @@ public static class ComponentApiRegistry
             {
                 @"FlareLayout",
             });
+
+        e[@"LikeC4SelectionKind"] = new ApiEnumInfo(
+            @"LikeC4SelectionKind",
+            @"Flare.Components.LikeC4.LikeC4SelectionKind",
+            @"Flare.Components.LikeC4",
+            @"Selects what kind of item of the map is selected.",
+            null,
+            new ApiEnumMember[]
+            {
+                new ApiEnumMember(@"None", @"0", @"Nothing is selected."),
+                new ApiEnumMember(@"Element", @"1", @"An element card or container is selected; Id holds its identifier."),
+                new ApiEnumMember(@"Relationship", @"2", @"A relationship is selected; Index holds its relationship index."),
+                new ApiEnumMember(@"DynamicStep", @"3", @"A dynamic view step is selected; Index holds its step index."),
+            },
+            System.Array.Empty<string>());
 
         e[@"LinearProgressVariant"] = new ApiEnumInfo(
             @"LinearProgressVariant",

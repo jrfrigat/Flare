@@ -88,6 +88,7 @@ jobs:
               tests/Flare.Components.Barcode.Tests/Flare.Components.Barcode.Tests.csproj
               tests/Flare.Components.Carousel.Tests/Flare.Components.Carousel.Tests.csproj
               tests/Flare.Components.Gantt.Tests/Flare.Components.Gantt.Tests.csproj
+              tests/Flare.Components.LikeC4.Tests/Flare.Components.LikeC4.Tests.csproj
               tests/Flare.Components.IDE.Tests/Flare.Components.IDE.Tests.csproj
               tests/Flare.Components.Kanban.Tests/Flare.Components.Kanban.Tests.csproj
               tests/Flare.Components.Media.Tests/Flare.Components.Media.Tests.csproj

@@ -60,6 +60,7 @@ Opt-in heavier components live in their own packages - add only what you use:
 | `Flare.Components.Media` | `FlareVideoPlayer` |
 | `Flare.Components.RichTextEditor` | `FlareRichTextEditor` |
 | `Flare.Components.Carousel` | `FlareCarousel` |
+| `Flare.Components.LikeC4` | `FlareLikeC4` |
 | `Flare.Components.Transfer` | `FlareTransfer` |
 | `Flare.Components.QrCode` | `FlareQrCode` |
 | `Flare.Components.IDE` | IDE shell (`FlareDockWorkspace`, ribbon, tool panels, ...) |
@@ -265,7 +266,7 @@ context through `FlareTreeView.ExternalDrag` / `ExternalDragGroup` (pointer and,
 `KeyboardReorder`, Alt+ArrowUp/Down keyboard drag), and pointer drops carry `ClientX` / `ClientY`.
 
 **Separate packages:** `FlareKanban`, `FlareVideoPlayer`, `FlareRichTextEditor`, `FlareCarousel`,
-`FlareTransfer`, `FlareQrCode`, `FlareBarcode`, `FlareQueryBuilder`, `FlareQueryEditor`.
+`FlareLikeC4`, `FlareTransfer`, `FlareQrCode`, `FlareBarcode`, `FlareQueryBuilder`, `FlareQueryEditor`.
 
 ---
 

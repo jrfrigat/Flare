@@ -60,6 +60,7 @@ dotnet add package Flare.Theme.MaterialDesign3Expressive
 | `Flare.Components.Media` | `FlareVideoPlayer` |
 | `Flare.Components.RichTextEditor` | `FlareRichTextEditor` |
 | `Flare.Components.Carousel` | `FlareCarousel` |
+| `Flare.Components.LikeC4` | `FlareLikeC4` |
 | `Flare.Components.Transfer` | `FlareTransfer` |
 | `Flare.Components.QrCode` | `FlareQrCode` |
 | `Flare.Components.IDE` | оболочка IDE (`FlareDockWorkspace`, ribbon, панели инструментов, ...) |
@@ -267,7 +268,7 @@ inline/batch-редактирование, выделение, переупор�
 `KeyboardReorder` контекста, с клавиатуры через Alt+ArrowUp/Down), а drop указателем передает `ClientX` / `ClientY`.
 
 **Отдельные пакеты:** `FlareKanban`, `FlareVideoPlayer`, `FlareRichTextEditor`, `FlareCarousel`,
-`FlareTransfer`, `FlareQrCode`, `FlareBarcode`, `FlareQueryBuilder`, `FlareQueryEditor`.
+`FlareLikeC4`, `FlareTransfer`, `FlareQrCode`, `FlareBarcode`, `FlareQueryBuilder`, `FlareQueryEditor`.
 
 ---
 

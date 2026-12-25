@@ -197,7 +197,7 @@ Blazor WebAssembly приносит только те иконки, на кот�
 | **Ввод данных** | 18 | Button, Input, Checkbox, Switch, Radio, Select, Autocomplete, DatePicker, TimePicker, DateRangePicker, NumericField, Slider (одиночный + диапазон), Rating, FileUpload, ColorPicker, TagInput, InputMask, FormBuilder |
 | **Макет** | 11 | Stack, Grid, Col, Container, Hidden, Layout, LayoutAppBar, LayoutDrawer, LayoutContent, Card, Divider |
 | **Навигация** | 11 | AppBar, NavMenu, NavGroup, NavLink, Tabs, Tab, Accordion, Breadcrumb, Pagination, Stepper, Drawer |
-| **Отображение данных** | 16 | DataGrid, Column, Table, VirtualList, InfiniteScroll, TreeView, DataTree, List, Timeline, Chart, Calendar, Gantt, Scheduler, Kanban, Transfer, Carousel |
+| **Отображение данных** | 17 | DataGrid, Column, Table, VirtualList, InfiniteScroll, TreeView, DataTree, List, Timeline, Chart, Calendar, Gantt, LikeC4, Scheduler, Kanban, Transfer, Carousel |
 | **Обратная связь** | 9 | Dialog, DialogProvider, MessageBoxProvider, Alert, Snackbar, Progress, Skeleton, Tooltip, Overlay |
 | **Дисплей** | 9 | Typography (FlareText), Avatar, Badge, Chip, Icon, Image, Link, Popover, ScrollTop |
 | **Утилиты** | 5 | Menu, MenuItem, SpeedDial, SpeedDialAction, DropZone, RichTextEditor |

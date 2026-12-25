@@ -1,0 +1,16 @@
+@page "/components/likec4"
+@inherits LocalizedPage
+
+<PageTitle>@GalleryStrings.LikeC4_Title - Flare</PageTitle>
+
+<GalleryPageTitle Api="FlareLikeC4">
+    <FlareText Typo="TypographyScale.HeadlineMedium">@GalleryStrings.LikeC4_Title</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodyLarge">@GalleryStrings.LikeC4_Subtitle</FlareText>
+</GalleryPageTitle>
+
+<AutoDemoSection Title="@GalleryStrings.LikeC4_ViewerTitle" Description="@GalleryStrings.LikeC4_ViewerHint"
+                 DemoType="typeof(Examples.LikeC4ViewerDemo)" MaxWidth="ContainerMaxWidth.Full" />
+<AutoDemoSection Title="@GalleryStrings.LikeC4_CompactTitle" Description="@GalleryStrings.LikeC4_CompactHint"
+                 DemoType="typeof(Examples.LikeC4CompactDemo)" />
+<AutoDemoSection Title="@GalleryStrings.LikeC4_TokensTitle" Description="@GalleryStrings.LikeC4_TokensHint"
+                 DemoType="typeof(Examples.LikeC4TokensDemo)" />

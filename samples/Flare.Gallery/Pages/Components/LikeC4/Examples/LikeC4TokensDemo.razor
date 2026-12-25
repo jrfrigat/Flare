@@ -1,0 +1,52 @@
+@using Flare.Components.LikeC4
+@using Flare.Theming
+@using static global::Flare.Css.Tokens.Vars
+@inject IThemeService Theme
+@implements IDisposable
+
+<FlareStack Gap="FlareSpacing.Small">
+    <FlareText>@GalleryStrings.LikeC4_TokensHint</FlareText>
+    <FlareSwitch Label="@GalleryStrings.LikeC4_CustomTokens" Value="_enabled" ValueChanged="SetTokens" />
+    <LikeC4CompactDemo />
+</FlareStack>
+
+@code {
+    private bool _enabled;
+    private ThemeTokenPreview? _preview;
+
+    private void SetTokens(bool enabled)
+    {
+        _enabled = enabled;
+        _preview?.Dispose();
+        _preview = null;
+        if (!enabled)
+        {
+            return;
+        }
+
+        var values = CssVarMap.FlattenTokens(new LikeC4Tokens
+        {
+            Surface = Var(global::Flare.Css.Tokens.Color.SurfaceContainerLow),
+            NodeSurface = Var(global::Flare.Css.Tokens.Color.SurfaceContainerLow),
+            Radius = Var(global::Flare.Css.Tokens.Shape.ExtraLarge),
+            AccentWidth = Var(global::Flare.Css.Tokens.Border.WidthEmphasis),
+            TonePrimary = Var(global::Flare.Css.Tokens.Color.Tertiary),
+            ToneSecondary = Var(global::Flare.Css.Tokens.Color.Warning),
+            Selected = Var(global::Flare.Css.Tokens.Color.Tertiary)
+        });
+        var keys = new[]
+        {
+            global::Flare.Css.Tokens.LikeC4.Vars.Surface,
+            global::Flare.Css.Tokens.LikeC4.Vars.NodeSurface,
+            global::Flare.Css.Tokens.LikeC4.Vars.Radius,
+            global::Flare.Css.Tokens.LikeC4.Vars.AccentWidth,
+            global::Flare.Css.Tokens.LikeC4.Vars.TonePrimary,
+            global::Flare.Css.Tokens.LikeC4.Vars.ToneSecondary,
+            global::Flare.Css.Tokens.LikeC4.Vars.Selected
+        };
+        _preview = new(Theme);
+        _preview.Apply(values.Where(pair => keys.Contains(pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value));
+    }
+
+    public void Dispose() => _preview?.Dispose();
+}

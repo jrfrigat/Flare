@@ -6544,4 +6544,61 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Tree_ExternalDragHint" xml:space="preserve"><value>Drag a tree item onto the panel, or focus a row and press Alt+ArrowUp or Alt+ArrowDown to pick it up; the arrows move between slots, space drops it and escape cancels. The panel shows the payload and the pointer coordinates carried by the drop.</value></data>
   <data name="Tree_ExternalDragDroppedFormat" xml:space="preserve"><value>Dropped {0} on {1} at pointer ({2}, {3}).</value></data>
   <data name="Tree_ExternalDragKeyboardFormat" xml:space="preserve"><value>Dropped {0} on {1} from the keyboard.</value></data>
+  <data name="LikeC4_Title" xml:space="preserve">
+    <value>LikeC4 Diagram</value>
+  </data>
+  <data name="LikeC4_Subtitle" xml:space="preserve">
+    <value>An architecture map parsed from the LikeC4 DSL and drawn by the viewer itself: hierarchical layout, zoom levels, views, flows, focus, legend and details over theme tokens.</value>
+  </data>
+  <data name="LikeC4_ViewerTitle" xml:space="preserve">
+    <value>Architecture map with host-defined detail bands</value>
+  </data>
+  <data name="LikeC4_ViewerHint" xml:space="preserve">
+    <value>Pick a view or a flow in the toolbar, click an element or an edge for details, and double-click an element to show only its connections. Drag the background to pan, use the wheel to zoom, press 1-4 for the detail bands, F to fit and Escape to clear the selection or focus.</value>
+  </data>
+  <data name="LikeC4_CompactTitle" xml:space="preserve">
+    <value>Compact map inside a card</value>
+  </data>
+  <data name="LikeC4_CompactHint" xml:space="preserve">
+    <value>The toolbar, legend and panel are opt-in parts: with them switched off the same viewer becomes a small read-only picture for a dashboard card.</value>
+  </data>
+  <data name="LikeC4_TokensTitle" xml:space="preserve">
+    <value>Theme token overrides</value>
+  </data>
+  <data name="LikeC4_TokensHint" xml:space="preserve">
+    <value>The viewer draws its whole look from base theme tokens. Turn on an override to restyle surfaces, corners, accents and tones through LikeC4Tokens.</value>
+  </data>
+  <data name="LikeC4_CustomTokens" xml:space="preserve">
+    <value>Custom tokens</value>
+  </data>
+  <data name="LikeC4_StateView" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="LikeC4_StateFlow" xml:space="preserve">
+    <value>Flow</value>
+  </data>
+  <data name="LikeC4_StateFocus" xml:space="preserve">
+    <value>Focus</value>
+  </data>
+  <data name="LikeC4_StateSelection" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="LikeC4_StateNone" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="LikeC4_EmptyModel" xml:space="preserve">
+    <value>There is nothing to show in this LikeC4 model.</value>
+  </data>
+  <data name="LikeC4_Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="LikeC4_Structure" xml:space="preserve">
+    <value>Structure</value>
+  </data>
+  <data name="LikeC4_Components" xml:space="preserve">
+    <value>Components</value>
+  </data>
+  <data name="LikeC4_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
 </root>

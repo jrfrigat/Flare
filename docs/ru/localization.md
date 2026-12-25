@@ -51,6 +51,7 @@ locale.SetCulture(CultureInfo.GetCultureInfo("de-DE"),
 | IDE | `Flare.Components.IDE.IdeStrings` |
 | Media | `Flare.Components.Resources.VideoPlayerStrings` |
 | Query | `Flare.Components.Resources.QueryStrings` |
+| LikeC4 | `Flare.Components.LikeC4.LikeC4Strings` |
 
 Например, создайте `MyApp.Translations.CoreOverrides` и соответствующие embedded-файлы
 `Translations/CoreOverrides.resx` (пустой нейтральный), `CoreOverrides.fr.resx` с `Picker_Clear=Effacer`.

@@ -127,6 +127,7 @@ This component exposes no documented public methods.
 - `FlareLayoutContent`
 - `FlareLayoutDrawer`
 - `FlareLazy`
+- `FlareLikeC4`
 - `FlareLink`
 - `FlareList`
 - `FlareListItem`

@@ -114,6 +114,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareLayoutContent`](components/flare-components-flarelayoutcontent.md)
 - [`FlareLayoutDrawer`](components/flare-components-flarelayoutdrawer.md)
 - [`FlareLazy`](components/flare-components-flarelazy.md)
+- [`FlareLikeC4`](components/flare-components-flarelikec4.md) — Renders a LikeC4 architecture model with a fixed layout, zoom, flows, legend and details.
 - [`FlareLink`](components/flare-components-flarelink.md)
 - [`FlareList`](components/flare-components-flarelist.md)
 - [`FlareListItem`](components/flare-components-flarelistitem.md)
@@ -254,6 +255,19 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`DockSplit`](types/flare-components-ide-docksplit.md) — Two branches separated by a resizable divider.
 - [`DockTabContext`](types/flare-components-ide-docktabcontext.md) — Describes the tab whose context menu is open and exposes the workspace actions for it.
 - [`FlareTableColumn`](types/flare-components-flaretablecolumn.md) — One column of a typed FlareTable when the table is described by Columns instead of raw table markup. A column renders its header once and its Field or Cell for every item.
+- [`LikeC4DynamicStep`](types/flare-components-likec4-likec4dynamicstep.md) — Describes one step of a LikeC4 dynamic view.
+- [`LikeC4DynamicView`](types/flare-components-likec4-likec4dynamicview.md) — Describes a LikeC4 dynamic view - a named flow through the model.
+- [`LikeC4Element`](types/flare-components-likec4-likec4element.md) — Describes one element of a LikeC4 model, including nested elements.
+- [`LikeC4ElementKindInfo`](types/flare-components-likec4-likec4elementkindinfo.md) — Describes one element kind declared by a LikeC4 specification.
+- [`LikeC4Model`](types/flare-components-likec4-likec4model.md) — Describes a parsed LikeC4 architecture model.
+- [`LikeC4Relationship`](types/flare-components-likec4-likec4relationship.md) — Describes one directed relationship of a LikeC4 model.
+- [`LikeC4RelationshipKindInfo`](types/flare-components-likec4-likec4relationshipkindinfo.md) — Describes one relationship kind declared by a LikeC4 specification.
+- [`LikeC4Selection`](types/flare-components-likec4-likec4selection.md) — Describes the current selection of the LikeC4 viewer.
+- [`LikeC4Specification`](types/flare-components-likec4-likec4specification.md) — Describes the notation declared in the specification block of a LikeC4 model.
+- [`LikeC4Style`](types/flare-components-likec4-likec4style.md) — Describes visual style hints parsed from a LikeC4 style block.
+- [`LikeC4TagInfo`](types/flare-components-likec4-likec4taginfo.md) — Describes one tag declared by a LikeC4 specification.
+- [`LikeC4View`](types/flare-components-likec4-likec4view.md) — Describes a static LikeC4 view.
+- [`LikeC4ZoomLevel`](types/flare-components-likec4-likec4zoomlevel.md) — Describes one zoom level (detail band) of the LikeC4 viewer.
 
 ## Enums
 
@@ -350,6 +364,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`Flare.Components.LabelPlacement`](enums/flare-components-labelplacement.md) — Position of a control's label relative to the control (checkbox, radio, switch).
 - [`Flare.Components.LayoutContentAlignment`](enums/flare-components-layoutcontentalignment.md) — Horizontal placement of a width-capped content frame within the available area of FlareLayout / FlareLayoutContent. Only has a visible effect when the content is narrower than the available width (i.e. a ContainerMaxWidth cap is applied); at full width there is no free space to distribute.
 - [`Flare.Components.LayoutMotion`](enums/flare-components-layoutmotion.md) — How the shell moves when an in-flow drawer changes the grid track it reserves. A floating drawer - the Temporary variant, or any drawer once the layout is mobile - is an overlay and keeps its own slide in every mode.
+- [`Flare.Components.LikeC4.LikeC4SelectionKind`](enums/flare-components-likec4-likec4selectionkind.md) — Selects what kind of item of the map is selected.
 - [`Flare.Components.LinearProgressVariant`](enums/flare-components-linearprogressvariant.md) — Which of the linear track's three shapes FlareProgressLinear draws.
 - [`Flare.Components.LinkUnderline`](enums/flare-components-linkunderline.md) — When a FlareLink shows its underline.
 - [`Flare.Components.MaskPreset`](enums/flare-components-maskpreset.md) — Ready-made mask patterns for FlareMaskedField. When set (and no explicit Mask is given), the corresponding pattern is used. Pattern tokens: # digit, A letter, * alphanumeric.

@@ -91,7 +91,7 @@ select внутри нее рисовался на 896px правее окна �
 
 ### Независимые пакеты компонентов
 
-Сателлиты предоставляют `GanttTokens`, `KanbanTokens`, `IdeTokens`, `MediaTokens`,
+Сателлиты предоставляют `GanttTokens`, `KanbanTokens`, `IdeTokens`, `LikeC4Tokens`, `MediaTokens`,
 `QueryTokens`, `RichTextEditorTokens`, `TransferTokens`, `BarcodeTokens` и `SchedulerTokens`
 в собственных пространствах `Flare.Components.<Package>`. Carousel сохраняет существующую
 `Flare.Abstractions.Tokens.Components.CarouselTokens`. Все используют общий `[CssVar]`.

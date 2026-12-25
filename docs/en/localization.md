@@ -51,6 +51,7 @@ the package. Register the corresponding resource type for each independent packa
 | IDE | `Flare.Components.IDE.IdeStrings` |
 | Media | `Flare.Components.Resources.VideoPlayerStrings` |
 | Query | `Flare.Components.Resources.QueryStrings` |
+| LikeC4 | `Flare.Components.LikeC4.LikeC4Strings` |
 
 For example, create `MyApp.Translations.CoreOverrides` and matching embedded
 `Translations/CoreOverrides.resx` (empty neutral file), `CoreOverrides.fr.resx` with `Picker_Clear=Effacer`.

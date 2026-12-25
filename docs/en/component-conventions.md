@@ -91,7 +91,7 @@ base style when it finishes and holds nothing. Held by `SettledTransformTests`.
 
 ### Independent component packages
 
-The satellite packages expose `GanttTokens`, `KanbanTokens`, `IdeTokens`, `MediaTokens`,
+The satellite packages expose `GanttTokens`, `KanbanTokens`, `IdeTokens`, `LikeC4Tokens`, `MediaTokens`,
 `QueryTokens`, `RichTextEditorTokens`, `TransferTokens`, `BarcodeTokens` and `SchedulerTokens`
 from their own `Flare.Components.<Package>` namespaces. Carousel keeps its existing
 `Flare.Abstractions.Tokens.Components.CarouselTokens`. Each uses the common `[CssVar]` mapping.

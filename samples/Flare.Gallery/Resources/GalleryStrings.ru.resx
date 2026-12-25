@@ -6544,4 +6544,61 @@
   <data name="Tree_ExternalDragHint" xml:space="preserve"><value>Перетащите элемент дерева на панель или установите фокус на строку и нажмите Alt+ArrowUp или Alt+ArrowDown, чтобы поднять ее; стрелки перемещают между позициями, пробел опускает, escape отменяет. Панель показывает payload и координаты указателя, переданные с drop.</value></data>
   <data name="Tree_ExternalDragDroppedFormat" xml:space="preserve"><value>Опущено {0} на {1} в точке указателя ({2}, {3}).</value></data>
   <data name="Tree_ExternalDragKeyboardFormat" xml:space="preserve"><value>Опущено {0} на {1} с клавиатуры.</value></data>
+  <data name="LikeC4_Title" xml:space="preserve">
+    <value>Диаграмма LikeC4</value>
+  </data>
+  <data name="LikeC4_Subtitle" xml:space="preserve">
+    <value>Архитектурная карта, разобранная из LikeC4 DSL и нарисованная самим просмотрщиком: иерархическая раскладка, уровни приближения, виды, сценарии, фокус, легенда и детали на токенах темы.</value>
+  </data>
+  <data name="LikeC4_ViewerTitle" xml:space="preserve">
+    <value>Архитектурная карта с уровнями детализации от приложения</value>
+  </data>
+  <data name="LikeC4_ViewerHint" xml:space="preserve">
+    <value>Выберите вид или сценарий в тулбаре, нажмите на элемент или связь для подробностей, двойной клик по элементу покажет только его связи. Тяните фон для панорамы, колесо масштабирует, клавиши 1-4 переключают уровни, F вмещает всё, Escape сбрасывает выбор или фокус.</value>
+  </data>
+  <data name="LikeC4_CompactTitle" xml:space="preserve">
+    <value>Компактная карта в карточке</value>
+  </data>
+  <data name="LikeC4_CompactHint" xml:space="preserve">
+    <value>Тулбар, легенда и панель подключаются по желанию: без них тот же просмотрщик становится небольшой статичной схемой для карточки дашборда.</value>
+  </data>
+  <data name="LikeC4_TokensTitle" xml:space="preserve">
+    <value>Переопределение токенов темы</value>
+  </data>
+  <data name="LikeC4_TokensHint" xml:space="preserve">
+    <value>Просмотрщик целиком рисует вид из базовых токенов темы. Включите переопределение, чтобы перекрасить поверхности, углы, акценты и тона через LikeC4Tokens.</value>
+  </data>
+  <data name="LikeC4_CustomTokens" xml:space="preserve">
+    <value>Свои токены</value>
+  </data>
+  <data name="LikeC4_StateView" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="LikeC4_StateFlow" xml:space="preserve">
+    <value>Сценарий</value>
+  </data>
+  <data name="LikeC4_StateFocus" xml:space="preserve">
+    <value>Фокус</value>
+  </data>
+  <data name="LikeC4_StateSelection" xml:space="preserve">
+    <value>Выбор</value>
+  </data>
+  <data name="LikeC4_StateNone" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="LikeC4_EmptyModel" xml:space="preserve">
+    <value>В этой LikeC4-модели нечего показать.</value>
+  </data>
+  <data name="LikeC4_Overview" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="LikeC4_Structure" xml:space="preserve">
+    <value>Структура</value>
+  </data>
+  <data name="LikeC4_Components" xml:space="preserve">
+    <value>Компоненты</value>
+  </data>
+  <data name="LikeC4_Details" xml:space="preserve">
+    <value>Детали</value>
+  </data>
 </root>

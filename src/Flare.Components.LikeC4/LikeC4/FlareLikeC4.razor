@@ -1,0 +1,485 @@
+@namespace Flare.Components
+@inherits FlareLocalizedComponentBase
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Web
+
+<div @ref="_root"
+     class="@BuildCssClass()"
+     style="@Style"
+     data-flc4-band="@CurrentLevel.Id"
+     data-flc4-zoom-thresholds="@ZoomThresholds"
+     @attributes="AdditionalAttributes">
+    @if (ShowToolbar)
+    {
+        <div class="@Css.Classes.LikeC4.Toolbar" role="toolbar" aria-label="@ViewportLabel">
+            @if (HasFocus)
+            {
+                <div class="@Css.Classes.LikeC4.ToolbarGroup" role="group">
+                    <FlareButton Variant="ButtonVariant.Text" Size="ButtonSize.Sm"
+                                 OnClick="@(async () => await FocusBackAsync())" Disabled="@(!CanGoBack)"
+                                 AriaLabel="@Text["LikeC4_Back"].Value" Tooltip="@Text["LikeC4_Back"].Value">
+                        <FlareIconView Value="FlareIcons.ChevronLeft" />
+                    </FlareButton>
+                    <span class="@Css.Classes.LikeC4.FocusTitle">@FocusLabel</span>
+                    <FlareButton Variant="ButtonVariant.Text" Size="ButtonSize.Sm"
+                                 OnClick="@(async () => await ClearFocusAsync())">@Text["LikeC4_ShowAll"].Value</FlareButton>
+                </div>
+                <div class="@Css.Classes.LikeC4.ToolbarGroup">
+                    <span class="@Css.Classes.LikeC4.FocusHint">@Text["LikeC4_FocusHint"].Value</span>
+                </div>
+            }
+            else
+            {
+                @if (_viewList.Count > 0)
+                {
+                    <div class="@Css.Classes.LikeC4.ToolbarGroup">
+                        <FlareSelect TValue="string" Size="FieldSize.Sm" Label="@Text["LikeC4_Views"].Value"
+                                     Value="@ViewSelectValue" ValueChanged="OnViewSelectAsync">
+                            @foreach (var view in _viewList)
+                            {
+                                <option value="@view.Id">@(view.Title ?? view.Id)</option>
+                            }
+                        </FlareSelect>
+                    </div>
+                }
+                @if (_flowList.Count > 0)
+                {
+                    <div class="@Css.Classes.LikeC4.ToolbarGroup">
+                        <FlareButton Variant="ButtonVariant.Text" Size="ButtonSize.Sm"
+                                     OnClick="() => CycleFlowAsync(-1)"
+                                     AriaLabel="@Text["LikeC4_PreviousFlow"].Value" Tooltip="@Text["LikeC4_PreviousFlow"].Value">
+                            <FlareIconView Value="FlareIcons.ChevronLeft" />
+                        </FlareButton>
+                        <FlareSelect TValue="string" Size="FieldSize.Sm" Label="@Text["LikeC4_Flows"].Value"
+                                     NullOption="@Text["LikeC4_NoFlow"].Value" Value="@FlowSelectValue"
+                                     ValueChanged="OnFlowSelectAsync">
+                            @foreach (var flow in _flowList)
+                            {
+                                <option value="@flow.Id">@(flow.Title ?? flow.Id)</option>
+                            }
+                        </FlareSelect>
+                        <FlareButton Variant="ButtonVariant.Text" Size="ButtonSize.Sm"
+                                     OnClick="() => CycleFlowAsync(1)"
+                                     AriaLabel="@Text["LikeC4_NextFlow"].Value" Tooltip="@Text["LikeC4_NextFlow"].Value">
+                            <FlareIconView Value="FlareIcons.ChevronRight" />
+                        </FlareButton>
+                    </div>
+                }
+            }
+            <div class="@Css.Classes.LikeC4.ToolbarGroup" role="group">
+                @for (var levelIndex = 0; levelIndex < _levels.Count; levelIndex++)
+                {
+                    var currentIndex = levelIndex;
+                    var level = _levels[levelIndex];
+                    <FlareButton Variant="@(_levelIndex == currentIndex ? ButtonVariant.Filled : ButtonVariant.Text)" Size="ButtonSize.Sm"
+                                 OnClick="@(() => SetBandAsync(currentIndex))">@LevelTitle(level)</FlareButton>
+                }
+            </div>
+            <div class="@Css.Classes.LikeC4.ToolbarGroup">
+                <FlareButton Variant="ButtonVariant.Text" Size="ButtonSize.Sm"
+                             OnClick="() => ZoomAsync(-1)"
+                             AriaLabel="@Text["LikeC4_ZoomOut"].Value" Tooltip="@Text["LikeC4_ZoomOut"].Value">
+                    <FlareIconView Value="FlareIcons.Remove" />
+                </FlareButton>
+                <output class="@Css.Classes.LikeC4.ZoomValue">@ZoomPercent</output>
+                <FlareButton Variant="ButtonVariant.Text" Size="ButtonSize.Sm"
+                             OnClick="() => ZoomAsync(1)"
+                             AriaLabel="@Text["LikeC4_ZoomIn"].Value" Tooltip="@Text["LikeC4_ZoomIn"].Value">
+                    <FlareIconView Value="FlareIcons.Add" />
+                </FlareButton>
+                <FlareButton Variant="ButtonVariant.Text" Size="ButtonSize.Sm"
+                             OnClick="FitFromToolbarAsync">@Text["LikeC4_Fit"].Value</FlareButton>
+            </div>
+            @if (ShowLegend)
+            {
+                <div class="@Css.Classes.LikeC4.ToolbarGroup">
+                    <FlareButton Variant="@(_legendVisible ? ButtonVariant.Filled : ButtonVariant.Text)" Size="ButtonSize.Sm"
+                                 OnClick="ToggleLegendAsync">@Text["LikeC4_Legend"].Value</FlareButton>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="@Css.Classes.LikeC4.Body">
+        <div class="@Css.Classes.LikeC4.ViewportWrap">
+            <div class="@Css.Classes.LikeC4.Viewport"
+                 data-flc4-viewport
+                 tabindex="0"
+                 role="region"
+                 aria-label="@ViewportLabel"
+                 @onkeydown="OnKeyDownAsync">
+                @if (_parseError is not null)
+                {
+                    <div class="@Css.Classes.LikeC4.Error" role="alert">
+                        <FlareAlert Severity="AlertSeverity.Error">@Text["LikeC4_ParseError"].Value: @_parseError</FlareAlert>
+                    </div>
+                }
+                else if (_scene.Nodes.Count == 0)
+                {
+                    <div class="@Css.Classes.LikeC4.Empty">@EmptyLabel</div>
+                }
+                else
+                {
+                    <div class="@Css.Classes.LikeC4.Scene" data-flc4-scene style="@SceneStyle">
+                        <svg class="@Css.Classes.LikeC4.EdgeLayer" width="@SceneWidth" height="@SceneHeight" aria-hidden="true">
+                            <defs>
+                                @foreach (var tone in _edgeTones)
+                                {
+                                    <marker id="@MarkerId(tone)" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                                        <path class="@Css.Classes.LikeC4.Arrow" data-tone="@tone" d="M0,0 L9,4.5 L0,9 z"></path>
+                                    </marker>
+                                }
+                            </defs>
+                            @foreach (var edge in _edgeList)
+                            {
+                                if (string.IsNullOrEmpty(edge.Path))
+                                {
+                                    continue;
+                                }
+
+                                <path @key="(edge.Index, 0)"
+                                      class="@EdgeClass(edge)"
+                                      d="@edge.Path"
+                                      marker-end="@MarkerUrl(edge)"
+                                      data-flc4-edge="@edge.Index"
+                                      data-depth="@edge.Depth"
+                                      data-tone="@edge.Tone"
+                                      data-line="@edge.Line"
+                                      @onclick="() => OnEdgeClickAsync(edge)">
+                                    <title>@EdgeTitle(edge)</title>
+                                </path>
+                            }
+                            @foreach (var edge in _edgeList)
+                            {
+                                if (string.IsNullOrWhiteSpace(edge.Label))
+                                {
+                                    continue;
+                                }
+
+                                <g @key="(edge.Index, 1)">
+                                    <text class="@EdgeLabelClass(edge)"
+                                          transform="@EdgeLabelTransform(edge)"
+                                          text-anchor="middle"
+                                          data-depth="@edge.Depth"
+                                          data-tone="@edge.Tone">@edge.Label</text>
+                                </g>
+                            }
+                        </svg>
+                        @foreach (var node in _scene.Nodes)
+                        {
+                            <div @key="node.Id"
+                                 class="@NodeClass(node)"
+                                 style="@NodeStyle(node)"
+                                 data-flc4-node="@node.Id"
+                                 data-depth="@node.Depth"
+                                 data-kind="@node.Kind"
+                                 data-tone="@node.Tone"
+                                 data-shape="@node.Shape"
+                                 data-border="@node.Border"
+                                 data-size="@node.Size"
+                                 title="@ElementTitle(node.Id)">
+                                @if (node.IsContainer)
+                                {
+                                    @if (IsLevelLabel(node))
+                                    {
+                                        <div class="@Css.Classes.LikeC4.LevelLabel"
+                                             role="button"
+                                             tabindex="0"
+                                             @onclick="() => OnNodeClickAsync(node)"
+                                             @ondblclick="() => OnNodeDoubleClickAsync(node)"
+                                             @onkeydown="args => OnNodeKeyDownAsync(args, node)">
+                                            <span class="@Css.Classes.LikeC4.LevelLabelTitle">@node.Title</span>
+                                            <span class="@Css.Classes.LikeC4.NodeKind">@KindLabel(node.Kind)</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="@Css.Classes.LikeC4.NodeHeader"
+                                             role="button"
+                                             tabindex="0"
+                                             @onclick="() => OnNodeClickAsync(node)"
+                                             @ondblclick="() => OnNodeDoubleClickAsync(node)"
+                                             @onkeydown="args => OnNodeKeyDownAsync(args, node)">
+                                            <span class="@Css.Classes.LikeC4.NodeTitle">@node.Title</span>
+                                            <span class="@Css.Classes.LikeC4.NodeKind">@KindLabel(node.Kind)</span>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="@Css.Classes.LikeC4.NodeCard"
+                                         role="button"
+                                         tabindex="0"
+                                         @onclick="() => OnNodeClickAsync(node)"
+                                         @ondblclick="() => OnNodeDoubleClickAsync(node)"
+                                         @onkeydown="args => OnNodeKeyDownAsync(args, node)">
+                                        @if (IsLevelLabel(node))
+                                        {
+                                            <div class="@Css.Classes.LikeC4.LevelLabel">
+                                                <span class="@Css.Classes.LikeC4.LevelLabelTitle">@node.Title</span>
+                                                <span class="@Css.Classes.LikeC4.NodeKind">@KindLabel(node.Kind)</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="@Css.Classes.LikeC4.NodeHeader">
+                                                <span class="@Css.Classes.LikeC4.NodeTitle">@node.Title</span>
+                                                <span class="@Css.Classes.LikeC4.NodeKind">@KindLabel(node.Kind)</span>
+                                            </div>
+                                            @if (!string.IsNullOrWhiteSpace(node.Technology))
+                                            {
+                                                <div class="@Css.Classes.LikeC4.NodeTechnology">@node.Technology</div>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(node.Summary))
+                                            {
+                                                <div class="@Css.Classes.LikeC4.NodeSummary">@node.Summary</div>
+                                            }
+                                            @if (node.Tags.Count > 0)
+                                            {
+                                                <span class="@Css.Classes.LikeC4.NodeTags">
+                                                    @foreach (var tag in node.Tags)
+                                                    {
+                                                        <span class="@Css.Classes.LikeC4.Tag" data-tone="@TagTone(tag)">#@tag</span>
+                                                    }
+                                                </span>
+                                            }
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            @if (LegendVisible)
+            {
+                <div class="@Css.Classes.LikeC4.Legend" role="list" aria-label="@Text["LikeC4_Legend"].Value">
+                    @foreach (var entry in _scene.Legend)
+                    {
+                        <span class="@Css.Classes.LikeC4.LegendItem" role="listitem" title="@entry.Label">
+                            @if (entry.IsElement)
+                            {
+                                <span class="@($"{Css.Classes.LikeC4.LegendSample} {Css.Classes.LikeC4.LegendSampleElement}")" data-tone="@entry.Tone" data-shape="@entry.Shape" aria-hidden="true"></span>
+                            }
+                            else
+                            {
+                                <span class="@($"{Css.Classes.LikeC4.LegendSample} {Css.Classes.LikeC4.LegendSampleLine}")" data-tone="@entry.Tone" data-line="@entry.Line" aria-hidden="true"></span>
+                            }
+                            <span class="@Css.Classes.LikeC4.LegendLabel">@entry.Label</span>
+                        </span>
+                    }
+                </div>
+            }
+        </div>
+
+        @if (HasDetails)
+        {
+            <aside class="@Css.Classes.LikeC4.Panel" aria-label="@Text["LikeC4_Details"].Value">
+                @if (SelectedNode is { } node)
+                {
+                    <div class="@Css.Classes.LikeC4.PanelHead">
+                        <span class="@Css.Classes.LikeC4.NodeKind">@KindLabel(node.Kind)</span>
+                        <span class="@Css.Classes.LikeC4.PanelTitle">@node.Title</span>
+                        @if (!string.IsNullOrWhiteSpace(node.Technology))
+                        {
+                            <span class="@Css.Classes.LikeC4.NodeTechnology">@node.Technology</span>
+                        }
+                    </div>
+                    @if (!string.Equals(_focusId, node.Id, StringComparison.Ordinal))
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            <FlareButton Variant="ButtonVariant.Text" Size="ButtonSize.Sm"
+                                         OnClick="() => FocusFromDetailsAsync(node.Id)">@Text["LikeC4_Focus"].Value</FlareButton>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(node.Summary))
+                    {
+                        <p class="@Css.Classes.LikeC4.PanelText">@node.Summary</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(node.Description))
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            @foreach (var line in DescriptionLines(node.Description))
+                            {
+                                if (line.IsBullet)
+                                {
+                                    <div class="@Css.Classes.LikeC4.PanelRow">@LikeC4Glyphs.Bullet @line.Text</div>
+                                }
+                                else
+                                {
+                                    <p class="@Css.Classes.LikeC4.PanelText">@line.Text</p>
+                                }
+                            }
+                        </div>
+                    }
+                    @if (node.Tags.Count > 0)
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            <div class="@Css.Classes.LikeC4.PanelLabel">@Text["LikeC4_Tags"].Value</div>
+                            <span class="@Css.Classes.LikeC4.NodeTags">
+                                @foreach (var tag in node.Tags)
+                                {
+                                    <span class="@Css.Classes.LikeC4.Tag" data-tone="@TagTone(tag)">#@tag</span>
+                                }
+                            </span>
+                        </div>
+                    }
+                    @if (node.Details.Count > 0)
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            <div class="@Css.Classes.LikeC4.PanelLabel">@Text["LikeC4_Columns"].Value</div>
+                            @foreach (var detail in node.Details)
+                            {
+                                <div class="@Css.Classes.LikeC4.PanelRow">
+                                    <span class="@Css.Classes.LikeC4.PanelText">@detail.DisplayTitle</span>
+                                    @if (!string.IsNullOrWhiteSpace(detail.Summary))
+                                    {
+                                        <span class="@Css.Classes.LikeC4.NodeTechnology">@detail.Summary</span>
+                                    }
+                                    else if (!string.IsNullOrWhiteSpace(detail.Description))
+                                    {
+                                        <span class="@Css.Classes.LikeC4.NodeTechnology">@detail.Description</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (Outgoing(node.Id).Count > 0)
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            <div class="@Css.Classes.LikeC4.PanelLabel">@Text["LikeC4_Outgoing"].Value</div>
+                            @foreach (var relationship in Outgoing(node.Id))
+                            {
+                                <button type="button"
+                                        class="@Css.Classes.LikeC4.PanelLink"
+                                        @onclick="() => NavigateRelatedAsync(RelatedElementId(relationship, true))">
+                                    @RelationshipKindLabel(relationship.Kind): @RelatedElementTitle(relationship, true)
+                                    @if (!string.IsNullOrWhiteSpace(relationship.Label))
+                                    {
+                                        <span class="@Css.Classes.LikeC4.NodeTechnology"> @LikeC4Glyphs.Dash @relationship.Label</span>
+                                    }
+                                </button>
+                            }
+                        </div>
+                    }
+                    @if (Incoming(node.Id).Count > 0)
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            <div class="@Css.Classes.LikeC4.PanelLabel">@Text["LikeC4_Incoming"].Value</div>
+                            @foreach (var relationship in Incoming(node.Id))
+                            {
+                                <button type="button"
+                                        class="@Css.Classes.LikeC4.PanelLink"
+                                        @onclick="() => NavigateRelatedAsync(RelatedElementId(relationship, false))">
+                                    @ElementTitle(RelatedElementId(relationship, false)) @LikeC4Glyphs.Dash @RelationshipKindLabel(relationship.Kind)
+                                    @if (!string.IsNullOrWhiteSpace(relationship.Label))
+                                    {
+                                        <span class="@Css.Classes.LikeC4.NodeTechnology">: @relationship.Label</span>
+                                    }
+                                </button>
+                            }
+                        </div>
+                    }
+                    @if (FlowsUsing(node.Id).Count > 0)
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            <div class="@Css.Classes.LikeC4.PanelLabel">@Text["LikeC4_FlowsUsing"].Value</div>
+                            @foreach (var flow in FlowsUsing(node.Id))
+                            {
+                                <button type="button"
+                                        class="@Css.Classes.LikeC4.PanelLink"
+                                        @onclick="() => ChangeFlowAsync(flow.Id)">@(flow.Title ?? flow.Id)</button>
+                            }
+                        </div>
+                    }
+                    @if (node.Element.Metadata.Count > 0)
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            <div class="@Css.Classes.LikeC4.PanelLabel">@Text["LikeC4_Metadata"].Value</div>
+                            @foreach (var pair in node.Element.Metadata)
+                            {
+                                <div class="@Css.Classes.LikeC4.PanelRow">
+                                    <span class="@Css.Classes.LikeC4.PanelText">@pair.Key</span>
+                                    <span class="@Css.Classes.LikeC4.NodeTechnology">@pair.Value</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+                else if (SelectedEdge is { IsFlowStep: false } edge)
+                {
+                    <div class="@Css.Classes.LikeC4.PanelHead">
+                        <span class="@Css.Classes.LikeC4.NodeKind">@RelationshipKindLabel(edge.Kind)</span>
+                        <span class="@Css.Classes.LikeC4.PanelTitle">@(edge.Label ?? RelationshipKindLabel(edge.Kind))</span>
+                    </div>
+                    <div class="@Css.Classes.LikeC4.PanelSection">
+                        <button type="button"
+                                class="@Css.Classes.LikeC4.PanelLink"
+                                @onclick="() => NavigateRelatedAsync(edge.FromId)">@ElementTitle(edge.FromId)</button>
+                        <span class="@Css.Classes.LikeC4.PanelText">@LikeC4Glyphs.Arrow</span>
+                        <button type="button"
+                                class="@Css.Classes.LikeC4.PanelLink"
+                                @onclick="() => NavigateRelatedAsync(edge.ToId)">@ElementTitle(edge.ToId)</button>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(edge.Label))
+                    {
+                        <p class="@Css.Classes.LikeC4.PanelText">@edge.Label</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(edge.Description))
+                    {
+                        <p class="@Css.Classes.LikeC4.PanelText">@edge.Description</p>
+                    }
+                    @if (edge.Tags.Count > 0)
+                    {
+                        <div class="@Css.Classes.LikeC4.PanelSection">
+                            <div class="@Css.Classes.LikeC4.PanelLabel">@Text["LikeC4_Tags"].Value</div>
+                            <span class="@Css.Classes.LikeC4.NodeTags">
+                                @foreach (var tag in edge.Tags)
+                                {
+                                    <span class="@Css.Classes.LikeC4.Tag" data-tone="@TagTone(tag)">#@tag</span>
+                                }
+                            </span>
+                        </div>
+                    }
+                }
+                else if (ActiveFlow is { } flow)
+                {
+                    <div class="@Css.Classes.LikeC4.PanelHead">
+                        <span class="@Css.Classes.LikeC4.NodeKind">@Text["LikeC4_Flows"].Value</span>
+                        <span class="@Css.Classes.LikeC4.PanelTitle">@(flow.Title ?? flow.Id)</span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(flow.Description))
+                    {
+                        <p class="@Css.Classes.LikeC4.PanelText">@flow.Description</p>
+                    }
+                    <div class="@Css.Classes.LikeC4.PanelSection">
+                        <div class="@Css.Classes.LikeC4.PanelLabel">@Text["LikeC4_Steps"].Value</div>
+                        @for (var stepIndex = 0; stepIndex < flow.Steps.Count; stepIndex++)
+                        {
+                            var step = flow.Steps[stepIndex];
+                            var currentStepIndex = stepIndex;
+                            var stepClass = IsFlowStepActive(currentStepIndex)
+                                ? $"{Css.Classes.LikeC4.FlowStep} {Css.Classes.LikeC4.FlowStepActive}"
+                                : Css.Classes.LikeC4.FlowStep;
+                            <button type="button"
+                                    class="@stepClass"
+                                    @onclick="() => OnFlowStepClickAsync(currentStepIndex)">
+                                <span class="@Css.Classes.LikeC4.PanelRow">
+                                    <strong>@(currentStepIndex + 1).</strong> @ElementTitle(step.From) @LikeC4Glyphs.Arrow @ElementTitle(step.To)
+                                </span>
+                                @if (!string.IsNullOrWhiteSpace(step.Label))
+                                {
+                                    <span class="@Css.Classes.LikeC4.PanelText">@step.Label</span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(step.Notes))
+                                {
+                                    <span class="@Css.Classes.LikeC4.NodeTechnology">@step.Notes</span>
+                                }
+                            </button>
+                        }
+                    </div>
+                }
+            </aside>
+        }
+    </div>
+</div>

@@ -3,6 +3,7 @@ using Flare.Components.Resources;
 using Microsoft.Extensions.Localization;
 using Flare.Components.IDE;
 using Flare.Components.Gantt;
+using Flare.Components.LikeC4;
 using Flare.Components.Scheduler;
 using Flare.Extensions;
 using Flare.Gallery;
@@ -47,6 +48,7 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
 
 builder.Services.AddFlareIde();
 builder.Services.AddFlareGantt();
+builder.Services.AddFlareLikeC4();
 builder.Services.AddFlareScheduler();
 
 // Version-check service: every 10s it reads the deployed app version via the service worker and

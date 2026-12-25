@@ -161,6 +161,7 @@ public static class ComponentCatalog
         new ComponentEntry("components/data-tree",         "Data Tree",               "DataTree_Title",        ComponentGroup.DataDisplay),
         new ComponentEntry("components/description-list",  "Description List",        "DescriptionList_Title", ComponentGroup.DataDisplay),
         new ComponentEntry("components/gantt",             "Gantt",                   "Gantt_Title",           ComponentGroup.DataDisplay),
+        new ComponentEntry("components/likec4",            "LikeC4 Diagram",          "LikeC4_Title",          ComponentGroup.DataDisplay),
         new ComponentEntry("components/scheduler",         "Scheduler",               "Scheduler_Title",       ComponentGroup.DataDisplay),
         new ComponentEntry("components/kanban",            "Kanban Board",            "Kanban_Title",          ComponentGroup.DataDisplay),
         new ComponentEntry("components/stat",              "Stat",                    "Stat_Title",            ComponentGroup.DataDisplay),

@@ -1,0 +1,50 @@
+@using Flare.Components.LikeC4
+
+<FlareStack Gap="FlareSpacing.Small">
+    <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">
+        @GalleryStrings.LikeC4_StateView: @(_viewId ?? GalleryStrings.LikeC4_StateNone), @GalleryStrings.LikeC4_StateFlow: @(_flowId ?? GalleryStrings.LikeC4_StateNone), @GalleryStrings.LikeC4_StateFocus: @(_focusId ?? GalleryStrings.LikeC4_StateNone), @GalleryStrings.LikeC4_StateSelection: @SelectionLabel
+    </FlareText>
+    <FlareStack Height="36rem">
+        <FlareLikeC4 Source="@LikeC4Samples.Shop"
+                     ViewId="@_viewId"
+                     ViewIdChanged="OnViewChanged"
+                     FlowId="@_flowId"
+                     FlowIdChanged="OnFlowChanged"
+                     FocusId="@_focusId"
+                     FocusIdChanged="OnFocusChanged"
+                     Selection="@_selection"
+                     SelectionChanged="OnSelectionChanged"
+                     ZoomLevels="@Levels"
+                     AriaLabel="@GalleryStrings.LikeC4_Title"
+                     EmptyText="@GalleryStrings.LikeC4_EmptyModel" />
+    </FlareStack>
+</FlareStack>
+
+@code {
+    private string? _viewId;
+    private string? _flowId;
+    private string? _focusId;
+    private LikeC4Selection? _selection;
+
+    private IReadOnlyList<LikeC4ZoomLevel> Levels =>
+    [
+        new("overview", GalleryStrings.LikeC4_Overview, 0, MaxDepth: 0, Compact: true),
+        new("structure", GalleryStrings.LikeC4_Structure, 0.35, MaxDepth: 1),
+        new("components", GalleryStrings.LikeC4_Components, 0.6, MaxDepth: 2),
+        new("details", GalleryStrings.LikeC4_Details, 0.95, ShowEdgeLabels: true)
+    ];
+
+    private string SelectionLabel => _selection is null || _selection.Kind == LikeC4SelectionKind.None
+        ? GalleryStrings.LikeC4_StateNone
+        : _selection.Kind == LikeC4SelectionKind.Element
+            ? _selection.Id ?? GalleryStrings.LikeC4_StateNone
+            : $"{_selection.Kind} {_selection.Index}";
+
+    private void OnViewChanged(string? viewId) => _viewId = viewId;
+
+    private void OnFlowChanged(string? flowId) => _flowId = flowId;
+
+    private void OnFocusChanged(string? focusId) => _focusId = focusId;
+
+    private void OnSelectionChanged(LikeC4Selection selection) => _selection = selection;
+}

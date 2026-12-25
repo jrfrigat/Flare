@@ -18964,5 +18964,43 @@ namespace Flare.Gallery.Resources {
         public static string Tree_ExternalDragDroppedFormat => ResourceManager.GetString("Tree_ExternalDragDroppedFormat", resourceCulture);
         /// <summary>Dropped {0} on {1} from the keyboard.</summary>
         public static string Tree_ExternalDragKeyboardFormat => ResourceManager.GetString("Tree_ExternalDragKeyboardFormat", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 page title.</summary>
+        public static string LikeC4_Title => ResourceManager.GetString("LikeC4_Title", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 page subtitle.</summary>
+        public static string LikeC4_Subtitle => ResourceManager.GetString("LikeC4_Subtitle", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 viewer demo title.</summary>
+        public static string LikeC4_ViewerTitle => ResourceManager.GetString("LikeC4_ViewerTitle", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 viewer demo hint.</summary>
+        public static string LikeC4_ViewerHint => ResourceManager.GetString("LikeC4_ViewerHint", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 compact demo title.</summary>
+        public static string LikeC4_CompactTitle => ResourceManager.GetString("LikeC4_CompactTitle", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 compact demo hint.</summary>
+        public static string LikeC4_CompactHint => ResourceManager.GetString("LikeC4_CompactHint", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 token override demo title.</summary>
+        public static string LikeC4_TokensTitle => ResourceManager.GetString("LikeC4_TokensTitle", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 token override demo hint.</summary>
+        public static string LikeC4_TokensHint => ResourceManager.GetString("LikeC4_TokensHint", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 custom tokens switch label.</summary>
+        public static string LikeC4_CustomTokens => ResourceManager.GetString("LikeC4_CustomTokens", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 state readout view label.</summary>
+        public static string LikeC4_StateView => ResourceManager.GetString("LikeC4_StateView", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 state readout flow label.</summary>
+        public static string LikeC4_StateFlow => ResourceManager.GetString("LikeC4_StateFlow", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 state readout focus label.</summary>
+        public static string LikeC4_StateFocus => ResourceManager.GetString("LikeC4_StateFocus", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 state readout selection label.</summary>
+        public static string LikeC4_StateSelection => ResourceManager.GetString("LikeC4_StateSelection", resourceCulture);
+        /// <summary>Looks up the localized empty state text.</summary>
+        public static string LikeC4_StateNone => ResourceManager.GetString("LikeC4_StateNone", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 empty model text.</summary>
+        public static string LikeC4_EmptyModel => ResourceManager.GetString("LikeC4_EmptyModel", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 overview detail band.</summary>
+        public static string LikeC4_Overview => ResourceManager.GetString("LikeC4_Overview", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 structure detail band.</summary>
+        public static string LikeC4_Structure => ResourceManager.GetString("LikeC4_Structure", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 components detail band.</summary>
+        public static string LikeC4_Components => ResourceManager.GetString("LikeC4_Components", resourceCulture);
+        /// <summary>Looks up the localized LikeC4 details detail band.</summary>
+        public static string LikeC4_Details => ResourceManager.GetString("LikeC4_Details", resourceCulture);
     }
 }

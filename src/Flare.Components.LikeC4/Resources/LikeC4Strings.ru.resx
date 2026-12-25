@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LikeC4_Overview" xml:space="preserve"><value>Обзор</value></data>
+  <data name="LikeC4_Containers" xml:space="preserve"><value>Структура</value></data>
+  <data name="LikeC4_Components" xml:space="preserve"><value>Компоненты</value></data>
+  <data name="LikeC4_Details" xml:space="preserve"><value>Детали</value></data>
+  <data name="LikeC4_Fit" xml:space="preserve"><value>Показать всё</value></data>
+  <data name="LikeC4_ZoomIn" xml:space="preserve"><value>Приблизить</value></data>
+  <data name="LikeC4_ZoomOut" xml:space="preserve"><value>Отдалить</value></data>
+  <data name="LikeC4_Legend" xml:space="preserve"><value>Легенда</value></data>
+  <data name="LikeC4_Views" xml:space="preserve"><value>Вид</value></data>
+  <data name="LikeC4_Flows" xml:space="preserve"><value>Сценарии</value></data>
+  <data name="LikeC4_NoFlow" xml:space="preserve"><value>Без сценария</value></data>
+  <data name="LikeC4_PreviousFlow" xml:space="preserve"><value>Предыдущий сценарий</value></data>
+  <data name="LikeC4_NextFlow" xml:space="preserve"><value>Следующий сценарий</value></data>
+  <data name="LikeC4_Steps" xml:space="preserve"><value>Шаги</value></data>
+  <data name="LikeC4_Outgoing" xml:space="preserve"><value>Исходящие связи</value></data>
+  <data name="LikeC4_Incoming" xml:space="preserve"><value>Входящие связи</value></data>
+  <data name="LikeC4_Tags" xml:space="preserve"><value>Метки</value></data>
+  <data name="LikeC4_Metadata" xml:space="preserve"><value>Метаданные</value></data>
+  <data name="LikeC4_Technology" xml:space="preserve"><value>Технология</value></data>
+  <data name="LikeC4_Columns" xml:space="preserve"><value>Столбцы и параметры</value></data>
+  <data name="LikeC4_Empty" xml:space="preserve"><value>В этой LikeC4-модели нечего показать.</value></data>
+  <data name="LikeC4_ParseError" xml:space="preserve"><value>Не удалось разобрать LikeC4-модель</value></data>
+  <data name="LikeC4_AriaLabel" xml:space="preserve"><value>Архитектурная карта LikeC4</value></data>
+  <data name="LikeC4_FlowsUsing" xml:space="preserve"><value>Сценарии</value></data>
+  <data name="LikeC4_Focus" xml:space="preserve"><value>Показать связи</value></data>
+  <data name="LikeC4_FocusTitle" xml:space="preserve"><value>Связи объекта: {0}</value></data>
+  <data name="LikeC4_FocusHint" xml:space="preserve"><value>Двойной клик по карточке или выбор связи открывает следующий объект</value></data>
+  <data name="LikeC4_ShowAll" xml:space="preserve"><value>Показать всё</value></data>
+  <data name="LikeC4_Back" xml:space="preserve"><value>Назад</value></data>
+</root>
