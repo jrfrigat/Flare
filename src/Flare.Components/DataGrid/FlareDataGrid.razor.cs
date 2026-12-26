@@ -443,13 +443,20 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         // the same inputs keeps the projection and the distinct-value cache. Provider modes manage the
         // cache via their load methods (and infinite scroll accumulates across pages).
         var itemCount = Items is ICollection<TItem> collection ? collection.Count : (int?)null;
+        var previousItems = _itemsSeen;
         var dataChanged = !_dataInputsSeen
-            || !ReferenceEquals(Items, _itemsSeen)
+            || !ReferenceEquals(Items, previousItems)
             || !ReferenceEquals(Queryable, _queryableSeen)
             || !ReferenceEquals(QuickFilter, _quickFilterSeen)
             || !ReferenceEquals(Tree, _treeSeen)
             || expandedChanged
             || itemCount != _itemsCountSeen;
+        var appendOnly = _provider is null && dataChanged && !expandedChanged
+            && ReferenceEquals(Queryable, _queryableSeen)
+            && ReferenceEquals(QuickFilter, _quickFilterSeen)
+            && ReferenceEquals(Tree, _treeSeen)
+            && !ReferenceEquals(Items, previousItems)
+            && IsVirtualWindowAppendOnly(previousItems, Items);
         _dataInputsSeen = true;
         _itemsSeen = Items;
         _queryableSeen = Queryable;
@@ -458,7 +465,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         _itemsCountSeen = itemCount;
         if (_provider is null && dataChanged)
         {
-            InvalidateData();
+            InvalidateData(resetVirtualWindow: !appendOnly);
             FollowResultCount();
         }
         _selection = SelectedItems ?? _selection;
@@ -910,6 +917,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
             await DisposeInfiniteObserverAsync();
         }
 
+        await SyncVirtualWindowAsync();
         await EnsurePresentationWatchAsync();
     }
 
@@ -967,6 +975,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         _providerCts?.Dispose();
         await DisposePresentationWatchAsync();
         await DisposeInfiniteObserverAsync();
+        await DisposeVirtualWindowAsync();
         _infiniteRef?.Dispose();
         _resizeRef?.Dispose();
         _shortcutsRef?.Dispose();

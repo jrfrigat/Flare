@@ -3,6 +3,16 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- The simple client-side virtual path of `FlareDataGrid` (`Virtual="true"` over an in-memory list) is back on the scroll-driven row window with measured row heights (STORY-85). Rows of different heights (wrapped text, content-sized cells, templates) keep stable positions and a stable scroll height; the window holds `OverscanCount` rows around the visible rows and shifts in blocks instead of on every row boundary; the top visible row stays anchored through height changes; empty, loading and append-only streaming updates (replacing `Items` with the previous rows kept in place plus appended rows) no longer flash the first rows or reset the scroll position. `OnVirtualWindowGeometry` reports the measured geometry to .NET and also carries the current row-height estimate; `IDataGridJsService` exposes the virtual-window attach, update and detach methods again.
+
+### Fixed
+
+- Wide virtualized grids on the simple client path no longer grow the scroll height while scrolling after a late theme stylesheet or web font changes row heights, and no longer lose half a pixel per window shift from the collapsed cell border at the spacer boundary. A mass height change rescales the measured height tree and keeps the top visible row anchored; append-only data updates keep the measured heights and the rendered window.
+
 ## [0.74.3] - 2026-12-26
 
 ### Changed

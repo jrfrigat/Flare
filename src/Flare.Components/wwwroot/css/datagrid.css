@@ -922,6 +922,16 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
   font-size: var(--flare-datagrid-tree-toggle-size);
 }
 
+/* Scroll-extent spacer rows above and below the rendered virtual window; the height is inline.
+   Transparent top and bottom borders match the cell divider so border-collapse gives the first
+   and last rendered rows the same height as interior rows; a borderless spacer made them half a
+   pixel shorter, and every window shift lost that half pixel from the measured scroll extent. */
+.flare-datagrid__virtual-spacer {
+  padding: 0;
+  border: 0;
+  border-block: var(--flare-border-width) solid transparent;
+}
+
 /* Infinite-scroll IntersectionObserver sentinel (visually collapsed). */
 .flare-datagrid__sentinel-cell {
   padding: 0;

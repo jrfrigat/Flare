@@ -69,6 +69,14 @@ public partial class FlareDataGrid<TItem>
     /// whole set once to find out how big it is; combine the two to load rows on demand as the user
     /// scrolls.
     /// </para>
+    /// <para>
+    /// For an in-memory client-side set without grouping, banding, row details or infinite scroll, the
+    /// grid measures rendered row heights (wrapped text and templates included), keeps the overscan
+    /// above and below the visible rows, and anchors the top visible row when heights change. Replacing
+    /// <see cref="Items"/> with a new list that keeps the existing rows in place and appends new rows
+    /// keeps the measured heights and the scroll position, so a streamed result grows without flashing
+    /// the first rows.
+    /// </para>
     /// </summary>
     [Parameter] public bool? Virtual { get; set; }
     /// <summary>
@@ -126,15 +134,19 @@ public partial class FlareDataGrid<TItem>
     /// <summary>How the loading state is shown: a circular ring (default), skeleton rows, or text only.</summary>
     [Parameter] public DataGridLoadingIndicator LoadingIndicator { get; set; } = DataGridLoadingIndicator.Spinner;
     /// <summary>
-    /// Estimated row height in pixels for the virtual scroller.
+    /// Estimated row height in pixels for the virtual scroller. On the in-memory client-side path the
+    /// value is the starting estimate for rows not measured yet; rendered rows are measured and drive
+    /// the scroll extent, so wrapped rows and templates of different heights do not need a fixed value.
     /// <list type="bullet">
     ///   <item><description><c>null</c> (default): reads the theme row-height token for the active size and <see cref="Dense"/> state. For content-sized <see cref="FlareSize.Xs"/> and <see cref="FlareSize.Sm"/> rows it computes the row height from the table cell line-height, vertical padding (the dense padding when <see cref="Dense"/> is set) and border width tokens. A fixed estimate is used when the tokens are unavailable.</description></item>
-    ///   <item><description><c>&gt; 0</c>: fixed height - faster rendering, use when all rows have the same height.</description></item>
+    ///   <item><description><c>&gt; 0</c>: fixed starting estimate and item height for the provider and other fixed-item virtual paths - faster rendering, use when all rows have the same height.</description></item>
     /// </list>
     /// </summary>
     [Parameter] public float? VirtualItemSize { get; set; }
     /// <summary>
     /// Number of extra rows to render above/below the visible area (also fetched for <see cref="ItemsProvider"/>).
+    /// On the in-memory client-side path the window holds at least this many rows on each side of the
+    /// visible rows and shifts in blocks rather than on every row boundary.
     /// <list type="bullet">
     ///   <item><description><c>null</c> (default): 20 rows, or 10 when <see cref="Dense"/> is set.</description></item>
     ///   <item><description><c>&gt; 0</c>: custom overscan count for fine-tuning.</description></item>

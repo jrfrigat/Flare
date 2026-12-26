@@ -253,6 +253,9 @@ public static class DataGrid
     public const string DetailToggleTh = "flare-datagrid__detail-toggle-th";
     /// <summary>The <c>flare-datagrid__row</c> CSS class.</summary>
     public const string Row = "flare-datagrid__row";
+    /// <summary>The <c>flare-datagrid__virtual-spacer</c> CSS class: a zero-content spacer row that
+    /// holds the scroll extent above or below the rendered virtual window.</summary>
+    public const string VirtualSpacer = "flare-datagrid__virtual-spacer";
     /// <summary>The <c>flare-datagrid__table</c> CSS class.</summary>
     public const string Table = "flare-datagrid__table";
     /// <summary>The <c>flare-datagrid__table--scroll-x</c> CSS class.</summary>

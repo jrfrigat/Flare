@@ -1,0 +1,115 @@
+@page "/datagrid-virtual-streaming"
+
+@* Quas-like streaming: the grid's Items array is replaced by a new array on every batch with the
+   previous rows kept at the same positions and new rows appended. The uniform grid matches Quas
+   (OverscanCount=50), the second grid uses wrapped rows of different heights. The browser test
+   checks that appending while scrolled keeps the visible rows and window in place without flashing
+   the first rows, and that empty/fill/replace transitions stay covered. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="inline-size:900px;padding:1rem;display:flex;flex-direction:column;gap:1rem">
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button id="stream-append" type="button" @onclick="Append">Append 100</button>
+            <button id="stream-clear" type="button" @onclick="Clear">Clear</button>
+            <button id="stream-replace" type="button" @onclick="Replace">Replace</button>
+            <button id="stream-toggle-dense" type="button" @onclick="ToggleDense">Toggle dense</button>
+            <button id="stream-var-append" type="button" @onclick="AppendVariable">Var append 40</button>
+        </div>
+        <div id="stream-grid">
+            <FlareDataGrid TItem="StreamRow"
+                           Items="@_rows"
+                           ColumnDefinitions="@_columns"
+                           PageSize="0"
+                           Height="360px"
+                           Virtual="true"
+                           Dense="@_dense"
+                           OverscanCount="50" />
+        </div>
+        <div id="stream-var-grid">
+            <FlareDataGrid TItem="StreamRow"
+                           Items="@_variableRows"
+                           ColumnDefinitions="@_variableColumns"
+                           PageSize="0"
+                           Height="320px"
+                           Virtual="true"
+                           Dense="true"
+                           OverscanCount="6" />
+        </div>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class StreamRow
+    {
+        public string Name { get; init; } = "";
+        public string Details { get; init; } = "";
+        public int Score { get; init; }
+    }
+
+    private static readonly List<DataGridColumn<StreamRow>> _columns =
+    [
+        new() { Title = "Name", Value = row => row.Name, Width = "220px" },
+        new() { Title = "Details", Value = row => row.Details, Width = "320px" },
+        new() { Title = "Score", Value = row => row.Score, Width = "80px" },
+    ];
+
+    private static readonly List<DataGridColumn<StreamRow>> _variableColumns =
+    [
+        new() { Title = "Name", Value = row => row.Name, Width = "220px" },
+        new() { Title = "Details", Value = row => row.Details, Width = "320px" },
+        new() { Title = "Score", Value = row => row.Score, Width = "80px" },
+    ];
+
+    private List<StreamRow> _rows = CreateRows(1, 1000);
+    private List<StreamRow> _variableRows = CreateVariableRows(1, 1000);
+    private bool _dense = true;
+    private int _nextId = 1001;
+    private int _nextVariableId = 1001;
+
+    private static List<StreamRow> CreateRows(int startId, int count) =>
+        Enumerable.Range(startId, count)
+            .Select(i => new StreamRow { Name = $"Row {i:0000}", Details = "Detail", Score = i })
+            .ToList();
+
+    private static List<StreamRow> CreateVariableRows(int startId, int count) =>
+        Enumerable.Range(startId, count)
+            .Select(i => new StreamRow
+            {
+                Name = ((i - 1) % 4) switch
+                {
+                    0 => $"Row {i:0000} - short",
+                    1 => $"Row {i:0000} - medium label wrapping to a second line",
+                    2 => $"Row {i:0000} - long label wrapping over three lines in the name column",
+                    _ => $"Row {i:0000} - medium label wrapping to a second line",
+                },
+                Details = "Detail",
+                Score = i,
+            })
+            .ToList();
+
+    private void Append()
+    {
+        var added = CreateRows(_nextId, 100);
+        _nextId += 100;
+        _rows = [.. _rows, .. added];
+    }
+
+    private void AppendVariable()
+    {
+        var added = CreateVariableRows(_nextVariableId, 40);
+        _nextVariableId += 40;
+        _variableRows = [.. _variableRows, .. added];
+    }
+
+    private void Clear() => _rows = [];
+
+    private void ToggleDense() => _dense = !_dense;
+
+    private void Replace()
+    {
+        _rows = Enumerable.Range(1, 1000)
+            .Select(i => new StreamRow { Name = $"New {i:0000}", Details = "Replaced", Score = i * 7 })
+            .ToList();
+        _nextId = 2001;
+    }
+}

@@ -344,12 +344,16 @@ public partial class FlareDataGrid<TItem>
     // the provider path fills, and the sorted/filtered projection the client path works from - and they
     // are cleared together or not at all: one call, so no site can clear one and leave the other stale.
     // The distinct-value cache is derived from the same rows and follows them.
-    private void InvalidateData()
+    private void InvalidateData(bool resetVirtualWindow = true)
     {
         _allCellRowCount = 0;
         _sortedCache = null;
         _unpagedMemo = null;
         InvalidateDistinctValues();
+        // The revision marker tells JS that the measured heights belong to a changed row set and
+        // have to be rebuilt. An append-only update keeps the same rows at the same positions, so
+        // the height cache and the rendered window stay valid.
+        if (resetVirtualWindow) _dataRevision++;
     }
 
     private List<TItem> Sorted()

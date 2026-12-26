@@ -1,0 +1,77 @@
+@page "/datagrid-virtual-transitions"
+
+@* Empty sets and live transitions for the scroll-driven virtual window: a static empty grid and a
+   grid whose wrapped (variable-height) rows can be emptied, refilled and grown from buttons. The
+   browser test checks there are no rows with zero-height spacers, no idle DOM churn (the blinking
+   defect), and that coverage survives every transition. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="inline-size:860px;padding:1rem;display:flex;flex-direction:column;gap:1rem">
+        <div id="empty-grid">
+            <FlareDataGrid TItem="WrapRow"
+                           Items="@_empty"
+                           ColumnDefinitions="@_columns"
+                           PageSize="0"
+                           Height="240px"
+                           Virtual="true"
+                           Dense="true"
+                           OverscanCount="6" />
+        </div>
+        <div id="toggle-grid">
+            <div style="display:flex;gap:.5rem;margin-block-end:.5rem">
+                <button id="toggle-empty" type="button" @onclick="MakeEmpty">Empty</button>
+                <button id="toggle-fill" type="button" @onclick="Fill">Fill</button>
+                <button id="toggle-append" type="button" @onclick="Append">Append</button>
+            </div>
+            <FlareDataGrid TItem="WrapRow"
+                           Items="@_rows"
+                           ColumnDefinitions="@_columns"
+                           PageSize="0"
+                           Height="320px"
+                           Virtual="true"
+                           Dense="true"
+                           OverscanCount="6" />
+        </div>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class WrapRow
+    {
+        public string Name { get; init; } = "";
+        public string Details { get; init; } = "";
+        public int Score { get; init; }
+    }
+
+    private static readonly List<DataGridColumn<WrapRow>> _columns =
+    [
+        new() { Title = "Name", Value = row => row.Name, Width = "220px" },
+        new() { Title = "Details", Value = row => row.Details, Width = "320px" },
+        new() { Title = "Score", Value = row => row.Score, Width = "80px" },
+    ];
+
+    private static readonly List<WrapRow> _empty = [];
+    private List<WrapRow> _rows = CreateRows(1, 1000);
+
+    private static List<WrapRow> CreateRows(int startIndex, int count) =>
+        Enumerable.Range(startIndex, count)
+            .Select(i => new WrapRow
+            {
+                Name = ((i - 1) % 4) switch
+                {
+                    0 => $"Row {i:0000} - short",
+                    1 => $"Row {i:0000} - medium label wrapping to a second line",
+                    2 => $"Row {i:0000} - long label wrapping over three lines in the name column",
+                    _ => $"Row {i:0000} - medium label wrapping to a second line",
+                },
+                Details = "Detail",
+                Score = i,
+            })
+            .ToList();
+
+    private void MakeEmpty() => _rows = [];
+
+    private void Fill() => _rows = CreateRows(1, 1000);
+
+    private void Append() => _rows = [.. _rows, .. CreateRows(_rows.Count + 1, 40)];
+}

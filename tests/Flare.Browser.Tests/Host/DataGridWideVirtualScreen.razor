@@ -1,0 +1,49 @@
+@page "/datagrid-wide-virtual"
+
+@* The wide-grid scenario of STORY-85: 74 columns over 51,257 dense rows on Blazor Server, the
+   shape of the OrderingPlatform totals grid. Cells are derived from the row index on demand so
+   the large set costs one small row object each. The browser test drives fast fling scrolling and
+   checks that the scroll-driven window keeps covering the viewport, that the window shifts in
+   blocks instead of every row, and that scrollHeight stays put. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="inline-size:1100px;padding:1rem">
+        <div id="wide-grid">
+            <FlareDataGrid TItem="WideRow"
+                           Items="@_rows"
+                           ColumnDefinitions="@_columns"
+                           PageSize="0"
+                           Height="360px"
+                           Virtual="true"
+                           Dense="true"
+                           OverscanCount="8" />
+        </div>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private const int ColumnCount = 74;
+    private const int RowCount = 51257;
+
+    private sealed class WideRow
+    {
+        public int Index { get; init; }
+    }
+
+    private static readonly List<WideRow> _rows = Enumerable.Range(1, RowCount)
+        .Select(i => new WideRow { Index = i })
+        .ToList();
+
+    private static readonly List<DataGridColumn<WideRow>> _columns = Enumerable.Range(0, ColumnCount)
+        .Select(c =>
+        {
+            var index = c;
+            return new DataGridColumn<WideRow>
+            {
+                Title = c == 0 ? "Row" : $"C{index:00}",
+                Value = row => index == 0 ? $"Row {row.Index:0000}" : $"V{row.Index}-{index}",
+                Width = "96px",
+            };
+        })
+        .ToList();
+}
