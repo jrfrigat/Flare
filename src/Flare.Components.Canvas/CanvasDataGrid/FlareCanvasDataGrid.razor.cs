@@ -1,30 +1,51 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using Flare.Abstractions;
 using Flare.Components.Canvas.Services;
+using Flare.Components.Resources;
+using Flare.Theming;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
 using Microsoft.JSInterop;
 
 namespace Flare.Components;
 
 // Lifecycle, state and JS sync for FlareCanvasDataGrid. Data, sorting, filtering, editing and copy
-// live in FlareCanvasDataGrid.Data.cs. The renderer owns drawing and input; .NET owns the rows,
-// the pipeline and the formatting, and answers window requests one visible slice at a time.
-// Columns are bound to the row type by property name (sorting and filtering), so a trimmed app keeps
-// its public properties and fields.
+// live in the sibling partials. The renderer owns drawing and pointer/keyboard input; .NET owns the
+// rows, the pipeline, the formatting and the edit state, and answers window requests one visible slice
+// at a time. Columns are bound to the row type by property name (sorting and filtering), so a trimmed
+// app keeps its public properties and fields.
 public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields)] TItem> : FlareContainerBase
 {
     [Inject] private ICanvasDataGridJsService GridJs { get; set; } = default!;
     [Inject] private IFlareClipboard Clipboard { get; set; } = default!;
+    [Inject] private IServiceProvider Services { get; set; } = default!;
     [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
+    [CascadingParameter] private FlareLocalizationState? Localization { get; set; }
+
+    private static readonly IFlareLocalization FallbackLocalization = new FlareLocalization();
+
+    // The cascading state wins, then the scoped service AddFlare registers, then a built-in localizer so
+    // the component still renders in a host that omits localization (tests, static rendering).
+    private IFlareLocalization LocalizationContext => Localization?.Context
+        ?? Services.GetService(typeof(IFlareLocalization)) as IFlareLocalization
+        ?? FallbackLocalization;
+
+    private IStringLocalizer<FlareStrings> CoreText => LocalizationContext.GetLocalizer<FlareStrings>();
+
+    internal CultureInfo FormattingCulture => LocalizationContext.Culture;
 
     private ElementReference _hostRef;
     private DotNetObjectReference<FlareCanvasDataGrid<TItem>>? _dotNetRef;
     private readonly string _activeCellId = "flare-cgd-active-" + Guid.NewGuid().ToString("N");
 
-    private List<CanvasGridColumn<TItem>> _gridColumns = [];
+    private readonly List<CanvasGridColumn<TItem>> _gridColumns = [];
     private readonly List<int> _filterIndices = [];
-    private IReadOnlyList<CanvasGridColumn<TItem>>? _columnsSource;
+    private IEnumerable<CanvasGridColumn<TItem>>? _columnsSource;
     private object? _itemsSource;
     private int _itemsCount = -1;
+    private Func<TItem, bool>? _quickFilterSource;
+    private DataGridEditMode _lastEditMode;
 
     private bool _attached;
     private bool _columnsDirty = true;
@@ -33,6 +54,7 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
     private bool _pendingResetScroll;
     private int _revision;
     private int _lastRowCount;
+    private bool _pushedCellEditMode;
     private bool _disposed;
 
     /// <inheritdoc />
@@ -40,6 +62,11 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
 
     private FlareSize? EffectiveSize => Size ?? FlareSizeResolver.Find(SizeContext);
     private FlareSize ChromeSize => EffectiveSize ?? FlareSize.Sm;
+    private FlareSize EditorSize => EffectiveSize ?? FlareSize.Xs;
+
+    private int EffectiveOverscanCount => OverscanCount is > 0 ? OverscanCount.Value : Dense ? 10 : 20;
+
+    private bool EffectiveCellEditMode => EditMode == DataGridEditMode.Cell;
 
     private string _tableSizeClass => EffectiveSize switch
     {
@@ -121,36 +148,50 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
     {
         EnsureColumns();
         TrackItems();
+        TrackQuickFilter();
+        if (EditMode != _lastEditMode)
+        {
+            _lastEditMode = EditMode;
+            ResetEditingStateSilently();
+        }
     }
 
-    // The column source is reference-compared: a caller that changes a column builds a new list. Frozen
-    // columns move to the front in declaration order so every column index the renderer, the filter
-    // strip and the sort state use agrees with the drawing order.
+    private void TrackQuickFilter()
+    {
+        if (ReferenceEquals(QuickFilter, _quickFilterSource)) return;
+        _quickFilterSource = QuickFilter;
+        _rowsCache = null;
+        _rowsDirty = true;
+        _revision++;
+    }
+
+    // The column source is reference-compared: a caller that changes a column builds a new sequence.
+    // Frozen columns move to the front in declaration order so every column index the renderer, the
+    // overlays and the sort state use agrees with the drawing order.
     private void EnsureColumns()
     {
-        var source = Columns;
+        var source = ColumnDefinitions;
         if (ReferenceEquals(source, _columnsSource)) return;
         _columnsSource = source;
         _gridColumns.Clear();
         if (source is not null)
         {
-            for (var i = 0; i < source.Count; i++)
-                if (source[i].Frozen) _gridColumns.Add(source[i]);
-            for (var i = 0; i < source.Count; i++)
-                if (!source[i].Frozen) _gridColumns.Add(source[i]);
+            var columns = source as IReadOnlyList<CanvasGridColumn<TItem>> ?? source.ToList();
+            for (var i = 0; i < columns.Count; i++)
+                if (columns[i].Frozen) _gridColumns.Add(columns[i]);
+            for (var i = 0; i < columns.Count; i++)
+                if (!columns[i].Frozen) _gridColumns.Add(columns[i]);
         }
 
         _filterIndices.Clear();
         for (var i = 0; i < _gridColumns.Count; i++)
             if (_gridColumns[i].Filterable) _filterIndices.Add(i);
 
-        if (!RemoveMissingColumnState())
-        {
-            // The sort stack only lost entries that no longer exist; the renderer still needs the new list.
-        }
-
+        RemoveMissingColumnState();
+        ResetEditingStateSilently();
         _typeCache.Clear();
         _alignCache.Clear();
+        _distinctValuesCache.Clear();
         _strategies = null;
         _rowsCache = null;
         _columnsDirty = true;
@@ -171,8 +212,10 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         if (ReferenceEquals(source, _itemsSource) && count == _itemsCount) return;
         _itemsSource = source;
         _itemsCount = count;
+        ResetEditingStateSilently();
         _typeCache.Clear();
         _alignCache.Clear();
+        _distinctValuesCache.Clear();
         _strategies = null;
         _rowsCache = null;
         _rowsDirty = true;
@@ -187,13 +230,19 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         {
             _dotNetRef ??= DotNetObjectReference.Create(this);
             await GridJs.AttachAsync(_hostRef, _dotNetRef, RowCount,
-                FlareIcons.ArrowUpward.Data, FlareIcons.ArrowDownward.Data, Math.Max(0, RowOverscan));
+                FlareIcons.ArrowUpward.Data, FlareIcons.ArrowDownward.Data, EffectiveOverscanCount);
             _attached = true;
             _columnsDirty = true;
             _sortsDirty = true;
             _rowsDirty = true;
         }
 
+        var cellEditMode = EffectiveCellEditMode;
+        if (cellEditMode != _pushedCellEditMode)
+        {
+            _pushedCellEditMode = cellEditMode;
+            await GridJs.SetEditModeAsync(_hostRef, cellEditMode);
+        }
         if (_columnsDirty)
         {
             _columnsDirty = false;
@@ -219,7 +268,8 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
             _pendingResetScroll = false;
         }
 
-        // Cheap when nothing changed: the renderer only re-reads the probe and redraws when a value moved.
+        // Cheap when nothing changed: the renderer re-reads the probe, positions overlay editors and
+        // redraws only when a value moved.
         await GridJs.RefreshThemeAsync(_hostRef);
     }
 
@@ -235,20 +285,23 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         var sortable = new bool[count];
         var editable = new bool[count];
         var selectable = new bool[count];
+        var filterMenu = new bool[count];
+        var menuMode = FilterMode == DataGridFilterMode.Menu;
         for (var i = 0; i < count; i++)
         {
             var column = _gridColumns[i];
             keys[i] = column.Key;
             titles[i] = column.Title;
-            widths[i] = column.Width is { } w && w > 0 && double.IsFinite(w) ? w : 0d;
+            widths[i] = CanvasGridColumn<TItem>.ParseWidth(column.Width);
             aligns[i] = AlignKeyword(column);
             frozen[i] = column.Frozen;
             resizable[i] = column.Resizable;
             sortable[i] = column.Sortable;
             editable[i] = column.Editable;
             selectable[i] = !column.ExcludeFromCellSelection;
+            filterMenu[i] = menuMode && column.Filterable;
         }
-        await GridJs.SetColumnsAsync(_hostRef, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable);
+        await GridJs.SetColumnsAsync(_hostRef, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu);
     }
 
     private async Task PushSortsAsync()

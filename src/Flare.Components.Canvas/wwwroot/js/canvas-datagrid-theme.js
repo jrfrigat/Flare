@@ -55,6 +55,7 @@ export function readTheme(probe) {
     const resizeLineActive = pick(probe, 'resizeLineActive');
     const divider = pick(probe, 'divider');
     const sortSize = pick(probe, 'sortSize');
+    const filterTrigger = pick(probe, 'filterTrigger');
     if (!root || !th || !cell || !rowNormal) return null;
 
     const thCs = getComputedStyle(th);
@@ -108,6 +109,7 @@ export function readTheme(probe) {
         filterBorder: filterTh ? borderOf(getComputedStyle(filterTh)) : { width: 0, color: '' },
         sortColor: sortIcon ? color(getComputedStyle(sortIcon), 'color') : '',
         sortSize: sortSize ? sortSize.getBoundingClientRect().width : 0,
+        filterTriggerSize: filterTrigger ? filterTrigger.getBoundingClientRect().width : 0,
         resizeSize: resizeSize ? resizeSize.getBoundingClientRect().width : 0,
         resizeLineWidth: resizeLineCs ? px(resizeLineCs.borderInlineEndWidth || resizeLineCs.borderRightWidth) : 0,
         resizeColor: resizeLineCs ? (resizeLineCs.borderInlineEndColor || resizeLineCs.borderRightColor || '') : '',

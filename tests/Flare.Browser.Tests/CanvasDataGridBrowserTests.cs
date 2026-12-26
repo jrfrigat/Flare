@@ -25,10 +25,10 @@ public sealed class CanvasDataGridBrowserTests(BrowserFixture fixture) : IClassF
         await page.WaitForSelectorAsync("#canvas-grid .flare-canvas-grid");
         await page.EvaluateAsync("async () => { await document.fonts.ready; }");
         // The renderer positions the filter strip and sizes the spacer on its first frame, so the
-        // inline transform is the signal that the grid is laid out, not just styled.
+        // inline left offset is the signal that the grid is laid out, not just styled.
         var filterCheck = waitFilters
             ? " const f = document.querySelector('#canvas-grid .flare-canvas-grid__filter-cell');" +
-              " if (!(f && f.style.transform !== '')) return false;"
+              " if (!(f && f.style.left !== '')) return false;"
             : "";
         await page.WaitForFunctionAsync(
             "() => { const c = document.querySelector('#canvas-grid [data-flare-cgd-canvas]');" +
@@ -191,7 +191,7 @@ public sealed class CanvasDataGridBrowserTests(BrowserFixture fixture) : IClassF
     }
 
     [Fact]
-    public async Task DoubleClickEditsACellThroughTheOverlayInput()
+    public async Task DoubleClickEditsACellThroughTheTypedOverlayEditor()
     {
         var (context, page) = await OpenAsync();
         await using var _ = context;
@@ -200,15 +200,41 @@ public sealed class CanvasDataGridBrowserTests(BrowserFixture fixture) : IClassF
         var (x, y) = CellPoint(geometry, 1, 0);
         await page.Mouse.DblClickAsync((float)x, (float)y);
 
-        var editor = page.Locator("#canvas-grid .flare-canvas-grid__editor");
+        var editor = page.Locator("#canvas-grid [data-flare-cgd-editor-cell] input");
         await Expect(editor).ToBeVisibleAsync();
         Assert.Equal("Row 60", await editor.InputValueAsync());
         await editor.FillAsync("Changed");
         await editor.PressAsync("Enter");
 
         await Expect(page.Locator("#last-edit")).ToHaveTextAsync("name=Changed (Row 60->Changed)");
-        await Expect(editor).ToHaveCountAsync(0);
+        // Enter commits and moves the cell editor to the next row's same column.
+        var nextEditor = page.Locator("#canvas-grid [data-flare-cgd-editor-cell][data-flare-cgd-edit-row=\"1\"] input");
+        await Expect(nextEditor).ToBeVisibleAsync();
+        await nextEditor.PressAsync("Escape");
+        await Expect(page.Locator("#canvas-grid [data-flare-cgd-editor-cell]")).ToHaveCountAsync(0);
+        await page.Keyboard.PressAsync("ArrowUp");
         await WaitActiveAsync(page, "Changed", "2");
+    }
+
+    [Fact]
+    public async Task ClickingAnotherCellCommitsTheOpenCellEditorAndKeepsTheNewSelection()
+    {
+        var (context, page) = await OpenAsync();
+        await using var _ = context;
+
+        var geometry = await GeometryAsync(page);
+        var (x, y) = CellPoint(geometry, 1, 0);
+        await page.Mouse.DblClickAsync((float)x, (float)y);
+        var editor = page.Locator("#canvas-grid [data-flare-cgd-editor-cell] input");
+        await Expect(editor).ToBeVisibleAsync();
+        await editor.FillAsync("Blurred");
+
+        var (x2, y2) = CellPoint(geometry, 1, 2);
+        await page.Mouse.ClickAsync((float)x2, (float)y2);
+
+        await Expect(page.Locator("#last-edit")).ToHaveTextAsync("name=Blurred (Row 60->Blurred)");
+        await Expect(page.Locator("#canvas-grid [data-flare-cgd-editor-cell]")).ToHaveCountAsync(0);
+        await WaitActiveAsync(page, "Row 58", "4");
     }
 
     [Fact]

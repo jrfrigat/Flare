@@ -23,10 +23,22 @@ public static class CanvasDataGrid
     public const string Filters = "flare-canvas-grid__filters";
     /// <summary>The <c>flare-canvas-grid__filter-cell</c> class: one column's filter field wrapper.</summary>
     public const string FilterCell = "flare-canvas-grid__filter-cell";
-    /// <summary>The <c>flare-canvas-grid__editor-host</c> class: the layer the cell editor is placed in.</summary>
+    /// <summary>The <c>flare-canvas-grid__menus</c> class: the header strip holding the per-column menu filter triggers.</summary>
+    public const string Menus = "flare-canvas-grid__menus";
+    /// <summary>The <c>flare-canvas-grid__menu-cell</c> class: one header menu filter wrapper, positioned over its column.</summary>
+    public const string MenuCell = "flare-canvas-grid__menu-cell";
+    /// <summary>The <c>flare-canvas-grid__editor-host</c> class: the layer the cell and row editors are placed in.</summary>
     public const string EditorHost = "flare-canvas-grid__editor-host";
-    /// <summary>The <c>flare-canvas-grid__editor</c> class: the single overlay input used while a cell is edited.</summary>
-    public const string Editor = "flare-canvas-grid__editor";
+    /// <summary>The <c>flare-canvas-grid__editor-cell</c> class: the box the active cell or row editor fills.</summary>
+    public const string EditorCell = "flare-canvas-grid__editor-cell";
+    /// <summary>The <c>flare-canvas-grid__edit-actions</c> class: the floating save and cancel actions of an edited row.</summary>
+    public const string EditActions = "flare-canvas-grid__edit-actions";
+    /// <summary>The <c>flare-canvas-grid__batch-bar</c> class: the toolbar shown while rows are in the batch edit.</summary>
+    public const string BatchBar = "flare-canvas-grid__batch-bar";
+    /// <summary>The <c>flare-canvas-grid__editor-bar</c> class: the floating save and cancel actions of an inline row edit.</summary>
+    public const string EditorBar = "flare-canvas-grid__editor-bar";
+    /// <summary>The <c>flare-canvas-grid__batch-count</c> class: the edited row count inside the batch toolbar.</summary>
+    public const string BatchCount = "flare-canvas-grid__batch-count";
     /// <summary>The <c>flare-canvas-grid__probe</c> class: the hidden copy of the grid whose computed styles the renderer reads.</summary>
     public const string Probe = "flare-canvas-grid__probe";
     /// <summary>The <c>flare-canvas-grid__probe-hover</c> class: a probe painted from the hover state-layer token.</summary>

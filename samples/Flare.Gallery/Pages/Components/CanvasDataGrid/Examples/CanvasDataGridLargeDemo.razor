@@ -1,5 +1,5 @@
-<FlareCanvasDataGrid TItem="LargeRow" Items="_rows" Columns="_columns" Height="480px" Dense="true"
-                     Striped="true" Hoverable="true" AriaLabel="Canvas data grid with 100 000 rows" />
+<FlareCanvasDataGrid TItem="LargeRow" Items="_rows" ColumnDefinitions="_columns" Height="480px" Dense="true"
+                     Striped="true" Hoverable="true" CellSelection="true" TableAriaLabel="Canvas data grid with 100 000 rows" />
 
 @code {
     private sealed class LargeRow(int id)
@@ -16,7 +16,7 @@
     {
         _columns.Add(new CanvasGridColumn<LargeRow>
         {
-            Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = 72,
+            Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "72px",
             Frozen = true, ExcludeFromCellSelection = true, Sortable = true,
         });
         for (var i = 0; i < 19; i++)
@@ -30,7 +30,7 @@
                 Sortable = true,
                 Filterable = index < 3,
                 Resizable = true,
-                Width = 136,
+                Width = "136px",
             });
         }
     }

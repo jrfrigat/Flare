@@ -89,7 +89,34 @@
   background: var(--flare-color-surface-container-low);
   border-block-end: var(--flare-border-divider);
   pointer-events: auto;
-  will-change: transform;
+}
+
+/* Header menu filter triggers: a full-header-cell box whose Flare DataGridFilterMenu sits at the
+   trailing padding edge, positioned by the renderer over its column. */
+.flare-canvas-grid__menus {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flare-canvas-grid__menu-cell {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flare-canvas-grid__menu-cell > .flare-datagrid__filter-widget {
+  pointer-events: auto;
 }
 
 .flare-canvas-grid__editor-host {
@@ -100,17 +127,65 @@
   z-index: 3;
 }
 
-.flare-canvas-grid__editor {
+/* One editor box per edited cell, positioned and sized by the renderer to the cell's rectangle. A
+   typed Flare editor fills the box; its popups stay in the top layer because no ancestor transforms. */
+.flare-canvas-grid__editor-cell {
   position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
   margin: 0;
-  border: var(--flare-border-width) solid var(--flare-color-primary);
-  border-radius: var(--flare-shape-extra-small);
-  background: var(--flare-color-surface);
-  color: var(--flare-color-on-surface);
-  outline: none;
   pointer-events: auto;
   z-index: 1;
+}
+
+.flare-canvas-grid__editor-cell > * {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.flare-canvas-grid__editor-cell > .flare-input {
+  inline-size: 100%;
+}
+
+/* The save/cancel actions of an edited row, kept on the row's line at the viewport's trailing edge. */
+.flare-canvas-grid__edit-actions {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-2);
+  padding-inline: var(--flare-spacing-2);
+  background: var(--flare-color-surface);
+  border: var(--flare-border-divider);
+  border-radius: var(--flare-shape-extra-small);
+  pointer-events: auto;
+  z-index: 3;
+}
+
+/* Batch and inline-edit toolbars: the edited row count (batch) and the save/cancel actions. */
+.flare-canvas-grid__batch-bar,
+.flare-canvas-grid__editor-bar {
+  position: absolute;
+  inset-block-end: var(--flare-spacing-8);
+  inset-inline-end: var(--flare-spacing-8);
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-4);
+  padding: var(--flare-spacing-4) var(--flare-spacing-6);
+  background: var(--flare-color-surface);
+  border: var(--flare-border-divider);
+  border-radius: var(--flare-shape-small);
+  pointer-events: auto;
+  z-index: 4;
+}
+
+.flare-canvas-grid__batch-count {
+  color: var(--flare-color-on-surface-variant);
 }
 
 .flare-canvas-grid__empty {

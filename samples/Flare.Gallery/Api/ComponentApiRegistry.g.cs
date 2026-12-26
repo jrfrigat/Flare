@@ -763,22 +763,32 @@ public static class ComponentApiRegistry
             null,
             new ApiParameterInfo[]
             {
-                new ApiParameterInfo(@"AriaLabel", @"string?", null, @"Accessible name of the grid element.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Bordered", @"bool", @"false", @"Draws vertical dividers between columns.", null, false, false, false, @"FlareCanvasDataGrid"),
-                new ApiParameterInfo(@"CellSelection", @"bool", @"true", @"Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text and an HTML table. Defaults to true.", null, false, false, false, @"FlareCanvasDataGrid"),
-                new ApiParameterInfo(@"Columns", @"IReadOnlyList<CanvasGridColumn<TItem>>?", null, @"The visible columns as data. Frozen columns are laid out first, in declaration order, ahead of the scrolling columns.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"CellSelection", @"bool", @"false", @"Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text and an HTML table. Off by default, like the DOM grid.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"ColumnDefinitions", @"IEnumerable<CanvasGridColumn<TItem>>?", null, @"The columns as data, named like the DOM grid's ColumnDefinitions. Frozen columns are laid out first, in declaration order, ahead of the scrolling columns.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Dense", @"bool", @"false", @"Compact row height and cell padding, using the theme's dense table tokens.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"EditMode", @"DataGridEditMode", @"DataGridEditMode.None", @"Editing mode, named like the DOM grid's EditMode: no editing unless columns opt in (None), one cell at a time (Cell), one row at a time (Inline) or several rows at once (Batch). Marking any column Editable enables inline row editing even when the value is None, matching the DOM grid.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"EmptyStateContent", @"RenderFragment?", null, @"Content shown over the grid while it has no rows.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"FilterMenuMaxHeight", @"string?", null, @"Maximum height of the filter menu's value checklist as a CSS length. Null uses the theme's menu token.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"FilterMode", @"DataGridFilterMode", @"DataGridFilterMode.Simple", @"Chooses inline filters under the header (Simple) or a filter trigger in each filterable header that opens the shared filter menu (Menu).", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"FilterPlaceholder", @"string?", null, @"Placeholder of the simple filter-row fields; null uses the localized default.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Height", @"string?", null, @"Height of the component's viewport as a CSS length. The canvas has no intrinsic height, so a written length, including a percentage, sizes the grid directly. Unset spends the height the parent gives it (a definite-height ancestor is needed); ""auto"" and ""none"" opt out of filling and still need an ancestor height or an explicit Style height.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Hoverable", @"bool", @"false", @"Highlights the row under the pointer on hover.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Items", @"IEnumerable<TItem>?", null, @"In-memory row source. The grid treats another collection reference or a changed count as new data, sorts and filters it in memory, and re-reads it on the next render.", null, false, false, false, @"FlareCanvasDataGrid"),
-                new ApiParameterInfo(@"OnCellEdited", @"EventCallback<CanvasGridCellEdit<TItem>>", null, @"Raised after an inline edit is committed and parsed, with the row item, the column, the old value and the parsed new value. When SetValue is set the grid has already written the value to the item.", null, false, true, false, @"FlareCanvasDataGrid"),
-                new ApiParameterInfo(@"OnFilterChanged", @"EventCallback<IReadOnlyList<DataGridFilter>>", null, @"Raised after a filter field changes, with all active filters in column order.", null, false, true, false, @"FlareCanvasDataGrid"),
-                new ApiParameterInfo(@"OnSortChanged", @"EventCallback<IReadOnlyList<DataGridSort>>", null, @"Raised after a header click changes the sort stack, with all active sorts in apply order.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnBatchCancel", @"EventCallback", null, @"Raised when the batch edit is cancelled.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnBatchSave", @"EventCallback<IReadOnlyDictionary<TItem, IReadOnlyDictionary<string, string>>>", null, @"Raised when the batch edit is saved, with every batch row and its edit-buffer values keyed by column title. When a column has SetValue the grid has already written that value.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnCellCancelled", @"EventCallback<CanvasGridCellEdit<TItem>>", null, @"Raised after a single-cell edit is cancelled with Escape in Cell; the payload carries the original value text.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnCellSaved", @"EventCallback<CanvasGridCellEdit<TItem>>", null, @"Raised after a single-cell edit is committed in Cell, with the row item, the column, the entered text and the parsed old and new values. When SetValue is set the grid has already written the value.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnFilterChanged", @"EventCallback<IReadOnlyList<DataGridFilter>>", null, @"Raised after a filter field, a select filter, the filter menu or a filter method changes the filters, with all active filters: text filters first, then typed filters.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnRowCancelled", @"EventCallback<TItem>", null, @"Raised when an inline row edit is cancelled, with the row item.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnRowSaved", @"EventCallback<TItem>", null, @"Raised when an inline row edit is saved, with the row item. The edit buffer is available through GetEditValues during the callback; when a column has SetValue the grid has already written that value.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnSortChanged", @"EventCallback<IReadOnlyList<DataGridSort>>", null, @"Raised after a header click or SortByAsync changes the sort stack, with all active sorts in apply order.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OverscanCount", @"int?", null, @"Number of rows fetched above and below the visible window. Null uses 20 rows, or 10 when Dense is set, like the DOM grid.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"QuickFilter", @"Func<TItem, bool>?", null, @"Predicate applied before sorting and column filters, like the DOM grid's QuickFilter. Combined with ApplyQuickFilter when that is also active.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"RowClick", @"EventCallback<TItem>", null, @"Raised when a body cell is clicked, with the row item of that row.", null, false, true, false, @"FlareCanvasDataGrid"),
-                new ApiParameterInfo(@"RowOverscan", @"int", @"16", @"Number of rows fetched above and below the visible window. Larger values hide the data round trip further outside the viewport at the cost of a bigger window payload.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Size", @"FlareSize?", null, @"Size step that selects the table density and typography, like the DOM grid's Size. Null keeps the enclosing FlareSizeScope or the default step.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Striped", @"bool", @"false", @"Alternating row background (""zebra"" striping).", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"TableAriaLabel", @"string?", null, @"Accessible name of the grid element.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"FillHeight", @"bool", @"false", @"Makes the component spend the height it was given rather than growing to fit its content, and pass that height on to its children. This is the screen-fit case - a grid under a filter bar, a chart beside a table, a page that fills the window instead of scrolling with it. It needs an ancestor with a height of its own, and EVERY link between that ancestor and this component needs the same switch: one link left at auto collapses the chain back to content height, silently. A page gets its first definite height from FlareLayoutContent FillHeight; anywhere else - a demo, a dialog - give the outermost box one explicitly. The box that SUPPLIES a height does not fill: when Style declares a height of its own, that height wins and this switch is ignored, because the two are contradictory instructions and the written number is the one you can see in the markup.", null, false, false, false, @"FlareContainerBase"),
@@ -786,19 +796,40 @@ public static class ComponentApiRegistry
             },
             new ApiMethodInfo[]
             {
-                new ApiMethodInfo(@"BeginCanvasEdit", @"BeginCanvasEdit(int row, int columnIndex)", @"Task<string>", null, @"Returns the text the overlay editor should open with, or null when the cell is not editable or the row or column is out of range.",
+                new ApiMethodInfo(@"ApplyQuickFilter", @"ApplyQuickFilter(string text)", @"Task", null, @"Applies a global quick filter text: keeps rows where any visible column's formatted text contains text (case-insensitive). Null or empty clears it. Combined with the QuickFilter parameter, like the DOM grid's ApplyQuickFilter.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"text", @"string", @"Text to search for, or null/empty to clear."),
+                    }),
+                new ApiMethodInfo(@"BeginBatchEditAsync", @"BeginBatchEditAsync(IEnumerable<TItem> items)", @"Task", null, @"Adds rows to the batch edit set whatever the EditMode: each listed row renders its editors and the batch toolbar saves or cancels them together.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"items", @"IEnumerable<TItem>", @"Rows to add; rows already in the batch keep their values."),
+                    }),
+                new ApiMethodInfo(@"BeginCanvasEdit", @"BeginCanvasEdit(int row, int columnIndex, string initialText)", @"Task<bool>", null, @"Starts editing a cell or row from the renderer (double-click, Enter, F2 or a printable character) and returns true when an editor is now shown.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"row", @"int", @"Zero-based row index in the displayed set."),
                         new ApiMethodParameter(@"columnIndex", @"int", @"Zero-based column index in display order."),
+                        new ApiMethodParameter(@"initialText", @"string", @"Character typed over the active cell in cell mode, or null."),
                     }),
-                new ApiMethodInfo(@"CommitCanvasEdit", @"CommitCanvasEdit(int row, int columnIndex, string text)", @"Task<string>", null, @"Parses the edited text for the column's value type, writes it through SetValue when one is set and raises OnCellEdited. Returns the new display text, or null when the value was rejected (not editable, out of range, or unparseable) and the cell keeps its old text.",
+                new ApiMethodInfo(@"BeginEditAsync", @"BeginEditAsync(TItem item)", @"Task", null, @"Starts editing a row. In Batch the row joins the batch; in Cell the first editable cell opens; otherwise the row is inline-edited. Does nothing when the grid has no editable column.",
                     new ApiMethodParameter[]
                     {
-                        new ApiMethodParameter(@"row", @"int", @"Zero-based row index in the displayed set."),
-                        new ApiMethodParameter(@"columnIndex", @"int", @"Zero-based column index in display order."),
-                        new ApiMethodParameter(@"text", @"string", @"Text typed into the overlay editor."),
+                        new ApiMethodParameter(@"item", @"TItem", @"The row to edit."),
                     }),
+                new ApiMethodInfo(@"CancelBatchEditAsync", @"CancelBatchEditAsync()", @"Task", null, @"Discards every batch edit; raises OnBatchCancel.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"ClearAllFiltersAsync", @"ClearAllFiltersAsync()", @"Task", null, @"Clears every column filter, the menu filters and the quick filter text, like the DOM grid's ClearAllFiltersAsync.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"FilterByAsync", @"FilterByAsync(string columnKey, string value)", @"Task", null, @"Applies a text filter (a contains match) to the column with columnKey; an empty or null value clears that column's text filter, like the DOM grid's FilterByAsync.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"columnKey", @"string", @"Key of the column (its Key)."),
+                        new ApiMethodParameter(@"value", @"string", @"Text to match, or null/empty to clear."),
+                    }),
+                new ApiMethodInfo(@"GetEditValues", @"GetEditValues()", @"IReadOnlyDictionary<string, string>", null, @"Returns the current edit buffer keyed by column title: the inline row's values while it is edited or the active cell's value in cell mode. Available during the edit callbacks, like the DOM grid's GetEditValues.",
+                    System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"OnCanvasCopy", @"OnCanvasCopy(int firstRow, int firstCol, int lastRow, int lastCol, bool includeHeaders)", @"Task", null, @"Copies the selected cell rectangle (inclusive, row-major in the displayed set) as tab-separated text and an HTML table. Columns marked ExcludeFromCellSelection are skipped; the copy is refused above the same cell and character limits the DOM grid applies.",
                     new ApiMethodParameter[]
                     {
@@ -808,12 +839,24 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"lastCol", @"int", @"Last selected column index."),
                         new ApiMethodParameter(@"includeHeaders", @"bool", @"Prefix the selected columns' titles as a header row."),
                     }),
+                new ApiMethodInfo(@"OnCanvasEditorBlur", @"OnCanvasEditorBlur(int row, int columnIndex)", @"Task<int[]>", null, @"Commits the active cell editor when focus leaves it, unless the editor was rejected.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"row", @"int", @"Row index the editor was opened for."),
+                        new ApiMethodParameter(@"columnIndex", @"int", @"Column index the editor was opened for."),
+                    }),
+                new ApiMethodInfo(@"OnCanvasEditorKey", @"OnCanvasEditorKey(string key, bool shift)", @"Task<int[]>", null, @"Handles Enter, Tab or Escape pressed inside the cell editor. Returns the status and the target cell: [0, row, col] keeps the editor (rejected text), [1, row, col] moved the editor to the target cell, [2, row, col] closed the editor, [3, row, col] ignores a stale event.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"key", @"string", @"Key name: Enter, Tab or Escape."),
+                        new ApiMethodParameter(@"shift", @"bool", @"True when Shift is held."),
+                    }),
                 new ApiMethodInfo(@"OnCanvasRowClick", @"OnCanvasRowClick(int row)", @"Task", null, @"Raises RowClick for the displayed row at row.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"row", @"int", @"Zero-based row index in the displayed set."),
                     }),
-                new ApiMethodInfo(@"OnCanvasSort", @"OnCanvasSort(int columnIndex, bool additive)", @"Task", null, @"Applies a header sort click from the renderer (or a test): a plain click cycles the column ascending, descending, unsorted; Shift adds, flips or removes it in the sort stack.",
+                new ApiMethodInfo(@"OnCanvasSort", @"OnCanvasSort(int columnIndex, bool additive)", @"Task", null, @"Applies a header sort click from the renderer: a plain click cycles the column ascending, descending, unsorted; Shift adds, flips or removes it in the sort stack.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"columnIndex", @"int", @"Index of the column in display order."),
@@ -826,6 +869,14 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"rowCount", @"int", @"Number of rows requested."),
                         new ApiMethodParameter(@"firstCol", @"int", @"First column index in display order."),
                         new ApiMethodParameter(@"colCount", @"int", @"Number of columns requested."),
+                    }),
+                new ApiMethodInfo(@"SaveBatchEditAsync", @"SaveBatchEditAsync()", @"Task", null, @"Saves every row in the batch edit set; raises OnBatchSave.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"SortByAsync", @"SortByAsync(CanvasGridColumn<TItem> column, bool shift)", @"Task", null, @"Applies a sort like a header click on column: a plain call cycles the column ascending, descending, unsorted; shift adds, flips or removes it in the sort stack, like the DOM grid's SortByAsync.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"column", @"CanvasGridColumn<TItem>", @"A column of ColumnDefinitions."),
+                        new ApiMethodParameter(@"shift", @"bool", @"True to sort additively (keep the other columns in the stack)."),
                     }),
             },
             new string[]
@@ -10158,6 +10209,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
+                @"FlareCanvasDataGrid",
                 @"FlareDataGrid",
             });
 
@@ -10174,6 +10226,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
+                @"FlareCanvasDataGrid",
                 @"FlareDataGrid",
             });
 

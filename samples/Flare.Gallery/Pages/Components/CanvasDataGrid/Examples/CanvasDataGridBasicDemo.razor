@@ -1,5 +1,10 @@
-<FlareCanvasDataGrid TItem="Row" Items="_rows" Columns="_columns" Height="420px" Dense="true"
-                     Striped="true" Hoverable="true" Bordered="true" AriaLabel="Canvas data grid demo" />
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareCanvasDataGrid TItem="Row" Items="_rows" ColumnDefinitions="_columns" Height="420px" Dense="true"
+                         Striped="true" Hoverable="true" Bordered="true" CellSelection="true"
+                         EditMode="DataGridEditMode.Cell" FilterMode="DataGridFilterMode.Menu"
+                         TableAriaLabel="Canvas data grid demo" OnCellSaved="OnCellSaved" />
+    <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@_status</FlareText>
+</FlareStack>
 
 @code {
     private sealed class Row
@@ -22,6 +27,7 @@
 
     private readonly Row[] _rows = BuildRows();
     private readonly List<CanvasGridColumn<Row>> _columns = [];
+    private string _status = "Double-click a cell to edit it; click a funnel to filter the column.";
 
     protected override void OnInitialized()
     {
@@ -29,36 +35,39 @@
         [
             new CanvasGridColumn<Row>
             {
-                Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = 56,
+                Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "56px",
                 Frozen = true, ExcludeFromCellSelection = true,
             },
             new CanvasGridColumn<Row>
             {
                 Id = "name", Title = "Name", Value = r => r.Name, Sortable = true, Filterable = true, Resizable = true,
-                Editable = true, Width = 180, SetValue = (r, v) => r.Name = v is string s ? s : r.Name,
+                Editable = true, Width = "180px", SetValue = (r, v) => r.Name = v is string s ? s : r.Name,
             },
             new CanvasGridColumn<Row>
             {
                 Id = "role", Title = "Role", Value = r => r.Role, Sortable = true, Filterable = true, Resizable = true,
-                Editable = true, Width = 140, SetValue = (r, v) => r.Role = v is string s ? s : r.Role,
+                Editable = true, Width = "140px", SetValue = (r, v) => r.Role = v is string s ? s : r.Role,
             },
             new CanvasGridColumn<Row>
             {
-                Id = "city", Title = "City", Value = r => r.City, Sortable = true, Filterable = true, Resizable = true, Width = 140,
+                Id = "city", Title = "City", Value = r => r.City, Sortable = true, Filterable = true, Resizable = true, Width = "140px",
             },
             new CanvasGridColumn<Row>
             {
                 Id = "score", Title = "Score", Value = r => r.Score, Type = ColumnDataType.Number, Format = "N1",
-                Sortable = true, Resizable = true, Editable = true, Width = 100,
+                Sortable = true, Resizable = true, Editable = true, Width = "100px",
                 SetValue = (r, v) => r.Score = v is decimal d ? d : r.Score,
             },
             new CanvasGridColumn<Row>
             {
                 Id = "active", Title = "Active", Value = r => r.Active ? "Yes" : "No", Sortable = true, Filterable = true,
-                Resizable = true, Width = 90,
+                Resizable = true, Width = "90px",
             },
         ]);
     }
+
+    private void OnCellSaved(CanvasGridCellEdit<Row> edit)
+        => _status = FormattableString.Invariant($"Saved {edit.ColumnTitle} of row {edit.RowIndex + 1}: {edit.OldValue} -> {edit.NewValue}");
 
     private static Row[] BuildRows()
     {

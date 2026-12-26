@@ -1,0 +1,54 @@
+@page "/canvas-datagrid-menu"
+
+@* Browser host for the canvas grid's header menu filters: the trigger sits over the drawn header
+   cell and opens the shared DataGridFilterMenu popup in the top layer. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="padding: 1rem; display: flex; flex-direction: column; gap: 1rem">
+        <div id="canvas-grid" style="inline-size: 300px">
+            <FlareCanvasDataGrid TItem="MenuRow"
+                                 Items="_rows"
+                                 ColumnDefinitions="_columns"
+                                 Height="320px"
+                                 Dense="true"
+                                 FilterMode="DataGridFilterMode.Menu"
+                                 TableAriaLabel="Canvas menu filter grid"
+                                 OnFilterChanged="OnFilterChanged" />
+        </div>
+        <div id="last-filter">@_lastFilter</div>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class MenuRow
+    {
+        public int Id { get; init; }
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+        public decimal Score { get; init; }
+    }
+
+    private readonly MenuRow[] _rows = Enumerable.Range(1, 60)
+        .Reverse()
+        .Select(i => new MenuRow
+        {
+            Id = i,
+            Name = FormattableString.Invariant($"Row {i:00}"),
+            Role = i % 2 == 0 ? "Editor" : "Viewer",
+            Score = i * 1.5m,
+        })
+        .ToArray();
+
+    private readonly List<CanvasGridColumn<MenuRow>> _columns =
+    [
+        new() { Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "56px", Frozen = true },
+        new() { Id = "name", Title = "Name", Value = r => r.Name, Sortable = true, Filterable = true, Width = "180px" },
+        new() { Id = "role", Title = "Role", Value = r => r.Role, Sortable = true, Filterable = true, Width = "140px" },
+        new() { Id = "score", Title = "Score", Value = r => r.Score, Type = ColumnDataType.Number, Format = "N0", Width = "110px" },
+    ];
+
+    private string _lastFilter = "";
+
+    private void OnFilterChanged(IReadOnlyList<DataGridFilter> filters)
+        => _lastFilter = string.Join(",", filters.Select(f => f.Key + ":" + f.Operator + ":" + f.Value));
+}

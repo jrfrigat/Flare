@@ -10,9 +10,9 @@ public partial class FlareCanvasDataGrid<TItem>
     /// new data, sorts and filters it in memory, and re-reads it on the next render.</summary>
     [Parameter] public IEnumerable<TItem>? Items { get; set; }
 
-    /// <summary>The visible columns as data. Frozen columns are laid out first, in declaration order,
-    /// ahead of the scrolling columns.</summary>
-    [Parameter] public IReadOnlyList<CanvasGridColumn<TItem>>? Columns { get; set; }
+    /// <summary>The columns as data, named like the DOM grid's <c>ColumnDefinitions</c>. Frozen columns
+    /// are laid out first, in declaration order, ahead of the scrolling columns.</summary>
+    [Parameter] public IEnumerable<CanvasGridColumn<TItem>>? ColumnDefinitions { get; set; }
 
     /// <summary>
     /// Height of the component's viewport as a CSS length. The canvas has no intrinsic height, so a
@@ -38,30 +38,76 @@ public partial class FlareCanvasDataGrid<TItem>
     /// <c>Size</c>. Null keeps the enclosing <see cref="FlareSizeScope"/> or the default step.</summary>
     [Parameter] public FlareSize? Size { get; set; }
 
-    /// <summary>Number of rows fetched above and below the visible window. Larger values hide the
-    /// data round trip further outside the viewport at the cost of a bigger window payload.</summary>
-    [Parameter] public int RowOverscan { get; set; } = 16;
+    /// <summary>Number of rows fetched above and below the visible window. Null uses 20 rows, or 10 when
+    /// <see cref="Dense"/> is set, like the DOM grid.</summary>
+    [Parameter] public int? OverscanCount { get; set; }
 
     /// <summary>Accessible name of the grid element.</summary>
-    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter] public string? TableAriaLabel { get; set; }
 
     /// <summary>Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text
-    /// and an HTML table. Defaults to <c>true</c>.</summary>
-    [Parameter] public bool CellSelection { get; set; } = true;
+    /// and an HTML table. Off by default, like the DOM grid.</summary>
+    [Parameter] public bool CellSelection { get; set; }
 
     /// <summary>Content shown over the grid while it has no rows.</summary>
     [Parameter] public RenderFragment? EmptyStateContent { get; set; }
 
-    /// <summary>Raised after a header click changes the sort stack, with all active sorts in apply order.</summary>
+    /// <summary>Editing mode, named like the DOM grid's <c>EditMode</c>: no editing unless columns opt
+    /// in (<see cref="DataGridEditMode.None"/>), one cell at a time (<see cref="DataGridEditMode.Cell"/>),
+    /// one row at a time (<see cref="DataGridEditMode.Inline"/>) or several rows at once
+    /// (<see cref="DataGridEditMode.Batch"/>). Marking any column
+    /// <see cref="CanvasGridColumn{TItem}.Editable"/> enables inline row editing even when the value is
+    /// <see cref="DataGridEditMode.None"/>, matching the DOM grid.</summary>
+    [Parameter] public DataGridEditMode EditMode { get; set; } = DataGridEditMode.None;
+
+    /// <summary>Chooses inline filters under the header (<see cref="DataGridFilterMode.Simple"/>) or a
+    /// filter trigger in each filterable header that opens the shared filter menu
+    /// (<see cref="DataGridFilterMode.Menu"/>).</summary>
+    [Parameter] public DataGridFilterMode FilterMode { get; set; } = DataGridFilterMode.Simple;
+
+    /// <summary>Maximum height of the filter menu's value checklist as a CSS length. Null uses the
+    /// theme's menu token.</summary>
+    [Parameter] public string? FilterMenuMaxHeight { get; set; }
+
+    /// <summary>Placeholder of the simple filter-row fields; null uses the localized default.</summary>
+    [Parameter] public string? FilterPlaceholder { get; set; }
+
+    /// <summary>Predicate applied before sorting and column filters, like the DOM grid's
+    /// <c>QuickFilter</c>. Combined with <see cref="ApplyQuickFilter"/> when that is also active.</summary>
+    [Parameter] public Func<TItem, bool>? QuickFilter { get; set; }
+
+    /// <summary>Raised after a header click or <see cref="SortByAsync"/> changes the sort stack, with all
+    /// active sorts in apply order.</summary>
     [Parameter] public EventCallback<IReadOnlyList<DataGridSort>> OnSortChanged { get; set; }
 
-    /// <summary>Raised after a filter field changes, with all active filters in column order.</summary>
+    /// <summary>Raised after a filter field, a select filter, the filter menu or a filter method changes
+    /// the filters, with all active filters: text filters first, then typed filters.</summary>
     [Parameter] public EventCallback<IReadOnlyList<DataGridFilter>> OnFilterChanged { get; set; }
 
-    /// <summary>Raised after an inline edit is committed and parsed, with the row item, the column, the
-    /// old value and the parsed new value. When <see cref="CanvasGridColumn{TItem}.SetValue"/> is set the
-    /// grid has already written the value to the item.</summary>
-    [Parameter] public EventCallback<CanvasGridCellEdit<TItem>> OnCellEdited { get; set; }
+    /// <summary>Raised after a single-cell edit is committed in <see cref="DataGridEditMode.Cell"/>, with
+    /// the row item, the column, the entered text and the parsed old and new values. When
+    /// <see cref="CanvasGridColumn{TItem}.SetValue"/> is set the grid has already written the value.</summary>
+    [Parameter] public EventCallback<CanvasGridCellEdit<TItem>> OnCellSaved { get; set; }
+
+    /// <summary>Raised after a single-cell edit is cancelled with Escape in
+    /// <see cref="DataGridEditMode.Cell"/>; the payload carries the original value text.</summary>
+    [Parameter] public EventCallback<CanvasGridCellEdit<TItem>> OnCellCancelled { get; set; }
+
+    /// <summary>Raised when an inline row edit is saved, with the row item. The edit buffer is available
+    /// through <see cref="GetEditValues"/> during the callback; when a column has
+    /// <see cref="CanvasGridColumn{TItem}.SetValue"/> the grid has already written that value.</summary>
+    [Parameter] public EventCallback<TItem> OnRowSaved { get; set; }
+
+    /// <summary>Raised when an inline row edit is cancelled, with the row item.</summary>
+    [Parameter] public EventCallback<TItem> OnRowCancelled { get; set; }
+
+    /// <summary>Raised when the batch edit is saved, with every batch row and its edit-buffer values keyed
+    /// by column title. When a column has <see cref="CanvasGridColumn{TItem}.SetValue"/> the grid has
+    /// already written that value.</summary>
+    [Parameter] public EventCallback<IReadOnlyDictionary<TItem, IReadOnlyDictionary<string, string>>> OnBatchSave { get; set; }
+
+    /// <summary>Raised when the batch edit is cancelled.</summary>
+    [Parameter] public EventCallback OnBatchCancel { get; set; }
 
     /// <summary>Raised when a body cell is clicked, with the row item of that row.</summary>
     [Parameter] public EventCallback<TItem> RowClick { get; set; }

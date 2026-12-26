@@ -9,17 +9,18 @@
         <div id="canvas-grid" style="inline-size: 420px">
             <FlareCanvasDataGrid TItem="CanvasRow"
                                  Items="_rows"
-                                 Columns="_columns"
+                                 ColumnDefinitions="_columns"
                                  Height="340px"
                                  Dense="true"
                                  Striped="true"
                                  Hoverable="true"
                                  Bordered="true"
                                  CellSelection="true"
-                                 AriaLabel="Canvas data grid"
+                                 EditMode="DataGridEditMode.Cell"
+                                 TableAriaLabel="Canvas data grid"
                                  OnSortChanged="OnSortChanged"
                                  OnFilterChanged="OnFilterChanged"
-                                 OnCellEdited="OnCellEdited" />
+                                 OnCellSaved="OnCellSaved" />
         </div>
 
         <div id="reference-grid" style="inline-size: 420px">
@@ -71,25 +72,25 @@
         [
             new()
             {
-                Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = 56,
+                Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "56px",
                 Frozen = true, ExcludeFromCellSelection = true,
             },
             new()
             {
                 Id = "name", Title = "Name", Value = r => r.Name, Sortable = true, Filterable = true,
-                Editable = true, Width = 180, Resizable = true,
+                Editable = true, Width = "180px", Resizable = true,
                 SetValue = (r, v) => r.Name = v is string s ? s : "",
             },
             new()
             {
                 Id = "role", Title = "Role", Value = r => r.Role, Sortable = true, Filterable = true,
-                Editable = true, Width = 140, Resizable = true,
+                Editable = true, Width = "140px", Resizable = true,
                 SetValue = (r, v) => r.Role = v is string s ? s : "",
             },
             new()
             {
                 Id = "score", Title = "Score", Value = r => r.Score, Type = ColumnDataType.Number,
-                Format = "N0", Sortable = true, Width = 110,
+                Format = "N0", Sortable = true, Width = "110px",
             },
         ];
     }
@@ -100,6 +101,6 @@
     private void OnFilterChanged(IReadOnlyList<DataGridFilter> filters)
         => _lastFilter = string.Join(",", filters.Select(f => f.Key + ":" + f.Value));
 
-    private void OnCellEdited(CanvasGridCellEdit<CanvasRow> edit)
-        => _lastEdit = edit.Column.Key + "=" + edit.NewValue + " (" + edit.OldValue + "->" + edit.NewValue + ")";
+    private void OnCellSaved(CanvasGridCellEdit<CanvasRow> edit)
+        => _lastEdit = edit.ColumnKey + "=" + edit.NewValue + " (" + edit.OldValue + "->" + edit.NewValue + ")";
 }

@@ -3486,7 +3486,7 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Ищет локализованную строку, похожую на A flat table drawn on one canvas: sorting, filtering, resizing and inline editing over very large data sets, styled by the theme tokens..
+        ///   Ищет локализованную строку, похожую на A flat table drawn on one canvas: sorting, header menu filters, resizing, typed cell and row editing over very large data sets, styled by the theme tokens..
         /// </summary>
         public static string CanvasDataGrid_Subtitle {
             get {
@@ -3495,7 +3495,7 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Sorting, filtering, resizing and editing.
+        ///   Ищет локализованную строку, похожую на Sorting, menu filters, resizing and cell editing.
         /// </summary>
         public static string CanvasDataGrid_BasicTitle {
             get {
@@ -3504,11 +3504,47 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Click a header to sort, type in a filter field, drag a header edge to resize, double-click a cell to edit, and drag across cells to select a range for copying..
+        ///   Ищет локализованную строку, похожую на Click a header to sort, use the funnel to open a column&apos;s filter menu, drag a header edge to resize, double-click a cell to edit it with its typed editor, and drag across cells to select a range for copying..
         /// </summary>
         public static string CanvasDataGrid_BasicDesc {
             get {
                 return ResourceManager.GetString("CanvasDataGrid_BasicDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Inline row editing.
+        /// </summary>
+        public static string CanvasDataGrid_RowEditingTitle {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_RowEditingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Double-click a row to open editors for all of its editable cells; save or cancel the row in the floating toolbar. OnRowSaved receives the row and GetEditValues the edited text..
+        /// </summary>
+        public static string CanvasDataGrid_RowEditingDesc {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_RowEditingDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Batch editing.
+        /// </summary>
+        public static string CanvasDataGrid_BatchEditingTitle {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_BatchEditingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Double-click cells in several rows to add them to the batch; edit them together and save or cancel them in the toolbar. OnBatchSave receives every edited row&apos;s values..
+        /// </summary>
+        public static string CanvasDataGrid_BatchEditingDesc {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_BatchEditingDesc", resourceCulture);
             }
         }
 

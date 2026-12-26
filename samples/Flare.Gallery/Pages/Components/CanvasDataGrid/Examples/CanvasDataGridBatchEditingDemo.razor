@@ -1,0 +1,82 @@
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareCanvasDataGrid TItem="BatchRow" Items="_rows" ColumnDefinitions="_columns" Height="280px" Dense="true"
+                         Striped="true" Hoverable="true" Bordered="true" TableAriaLabel="Canvas batch editing demo"
+                         EditMode="DataGridEditMode.Batch" OnBatchSave="OnBatchSave" OnBatchCancel="OnBatchCancel" />
+    <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@_status</FlareText>
+</FlareStack>
+
+@code {
+    private sealed class BatchRow
+    {
+        public int Id { get; init; }
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+        public string City { get; init; } = "";
+        public decimal Score { get; set; }
+    }
+
+    private static readonly string[] Names =
+    [
+        "Ada Lovelace", "Alan Turing", "Grace Hopper", "Linus Torvalds",
+        "Margaret Hamilton", "Tim Berners-Lee", "Barbara Liskov", "Donald Knuth",
+    ];
+    private static readonly string[] Roles = ["Engineer", "Designer", "Analyst", "Manager"];
+    private static readonly string[] Cities = ["London", "Berlin", "Paris", "Prague", "Warsaw", "Vienna"];
+
+    private readonly BatchRow[] _rows = BuildRows();
+    private readonly List<CanvasGridColumn<BatchRow>> _columns = [];
+    private string _status = "Double-click cells in several rows to add them to the batch, then save or cancel in the toolbar.";
+
+    protected override void OnInitialized()
+    {
+        _columns.AddRange(
+        [
+            new CanvasGridColumn<BatchRow>
+            {
+                Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "56px", Frozen = true,
+            },
+            new CanvasGridColumn<BatchRow>
+            {
+                Id = "name", Title = "Name", Value = r => r.Name, Sortable = true, Resizable = true,
+                Editable = true, Width = "180px", SetValue = (r, v) => r.Name = v is string s ? s : r.Name,
+            },
+            new CanvasGridColumn<BatchRow>
+            {
+                Id = "role", Title = "Role", Value = r => r.Role, Sortable = true, Resizable = true,
+                Editable = true, Width = "140px", SetValue = (r, v) => r.Role = v is string s ? s : r.Role,
+            },
+            new CanvasGridColumn<BatchRow>
+            {
+                Id = "city", Title = "City", Value = r => r.City, Sortable = true, Resizable = true, Width = "140px",
+            },
+            new CanvasGridColumn<BatchRow>
+            {
+                Id = "score", Title = "Score", Value = r => r.Score, Type = ColumnDataType.Number, Format = "N1",
+                Sortable = true, Resizable = true, Editable = true, Width = "100px",
+                SetValue = (r, v) => r.Score = v is decimal d ? d : r.Score,
+            },
+        ]);
+    }
+
+    private void OnBatchSave(IReadOnlyDictionary<BatchRow, IReadOnlyDictionary<string, string>> rows)
+        => _status = FormattableString.Invariant($"Saved {rows.Count} edited row(s).");
+
+    private void OnBatchCancel() => _status = "Cancelled the batch edit.";
+
+    private static BatchRow[] BuildRows()
+    {
+        var rows = new BatchRow[20];
+        for (var i = 0; i < rows.Length; i++)
+        {
+            rows[i] = new BatchRow
+            {
+                Id = i + 1,
+                Name = Names[i % Names.Length],
+                Role = Roles[i % Roles.Length],
+                City = Cities[i % Cities.Length],
+                Score = Math.Round(50m + (i * 37 % 500) / 10m, 1),
+            };
+        }
+        return rows;
+    }
+}

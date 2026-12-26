@@ -8,12 +8,13 @@
         <div id="canvas-grid">
             <FlareCanvasDataGrid TItem="LargeRow"
                                  Items="_rows"
-                                 Columns="_columns"
+                                 ColumnDefinitions="_columns"
                                  Height="420px"
                                  Dense="true"
                                  Striped="true"
                                  Hoverable="true"
-                                 AriaLabel="Large canvas data grid" />
+                                 CellSelection="true"
+                                 TableAriaLabel="Large canvas data grid" />
         </div>
     </div>
 </FlareThemeProvider>
@@ -33,7 +34,7 @@
     {
         _columns.Add(new CanvasGridColumn<LargeRow>
         {
-            Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = 60,
+            Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "60px",
             Frozen = true, ExcludeFromCellSelection = true,
         });
         for (var i = 0; i < 39; i++)
@@ -45,7 +46,7 @@
                 Title = "Column " + (index + 1),
                 Value = r => r.Cell(index),
                 Sortable = true,
-                Width = 120,
+                Width = "120px",
             });
         }
     }

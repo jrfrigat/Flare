@@ -2,7 +2,8 @@
 
 Canvas data grid for the [Flare](https://github.com/jrfrigat/Flare) Blazor component library. Add-on
 package that extends `Flare.Components` with a flat table whose visible cells are drawn on a single
-canvas for very large data sets.
+canvas for very large data sets. Its parameters, column flags, filter and edit modes and callbacks
+follow the names of `FlareDataGrid`, so a grid moves over by changing columns from markup to data.
 
 ```sh
 dotnet add package Flare.Components.Canvas
@@ -24,20 +25,23 @@ builder.Services.AddFlareCanvas();
 ```razor
 <FlareCanvasDataGrid TItem="OrderRow"
                      Items="_rows"
-                     Columns="_columns"
+                     ColumnDefinitions="_columns"
                      Height="480px"
                      Dense="true"
                      Striped="true"
                      Hoverable="true"
                      Bordered="true"
-                     AriaLabel="Orders" />
+                     CellSelection="true"
+                     FilterMode="DataGridFilterMode.Menu"
+                     EditMode="DataGridEditMode.Cell"
+                     TableAriaLabel="Orders" />
 
 @code {
     private List<CanvasGridColumn<OrderRow>> _columns =
     [
-        new() { Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = 56, Frozen = true, ExcludeFromCellSelection = true },
-        new() { Id = "name", Title = "Customer", Value = r => r.Name, Sortable = true, Filterable = true, Resizable = true, Editable = true, Width = 200, SetValue = (r, v) => r.Name = v is string s ? s : r.Name },
-        new() { Id = "total", Title = "Total", Value = r => r.Total, Type = ColumnDataType.Number, Format = "N2", Sortable = true, Width = 110 },
+        new() { Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "56px", Frozen = true, ExcludeFromCellSelection = true },
+        new() { Id = "name", Title = "Customer", Value = r => r.Name, Sortable = true, Filterable = true, Resizable = true, Editable = true, Width = "200px", SetValue = (r, v) => r.Name = v is string s ? s : r.Name },
+        new() { Id = "total", Title = "Total", Value = r => r.Total, Type = ColumnDataType.Number, Format = "N2", Sortable = true, Width = "110px" },
     ];
 }
 ```
@@ -45,27 +49,44 @@ builder.Services.AddFlareCanvas();
 ## What it does
 
 - Row and column virtualization: the renderer asks .NET for the visible slice only and draws the
-  visible cells on canvas; the DOM keeps native scrollbars, the filter fields and one overlay editor.
-- Sorting (click a sortable header; Shift adds a column to the stack), per-column filtering (a text,
-  number or date field under the header), column resizing (drag the header edge), inline editing
-  (double-click, Enter or F2; one overlay input; Enter/Tab commit, Escape cancels) and cell-range
-  selection with Ctrl+C copying as tab-separated text and an HTML table.
+  visible cells on canvas; the DOM keeps native scrollbars, the filter editors or header menu
+  triggers, the typed editors of an edited cell or row, and one overlay per drawn cell's affordance.
+- Sorting (click a sortable header; Shift adds a column to the stack; `SortByAsync`), filtering with
+  the simple filter row (text, number, date and select editors) or the header menu
+  (`FilterMode="DataGridFilterMode.Menu"`, reusing the shared filter popup with value checklist,
+  operators and range), quick filters (`QuickFilter` and `ApplyQuickFilter`), column resizing (drag
+  the header edge) and cell-range selection with Ctrl+C copying as tab-separated text and an HTML
+  table (`CellSelection`, off by default like the DOM grid).
+- Editing with Flare's typed editors: `EditMode="DataGridEditMode.Cell"` edits one cell at a time
+  (double-click, Enter, F2 or a printable character; Enter/Tab commit and move, Escape cancels, blur
+  commits), `Inline` edits a whole row from its first double-click with a floating save/cancel
+  toolbar, and `Batch` adds double-clicked rows to a batch saved or cancelled together in the toolbar.
+  Columns marked `Editable` enable inline row editing even without `EditMode`, like the DOM grid.
+  `SetValue` writes the parsed value back to the row; `OnCellSaved`/`OnCellCancelled`,
+  `OnRowSaved`/`OnRowCancelled`, `OnBatchSave`/`OnBatchCancel` and `GetEditValues()` mirror the DOM
+  grid's callbacks, and `BeginEditAsync`, `BeginBatchEditAsync`, `SaveBatchEditAsync`,
+  `CancelBatchEditAsync` drive editing from code.
 - The look comes from the active theme, not from the renderer: a hidden probe wears the real
   `FlareDataGrid` classes and modifiers, and the canvas paints the computed styles of that probe.
   Every `--flare-datagrid-*`, table and semantic token the DOM grid reads styles it too, including
-  theme switches and user token overrides.
+  theme switches and user token overrides. The overlay editors and filter menu are Flare components,
+  so they are styled by the same tokens.
 - Keyboard navigation (arrows, Page Up/Down, Home/End, Ctrl+A, Ctrl+C) and an `aria-activedescendant`
   cell mirror keep the grid reachable without a pointer.
 
-## First-version limits
+## Differences from FlareDataGrid
 
-- Flat tables only: no cell or header templates, grouping, column bands, tree rows, detail rows,
-  pinned rows, aggregates, stacked presentation, column reordering or export.
+- Columns are data (`CanvasGridColumn<TItem>`): there are no cell, header or editor templates;
+  `Width` is pixels (`"180px"` or a number), not arbitrary CSS.
+- No row selection (`SelectionMode`, `SelectedItems`), paging, server providers, column reordering,
+  hiding or export; no grouping, column bands, tree rows, detail rows, pinned rows, aggregates or
+  stacked presentation; no right-frozen columns (`Frozen` pins to the leading edge).
+- No clipboard paste (`OnPaste`); Ctrl+C copies displayed values, booleans as formatted text.
 - Rows are single-line at the theme's row height; wrapped text is not measured.
-- Copied cells contain the text of the displayed values; Boolean values are displayed as their
-  formatted text rather than a checkbox icon.
-- The editor is one text input positioned over the cell. Numbers and dates parse by the column value
-  type in the current or invariant culture; empty text becomes null for non-string values.
+- Editing parses values by the column's value type in the current or invariant culture; empty text
+  becomes null for nullable and string values. In row and batch modes, `SetValue` writes parsed
+  values before the callback and the callback still receives the edited text through
+  `GetEditValues()` or the batch snapshot.
 - Layout is left-to-right; RTL is not supported yet.
 - The scroll extent is a real element height, so the browser's maximum element height caps the
   reachable rows (hundreds of thousands at the dense row height).

@@ -246,9 +246,12 @@ function drawHeaderCell(st, ctx, col, x) {
     const direction = sortDirectionOf(st, col);
     const iconSize = styles.sortSize;
     const reserve = direction !== 0 ? styles.headerGap + iconSize : 0;
+    const menuReserve = column.menuFilter && styles.filterTriggerSize > 0
+        ? styles.filterTriggerSize + (column.sortable ? styles.headerGap : 0)
+        : 0;
     const padL = styles.headerPadL;
     const padR = styles.headerPadR;
-    const maxWidth = Math.max(0, width - padL - padR - reserve);
+    const maxWidth = Math.max(0, width - padL - padR - reserve - menuReserve);
     let title = column.title || '';
     const transform = styles.headerFont.transform;
     if (transform === 'uppercase') title = title.toUpperCase();
@@ -260,13 +263,13 @@ function drawHeaderCell(st, ctx, col, x) {
         ctx.textBaseline = 'middle';
         const fitted = fitText(st, ctx, title, maxWidth, styles.headerFont.css);
         if (fitted.text) {
-            ctx.fillText(fitted.text, alignTextX(x, width, padL, padR + reserve, fitted.width, column.align), height / 2);
+            ctx.fillText(fitted.text, alignTextX(x, width, padL, padR + reserve + menuReserve, fitted.width, column.align), height / 2);
         }
     }
     if (direction !== 0 && iconSize > 0) {
         const path = direction > 0 ? st.iconUpPath : st.iconDownPath;
         if (path) {
-            const iconX = x + width - padR - iconSize;
+            const iconX = x + width - padR - menuReserve - iconSize;
             const iconY = (height - iconSize) / 2;
             ctx.save();
             ctx.translate(iconX, iconY);

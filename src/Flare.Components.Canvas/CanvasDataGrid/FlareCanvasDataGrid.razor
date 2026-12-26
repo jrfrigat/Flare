@@ -2,6 +2,7 @@
 @typeparam TItem
 @inherits FlareContainerBase
 
+<FlareSizeScope Size="@EffectiveSize">
 <div class="@_rootClass" style="@_rootStyle" @attributes="AdditionalAttributes" @ref="_hostRef">
     <div class="@Css.Classes.CanvasDataGrid.Viewport">
         @* The scroller carries the native scrollbars, the wheel and touch gestures and keyboard focus.
@@ -11,7 +12,7 @@
              data-flare-cgd-scroller
              tabindex="0"
              role="grid"
-             aria-label="@AriaLabel"
+             aria-label="@TableAriaLabel"
              aria-rowcount="@RowCount"
              aria-colcount="@_gridColumns.Count"
              aria-multiselectable="@(CellSelection ? "true" : "false")"
@@ -19,16 +20,68 @@
             <div class="@Css.Classes.CanvasDataGrid.Spacer" data-flare-cgd-spacer></div>
         </div>
         <canvas class="@Css.Classes.CanvasDataGrid.Canvas" data-flare-cgd-canvas aria-hidden="true"></canvas>
-        @if (_filterIndices.Count > 0)
+        @if (FilterMode == DataGridFilterMode.Simple && _filterIndices.Count > 0)
         {
             <div class="@Css.Classes.CanvasDataGrid.Filters" data-flare-cgd-filters>
                 @foreach (var index in _filterIndices)
                 {
                     var col = _gridColumns[index];
                     var colIndex = index;
+                    var kind = FilterKind(col);
                     <div class="@Css.Classes.CanvasDataGrid.FilterCell @Css.Classes.Input.VariantOutlined" data-flare-cgd-col="@colIndex">
-                        <DataGridFilterInput Type="@FilterInputType(col)" Size="@ChromeSize" DebounceMs="300"
-                                             Value="@FilterText(col)" ValueChanged="@(value => OnFilterInputAsync(colIndex, value))" />
+                        @if (kind == ColumnFilterType.Select)
+                        {
+                            <FlareMultiSelect TValue="string"
+                                              Size="@ChromeSize"
+                                              Items="@FilterOptions(col)"
+                                              Values="@SelectedFilterValues(col.Key)"
+                                              ValuesChanged="@(values => OnSelectFilterChanged(col.Key, values))"
+                                              Placeholder="@(FilterPlaceholder ?? CoreText["DataGrid_FilterPlaceholder"])"
+                                              Chips
+                                              Searchable />
+                        }
+                        else if (kind == ColumnFilterType.Number)
+                        {
+                            <DataGridFilterInput Type="number" Size="@ChromeSize" DebounceMs="@FilterDebounceFor(col)"
+                                                 Placeholder="@(FilterPlaceholder ?? CoreText["DataGrid_FilterPlaceholder"])"
+                                                 Value="@TypedFilterValue(col.Key)"
+                                                 ValueChanged="@(value => OnTypedFilterChanged(col.Key, FilterOperator.Equals, value))" />
+                        }
+                        else if (kind == ColumnFilterType.Date)
+                        {
+                            <DataGridFilterInput Type="date" Size="@ChromeSize" DebounceMs="@FilterDebounceFor(col)"
+                                                 Value="@TypedFilterValue(col.Key)"
+                                                 ValueChanged="@(value => OnTypedFilterChanged(col.Key, FilterOperator.Equals, value))" />
+                        }
+                        else
+                        {
+                            <DataGridFilterInput Type="text" Size="@ChromeSize" DebounceMs="@FilterDebounceFor(col)"
+                                                 Placeholder="@(FilterPlaceholder ?? CoreText["DataGrid_FilterPlaceholder"])"
+                                                 Value="@TextFilterValue(col.Key)"
+                                                 ValueChanged="@(value => OnFilterInput(col.Key, value))" />
+                        }
+                    </div>
+                }
+            </div>
+        }
+        @if (FilterMode == DataGridFilterMode.Menu && _filterIndices.Count > 0)
+        {
+            @* Each trigger, popup and draft state lives in DataGridFilterMenu, positioned over its header
+               cell by the renderer so it scrolls and resizes with the columns the canvas draws. *@
+            <div class="@Css.Classes.CanvasDataGrid.Menus" data-flare-cgd-menus>
+                @foreach (var index in _filterIndices)
+                {
+                    var col = _gridColumns[index];
+                    var colIndex = index;
+                    <div class="@Css.Classes.CanvasDataGrid.MenuCell" data-flare-cgd-col="@colIndex">
+                        <DataGridFilterMenu ColumnKey="@col.Key"
+                                            Title="@col.Title"
+                                            DistinctValues="@(() => DistinctValues(col.Key))"
+                                            Filter="@FilterForMenu(col.Key)"
+                                            Active="@_typedFilters.ContainsKey(col.Key)"
+                                            SizeStorageKey="@FilterMenuSizeStorageKey"
+                                            MaxHeight="@FilterMenuMaxHeight"
+                                            Applied="@(filter => ApplyFilterMenu(col.Key, filter))" />
                     </div>
                 }
             </div>
@@ -37,7 +90,73 @@
         {
             <div class="@Css.Classes.CanvasDataGrid.Empty">@EmptyStateContent</div>
         }
-        <div class="@Css.Classes.CanvasDataGrid.EditorHost" data-flare-cgd-editor></div>
+        <div class="@Css.Classes.CanvasDataGrid.EditorHost" data-flare-cgd-editor>
+            @if (_cellEditActive && _cellEditColumn is not null)
+            {
+                <div class="@Css.Classes.CanvasDataGrid.EditorCell"
+                     data-flare-cgd-editor-cell
+                     data-flare-cgd-edit-row="@_cellEditRow"
+                     data-flare-cgd-edit-col="@_cellEditCol">
+                    @RenderTypedEditor(_cellEditColumn, _editValues)
+                </div>
+            }
+            @foreach (var editRow in BuildEditingRows())
+            {
+                @for (var i = 0; i < _gridColumns.Count; i++)
+                {
+                    var col = _gridColumns[i];
+                    var colIndex = i;
+                    if (!IsCellEditable(col)) { continue; }
+                    <div class="@Css.Classes.CanvasDataGrid.EditorCell"
+                         data-flare-cgd-editor-cell
+                         data-flare-cgd-edit-row="@editRow.RowIndex"
+                         data-flare-cgd-edit-col="@colIndex">
+                        @RenderTypedEditor(col, editRow.Buffer)
+                    </div>
+                }
+                @if (editRow.Batch)
+                {
+                    <div class="@Css.Classes.CanvasDataGrid.EditActions"
+                         data-flare-cgd-edit-actions
+                         data-flare-cgd-edit-row="@editRow.RowIndex">
+                        <FlareButton Variant="ButtonVariant.Text" Size="@EditorSize"
+                                     AriaLabel="@CoreText["DataGrid_Cancel"]"
+                                     OnClick="@(() => ToggleBatchRowAsync(editRow.RowIndex))">
+                            <FlareIconView Value="FlareIcons.Close" />
+                        </FlareButton>
+                    </div>
+                }
+            }
+        </div>
+        @if (_editingItem is not null)
+        {
+            <div class="@Css.Classes.CanvasDataGrid.EditorBar" data-flare-cgd-editor-bar>
+                <FlareButton Variant="ButtonVariant.Text" Size="@ChromeSize"
+                             AriaLabel="@CoreText["DataGrid_Cancel"]"
+                             OnClick="CancelRowAsync">
+                    <FlareIconView Value="FlareIcons.Close" />
+                </FlareButton>
+                <FlareButton Variant="ButtonVariant.Filled" Size="@ChromeSize"
+                             AriaLabel="@CoreText["DataGrid_Save"]"
+                             OnClick="SaveRowAsync">
+                    <FlareIconView Value="FlareIcons.Check" />
+                </FlareButton>
+            </div>
+        }
+        @if (_batchEditingItems.Count > 0)
+        {
+            <div class="@Css.Classes.CanvasDataGrid.BatchBar" data-flare-cgd-batch-bar>
+                <span class="@Css.Classes.CanvasDataGrid.BatchCount">
+                    @_batchEditingItems.Count @CoreText["DataGrid_RowsLabel"]
+                </span>
+                <FlareButton Variant="ButtonVariant.Text" Size="@ChromeSize" OnClick="CancelBatchEditAsync">
+                    @CoreText["DataGrid_Cancel"]
+                </FlareButton>
+                <FlareButton Variant="ButtonVariant.Filled" Size="@ChromeSize" OnClick="SaveBatchEditAsync">
+                    @CoreText["DataGrid_Save"]
+                </FlareButton>
+            </div>
+        }
     </div>
 
     @* Visually hidden cell named by aria-activedescendant: the screen reader reads the active cell
@@ -77,6 +196,7 @@
                 </table>
             </div>
         </div>
+        <span class="@Css.Classes.DataGrid.FilterTrigger" data-probe="filterTrigger"></span>
         <span class="@Css.Classes.CanvasDataGrid.ProbeHover" data-probe="hoverLayer"></span>
         <span class="@Css.Classes.CanvasDataGrid.ProbeSelectedHover" data-probe="selectedHoverLayer"></span>
         <span class="@Css.Classes.CanvasDataGrid.ProbeSortableHover" data-probe="sortableHover"></span>
@@ -87,3 +207,4 @@
         <span class="@Css.Classes.CanvasDataGrid.ProbeSortSize" data-probe="sortSize"></span>
     </div>
 </div>
+</FlareSizeScope>

@@ -34,8 +34,15 @@ public interface ICanvasDataGridJsService
     /// <param name="sortable">Sortable flags.</param>
     /// <param name="editable">Editable flags.</param>
     /// <param name="selectable">Cell-selection flags.</param>
+    /// <param name="filterMenu">Flags for columns showing a menu filter trigger in the header.</param>
     ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, double[] widths, string[] aligns,
-        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable);
+        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu);
+
+    /// <summary>Tells the renderer whether the grid is in single-cell editing mode, where Enter, Tab and
+    /// Escape are handled by the cell editor instead of the grid.</summary>
+    /// <param name="host">Root element of the grid.</param>
+    /// <param name="cellEditMode">True in <c>DataGridEditMode.Cell</c>.</param>
+    ValueTask SetEditModeAsync(ElementReference host, bool cellEditMode);
 
     /// <summary>Pushes the active sort state to the renderer.</summary>
     /// <param name="host">Root element of the grid.</param>
@@ -80,9 +87,19 @@ public sealed class CanvasDataGridJsService : FlareJsModule, ICanvasDataGridJsSe
 
     /// <inheritdoc />
     public async ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, double[] widths, string[] aligns,
-        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable)
+        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu)
     {
-        try { await InvokeVoidAsync("setColumns", host, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable); }
+        try { await InvokeVoidAsync("setColumns", host, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu); }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+        catch (InvalidOperationException) { }
+        catch (TaskCanceledException) { }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask SetEditModeAsync(ElementReference host, bool cellEditMode)
+    {
+        try { await InvokeVoidAsync("setEditMode", host, cellEditMode); }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
         catch (InvalidOperationException) { }

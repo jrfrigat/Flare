@@ -8,22 +8,32 @@
 
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
-| `AriaLabel` | `string?` | `` | Parameter |  | Accessible name of the grid element. |
 | `Bordered` | `bool` | `false` | Parameter |  | Draws vertical dividers between columns. |
-| `CellSelection` | `bool` | `true` | Parameter |  | Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text and an HTML table. Defaults to true. |
-| `Columns` | `IReadOnlyList<CanvasGridColumn<TItem>>?` | `` | Parameter |  | The visible columns as data. Frozen columns are laid out first, in declaration order, ahead of the scrolling columns. |
+| `CellSelection` | `bool` | `false` | Parameter |  | Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text and an HTML table. Off by default, like the DOM grid. |
+| `ColumnDefinitions` | `IEnumerable<CanvasGridColumn<TItem>>?` | `` | Parameter |  | The columns as data, named like the DOM grid's ColumnDefinitions. Frozen columns are laid out first, in declaration order, ahead of the scrolling columns. |
 | `Dense` | `bool` | `false` | Parameter |  | Compact row height and cell padding, using the theme's dense table tokens. |
+| `EditMode` | `DataGridEditMode` | `DataGridEditMode.None` | Parameter |  | Editing mode, named like the DOM grid's EditMode: no editing unless columns opt in (None), one cell at a time (Cell), one row at a time (Inline) or several rows at once (Batch). Marking any column Editable enables inline row editing even when the value is None, matching the DOM grid. |
 | `EmptyStateContent` | `RenderFragment?` | `` | Parameter |  | Content shown over the grid while it has no rows. |
+| `FilterMenuMaxHeight` | `string?` | `` | Parameter |  | Maximum height of the filter menu's value checklist as a CSS length. Null uses the theme's menu token. |
+| `FilterMode` | `DataGridFilterMode` | `DataGridFilterMode.Simple` | Parameter |  | Chooses inline filters under the header (Simple) or a filter trigger in each filterable header that opens the shared filter menu (Menu). |
+| `FilterPlaceholder` | `string?` | `` | Parameter |  | Placeholder of the simple filter-row fields; null uses the localized default. |
 | `Height` | `string?` | `` | Parameter |  | Height of the component's viewport as a CSS length. The canvas has no intrinsic height, so a written length, including a percentage, sizes the grid directly. Unset spends the height the parent gives it (a definite-height ancestor is needed); "auto" and "none" opt out of filling and still need an ancestor height or an explicit Style height. |
 | `Hoverable` | `bool` | `false` | Parameter |  | Highlights the row under the pointer on hover. |
 | `Items` | `IEnumerable<TItem>?` | `` | Parameter |  | In-memory row source. The grid treats another collection reference or a changed count as new data, sorts and filters it in memory, and re-reads it on the next render. |
-| `OnCellEdited` | `EventCallback<CanvasGridCellEdit<TItem>>` | `` | Callback |  | Raised after an inline edit is committed and parsed, with the row item, the column, the old value and the parsed new value. When SetValue is set the grid has already written the value to the item. |
-| `OnFilterChanged` | `EventCallback<IReadOnlyList<DataGridFilter>>` | `` | Callback |  | Raised after a filter field changes, with all active filters in column order. |
-| `OnSortChanged` | `EventCallback<IReadOnlyList<DataGridSort>>` | `` | Callback |  | Raised after a header click changes the sort stack, with all active sorts in apply order. |
+| `OnBatchCancel` | `EventCallback` | `` | Callback |  | Raised when the batch edit is cancelled. |
+| `OnBatchSave` | `EventCallback<IReadOnlyDictionary<TItem, IReadOnlyDictionary<string, string>>>` | `` | Callback |  | Raised when the batch edit is saved, with every batch row and its edit-buffer values keyed by column title. When a column has SetValue the grid has already written that value. |
+| `OnCellCancelled` | `EventCallback<CanvasGridCellEdit<TItem>>` | `` | Callback |  | Raised after a single-cell edit is cancelled with Escape in Cell; the payload carries the original value text. |
+| `OnCellSaved` | `EventCallback<CanvasGridCellEdit<TItem>>` | `` | Callback |  | Raised after a single-cell edit is committed in Cell, with the row item, the column, the entered text and the parsed old and new values. When SetValue is set the grid has already written the value. |
+| `OnFilterChanged` | `EventCallback<IReadOnlyList<DataGridFilter>>` | `` | Callback |  | Raised after a filter field, a select filter, the filter menu or a filter method changes the filters, with all active filters: text filters first, then typed filters. |
+| `OnRowCancelled` | `EventCallback<TItem>` | `` | Callback |  | Raised when an inline row edit is cancelled, with the row item. |
+| `OnRowSaved` | `EventCallback<TItem>` | `` | Callback |  | Raised when an inline row edit is saved, with the row item. The edit buffer is available through GetEditValues during the callback; when a column has SetValue the grid has already written that value. |
+| `OnSortChanged` | `EventCallback<IReadOnlyList<DataGridSort>>` | `` | Callback |  | Raised after a header click or SortByAsync changes the sort stack, with all active sorts in apply order. |
+| `OverscanCount` | `int?` | `` | Parameter |  | Number of rows fetched above and below the visible window. Null uses 20 rows, or 10 when Dense is set, like the DOM grid. |
+| `QuickFilter` | `Func<TItem, bool>?` | `` | Parameter |  | Predicate applied before sorting and column filters, like the DOM grid's QuickFilter. Combined with ApplyQuickFilter when that is also active. |
 | `RowClick` | `EventCallback<TItem>` | `` | Callback |  | Raised when a body cell is clicked, with the row item of that row. |
-| `RowOverscan` | `int` | `16` | Parameter |  | Number of rows fetched above and below the visible window. Larger values hide the data round trip further outside the viewport at the cost of a bigger window payload. |
 | `Size` | `FlareSize?` | `` | Parameter |  | Size step that selects the table density and typography, like the DOM grid's Size. Null keeps the enclosing FlareSizeScope or the default step. |
 | `Striped` | `bool` | `false` | Parameter |  | Alternating row background ("zebra" striping). |
+| `TableAriaLabel` | `string?` | `` | Parameter |  | Accessible name of the grid element. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `FillHeight` | `bool` | `false` | Parameter |  | Makes the component spend the height it was given rather than growing to fit its content, and pass that height on to its children. This is the screen-fit case - a grid under a filter bar, a chart beside a table, a page that fills the window instead of scrolling with it. It needs an ancestor with a height of its own, and EVERY link between that ancestor and this component needs the same switch: one link left at auto collapses the chain back to content height, silently. A page gets its first definite height from FlareLayoutContent FillHeight; anywhere else - a demo, a dialog - give the outermost box one explicitly. The box that SUPPLIES a height does not fill: when Style declares a height of its own, that height wins and this switch is ignored, because the two are contradictory instructions and the written number is the one you can see in the markup. Inherited from `FlareContainerBase`. |
@@ -31,26 +41,68 @@
 
 ## Methods
 
-### `BeginCanvasEdit(int row, int columnIndex)`
+### `ApplyQuickFilter(string text)`
 
-Returns the text the overlay editor should open with, or null when the cell is not editable or the row or column is out of range.
-Returns: `Task<string>`.
+Applies a global quick filter text: keeps rows where any visible column's formatted text contains text (case-insensitive). Null or empty clears it. Combined with the QuickFilter parameter, like the DOM grid's ApplyQuickFilter.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `text` | `string` | Text to search for, or null/empty to clear. |
+
+### `BeginBatchEditAsync(IEnumerable<TItem> items)`
+
+Adds rows to the batch edit set whatever the EditMode: each listed row renders its editors and the batch toolbar saves or cancels them together.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `items` | `IEnumerable<TItem>` | Rows to add; rows already in the batch keep their values. |
+
+### `BeginCanvasEdit(int row, int columnIndex, string initialText)`
+
+Starts editing a cell or row from the renderer (double-click, Enter, F2 or a printable character) and returns true when an editor is now shown.
+Returns: `Task<bool>`.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `row` | `int` | Zero-based row index in the displayed set. |
 | `columnIndex` | `int` | Zero-based column index in display order. |
+| `initialText` | `string` | Character typed over the active cell in cell mode, or null. |
 
-### `CommitCanvasEdit(int row, int columnIndex, string text)`
+### `BeginEditAsync(TItem item)`
 
-Parses the edited text for the column's value type, writes it through SetValue when one is set and raises OnCellEdited. Returns the new display text, or null when the value was rejected (not editable, out of range, or unparseable) and the cell keeps its old text.
-Returns: `Task<string>`.
+Starts editing a row. In Batch the row joins the batch; in Cell the first editable cell opens; otherwise the row is inline-edited. Does nothing when the grid has no editable column.
+Returns: `Task`.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `row` | `int` | Zero-based row index in the displayed set. |
-| `columnIndex` | `int` | Zero-based column index in display order. |
-| `text` | `string` | Text typed into the overlay editor. |
+| `item` | `TItem` | The row to edit. |
+
+### `CancelBatchEditAsync()`
+
+Discards every batch edit; raises OnBatchCancel.
+Returns: `Task`.
+
+### `ClearAllFiltersAsync()`
+
+Clears every column filter, the menu filters and the quick filter text, like the DOM grid's ClearAllFiltersAsync.
+Returns: `Task`.
+
+### `FilterByAsync(string columnKey, string value)`
+
+Applies a text filter (a contains match) to the column with columnKey; an empty or null value clears that column's text filter, like the DOM grid's FilterByAsync.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `columnKey` | `string` | Key of the column (its Key). |
+| `value` | `string` | Text to match, or null/empty to clear. |
+
+### `GetEditValues()`
+
+Returns the current edit buffer keyed by column title: the inline row's values while it is edited or the active cell's value in cell mode. Available during the edit callbacks, like the DOM grid's GetEditValues.
+Returns: `IReadOnlyDictionary<string, string>`.
 
 ### `OnCanvasCopy(int firstRow, int firstCol, int lastRow, int lastCol, bool includeHeaders)`
 
@@ -65,6 +117,26 @@ Returns: `Task`.
 | `lastCol` | `int` | Last selected column index. |
 | `includeHeaders` | `bool` | Prefix the selected columns' titles as a header row. |
 
+### `OnCanvasEditorBlur(int row, int columnIndex)`
+
+Commits the active cell editor when focus leaves it, unless the editor was rejected.
+Returns: `Task<int[]>`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `row` | `int` | Row index the editor was opened for. |
+| `columnIndex` | `int` | Column index the editor was opened for. |
+
+### `OnCanvasEditorKey(string key, bool shift)`
+
+Handles Enter, Tab or Escape pressed inside the cell editor. Returns the status and the target cell: [0, row, col] keeps the editor (rejected text), [1, row, col] moved the editor to the target cell, [2, row, col] closed the editor, [3, row, col] ignores a stale event.
+Returns: `Task<int[]>`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Key name: Enter, Tab or Escape. |
+| `shift` | `bool` | True when Shift is held. |
+
 ### `OnCanvasRowClick(int row)`
 
 Raises RowClick for the displayed row at row.
@@ -76,7 +148,7 @@ Returns: `Task`.
 
 ### `OnCanvasSort(int columnIndex, bool additive)`
 
-Applies a header sort click from the renderer (or a test): a plain click cycles the column ascending, descending, unsorted; Shift adds, flips or removes it in the sort stack.
+Applies a header sort click from the renderer: a plain click cycles the column ascending, descending, unsorted; Shift adds, flips or removes it in the sort stack.
 Returns: `Task`.
 
 | Parameter | Type | Description |
@@ -95,6 +167,21 @@ Returns: `Task<string[]>`.
 | `rowCount` | `int` | Number of rows requested. |
 | `firstCol` | `int` | First column index in display order. |
 | `colCount` | `int` | Number of columns requested. |
+
+### `SaveBatchEditAsync()`
+
+Saves every row in the batch edit set; raises OnBatchSave.
+Returns: `Task`.
+
+### `SortByAsync(CanvasGridColumn<TItem> column, bool shift)`
+
+Applies a sort like a header click on column: a plain call cycles the column ascending, descending, unsorted; shift adds, flips or removes it in the sort stack, like the DOM grid's SortByAsync.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `column` | `CanvasGridColumn<TItem>` | A column of ColumnDefinitions. |
+| `shift` | `bool` | True to sort additively (keep the other columns in the stack). |
 
 
 ## Inheritance

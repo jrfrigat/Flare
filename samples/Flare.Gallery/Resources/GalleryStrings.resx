@@ -1054,13 +1054,25 @@
     <value>Canvas Data Grid</value>
   </data>
   <data name="CanvasDataGrid_Subtitle" xml:space="preserve">
-    <value>A flat table drawn on one canvas: sorting, filtering, resizing and inline editing over very large data sets, styled by the theme tokens.</value>
+    <value>A flat table drawn on one canvas: sorting, header menu filters, resizing, typed cell and row editing over very large data sets, styled by the theme tokens.</value>
   </data>
   <data name="CanvasDataGrid_BasicTitle" xml:space="preserve">
-    <value>Sorting, filtering, resizing and editing</value>
+    <value>Sorting, menu filters, resizing and cell editing</value>
   </data>
   <data name="CanvasDataGrid_BasicDesc" xml:space="preserve">
-    <value>Click a header to sort, type in a filter field, drag a header edge to resize, double-click a cell to edit, and drag across cells to select a range for copying.</value>
+    <value>Click a header to sort, use the funnel to open a column's filter menu, drag a header edge to resize, double-click a cell to edit it with its typed editor, and drag across cells to select a range for copying.</value>
+  </data>
+  <data name="CanvasDataGrid_RowEditingTitle" xml:space="preserve">
+    <value>Inline row editing</value>
+  </data>
+  <data name="CanvasDataGrid_RowEditingDesc" xml:space="preserve">
+    <value>Double-click a row to open editors for all of its editable cells; save or cancel the row in the floating toolbar. OnRowSaved receives the row and GetEditValues the edited text.</value>
+  </data>
+  <data name="CanvasDataGrid_BatchEditingTitle" xml:space="preserve">
+    <value>Batch editing</value>
+  </data>
+  <data name="CanvasDataGrid_BatchEditingDesc" xml:space="preserve">
+    <value>Double-click cells in several rows to add them to the batch; edit them together and save or cancel them in the toolbar. OnBatchSave receives every edited row's values.</value>
   </data>
   <data name="CanvasDataGrid_LargeTitle" xml:space="preserve">
     <value>Very large data sets</value>

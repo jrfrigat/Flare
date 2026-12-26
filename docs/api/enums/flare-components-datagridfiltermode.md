@@ -15,4 +15,5 @@ Controls how column filters are displayed in the DataGrid.
 
 ## Used by components
 
+- `FlareCanvasDataGrid`
 - `FlareDataGrid`

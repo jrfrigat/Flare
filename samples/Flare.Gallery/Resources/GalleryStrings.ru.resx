@@ -1054,13 +1054,25 @@
     <value>Canvas-грид</value>
   </data>
   <data name="CanvasDataGrid_Subtitle" xml:space="preserve">
-    <value>Плоская таблица, нарисованная на одном canvas: сортировка, фильтрация, ресайз и редактирование ячеек на очень больших наборах данных, оформленная токенами темы.</value>
+    <value>Плоская таблица, нарисованная на одном canvas: сортировка, меню фильтров в заголовке, ресайз, типизированное редактирование ячеек и строк на очень больших наборах данных, оформленная токенами темы.</value>
   </data>
   <data name="CanvasDataGrid_BasicTitle" xml:space="preserve">
-    <value>Сортировка, фильтрация, ресайз и редактирование</value>
+    <value>Сортировка, меню фильтров, ресайз и редактирование ячеек</value>
   </data>
   <data name="CanvasDataGrid_BasicDesc" xml:space="preserve">
-    <value>Клик по заголовку сортирует, поле под ним фильтрует, перетаскивание границы меняет ширину колонки, двойной клик редактирует ячейку, протаскивание выделяет диапазон для копирования.</value>
+    <value>Клик по заголовку сортирует, значок воронки открывает меню фильтра колонки, перетаскивание границы меняет ширину, двойной клик редактирует ячейку ее типизированным редактором, протаскивание выделяет диапазон для копирования.</value>
+  </data>
+  <data name="CanvasDataGrid_RowEditingTitle" xml:space="preserve">
+    <value>Построчное редактирование</value>
+  </data>
+  <data name="CanvasDataGrid_RowEditingDesc" xml:space="preserve">
+    <value>Двойной клик открывает редакторы всех редактируемых ячеек строки; сохраните или отмените правку на панели внизу. OnRowSaved получает строку, а GetEditValues — отредактированный текст.</value>
+  </data>
+  <data name="CanvasDataGrid_BatchEditingTitle" xml:space="preserve">
+    <value>Пакетное редактирование</value>
+  </data>
+  <data name="CanvasDataGrid_BatchEditingDesc" xml:space="preserve">
+    <value>Двойной клик добавляет строку в пакет; редактируйте несколько строк и сохраните или отмените их вместе на панели внизу. OnBatchSave получает значения всех отредактированных строк.</value>
   </data>
   <data name="CanvasDataGrid_LargeTitle" xml:space="preserve">
     <value>Очень большие наборы данных</value>
