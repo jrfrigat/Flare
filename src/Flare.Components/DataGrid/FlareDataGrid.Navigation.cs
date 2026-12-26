@@ -56,8 +56,15 @@ public partial class FlareDataGrid<TItem>
         if (!CellSelection) return;
         var rows = _pageItems;
         var columns = _visibleColumns;
-        if (rows.Count == 0 || columns.Count == 0) return;
-        if (startRow < 0 || startRow >= rows.Count || endRow < 0 || endRow >= rows.Count) return;
+        var rowCount = rows.Count;
+        if (_virtualProvider && rowCount == 0)
+        {
+            rowCount = _paged
+                ? Math.Min(_effectivePageSize, Math.Max(0, _serverTotalCount - _page * _effectivePageSize))
+                : _serverTotalCount;
+        }
+        if (rowCount == 0 || columns.Count == 0) return;
+        if (startRow < 0 || startRow >= rowCount || endRow < 0 || endRow >= rowCount) return;
         if (startCol < 0 || startCol >= columns.Count || endCol < 0 || endCol >= columns.Count) return;
         if (columns[startCol].ExcludeFromCellSelection || columns[endCol].ExcludeFromCellSelection) return;
         var start = _allCellRowCount > 0 || !shift || _anchorRow < 0 || _anchorCol < 0;
