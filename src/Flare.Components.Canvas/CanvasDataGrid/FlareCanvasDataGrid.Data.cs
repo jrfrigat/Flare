@@ -305,15 +305,4 @@ public partial class FlareCanvasDataGrid<TItem>
 
     internal string FormatCellText(CanvasGridColumn<TItem> column, TItem item, object? value)
         => DataGridValueFormatter.FormatText(value, ResolveType(column), column.Format, column.NullText, FormattingCulture);
-
-    /// <summary>Raises <see cref="RowClick"/> for the displayed row at <paramref name="row"/>.</summary>
-    /// <param name="row">Zero-based row index in the displayed set.</param>
-    [JSInvokable]
-    public Task OnCanvasRowClick(int row)
-    {
-        if (!RowClick.HasDelegate) return Task.CompletedTask;
-        var rows = GetRows();
-        if (row < 0 || row >= rows.Count) return Task.CompletedTask;
-        return RowClick.InvokeAsync(rows[row]);
-    }
 }

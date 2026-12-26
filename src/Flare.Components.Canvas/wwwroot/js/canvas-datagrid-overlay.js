@@ -41,6 +41,26 @@ function applyFrozenStyle(el, frozen) {
     el.style.zIndex = frozen ? '2' : '';
 }
 
+function isPinned(st, index) {
+    if (index < st.layout.frozenCount) return true;
+    return st.layout.trailingCount > 0 && index >= st.layout.trailingStart;
+}
+
+// Horizontal band of the body not covered by either frozen block.
+function scrollBand(st) {
+    const frozenWidth = Math.min(st.layout.frozenWidth, st.cssW);
+    const trailingCount = st.layout.trailingCount || 0;
+    const trailingWidth = trailingCount > 0 ? st.layout.trailingWidth : 0;
+    const trailingX = trailingCount > 0
+        ? columnX(st.layout.trailingStart, st.scrollLeft, st.layout)
+        : st.cssW;
+    return {
+        frozenWidth,
+        trailingWidth,
+        scrollRight: trailingCount > 0 ? Math.max(frozenWidth, Math.min(st.cssW, trailingX)) : st.cssW,
+    };
+}
+
 export function positionOverlays(st) {
     positionFilterCells(st);
     positionMenuCells(st);
@@ -62,7 +82,7 @@ function positionFilterCells(st) {
         setWidth(cell, width);
         setPosition(cell, x, 0);
         setVisible(cell, x + width > 0 && x < st.cssW);
-        const frozen = index < st.layout.frozenCount;
+        const frozen = isPinned(st, index);
         applyFrozenStyle(cell, frozen);
         if (frozen && st.styles) {
             if (cell._cgbg !== st.styles.filterBg) {
@@ -82,7 +102,7 @@ function positionMenuCells(st) {
     const cells = strip.children;
     const triggerSize = st.styles.filterTriggerSize || 0;
     const padR = st.styles.headerPadR || 0;
-    const frozenWidth = Math.min(st.layout.frozenWidth, st.cssW);
+    const { frozenWidth, scrollRight } = scrollBand(st);
     for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
         const index = Number(cell.getAttribute('data-flare-cgd-col'));
@@ -98,13 +118,13 @@ function positionMenuCells(st) {
         const width = st.widths[index];
         setWidth(cell, width);
         setPosition(cell, x, 0);
-        const frozen = index < st.layout.frozenCount;
+        const frozen = isPinned(st, index);
         let visible;
         if (frozen) {
             visible = x + width > 0 && x < st.cssW;
         } else {
             const triggerLeft = x + width - padR - triggerSize;
-            visible = triggerLeft >= frozenWidth && triggerLeft + triggerSize <= st.cssW && x + width > frozenWidth;
+            visible = triggerLeft >= frozenWidth && triggerLeft + triggerSize <= scrollRight && x + width > frozenWidth;
         }
         setVisible(cell, visible);
         applyFrozenStyle(cell, frozen);
@@ -117,7 +137,7 @@ export function positionEditors(st) {
     const layer = st.els.editorHost;
     if (!layer || !st.layout || !st.widths) return;
     const bodyTop = st.headerH + st.filterH;
-    const frozenWidth = Math.min(st.layout.frozenWidth, st.cssW);
+    const { frozenWidth, trailingWidth, scrollRight } = scrollBand(st);
     for (let i = 0; i < layer.children.length; i++) {
         const el = layer.children[i];
         const rowAttr = el.getAttribute('data-flare-cgd-edit-row');
@@ -147,10 +167,11 @@ export function positionEditors(st) {
             setVisible(el, false);
             continue;
         }
-        const frozen = col < st.layout.frozenCount;
+        const frozen = isPinned(st, col);
         const x = columnX(col, st.scrollLeft, st.layout);
         const width = st.widths[col];
-        if (!(x + width > 0 && x < st.cssW) || (!frozen && x < frozenWidth)) {
+        const underTrailing = trailingWidth > 0 && !frozen && x + width > scrollRight + 0.5;
+        if (!(x + width > 0 && x < st.cssW) || (!frozen && (x < frozenWidth || underTrailing))) {
             setVisible(el, false);
             continue;
         }
@@ -167,7 +188,7 @@ export function positionEditors(st) {
         setPosition(el, x, y);
         setWidth(el, width);
         setHeight(el, st.rowHeight);
-        el.style.zIndex = frozen ? '2' : '';
+        applyFrozenStyle(el, frozen);
         setVisible(el, true);
     }
 }

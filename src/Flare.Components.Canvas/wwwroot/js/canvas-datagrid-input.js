@@ -3,9 +3,15 @@
 // and intercepts Enter/Tab/Escape while a single cell is edited. .NET owns the edit state and returns
 // a status array describing where focus goes next.
 
-import { columnAt, columnX, normalizeRange, scrollToShow } from './canvas-datagrid-geometry.js';
+import { normalizeRange, scrollToShow } from './canvas-datagrid-geometry.js';
 import { selectionEnabled } from './canvas-datagrid-draw.js';
 import { focusEditorWhenReady } from './canvas-datagrid-overlay.js';
+import {
+    clampSelection, clearHover, firstSelectableColumn, getSelectionRangeInState, nearResizeHandle,
+    pointToCell, selectable, selectAllInState, updateActiveAria, updateHover,
+} from './canvas-datagrid-hit.js';
+
+export { clampSelection, getSelectionRangeInState, selectAllInState, updateActiveAria };
 
 const inOverlay = (node) => {
     if (!(node instanceof Element)) return false;
@@ -52,134 +58,6 @@ export function bindInput(st, schedule) {
     }
 }
 
-export function pointToCell(st, clientX, clientY) {
-    const scroller = st.els.scroller;
-    // Read the live scroll offsets: a scroll set programmatically can reach the pointer handler
-    // before the async scroll event updates the cached copy.
-    const scrollLeft = scroller.scrollLeft;
-    const scrollTop = scroller.scrollTop;
-    const rect = scroller.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    if (x < 0 || y < 0 || x >= st.cssW || y >= st.cssH) return null;
-    const bodyTop = st.headerH + st.filterH;
-    if (y < st.headerH) {
-        const col = columnAt(x, scrollLeft, st.layout, st.widths);
-        return col < 0 ? null : { part: 'header', col, x, y };
-    }
-    if (y < bodyTop) return { part: 'filter', x, y };
-    if (st.rowHeight <= 0) return null;
-    const row = Math.floor((scrollTop + (y - bodyTop)) / st.rowHeight);
-    if (row < 0 || row >= st.rowCount) return null;
-    const col = columnAt(x, scrollLeft, st.layout, st.widths);
-    return col < 0 ? null : { part: 'body', row, col, x, y };
-}
-
-function nearResizeHandle(st, cell) {
-    if (!cell || cell.part !== 'header' || !st.styles) return false;
-    const column = st.columns[cell.col];
-    if (!column || !column.resizable) return false;
-    const handle = st.styles.resizeSize;
-    if (!(handle > 0)) return false;
-    const right = columnX(cell.col, st.scrollLeft, st.layout) + st.widths[cell.col];
-    return cell.x >= right - handle && cell.x <= right;
-}
-
-function clearHover(st, schedule) {
-    if (st.hoverKey === '' && !st.pointer) return;
-    st.hoverKey = '';
-    st.hover = { part: '', row: -1, col: -1, nearHandle: false };
-    st.els.scroller.style.cursor = '';
-    schedule();
-}
-
-function updateHover(st, e, schedule) {
-    const cell = pointToCell(st, e.clientX, e.clientY);
-    const near = nearResizeHandle(st, cell);
-    const part = cell ? cell.part : '';
-    const col = cell && cell.part === 'header' ? cell.col : -1;
-    const row = cell && cell.part === 'body' ? cell.row : -1;
-    const key = part + '|' + row + '|' + col + '|' + (near ? 1 : 0);
-    if (key === st.hoverKey) return;
-    st.hoverKey = key;
-    st.hover = { part, row, col, nearHandle: near };
-    const column = col >= 0 ? st.columns[col] : null;
-    st.els.scroller.style.cursor = near ? 'col-resize' : (part === 'header' && column && column.sortable ? 'pointer' : '');
-    schedule();
-}
-
-function selectable(st, col) {
-    const column = st.columns[col];
-    return !!column && column.selectable;
-}
-
-function firstSelectableColumn(st, from, dir) {
-    for (let c = from; c >= 0 && c < st.columns.length; c += dir) {
-        if (selectable(st, c)) return c;
-    }
-    return -1;
-}
-
-export function clampSelection(st) {
-    const selection = st.selection;
-    if (st.rowCount <= 0 || st.columns.length === 0) {
-        selection.active = false;
-        return;
-    }
-    selection.anchorRow = Math.max(0, Math.min(st.rowCount - 1, selection.anchorRow));
-    selection.focusRow = Math.max(0, Math.min(st.rowCount - 1, selection.focusRow));
-    selection.anchorCol = Math.max(0, Math.min(st.columns.length - 1, selection.anchorCol));
-    selection.focusCol = Math.max(0, Math.min(st.columns.length - 1, selection.focusCol));
-}
-
-export function updateActiveAria(st) {
-    const el = st.els.active;
-    const scroller = st.els.scroller;
-    if (!el) return;
-    const selection = st.selection;
-    if (!selection.active || st.rowCount <= 0 || st.columns.length === 0) {
-        scroller.removeAttribute('aria-activedescendant');
-        el.textContent = '';
-        el.removeAttribute('aria-rowindex');
-        el.removeAttribute('aria-colindex');
-        return;
-    }
-    el.setAttribute('aria-rowindex', String(selection.focusRow + 2));
-    el.setAttribute('aria-colindex', String(selection.focusCol + 1));
-    el.textContent = cellText(st, selection.focusRow, selection.focusCol);
-    if (el.id) scroller.setAttribute('aria-activedescendant', el.id);
-}
-
-function cellText(st, row, col) {
-    const data = st.rows;
-    if (!data || data.revision !== st.revision) return '';
-    if (row < data.r0 || row >= data.r1 || col < data.c0 || col >= data.c1) return '';
-    const text = data.cells[(row - data.r0) * (data.c1 - data.c0) + (col - data.c0)];
-    return typeof text === 'string' ? text : '';
-}
-
-export function selectAllInState(st) {
-    if (!selectionEnabled(st) || st.rowCount <= 0 || st.columns.length === 0) return false;
-    const firstCol = firstSelectableColumn(st, 0, 1);
-    const lastCol = firstSelectableColumn(st, st.columns.length - 1, -1);
-    if (firstCol < 0 || lastCol < 0) return false;
-    const selection = st.selection;
-    selection.active = true;
-    selection.anchorRow = 0;
-    selection.anchorCol = firstCol;
-    selection.focusRow = st.rowCount - 1;
-    selection.focusCol = lastCol;
-    updateActiveAria(st);
-    return true;
-}
-
-export function getSelectionRangeInState(st) {
-    if (!selectionEnabled(st) || !st.selection.active || st.rowCount <= 0 || st.columns.length === 0) return null;
-    const selection = st.selection;
-    const range = normalizeRange(selection.anchorRow, selection.anchorCol, selection.focusRow, selection.focusCol);
-    return [range.firstRow, range.firstCol, range.lastRow, range.lastCol];
-}
-
 function setSelectionCell(st, row, col) {
     const selection = st.selection;
     selection.active = true;
@@ -193,6 +71,16 @@ function onPointerDown(st, e, schedule) {
     st.els.scroller.focus({ preventScroll: true });
     const cell = pointToCell(st, e.clientX, e.clientY);
     if (!cell) return;
+    if (cell.part === 'select-header' || cell.part === 'select-body') {
+        st.pointer = {
+            kind: cell.part, row: cell.row || 0, col: -1,
+            startX: e.clientX, startY: e.clientY, moved: false, pointerId: e.pointerId,
+        };
+        try { st.els.scroller.setPointerCapture(e.pointerId); } catch (_) { /* pointer capture is optional */ }
+        schedule();
+        e.preventDefault();
+        return;
+    }
     if (cell.part === 'header') {
         if (nearResizeHandle(st, cell)) {
             e.preventDefault();
@@ -248,6 +136,12 @@ function onPointerMove(st, e, schedule) {
         }
         return;
     }
+    if (st.pointer && (st.pointer.kind === 'select-header' || st.pointer.kind === 'select-body')) {
+        if (!st.pointer.moved && (Math.abs(e.clientX - st.pointer.startX) > 3 || Math.abs(e.clientY - st.pointer.startY) > 3)) {
+            st.pointer.moved = true;
+        }
+        return;
+    }
     if (st.pointer && st.pointer.kind === 'body' && (e.buttons & 1) !== 0) {
         const cell = pointToCell(st, e.clientX, e.clientY);
         if (!st.pointer.moved && (Math.abs(e.clientX - st.pointer.startX) > 3 || Math.abs(e.clientY - st.pointer.startY) > 3)) {
@@ -282,6 +176,16 @@ function onPointerUp(st, e, schedule) {
     if (!pointer) return;
     try { st.els.scroller.releasePointerCapture(pointer.pointerId); } catch (_) { /* capture may be gone */ }
     const cell = pointToCell(st, e.clientX, e.clientY);
+    if (pointer.kind === 'select-header' && cell && cell.part === 'select-header' && !pointer.moved) {
+        e.preventDefault();
+        invoke(st, 'OnCanvasToggleSelectAll');
+        return;
+    }
+    if (pointer.kind === 'select-body' && cell && cell.part === 'select-body' && !pointer.moved) {
+        e.preventDefault();
+        invoke(st, 'OnCanvasRowClick', pointer.row);
+        return;
+    }
     if (pointer.kind === 'header' && cell && cell.part === 'header' && cell.col === pointer.col) {
         if (st.columns[pointer.col].sortable) {
             e.preventDefault();
@@ -315,11 +219,15 @@ function onKeyDown(st, e, schedule) {
     const ctrl = e.ctrlKey || e.metaKey;
     const selection = st.selection;
     if (e.key === 'Escape' && !ctrl) {
-        if (!selection.active || !selectionEnabled(st)) return;
+        const hadCells = selection.active && selectionEnabled(st);
+        if (!hadCells && st.selectionMode === 0) return;
         e.preventDefault();
-        selection.active = false;
-        selection.anchorRow = selection.anchorCol = selection.focusRow = selection.focusCol = 0;
-        updateActiveAria(st);
+        if (hadCells) {
+            selection.active = false;
+            selection.anchorRow = selection.anchorCol = selection.focusRow = selection.focusCol = 0;
+            updateActiveAria(st);
+        }
+        if (st.selectionMode !== 0) invoke(st, 'OnCanvasClearSelection');
         schedule();
         return;
     }
@@ -338,9 +246,21 @@ function onKeyDown(st, e, schedule) {
         return;
     }
     if (ctrl && (e.key === 'a' || e.key === 'A')) {
-        if (!selectAllInState(st)) return;
+        if (selectionEnabled(st)) {
+            if (!selectAllInState(st)) return;
+            e.preventDefault();
+            schedule();
+            return;
+        }
+        if (st.selectionMode === 2) {
+            e.preventDefault();
+            invoke(st, 'OnCanvasSelectAllRows');
+        }
+        return;
+    }
+    if ((e.key === ' ' || e.key === 'Spacebar') && selection.active && st.selectionMode !== 0 && !ctrl && !e.altKey) {
         e.preventDefault();
-        schedule();
+        invoke(st, 'OnCanvasRowClick', selection.focusRow);
         return;
     }
     if ((e.key === 'F2' || e.key === 'Enter') && selection.active) {

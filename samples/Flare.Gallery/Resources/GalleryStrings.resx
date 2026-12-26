@@ -1080,6 +1080,15 @@
   <data name="CanvasDataGrid_LargeDesc" xml:space="preserve">
     <value>100 000 rows and 20 columns: only the visible cells are requested and drawn, so scrolling stays flat whatever the total size.</value>
   </data>
+  <data name="CanvasDataGrid_SelectionTitle" xml:space="preserve">
+    <value>Row selection, frozen right column and CSS widths</value>
+  </data>
+  <data name="CanvasDataGrid_SelectionDesc" xml:space="preserve">
+    <value>Click rows or checkboxes to select (the header checkbox toggles all filtered rows), press Space to toggle the focused row, Ctrl+A to select every row and Escape to clear; the Active column stays pinned to the right while the middle columns scroll. Column widths use px, rem and percent.</value>
+  </data>
+  <data name="CanvasDataGrid_SelectedPrefix" xml:space="preserve">
+    <value>Selected:</value>
+  </data>
   <data name="DataGrid_AppearanceTitle" xml:space="preserve">
     <value>Appearance</value>
   </data>

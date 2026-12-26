@@ -149,6 +149,7 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         EnsureColumns();
         TrackItems();
         TrackQuickFilter();
+        TrackSelectionParameters();
         if (EditMode != _lastEditMode)
         {
             _lastEditMode = EditMode;
@@ -180,7 +181,9 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
             for (var i = 0; i < columns.Count; i++)
                 if (columns[i].Frozen) _gridColumns.Add(columns[i]);
             for (var i = 0; i < columns.Count; i++)
-                if (!columns[i].Frozen) _gridColumns.Add(columns[i]);
+                if (!columns[i].Frozen && !columns[i].FrozenRight) _gridColumns.Add(columns[i]);
+            for (var i = 0; i < columns.Count; i++)
+                if (!columns[i].Frozen && columns[i].FrozenRight) _gridColumns.Add(columns[i]);
         }
 
         _filterIndices.Clear();
@@ -267,6 +270,15 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
             _lastRowCount = RowCount;
             await GridJs.SetRowsAsync(_hostRef, _lastRowCount, _revision, _pendingResetScroll);
             _pendingResetScroll = false;
+            _selectionDirty = true;
+        }
+
+        if (_selectionDirty || _pushedSelectionRevision != _revision || _pushedSelectionMode != (int)SelectionMode)
+        {
+            _selectionDirty = false;
+            _pushedSelectionRevision = _revision;
+            _pushedSelectionMode = (int)SelectionMode;
+            await GridJs.SetSelectionAsync(_hostRef, (int)SelectionMode, BuildSelectedRowIndices());
         }
 
         // Cheap when nothing changed: the renderer re-reads the probe, positions overlay editors and
@@ -279,9 +291,10 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         var count = _gridColumns.Count;
         var keys = new string[count];
         var titles = new string[count];
-        var widths = new double[count];
+        var widths = new string[count];
         var aligns = new string[count];
         var frozen = new bool[count];
+        var frozenRight = new bool[count];
         var resizable = new bool[count];
         var sortable = new bool[count];
         var editable = new bool[count];
@@ -294,9 +307,10 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
             var column = _gridColumns[i];
             keys[i] = column.Key;
             titles[i] = column.Title;
-            widths[i] = CanvasGridColumn<TItem>.ParseWidth(column.Width);
+            widths[i] = column.Width ?? string.Empty;
             aligns[i] = AlignKeyword(column);
             frozen[i] = column.Frozen;
+            frozenRight[i] = !column.Frozen && column.FrozenRight;
             resizable[i] = column.Resizable;
             sortable[i] = column.Sortable;
             editable[i] = column.Editable;
@@ -304,7 +318,7 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
             filterMenu[i] = menuMode && column.Filterable;
             booleanColumn[i] = ResolveType(column) == ColumnDataType.Boolean;
         }
-        await GridJs.SetColumnsAsync(_hostRef, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu, booleanColumn);
+        await GridJs.SetColumnsAsync(_hostRef, keys, titles, widths, aligns, frozen, frozenRight, resizable, sortable, editable, selectable, filterMenu, booleanColumn);
     }
 
     private async Task PushSortsAsync()

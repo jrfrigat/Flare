@@ -14,7 +14,7 @@
              role="grid"
              aria-label="@TableAriaLabel"
              aria-rowcount="@RowCount"
-             aria-colcount="@_gridColumns.Count"
+             aria-colcount="@(_gridColumns.Count + (SelectionMode == SelectionMode.Multiple ? 1 : 0))"
              aria-multiselectable="@(CellSelection ? "true" : "false")"
              aria-activedescendant="@_activeCellId">
             <div class="@Css.Classes.CanvasDataGrid.Spacer" data-flare-cgd-spacer></div>
@@ -174,6 +174,7 @@
                 <table class="@Css.Classes.DataGrid.Table @_tableSizeClass">
                     <thead>
                         <tr class="@Css.Classes.DataGrid.Row">
+                            <th class="@Css.Classes.DataGrid.Th @Css.Classes.DataGrid.ThSelect" data-probe="selectTh"></th>
                             <th class="@Css.Classes.DataGrid.Th @Css.Classes.DataGrid.ThSortable" data-probe="th">
                                 <span class="@Css.Classes.DataGrid.ThContent" data-probe="thContent">
                                     <span class="@Css.Classes.DataGrid.ThLabel">Header</span>
@@ -199,6 +200,9 @@
         <span class="@Css.Classes.DataGrid.FilterTrigger" data-probe="filterTrigger"></span>
         <span class="@Css.Classes.DataGrid.BoolCell @Css.Classes.DataGrid.BoolOn" data-probe="boolOn"></span>
         <span class="@Css.Classes.DataGrid.BoolCell @Css.Classes.DataGrid.BoolOff" data-probe="boolOff"></span>
+        <FlareCheckbox TValue="bool" Value="true" data-probe="checkboxOn" />
+        <FlareCheckbox TValue="bool" Value="false" data-probe="checkboxOff" />
+        <span class="@Css.Classes.CanvasDataGrid.ProbeCheckMark" data-probe="checkMark"></span>
         <span class="@Css.Classes.CanvasDataGrid.ProbeHover" data-probe="hoverLayer"></span>
         <span class="@Css.Classes.CanvasDataGrid.ProbeSelectedHover" data-probe="selectedHoverLayer"></span>
         <span class="@Css.Classes.CanvasDataGrid.ProbeSortableHover" data-probe="sortableHover"></span>

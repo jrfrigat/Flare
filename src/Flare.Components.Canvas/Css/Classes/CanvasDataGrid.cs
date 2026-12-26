@@ -57,6 +57,8 @@ public static class CanvasDataGrid
     public const string ProbeDivider = "flare-canvas-grid__probe-divider";
     /// <summary>The <c>flare-canvas-grid__probe-sort-size</c> class: a probe sized from the sort-icon size token.</summary>
     public const string ProbeSortSize = "flare-canvas-grid__probe-sort-size";
+    /// <summary>The <c>flare-canvas-grid__probe-check-mark</c> class: a probe painted in the checkbox check-mark color.</summary>
+    public const string ProbeCheckMark = "flare-canvas-grid__probe-check-mark";
     /// <summary>The <c>flare-canvas-grid__active-cell</c> class: the visually hidden cell named by <c>aria-activedescendant</c>.</summary>
     public const string ActiveCell = "flare-canvas-grid__active-cell";
     /// <summary>The <c>flare-canvas-grid__empty</c> class: the overlay shown when there are no rows.</summary>

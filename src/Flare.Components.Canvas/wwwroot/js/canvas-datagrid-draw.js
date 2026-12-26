@@ -2,46 +2,8 @@
 // that canvas-datagrid-theme.js read from the probe. Every color and length comes from that snapshot.
 
 import { columnX, normalizeRange } from './canvas-datagrid-geometry.js';
-
-let colorCanvas = null;
-let colorCtx = null;
-const colorCache = new Map();
-
-// Turns any computed CSS color (rgb, oklch, color-mix output, color(srgb ...)) into an rgba()
-// string the 2D context accepts, by painting one pixel and reading it back.
-export function resolveColor(css) {
-    if (!css) return 'rgba(0, 0, 0, 0)';
-    const cached = colorCache.get(css);
-    if (cached) return cached;
-    if (typeof document === 'undefined') return css;
-    if (!colorCtx) {
-        colorCanvas = document.createElement('canvas');
-        colorCanvas.width = 1;
-        colorCanvas.height = 1;
-        colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
-    }
-    colorCtx.clearRect(0, 0, 1, 1);
-    colorCtx.fillStyle = 'rgba(0, 0, 0, 0)';
-    colorCtx.fillStyle = css;
-    colorCtx.fillRect(0, 0, 1, 1);
-    const data = colorCtx.getImageData(0, 0, 1, 1).data;
-    const rgba = 'rgba(' + data[0] + ', ' + data[1] + ', ' + data[2] + ', ' + (data[3] / 255) + ')';
-    if (colorCache.size > 4096) colorCache.clear();
-    colorCache.set(css, rgba);
-    return rgba;
-}
-
-function isOpaque(css) {
-    const resolved = resolveColor(css);
-    const match = /rgba\([^)]*,\s*([0-9.]+)\)$/.exec(resolved);
-    return match ? parseFloat(match[1]) > 0 : resolved !== 'rgba(0, 0, 0, 0)';
-}
-
-function fill(ctx, css, x, y, w, h) {
-    if (w <= 0 || h <= 0) return;
-    ctx.fillStyle = resolveColor(css);
-    ctx.fillRect(x, y, w, h);
-}
+import { fill, isOpaque, resolveColor } from './canvas-datagrid-color.js';
+import { drawBoolCell, drawCheckbox, selectAllState } from './canvas-datagrid-icons.js';
 
 function alignTextX(x, width, padL, padR, textWidth, align) {
     if (align === 'end') return x + width - padR - textWidth;
@@ -126,32 +88,6 @@ function drawCellText(st, ctx, row, col, x, y) {
     ctx.fillText(fitted.text, alignTextX(x, width, padL, padR, fitted.width, st.columns[col].align), y + height / 2);
 }
 
-// Bool cells draw the same check-box icons the DOM grid renders: a filled box in the primary
-// color for true, an outlined box in the outline color for false. Values that are not booleans fall
-// back to their formatted text.
-function drawBoolCell(st, ctx, x, y, width, height, column, on) {
-    const styles = st.styles;
-    const size = styles.boolIconSize;
-    const path = on ? st.boolOnPath : st.boolOffPath;
-    if (!path || !(size > 0)) return false;
-    const padL = styles.cellPadL;
-    const padR = styles.cellPadR;
-    const content = width - padL - padR;
-    let iconX;
-    if (column.align === 'end') iconX = x + width - padR - size;
-    else if (column.align === 'center') iconX = x + padL + (content - size) / 2;
-    else iconX = x + padL;
-    const iconY = y + (height - size) / 2;
-    ctx.save();
-    ctx.translate(iconX, iconY);
-    // The built-in icons are authored on a 24x24 grid.
-    ctx.scale(size / 24, size / 24);
-    ctx.fillStyle = resolveColor(on ? styles.boolOnColor : styles.boolOffColor);
-    ctx.fill(path);
-    ctx.restore();
-    return true;
-}
-
 function drawCell(st, ctx, row, col, x, y, range) {
     const styles = st.styles;
     const width = st.widths[col];
@@ -174,14 +110,73 @@ function drawCell(st, ctx, row, col, x, y, range) {
     }
 }
 
+function isSelectedRow(st, row) {
+    return st.selectedRows.has(row);
+}
+
+function drawStateLayers(st, ctx, row, y, fromX, toX) {
+    const styles = st.styles;
+    const selected = isSelectedRow(st, row);
+    if (selected) fill(ctx, styles.selectedRowBg, fromX, y, toX - fromX, st.rowHeight);
+    if (styles.hoverable && st.hover.row === row) {
+        const layer = selected ? styles.selectedHoverLayer : styles.hoverLayer;
+        if (isOpaque(layer)) fill(ctx, layer, fromX, y, toX - fromX, st.rowHeight);
+    }
+}
+
 function drawRowBackground(st, ctx, row, y, fromX, toX) {
     const styles = st.styles;
     if (styles.striped && (row & 1) === 1 && isOpaque(styles.stripeBg)) {
         fill(ctx, styles.stripeBg, fromX, y, toX - fromX, st.rowHeight);
     }
-    if (styles.hoverable && st.hover.row === row && isOpaque(styles.hoverLayer)) {
-        fill(ctx, styles.hoverLayer, fromX, y, toX - fromX, st.rowHeight);
+    drawStateLayers(st, ctx, row, y, fromX, toX);
+}
+
+function drawSelectColumnBody(st, ctx, firstRow, lastRow, bodyTop) {
+    const width = st.selectionWidth || 0;
+    if (!(width > 0)) return;
+    const styles = st.styles;
+    for (let r = firstRow; r <= lastRow; r++) {
+        const y = bodyTop + r * st.rowHeight - st.scrollTop;
+        drawRowBackground(st, ctx, r, y, 0, width);
+        if (styles.cellBorder.width > 0) {
+            fill(ctx, styles.cellBorder.color, 0, y + st.rowHeight - styles.cellBorder.width, width, styles.cellBorder.width);
+        }
+        if (styles.bordered && styles.dividerWidth > 0) {
+            fill(ctx, styles.dividerColor, width - styles.dividerWidth, y, styles.dividerWidth, st.rowHeight);
+        }
+        drawCheckbox(st, ctx, 0, y, width, st.rowHeight, isSelectedRow(st, r) ? 1 : 0);
     }
+}
+
+function drawFrozenColumns(st, ctx, firstRow, lastRow, bodyTop, bodyHeight, fromCol, toCol, clipX, clipWidth, trailing, range) {
+    if (clipWidth <= 0 || fromCol >= toCol) return;
+    const { layout, widths, rowHeight, scrollTop, scrollLeft } = st;
+    const styles = st.styles;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(clipX, bodyTop, clipWidth, bodyHeight);
+    ctx.clip();
+    for (let r = firstRow; r <= lastRow; r++) {
+        const y = bodyTop + r * rowHeight - scrollTop;
+        const selected = isSelectedRow(st, r);
+        const hovered = styles.hoverable && st.hover.row === r;
+        const hoverLayer = selected ? styles.selectedHoverLayer : styles.hoverLayer;
+        for (let c = fromCol; c < toCol; c++) {
+            const x = trailing ? columnX(c, scrollLeft, layout) : layout.lefts[c];
+            const width = widths[c];
+            if (x >= clipX + clipWidth || x + width <= clipX) continue;
+            fill(ctx, styles.frozenBg, x, y, width, rowHeight);
+            if (selected) fill(ctx, styles.selectedRowBg, x, y, width, rowHeight);
+            if (hovered && isOpaque(hoverLayer)) fill(ctx, hoverLayer, x, y, width, rowHeight);
+        }
+        for (let c = fromCol; c < toCol; c++) {
+            const x = trailing ? columnX(c, scrollLeft, layout) : layout.lefts[c];
+            if (x >= clipX + clipWidth || x + widths[c] <= clipX) continue;
+            drawCell(st, ctx, r, c, x, y, range);
+        }
+    }
+    ctx.restore();
 }
 
 function drawBody(st, ctx) {
@@ -193,52 +188,37 @@ function drawBody(st, ctx) {
     const firstRow = Math.max(0, Math.floor(scrollTop / rowHeight));
     const lastRow = Math.min(rowCount - 1, Math.floor((scrollTop + bodyHeight - 0.001) / rowHeight));
     const frozenWidth = Math.min(layout.frozenWidth, cssW);
+    const trailingStart = layout.trailingCount > 0 ? layout.trailingStart : columns.length;
+    const trailingWidth = layout.trailingCount > 0 ? layout.trailingWidth : 0;
+    const trailingX = layout.trailingCount > 0 ? columnX(trailingStart, scrollLeft, layout) : cssW;
+    const scrollRight = layout.trailingCount > 0 ? Math.max(frozenWidth, Math.min(cssW, trailingX)) : cssW;
     const frozenCount = layout.frozenCount;
     const selectionActive = st.selection.active && selectionEnabled(st);
     const range = selectionActive
         ? normalizeRange(st.selection.anchorRow, st.selection.anchorCol, st.selection.focusRow, st.selection.focusCol)
         : null;
 
-    // Scrolling columns: clipped at the frozen block so they never paint over it.
+    // Scrolling columns: clipped between the leading and trailing frozen blocks.
     ctx.save();
     ctx.beginPath();
-    ctx.rect(frozenWidth, bodyTop, Math.max(0, cssW - frozenWidth), bodyHeight);
+    ctx.rect(frozenWidth, bodyTop, Math.max(0, scrollRight - frozenWidth), bodyHeight);
     ctx.clip();
     for (let r = firstRow; r <= lastRow; r++) {
         const y = bodyTop + r * rowHeight - scrollTop;
-        drawRowBackground(st, ctx, r, y, frozenWidth, cssW);
-        for (let c = frozenCount; c < columns.length; c++) {
+        drawRowBackground(st, ctx, r, y, frozenWidth, scrollRight);
+        for (let c = frozenCount; c < trailingStart; c++) {
             const x = layout.lefts[c] - scrollLeft;
-            if (x >= cssW || x + widths[c] <= frozenWidth) continue;
+            if (x >= scrollRight || x + widths[c] <= frozenWidth) continue;
             drawCell(st, ctx, r, c, x, y, range);
         }
     }
     ctx.restore();
 
-    // Frozen block: an opaque cell paint, the hover layer on top, then the cell content.
-    if (frozenCount > 0 && frozenWidth > 0) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, bodyTop, frozenWidth, bodyHeight);
-        ctx.clip();
-        for (let r = firstRow; r <= lastRow; r++) {
-            const y = bodyTop + r * rowHeight - scrollTop;
-            for (let c = 0; c < frozenCount; c++) {
-                const x = layout.lefts[c];
-                if (x >= frozenWidth) break;
-                fill(ctx, styles.frozenBg, x, y, widths[c], rowHeight);
-                if (styles.hoverable && st.hover.row === r && isOpaque(styles.hoverLayer)) {
-                    fill(ctx, styles.hoverLayer, x, y, widths[c], rowHeight);
-                }
-            }
-            for (let c = 0; c < frozenCount; c++) {
-                const x = layout.lefts[c];
-                if (x >= frozenWidth) break;
-                drawCell(st, ctx, r, c, x, y, range);
-            }
-        }
-        ctx.restore();
-    }
+    // Trailing right-frozen columns, then leading frozen columns, then the selection column: each
+    // paints its opaque cell background above the scrolling cells behind it.
+    drawFrozenColumns(st, ctx, firstRow, lastRow, bodyTop, bodyHeight, trailingStart, columns.length, trailingX, trailingWidth, true, range);
+    drawFrozenColumns(st, ctx, firstRow, lastRow, bodyTop, bodyHeight, 0, frozenCount, 0, frozenWidth, false, range);
+    drawSelectColumnBody(st, ctx, firstRow, lastRow, bodyTop);
 
     if (selectionActive) drawActiveOutline(st, ctx, bodyTop, bodyHeight);
 }
@@ -329,16 +309,32 @@ function drawHeader(st, ctx) {
     if (headerH <= 0) return;
     fill(ctx, styles.headerBg, 0, 0, cssW, headerH);
     const frozenWidth = Math.min(layout.frozenWidth, cssW);
+    const trailingStart = layout.trailingCount > 0 ? layout.trailingStart : columns.length;
+    const trailingX = layout.trailingCount > 0 ? columnX(trailingStart, scrollLeft, layout) : cssW;
+    const scrollRight = layout.trailingCount > 0 ? Math.max(frozenWidth, Math.min(cssW, trailingX)) : cssW;
+
     ctx.save();
     ctx.beginPath();
-    ctx.rect(frozenWidth, 0, Math.max(0, cssW - frozenWidth), headerH);
+    ctx.rect(frozenWidth, 0, Math.max(0, scrollRight - frozenWidth), headerH);
     ctx.clip();
-    for (let c = layout.frozenCount; c < columns.length; c++) {
+    for (let c = layout.frozenCount; c < trailingStart; c++) {
         const x = layout.lefts[c] - scrollLeft;
-        if (x >= cssW || x + widths[c] <= frozenWidth) continue;
+        if (x >= scrollRight || x + widths[c] <= frozenWidth) continue;
         drawHeaderCell(st, ctx, c, x);
     }
     ctx.restore();
+
+    if (layout.trailingCount > 0 && layout.trailingWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(trailingX, 0, layout.trailingWidth, headerH);
+        ctx.clip();
+        for (let c = trailingStart; c < columns.length; c++) {
+            drawHeaderCell(st, ctx, c, columnX(c, scrollLeft, layout));
+        }
+        ctx.restore();
+    }
+
     if (layout.frozenCount > 0 && frozenWidth > 0) {
         ctx.save();
         ctx.beginPath();
@@ -351,6 +347,14 @@ function drawHeader(st, ctx) {
         }
         ctx.restore();
     }
+
+    if (st.selectionWidth > 0) {
+        drawCheckbox(st, ctx, 0, 0, st.selectionWidth, headerH, selectAllState(st));
+        if (styles.bordered && styles.dividerWidth > 0) {
+            fill(ctx, styles.dividerColor, st.selectionWidth - styles.dividerWidth, 0, styles.dividerWidth, headerH);
+        }
+    }
+
     if (styles.headerBorder.width > 0) {
         fill(ctx, styles.headerBorder.color, 0, headerH - styles.headerBorder.width, cssW, styles.headerBorder.width);
     }
@@ -379,4 +383,11 @@ export function draw(st) {
     fill(ctx, styles.tableBg, 0, 0, st.cssW, st.cssH);
     drawBody(st, ctx);
     drawHeader(st, ctx);
+    if (st.selectionWidth > 0 && st.filterH > 0) {
+        fill(ctx, styles.filterBg, 0, st.headerH, st.selectionWidth, st.filterH);
+        if (styles.filterBorder.width > 0) {
+            fill(ctx, styles.filterBorder.color, 0, st.headerH + st.filterH - styles.filterBorder.width,
+                st.selectionWidth, styles.filterBorder.width);
+        }
+    }
 }

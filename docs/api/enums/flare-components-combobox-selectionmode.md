@@ -15,4 +15,5 @@ How many items a combobox may hold selected at once.
 
 ## Used by components
 
+- `FlareCanvasDataGrid`
 - `FlareDataGrid`

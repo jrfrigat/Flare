@@ -30,17 +30,25 @@ public interface ICanvasDataGridJsService
     /// <param name="host">Root element of the grid.</param>
     /// <param name="keys">Column keys.</param>
     /// <param name="titles">Column header texts.</param>
-    /// <param name="widths">Column widths in pixels; zero sizes the column from its title.</param>
+    /// <param name="widths">Column width CSS lengths (<c>180px</c>, <c>10rem</c>, <c>20%</c> ...);
+    /// empty or zero sizes the column from its title.</param>
     /// <param name="aligns">Alignment keywords: <c>start</c>, <c>center</c> or <c>end</c>.</param>
-    /// <param name="frozen">Frozen flags.</param>
+    /// <param name="frozen">Leading-frozen flags.</param>
+    /// <param name="frozenRight">Trailing-frozen flags; the flagged columns are the trailing block.</param>
     /// <param name="resizable">Resizable flags.</param>
     /// <param name="sortable">Sortable flags.</param>
     /// <param name="editable">Editable flags.</param>
     /// <param name="selectable">Cell-selection flags.</param>
     /// <param name="filterMenu">Flags for columns showing a menu filter trigger in the header.</param>
     /// <param name="booleanColumn">Flags for boolean columns drawn as check-box icons.</param>
-    ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, double[] widths, string[] aligns,
-        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn);
+    ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, string[] widths, string[] aligns,
+        bool[] frozen, bool[] frozenRight, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn);
+
+    /// <summary>Pushes the row-selection mode and the displayed selected row indices to the renderer.</summary>
+    /// <param name="host">Root element of the grid.</param>
+    /// <param name="selectionMode">0 = none, 1 = single, 2 = multiple.</param>
+    /// <param name="selectedRows">Displayed row indices that are selected, ascending.</param>
+    ValueTask SetSelectionAsync(ElementReference host, int selectionMode, int[] selectedRows);
 
     /// <summary>Tells the renderer whether the grid is in single-cell editing mode, where Enter, Tab and
     /// Escape are handled by the cell editor instead of the grid.</summary>
@@ -99,10 +107,20 @@ public sealed class CanvasDataGridJsService : FlareJsModule, ICanvasDataGridJsSe
     }
 
     /// <inheritdoc />
-    public async ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, double[] widths, string[] aligns,
-        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn)
+    public async ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, string[] widths, string[] aligns,
+        bool[] frozen, bool[] frozenRight, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn)
     {
-        try { await InvokeVoidAsync("setColumns", host, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu, booleanColumn); }
+        try { await InvokeVoidAsync("setColumns", host, keys, titles, widths, aligns, frozen, frozenRight, resizable, sortable, editable, selectable, filterMenu, booleanColumn); }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+        catch (InvalidOperationException) { }
+        catch (TaskCanceledException) { }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask SetSelectionAsync(ElementReference host, int selectionMode, int[] selectedRows)
+    {
+        try { await InvokeVoidAsync("setSelection", host, selectionMode, selectedRows); }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
         catch (InvalidOperationException) { }

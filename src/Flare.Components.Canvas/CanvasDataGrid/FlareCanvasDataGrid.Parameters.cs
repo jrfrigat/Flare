@@ -59,6 +59,21 @@ public partial class FlareCanvasDataGrid<TItem>
     /// property or field named by the column key, like the DOM grid.</summary>
     [Parameter] public EventCallback<DataGridPaste<TItem>> OnPaste { get; set; }
 
+    /// <summary>How many rows the user may select, like the DOM grid's <c>SelectionMode</c>. Single
+    /// toggles the clicked row; Multiple adds a leading checkbox column with a select-all header and
+    /// toggles rows on click, Space and Ctrl+A; Escape clears the selection. Selected rows keep the
+    /// theme's selected state layer and raise <see cref="SelectedItemsChanged"/>.</summary>
+    [Parameter] public SelectionMode SelectionMode { get; set; } = SelectionMode.None;
+
+    /// <summary>Optional two-way bound set of selected rows, like the DOM grid's
+    /// <c>SelectedItems</c>. When set, the grid updates this set directly and reports changes through
+    /// <see cref="SelectedItemsChanged"/>; null keeps the grid's own set.</summary>
+    [Parameter] public HashSet<TItem>? SelectedItems { get; set; }
+
+    /// <summary>Raised after row selection changes (row or checkbox click, Space, Ctrl+A, Escape,
+    /// select-all toggle, <see cref="ClearSelectionAsync"/>) with the selected rows.</summary>
+    [Parameter] public EventCallback<HashSet<TItem>> SelectedItemsChanged { get; set; }
+
     /// <summary>Content shown over the grid while it has no rows.</summary>
     [Parameter] public RenderFragment? EmptyStateContent { get; set; }
 

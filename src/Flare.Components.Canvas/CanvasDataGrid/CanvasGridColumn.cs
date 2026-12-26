@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace Flare.Components;
 
 /// <summary>
@@ -38,14 +36,19 @@ public sealed class CanvasGridColumn<TItem>
     /// (numbers trailing, booleans centered, everything else leading).</summary>
     public ColumnAlign? Align { get; init; }
 
-    /// <summary>Fixed pixel width as a CSS length, for example <c>"180px"</c>; a bare number is treated as
-    /// pixels. Null sizes the column from its title and the theme paddings; other units are not supported
-    /// and fall back to automatic sizing.</summary>
-    public string? Width { get; init; }
-
     /// <summary>Pins the column to the leading edge while the body scrolls horizontally. Frozen columns are
     /// laid out first, in declaration order, ahead of the scrolling columns.</summary>
     public bool Frozen { get; init; }
+
+    /// <summary>Pins the column to the trailing edge while the body scrolls horizontally. Right-frozen
+    /// columns form a block after the scrolling columns, in declaration order; ignored while
+    /// <see cref="Frozen"/> is set.</summary>
+    public bool FrozenRight { get; init; }
+
+    /// <summary>Fixed CSS length. Supports pixels (<c>"180px"</c> or a bare number), <c>rem</c>,
+    /// <c>em</c>, <c>ch</c>, percent (<c>"20%"</c>, of the grid width) and viewport units
+    /// (<c>vw</c>/<c>vh</c>). Null, zero or an unparseable value sizes the column from its title.</summary>
+    public string? Width { get; init; }
 
     /// <summary>Allows the user to resize this column by dragging the handle at the end of its header.</summary>
     public bool Resizable { get; init; }
@@ -124,18 +127,6 @@ public sealed class CanvasGridColumn<TItem>
             }
             return _effectiveValue;
         }
-    }
-
-    // Parses the column's pixel width: "180px" and "180" are pixels, anything else sizes from the title.
-    internal static double ParseWidth(string? width)
-    {
-        if (string.IsNullOrWhiteSpace(width)) return 0;
-        var span = width.AsSpan().Trim();
-        if (span.EndsWith("px", StringComparison.OrdinalIgnoreCase)) span = span[..^2].Trim();
-        return double.TryParse(span, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
-            && value > 0 && double.IsFinite(value)
-            ? value
-            : 0;
     }
 }
 

@@ -787,6 +787,9 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"OverscanCount", @"int?", null, @"Number of rows fetched above and below the visible window. Null uses 20 rows, or 10 when Dense is set, like the DOM grid.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"QuickFilter", @"Func<TItem, bool>?", null, @"Predicate applied before sorting and column filters, like the DOM grid's QuickFilter. Combined with ApplyQuickFilter when that is also active.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"RowClick", @"EventCallback<TItem>", null, @"Raised when a body cell is clicked, with the row item of that row.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"SelectedItems", @"HashSet<TItem>?", null, @"Optional two-way bound set of selected rows, like the DOM grid's SelectedItems. When set, the grid updates this set directly and reports changes through SelectedItemsChanged; null keeps the grid's own set.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"SelectedItemsChanged", @"EventCallback<HashSet<TItem>>", null, @"Raised after row selection changes (row or checkbox click, Space, Ctrl+A, Escape, select-all toggle, ClearSelectionAsync) with the selected rows.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"SelectionMode", @"SelectionMode", @"SelectionMode.None", @"How many rows the user may select, like the DOM grid's SelectionMode. Single toggles the clicked row; Multiple adds a leading checkbox column with a select-all header and toggles rows on click, Space and Ctrl+A; Escape clears the selection. Selected rows keep the theme's selected state layer and raise SelectedItemsChanged.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Size", @"FlareSize?", null, @"Size step that selects the table density and typography, like the DOM grid's Size. Null keeps the enclosing FlareSizeScope or the default step.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Striped", @"bool", @"false", @"Alternating row background (""zebra"" striping).", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"TableAriaLabel", @"string?", null, @"Accessible name of the grid element.", null, false, false, false, @"FlareCanvasDataGrid"),
@@ -819,9 +822,13 @@ public static class ComponentApiRegistry
                     {
                         new ApiMethodParameter(@"item", @"TItem", @"The row to edit."),
                     }),
+                new ApiMethodInfo(@"BeginEditSelectedAsync", @"BeginEditSelectedAsync()", @"Task", null, @"Starts editing the selected rows, like the DOM grid's BeginEditSelectedAsync: in Batch every selected row joins the batch; otherwise the first selected row opens for editing. Does nothing when nothing is selected or the grid has no editable column.",
+                    System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"CancelBatchEditAsync", @"CancelBatchEditAsync()", @"Task", null, @"Discards every batch edit; raises OnBatchCancel.",
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"ClearAllFiltersAsync", @"ClearAllFiltersAsync()", @"Task", null, @"Clears every column filter, the menu filters and the quick filter text, like the DOM grid's ClearAllFiltersAsync.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"ClearSelectionAsync", @"ClearSelectionAsync()", @"Task", null, @"Clears the selected rows and raises SelectedItemsChanged.",
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"CopyCellRangeAsync", @"CopyCellRangeAsync(bool includeHeaders)", @"Task<bool>", @"False without writing to the clipboard if no cells are selected or the result exceeds one million cells or four million UTF-16 code units.", @"Copies the selected cells as tab-separated display text and, when supported, as an HTML table. Both representations use the same row and column order. Large HTML tables fall back to text without truncating the data.",
                     new ApiMethodParameter[]
@@ -835,6 +842,8 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"value", @"string", @"Text to match, or null/empty to clear."),
                     }),
                 new ApiMethodInfo(@"GetEditValues", @"GetEditValues()", @"IReadOnlyDictionary<string, string>", null, @"Returns the current edit buffer keyed by column title: the inline row's values while it is edited or the active cell's value in cell mode. Available during the edit callbacks, like the DOM grid's GetEditValues.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"OnCanvasClearSelection", @"OnCanvasClearSelection()", @"Task", null, @"Clears the selected rows (Escape), raising SelectedItemsChanged.",
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"OnCanvasCopy", @"OnCanvasCopy(int firstRow, int firstCol, int lastRow, int lastCol, bool includeHeaders)", @"Task", null, @"Copies the selected cell rectangle (inclusive, row-major in the displayed set) as tab-separated text and an HTML table. Columns marked ExcludeFromCellSelection are skipped; the copy is refused above the same cell and character limits the DOM grid applies.",
                     new ApiMethodParameter[]
@@ -863,17 +872,21 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"firstRow", @"int", @"Displayed row index of the target cell (top-left of the selection)."),
                         new ApiMethodParameter(@"firstCol", @"int", @"Displayed column index of the target cell (top-left of the selection)."),
                     }),
-                new ApiMethodInfo(@"OnCanvasRowClick", @"OnCanvasRowClick(int row)", @"Task", null, @"Raises RowClick for the displayed row at row.",
+                new ApiMethodInfo(@"OnCanvasRowClick", @"OnCanvasRowClick(int row)", @"Task", null, @"Toggles the selection of the displayed row at row (click or checkbox), with the DOM grid's semantics: None raises only RowClick, Single replaces or clears the selection, Multiple adds or removes the row. Raises SelectedItemsChanged before RowClick when a row was toggled.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"row", @"int", @"Zero-based row index in the displayed set."),
                     }),
+                new ApiMethodInfo(@"OnCanvasSelectAllRows", @"OnCanvasSelectAllRows()", @"Task", null, @"Adds every displayed row to the selection (Ctrl+A when cell selection is off and Multiple is set), like the DOM grid's row select-all shortcut.",
+                    System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"OnCanvasSort", @"OnCanvasSort(int columnIndex, bool additive)", @"Task", null, @"Applies a header sort click from the renderer: a plain click cycles the column ascending, descending, unsorted; Shift adds, flips or removes it in the sort stack.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"columnIndex", @"int", @"Index of the column in display order."),
                         new ApiMethodParameter(@"additive", @"bool", @"True for the additive (Shift) gesture."),
                     }),
+                new ApiMethodInfo(@"OnCanvasToggleSelectAll", @"OnCanvasToggleSelectAll()", @"Task", null, @"Toggles every displayed row in or out of the selection: all filtered rows are removed when all are selected, otherwise every filtered row is added (header select-all checkbox).",
+                    System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"RequestCanvasWindow", @"RequestCanvasWindow(int firstRow, int rowCount, int firstCol, int colCount)", @"Task<string[]>", null, @"Returns the display texts of the requested row and column rectangle, row-major. Rows are positions in the current filtered and sorted set; out-of-range cells come back empty.",
                     new ApiMethodParameter[]
                     {
@@ -884,8 +897,21 @@ public static class ComponentApiRegistry
                     }),
                 new ApiMethodInfo(@"SaveBatchEditAsync", @"SaveBatchEditAsync()", @"Task", null, @"Saves every row in the batch edit set; raises OnBatchSave.",
                     System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"SelectAllAsync", @"SelectAllAsync()", @"Task", null, @"Selects every displayed row (the filtered set), like the DOM grid's SelectAllAsync.",
+                    System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"SelectAllCells", @"SelectAllCells()", @"bool", @"False when cell selection is off, there are no selectable columns or no rows.", @"Selects the data cells across all filtered local rows, skipping columns marked ExcludeFromCellSelection, like the DOM grid's SelectAllCells.",
                     System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"SetRowSelectedAsync", @"SetRowSelectedAsync(TItem item, bool selected)", @"Task", null, @"Selects or deselects one row, honoring SelectionMode, like the DOM grid's SetRowSelectedAsync: Single replaces the selection, Multiple adds or removes the row. Does nothing when selection is off or the row is already in that state.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"item", @"TItem", @"The row to select or deselect."),
+                        new ApiMethodParameter(@"selected", @"bool", @"True to select it, false to deselect it."),
+                    }),
+                new ApiMethodInfo(@"SetSelectionAsync", @"SetSelectionAsync(IEnumerable<TItem> items)", @"Task", null, @"Replaces the selection with items, like the DOM grid's SetSelectionAsync; an empty sequence clears it.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"items", @"IEnumerable<TItem>", @"The rows to select."),
+                    }),
                 new ApiMethodInfo(@"SortByAsync", @"SortByAsync(CanvasGridColumn<TItem> column, bool shift)", @"Task", null, @"Applies a sort like a header click on column: a plain call cycles the column ascending, descending, unsorted; shift adds, flips or removes it in the sort stack, like the DOM grid's SortByAsync.",
                     new ApiMethodParameter[]
                     {
@@ -11718,6 +11744,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
+                @"FlareCanvasDataGrid",
                 @"FlareDataGrid",
             });
 
@@ -11735,6 +11762,7 @@ public static class ComponentApiRegistry
             },
             new string[]
             {
+                @"FlareCanvasDataGrid",
                 @"FlareDataGrid",
             });
 

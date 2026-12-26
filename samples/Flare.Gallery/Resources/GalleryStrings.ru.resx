@@ -1080,6 +1080,15 @@
   <data name="CanvasDataGrid_LargeDesc" xml:space="preserve">
     <value>100 000 строк и 20 колонок: запрашиваются и рисуются только видимые ячейки, поэтому прокрутка остается ровной при любом общем размере.</value>
   </data>
+  <data name="CanvasDataGrid_SelectionTitle" xml:space="preserve">
+    <value>Выбор строк, закрепленная справа колонка и ширины в CSS</value>
+  </data>
+  <data name="CanvasDataGrid_SelectionDesc" xml:space="preserve">
+    <value>Кликайте по строкам или чекбоксам для выбора (чекбокс в заголовке переключает все отфильтрованные строки), Space переключает активную строку, Ctrl+A выбирает все строки, Escape снимает выбор; колонка Active остается закрепленной справа при прокрутке средних колонок. Ширины колонок заданы в px, rem и процентах.</value>
+  </data>
+  <data name="CanvasDataGrid_SelectedPrefix" xml:space="preserve">
+    <value>Выбрано:</value>
+  </data>
   <data name="DataGrid_AppearanceTitle" xml:space="preserve">
     <value>Внешний вид</value>
   </data>

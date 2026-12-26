@@ -3567,6 +3567,33 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Row selection, frozen right column and CSS widths.
+        /// </summary>
+        public static string CanvasDataGrid_SelectionTitle {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_SelectionTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Click rows or checkboxes to select (the header checkbox toggles all filtered rows), press Space to toggle the focused row, Ctrl+A to select every row and Escape to clear; the Active column stays pinned to the right while the middle columns scroll. Column widths use px, rem and percent..
+        /// </summary>
+        public static string CanvasDataGrid_SelectionDesc {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_SelectionDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Selected:.
+        /// </summary>
+        public static string CanvasDataGrid_SelectedPrefix {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_SelectedPrefix", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Select rows and choose Edit selected to edit several records at once; the batch toolbar saves or cancels them together with EditMode.Batch..
         /// </summary>
         public static string DataGrid_BatchEditingDesc {

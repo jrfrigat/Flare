@@ -32,6 +32,9 @@
 | `OverscanCount` | `int?` | `` | Parameter |  | Number of rows fetched above and below the visible window. Null uses 20 rows, or 10 when Dense is set, like the DOM grid. |
 | `QuickFilter` | `Func<TItem, bool>?` | `` | Parameter |  | Predicate applied before sorting and column filters, like the DOM grid's QuickFilter. Combined with ApplyQuickFilter when that is also active. |
 | `RowClick` | `EventCallback<TItem>` | `` | Callback |  | Raised when a body cell is clicked, with the row item of that row. |
+| `SelectedItems` | `HashSet<TItem>?` | `` | Parameter |  | Optional two-way bound set of selected rows, like the DOM grid's SelectedItems. When set, the grid updates this set directly and reports changes through SelectedItemsChanged; null keeps the grid's own set. |
+| `SelectedItemsChanged` | `EventCallback<HashSet<TItem>>` | `` | Callback |  | Raised after row selection changes (row or checkbox click, Space, Ctrl+A, Escape, select-all toggle, ClearSelectionAsync) with the selected rows. |
+| `SelectionMode` | `SelectionMode` | `SelectionMode.None` | Parameter |  | How many rows the user may select, like the DOM grid's SelectionMode. Single toggles the clicked row; Multiple adds a leading checkbox column with a select-all header and toggles rows on click, Space and Ctrl+A; Escape clears the selection. Selected rows keep the theme's selected state layer and raise SelectedItemsChanged. |
 | `Size` | `FlareSize?` | `` | Parameter |  | Size step that selects the table density and typography, like the DOM grid's Size. Null keeps the enclosing FlareSizeScope or the default step. |
 | `Striped` | `bool` | `false` | Parameter |  | Alternating row background ("zebra" striping). |
 | `TableAriaLabel` | `string?` | `` | Parameter |  | Accessible name of the grid element. |
@@ -80,6 +83,11 @@ Returns: `Task`.
 | --- | --- | --- |
 | `item` | `TItem` | The row to edit. |
 
+### `BeginEditSelectedAsync()`
+
+Starts editing the selected rows, like the DOM grid's BeginEditSelectedAsync: in Batch every selected row joins the batch; otherwise the first selected row opens for editing. Does nothing when nothing is selected or the grid has no editable column.
+Returns: `Task`.
+
 ### `CancelBatchEditAsync()`
 
 Discards every batch edit; raises OnBatchCancel.
@@ -88,6 +96,11 @@ Returns: `Task`.
 ### `ClearAllFiltersAsync()`
 
 Clears every column filter, the menu filters and the quick filter text, like the DOM grid's ClearAllFiltersAsync.
+Returns: `Task`.
+
+### `ClearSelectionAsync()`
+
+Clears the selected rows and raises SelectedItemsChanged.
 Returns: `Task`.
 
 ### `CopyCellRangeAsync(bool includeHeaders)`
@@ -113,6 +126,11 @@ Returns: `Task`.
 
 Returns the current edit buffer keyed by column title: the inline row's values while it is edited or the active cell's value in cell mode. Available during the edit callbacks, like the DOM grid's GetEditValues.
 Returns: `IReadOnlyDictionary<string, string>`.
+
+### `OnCanvasClearSelection()`
+
+Clears the selected rows (Escape), raising SelectedItemsChanged.
+Returns: `Task`.
 
 ### `OnCanvasCopy(int firstRow, int firstCol, int lastRow, int lastCol, bool includeHeaders)`
 
@@ -159,12 +177,17 @@ Returns: `Task`.
 
 ### `OnCanvasRowClick(int row)`
 
-Raises RowClick for the displayed row at row.
+Toggles the selection of the displayed row at row (click or checkbox), with the DOM grid's semantics: None raises only RowClick, Single replaces or clears the selection, Multiple adds or removes the row. Raises SelectedItemsChanged before RowClick when a row was toggled.
 Returns: `Task`.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `row` | `int` | Zero-based row index in the displayed set. |
+
+### `OnCanvasSelectAllRows()`
+
+Adds every displayed row to the selection (Ctrl+A when cell selection is off and Multiple is set), like the DOM grid's row select-all shortcut.
+Returns: `Task`.
 
 ### `OnCanvasSort(int columnIndex, bool additive)`
 
@@ -175,6 +198,11 @@ Returns: `Task`.
 | --- | --- | --- |
 | `columnIndex` | `int` | Index of the column in display order. |
 | `additive` | `bool` | True for the additive (Shift) gesture. |
+
+### `OnCanvasToggleSelectAll()`
+
+Toggles every displayed row in or out of the selection: all filtered rows are removed when all are selected, otherwise every filtered row is added (header select-all checkbox).
+Returns: `Task`.
 
 ### `RequestCanvasWindow(int firstRow, int rowCount, int firstCol, int colCount)`
 
@@ -193,10 +221,34 @@ Returns: `Task<string[]>`.
 Saves every row in the batch edit set; raises OnBatchSave.
 Returns: `Task`.
 
+### `SelectAllAsync()`
+
+Selects every displayed row (the filtered set), like the DOM grid's SelectAllAsync.
+Returns: `Task`.
+
 ### `SelectAllCells()`
 
 Selects the data cells across all filtered local rows, skipping columns marked ExcludeFromCellSelection, like the DOM grid's SelectAllCells.
 Returns: `bool` — False when cell selection is off, there are no selectable columns or no rows.
+
+### `SetRowSelectedAsync(TItem item, bool selected)`
+
+Selects or deselects one row, honoring SelectionMode, like the DOM grid's SetRowSelectedAsync: Single replaces the selection, Multiple adds or removes the row. Does nothing when selection is off or the row is already in that state.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `item` | `TItem` | The row to select or deselect. |
+| `selected` | `bool` | True to select it, false to deselect it. |
+
+### `SetSelectionAsync(IEnumerable<TItem> items)`
+
+Replaces the selection with items, like the DOM grid's SetSelectionAsync; an empty sequence clears it.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `items` | `IEnumerable<TItem>` | The rows to select. |
 
 ### `SortByAsync(CanvasGridColumn<TItem> column, bool shift)`
 

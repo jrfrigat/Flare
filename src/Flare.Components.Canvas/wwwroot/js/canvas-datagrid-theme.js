@@ -58,11 +58,20 @@ export function readTheme(probe) {
     const filterTrigger = pick(probe, 'filterTrigger');
     const boolOn = pick(probe, 'boolOn');
     const boolOff = pick(probe, 'boolOff');
+    const selectTh = pick(probe, 'selectTh');
+    const checkboxOnLabel = pick(probe, 'checkboxOn');
+    const checkboxOffLabel = pick(probe, 'checkboxOff');
+    const checkMark = pick(probe, 'checkMark');
     if (!root || !th || !cell || !rowNormal) return null;
 
     const thCs = getComputedStyle(th);
     const cellCs = getComputedStyle(cell);
     const rowCs = getComputedStyle(rowNormal);
+    const rootCs = document.documentElement ? getComputedStyle(document.documentElement) : null;
+    const checkboxOnIndicator = checkboxOnLabel ? checkboxOnLabel.querySelector('.flare-checkbox__indicator') : null;
+    const checkboxOffIndicator = checkboxOffLabel ? checkboxOffLabel.querySelector('.flare-checkbox__indicator') : null;
+    const checkboxOnCs = checkboxOnIndicator ? getComputedStyle(checkboxOnIndicator) : null;
+    const checkboxOffCs = checkboxOffIndicator ? getComputedStyle(checkboxOffIndicator) : null;
     const rangeCs = cellRange ? getComputedStyle(cellRange) : null;
     const activeCs = cellActive ? getComputedStyle(cellActive) : null;
     const resizeLineCs = resizeLine ? getComputedStyle(resizeLine) : null;
@@ -115,6 +124,18 @@ export function readTheme(probe) {
         boolOnColor: boolOn ? color(getComputedStyle(boolOn), 'color') : '',
         boolOffColor: boolOff ? color(getComputedStyle(boolOff), 'color') : '',
         boolIconSize: boolOn ? px(getComputedStyle(boolOn).fontSize) : 0,
+        rootFontSize: rootCs ? px(rootCs.fontSize) : 16,
+        headerFontSize: px(thCs.fontSize),
+        selectWidth: selectTh ? selectTh.getBoundingClientRect().width : 0,
+        checkbox: {
+            size: checkboxOffCs ? px(checkboxOffCs.width) : 0,
+            radius: checkboxOffCs ? px(checkboxOffCs.borderTopLeftRadius) : 0,
+            borderWidth: checkboxOffCs ? px(checkboxOffCs.borderTopWidth) : 0,
+            borderColor: checkboxOffCs ? checkboxOffCs.borderTopColor : '',
+            checkedBg: checkboxOnCs ? checkboxOnCs.backgroundColor : '',
+            checkedBorder: checkboxOnCs ? checkboxOnCs.borderTopColor : '',
+            markColor: checkMark ? getComputedStyle(checkMark).color : '',
+        },
         resizeSize: resizeSize ? resizeSize.getBoundingClientRect().width : 0,
         resizeLineWidth: resizeLineCs ? px(resizeLineCs.borderInlineEndWidth || resizeLineCs.borderRightWidth) : 0,
         resizeColor: resizeLineCs ? (resizeLineCs.borderInlineEndColor || resizeLineCs.borderRightColor || '') : '',

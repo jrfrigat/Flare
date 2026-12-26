@@ -26,7 +26,7 @@ public sealed class CanvasDataGridTests : CanvasGridTestContext
         Assert.Equal(20, Js.Overscan);
         Assert.Equal(["id", "name", "amount", "note"], Js.Keys);
         Assert.Equal(["end", "start", "end", "start"], Js.Aligns);
-        Assert.Equal([56d, 180d, 0d, 120d], Js.Widths);
+        Assert.Equal(["56px", "180px", "", "120px"], Js.Widths);
         Assert.Equal([false, false, false, false], Js.FilterMenu);
         Assert.Equal([false, false, false, false], Js.BooleanColumn);
         Assert.NotEmpty(Js.BoolOnPath);
@@ -56,14 +56,15 @@ public sealed class CanvasDataGridTests : CanvasGridTestContext
     }
 
     [Fact]
-    public void ColumnWidthParsesPixelsAndFallsBackToAutomatic()
+    public void ColumnWidthPassesCssLengthSpecsToTheRenderer()
     {
         var columns = BasicColumns();
         columns[0] = new CanvasGridColumn<CanvasRow> { Id = "id", Title = "ID", Value = r => r.Id, Width = "64" };
         columns[1] = new CanvasGridColumn<CanvasRow> { Id = "name", Title = "Name", Value = r => r.Name, Width = "12rem" };
+        columns[2] = new CanvasGridColumn<CanvasRow> { Id = "amount", Title = "Amount", Value = r => r.Amount, Width = "20%" };
         RenderGrid(columns: columns);
 
-        Assert.Equal([64d, 0d, 0d, 120d], Js.Widths);
+        Assert.Equal(["64", "12rem", "20%", "120px"], Js.Widths);
     }
 
     [Fact]
@@ -78,6 +79,26 @@ public sealed class CanvasDataGridTests : CanvasGridTestContext
 
         Assert.Equal(["name", "id", "amount", "note"], Js.Keys);
         Assert.Equal([true, false, false, false], Js.Frozen);
+        Assert.Equal([false, false, false, false], Js.FrozenRight);
+    }
+
+    [Fact]
+    public void RightFrozenColumnsAreLaidOutLastAndLeftFrozenWins()
+    {
+        var columns = BasicColumns();
+        columns[0] = new CanvasGridColumn<CanvasRow>
+        {
+            Id = "id", Title = "ID", Value = r => r.Id, Sortable = true, FrozenRight = true, Width = "56px",
+        };
+        columns[2] = new CanvasGridColumn<CanvasRow>
+        {
+            Id = "amount", Title = "Amount", Value = r => r.Amount, Frozen = true, FrozenRight = true, Width = "90px",
+        };
+        RenderGrid(columns: columns);
+
+        Assert.Equal(["amount", "name", "note", "id"], Js.Keys);
+        Assert.Equal([true, false, false, false], Js.Frozen);
+        Assert.Equal([false, false, false, true], Js.FrozenRight);
     }
 
     [Fact]

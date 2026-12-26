@@ -4,7 +4,7 @@
 // rows, sort and filter state and answers one window request at a time.
 
 import {
-    layoutColumns, visibleColumns, visibleRows,
+    layoutColumns, parseLength, visibleColumns, visibleRows,
 } from './canvas-datagrid-geometry.js';
 import { readTheme } from './canvas-datagrid-theme.js';
 import { draw } from './canvas-datagrid-draw.js';
@@ -46,13 +46,14 @@ export function attach(host, dotNet, rowCount, iconUpPath, iconDownPath, rowOver
             probe: query(host, 'data-flare-cgd-probe'),
         },
         columns: [], widths: [], minWidths: [], overrides: new Map(),
-        layout: { lefts: [], frozenWidth: 0, frozenCount: 0, totalWidth: 0 },
+        layout: { lefts: [], frozenWidth: 0, frozenCount: 0, trailingStart: 0, trailingCount: 0, trailingWidth: 0, totalWidth: 0, viewportWidth: 0 },
         rowCount: Math.max(0, rowCount || 0), revision: 0, rowOverscan: Math.max(0, rowOverscan || 0),
         rows: null, inFlight: false,
         scrollLeft: 0, scrollTop: 0,
         headerH: 0, filterH: 0, rowHeight: 0,
         cssW: 0, cssH: 0, dpr: 0,
-        styles: null, filterDirty: true, cellEditMode: false, menusH: -1,
+        styles: null, filterDirty: true, cellEditMode: false, menusH: -1, chWidth: 0,
+        selectionMode: 0, selectedRows: new Set(), selectionWidth: 0,
         sort: [],
         selection: { active: false, anchorRow: 0, anchorCol: 0, focusRow: 0, focusCol: 0 },
         hover: { part: '', row: -1, col: -1, nearHandle: false }, hoverKey: '',
@@ -141,7 +142,7 @@ export function dispose(host) {
     st.cleanups.length = 0;
 }
 
-export function setColumns(host, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu, booleanColumn) {
+export function setColumns(host, keys, titles, widths, aligns, frozen, frozenRight, resizable, sortable, editable, selectable, filterMenu, booleanColumn) {
     const st = states.get(host);
     if (!st) return;
     st.columns = [];
@@ -152,9 +153,10 @@ export function setColumns(host, keys, titles, widths, aligns, frozen, resizable
         st.columns.push({
             key,
             title: titles[i] || '',
-            width: widths[i] > 0 ? widths[i] : 0,
+            width: widths[i] == null ? '' : widths[i],
             align: aligns[i] || 'start',
             frozen: !!frozen[i],
+            frozenRight: !!frozenRight && !!frozenRight[i],
             resizable: !!resizable[i],
             sortable: !!sortable[i],
             editable: !!editable[i],
@@ -169,6 +171,14 @@ export function setColumns(host, keys, titles, widths, aligns, frozen, resizable
     clampSelection(st);
     updateActiveAria(st);
     st.filterDirty = true;
+    scheduleDraw(st);
+}
+
+export function setSelection(host, selectionMode, selectedRows) {
+    const st = states.get(host);
+    if (!st) return;
+    st.selectionMode = Math.max(0, selectionMode | 0);
+    st.selectedRows = new Set(Array.isArray(selectedRows) ? selectedRows : []);
     scheduleDraw(st);
 }
 
@@ -238,6 +248,7 @@ function refreshThemeState(st) {
     if (!styles) return;
     st.styles = styles;
     st.textCache.clear();
+    st.chWidth = 0;
     st.filterDirty = true;
 }
 
@@ -272,6 +283,31 @@ function syncCanvasSize(st) {
     st.els.canvas.style.height = cssH + 'px';
 }
 
+// Resolves a column's CSS length spec to pixels. Units the renderer can resolve from the theme are
+// px (or bare numbers), rem, em (against the header font), ch, percent of the grid width and the
+// viewport units; anything else falls back to automatic title sizing.
+function resolveColumnWidth(st, spec) {
+    const parsed = parseLength(spec);
+    if (!parsed || !(parsed.value > 0)) return 0;
+    const styles = st.styles;
+    switch (parsed.unit) {
+        case 'px': return parsed.value;
+        case 'rem': return parsed.value * (styles.rootFontSize || 16);
+        case 'em': return parsed.value * (styles.headerFontSize || 12);
+        case 'ch': {
+            if (!(st.chWidth > 0)) {
+                st.ctx.font = styles.headerFont.css;
+                st.chWidth = st.ctx.measureText('0').width || 8;
+            }
+            return parsed.value * st.chWidth;
+        }
+        case '%': return st.cssW > 0 ? st.cssW * parsed.value / 100 : 0;
+        case 'vw': return (typeof window !== 'undefined' ? window.innerWidth : 0) * parsed.value / 100;
+        case 'vh': return (typeof window !== 'undefined' ? window.innerHeight : 0) * parsed.value / 100;
+        default: return 0;
+    }
+}
+
 function computeWidths(st) {
     const styles = st.styles;
     const widths = new Array(st.columns.length);
@@ -287,7 +323,7 @@ function computeWidths(st) {
         const minWidth = pad + sortReserve + filterReserve;
         minWidths[i] = minWidth;
         const override = st.overrides.get(col.key);
-        let width = override > 0 ? override : col.width;
+        let width = override > 0 ? override : resolveColumnWidth(st, col.width);
         if (!(width > 0)) {
             st.ctx.font = styles.headerFont.css;
             const textWidth = st.ctx.measureText(col.title || '').width;
@@ -305,7 +341,15 @@ function ensureLayout(st) {
     st.headerH = styles.headerHeight > 0 ? styles.headerHeight : st.headerH;
     st.rowHeight = styles.rowHeight > 0 ? styles.rowHeight : st.rowHeight;
     computeWidths(st);
-    st.layout = layoutColumns(st.widths, st.columns.map((c) => c.frozen));
+    st.selectionWidth = st.selectionMode === 2 && styles.selectWidth > 0 ? styles.selectWidth : 0;
+    st.layout = layoutColumns(st.widths, st.columns.map((c) => c.frozen), st.columns.map((c) => c.frozenRight));
+    if (st.selectionWidth > 0) {
+        st.layout.lefts = st.layout.lefts.map((x) => x + st.selectionWidth);
+        st.layout.frozenWidth += st.selectionWidth;
+        st.layout.totalWidth += st.selectionWidth;
+    }
+    st.layout.selectionWidth = st.selectionWidth;
+    st.layout.viewportWidth = st.cssW;
     if (st.els.menus) {
         const headerH = Math.round(st.headerH);
         if (st.menusH !== headerH) {
@@ -353,8 +397,8 @@ function drawFrame(st) {
     if (st.disposed || !st.ready) return;
     if (!st.styles) refreshThemeState(st);
     if (!st.styles) return;
-    ensureLayout(st);
     syncCanvasSize(st);
+    ensureLayout(st);
     positionOverlays(st);
     requestWindowIfNeeded(st);
     draw(st);

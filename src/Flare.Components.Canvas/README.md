@@ -61,6 +61,15 @@ builder.Services.AddFlareCanvas();
   Ctrl+V to paste (through `OnPaste` or the columns' `SetValue` / writable members). `SelectAllCells`
   and `CopyCellRangeAsync` drive the same behavior from code. Boolean columns draw check-box icons
   (filled primary and outlined, from the theme's boolean-cell tokens) and edit with a checkbox.
+- Row selection (`SelectionMode`, `SelectedItems` / `SelectedItemsChanged`): Single toggles the
+  clicked row; Multiple draws a leading pinned checkbox column with a tri-state select-all header
+  and toggles rows on click, checkbox, Space, Ctrl+A (with cell selection off) and Escape to clear;
+  selected rows use the theme's selected layer. `SetRowSelectedAsync`, `SetSelectionAsync`,
+  `SelectAllAsync`, `ClearSelectionAsync` and `BeginEditSelectedAsync` drive selection and batch
+  editing of selected rows from code.
+- Layout supports leading and trailing frozen columns (`Frozen`, `FrozenRight`). `Width` accepts
+  pixels (`"180px"` or a bare number), `rem`, `em`, `ch`, percent of the grid width (`"20%"`) and
+  viewport units (`vw`/`vh`), resolved against the theme's fonts and the grid's viewport.
 - Editing with Flare's typed editors: `EditMode="DataGridEditMode.Cell"` edits one cell at a time
   (double-click, Enter, F2 or a printable character; Enter/Tab commit and move, Escape cancels, blur
   commits), `Inline` edits a whole row from its first double-click with a floating save/cancel
@@ -75,16 +84,19 @@ builder.Services.AddFlareCanvas();
   Every `--flare-datagrid-*`, table and semantic token the DOM grid reads styles it too, including
   theme switches and user token overrides. The overlay editors and filter menu are Flare components,
   so they are styled by the same tokens.
-- Keyboard navigation (arrows, Page Up/Down, Home/End, Ctrl+A, Ctrl+C) and an `aria-activedescendant`
-  cell mirror keep the grid reachable without a pointer.
+- Keyboard navigation (arrows, Page Up/Down, Home/End, Ctrl+A, Ctrl+C, Space to toggle a row,
+  Escape to clear) and an `aria-activedescendant` cell mirror keep the grid reachable without a
+  pointer.
 
 ## Differences from FlareDataGrid
 
-- Columns are data (`CanvasGridColumn<TItem>`): there are no cell, header or editor templates;
-  `Width` is pixels (`"180px"` or a number), not arbitrary CSS.
-- No row selection (`SelectionMode`, `SelectedItems`), paging, server providers, column reordering,
-  hiding or export; no grouping, column bands, tree rows, detail rows, pinned rows, aggregates or
-  stacked presentation; no right-frozen columns (`Frozen` pins to the leading edge).
+- Columns are data (`CanvasGridColumn<TItem>`): there are no cell, header or editor templates, and
+  `Width` takes the supported CSS lengths above rather than arbitrary expressions (`calc()`, `minmax()`).
+- No paging, server providers, column reordering, hiding or export; no grouping, column bands, tree
+  rows, detail rows, pinned rows, aggregates or stacked presentation.
+- The Multiple selection checkbox column stays pinned to the leading edge while scrolling columns
+  move beneath it; the DOM grid's selection column scrolls with the columns. Row selection marks
+  rows on canvas only, so there is no per-row `aria-selected` attribute in the DOM.
 - Clipboard paste writes through `SetValue` or a writable public member named by the column key, or
   raises `OnPaste`; there is no undo history.
 - Rows are single-line at the theme's row height; wrapped text is not measured.

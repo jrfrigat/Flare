@@ -279,3 +279,7 @@
   inline-size: var(--flare-datagrid-sort-icon-size);
   block-size: 0;
 }
+
+.flare-canvas-grid__probe-check-mark {
+  color: var(--flare-color-on-primary);
+}

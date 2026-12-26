@@ -25,8 +25,12 @@ public sealed class FakeCanvasJsService : ICanvasDataGridJsService
     public int Overscan;
     public string[] Keys = [];
     public string[] Aligns = [];
-    public double[] Widths = [];
+    public string[] Widths = [];
     public bool[] Frozen = [];
+    public bool[] FrozenRight = [];
+    public int SelectionCalls;
+    public int LastSelectionMode = -1;
+    public int[] SelectedRows = [];
     public bool[] Sortable = [];
     public bool[] Editable = [];
     public bool[] Selectable = [];
@@ -59,19 +63,28 @@ public sealed class FakeCanvasJsService : ICanvasDataGridJsService
         return ValueTask.CompletedTask;
     }
 
-    public ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, double[] widths, string[] aligns,
-        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn)
+    public ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, string[] widths, string[] aligns,
+        bool[] frozen, bool[] frozenRight, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn)
     {
         ColumnsCalls++;
         Keys = keys;
         Widths = widths;
         Aligns = aligns;
         Frozen = frozen;
+        FrozenRight = frozenRight;
         Sortable = sortable;
         Editable = editable;
         Selectable = selectable;
         FilterMenu = filterMenu;
         BooleanColumn = booleanColumn;
+        return ValueTask.CompletedTask;
+    }
+
+    public ValueTask SetSelectionAsync(ElementReference host, int selectionMode, int[] selectedRows)
+    {
+        SelectionCalls++;
+        LastSelectionMode = selectionMode;
+        SelectedRows = selectedRows;
         return ValueTask.CompletedTask;
     }
 
