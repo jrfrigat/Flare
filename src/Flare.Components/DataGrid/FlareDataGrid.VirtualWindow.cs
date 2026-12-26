@@ -33,6 +33,14 @@ public partial class FlareDataGrid<TItem>
     private double _virtualWindowAfterHeight;
     private double _virtualWindowRowEstimate;
 
+    // The window the last render actually emitted, so a geometry callback that matches it needs no
+    // second render just to store the range for editing and appends.
+    private int _renderedVirtualWindowTotal = -1;
+    private int _renderedVirtualWindowStart;
+    private int _renderedVirtualWindowEnd;
+    private double _renderedVirtualWindowBefore;
+    private double _renderedVirtualWindowAfter;
+
     // Bumped whenever the row set changes (sort, filter, page, data or column refresh), so the JS
     // height cache knows its measured rows belong to another set and has to be rebuilt.
     private int _dataRevision;
@@ -64,9 +72,7 @@ public partial class FlareDataGrid<TItem>
         if (total <= 0)
         {
             // An empty set has no scroll extent to preserve; the next data starts from the top.
-            _virtualWindowHasGeometry = false;
-            _virtualWindowGeometryTotal = 0;
-            _virtualWindowRowEstimate = 0d;
+            ResetVirtualWindowGeometry();
             return new VirtualWindow(0, 0, 0, 0d, 0d);
         }
 
@@ -89,9 +95,21 @@ public partial class FlareDataGrid<TItem>
                     // trailing spacer by the estimate JS uses for the new, still unmeasured rows.
                     var estimate = VirtualWindowRowEstimate();
                     after = Math.Max(0d, after + (total - geometryTotal) * estimate);
+                    _virtualWindowGeometryTotal = total;
+                    _virtualWindowAfterHeight = after;
                 }
                 return new VirtualWindow(start, end, total, before, after);
             }
+
+            // The set shrank while scrolled: keep the same rendered slice clamped to the new total
+            // with estimate-based spacers, so the first frame still covers the viewport until JS
+            // reports the new measured window.
+            var oldLength = Math.Max(1, _virtualWindowEnd - _virtualWindowStart);
+            var clampStart = Math.Min(Math.Max(0, _virtualWindowStart), Math.Max(0, total - oldLength));
+            var clampEnd = Math.Min(total, clampStart + oldLength);
+            var shrinkEstimate = VirtualWindowRowEstimate();
+            return new VirtualWindow(clampStart, clampEnd, total,
+                clampStart * shrinkEstimate, (total - clampEnd) * shrinkEstimate);
         }
 
         var visibleCount = _virtualWindowVisibleCount > 0
@@ -242,14 +260,28 @@ public partial class FlareDataGrid<TItem>
             && Math.Abs(_virtualWindowAfterHeight - afterHeight) < GeometryHeightTolerance)
             return;
 
+        var matchesRendered = _renderedVirtualWindowTotal == total
+            && _renderedVirtualWindowStart == clampedStart
+            && _renderedVirtualWindowEnd == clampedEnd
+            && Math.Abs(_renderedVirtualWindowBefore - beforeHeight) < 0.05d
+            && Math.Abs(_renderedVirtualWindowAfter - afterHeight) < 0.05d;
         _virtualWindowHasGeometry = true;
         _virtualWindowGeometryTotal = total;
         _virtualWindowStart = clampedStart;
         _virtualWindowEnd = clampedEnd;
         _virtualWindowBeforeHeight = beforeHeight;
         _virtualWindowAfterHeight = afterHeight;
-        StateHasChanged();
+        if (!matchesRendered) StateHasChanged();
     });
+
+    private void RecordRenderedVirtualWindow(VirtualWindow window)
+    {
+        _renderedVirtualWindowTotal = window.Total;
+        _renderedVirtualWindowStart = window.Start;
+        _renderedVirtualWindowEnd = window.End;
+        _renderedVirtualWindowBefore = window.BeforeHeight;
+        _renderedVirtualWindowAfter = window.AfterHeight;
+    }
 
     private async Task SyncVirtualWindowAsync()
     {
@@ -287,14 +319,8 @@ public partial class FlareDataGrid<TItem>
         }
     }
 
-    private async Task DetachVirtualWindowAsync()
+    private void ResetVirtualWindowGeometry()
     {
-        try { await Grid.DisposeVirtualWindowAsync(_wrapperRef); }
-        catch (InvalidOperationException) { }
-        catch (JSDisconnectedException) { }
-        catch (JSException) { }
-        _virtualWindowAttached = false;
-        _virtualWindowItemSize = 0f;
         _virtualWindowFirstVisible = 0;
         _virtualWindowVisibleCount = 0;
         _virtualRowHeight = 0f;
@@ -305,6 +331,22 @@ public partial class FlareDataGrid<TItem>
         _virtualWindowBeforeHeight = 0d;
         _virtualWindowAfterHeight = 0d;
         _virtualWindowRowEstimate = 0d;
+        _renderedVirtualWindowTotal = -1;
+        _renderedVirtualWindowStart = 0;
+        _renderedVirtualWindowEnd = 0;
+        _renderedVirtualWindowBefore = 0d;
+        _renderedVirtualWindowAfter = 0d;
+    }
+
+    private async Task DetachVirtualWindowAsync()
+    {
+        try { await Grid.DisposeVirtualWindowAsync(_wrapperRef); }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+        _virtualWindowAttached = false;
+        _virtualWindowItemSize = 0f;
+        ResetVirtualWindowGeometry();
     }
 
     private async Task DisposeVirtualWindowAsync()

@@ -185,11 +185,16 @@ public partial class FlareDataGrid<TItem>
     private bool IsRowRendered(int rowIndex)
     {
         if (!_shouldVirtualize) return true;
-        return _useScrollWindow
-            && _virtualWindowHasGeometry
-            && _virtualWindowGeometryTotal == _pageItems.Count
-            && rowIndex >= _virtualWindowStart
-            && rowIndex < _virtualWindowEnd;
+        if (!_useScrollWindow) return false;
+        var total = _pageItems.Count;
+        if (!_virtualWindowHasGeometry || _virtualWindowGeometryTotal != total)
+        {
+            // JS has not reported the measured window yet (the first frame, a small set whose
+            // geometry was not sent, or a bUnit render): the fallback window is what gets rendered.
+            var fallback = GetVirtualWindow();
+            return rowIndex >= fallback.Start && rowIndex < fallback.End;
+        }
+        return rowIndex >= _virtualWindowStart && rowIndex < _virtualWindowEnd;
     }
 
     private bool TryBeginFocusedCellEdit(string? initialValue)

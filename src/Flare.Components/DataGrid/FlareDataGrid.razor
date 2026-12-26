@@ -514,6 +514,8 @@
                     @if (_useScrollWindow)
                     {
                         var rowWindow = GetVirtualWindow();
+                        RecordRenderedVirtualWindow(rowWindow);
+                        var virtualItems = _pageItems;
                         <tr aria-hidden="true" class="@Css.Classes.DataGrid.VirtualSpacer"
                             data-flare-virtual-spacer="before"
                             data-flare-window-start="@rowWindow.Start"
@@ -523,7 +525,7 @@
                             style="@VirtualSpacerHeight(rowWindow.BeforeHeight)"></tr>
                         @for (var i = rowWindow.Start; i < rowWindow.End; i++)
                         {
-                            @DataRow(new IndexedRow<TItem>(i, _pageItems[i]))
+                            @DataRow(new IndexedRow<TItem>(i, virtualItems[i]))
                         }
                         <tr aria-hidden="true" class="@Css.Classes.DataGrid.VirtualSpacer"
                             data-flare-virtual-spacer="after"

@@ -4,6 +4,9 @@
 // and .NET renders exactly the reported range and spacer heights. The top visible row stays
 // anchored through geometry updates so the picture does not jump.
 import { listen, registry } from './flare-dom.js';
+import {
+    appendRows, buildTree, ensureRowStorage, rowsBefore, treeAdd, treeSum,
+} from './flare-datagrid-virtual-tree.js';
 
 const states = new Map();
 const teardowns = registry();
@@ -18,11 +21,10 @@ export const FlareDataGridVirtualWindow = {
         wrapperEl.style.overflowAnchor = 'none';
 
         const state = {
-            itemSize: Number.isFinite(itemSize) && itemSize > 0 ? itemSize : 48,
             dotNetRef, raf: 0, disposed: false, inFlight: false, sent: null, sentAt: 0,
             pending: null, pendingAnchor: null, total: -1, revision: null, width: -1,
             locked: false, estimate: 0, weights: null, measured: null, tree: null,
-            rowHeights: null, anchor: null, schedule: null,
+            capacity: 0, forceSend: false, rowHeights: null, anchor: null, schedule: null,
         };
 
         // Read the spacer height from the authored style attribute: CSSOM rounds large pixel values
@@ -34,52 +36,19 @@ export const FlareDataGridVirtualWindow = {
             return parseFloat(el.style.height) || 0;
         };
 
-        const treeAdd = (tree, index, delta) => {
-            for (let i = index + 1; i < tree.length; i += i & -i) tree[i] += delta;
-        };
-        const treeSum = (tree, count) => {
-            let sum = 0;
-            for (let i = count; i > 0; i -= i & -i) sum += tree[i];
-            return sum;
-        };
-        // Largest row count whose prefix sum is at most offset; that index is the row at offset.
-        const rowsBefore = (tree, n, offset) => {
-            let pos = 0;
-            let acc = 0;
-            let bit = 1;
-            while ((bit << 1) <= n) bit <<= 1;
-            for (; bit > 0; bit >>= 1) {
-                const next = pos + bit;
-                if (next <= n && acc + tree[next] <= offset) {
-                    acc += tree[next];
-                    pos = next;
-                }
-            }
-            return pos;
-        };
         const dropScale = () => {
             state.locked = false;
-        };
-        // Rebuilds the Fenwick tree from the weight array in O(n) after a bulk change.
-        const buildTree = () => {
-            const tree = state.tree;
-            const weights = state.weights;
-            tree.fill(0);
-            for (let i = 1; i <= state.total; i++) {
-                tree[i] += weights[i - 1];
-                const parent = i + (i & -i);
-                if (parent <= state.total) tree[parent] += tree[i];
-            }
         };
 
         const captureAnchor = (rows, domStart) => {
             if (!rows || rows.length === 0) return null;
             const wrapperRect = wrapperEl.getBoundingClientRect();
-            const viewportTop = wrapperRect.top;
+            const head = wrapperEl.querySelector('thead');
+            const topBound = head ? Math.max(wrapperRect.top, head.getBoundingClientRect().bottom) : wrapperRect.top;
             let pick = -1;
             for (let i = 0; i < rows.length; i++) {
                 const rect = rows[i].getBoundingClientRect();
-                if (rect.height > 0 && rect.bottom > viewportTop + 0.5) {
+                if (rect.height > 0 && rect.bottom > topBound + 0.5) {
                     pick = i;
                     break;
                 }
@@ -97,6 +66,7 @@ export const FlareDataGridVirtualWindow = {
             if (state.disposed || state.inFlight || !state.pending) return;
             const geometry = state.pending;
             state.pending = null;
+            state.forceSend = false;
             state.inFlight = true;
             state.sent = geometry;
             state.sentAt = Date.now();
@@ -166,24 +136,15 @@ export const FlareDataGridVirtualWindow = {
             const revisionChanged = revision !== state.revision;
             const totalChanged = total !== state.total;
             const canExtend = !revisionChanged && totalChanged && state.locked
-                && state.weights !== null && state.weights.length === state.total && total > state.total;
+                && state.weights !== null && state.total > 0 && total > state.total;
             const resetScale = revisionChanged || (totalChanged && !canExtend);
             let recenter = false;
             if (canExtend) {
                 // The same rows stayed at the same positions and new rows were appended: keep the
                 // measured heights and the window, and extend the tree with the current estimate.
                 // .NET already grows the trailing spacer by the same estimate.
-                const oldTotal = state.total;
-                const weights = new Float32Array(total);
-                weights.set(state.weights);
-                weights.fill(state.estimate, oldTotal, total);
-                const measured = new Uint8Array(total);
-                measured.set(state.measured);
-                state.weights = weights;
-                state.measured = measured;
+                appendRows(state, total, state.estimate);
                 state.total = total;
-                state.tree = new Float64Array(total + 1);
-                buildTree();
                 state.sent = null;
                 state.pending = null;
                 state.pendingAnchor = null;
@@ -198,10 +159,12 @@ export const FlareDataGridVirtualWindow = {
             state.revision = revision;
             if (total <= 0 || rows.length === 0) {
                 state.locked = false;
+                state.forceSend = false;
                 if (total <= 0) {
                     state.weights = null;
                     state.measured = null;
                     state.tree = null;
+                    state.capacity = 0;
                     state.estimate = 0;
                 }
                 return;
@@ -235,13 +198,16 @@ export const FlareDataGridVirtualWindow = {
                 }
             }
 
-            // Width changes reflow wrapped text in every row, so the measured heights are stale.
+            // Width changes reflow wrapped text in every row, so the measured heights are stale and
+            // the row that was at the top before the reflow has to stay anchored in place.
+            let reflowAnchor = null;
             const tableEl = wrapperEl.querySelector('table');
             const width = tableEl ? tableEl.getBoundingClientRect().width : wrapperEl.clientWidth;
             if (!resetScale && state.width >= 0 && Math.abs(width - state.width) > 0.5) {
                 state.width = width;
                 state.sent = null;
                 state.pending = null;
+                reflowAnchor = state.anchor;
                 dropScale();
                 recenter = true;
             } else {
@@ -287,15 +253,15 @@ export const FlareDataGridVirtualWindow = {
                 // Rounding the estimate to Float32 keeps the tree and the weights in exact agreement.
                 estimate = Math.fround(estimate);
                 state.estimate = estimate;
-                if (!state.weights || state.weights.length !== total) {
-                    state.weights = new Float32Array(total);
-                    state.measured = new Uint8Array(total);
-                    state.tree = new Float64Array(total + 1);
-                }
-                state.weights.fill(estimate);
+                ensureRowStorage(state, total);
+                state.weights.fill(0);
+                state.weights.fill(estimate, 0, total);
                 state.measured.fill(0);
-                for (let i = 1; i <= total; i++) state.tree[i] = estimate * (i & -i);
+                buildTree(state);
                 state.locked = true;
+                // Report the first geometry even when it matches the server-rendered window, so .NET
+                // knows the measured total and range before the first scroll or append.
+                state.forceSend = true;
             }
 
             const weights = state.weights;
@@ -321,7 +287,7 @@ export const FlareDataGridVirtualWindow = {
                     ratios.push(height / previous);
                 }
             }
-            let rescaleAnchor = null;
+            let rescaleAnchor = reflowAnchor;
             if (changedInView >= 3 && changedInView * 2 >= measuredInView) {
                 ratios.sort((a, b) => a - b);
                 const ratio = ratios[ratios.length >> 1];
@@ -331,7 +297,7 @@ export const FlareDataGridVirtualWindow = {
                     rescaleAnchor = state.anchor;
                     for (let i = 0; i < total; i++) weights[i] *= ratio;
                     state.estimate = Math.fround(state.estimate * ratio);
-                    buildTree();
+                    buildTree(state);
                 }
             }
 
@@ -340,16 +306,17 @@ export const FlareDataGridVirtualWindow = {
                 if (index < 0 || index >= total) continue;
                 const height = heights[i];
                 if (!(height > 0)) continue;
+                const stored = Math.fround(height);
                 const previous = weights[index];
                 if (measured[index] === 1) {
-                    if (Math.abs(previous - height) < 0.1) continue;
-                } else if (Math.abs(previous - height) < 0.05) {
+                    if (Math.abs(previous - stored) < 0.1) continue;
+                } else if (Math.abs(previous - stored) < 0.05) {
                     measured[index] = 1;
                     continue;
                 }
-                weights[index] = height;
+                weights[index] = stored;
                 measured[index] = 1;
-                treeAdd(tree, index, height - previous);
+                treeAdd(tree, index, stored - previous);
             }
 
             const wrapperRect = wrapperEl.getBoundingClientRect();
@@ -404,7 +371,7 @@ export const FlareDataGridVirtualWindow = {
                 };
             }
 
-            const differs = start !== domStart || end !== domEnd
+            const differs = state.forceSend || start !== domStart || end !== domEnd
                 || Math.abs(before - domBefore) > 0.05 || Math.abs(after - domAfter) > 0.05;
             if (!differs) {
                 state.pending = null;
@@ -477,12 +444,10 @@ export const FlareDataGridVirtualWindow = {
         });
         schedule();
     },
-    updateItemSize(wrapperEl, itemSize) {
+    updateItemSize(wrapperEl) {
         const state = states.get(wrapperEl);
         if (!state) return;
-        // The initial height hint only matters before the first measurement; a changed style step or
-        // density reflows the rendered rows, and the scheduled measure reads their new heights.
-        if (Number.isFinite(itemSize) && itemSize > 0) state.itemSize = itemSize;
+        // A changed style step or density reflows the rendered rows; the measure reads their heights.
         state.schedule?.();
     },
     dispose(wrapperEl) {

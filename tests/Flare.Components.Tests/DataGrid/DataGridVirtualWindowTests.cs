@@ -44,6 +44,30 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             if (overscan is not null) p.Add(x => x.OverscanCount, overscan.Value);
         });
 
+    private static RenderFragment EditableColumns() => b =>
+    {
+        b.OpenComponent<FlareColumn<Row>>(0);
+        b.AddAttribute(1, "Title", "Name");
+        b.AddAttribute(2, "Field", (Func<Row, object?>)(r => r.Name));
+        b.AddAttribute(3, "Editable", true);
+        b.CloseComponent();
+    };
+
+    private IRenderedComponent<FlareDataGrid<Row>> RenderEditableVirtualGrid(List<Row>? data = null)
+        => Render<FlareDataGrid<Row>>(p =>
+        {
+            p.Add(x => x.Items, data ?? Data)
+             .Add(x => x.Virtual, true)
+             .Add(x => x.Height, "400px")
+             .Add(x => x.VirtualItemSize, 40f)
+             .Add(x => x.OverscanCount, 5)
+             .Add(x => x.EditMode, DataGridEditMode.Cell)
+             .Add(x => x.Columns, EditableColumns());
+        });
+
+    private static string EditorValue(IRenderedComponent<FlareDataGrid<Row>> cut) =>
+        cut.Find($".{Css.Classes.DataGrid.EditInput} input").GetAttribute("value") ?? "";
+
     [Fact]
     public void FirstRender_EstimatesVisibleRowsFromHeight_AndRendersOneSidedOverscan()
     {
@@ -191,7 +215,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
     }
 
     [Fact]
-    public async Task MeasuredGeometry_IsDroppedWhenTheRowSetChanges()
+    public async Task MeasuredGeometry_IsClampedToTheNewSetWhenTheRowSetShrinks()
     {
         var cut = RenderGrid(height: "400px", itemSize: 40f, overscan: 5);
         await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowGeometry(30, 45, 1200, 38000, 40d));
@@ -209,10 +233,12 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
 
-        // The old geometry belongs to the previous set: the fallback estimate renders instead and
-        // the revision marker moves so JS rebuilds its height cache.
+        // The old geometry belongs to the previous set: the same slice is clamped to the new total
+        // with estimate spacers and the revision marker moves so JS rebuilds its height cache.
         Assert.Equal("100", WindowAttribute(cut, "data-flare-window-total"));
-        Assert.Equal("0", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.Equal("30", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.Contains("height:1200px", SpacerStyle(cut, "before"), StringComparison.Ordinal);
+        Assert.Contains("height:2200px", SpacerStyle(cut, "after"), StringComparison.Ordinal);
         Assert.NotEqual(revision, cut.Find("tr[data-flare-virtual-spacer='before']").GetAttribute("data-flare-window-revision"));
     }
 
@@ -287,5 +313,108 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Columns, Columns()));
         Assert.Equal("1000", WindowAttribute(cut, "data-flare-window-total"));
         Assert.Equal("0", WindowAttribute(cut, "data-flare-window-start"));
+    }
+
+    [Fact]
+    public async Task EmptySet_ForgetsTheLegacyUniformScrollPositionToo()
+    {
+        var cut = RenderGrid(height: "400px", itemSize: 40f, overscan: 5);
+        await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowScroll(500, 10, 40f));
+        Assert.Equal("495", WindowAttribute(cut, "data-flare-window-start"));
+
+        cut.Render(p => p
+            .Add(x => x.Items, new List<Row>())
+            .Add(x => x.Virtual, true)
+            .Add(x => x.Height, "400px")
+            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.OverscanCount, 5)
+            .Add(x => x.Columns, Columns()));
+        Assert.Equal("0", WindowAttribute(cut, "data-flare-window-total"));
+
+        cut.Render(p => p
+            .Add(x => x.Items, Data)
+            .Add(x => x.Virtual, true)
+            .Add(x => x.Height, "400px")
+            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.OverscanCount, 5)
+            .Add(x => x.Columns, Columns()));
+        Assert.Equal("1000", WindowAttribute(cut, "data-flare-window-total"));
+        Assert.Equal("0", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.Contains("R1", cut.FindAll($"tr.{Css.Classes.DataGrid.Row}")[0].TextContent, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ShrinkWhileScrolled_KeepsTheOldWindowClampedToTheNewSet()
+    {
+        var cut = RenderGrid(height: "400px", itemSize: 40f, overscan: 5);
+        await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowGeometry(430, 560, 17200, 17600, 40d));
+
+        var smaller = Data.Take(200).ToList();
+        cut.Render(p => p
+            .Add(x => x.Items, smaller)
+            .Add(x => x.Virtual, true)
+            .Add(x => x.Height, "400px")
+            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.OverscanCount, 5)
+            .Add(x => x.Columns, Columns()));
+
+        Assert.Equal("200", WindowAttribute(cut, "data-flare-window-total"));
+        Assert.Equal("70", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.Equal(130, RowCount(cut));
+        Assert.Contains("height:2800px", SpacerStyle(cut, "before"), StringComparison.Ordinal);
+        Assert.Contains("height:0px", SpacerStyle(cut, "after"), StringComparison.Ordinal);
+        Assert.Contains("R71", cut.FindAll($"tr.{Css.Classes.DataGrid.Row}")[0].TextContent, StringComparison.Ordinal);
+        Assert.Contains("R200", cut.FindAll($"tr.{Css.Classes.DataGrid.Row}")[^1].TextContent, StringComparison.Ordinal);
+
+        var tiny = Data.Take(10).ToList();
+        cut.Render(p => p
+            .Add(x => x.Items, tiny)
+            .Add(x => x.Virtual, true)
+            .Add(x => x.Height, "400px")
+            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.OverscanCount, 5)
+            .Add(x => x.Columns, Columns()));
+        Assert.Equal("10", WindowAttribute(cut, "data-flare-window-total"));
+        Assert.Equal("0", WindowAttribute(cut, "data-flare-window-start"));
+        Assert.Equal(10, RowCount(cut));
+        Assert.Contains("height:0px", SpacerStyle(cut, "after"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task SmallSetWithoutGeometry_CellEditMovesAcrossRenderedRows()
+    {
+        var cut = RenderEditableVirtualGrid(Data.Take(10).ToList());
+        Assert.Equal(10, RowCount(cut));
+        await cut.InvokeAsync(() => cut.Instance.HandleCellActivatedAsync(0, 0, 1, false, false, false, false));
+        Assert.Equal("R1", EditorValue(cut));
+
+        await cut.InvokeAsync(() => cut.Instance.HandleCellEditorKeyAsync("Enter", false));
+        Assert.Equal("R2", EditorValue(cut));
+    }
+
+    [Fact]
+    public async Task AppendOnlyAfterGeometry_KeepsCellEditNavigationWorking()
+    {
+        var cut = RenderEditableVirtualGrid();
+        await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowGeometry(0, 15, 0, 39400, 40d));
+        await cut.InvokeAsync(() => cut.Instance.HandleCellActivatedAsync(0, 0, 1, false, false, false, false));
+        Assert.Equal("R1", EditorValue(cut));
+        await cut.InvokeAsync(() => cut.Instance.HandleCellEditorKeyAsync("Enter", false));
+        Assert.Equal("R2", EditorValue(cut));
+
+        var appended = new List<Row>(Data);
+        appended.AddRange(Enumerable.Range(1001, 200).Select(i => new Row($"R{i}", i)));
+        cut.Render(p => p
+            .Add(x => x.Items, appended)
+            .Add(x => x.Virtual, true)
+            .Add(x => x.Height, "400px")
+            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.OverscanCount, 5)
+            .Add(x => x.EditMode, DataGridEditMode.Cell)
+            .Add(x => x.Columns, EditableColumns()));
+        Assert.Equal("1200", WindowAttribute(cut, "data-flare-window-total"));
+
+        await cut.InvokeAsync(() => cut.Instance.HandleCellEditorKeyAsync("Enter", false));
+        Assert.Equal("R3", EditorValue(cut));
     }
 }

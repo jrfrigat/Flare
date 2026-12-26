@@ -6,10 +6,11 @@
 
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <div style="inline-size:760px;padding:1rem">
+        <button id="toggle-width" type="button" @onclick="ToggleWidth">Toggle name width</button>
         <div id="variable-grid">
             <FlareDataGrid Items="@_rows" PageSize="0" Height="360px" Virtual="true" Dense="true" OverscanCount="6">
                 <Columns>
-                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="220px" />
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="@_nameWidth" />
                     <FlareColumn Title="Details" Field="@(r => r.Details)" Width="320px" />
                     <FlareColumn Title="Score" Field="@(r => r.Score)" Width="80px" />
                 </Columns>
@@ -19,6 +20,10 @@
 </FlareThemeProvider>
 
 @code {
+    private string _nameWidth = "220px";
+
+    private void ToggleWidth() => _nameWidth = _nameWidth == "220px" ? "140px" : "220px";
+
     private sealed class Row
     {
         public string Name { get; set; } = "";

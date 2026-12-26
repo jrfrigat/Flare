@@ -298,6 +298,34 @@ public sealed class DataGridVirtualWindowBrowserTests(BrowserFixture fixture) : 
     }
 
     [Fact]
+    public async Task ColumnResizeWhileScrolled_KeepsTheTopRowAnchoredAndCovered()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/datagrid-virtual-window");
+        await page.WaitForSelectorAsync("[data-flare-theme]");
+        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
+        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await page.WaitForSelectorAsync($"#variable-grid tbody tr.{DataGrid.Row}");
+        await WaitSettledAsync(page);
+        await ResetSettleAsync(page);
+        await page.EvaluateAsync("(classes) => { const w = document.querySelector('#variable-grid .' + classes[0]); w.scrollTop = w.scrollHeight * 0.5; }", Classes);
+        await WaitSettledAsync(page);
+        var before = await ReadStateAsync(page);
+        AssertWindowSane(before, "before resize");
+
+        await ResetSettleAsync(page);
+        await page.ClickAsync("#toggle-width");
+        await WaitSettledAsync(page);
+        var after = await ReadStateAsync(page);
+        AssertWindowSane(after, "after resize");
+        Assert.Equal(before.FirstVisible, after.FirstVisible);
+        Assert.Equal(before.FirstVisibleText, after.FirstVisibleText);
+        Assert.True(after.ScrollHeight > before.ScrollHeight * 1.05,
+            $"The narrower name column did not grow the extent: {before.ScrollHeight} -> {after.ScrollHeight}.");
+    }
+
+    [Fact]
     public async Task Fling_KeepsVariableHeightRowsCoveredAndTheScrollHeightStable()
     {
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });

@@ -286,6 +286,70 @@ public sealed class DataGridVirtualStreamingBrowserTests(BrowserFixture fixture)
     }
 
     [Fact]
+    public async Task ShrinkWhileScrolled_KeepsTheWindowAndCoverage()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
+        var page = await context.NewPageAsync();
+        var errors = new List<string>();
+        page.PageError += (_, error) => errors.Add(error);
+        await OpenAsync(page, fixture, "#stream-grid");
+        await ScrollToFractionAsync(page, "#stream-grid", 0.4);
+        var before = await ReadStateAsync(page, "#stream-grid");
+        Assert.True(before.FirstVisible > 300, $"Expected to be scrolled into the set, got firstVisible={before.FirstVisible}.");
+
+        await StartRecorderAsync(page, "#stream-grid");
+        await page.ClickAsync("#stream-shrink");
+        await WaitTotalAsync(page, "#stream-grid", "450");
+        await ResetSettleAsync(page);
+        await WaitSettledAsync(page, "#stream-grid");
+        var frames = await StopRecorderAsync(page);
+
+        var after = await ReadStateAsync(page, "#stream-grid");
+        Assert.Equal(450, after.Total);
+        Assert.True(after.Covers, "The grid does not cover the viewport after shrinking.");
+        Assert.True(after.Contiguous, "The grid has non-contiguous row indexes after shrinking.");
+        Assert.True(after.FirstVisible > 300, $"Expected the scroll position to stay in place, got firstVisible={after.FirstVisible}.");
+        Assert.StartsWith($"Row {after.FirstVisible + 1:0000}", after.FirstText, StringComparison.Ordinal);
+        AssertFramesCovered(frames, before.ScrollTop, "shrink");
+        Assert.Empty(errors);
+    }
+
+    [Fact]
+    public async Task RepeatedAppends_KeepTheWindowCoveredAndTheVisibleRowsInPlace()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
+        var page = await context.NewPageAsync();
+        var errors = new List<string>();
+        page.PageError += (_, error) => errors.Add(error);
+        await OpenAsync(page, fixture, "#stream-grid");
+        await ScrollToFractionAsync(page, "#stream-grid", 0.4);
+        var before = await ReadStateAsync(page, "#stream-grid");
+        Assert.True(before.FirstVisible > 200, $"Expected to be scrolled into the set, got firstVisible={before.FirstVisible}.");
+
+        await StartRecorderAsync(page, "#stream-grid");
+        for (var batch = 1; batch <= 5; batch++)
+        {
+            await page.ClickAsync("#stream-append");
+            await WaitTotalAsync(page, "#stream-grid", (1000 + batch * 100).ToString());
+        }
+        await ResetSettleAsync(page);
+        await WaitSettledAsync(page, "#stream-grid");
+        var frames = await StopRecorderAsync(page);
+
+        var after = await ReadStateAsync(page, "#stream-grid");
+        Assert.Equal(1500, after.Total);
+        Assert.True(after.Covers, "The grid does not cover the viewport after the appends.");
+        Assert.True(after.Contiguous, "The grid has non-contiguous row indexes after the appends.");
+        Assert.Equal(before.FirstVisible, after.FirstVisible);
+        Assert.Equal(before.FirstText, after.FirstText);
+        Assert.Equal(before.WindowStart, after.WindowStart);
+        Assert.True(Math.Abs(after.ScrollTop - before.ScrollTop) <= 1,
+            $"scrollTop moved from {before.ScrollTop} to {after.ScrollTop}.");
+        AssertFramesCovered(frames, before.ScrollTop, "repeated append");
+        Assert.Empty(errors);
+    }
+
+    [Fact]
     public async Task ClearAndRefill_StayStillAndRestartCoveredAtTheTop()
     {
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });

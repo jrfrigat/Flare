@@ -12,6 +12,7 @@
             <button id="stream-append" type="button" @onclick="Append">Append 100</button>
             <button id="stream-clear" type="button" @onclick="Clear">Clear</button>
             <button id="stream-replace" type="button" @onclick="Replace">Replace</button>
+            <button id="stream-shrink" type="button" @onclick="Shrink">Shrink to 450</button>
             <button id="stream-toggle-dense" type="button" @onclick="ToggleDense">Toggle dense</button>
             <button id="stream-var-append" type="button" @onclick="AppendVariable">Var append 40</button>
         </div>
@@ -102,6 +103,11 @@
     }
 
     private void Clear() => _rows = [];
+
+    private void Shrink()
+    {
+        if (_rows.Count > 450) _rows = _rows.Take(450).ToList();
+    }
 
     private void ToggleDense() => _dense = !_dense;
 
