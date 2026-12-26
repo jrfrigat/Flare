@@ -676,10 +676,12 @@ thead th.flare-datagrid__th { height: var(--_dg-header-height); }
    active (focus) cell gets a solid primary outline. */
 /* Not the selected layer: an Excel-style range is a different state from a selected row, and saying
    so with one token would assert they are the same. It gets its own DataGrid paint. */
-.flare-datagrid__cell--range {
+.flare-datagrid__cell--range,
+.flare-datagrid__cell--preview-range {
   background: var(--flare-datagrid-range-layer);
 }
-.flare-datagrid__cell--active {
+.flare-datagrid__cell--active,
+.flare-datagrid__cell--preview-active {
   outline: var(--flare-datagrid-active-cell-outline);
   outline-offset: -2px;
 }

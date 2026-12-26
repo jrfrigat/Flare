@@ -59,4 +59,15 @@ public interface IDataGridJsService
     /// <summary>Detaches the scroll-driven virtual row window from <paramref name="wrapper"/>.</summary>
     /// <param name="wrapper">The grid's scroll container.</param>
     ValueTask DisposeVirtualWindowAsync(ElementReference wrapper) => ValueTask.CompletedTask;
+
+    /// <summary>Attaches delegated cell-range mouse selection to <paramref name="table"/>.</summary>
+    /// <param name="table">The grid's table element.</param>
+    /// <param name="dotNetRef">Receiver for <c>OnCellRangeSelected</c> with the start and end cell
+    /// coordinates and the Shift state.</param>
+    ValueTask InitCellSelectionAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
+        ElementReference table, DotNetObjectReference<T> dotNetRef) where T : class => ValueTask.CompletedTask;
+
+    /// <summary>Detaches delegated cell-range mouse selection from <paramref name="table"/>.</summary>
+    /// <param name="table">The grid's table element.</param>
+    ValueTask DisposeCellSelectionAsync(ElementReference table) => ValueTask.CompletedTask;
 }

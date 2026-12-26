@@ -50,4 +50,13 @@ public sealed class DataGridJsService : FlareJsModule, IDataGridJsService
     /// <inheritdoc />
     public ValueTask DisposeVirtualWindowAsync(ElementReference wrapper) =>
         InvokeVoidAsync("FlareDataGrid.disposeVirtualWindow", wrapper);
+
+    /// <inheritdoc />
+    public ValueTask InitCellSelectionAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
+        ElementReference table, DotNetObjectReference<T> dotNetRef) where T : class
+        => InvokeVoidAsync("FlareDataGrid.initCellSelection", table, dotNetRef);
+
+    /// <inheritdoc />
+    public ValueTask DisposeCellSelectionAsync(ElementReference table) =>
+        InvokeVoidAsync("FlareDataGrid.disposeCellSelection", table);
 }

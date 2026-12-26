@@ -91,9 +91,10 @@
                aria-colcount="@_totalColumnCount"
                data-flare-grid-shortcuts="@GridShortcutMode"
                data-flare-grid-range="@(HasClipboardRange ? "" : null)"
-               @onkeydown="HandleGridKeyDown"
-               @onmouseup="OnCellMouseUp"
-               @onmouseleave="OnCellMouseUp">
+               data-flare-cell-anchor-row="@(CellSelection && _anchorRow >= 0 ? _anchorRow : (int?)null)"
+               data-flare-cell-anchor-col="@(CellSelection && _anchorCol >= 0 ? _anchorCol : (int?)null)"
+               data-flare-cell-all="@(_allCellRowCount > 0 ? "1" : null)"
+               @onkeydown="HandleGridKeyDown">
             <thead data-flare-drop="@ColumnZone"
                    data-flare-drag-group="@ColumnZone"
                    data-flare-drop-placement="between">
@@ -214,6 +215,7 @@
                     <tr @key="(RowKey is null ? null : rowKey)"
                         role="row"
                         aria-rowindex="@(_rowIndexOffset + rowIdx + 2)"
+                        data-flare-row="@(CellSelection ? rowIdx : (int?)null)"
                         aria-selected="@(SelectionMode == SelectionMode.None ? null : selected ? "true" : "false")"
                         aria-level="@(_treeMode ? (TreeDepthOf(item) + 1).ToString() : null)"
                         aria-expanded="@(_treeMode && HasTreeChildren(item) ? (IsExpanded(item) ? "true" : "false") : null)"
@@ -250,7 +252,6 @@
                                     CellSelection && isFocusCell ? " " + Css.Classes.DataGrid.CellActive : "")
                                 : baseClass;
                             if (col.ClassFunc?.Invoke(item) is { Length: > 0 } extraCellClass) cellClass += " " + extraCellClass;
-                            var (mouseDown, mouseEnter) = selectable ? CellMouseHandlers(rowIdx, colIdx) : default;
                             var styleFunc = col.StyleFunc;
                             var cellStyle = styleFunc is null && !_treeMode
                                 ? null
@@ -259,10 +260,9 @@
                             <td role="gridcell" class="@cellClass"
                                 aria-selected="@(selectable ? (inRange ? "true" : "false") : null)"
                                 data-label="@(_stacked && !string.IsNullOrWhiteSpace(col.Title) ? col.Title : null)"
+                                data-flare-no-select="@(CellSelection && !selectable ? "true" : null)"
                                 style="@cellStyle"
-                                tabindex="@(isFocusCell ? "0" : "-1")"
-                                @onmousedown="@mouseDown"
-                                @onmouseenter="@mouseEnter">
+                                tabindex="@(isFocusCell ? "0" : "-1")">
                                 @if (colIdx == 0 && rowState != TableRowState.None)
                                 {
                                     @RowStateLabel(rowState)

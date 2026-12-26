@@ -1,6 +1,7 @@
 using Flare.Components.Resources;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
 using System.Globalization;
 using System.Reflection;
 
@@ -12,39 +13,64 @@ public partial class FlareDataGrid<TItem>
     // Anchor of the current cell-range selection (the active cell is _focusRow/_focusCol). -1 = none.
     private int _anchorRow = -1;
     private int _anchorCol = -1;
-    // True while the mouse button is held to drag-select a cell range.
-    private bool _dragSelecting;
+    private string? _cellSelectionTableId;
+    private DotNetObjectReference<CellSelectionReceiver>? _cellSelectionRef;
 
-    private (EventCallback<MouseEventArgs> Down, EventCallback<MouseEventArgs> Enter) CellMouseHandlers(int row, int column) =>
-        (EventCallback.Factory.Create<MouseEventArgs>(this, e => OnCellMouseDown(row, column, e)),
-            EventCallback.Factory.Create<MouseEventArgs>(this, () => OnCellMouseEnter(row, column)));
-
-    // Mouse down on a cell: start (or, with Shift, extend) a cell-range selection.
-    private void OnCellMouseDown(int row, int col, MouseEventArgs e)
+    private sealed class CellSelectionReceiver(FlareDataGrid<TItem> owner)
     {
-        if (!CellSelection || e.Button != 0) return;
-        var start = _allCellRowCount > 0 || !e.ShiftKey || _anchorRow < 0;
+        [JSInvokable]
+        public Task OnCellRangeSelected(int startRow, int startCol, int endRow, int endCol, bool shift) =>
+            owner.CommitCellRangeSelectionAsync(startRow, startCol, endRow, endCol, shift);
+    }
+
+    private async Task EnsureCellSelectionAsync()
+    {
+        if (!CellSelection) return;
+        var id = _tableRef.Id;
+        if (string.IsNullOrEmpty(id) || id == _cellSelectionTableId) return;
+        _cellSelectionRef ??= DotNetObjectReference.Create(new CellSelectionReceiver(this));
+        try
+        {
+            await Grid.InitCellSelectionAsync(_tableRef, _cellSelectionRef);
+            _cellSelectionTableId = id;
+        }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+    }
+
+    private async Task DisposeCellSelectionAsync()
+    {
+        if (_cellSelectionTableId is null) return;
+        _cellSelectionTableId = null;
+        try { await Grid.DisposeCellSelectionAsync(_tableRef); }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+    }
+
+    // Called once by the delegated JS selection when the drag ends: apply the same anchor/focus rules
+    // the per-cell handlers used to apply on mousedown and enter, but with one render at the end.
+    internal Task CommitCellRangeSelectionAsync(int startRow, int startCol, int endRow, int endCol, bool shift) => InvokeAsync(() =>
+    {
+        if (!CellSelection) return;
+        var rows = _pageItems;
+        var columns = _visibleColumns;
+        if (rows.Count == 0 || columns.Count == 0) return;
+        if (startRow < 0 || startRow >= rows.Count || endRow < 0 || endRow >= rows.Count) return;
+        if (startCol < 0 || startCol >= columns.Count || endCol < 0 || endCol >= columns.Count) return;
+        if (columns[startCol].ExcludeFromCellSelection || columns[endCol].ExcludeFromCellSelection) return;
+        var start = _allCellRowCount > 0 || !shift || _anchorRow < 0 || _anchorCol < 0;
         _allCellRowCount = 0;
-        _focusRow = row;
-        _focusCol = col;
+        _focusRow = endRow;
+        _focusCol = endCol;
         if (start)
         {
-            _anchorRow = row;
-            _anchorCol = col;
+            _anchorRow = startRow;
+            _anchorCol = startCol;
         }
-        _dragSelecting = true;
-    }
-
-    // Mouse entering a cell while dragging extends the range to it (anchor stays put).
-    private void OnCellMouseEnter(int row, int col)
-    {
-        if (!_dragSelecting) return;
-        _focusRow = row;
-        _focusCol = col;
         StateHasChanged();
-    }
-
-    private void OnCellMouseUp() => _dragSelecting = false;
+    });
 
     // True when (rowIdx, colIdx) is inside the active cell-range rectangle (CellSelection only).
     private bool InCellRange(int rowIdx, int colIdx)

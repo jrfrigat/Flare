@@ -1,3 +1,4 @@
+using Flare.Css.Classes;
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
 
@@ -111,5 +112,59 @@ public sealed class DataGridCellSelectionAriaTests(BrowserFixture fixture) : ICl
 
         await Expect(page.Locator("td[aria-selected='true']")).ToHaveCountAsync(0);
         await Expect(page.Locator("td[aria-selected='false']")).ToHaveCountAsync(6);
+    }
+
+    [Fact]
+    public async Task MouseDrag_PreviewsTheRangeLocallyAndCommitsOnceOnMouseUp()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 1000, Height = 800 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
+        var grid = page.GetByRole(AriaRole.Grid);
+        await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        var cells = grid.Locator("tbody td[role='gridcell']");
+        var from = await cells.Nth(0).BoundingBoxAsync();
+        var to = await cells.Nth(3).BoundingBoxAsync();
+        Assert.NotNull(from);
+        Assert.NotNull(to);
+
+        await page.Mouse.MoveAsync(from!.X + from.Width / 2, from.Y + from.Height / 2);
+        await page.Mouse.DownAsync();
+        await page.Mouse.MoveAsync(to!.X + to.Width / 2, to.Y + to.Height / 2, new() { Steps = 4 });
+        await Expect(grid.Locator($"td.{DataGrid.CellRange}")).ToHaveCountAsync(0);
+        await Expect(grid.Locator($"tbody td.{DataGrid.CellPreviewRange}")).ToHaveCountAsync(4);
+        await Expect(grid.Locator($"tbody td.{DataGrid.CellPreviewActive}")).ToHaveCountAsync(1);
+        await Expect(grid.Locator("td[aria-selected='true']")).ToHaveCountAsync(0);
+
+        await page.Mouse.UpAsync();
+        await Expect(grid.Locator("td[aria-selected='true']")).ToHaveCountAsync(4);
+        await Expect(grid.Locator($"td.{DataGrid.CellRange}")).ToHaveCountAsync(4);
+        await Expect(grid.Locator($"td.{DataGrid.CellActive}")).ToHaveCountAsync(1);
+        await Expect(grid.Locator($"tbody td.{DataGrid.CellPreviewRange}, tbody td.{DataGrid.CellPreviewActive}")).ToHaveCountAsync(0);
+    }
+
+    [Fact]
+    public async Task ShiftClick_ExtendsTheRangeFromThePreviousAnchor()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 1000, Height = 800 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
+        var grid = page.GetByRole(AriaRole.Grid);
+        await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        var cells = grid.Locator("tbody td[role='gridcell']");
+        await cells.Nth(0).ClickAsync();
+        await Expect(grid.Locator("td[aria-selected='true']")).ToHaveCountAsync(1);
+
+        await page.Keyboard.DownAsync("Shift");
+        await cells.Nth(3).ClickAsync();
+        await page.Keyboard.UpAsync("Shift");
+        await Expect(grid.Locator("td[aria-selected='true']")).ToHaveCountAsync(4);
+        await Expect(cells.Nth(3)).ToHaveClassAsync(new System.Text.RegularExpressions.Regex(DataGrid.CellActive));
     }
 }

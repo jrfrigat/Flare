@@ -12,6 +12,7 @@
 import { all, listen, registry, scrollParent } from './flare-dom.js';
 import { startDrag } from './flare-drag.js';
 import { FlareDataGridVirtualWindow } from './flare-datagrid-virtual-window.js';
+import { FlareDataGridCellSelection } from './flare-datagrid-cell-selection.js';
 export { flareTimeColumns } from './flare-time-columns.js';
 
 export const flareOtp = {
@@ -319,6 +320,12 @@ export const FlareDataGrid = {
     },
     disposeVirtualWindow(wrapperEl) {
         FlareDataGridVirtualWindow.dispose(wrapperEl);
+    },
+    initCellSelection(tableEl, dotNetRef) {
+        FlareDataGridCellSelection.init(tableEl, dotNetRef);
+    },
+    disposeCellSelection(tableEl) {
+        FlareDataGridCellSelection.dispose(tableEl);
     },
 };
 

@@ -865,6 +865,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         }
 
         await EnsureGridShortcutsAsync();
+        await EnsureCellSelectionAsync();
 
         // Resize handles and frozen-column offsets only change with the column layout (set, order,
         // visibility, width), so sync them when the layout signature changes - not on every render.
@@ -976,9 +977,11 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         await DisposePresentationWatchAsync();
         await DisposeInfiniteObserverAsync();
         await DisposeVirtualWindowAsync();
+        await DisposeCellSelectionAsync();
         _infiniteRef?.Dispose();
         _resizeRef?.Dispose();
         _shortcutsRef?.Dispose();
+        _cellSelectionRef?.Dispose();
         await base.DisposeAsync();
     }
 
