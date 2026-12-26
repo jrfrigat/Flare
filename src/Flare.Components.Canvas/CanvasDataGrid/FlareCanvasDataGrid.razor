@@ -1,0 +1,89 @@
+@namespace Flare.Components
+@typeparam TItem
+@inherits FlareContainerBase
+
+<div class="@_rootClass" style="@_rootStyle" @attributes="AdditionalAttributes" @ref="_hostRef">
+    <div class="@Css.Classes.CanvasDataGrid.Viewport">
+        @* The scroller carries the native scrollbars, the wheel and touch gestures and keyboard focus.
+           The canvas above it has pointer-events: none, so every gesture reaches this element and the
+           renderer maps the pointer position to a cell. *@
+        <div class="@Css.Classes.CanvasDataGrid.Scroller"
+             data-flare-cgd-scroller
+             tabindex="0"
+             role="grid"
+             aria-label="@AriaLabel"
+             aria-rowcount="@RowCount"
+             aria-colcount="@_gridColumns.Count"
+             aria-multiselectable="@(CellSelection ? "true" : "false")"
+             aria-activedescendant="@_activeCellId">
+            <div class="@Css.Classes.CanvasDataGrid.Spacer" data-flare-cgd-spacer></div>
+        </div>
+        <canvas class="@Css.Classes.CanvasDataGrid.Canvas" data-flare-cgd-canvas aria-hidden="true"></canvas>
+        @if (_filterIndices.Count > 0)
+        {
+            <div class="@Css.Classes.CanvasDataGrid.Filters" data-flare-cgd-filters>
+                @foreach (var index in _filterIndices)
+                {
+                    var col = _gridColumns[index];
+                    var colIndex = index;
+                    <div class="@Css.Classes.CanvasDataGrid.FilterCell @Css.Classes.Input.VariantOutlined" data-flare-cgd-col="@colIndex">
+                        <DataGridFilterInput Type="@FilterInputType(col)" Size="@ChromeSize" DebounceMs="300"
+                                             Value="@FilterText(col)" ValueChanged="@(value => OnFilterInputAsync(colIndex, value))" />
+                    </div>
+                }
+            </div>
+        }
+        @if (RowCount == 0 && EmptyStateContent is not null)
+        {
+            <div class="@Css.Classes.CanvasDataGrid.Empty">@EmptyStateContent</div>
+        }
+        <div class="@Css.Classes.CanvasDataGrid.EditorHost" data-flare-cgd-editor></div>
+    </div>
+
+    @* Visually hidden cell named by aria-activedescendant: the screen reader reads the active cell
+       through it without a DOM node per drawn cell. *@
+    <div id="@_activeCellId" class="@Css.Classes.CanvasDataGrid.ActiveCell @Css.Classes.Visually.Hidden"
+         data-flare-cgd-active role="gridcell" aria-live="polite"></div>
+
+    @* The style probe wears the real Flare DataGrid classes and modifiers. The browser resolves every
+       theme token and user override for it, and the canvas renderer reads those computed values: the
+       stylesheet stays the single source of the grid's look. Hidden and out of flow so it never takes
+       layout space or receives input. *@
+    <div class="@Css.Classes.CanvasDataGrid.Probe" data-flare-cgd-probe aria-hidden="true">
+        <div class="@Css.Classes.DataGrid.Root @_probeModifiers">
+            <div class="@Css.Classes.DataGrid.Wrapper">
+                <table class="@Css.Classes.DataGrid.Table @_tableSizeClass">
+                    <thead>
+                        <tr class="@Css.Classes.DataGrid.Row">
+                            <th class="@Css.Classes.DataGrid.Th @Css.Classes.DataGrid.ThSortable" data-probe="th">
+                                <span class="@Css.Classes.DataGrid.ThContent" data-probe="thContent">
+                                    <span class="@Css.Classes.DataGrid.ThLabel">Header</span>
+                                    <span class="@Css.Classes.DataGrid.SortIcon" data-probe="sortIcon"></span>
+                                </span>
+                            </th>
+                        </tr>
+                        <tr class="@Css.Classes.DataGrid.FilterRow">
+                            <th class="@Css.Classes.DataGrid.FilterTh" data-probe="filterTh">Filter</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="@Css.Classes.DataGrid.Row" data-probe="rowNormal"><td class="@Css.Classes.DataGrid.Td" data-probe="cell">Cell</td></tr>
+                        <tr class="@Css.Classes.DataGrid.Row" data-probe="rowEven"><td class="@Css.Classes.DataGrid.Td">Cell</td></tr>
+                        <tr class="@Css.Classes.DataGrid.Row @Css.Classes.DataGrid.RowSelected" data-probe="rowSelected"><td class="@Css.Classes.DataGrid.Td">Cell</td></tr>
+                        <tr class="@Css.Classes.DataGrid.Row"><td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.CellRange" data-probe="cellRange">Cell</td></tr>
+                        <tr class="@Css.Classes.DataGrid.Row"><td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.CellActive" data-probe="cellActive">Cell</td></tr>
+                        <tr class="@Css.Classes.DataGrid.Row"><td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdFrozen" data-probe="cellFrozen">Cell</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeHover" data-probe="hoverLayer"></span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeSelectedHover" data-probe="selectedHoverLayer"></span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeSortableHover" data-probe="sortableHover"></span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeResize" data-probe="resizeSize"></span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeResizeLine" data-probe="resizeLine"></span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeResizeLineActive" data-probe="resizeLineActive"></span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeDivider" data-probe="divider"></span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeSortSize" data-probe="sortSize"></span>
+    </div>
+</div>

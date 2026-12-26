@@ -3477,6 +3477,60 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Canvas Data Grid.
+        /// </summary>
+        public static string CanvasDataGrid_Title {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на A flat table drawn on one canvas: sorting, filtering, resizing and inline editing over very large data sets, styled by the theme tokens..
+        /// </summary>
+        public static string CanvasDataGrid_Subtitle {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_Subtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Sorting, filtering, resizing and editing.
+        /// </summary>
+        public static string CanvasDataGrid_BasicTitle {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_BasicTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Click a header to sort, type in a filter field, drag a header edge to resize, double-click a cell to edit, and drag across cells to select a range for copying..
+        /// </summary>
+        public static string CanvasDataGrid_BasicDesc {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_BasicDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Very large data sets.
+        /// </summary>
+        public static string CanvasDataGrid_LargeTitle {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_LargeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 100 000 rows and 20 columns: only the visible cells are requested and drawn, so scrolling stays flat whatever the total size..
+        /// </summary>
+        public static string CanvasDataGrid_LargeDesc {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_LargeDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Select rows and choose Edit selected to edit several records at once; the batch toolbar saves or cancels them together with EditMode.Batch..
         /// </summary>
         public static string DataGrid_BatchEditingDesc {

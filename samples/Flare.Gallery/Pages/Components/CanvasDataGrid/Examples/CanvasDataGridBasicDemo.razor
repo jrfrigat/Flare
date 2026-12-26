@@ -1,0 +1,80 @@
+<FlareCanvasDataGrid TItem="Row" Items="_rows" Columns="_columns" Height="420px" Dense="true"
+                     Striped="true" Hoverable="true" Bordered="true" AriaLabel="Canvas data grid demo" />
+
+@code {
+    private sealed class Row
+    {
+        public int Id { get; init; }
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+        public string City { get; set; } = "";
+        public decimal Score { get; set; }
+        public bool Active { get; init; }
+    }
+
+    private static readonly string[] Names =
+    [
+        "Ada Lovelace", "Alan Turing", "Grace Hopper", "Linus Torvalds",
+        "Margaret Hamilton", "Tim Berners-Lee", "Barbara Liskov", "Donald Knuth",
+    ];
+    private static readonly string[] Roles = ["Engineer", "Designer", "Analyst", "Manager"];
+    private static readonly string[] Cities = ["London", "Berlin", "Paris", "Prague", "Warsaw", "Vienna"];
+
+    private readonly Row[] _rows = BuildRows();
+    private readonly List<CanvasGridColumn<Row>> _columns = [];
+
+    protected override void OnInitialized()
+    {
+        _columns.AddRange(
+        [
+            new CanvasGridColumn<Row>
+            {
+                Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = 56,
+                Frozen = true, ExcludeFromCellSelection = true,
+            },
+            new CanvasGridColumn<Row>
+            {
+                Id = "name", Title = "Name", Value = r => r.Name, Sortable = true, Filterable = true, Resizable = true,
+                Editable = true, Width = 180, SetValue = (r, v) => r.Name = v is string s ? s : r.Name,
+            },
+            new CanvasGridColumn<Row>
+            {
+                Id = "role", Title = "Role", Value = r => r.Role, Sortable = true, Filterable = true, Resizable = true,
+                Editable = true, Width = 140, SetValue = (r, v) => r.Role = v is string s ? s : r.Role,
+            },
+            new CanvasGridColumn<Row>
+            {
+                Id = "city", Title = "City", Value = r => r.City, Sortable = true, Filterable = true, Resizable = true, Width = 140,
+            },
+            new CanvasGridColumn<Row>
+            {
+                Id = "score", Title = "Score", Value = r => r.Score, Type = ColumnDataType.Number, Format = "N1",
+                Sortable = true, Resizable = true, Editable = true, Width = 100,
+                SetValue = (r, v) => r.Score = v is decimal d ? d : r.Score,
+            },
+            new CanvasGridColumn<Row>
+            {
+                Id = "active", Title = "Active", Value = r => r.Active ? "Yes" : "No", Sortable = true, Filterable = true,
+                Resizable = true, Width = 90,
+            },
+        ]);
+    }
+
+    private static Row[] BuildRows()
+    {
+        var rows = new Row[250];
+        for (var i = 0; i < rows.Length; i++)
+        {
+            rows[i] = new Row
+            {
+                Id = i + 1,
+                Name = Names[i % Names.Length],
+                Role = Roles[(i / 2) % Roles.Length],
+                City = Cities[i % Cities.Length],
+                Score = Math.Round(50m + (i * 37 % 500) / 10m, 1),
+                Active = i % 3 != 0,
+            };
+        }
+        return rows;
+    }
+}

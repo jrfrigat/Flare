@@ -29,6 +29,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareButton`](components/flare-components-flarebutton.md)
 - [`FlareButtonGroup`](components/flare-components-flarebuttongroup.md)
 - [`FlareCalendar`](components/flare-components-flarecalendar.md)
+- [`FlareCanvasDataGrid`](components/flare-components-flarecanvasdatagrid.md)
 - [`FlareCaptionButton`](components/flare-components-ide-flarecaptionbutton.md) — A title-bar button for a window command. It renders the built-in FlareIcons glyph for Kind by default; a host may supply any FlareIcon provider or custom ChildContent instead. Its size and visual states use base theme tokens. Hosts can override individual --flare-caption-* variables on the title-bar container. Pressing the button stops mousedown propagation so the title bar does not start dragging. OnMouseDown lets the host observe the press.
 - [`FlareCard`](components/flare-components-flarecard.md)
 - [`FlareCardActions`](components/flare-components-flarecardactions.md)

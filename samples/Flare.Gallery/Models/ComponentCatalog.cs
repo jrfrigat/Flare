@@ -173,6 +173,7 @@ public static class ComponentCatalog
         new ComponentEntry("components/virtual-list",      "Virtual List",            "VirtualList_Title",     ComponentGroup.DataDisplay),
 
         new ComponentEntry("components/datagrid",          "Data Grid",               "DataGrid_Title",        ComponentGroup.DataGrid),
+        new ComponentEntry("components/canvas-datagrid",   "Canvas Data Grid",        "CanvasDataGrid_Title",  ComponentGroup.DataGrid),
         new ComponentEntry("components/table",             "Table",                   "Table_Title",           ComponentGroup.DataGrid),
 
         new ComponentEntry("components/calendar",          "Calendar",                "Calendar_Title",        ComponentGroup.DateTime),

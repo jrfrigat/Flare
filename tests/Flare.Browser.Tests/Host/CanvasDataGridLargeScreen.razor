@@ -1,0 +1,52 @@
+@page "/canvas-datagrid-large"
+
+@* 200 000 rows by 40 columns for the canvas grid's large-data browser test: cell text is generated on
+   demand, so only the visible window ever allocates strings. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="padding: 1rem; inline-size: 820px">
+        <div id="canvas-grid">
+            <FlareCanvasDataGrid TItem="LargeRow"
+                                 Items="_rows"
+                                 Columns="_columns"
+                                 Height="420px"
+                                 Dense="true"
+                                 Striped="true"
+                                 Hoverable="true"
+                                 AriaLabel="Large canvas data grid" />
+        </div>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class LargeRow(int id)
+    {
+        public int Id { get; } = id;
+
+        public string Cell(int column) => FormattableString.Invariant($"{Id}:{column}");
+    }
+
+    private readonly LargeRow[] _rows = Enumerable.Range(1, 200_000).Select(i => new LargeRow(i)).ToArray();
+    private readonly List<CanvasGridColumn<LargeRow>> _columns = [];
+
+    protected override void OnInitialized()
+    {
+        _columns.Add(new CanvasGridColumn<LargeRow>
+        {
+            Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = 60,
+            Frozen = true, ExcludeFromCellSelection = true,
+        });
+        for (var i = 0; i < 39; i++)
+        {
+            var index = i;
+            _columns.Add(new CanvasGridColumn<LargeRow>
+            {
+                Id = "c" + index,
+                Title = "Column " + (index + 1),
+                Value = r => r.Cell(index),
+                Sortable = true,
+                Width = 120,
+            });
+        }
+    }
+}

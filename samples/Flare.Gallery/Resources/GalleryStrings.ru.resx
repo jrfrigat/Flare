@@ -1050,6 +1050,24 @@
   <data name="DataGrid_BasicDesc" xml:space="preserve">
     <value>Минимальная таблица с сортировкой и пагинацией.</value>
   </data>
+  <data name="CanvasDataGrid_Title" xml:space="preserve">
+    <value>Canvas-грид</value>
+  </data>
+  <data name="CanvasDataGrid_Subtitle" xml:space="preserve">
+    <value>Плоская таблица, нарисованная на одном canvas: сортировка, фильтрация, ресайз и редактирование ячеек на очень больших наборах данных, оформленная токенами темы.</value>
+  </data>
+  <data name="CanvasDataGrid_BasicTitle" xml:space="preserve">
+    <value>Сортировка, фильтрация, ресайз и редактирование</value>
+  </data>
+  <data name="CanvasDataGrid_BasicDesc" xml:space="preserve">
+    <value>Клик по заголовку сортирует, поле под ним фильтрует, перетаскивание границы меняет ширину колонки, двойной клик редактирует ячейку, протаскивание выделяет диапазон для копирования.</value>
+  </data>
+  <data name="CanvasDataGrid_LargeTitle" xml:space="preserve">
+    <value>Очень большие наборы данных</value>
+  </data>
+  <data name="CanvasDataGrid_LargeDesc" xml:space="preserve">
+    <value>100 000 строк и 20 колонок: запрашиваются и рисуются только видимые ячейки, поэтому прокрутка остается ровной при любом общем размере.</value>
+  </data>
   <data name="DataGrid_AppearanceTitle" xml:space="preserve">
     <value>Внешний вид</value>
   </data>

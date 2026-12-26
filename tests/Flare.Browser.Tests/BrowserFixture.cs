@@ -1,5 +1,6 @@
 using Flare.Components.IDE;
 using Flare.Components.Gantt;
+using Flare.Components.Canvas;
 using System.Globalization;
 using Flare.Browser.Tests.Host;
 using Flare.Extensions;
@@ -55,6 +56,7 @@ public sealed class BrowserFixture : IAsyncLifetime
         builder.Services.AddFlareTheme(new VisualStudioTheme());
         builder.Services.AddFlareIde();
         builder.Services.AddFlareGantt();
+        builder.Services.AddFlareCanvas();
         _app = builder.Build();
         // Use the same build manifest and RCL assets as a consuming Blazor application.
         _app.MapStaticAssets();

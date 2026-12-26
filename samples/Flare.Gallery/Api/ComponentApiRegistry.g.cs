@@ -755,6 +755,89 @@ public static class ComponentApiRegistry
             System.Array.Empty<string>()
             );
 
+        c[@"FlareCanvasDataGrid"] = new ApiComponentInfo(
+            @"FlareCanvasDataGrid",
+            @"Flare.Components.FlareCanvasDataGrid",
+            @"Flare.Components",
+            null,
+            null,
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"AriaLabel", @"string?", null, @"Accessible name of the grid element.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"Bordered", @"bool", @"false", @"Draws vertical dividers between columns.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"CellSelection", @"bool", @"true", @"Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text and an HTML table. Defaults to true.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"Columns", @"IReadOnlyList<CanvasGridColumn<TItem>>?", null, @"The visible columns as data. Frozen columns are laid out first, in declaration order, ahead of the scrolling columns.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"Dense", @"bool", @"false", @"Compact row height and cell padding, using the theme's dense table tokens.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"EmptyStateContent", @"RenderFragment?", null, @"Content shown over the grid while it has no rows.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"Height", @"string?", null, @"Height of the component's viewport as a CSS length. The canvas has no intrinsic height, so a written length, including a percentage, sizes the grid directly. Unset spends the height the parent gives it (a definite-height ancestor is needed); ""auto"" and ""none"" opt out of filling and still need an ancestor height or an explicit Style height.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"Hoverable", @"bool", @"false", @"Highlights the row under the pointer on hover.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"Items", @"IEnumerable<TItem>?", null, @"In-memory row source. The grid treats another collection reference or a changed count as new data, sorts and filters it in memory, and re-reads it on the next render.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnCellEdited", @"EventCallback<CanvasGridCellEdit<TItem>>", null, @"Raised after an inline edit is committed and parsed, with the row item, the column, the old value and the parsed new value. When SetValue is set the grid has already written the value to the item.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnFilterChanged", @"EventCallback<IReadOnlyList<DataGridFilter>>", null, @"Raised after a filter field changes, with all active filters in column order.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnSortChanged", @"EventCallback<IReadOnlyList<DataGridSort>>", null, @"Raised after a header click changes the sort stack, with all active sorts in apply order.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"RowClick", @"EventCallback<TItem>", null, @"Raised when a body cell is clicked, with the row item of that row.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"RowOverscan", @"int", @"16", @"Number of rows fetched above and below the visible window. Larger values hide the data round trip further outside the viewport at the cost of a bigger window payload.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"Size", @"FlareSize?", null, @"Size step that selects the table density and typography, like the DOM grid's Size. Null keeps the enclosing FlareSizeScope or the default step.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"Striped", @"bool", @"false", @"Alternating row background (""zebra"" striping).", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"FillHeight", @"bool", @"false", @"Makes the component spend the height it was given rather than growing to fit its content, and pass that height on to its children. This is the screen-fit case - a grid under a filter bar, a chart beside a table, a page that fills the window instead of scrolling with it. It needs an ancestor with a height of its own, and EVERY link between that ancestor and this component needs the same switch: one link left at auto collapses the chain back to content height, silently. A page gets its first definite height from FlareLayoutContent FillHeight; anywhere else - a demo, a dialog - give the outermost box one explicitly. The box that SUPPLIES a height does not fill: when Style declares a height of its own, that height wins and this switch is ignored, because the two are contradictory instructions and the written number is the one you can see in the markup.", null, false, false, false, @"FlareContainerBase"),
+                new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+            },
+            new ApiMethodInfo[]
+            {
+                new ApiMethodInfo(@"BeginCanvasEdit", @"BeginCanvasEdit(int row, int columnIndex)", @"Task<string>", null, @"Returns the text the overlay editor should open with, or null when the cell is not editable or the row or column is out of range.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"row", @"int", @"Zero-based row index in the displayed set."),
+                        new ApiMethodParameter(@"columnIndex", @"int", @"Zero-based column index in display order."),
+                    }),
+                new ApiMethodInfo(@"CommitCanvasEdit", @"CommitCanvasEdit(int row, int columnIndex, string text)", @"Task<string>", null, @"Parses the edited text for the column's value type, writes it through SetValue when one is set and raises OnCellEdited. Returns the new display text, or null when the value was rejected (not editable, out of range, or unparseable) and the cell keeps its old text.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"row", @"int", @"Zero-based row index in the displayed set."),
+                        new ApiMethodParameter(@"columnIndex", @"int", @"Zero-based column index in display order."),
+                        new ApiMethodParameter(@"text", @"string", @"Text typed into the overlay editor."),
+                    }),
+                new ApiMethodInfo(@"OnCanvasCopy", @"OnCanvasCopy(int firstRow, int firstCol, int lastRow, int lastCol, bool includeHeaders)", @"Task", null, @"Copies the selected cell rectangle (inclusive, row-major in the displayed set) as tab-separated text and an HTML table. Columns marked ExcludeFromCellSelection are skipped; the copy is refused above the same cell and character limits the DOM grid applies.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"firstRow", @"int", @"First selected row index."),
+                        new ApiMethodParameter(@"firstCol", @"int", @"First selected column index."),
+                        new ApiMethodParameter(@"lastRow", @"int", @"Last selected row index."),
+                        new ApiMethodParameter(@"lastCol", @"int", @"Last selected column index."),
+                        new ApiMethodParameter(@"includeHeaders", @"bool", @"Prefix the selected columns' titles as a header row."),
+                    }),
+                new ApiMethodInfo(@"OnCanvasRowClick", @"OnCanvasRowClick(int row)", @"Task", null, @"Raises RowClick for the displayed row at row.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"row", @"int", @"Zero-based row index in the displayed set."),
+                    }),
+                new ApiMethodInfo(@"OnCanvasSort", @"OnCanvasSort(int columnIndex, bool additive)", @"Task", null, @"Applies a header sort click from the renderer (or a test): a plain click cycles the column ascending, descending, unsorted; Shift adds, flips or removes it in the sort stack.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"columnIndex", @"int", @"Index of the column in display order."),
+                        new ApiMethodParameter(@"additive", @"bool", @"True for the additive (Shift) gesture."),
+                    }),
+                new ApiMethodInfo(@"RequestCanvasWindow", @"RequestCanvasWindow(int firstRow, int rowCount, int firstCol, int colCount)", @"Task<string[]>", null, @"Returns the display texts of the requested row and column rectangle, row-major. Rows are positions in the current filtered and sorted set; out-of-range cells come back empty.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"firstRow", @"int", @"First row index in the displayed set."),
+                        new ApiMethodParameter(@"rowCount", @"int", @"Number of rows requested."),
+                        new ApiMethodParameter(@"firstCol", @"int", @"First column index in display order."),
+                        new ApiMethodParameter(@"colCount", @"int", @"Number of columns requested."),
+                    }),
+            },
+            new string[]
+            {
+                @"FlareContainerBase",
+                @"FlareComponentBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
         c[@"FlareCaptionButton"] = new ApiComponentInfo(
             @"FlareCaptionButton",
             @"Flare.Components.IDE.FlareCaptionButton",
@@ -1911,6 +1994,7 @@ public static class ComponentApiRegistry
                 @"FlareButton",
                 @"FlareButtonGroup",
                 @"FlareCalendar",
+                @"FlareCanvasDataGrid",
                 @"FlareCaptionButton",
                 @"FlareCard",
                 @"FlareCardActions",
@@ -10661,6 +10745,7 @@ public static class ComponentApiRegistry
                 @"FlareBadge",
                 @"FlareButton",
                 @"FlareButtonGroup",
+                @"FlareCanvasDataGrid",
                 @"FlareCheckbox",
                 @"FlareChip",
                 @"FlareClipboard",

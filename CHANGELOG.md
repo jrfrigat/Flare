@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- New optional package `Flare.Components.Canvas` with `FlareCanvasDataGrid`: a flat data grid drawn on a single canvas for very large data sets, with row and column virtualization, sorting, per-column filtering, column resizing, inline cell editing, cell-range selection and Ctrl+C copying. Its look comes from the active theme's tokens: a hidden probe wears the real `FlareDataGrid` classes and the renderer paints the computed styles, so the theme and its `--flare-*` overrides style the canvas grid too. Register it with `AddFlareCanvas()` next to `AddFlare()` and link `_content/Flare.Components.Canvas/css/canvas-datagrid.css`.
+
 ## [0.74.3] - 2026-12-26
 
 ### Changed

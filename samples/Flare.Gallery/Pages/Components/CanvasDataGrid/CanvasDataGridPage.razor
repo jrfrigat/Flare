@@ -1,0 +1,15 @@
+@page "/components/canvas-datagrid"
+@inherits LocalizedPage
+
+<PageTitle>@GalleryStrings.CanvasDataGrid_Title - Flare</PageTitle>
+
+<GalleryPageTitle Api="FlareCanvasDataGrid">
+    <FlareText Typo="TypographyScale.HeadlineMedium">@GalleryStrings.CanvasDataGrid_Title</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodyLarge">@GalleryStrings.CanvasDataGrid_Subtitle</FlareText>
+</GalleryPageTitle>
+
+<AutoDemoSection Title="@GalleryStrings.CanvasDataGrid_BasicTitle" DemoType="typeof(Examples.CanvasDataGridBasicDemo)"
+    Description="@GalleryStrings.CanvasDataGrid_BasicDesc" />
+
+<AutoDemoSection Title="@GalleryStrings.CanvasDataGrid_LargeTitle" DemoType="typeof(Examples.CanvasDataGridLargeDemo)"
+    Description="@GalleryStrings.CanvasDataGrid_LargeDesc" />

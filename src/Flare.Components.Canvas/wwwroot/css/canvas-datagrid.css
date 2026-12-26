@@ -1,0 +1,206 @@
+/* FlareCanvasDataGrid host: CSS owns the box, the hidden style probe, the filter strip and the
+   single overlay editor. Everything painted on the canvas - cells, header, selection - takes its
+   values from the computed styles of the probe, which wears the real DataGrid classes; the
+   stylesheet stays the single source of the grid's look and the theme tokens stay the only colors. */
+
+.flare-canvas-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-block-size: 0;
+}
+
+/* The canvas has no intrinsic height, so a written Height sizes the grid instead of only capping it:
+   a cap over an empty flow box would collapse the viewport to nothing. */
+.flare-canvas-grid--bounded {
+  block-size: var(--_flare-canvas-grid-height);
+  max-block-size: var(--_flare-canvas-grid-height);
+}
+
+.flare-canvas-grid--sized {
+  block-size: var(--_flare-canvas-grid-height);
+}
+
+.flare-canvas-grid--fill {
+  flex: 1 1 auto;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.flare-fill.flare-canvas-grid--fill {
+  flex: 1 1 0;
+}
+
+.flare-canvas-grid__viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: var(--flare-border-divider);
+  border-radius: var(--flare-table-container-radius);
+  background: var(--flare-color-surface);
+}
+
+/* The scroller is the input surface: native scrollbars and wheel, pointer and keyboard focus. The
+   canvas above it is pointer-events: none, so every gesture lands here. */
+.flare-canvas-grid__scroller {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+.flare-canvas-grid__spacer {
+  inline-size: 0;
+  block-size: 0;
+}
+
+.flare-canvas-grid__canvas {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flare-canvas-grid__filters {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.flare-canvas-grid__filter-cell {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: var(--flare-spacing-2) var(--flare-spacing-6);
+  background: var(--flare-color-surface-container-low);
+  border-block-end: var(--flare-border-divider);
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.flare-canvas-grid__editor-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.flare-canvas-grid__editor {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  border: var(--flare-border-width) solid var(--flare-color-primary);
+  border-radius: var(--flare-shape-extra-small);
+  background: var(--flare-color-surface);
+  color: var(--flare-color-on-surface);
+  outline: none;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.flare-canvas-grid__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Hidden copy of the grid that the renderer reads styles from. It is out of flow, clipped to zero
+   box and invisible, yet still laid out so computed styles and heights resolve for every state. */
+.flare-canvas-grid__probe {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.flare-canvas-grid__probe .flare-datagrid {
+  inline-size: max-content;
+}
+
+.flare-canvas-grid__probe .flare-datagrid__wrapper {
+  inline-size: max-content;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.flare-canvas-grid__probe .flare-datagrid__table {
+  inline-size: max-content;
+  min-inline-size: 0;
+}
+
+.flare-canvas-grid__probe th,
+.flare-canvas-grid__probe td {
+  white-space: nowrap;
+}
+
+/* Probe elements for paints that live in pseudo-elements or on hover in the DOM grid. */
+.flare-canvas-grid__probe-hover {
+  background: var(--flare-state-hover-layer);
+}
+
+.flare-canvas-grid__probe-selected-hover {
+  background: var(--flare-state-selected-hover-layer);
+}
+
+.flare-canvas-grid__probe-sortable-hover {
+  background: var(--flare-color-surface-container);
+  color: var(--flare-color-on-surface);
+}
+
+.flare-canvas-grid__probe-resize {
+  display: block;
+  inline-size: var(--flare-datagrid-resize-handle-width);
+  block-size: 0;
+}
+
+.flare-canvas-grid__probe-resize-line {
+  display: block;
+  inline-size: 0;
+  block-size: 0;
+  border-inline-end: var(--flare-border-width) solid var(--flare-color-outline);
+}
+
+.flare-canvas-grid__probe-resize-line-active {
+  display: block;
+  inline-size: 0;
+  block-size: 0;
+  border-inline-end: var(--flare-border-width) solid var(--flare-color-primary);
+}
+
+.flare-canvas-grid__probe-divider {
+  display: block;
+  inline-size: 0;
+  block-size: 0;
+  border-inline-end: var(--flare-border-width) solid var(--flare-color-outline-variant);
+}
+
+.flare-canvas-grid__probe-sort-size {
+  display: block;
+  inline-size: var(--flare-datagrid-sort-icon-size);
+  block-size: 0;
+}

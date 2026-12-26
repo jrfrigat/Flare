@@ -1050,6 +1050,24 @@
   <data name="DataGrid_BasicDesc" xml:space="preserve">
     <value>Minimal DataGrid with sorting and pagination.</value>
   </data>
+  <data name="CanvasDataGrid_Title" xml:space="preserve">
+    <value>Canvas Data Grid</value>
+  </data>
+  <data name="CanvasDataGrid_Subtitle" xml:space="preserve">
+    <value>A flat table drawn on one canvas: sorting, filtering, resizing and inline editing over very large data sets, styled by the theme tokens.</value>
+  </data>
+  <data name="CanvasDataGrid_BasicTitle" xml:space="preserve">
+    <value>Sorting, filtering, resizing and editing</value>
+  </data>
+  <data name="CanvasDataGrid_BasicDesc" xml:space="preserve">
+    <value>Click a header to sort, type in a filter field, drag a header edge to resize, double-click a cell to edit, and drag across cells to select a range for copying.</value>
+  </data>
+  <data name="CanvasDataGrid_LargeTitle" xml:space="preserve">
+    <value>Very large data sets</value>
+  </data>
+  <data name="CanvasDataGrid_LargeDesc" xml:space="preserve">
+    <value>100 000 rows and 20 columns: only the visible cells are requested and drawn, so scrolling stays flat whatever the total size.</value>
+  </data>
   <data name="DataGrid_AppearanceTitle" xml:space="preserve">
     <value>Appearance</value>
   </data>
