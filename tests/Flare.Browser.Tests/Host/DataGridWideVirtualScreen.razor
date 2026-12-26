@@ -16,12 +16,17 @@
                            Height="360px"
                            Virtual="true"
                            Dense="true"
-                           OverscanCount="8" />
+                           OverscanCount="@OverscanCount" />
         </div>
     </div>
 </FlareThemeProvider>
 
 @code {
+    [SupplyParameterFromQuery(Name = "overscan")]
+    public int? Overscan { get; set; }
+
+    private int OverscanCount => Math.Clamp(Overscan ?? 8, 0, 200);
+
     private const int ColumnCount = 74;
     private const int RowCount = 51257;
 

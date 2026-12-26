@@ -11,6 +11,7 @@ internal static class VirtualWindowProbe
         int WindowShifts,
         double MinScrollHeight,
         double MaxScrollHeight,
+        int MaxRows,
         string[] Notes);
 
     private const string Script = """
@@ -25,7 +26,7 @@ internal static class VirtualWindowProbe
                 const rows = body ? [...body.querySelectorAll(':scope > tr.' + rowClass)] : [];
                 const start = Number(before ? before.dataset.flareWindowStart : '-1');
                 if (rows.length === 0) {
-                    return { covers: false, start, scrollHeight: wrapper.scrollHeight };
+                    return { covers: false, start, scrollHeight: wrapper.scrollHeight, rowCount: 0 };
                 }
                 const rect = wrapper.getBoundingClientRect();
                 const topBound = Math.max(rect.top, head ? head.getBoundingClientRect().bottom : rect.top);
@@ -35,9 +36,10 @@ internal static class VirtualWindowProbe
                     covers: first.top <= topBound + 1 && last.bottom >= rect.bottom - 1,
                     start,
                     scrollHeight: wrapper.scrollHeight,
+                    rowCount: rows.length,
                 };
             };
-            let uncovered = 0, shifts = 0, minSh = Infinity, maxSh = 0;
+            let uncovered = 0, shifts = 0, minSh = Infinity, maxSh = 0, maxRows = 0;
             let lastStart = measure().start;
             let lastSh = null;
             const notes = [];
@@ -46,6 +48,7 @@ internal static class VirtualWindowProbe
                 await new Promise(resolve => requestAnimationFrame(resolve));
                 const m = measure();
                 if (!m.covers) uncovered++;
+                if (m.rowCount > maxRows) maxRows = m.rowCount;
                 if (m.start !== lastStart) { shifts++; lastStart = m.start; }
                 if (lastSh !== null && Math.abs(m.scrollHeight - lastSh) > 0.5 && notes.length < 12) {
                     const body = wrapper.querySelector('table > tbody');
@@ -57,7 +60,7 @@ internal static class VirtualWindowProbe
                 minSh = Math.min(minSh, m.scrollHeight);
                 maxSh = Math.max(maxSh, m.scrollHeight);
             }
-            return { frames, uncovered, shifts, minScrollHeight: minSh, maxScrollHeight: maxSh, notes };
+            return { frames, uncovered, shifts, minScrollHeight: minSh, maxScrollHeight: maxSh, maxRows, notes };
         }
         """;
 
@@ -77,6 +80,7 @@ internal static class VirtualWindowProbe
             raw.GetProperty("shifts").GetInt32(),
             raw.GetProperty("minScrollHeight").GetDouble(),
             raw.GetProperty("maxScrollHeight").GetDouble(),
+            raw.GetProperty("maxRows").GetInt32(),
             raw.GetProperty("notes").EnumerateArray().Select(x => x.GetString() ?? "").ToArray());
     }
 }

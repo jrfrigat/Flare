@@ -12,6 +12,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Fixed
 
 - Wide virtualized grids on the simple client path no longer grow the scroll height while scrolling after a late theme stylesheet or web font changes row heights, and no longer lose half a pixel per window shift from the collapsed cell border at the spacer boundary. A mass height change rescales the measured height tree and keeps the top visible row anchored; append-only data updates keep the measured heights and the rendered window.
+- The scroll-driven virtual window of `FlareDataGrid` no longer doubles a large `OverscanCount` in its guard band: the guard stays one screenful and the window re-centres with one overscan margin per side (50 overscan now renders about 119 rows instead of 219 on a 638px viewport), cutting the longest frames on 100-column grids and keeping the viewport covered during a fling.
 
 ## [0.74.3] - 2026-12-26
 

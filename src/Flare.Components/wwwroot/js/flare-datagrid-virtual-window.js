@@ -369,9 +369,11 @@ export const FlareDataGridVirtualWindow = {
                 : Math.min(rowsBefore(tree, total, yBottom - 0.001), total - 1);
             const endVisible = Math.min(total, Math.max(firstVisible + 1, lastVisible + 1));
 
-            // Hysteresis: hold the rendered window while the visible rows stay a guard band away
-            // from both edges, then move it by one overscan block, so an ordinary scroll does not
-            // re-render the row set on every row boundary (the wide-grid jitter).
+            // Hysteresis: hold the rendered window while the visible rows stay a screenful away
+            // from both edges, then recentre with a full overscan (or a screenful plus one overscan
+            // block, whichever is larger) on each side. Capping the guard at a screenful keeps the
+            // coverage cushion that a fast fling needs without doubling the window for a large
+            // OverscanCount: OverscanCount=50 used to margin 100 rows per side (219 rendered rows).
             const visibleCount = Math.max(1, endVisible - firstVisible);
             const visibleFirst = rescaleAnchor
                 ? Math.min(Math.max(rescaleAnchor.index, 0), total - 1)
@@ -379,8 +381,8 @@ export const FlareDataGridVirtualWindow = {
             const visibleEnd = rescaleAnchor
                 ? Math.min(total, visibleFirst + visibleCount)
                 : endVisible;
-            const guard = Math.max(overscan, visibleCount);
-            const margin = guard + overscan;
+            const guard = visibleCount;
+            const margin = Math.max(overscan, guard + Math.min(overscan, visibleCount));
             const windowValid = !recenter
                 && rows.length > 0
                 && domEnd > domStart

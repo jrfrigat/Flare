@@ -190,4 +190,45 @@ public sealed class DataGridWideVirtualWindowBrowserTests(BrowserFixture fixture
 
         Assert.Empty(errors);
     }
+
+    [Fact]
+    public async Task WideGrid_LargeOverscan_KeepsTheWindowCappedAndTheFlingCovered()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1400, Height = 900 } });
+        var page = await context.NewPageAsync();
+        var errors = new List<string>();
+        page.PageError += (_, error) => errors.Add(error);
+        await page.GotoAsync($"{fixture.BaseUrl}/datagrid-wide-virtual?overscan=50");
+        await page.WaitForSelectorAsync("[data-flare-theme]");
+        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
+        await BrowserFonts.WaitAsync(page.Locator(Selector));
+        await page.WaitForSelectorAsync($"#wide-grid tbody tr.{DataGrid.Row}");
+        await WaitSettledAsync(page);
+
+        var initial = await ReadStateAsync(page);
+        Assert.Equal(50, initial.Overscan);
+        Assert.True(initial.Covers, "The first window does not cover the viewport.");
+        // The first window renders the visible rows plus one overscan below, not guard+overscan.
+        Assert.True(initial.RowCount <= initial.VisibleCount + 50 + 8,
+            $"Initial row count {initial.RowCount} exceeds visible {initial.VisibleCount} + overscan 50.");
+
+        var fling = await VirtualWindowProbe.FlingAsync(page, Selector, DataGrid.Wrapper, DataGrid.Row, 60, 120);
+        Assert.Equal(60, fling.Frames);
+        Assert.Equal(0, fling.Uncovered);
+        Assert.True(fling.WindowShifts < fling.Frames,
+            $"The window shifted {fling.WindowShifts} times in {fling.Frames} frames.");
+        // Recentring holds overscan 50 on each side (visible + 100 rows); the old guard+overscan
+        // margin rendered visible + 200 rows.
+        Assert.True(fling.MaxRows <= initial.VisibleCount + 100 + 8,
+            $"The window grew to {fling.MaxRows} rows for {initial.VisibleCount} visible rows at overscan 50.");
+        Assert.True(fling.MaxScrollHeight - fling.MinScrollHeight <= 2.5,
+            $"scrollHeight moved by {fling.MaxScrollHeight - fling.MinScrollHeight}px during the fling.");
+
+        await WaitSettledAsync(page);
+        var after = await ReadStateAsync(page);
+        Assert.True(after.Covers, "The window does not cover the viewport after the fling.");
+        Assert.True(after.Contiguous, "Rendered row indexes are not contiguous after the fling.");
+        Assert.True(after.FirstVisible > initial.FirstVisible, "The fling did not advance the visible rows.");
+        Assert.Empty(errors);
+    }
 }
