@@ -1060,7 +1060,7 @@
     <value>Sorting, menu filters, resizing and cell editing</value>
   </data>
   <data name="CanvasDataGrid_BasicDesc" xml:space="preserve">
-    <value>Click a header to sort, use the funnel to open a column's filter menu, drag a header edge to resize, double-click a cell to edit it with its typed editor, and drag across cells to select a range for copying.</value>
+    <value>Click a header to sort, use the funnel to open a column's filter menu, drag a header edge to resize, double-click a cell to edit it with its typed editor (boolean cells are checkboxes), and drag across cells (or Ctrl+A) to select a range for Ctrl+C copying and Ctrl+V pasting.</value>
   </data>
   <data name="CanvasDataGrid_RowEditingTitle" xml:space="preserve">
     <value>Inline row editing</value>

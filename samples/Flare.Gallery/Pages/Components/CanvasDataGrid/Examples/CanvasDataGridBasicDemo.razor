@@ -14,7 +14,7 @@
         public string Role { get; set; } = "";
         public string City { get; set; } = "";
         public decimal Score { get; set; }
-        public bool Active { get; init; }
+        public bool Active { get; set; }
     }
 
     private static readonly string[] Names =
@@ -60,8 +60,9 @@
             },
             new CanvasGridColumn<Row>
             {
-                Id = "active", Title = "Active", Value = r => r.Active ? "Yes" : "No", Sortable = true, Filterable = true,
-                Resizable = true, Width = "90px",
+                Id = "active", Title = "Active", Value = r => r.Active, Type = ColumnDataType.Boolean,
+                Sortable = true, Filterable = true, Resizable = true, Editable = true, Width = "90px",
+                SetValue = (r, v) => r.Active = v is bool b ? b : r.Active,
             },
         ]);
     }

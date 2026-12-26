@@ -230,7 +230,8 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         {
             _dotNetRef ??= DotNetObjectReference.Create(this);
             await GridJs.AttachAsync(_hostRef, _dotNetRef, RowCount,
-                FlareIcons.ArrowUpward.Data, FlareIcons.ArrowDownward.Data, EffectiveOverscanCount);
+                FlareIcons.ArrowUpward.Data, FlareIcons.ArrowDownward.Data, EffectiveOverscanCount,
+                FlareIcons.CheckBox.Data, FlareIcons.CheckBoxOutlineBlank.Data);
             _attached = true;
             _columnsDirty = true;
             _sortsDirty = true;
@@ -286,6 +287,7 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         var editable = new bool[count];
         var selectable = new bool[count];
         var filterMenu = new bool[count];
+        var booleanColumn = new bool[count];
         var menuMode = FilterMode == DataGridFilterMode.Menu;
         for (var i = 0; i < count; i++)
         {
@@ -300,8 +302,9 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
             editable[i] = column.Editable;
             selectable[i] = !column.ExcludeFromCellSelection;
             filterMenu[i] = menuMode && column.Filterable;
+            booleanColumn[i] = ResolveType(column) == ColumnDataType.Boolean;
         }
-        await GridJs.SetColumnsAsync(_hostRef, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu);
+        await GridJs.SetColumnsAsync(_hostRef, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu, booleanColumn);
     }
 
     private async Task PushSortsAsync()

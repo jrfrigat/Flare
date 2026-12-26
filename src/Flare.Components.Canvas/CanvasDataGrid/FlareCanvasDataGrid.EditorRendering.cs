@@ -5,7 +5,9 @@ using Microsoft.AspNetCore.Components.Rendering;
 namespace Flare.Components;
 
 // Typed editor rendering for the overlay layer: the same editors the DOM grid puts in an edited
-// cell, bound to the row's string buffer.
+// cell, bound to the row's string buffer. The buffer itself is the callback receiver, so typing
+// updates the buffer without marking the grid for re-render - the Flare editor owns its displayed
+// value, and the grid renders only when an edit opens, commits or the edited rows change.
 public partial class FlareCanvasDataGrid<TItem>
 {
     private RenderFragment RenderTypedEditor(CanvasGridColumn<TItem> column, Dictionary<string, string> buffer)
@@ -20,14 +22,14 @@ public partial class FlareCanvasDataGrid<TItem>
             case ColumnDataType.Boolean:
                 builder.OpenComponent<FlareCheckbox<bool>>(0);
                 builder.AddAttribute(1, "Value", string.Equals(current, "true", StringComparison.OrdinalIgnoreCase));
-                builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<bool>(this, flag => buffer[key] = flag ? "true" : "false"));
+                builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<bool>(buffer, flag => buffer[key] = flag ? "true" : "false"));
                 builder.CloseComponent();
                 break;
             case ColumnDataType.Enum:
                 builder.OpenComponent<FlareSelect<string>>(0);
                 builder.AddAttribute(1, "Items", DistinctValues(column.Key).ToList());
                 builder.AddAttribute(2, "Value", current);
-                builder.AddAttribute(3, "ValueChanged", EventCallback.Factory.Create<string?>(this, selected => buffer[key] = selected ?? string.Empty));
+                builder.AddAttribute(3, "ValueChanged", EventCallback.Factory.Create<string?>(buffer, selected => buffer[key] = selected ?? string.Empty));
                 builder.AddAttribute(4, "Size", EditorSize);
                 builder.CloseComponent();
                 break;
@@ -56,7 +58,7 @@ public partial class FlareCanvasDataGrid<TItem>
             : (DateOnly?)null;
         builder.OpenComponent<FlareDatePicker>(0);
         builder.AddAttribute(1, "Value", value);
-        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<DateOnly?>(this,
+        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<DateOnly?>(buffer,
             picked => buffer[key] = picked?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty));
         builder.AddAttribute(3, "Size", EditorSize);
         builder.CloseComponent();
@@ -69,7 +71,7 @@ public partial class FlareCanvasDataGrid<TItem>
             : (DateTimeOffset?)null;
         builder.OpenComponent<FlareDateTimePicker>(0);
         builder.AddAttribute(1, "Value", value);
-        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<DateTimeOffset?>(this,
+        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<DateTimeOffset?>(buffer,
             picked => buffer[key] = picked?.DateTime.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture) ?? string.Empty));
         builder.AddAttribute(3, "Size", EditorSize);
         builder.CloseComponent();
@@ -82,7 +84,7 @@ public partial class FlareCanvasDataGrid<TItem>
             : (TimeOnly?)null;
         builder.OpenComponent<FlareTimePicker>(0);
         builder.AddAttribute(1, "Value", value);
-        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<TimeOnly?>(this,
+        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<TimeOnly?>(buffer,
             picked => buffer[key] = picked?.ToString("HH:mm", CultureInfo.InvariantCulture) ?? string.Empty));
         builder.AddAttribute(3, "Size", EditorSize);
         builder.CloseComponent();
@@ -92,7 +94,7 @@ public partial class FlareCanvasDataGrid<TItem>
     {
         builder.OpenComponent<FlareField<string>>(0);
         builder.AddAttribute(1, "Value", buffer.TryGetValue(key, out var value) ? value : string.Empty);
-        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<string?>(this, typed => buffer[key] = typed ?? string.Empty));
+        builder.AddAttribute(2, "ValueChanged", EventCallback.Factory.Create<string?>(buffer, typed => buffer[key] = typed ?? string.Empty));
         builder.AddAttribute(3, "Immediate", true);
         builder.AddAttribute(4, "Size", EditorSize);
         builder.AddAttribute(5, "Type", inputType);

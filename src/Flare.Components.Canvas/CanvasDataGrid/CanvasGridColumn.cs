@@ -24,7 +24,8 @@ public sealed class CanvasGridColumn<TItem>
     public IDataGridColumnValue<TItem>? ValueAccessor { get; init; }
 
     /// <summary>Semantic data type of the column. <see cref="ColumnDataType.Auto"/> infers it from the first
-    /// non-null value.</summary>
+    /// non-null value. A resolved <see cref="ColumnDataType.Boolean"/> column draws its cells as
+    /// check-box icons (true filled, false outlined) and edits them with a checkbox, like the DOM grid.</summary>
     public ColumnDataType Type { get; init; } = ColumnDataType.Auto;
 
     /// <summary>Optional .NET format string applied to the cell value (for example <c>"N2"</c> or <c>"yyyy-MM-dd"</c>).</summary>

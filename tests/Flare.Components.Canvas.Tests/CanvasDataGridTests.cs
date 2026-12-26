@@ -28,6 +28,9 @@ public sealed class CanvasDataGridTests : CanvasGridTestContext
         Assert.Equal(["end", "start", "end", "start"], Js.Aligns);
         Assert.Equal([56d, 180d, 0d, 120d], Js.Widths);
         Assert.Equal([false, false, false, false], Js.FilterMenu);
+        Assert.Equal([false, false, false, false], Js.BooleanColumn);
+        Assert.NotEmpty(Js.BoolOnPath);
+        Assert.NotEmpty(Js.BoolOffPath);
         Assert.Equal(3, Js.LastRowCount);
         Assert.True(Js.RefreshCalls > 0);
     }

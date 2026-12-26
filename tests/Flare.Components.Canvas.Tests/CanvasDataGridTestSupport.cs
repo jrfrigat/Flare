@@ -31,6 +31,12 @@ public sealed class FakeCanvasJsService : ICanvasDataGridJsService
     public bool[] Editable = [];
     public bool[] Selectable = [];
     public bool[] FilterMenu = [];
+    public bool[] BooleanColumn = [];
+    public string BoolOnPath = "";
+    public string BoolOffPath = "";
+    public int SelectAllCalls;
+    public int GetSelectionRangeCalls;
+    public int[]? SelectionRange;
     public int[] SortColumns = [];
     public bool[] SortDescending = [];
     public int SortCalls;
@@ -44,15 +50,17 @@ public sealed class FakeCanvasJsService : ICanvasDataGridJsService
 
     public ValueTask AttachAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
         ElementReference host, DotNetObjectReference<T> dotNetRef, int rowCount, string sortUpPath, string sortDownPath,
-        int rowOverscan) where T : class
+        int rowOverscan, string boolOnPath, string boolOffPath) where T : class
     {
         AttachCalls++;
         Overscan = rowOverscan;
+        BoolOnPath = boolOnPath;
+        BoolOffPath = boolOffPath;
         return ValueTask.CompletedTask;
     }
 
     public ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, double[] widths, string[] aligns,
-        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu)
+        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn)
     {
         ColumnsCalls++;
         Keys = keys;
@@ -63,6 +71,7 @@ public sealed class FakeCanvasJsService : ICanvasDataGridJsService
         Editable = editable;
         Selectable = selectable;
         FilterMenu = filterMenu;
+        BooleanColumn = booleanColumn;
         return ValueTask.CompletedTask;
     }
 
@@ -96,6 +105,18 @@ public sealed class FakeCanvasJsService : ICanvasDataGridJsService
         return ValueTask.CompletedTask;
     }
 
+    public ValueTask SelectAllCellsAsync(ElementReference host)
+    {
+        SelectAllCalls++;
+        return ValueTask.CompletedTask;
+    }
+
+    public ValueTask<int[]?> GetSelectionRangeAsync(ElementReference host)
+    {
+        GetSelectionRangeCalls++;
+        return ValueTask.FromResult(SelectionRange);
+    }
+
     public ValueTask DetachAsync(ElementReference host)
     {
         DetachCalls++;
@@ -107,6 +128,7 @@ public sealed class FakeClipboard : IFlareClipboard
 {
     public string? Text;
     public string? Html;
+    public string ReadValue = "";
 
     public ValueTask CopyAsync(string text)
     {
@@ -122,7 +144,7 @@ public sealed class FakeClipboard : IFlareClipboard
         return ValueTask.CompletedTask;
     }
 
-    public ValueTask<string> ReadAsync() => ValueTask.FromResult(string.Empty);
+    public ValueTask<string> ReadAsync() => ValueTask.FromResult(ReadValue);
 }
 
 public abstract class CanvasGridTestContext : FlareTestContext

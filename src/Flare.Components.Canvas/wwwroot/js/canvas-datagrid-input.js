@@ -5,6 +5,7 @@
 
 import { columnAt, columnX, normalizeRange, scrollToShow } from './canvas-datagrid-geometry.js';
 import { selectionEnabled } from './canvas-datagrid-draw.js';
+import { focusEditorWhenReady } from './canvas-datagrid-overlay.js';
 
 const inOverlay = (node) => {
     if (!(node instanceof Element)) return false;
@@ -157,6 +158,28 @@ function cellText(st, row, col) {
     return typeof text === 'string' ? text : '';
 }
 
+export function selectAllInState(st) {
+    if (!selectionEnabled(st) || st.rowCount <= 0 || st.columns.length === 0) return false;
+    const firstCol = firstSelectableColumn(st, 0, 1);
+    const lastCol = firstSelectableColumn(st, st.columns.length - 1, -1);
+    if (firstCol < 0 || lastCol < 0) return false;
+    const selection = st.selection;
+    selection.active = true;
+    selection.anchorRow = 0;
+    selection.anchorCol = firstCol;
+    selection.focusRow = st.rowCount - 1;
+    selection.focusCol = lastCol;
+    updateActiveAria(st);
+    return true;
+}
+
+export function getSelectionRangeInState(st) {
+    if (!selectionEnabled(st) || !st.selection.active || st.rowCount <= 0 || st.columns.length === 0) return null;
+    const selection = st.selection;
+    const range = normalizeRange(selection.anchorRow, selection.anchorCol, selection.focusRow, selection.focusCol);
+    return [range.firstRow, range.firstCol, range.lastRow, range.lastCol];
+}
+
 function setSelectionCell(st, row, col) {
     const selection = st.selection;
     selection.active = true;
@@ -291,6 +314,15 @@ function onDoubleClick(st, e, schedule) {
 function onKeyDown(st, e, schedule) {
     const ctrl = e.ctrlKey || e.metaKey;
     const selection = st.selection;
+    if (e.key === 'Escape' && !ctrl) {
+        if (!selection.active || !selectionEnabled(st)) return;
+        e.preventDefault();
+        selection.active = false;
+        selection.anchorRow = selection.anchorCol = selection.focusRow = selection.focusCol = 0;
+        updateActiveAria(st);
+        schedule();
+        return;
+    }
     if (ctrl && (e.key === 'c' || e.key === 'C')) {
         if (!selectionEnabled(st) || !selection.active || st.rowCount <= 0 || st.columns.length === 0) return;
         e.preventDefault();
@@ -298,19 +330,17 @@ function onKeyDown(st, e, schedule) {
         invoke(st, 'OnCanvasCopy', range.firstRow, range.firstCol, range.lastRow, range.lastCol, e.shiftKey);
         return;
     }
-    if (ctrl && (e.key === 'a' || e.key === 'A')) {
-        if (!selectionEnabled(st) || st.rowCount <= 0) return;
-        const firstCol = firstSelectableColumn(st, 0, 1);
-        const lastCol = firstSelectableColumn(st, st.columns.length - 1, -1);
-        if (firstCol < 0 || lastCol < 0) return;
+    if (ctrl && (e.key === 'v' || e.key === 'V') && !e.shiftKey) {
+        if (!selectionEnabled(st) || !selection.active || st.rowCount <= 0 || st.columns.length === 0) return;
         e.preventDefault();
-        selection.active = true;
-        selection.anchorRow = 0;
-        selection.anchorCol = firstCol;
-        selection.focusRow = st.rowCount - 1;
-        selection.focusCol = lastCol;
+        const range = normalizeRange(selection.anchorRow, selection.anchorCol, selection.focusRow, selection.focusCol);
+        invoke(st, 'OnCanvasPaste', range.firstRow, range.firstCol);
+        return;
+    }
+    if (ctrl && (e.key === 'a' || e.key === 'A')) {
+        if (!selectAllInState(st)) return;
+        e.preventDefault();
         schedule();
-        updateActiveAria(st);
         return;
     }
     if ((e.key === 'F2' || e.key === 'Enter') && selection.active) {
@@ -459,34 +489,4 @@ function onEditorFocusOut(st, e, schedule) {
         if (cell._cgHandled) delete cell._cgHandled;
         handleEditResult(st, result, row, col, schedule, true);
     });
-}
-
-function focusEditorWhenReady(st, row, col, selectAll) {
-    if (st.disposed) return;
-    let attempts = 0;
-    const tryFocus = () => {
-        if (st.disposed || !st.els.editorHost) return;
-        const cell = st.els.editorHost.querySelector(
-            '[data-flare-cgd-editor-cell][data-flare-cgd-edit-row="' + row + '"][data-flare-cgd-edit-col="' + col + '"]');
-        if (cell) {
-            focusControl(cell, selectAll);
-            return;
-        }
-        if (++attempts < 60) requestAnimationFrame(tryFocus);
-    };
-    requestAnimationFrame(tryFocus);
-}
-
-function focusControl(cell, selectAll) {
-    const target = cell.querySelector(
-        'input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), ' +
-        'button:not([disabled]), [role="combobox"]:not([aria-disabled="true"]), [tabindex]:not([tabindex="-1"])');
-    if (!target || typeof target.focus !== 'function') return;
-    try {
-        target.focus({ preventScroll: true });
-        if (selectAll && target instanceof HTMLInputElement && target.select
-            && (target.type === 'text' || target.type === 'number' || target.type === 'search' || target.type === '')) {
-            target.select();
-        }
-    } catch (_) { /* focus can be refused while the editor is being replaced */ }
 }

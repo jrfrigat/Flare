@@ -8,17 +8,22 @@ import {
 } from './canvas-datagrid-geometry.js';
 import { readTheme } from './canvas-datagrid-theme.js';
 import { draw } from './canvas-datagrid-draw.js';
-import { bindInput, clampSelection, updateActiveAria } from './canvas-datagrid-input.js';
+import {
+    bindInput, clampSelection, getSelectionRangeInState, selectAllInState, updateActiveAria,
+} from './canvas-datagrid-input.js';
 import { positionEditors, positionOverlays } from './canvas-datagrid-overlay.js';
 
 const states = new Map();
 const COLUMN_OVERSCAN = 2;
+// Fixed width reserved after the last column while a row shows its edit action, like the DOM
+// grid's edit-actions column. A fixed slot keeps the scroll range stable while the button settles.
+const ROW_ACTIONS_WIDTH = 56;
 
 function query(host, attr) {
     return host.querySelector('[' + attr + ']');
 }
 
-export function attach(host, dotNet, rowCount, iconUpPath, iconDownPath, rowOverscan) {
+export function attach(host, dotNet, rowCount, iconUpPath, iconDownPath, rowOverscan, boolOnPath, boolOffPath) {
     if (!host || !dotNet || typeof document === 'undefined') return;
     dispose(host);
 
@@ -54,6 +59,7 @@ export function attach(host, dotNet, rowCount, iconUpPath, iconDownPath, rowOver
         resizing: null, pointer: null,
         textCache: new Map(),
         iconUpPath: makePath(iconUpPath), iconDownPath: makePath(iconDownPath),
+        boolOnPath: makePath(boolOnPath), boolOffPath: makePath(boolOffPath),
         raf: 0, themeRaf: 0, cleanups: [],
     };
     states.set(host, st);
@@ -135,7 +141,7 @@ export function dispose(host) {
     st.cleanups.length = 0;
 }
 
-export function setColumns(host, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu) {
+export function setColumns(host, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu, booleanColumn) {
     const st = states.get(host);
     if (!st) return;
     st.columns = [];
@@ -153,7 +159,9 @@ export function setColumns(host, keys, titles, widths, aligns, frozen, resizable
             sortable: !!sortable[i],
             editable: !!editable[i],
             selectable: selectable[i] !== false,
+            exclude: selectable[i] === false,
             menuFilter: !!filterMenu && !!filterMenu[i],
+            bool: !!booleanColumn && !!booleanColumn[i],
         });
     }
     for (const key of Array.from(st.overrides.keys())) if (!keep.has(key)) st.overrides.delete(key);
@@ -196,6 +204,19 @@ export function setRows(host, rowCount, revision, resetScroll) {
     }
     updateActiveAria(st);
     scheduleDraw(st);
+}
+
+export function selectAllCells(host) {
+    const st = states.get(host);
+    if (!st) return false;
+    if (!selectAllInState(st)) return false;
+    scheduleDraw(st);
+    return true;
+}
+
+export function getSelectionRange(host) {
+    const st = states.get(host);
+    return st ? getSelectionRangeInState(st) : null;
 }
 
 export function refreshTheme(host) {
@@ -310,19 +331,18 @@ function ensureLayout(st) {
             strip.style.height = filterH + 'px';
         }
     }
-    let actionsWidth = 0;
+    let hasActions = false;
     const editorLayer = st.els.editorHost;
     if (editorLayer) {
         for (let i = 0; i < editorLayer.children.length; i++) {
-            const child = editorLayer.children[i];
-            if (child.hasAttribute('data-flare-cgd-edit-actions')) {
-                const width = child.offsetWidth || 0;
-                if (width > actionsWidth) actionsWidth = width;
+            if (editorLayer.children[i].hasAttribute('data-flare-cgd-edit-actions')) {
+                hasActions = true;
+                break;
             }
         }
     }
     if (st.els.spacer) {
-        st.els.spacer.style.width = Math.max(0, st.layout.totalWidth + (actionsWidth > 0 ? actionsWidth + 8 : 0)) + 'px';
+        st.els.spacer.style.width = Math.max(0, st.layout.totalWidth + (hasActions ? ROW_ACTIONS_WIDTH + 8 : 0)) + 'px';
         st.els.spacer.style.height = Math.max(0, st.headerH + st.filterH + st.rowCount * st.rowHeight) + 'px';
     }
     st.scrollLeft = st.els.scroller.scrollLeft;

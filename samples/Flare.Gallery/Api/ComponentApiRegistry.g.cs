@@ -764,7 +764,7 @@ public static class ComponentApiRegistry
             new ApiParameterInfo[]
             {
                 new ApiParameterInfo(@"Bordered", @"bool", @"false", @"Draws vertical dividers between columns.", null, false, false, false, @"FlareCanvasDataGrid"),
-                new ApiParameterInfo(@"CellSelection", @"bool", @"false", @"Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text and an HTML table. Off by default, like the DOM grid.", null, false, false, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"CellSelection", @"bool", @"false", @"Enables Excel-like cell-range selection, like the DOM grid. With the grid focused, arrow keys move the active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection, click-drag and Shift+Click select with the mouse, Escape clears it and Ctrl+A selects all filtered cells. Ctrl+C copies tab-separated text and an HTML table, Ctrl+Shift+C includes the column titles, and Ctrl+V pastes tab-separated text. Off by default.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"ColumnDefinitions", @"IEnumerable<CanvasGridColumn<TItem>>?", null, @"The columns as data, named like the DOM grid's ColumnDefinitions. Frozen columns are laid out first, in declaration order, ahead of the scrolling columns.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"Dense", @"bool", @"false", @"Compact row height and cell padding, using the theme's dense table tokens.", null, false, false, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"EditMode", @"DataGridEditMode", @"DataGridEditMode.None", @"Editing mode, named like the DOM grid's EditMode: no editing unless columns opt in (None), one cell at a time (Cell), one row at a time (Inline) or several rows at once (Batch). Marking any column Editable enables inline row editing even when the value is None, matching the DOM grid.", null, false, false, false, @"FlareCanvasDataGrid"),
@@ -780,6 +780,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"OnCellCancelled", @"EventCallback<CanvasGridCellEdit<TItem>>", null, @"Raised after a single-cell edit is cancelled with Escape in Cell; the payload carries the original value text.", null, false, true, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"OnCellSaved", @"EventCallback<CanvasGridCellEdit<TItem>>", null, @"Raised after a single-cell edit is committed in Cell, with the row item, the column, the entered text and the parsed old and new values. When SetValue is set the grid has already written the value.", null, false, true, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"OnFilterChanged", @"EventCallback<IReadOnlyList<DataGridFilter>>", null, @"Raised after a filter field, a select filter, the filter menu or a filter method changes the filters, with all active filters: text filters first, then typed filters.", null, false, true, false, @"FlareCanvasDataGrid"),
+                new ApiParameterInfo(@"OnPaste", @"EventCallback<DataGridPaste<TItem>>", null, @"Raised on Ctrl+V when CellSelection is enabled: the clipboard's tab-separated text is parsed and mapped onto the cells starting at the top-left of the current selection. The handler applies each cell's value to its row item; without a handler the grid writes each cell through SetValue or a writable public property or field named by the column key, like the DOM grid.", null, false, true, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"OnRowCancelled", @"EventCallback<TItem>", null, @"Raised when an inline row edit is cancelled, with the row item.", null, false, true, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"OnRowSaved", @"EventCallback<TItem>", null, @"Raised when an inline row edit is saved, with the row item. The edit buffer is available through GetEditValues during the callback; when a column has SetValue the grid has already written that value.", null, false, true, false, @"FlareCanvasDataGrid"),
                 new ApiParameterInfo(@"OnSortChanged", @"EventCallback<IReadOnlyList<DataGridSort>>", null, @"Raised after a header click or SortByAsync changes the sort stack, with all active sorts in apply order.", null, false, true, false, @"FlareCanvasDataGrid"),
@@ -822,6 +823,11 @@ public static class ComponentApiRegistry
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"ClearAllFiltersAsync", @"ClearAllFiltersAsync()", @"Task", null, @"Clears every column filter, the menu filters and the quick filter text, like the DOM grid's ClearAllFiltersAsync.",
                     System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"CopyCellRangeAsync", @"CopyCellRangeAsync(bool includeHeaders)", @"Task<bool>", @"False without writing to the clipboard if no cells are selected or the result exceeds one million cells or four million UTF-16 code units.", @"Copies the selected cells as tab-separated display text and, when supported, as an HTML table. Both representations use the same row and column order. Large HTML tables fall back to text without truncating the data.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"includeHeaders", @"bool", @"Include the selected columns' titles as a header row."),
+                    }),
                 new ApiMethodInfo(@"FilterByAsync", @"FilterByAsync(string columnKey, string value)", @"Task", null, @"Applies a text filter (a contains match) to the column with columnKey; an empty or null value clears that column's text filter, like the DOM grid's FilterByAsync.",
                     new ApiMethodParameter[]
                     {
@@ -851,6 +857,12 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"key", @"string", @"Key name: Enter, Tab or Escape."),
                         new ApiMethodParameter(@"shift", @"bool", @"True when Shift is held."),
                     }),
+                new ApiMethodInfo(@"OnCanvasPaste", @"OnCanvasPaste(int firstRow, int firstCol)", @"Task", null, @"Pastes the clipboard's tab-separated text into the displayed rows and columns starting at the given cell. Raises OnPaste when handled; otherwise writes through each column's SetValue or a writable public property or field named by the column key. Columns marked ExcludeFromCellSelection are skipped.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"firstRow", @"int", @"Displayed row index of the target cell (top-left of the selection)."),
+                        new ApiMethodParameter(@"firstCol", @"int", @"Displayed column index of the target cell (top-left of the selection)."),
+                    }),
                 new ApiMethodInfo(@"OnCanvasRowClick", @"OnCanvasRowClick(int row)", @"Task", null, @"Raises RowClick for the displayed row at row.",
                     new ApiMethodParameter[]
                     {
@@ -871,6 +883,8 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"colCount", @"int", @"Number of columns requested."),
                     }),
                 new ApiMethodInfo(@"SaveBatchEditAsync", @"SaveBatchEditAsync()", @"Task", null, @"Saves every row in the batch edit set; raises OnBatchSave.",
+                    System.Array.Empty<ApiMethodParameter>()),
+                new ApiMethodInfo(@"SelectAllCells", @"SelectAllCells()", @"bool", @"False when cell selection is off, there are no selectable columns or no rows.", @"Selects the data cells across all filtered local rows, skipping columns marked ExcludeFromCellSelection, like the DOM grid's SelectAllCells.",
                     System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"SortByAsync", @"SortByAsync(CanvasGridColumn<TItem> column, bool shift)", @"Task", null, @"Applies a sort like a header click on column: a plain call cycles the column ascending, descending, unsorted; shift adds, flips or removes it in the sort stack, like the DOM grid's SortByAsync.",
                     new ApiMethodParameter[]

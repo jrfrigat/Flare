@@ -55,8 +55,12 @@ builder.Services.AddFlareCanvas();
   the simple filter row (text, number, date and select editors) or the header menu
   (`FilterMode="DataGridFilterMode.Menu"`, reusing the shared filter popup with value checklist,
   operators and range), quick filters (`QuickFilter` and `ApplyQuickFilter`), column resizing (drag
-  the header edge) and cell-range selection with Ctrl+C copying as tab-separated text and an HTML
-  table (`CellSelection`, off by default like the DOM grid).
+  the header edge) and Excel-like cell-range selection (`CellSelection`, off by default like the
+  DOM grid): click-drag and Shift+Click, Shift+Arrow/Home/End, Escape to clear, Ctrl+A to select all,
+  Ctrl+C to copy tab-separated text and an HTML table, Ctrl+Shift+C to include column titles, and
+  Ctrl+V to paste (through `OnPaste` or the columns' `SetValue` / writable members). `SelectAllCells`
+  and `CopyCellRangeAsync` drive the same behavior from code. Boolean columns draw check-box icons
+  (filled primary and outlined, from the theme's boolean-cell tokens) and edit with a checkbox.
 - Editing with Flare's typed editors: `EditMode="DataGridEditMode.Cell"` edits one cell at a time
   (double-click, Enter, F2 or a printable character; Enter/Tab commit and move, Escape cancels, blur
   commits), `Inline` edits a whole row from its first double-click with a floating save/cancel
@@ -81,7 +85,8 @@ builder.Services.AddFlareCanvas();
 - No row selection (`SelectionMode`, `SelectedItems`), paging, server providers, column reordering,
   hiding or export; no grouping, column bands, tree rows, detail rows, pinned rows, aggregates or
   stacked presentation; no right-frozen columns (`Frozen` pins to the leading edge).
-- No clipboard paste (`OnPaste`); Ctrl+C copies displayed values, booleans as formatted text.
+- Clipboard paste writes through `SetValue` or a writable public member named by the column key, or
+  raises `OnPaste`; there is no undo history.
 - Rows are single-line at the theme's row height; wrapped text is not measured.
 - Editing parses values by the column's value type in the current or invariant culture; empty text
   becomes null for nullable and string values. In row and batch modes, `SetValue` writes parsed

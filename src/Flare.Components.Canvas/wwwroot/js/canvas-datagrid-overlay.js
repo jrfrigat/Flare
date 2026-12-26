@@ -171,3 +171,35 @@ export function positionEditors(st) {
         setVisible(el, true);
     }
 }
+
+// Focuses the first control of an overlay editor once Blazor has rendered it; a deferred edit
+// (Enter/Tab after a commit) polls a few frames until the new cell element exists.
+export function focusEditorWhenReady(st, row, col, selectAll) {
+    if (st.disposed) return;
+    let attempts = 0;
+    const tryFocus = () => {
+        if (st.disposed || !st.els.editorHost) return;
+        const cell = st.els.editorHost.querySelector(
+            '[data-flare-cgd-editor-cell][data-flare-cgd-edit-row="' + row + '"][data-flare-cgd-edit-col="' + col + '"]');
+        if (cell) {
+            focusControl(cell, selectAll);
+            return;
+        }
+        if (++attempts < 60) requestAnimationFrame(tryFocus);
+    };
+    requestAnimationFrame(tryFocus);
+}
+
+function focusControl(cell, selectAll) {
+    const target = cell.querySelector(
+        'input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), ' +
+        'button:not([disabled]), [role="combobox"]:not([aria-disabled="true"]), [tabindex]:not([tabindex="-1"])');
+    if (!target || typeof target.focus !== 'function') return;
+    try {
+        target.focus({ preventScroll: true });
+        if (selectAll && target instanceof HTMLInputElement && target.select
+            && (target.type === 'text' || target.type === 'number' || target.type === 'search' || target.type === '')) {
+            target.select();
+        }
+    } catch (_) { /* focus can be refused while the editor is being replaced */ }
+}

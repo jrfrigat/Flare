@@ -45,9 +45,19 @@ public partial class FlareCanvasDataGrid<TItem>
     /// <summary>Accessible name of the grid element.</summary>
     [Parameter] public string? TableAriaLabel { get; set; }
 
-    /// <summary>Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text
-    /// and an HTML table. Off by default, like the DOM grid.</summary>
+    /// <summary>Enables Excel-like cell-range selection, like the DOM grid. With the grid focused, arrow
+    /// keys move the active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection,
+    /// click-drag and Shift+Click select with the mouse, Escape clears it and Ctrl+A selects all
+    /// filtered cells. Ctrl+C copies tab-separated text and an HTML table, Ctrl+Shift+C includes the
+    /// column titles, and Ctrl+V pastes tab-separated text. Off by default.</summary>
     [Parameter] public bool CellSelection { get; set; }
+
+    /// <summary>Raised on Ctrl+V when <see cref="CellSelection"/> is enabled: the clipboard's
+    /// tab-separated text is parsed and mapped onto the cells starting at the top-left of the current
+    /// selection. The handler applies each cell's value to its row item; without a handler the grid
+    /// writes each cell through <see cref="CanvasGridColumn{TItem}.SetValue"/> or a writable public
+    /// property or field named by the column key, like the DOM grid.</summary>
+    [Parameter] public EventCallback<DataGridPaste<TItem>> OnPaste { get; set; }
 
     /// <summary>Content shown over the grid while it has no rows.</summary>
     [Parameter] public RenderFragment? EmptyStateContent { get; set; }

@@ -56,6 +56,8 @@ export function readTheme(probe) {
     const divider = pick(probe, 'divider');
     const sortSize = pick(probe, 'sortSize');
     const filterTrigger = pick(probe, 'filterTrigger');
+    const boolOn = pick(probe, 'boolOn');
+    const boolOff = pick(probe, 'boolOff');
     if (!root || !th || !cell || !rowNormal) return null;
 
     const thCs = getComputedStyle(th);
@@ -110,6 +112,9 @@ export function readTheme(probe) {
         sortColor: sortIcon ? color(getComputedStyle(sortIcon), 'color') : '',
         sortSize: sortSize ? sortSize.getBoundingClientRect().width : 0,
         filterTriggerSize: filterTrigger ? filterTrigger.getBoundingClientRect().width : 0,
+        boolOnColor: boolOn ? color(getComputedStyle(boolOn), 'color') : '',
+        boolOffColor: boolOff ? color(getComputedStyle(boolOff), 'color') : '',
+        boolIconSize: boolOn ? px(getComputedStyle(boolOn).fontSize) : 0,
         resizeSize: resizeSize ? resizeSize.getBoundingClientRect().width : 0,
         resizeLineWidth: resizeLineCs ? px(resizeLineCs.borderInlineEndWidth || resizeLineCs.borderRightWidth) : 0,
         resizeColor: resizeLineCs ? (resizeLineCs.borderInlineEndColor || resizeLineCs.borderRightColor || '') : '',

@@ -20,8 +20,11 @@ public interface ICanvasDataGridJsService
     /// <param name="sortUpPath">SVG path data of the ascending sort icon.</param>
     /// <param name="sortDownPath">SVG path data of the descending sort icon.</param>
     /// <param name="rowOverscan">Rows prefetched above and below the visible rows.</param>
+    /// <param name="boolOnPath">SVG path data of the checked boolean-cell icon.</param>
+    /// <param name="boolOffPath">SVG path data of the unchecked boolean-cell icon.</param>
     ValueTask AttachAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
-        ElementReference host, DotNetObjectReference<T> dotNetRef, int rowCount, string sortUpPath, string sortDownPath, int rowOverscan) where T : class;
+        ElementReference host, DotNetObjectReference<T> dotNetRef, int rowCount, string sortUpPath, string sortDownPath, int rowOverscan,
+        string boolOnPath, string boolOffPath) where T : class;
 
     /// <summary>Pushes the column descriptors (parallel arrays, display order) to the renderer.</summary>
     /// <param name="host">Root element of the grid.</param>
@@ -35,8 +38,9 @@ public interface ICanvasDataGridJsService
     /// <param name="editable">Editable flags.</param>
     /// <param name="selectable">Cell-selection flags.</param>
     /// <param name="filterMenu">Flags for columns showing a menu filter trigger in the header.</param>
+    /// <param name="booleanColumn">Flags for boolean columns drawn as check-box icons.</param>
     ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, double[] widths, string[] aligns,
-        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu);
+        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn);
 
     /// <summary>Tells the renderer whether the grid is in single-cell editing mode, where Enter, Tab and
     /// Escape are handled by the cell editor instead of the grid.</summary>
@@ -61,6 +65,15 @@ public interface ICanvasDataGridJsService
     /// <param name="host">Root element of the grid.</param>
     ValueTask RefreshThemeAsync(ElementReference host);
 
+    /// <summary>Selects all selectable cells of the loaded rows, like Ctrl+A.</summary>
+    /// <param name="host">Root element of the grid.</param>
+    ValueTask SelectAllCellsAsync(ElementReference host);
+
+    /// <summary>Returns the selected cell rectangle as <c>[firstRow, firstCol, lastRow, lastCol]</c> in
+    /// display order, or null when no cell is selected.</summary>
+    /// <param name="host">Root element of the grid.</param>
+    ValueTask<int[]?> GetSelectionRangeAsync(ElementReference host);
+
     /// <summary>Detaches the renderer and removes its listeners from <paramref name="host"/>.</summary>
     /// <param name="host">Root element of the grid.</param>
     ValueTask DetachAsync(ElementReference host);
@@ -76,9 +89,9 @@ public sealed class CanvasDataGridJsService : FlareJsModule, ICanvasDataGridJsSe
     /// <inheritdoc />
     public async ValueTask AttachAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
         ElementReference host, DotNetObjectReference<T> dotNetRef, int rowCount,
-        string sortUpPath, string sortDownPath, int rowOverscan) where T : class
+        string sortUpPath, string sortDownPath, int rowOverscan, string boolOnPath, string boolOffPath) where T : class
     {
-        try { await InvokeVoidAsync("attach", host, dotNetRef, rowCount, sortUpPath, sortDownPath, rowOverscan); }
+        try { await InvokeVoidAsync("attach", host, dotNetRef, rowCount, sortUpPath, sortDownPath, rowOverscan, boolOnPath, boolOffPath); }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
         catch (InvalidOperationException) { }
@@ -87,9 +100,9 @@ public sealed class CanvasDataGridJsService : FlareJsModule, ICanvasDataGridJsSe
 
     /// <inheritdoc />
     public async ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, double[] widths, string[] aligns,
-        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu)
+        bool[] frozen, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn)
     {
-        try { await InvokeVoidAsync("setColumns", host, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu); }
+        try { await InvokeVoidAsync("setColumns", host, keys, titles, widths, aligns, frozen, resizable, sortable, editable, selectable, filterMenu, booleanColumn); }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
         catch (InvalidOperationException) { }
@@ -134,6 +147,26 @@ public sealed class CanvasDataGridJsService : FlareJsModule, ICanvasDataGridJsSe
         catch (JSException) { }
         catch (InvalidOperationException) { }
         catch (TaskCanceledException) { }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask SelectAllCellsAsync(ElementReference host)
+    {
+        try { await InvokeVoidAsync("selectAllCells", host); }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+        catch (InvalidOperationException) { }
+        catch (TaskCanceledException) { }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<int[]?> GetSelectionRangeAsync(ElementReference host)
+    {
+        try { return await InvokeAsync<int[]?>("getSelectionRange", host); }
+        catch (JSDisconnectedException) { return null; }
+        catch (JSException) { return null; }
+        catch (InvalidOperationException) { return null; }
+        catch (TaskCanceledException) { return null; }
     }
 
     /// <inheritdoc />

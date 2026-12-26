@@ -147,7 +147,10 @@ public sealed class CanvasDataGridEditingBrowserTests(BrowserFixture fixture) : 
         await Expect(page.Locator("#canvas-grid [data-flare-cgd-editor-cell]")).ToHaveCountAsync(6);
 
         // The per-row close action sits after the last column, like the DOM grid's actions column;
-        // scrolling to the end reveals it, and it removes only that row from the batch.
+        // the next frame widens the scroll extent by the action slot, then scrolling to the end
+        // reveals it, and it removes only that row from the batch.
+        await page.WaitForFunctionAsync(
+            "() => document.querySelector('#canvas-grid [data-flare-cgd-scroller]').scrollWidth > 500");
         await page.EvaluateAsync(
             "() => { const s = document.querySelector('#canvas-grid [data-flare-cgd-scroller]'); s.scrollLeft = s.scrollWidth; }");
         var close = page.Locator("#canvas-grid [data-flare-cgd-edit-actions] button").First;

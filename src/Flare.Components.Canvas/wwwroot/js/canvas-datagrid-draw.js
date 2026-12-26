@@ -126,13 +126,46 @@ function drawCellText(st, ctx, row, col, x, y) {
     ctx.fillText(fitted.text, alignTextX(x, width, padL, padR, fitted.width, st.columns[col].align), y + height / 2);
 }
 
+// Bool cells draw the same check-box icons the DOM grid renders: a filled box in the primary
+// color for true, an outlined box in the outline color for false. Values that are not booleans fall
+// back to their formatted text.
+function drawBoolCell(st, ctx, x, y, width, height, column, on) {
+    const styles = st.styles;
+    const size = styles.boolIconSize;
+    const path = on ? st.boolOnPath : st.boolOffPath;
+    if (!path || !(size > 0)) return false;
+    const padL = styles.cellPadL;
+    const padR = styles.cellPadR;
+    const content = width - padL - padR;
+    let iconX;
+    if (column.align === 'end') iconX = x + width - padR - size;
+    else if (column.align === 'center') iconX = x + padL + (content - size) / 2;
+    else iconX = x + padL;
+    const iconY = y + (height - size) / 2;
+    ctx.save();
+    ctx.translate(iconX, iconY);
+    // The built-in icons are authored on a 24x24 grid.
+    ctx.scale(size / 24, size / 24);
+    ctx.fillStyle = resolveColor(on ? styles.boolOnColor : styles.boolOffColor);
+    ctx.fill(path);
+    ctx.restore();
+    return true;
+}
+
 function drawCell(st, ctx, row, col, x, y, range) {
     const styles = st.styles;
     const width = st.widths[col];
     const height = st.rowHeight;
     const column = st.columns[col];
     if (inRange(st, range, row, col) && !column.exclude) fill(ctx, styles.rangeBg, x, y, width, height);
-    drawCellText(st, ctx, row, col, x, y);
+    let boolDrawn = false;
+    if (column.bool) {
+        const text = cellText(st, row, col);
+        if (text === 'true' || text === 'false') {
+            boolDrawn = drawBoolCell(st, ctx, x, y, width, height, column, text === 'true');
+        }
+    }
+    if (!boolDrawn) drawCellText(st, ctx, row, col, x, y);
     if (styles.cellBorder.width > 0) {
         fill(ctx, styles.cellBorder.color, x, y + height - styles.cellBorder.width, width, styles.cellBorder.width);
     }

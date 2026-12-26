@@ -9,7 +9,7 @@
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
 | `Bordered` | `bool` | `false` | Parameter |  | Draws vertical dividers between columns. |
-| `CellSelection` | `bool` | `false` | Parameter |  | Enables mouse and keyboard cell-range selection and Ctrl+C copying as tab-separated text and an HTML table. Off by default, like the DOM grid. |
+| `CellSelection` | `bool` | `false` | Parameter |  | Enables Excel-like cell-range selection, like the DOM grid. With the grid focused, arrow keys move the active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection, click-drag and Shift+Click select with the mouse, Escape clears it and Ctrl+A selects all filtered cells. Ctrl+C copies tab-separated text and an HTML table, Ctrl+Shift+C includes the column titles, and Ctrl+V pastes tab-separated text. Off by default. |
 | `ColumnDefinitions` | `IEnumerable<CanvasGridColumn<TItem>>?` | `` | Parameter |  | The columns as data, named like the DOM grid's ColumnDefinitions. Frozen columns are laid out first, in declaration order, ahead of the scrolling columns. |
 | `Dense` | `bool` | `false` | Parameter |  | Compact row height and cell padding, using the theme's dense table tokens. |
 | `EditMode` | `DataGridEditMode` | `DataGridEditMode.None` | Parameter |  | Editing mode, named like the DOM grid's EditMode: no editing unless columns opt in (None), one cell at a time (Cell), one row at a time (Inline) or several rows at once (Batch). Marking any column Editable enables inline row editing even when the value is None, matching the DOM grid. |
@@ -25,6 +25,7 @@
 | `OnCellCancelled` | `EventCallback<CanvasGridCellEdit<TItem>>` | `` | Callback |  | Raised after a single-cell edit is cancelled with Escape in Cell; the payload carries the original value text. |
 | `OnCellSaved` | `EventCallback<CanvasGridCellEdit<TItem>>` | `` | Callback |  | Raised after a single-cell edit is committed in Cell, with the row item, the column, the entered text and the parsed old and new values. When SetValue is set the grid has already written the value. |
 | `OnFilterChanged` | `EventCallback<IReadOnlyList<DataGridFilter>>` | `` | Callback |  | Raised after a filter field, a select filter, the filter menu or a filter method changes the filters, with all active filters: text filters first, then typed filters. |
+| `OnPaste` | `EventCallback<DataGridPaste<TItem>>` | `` | Callback |  | Raised on Ctrl+V when CellSelection is enabled: the clipboard's tab-separated text is parsed and mapped onto the cells starting at the top-left of the current selection. The handler applies each cell's value to its row item; without a handler the grid writes each cell through SetValue or a writable public property or field named by the column key, like the DOM grid. |
 | `OnRowCancelled` | `EventCallback<TItem>` | `` | Callback |  | Raised when an inline row edit is cancelled, with the row item. |
 | `OnRowSaved` | `EventCallback<TItem>` | `` | Callback |  | Raised when an inline row edit is saved, with the row item. The edit buffer is available through GetEditValues during the callback; when a column has SetValue the grid has already written that value. |
 | `OnSortChanged` | `EventCallback<IReadOnlyList<DataGridSort>>` | `` | Callback |  | Raised after a header click or SortByAsync changes the sort stack, with all active sorts in apply order. |
@@ -89,6 +90,15 @@ Returns: `Task`.
 Clears every column filter, the menu filters and the quick filter text, like the DOM grid's ClearAllFiltersAsync.
 Returns: `Task`.
 
+### `CopyCellRangeAsync(bool includeHeaders)`
+
+Copies the selected cells as tab-separated display text and, when supported, as an HTML table. Both representations use the same row and column order. Large HTML tables fall back to text without truncating the data.
+Returns: `Task<bool>` — False without writing to the clipboard if no cells are selected or the result exceeds one million cells or four million UTF-16 code units.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `includeHeaders` | `bool` | Include the selected columns' titles as a header row. |
+
 ### `FilterByAsync(string columnKey, string value)`
 
 Applies a text filter (a contains match) to the column with columnKey; an empty or null value clears that column's text filter, like the DOM grid's FilterByAsync.
@@ -137,6 +147,16 @@ Returns: `Task<int[]>`.
 | `key` | `string` | Key name: Enter, Tab or Escape. |
 | `shift` | `bool` | True when Shift is held. |
 
+### `OnCanvasPaste(int firstRow, int firstCol)`
+
+Pastes the clipboard's tab-separated text into the displayed rows and columns starting at the given cell. Raises OnPaste when handled; otherwise writes through each column's SetValue or a writable public property or field named by the column key. Columns marked ExcludeFromCellSelection are skipped.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `firstRow` | `int` | Displayed row index of the target cell (top-left of the selection). |
+| `firstCol` | `int` | Displayed column index of the target cell (top-left of the selection). |
+
 ### `OnCanvasRowClick(int row)`
 
 Raises RowClick for the displayed row at row.
@@ -172,6 +192,11 @@ Returns: `Task<string[]>`.
 
 Saves every row in the batch edit set; raises OnBatchSave.
 Returns: `Task`.
+
+### `SelectAllCells()`
+
+Selects the data cells across all filtered local rows, skipping columns marked ExcludeFromCellSelection, like the DOM grid's SelectAllCells.
+Returns: `bool` — False when cell selection is off, there are no selectable columns or no rows.
 
 ### `SortByAsync(CanvasGridColumn<TItem> column, bool shift)`
 

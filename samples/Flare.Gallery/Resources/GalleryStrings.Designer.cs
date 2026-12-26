@@ -3504,7 +3504,7 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Click a header to sort, use the funnel to open a column&apos;s filter menu, drag a header edge to resize, double-click a cell to edit it with its typed editor, and drag across cells to select a range for copying..
+        ///   Ищет локализованную строку, похожую на Click a header to sort, use the funnel to open a column&apos;s filter menu, drag a header edge to resize, double-click a cell to edit it with its typed editor (boolean cells are checkboxes), and drag across cells (or Ctrl+A) to select a range for Ctrl+C copying and Ctrl+V pasting..
         /// </summary>
         public static string CanvasDataGrid_BasicDesc {
             get {
