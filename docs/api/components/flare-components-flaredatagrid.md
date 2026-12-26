@@ -20,7 +20,7 @@ FlareDataGrid partial: column-band (grouped header) layout logic.
 | `ColumnsButtonLabel` | `string?` | `` | Parameter |  | Overrides the label on the column-picker button (defaults to a localized "Columns"). |
 | `Context` | `DataGridContext<TItem>?` | `` | Parameter |  | An externally-owned handle for driving this grid. Declare a DataGridContext in the page and pass it here to put pagers, column pickers, query editors or any custom control anywhere in the layout, bound to this grid. When omitted the grid uses one of its own, which children reach through the cascade. |
 | `Dense` | `bool` | `false` | Parameter |  | Compact row height and cell padding for dense tables. |
-| `EditMode` | `DataGridEditMode` | `DataGridEditMode.None` | Parameter |  | Edit mode: None (default), Inline (row), or Cell (click individual cells). |
+| `EditMode` | `DataGridEditMode` | `DataGridEditMode.None` | Parameter |  | Edit mode: None (default), Inline (one row at a time), Batch (several rows), or Cell (one cell at a time). In Cell mode clicking, pressing F2 or Enter, or typing in an editable cell renders an editor for that cell only; Enter and Tab commit (and move to the next editable cell), Escape cancels, and leaving the editor commits. The row edit-actions column is not rendered. |
 | `EmptyStateContent` | `RenderFragment?` | `` | Parameter |  | Custom content displayed when no data rows are available. Defaults to FlareEmptyState. |
 | `ExpandedItems` | `HashSet<TItem>?` | `` | Parameter |  | Controlled set of expanded tree rows. When null, expansion stays inside the grid and is seeded from Tree.InitiallyExpanded. When set, the grid is controlled: update this value from ExpandedItemsChanged. |
 | `ExpandedItemsChanged` | `EventCallback<HashSet<TItem>>` | `` | Callback |  | Raised when the user expands or collapses a tree row, with the new expanded set. |
@@ -40,6 +40,9 @@ FlareDataGrid partial: column-band (grouped header) layout logic.
 | `LoadingText` | `string?` | `` | Parameter |  | Overrides the loading indicator text. |
 | `OnBatchCancel` | `EventCallback` | `` | Callback |  | Callback raised when batch edit is cancelled. |
 | `OnBatchSave` | `EventCallback<IReadOnlyDictionary<TItem, IReadOnlyDictionary<string, string>>>` | `` | Callback |  | Callback raised when batch save is requested. The parameter contains all edited items with their edit values. |
+| `OnCellCancelled` | `EventCallback<DataGridCellEdit<TItem>>` | `` | Callback |  | Callback fired when a single cell edit is cancelled in Cell. |
+| `OnCellClick` | `EventCallback<DataGridCellClick<TItem>>` | `` | Callback |  | Raised when a data cell is clicked, with the row item, column and click details. Uses the grid's delegated cell listener, so no per-cell handlers are attached. Materialized rows only (windowed ItemsProvider rows do not reach this callback). |
+| `OnCellSaved` | `EventCallback<DataGridCellEdit<TItem>>` | `` | Callback |  | Callback fired when a single cell edit is committed in Cell. The payload carries the row item, column key and edited text; GetEditValues also exposes the buffer while the callback runs. |
 | `OnColumnOrderChanged` | `EventCallback<IReadOnlyList<string>>` | `` | Callback |  | Raised after the user reorders columns, with the new left-to-right order (column keys). |
 | `OnExpandedChanged` | `EventCallback<DataGridTreeExpandChanged<TItem>>` | `` | Callback |  | Raised for each tree expansion change, with the row and its new state. |
 | `OnFilterChanged` | `EventCallback<IReadOnlyList<DataGridFilter>>` | `` | Callback |  | Raised when a column filter changes, with the full structured filter model. |

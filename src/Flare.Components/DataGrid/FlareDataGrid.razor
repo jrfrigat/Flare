@@ -124,7 +124,7 @@
                         @if (_hiddenColumns.Contains(col.Key)) { continue; }
                         @RenderColumnHeaderTh(col, 1)
                     }
-                    @if (_inlineEditEnabled)
+                    @if (_editActionsColumn)
                     {
                         <th class="@Css.Classes.DataGrid.Th @Css.Classes.DataGrid.ThEditActions"></th>
                     }
@@ -159,7 +159,7 @@
                                 }
                             </th>
                         }
-                        @if (_inlineEditEnabled)
+                        @if (_editActionsColumn)
                         {
                             <th class="@Css.Classes.DataGrid.FilterTh"></th>
                         }
@@ -215,7 +215,7 @@
                     <tr @key="(RowKey is null ? null : rowKey)"
                         role="row"
                         aria-rowindex="@(_rowIndexOffset + rowIdx + 2)"
-                        data-flare-row="@(CellSelection ? rowIdx : (int?)null)"
+                        data-flare-row="@(CellInteractionsEnabled ? rowIdx : (int?)null)"
                         aria-selected="@(SelectionMode == SelectionMode.None ? null : selected ? "true" : "false")"
                         aria-level="@(_treeMode ? (TreeDepthOf(item) + 1).ToString() : null)"
                         aria-expanded="@(_treeMode && HasTreeChildren(item) ? (IsExpanded(item) ? "true" : "false") : null)"
@@ -245,9 +245,10 @@
                             var isFocusCell = _focusRow == rowIdx && _focusCol == colIdx;
                             var selectable = CellSelection && !col.ExcludeFromCellSelection;
                             var inRange = selectable && InCellRange(rowIdx, colIdx);
-                            var cellClass = isEditing || inRange || (CellSelection && isFocusCell) || col.ClassFunc is not null
+                            var cellEditing = _cellEditMode && IsCellEditing(item, col);
+                            var cellClass = isEditing || cellEditing || inRange || (CellSelection && isFocusCell) || col.ClassFunc is not null
                                 ? string.Concat(baseClass,
-                                    isEditing ? " " + Css.Classes.DataGrid.TdEdit : "",
+                                    isEditing || cellEditing ? " " + Css.Classes.DataGrid.TdEdit : "",
                                     inRange ? " " + Css.Classes.DataGrid.CellRange : "",
                                     CellSelection && isFocusCell ? " " + Css.Classes.DataGrid.CellActive : "")
                                 : baseClass;
@@ -282,7 +283,7 @@
                                         <FlareIconView Value="@(expanded ? Tree!.ExpandedIcon : Tree!.CollapsedIcon)" />
                                     </span>
                                 }
-                                @if (isEditing || isBatchEditing)
+                                @if (isEditing || isBatchEditing || cellEditing)
                                 {
                                     @RenderCellOrInput(col, item, true)
                                 }
@@ -311,7 +312,7 @@
                                 }
                             </td>
                         }
-                        @if (inlineEditEnabled)
+                        @if (_editActionsColumn)
                         {
                             <td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdEditActions" @onclick:stopPropagation>
                                 @RenderEditActions(item)
@@ -386,7 +387,7 @@
                         @if (_hiddenColumns.Contains(col.Key)) { continue; }
                         <td class="@Css.Classes.DataGrid.Td"><FlareSkeleton Variant="SkeletonVariant.Text" /></td>
                     }
-                    @if (_inlineEditEnabled)
+                    @if (_editActionsColumn)
                     {
                         <td class="@Css.Classes.DataGrid.Td"></td>
                     }
@@ -588,7 +589,7 @@
                                     }
                                 </td>
                             }
-                            @if (_inlineEditEnabled) { <td class="@Css.Classes.DataGrid.Td"></td> }
+                            @if (_editActionsColumn) { <td class="@Css.Classes.DataGrid.Td"></td> }
                         </tr>
                     }
                 </tfoot>
@@ -692,7 +693,7 @@
                     @RenderCell(col, item)
                 </td>
             }
-            @if (_inlineEditEnabled) { <td class="@Css.Classes.DataGrid.Td"></td> }
+            @if (_editActionsColumn) { <td class="@Css.Classes.DataGrid.Td"></td> }
         </tr>
     </text>;
 

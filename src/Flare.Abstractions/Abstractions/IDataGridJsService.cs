@@ -60,14 +60,19 @@ public interface IDataGridJsService
     /// <param name="wrapper">The grid's scroll container.</param>
     ValueTask DisposeVirtualWindowAsync(ElementReference wrapper) => ValueTask.CompletedTask;
 
-    /// <summary>Attaches delegated cell-range mouse selection to <paramref name="table"/>.</summary>
+    /// <summary>Attaches delegated cell interactions to <paramref name="table"/>: range-selection drag
+    /// preview, cell click activation and cell-editor blur reporting.</summary>
     /// <param name="table">The grid's table element.</param>
-    /// <param name="dotNetRef">Receiver for <c>OnCellRangeSelected</c> with the start and end cell
-    /// coordinates and the Shift state.</param>
-    ValueTask InitCellSelectionAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
+    /// <param name="dotNetRef">Receiver for <c>OnCellRangeSelected</c>, <c>OnCellActivated</c> and
+    /// <c>OnCellEditBlur</c>.</param>
+    ValueTask InitCellInteractionsAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
         ElementReference table, DotNetObjectReference<T> dotNetRef) where T : class => ValueTask.CompletedTask;
 
-    /// <summary>Detaches delegated cell-range mouse selection from <paramref name="table"/>.</summary>
+    /// <summary>Detaches delegated cell interactions from <paramref name="table"/>.</summary>
     /// <param name="table">The grid's table element.</param>
-    ValueTask DisposeCellSelectionAsync(ElementReference table) => ValueTask.CompletedTask;
+    ValueTask DisposeCellInteractionsAsync(ElementReference table) => ValueTask.CompletedTask;
+
+    /// <summary>Focuses the first control of the active cell editor inside <paramref name="table"/>.</summary>
+    /// <param name="table">The grid's table element.</param>
+    ValueTask FocusCellEditorAsync(ElementReference table) => ValueTask.CompletedTask;
 }

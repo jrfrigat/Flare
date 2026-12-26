@@ -236,6 +236,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     // Inline editing is on when explicitly enabled, EditMode is Inline/Cell, or when any column opts in via Editable.
     private bool _inlineEditEnabled => EditMode != DataGridEditMode.None || _gridColumns.Any(c => c.Editable);
     private bool _cellEditMode => EditMode == DataGridEditMode.Cell;
+    private bool _editActionsColumn => _inlineEditEnabled && !_cellEditMode;
 
     private string? _striped => _effectiveStriped ? Css.Classes.DataGrid.Striped : null;
     private string? _hoverable => _effectiveHoverable ? Css.Classes.DataGrid.Hoverable : null;
@@ -865,7 +866,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         }
 
         await EnsureGridShortcutsAsync();
-        await EnsureCellSelectionAsync();
+        await EnsureCellInteractionsAsync();
 
         // Resize handles and frozen-column offsets only change with the column layout (set, order,
         // visibility, width), so sync them when the layout signature changes - not on every render.
@@ -920,6 +921,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
 
         await SyncVirtualWindowAsync();
         await EnsurePresentationWatchAsync();
+        await SyncCellEditFocusAsync();
     }
 
     private async Task DisposeInfiniteObserverAsync()
@@ -977,11 +979,11 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         await DisposePresentationWatchAsync();
         await DisposeInfiniteObserverAsync();
         await DisposeVirtualWindowAsync();
-        await DisposeCellSelectionAsync();
+        await DisposeCellInteractionsAsync();
         _infiniteRef?.Dispose();
         _resizeRef?.Dispose();
         _shortcutsRef?.Dispose();
-        _cellSelectionRef?.Dispose();
+        _cellInteractionRef?.Dispose();
         await base.DisposeAsync();
     }
 

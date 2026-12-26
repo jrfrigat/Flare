@@ -241,12 +241,25 @@ public partial class FlareDataGrid<TItem>
     /// <see cref="FooterContent"/> or <see cref="ToolbarContent"/>).</summary>
     [Parameter] public bool ShowPager { get; set; } = true;
 
-    /// <summary>Edit mode: None (default), Inline (row), or Cell (click individual cells).</summary>
+    /// <summary>Edit mode: None (default), Inline (one row at a time), Batch (several rows), or Cell
+    /// (one cell at a time). In Cell mode clicking, pressing F2 or Enter, or typing in an editable cell
+    /// renders an editor for that cell only; Enter and Tab commit (and move to the next editable cell),
+    /// Escape cancels, and leaving the editor commits. The row edit-actions column is not rendered.</summary>
     [Parameter] public DataGridEditMode EditMode { get; set; } = DataGridEditMode.None;
     /// <summary>Callback fired when a single row is saved (inline edit).</summary>
     [Parameter] public EventCallback<TItem> OnRowSaved { get; set; }
     /// <summary>Callback fired when a single row edit is cancelled.</summary>
     [Parameter] public EventCallback<TItem> OnRowCancelled { get; set; }
+    /// <summary>Callback fired when a single cell edit is committed in <see cref="DataGridEditMode.Cell"/>.
+    /// The payload carries the row item, column key and edited text; <see cref="GetEditValues"/> also
+    /// exposes the buffer while the callback runs.</summary>
+    [Parameter] public EventCallback<DataGridCellEdit<TItem>> OnCellSaved { get; set; }
+    /// <summary>Callback fired when a single cell edit is cancelled in <see cref="DataGridEditMode.Cell"/>.</summary>
+    [Parameter] public EventCallback<DataGridCellEdit<TItem>> OnCellCancelled { get; set; }
+    /// <summary>Raised when a data cell is clicked, with the row item, column and click details. Uses the
+    /// grid's delegated cell listener, so no per-cell handlers are attached. Materialized rows only
+    /// (windowed <see cref="ItemsProvider"/> rows do not reach this callback).</summary>
+    [Parameter] public EventCallback<DataGridCellClick<TItem>> OnCellClick { get; set; }
     /// <summary>Callback raised when batch save is requested. The parameter contains all edited items with their edit values.</summary>
     [Parameter] public EventCallback<IReadOnlyDictionary<TItem, IReadOnlyDictionary<string, string>>> OnBatchSave { get; set; }
     /// <summary>Callback raised when batch edit is cancelled.</summary>

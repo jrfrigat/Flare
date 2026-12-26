@@ -1122,6 +1122,12 @@
   <data name="DataGrid_BatchEditingDesc" xml:space="preserve">
     <value>Select rows and choose Edit selected to edit several records at once; the batch toolbar saves or cancels them together with EditMode.Batch.</value>
   </data>
+  <data name="DataGrid_CellEditingTitle" xml:space="preserve">
+    <value>Cell Editing</value>
+  </data>
+  <data name="DataGrid_CellEditingDesc" xml:space="preserve">
+    <value>Click an editable cell (or press F2) to open an editor in that cell only; Enter and Tab commit and move on, Escape cancels, leaving commits, with EditMode.Cell.</value>
+  </data>
   <data name="DataGrid_ColumnBandsTitle" xml:space="preserve">
     <value>Column Bands</value>
   </data>
