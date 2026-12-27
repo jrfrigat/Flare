@@ -3,6 +3,7 @@ using Flare.Components.Resources;
 using Microsoft.Extensions.Localization;
 using Flare.Components.IDE;
 using Flare.Components.Gantt;
+using Flare.Components.Canvas;
 using Flare.Components.LikeC4;
 using Flare.Components.Scheduler;
 using Flare.Extensions;
@@ -48,6 +49,7 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
 
 builder.Services.AddFlareIde();
 builder.Services.AddFlareGantt();
+builder.Services.AddFlareCanvas();
 builder.Services.AddFlareLikeC4();
 builder.Services.AddFlareScheduler();
 

@@ -1050,6 +1050,45 @@
   <data name="DataGrid_BasicDesc" xml:space="preserve">
     <value>Минимальная таблица с сортировкой и пагинацией.</value>
   </data>
+  <data name="CanvasDataGrid_Title" xml:space="preserve">
+    <value>Canvas-грид</value>
+  </data>
+  <data name="CanvasDataGrid_Subtitle" xml:space="preserve">
+    <value>Плоская таблица, нарисованная на одном canvas: сортировка, меню фильтров в заголовке, ресайз, типизированное редактирование ячеек и строк на очень больших наборах данных, оформленная токенами темы.</value>
+  </data>
+  <data name="CanvasDataGrid_BasicTitle" xml:space="preserve">
+    <value>Сортировка, меню фильтров, ресайз и редактирование ячеек</value>
+  </data>
+  <data name="CanvasDataGrid_BasicDesc" xml:space="preserve">
+    <value>Клик по заголовку сортирует, значок воронки открывает меню фильтра колонки, перетаскивание границы меняет ширину, двойной клик редактирует ячейку ее типизированным редактором (логические ячейки - чекбоксы), протаскивание или Ctrl+A выделяет диапазон для копирования по Ctrl+C и вставки по Ctrl+V.</value>
+  </data>
+  <data name="CanvasDataGrid_RowEditingTitle" xml:space="preserve">
+    <value>Построчное редактирование</value>
+  </data>
+  <data name="CanvasDataGrid_RowEditingDesc" xml:space="preserve">
+    <value>Двойной клик открывает редакторы всех редактируемых ячеек строки; сохраните или отмените правку на панели внизу. OnRowSaved получает строку, а GetEditValues — отредактированный текст.</value>
+  </data>
+  <data name="CanvasDataGrid_BatchEditingTitle" xml:space="preserve">
+    <value>Пакетное редактирование</value>
+  </data>
+  <data name="CanvasDataGrid_BatchEditingDesc" xml:space="preserve">
+    <value>Двойной клик добавляет строку в пакет; редактируйте несколько строк и сохраните или отмените их вместе на панели внизу. OnBatchSave получает значения всех отредактированных строк.</value>
+  </data>
+  <data name="CanvasDataGrid_LargeTitle" xml:space="preserve">
+    <value>Очень большие наборы данных</value>
+  </data>
+  <data name="CanvasDataGrid_LargeDesc" xml:space="preserve">
+    <value>100 000 строк и 20 колонок: запрашиваются и рисуются только видимые ячейки, поэтому прокрутка остается ровной при любом общем размере.</value>
+  </data>
+  <data name="CanvasDataGrid_SelectionTitle" xml:space="preserve">
+    <value>Выбор строк, закрепленная справа колонка и ширины в CSS</value>
+  </data>
+  <data name="CanvasDataGrid_SelectionDesc" xml:space="preserve">
+    <value>Кликайте по строкам или чекбоксам для выбора (чекбокс в заголовке переключает все отфильтрованные строки), Space переключает активную строку, Ctrl+A выбирает все строки, Escape снимает выбор; колонка Active остается закрепленной справа при прокрутке средних колонок. Ширины колонок заданы в px, rem и процентах.</value>
+  </data>
+  <data name="CanvasDataGrid_SelectedPrefix" xml:space="preserve">
+    <value>Выбрано:</value>
+  </data>
   <data name="DataGrid_AppearanceTitle" xml:space="preserve">
     <value>Внешний вид</value>
   </data>

@@ -1050,6 +1050,45 @@
   <data name="DataGrid_BasicDesc" xml:space="preserve">
     <value>Minimal DataGrid with sorting and pagination.</value>
   </data>
+  <data name="CanvasDataGrid_Title" xml:space="preserve">
+    <value>Canvas Data Grid</value>
+  </data>
+  <data name="CanvasDataGrid_Subtitle" xml:space="preserve">
+    <value>A flat table drawn on one canvas: sorting, header menu filters, resizing, typed cell and row editing over very large data sets, styled by the theme tokens.</value>
+  </data>
+  <data name="CanvasDataGrid_BasicTitle" xml:space="preserve">
+    <value>Sorting, menu filters, resizing and cell editing</value>
+  </data>
+  <data name="CanvasDataGrid_BasicDesc" xml:space="preserve">
+    <value>Click a header to sort, use the funnel to open a column's filter menu, drag a header edge to resize, double-click a cell to edit it with its typed editor (boolean cells are checkboxes), and drag across cells (or Ctrl+A) to select a range for Ctrl+C copying and Ctrl+V pasting.</value>
+  </data>
+  <data name="CanvasDataGrid_RowEditingTitle" xml:space="preserve">
+    <value>Inline row editing</value>
+  </data>
+  <data name="CanvasDataGrid_RowEditingDesc" xml:space="preserve">
+    <value>Double-click a row to open editors for all of its editable cells; save or cancel the row in the floating toolbar. OnRowSaved receives the row and GetEditValues the edited text.</value>
+  </data>
+  <data name="CanvasDataGrid_BatchEditingTitle" xml:space="preserve">
+    <value>Batch editing</value>
+  </data>
+  <data name="CanvasDataGrid_BatchEditingDesc" xml:space="preserve">
+    <value>Double-click cells in several rows to add them to the batch; edit them together and save or cancel them in the toolbar. OnBatchSave receives every edited row's values.</value>
+  </data>
+  <data name="CanvasDataGrid_LargeTitle" xml:space="preserve">
+    <value>Very large data sets</value>
+  </data>
+  <data name="CanvasDataGrid_LargeDesc" xml:space="preserve">
+    <value>100 000 rows and 20 columns: only the visible cells are requested and drawn, so scrolling stays flat whatever the total size.</value>
+  </data>
+  <data name="CanvasDataGrid_SelectionTitle" xml:space="preserve">
+    <value>Row selection, frozen right column and CSS widths</value>
+  </data>
+  <data name="CanvasDataGrid_SelectionDesc" xml:space="preserve">
+    <value>Click rows or checkboxes to select (the header checkbox toggles all filtered rows), press Space to toggle the focused row, Ctrl+A to select every row and Escape to clear; the Active column stays pinned to the right while the middle columns scroll. Column widths use px, rem and percent.</value>
+  </data>
+  <data name="CanvasDataGrid_SelectedPrefix" xml:space="preserve">
+    <value>Selected:</value>
+  </data>
   <data name="DataGrid_AppearanceTitle" xml:space="preserve">
     <value>Appearance</value>
   </data>

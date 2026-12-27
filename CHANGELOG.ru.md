@@ -4,6 +4,12 @@
 [семантическому версионированию](https://semver.org/). Записи, отсутствующие в этом файле,
 показываются на английском из `CHANGELOG.md`.
 
+## [Unreleased]
+
+### Добавлено
+
+- Новый дополнительный пакет `Flare.Components.Canvas` с `FlareCanvasDataGrid`: плоский грид на одном canvas для очень больших наборов данных, с виртуализацией строк и колонок, сортировкой, фильтрацией строкой и меню в заголовке (`FilterMode="DataGridFilterMode.Menu"`), ресайзом колонок, типизированным редактированием ячейки (`DataGridEditMode.Cell`), построчным и пакетным редактированием (`DataGridEditMode.Inline`, `Batch`) с общими колбэками (`OnCellSaved`, `OnRowSaved`, `OnBatchSave` и парные отмены, `GetEditValues`), выделением диапазона с Ctrl+A, Ctrl+C, Ctrl+Shift+C, вставкой по Ctrl+V (`OnPaste` либо `SetValue`/записываемые поля, `SelectAllCells`, `CopyCellRangeAsync`) и логическими колонками в виде иконок чекбокса в токенах темы. Параметры, флаги колонок и императивные методы сортировки, фильтрации и правки повторяют имена `FlareDataGrid` (`ColumnDefinitions`, `TableAriaLabel`, `OverscanCount`, `FilterMode`, `EditMode`, `QuickFilter`, `SortByAsync`, `FilterByAsync`, `ClearAllFiltersAsync`). Вид берется из токенов активной темы: скрытый probe носит настоящие классы `FlareDataGrid`, а рендерер рисует вычисленные стили, поэтому тема и ее переопределения `--flare-*` стилизуют canvas-грид так же. Регистрация: `AddFlareCanvas()` рядом с `AddFlare()` и стиль `_content/Flare.Components.Canvas/css/canvas-datagrid.css`. Добавлены выбор строк (`SelectionMode`, `SelectedItems`/`SelectedItemsChanged`, закрепленная слева колонка чекбоксов с трехпозиционным «выбрать все», Space/Ctrl+A/Escape, `SetRowSelectedAsync`, `SetSelectionAsync`, `SelectAllAsync`, `ClearSelectionAsync`, `BeginEditSelectedAsync`), закрепление колонок справа (`FrozenRight`) и ширины колонок в CSS (`px`, `rem`, `em`, `ch`, `%`, `vw`, `vh`).
+
 ## [0.74.3] - 2026-12-26
 
 ### Изменено

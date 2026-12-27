@@ -1,0 +1,37 @@
+<FlareCanvasDataGrid TItem="LargeRow" Items="_rows" ColumnDefinitions="_columns" Height="480px" Dense="true"
+                     Striped="true" Hoverable="true" CellSelection="true" TableAriaLabel="Canvas data grid with 100 000 rows" />
+
+@code {
+    private sealed class LargeRow(int id)
+    {
+        public int Id { get; } = id;
+
+        public string Cell(int column) => FormattableString.Invariant($"R{Id:D6} C{column:D2}");
+    }
+
+    private readonly LargeRow[] _rows = Enumerable.Range(1, 100_000).Select(i => new LargeRow(i)).ToArray();
+    private readonly List<CanvasGridColumn<LargeRow>> _columns = [];
+
+    protected override void OnInitialized()
+    {
+        _columns.Add(new CanvasGridColumn<LargeRow>
+        {
+            Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "72px",
+            Frozen = true, ExcludeFromCellSelection = true, Sortable = true,
+        });
+        for (var i = 0; i < 19; i++)
+        {
+            var index = i;
+            _columns.Add(new CanvasGridColumn<LargeRow>
+            {
+                Id = "c" + index,
+                Title = "Column " + (index + 1),
+                Value = r => r.Cell(index),
+                Sortable = true,
+                Filterable = index < 3,
+                Resizable = true,
+                Width = "136px",
+            });
+        }
+    }
+}

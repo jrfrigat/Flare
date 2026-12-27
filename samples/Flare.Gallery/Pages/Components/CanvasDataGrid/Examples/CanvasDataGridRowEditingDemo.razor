@@ -1,0 +1,82 @@
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareCanvasDataGrid TItem="EditRow" Items="_rows" ColumnDefinitions="_columns" Height="300px" Dense="true"
+                         Striped="true" Hoverable="true" Bordered="true" TableAriaLabel="Canvas row editing demo"
+                         EditMode="DataGridEditMode.Inline"
+                         OnRowSaved="OnRowSaved" OnRowCancelled="OnRowCancelled" />
+    <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@_status</FlareText>
+</FlareStack>
+
+@code {
+    private sealed class EditRow
+    {
+        public int Id { get; init; }
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+        public string City { get; set; } = "";
+        public decimal Score { get; set; }
+    }
+
+    private static readonly string[] Names =
+    [
+        "Ada Lovelace", "Alan Turing", "Grace Hopper", "Linus Torvalds",
+        "Margaret Hamilton", "Tim Berners-Lee", "Barbara Liskov", "Donald Knuth",
+    ];
+    private static readonly string[] Roles = ["Engineer", "Designer", "Analyst", "Manager"];
+    private static readonly string[] Cities = ["London", "Berlin", "Paris", "Prague", "Warsaw", "Vienna"];
+
+    private readonly EditRow[] _rows = BuildRows();
+    private readonly List<CanvasGridColumn<EditRow>> _columns = [];
+    private string _status = "Double-click a row to edit it, change its values, then save or cancel.";
+
+    protected override void OnInitialized()
+    {
+        _columns.AddRange(
+        [
+            new CanvasGridColumn<EditRow>
+            {
+                Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "56px", Frozen = true,
+            },
+            new CanvasGridColumn<EditRow>
+            {
+                Id = "name", Title = "Name", Value = r => r.Name, Sortable = true, Resizable = true,
+                Editable = true, Width = "180px", SetValue = (r, v) => r.Name = v is string s ? s : r.Name,
+            },
+            new CanvasGridColumn<EditRow>
+            {
+                Id = "role", Title = "Role", Value = r => r.Role, Sortable = true, Resizable = true,
+                Editable = true, Width = "140px", SetValue = (r, v) => r.Role = v is string s ? s : r.Role,
+            },
+            new CanvasGridColumn<EditRow>
+            {
+                Id = "city", Title = "City", Value = r => r.City, Sortable = true, Resizable = true, Width = "140px",
+            },
+            new CanvasGridColumn<EditRow>
+            {
+                Id = "score", Title = "Score", Value = r => r.Score, Type = ColumnDataType.Number, Format = "N1",
+                Sortable = true, Resizable = true, Editable = true, Width = "100px",
+                SetValue = (r, v) => r.Score = v is decimal d ? d : r.Score,
+            },
+        ]);
+    }
+
+    private void OnRowSaved(EditRow row) => _status = FormattableString.Invariant($"Saved row {row.Id}: {row.Name}, {row.Role}, {row.Score:N1}");
+
+    private void OnRowCancelled(EditRow row) => _status = FormattableString.Invariant($"Cancelled editing of row {row.Id}.");
+
+    private static EditRow[] BuildRows()
+    {
+        var rows = new EditRow[20];
+        for (var i = 0; i < rows.Length; i++)
+        {
+            rows[i] = new EditRow
+            {
+                Id = i + 1,
+                Name = Names[i % Names.Length],
+                Role = Roles[i % Roles.Length],
+                City = Cities[i % Cities.Length],
+                Score = Math.Round(50m + (i * 37 % 500) / 10m, 1),
+            };
+        }
+        return rows;
+    }
+}

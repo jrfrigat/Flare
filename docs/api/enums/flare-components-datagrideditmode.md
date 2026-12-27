@@ -17,4 +17,5 @@ Edit mode for the DataGrid.
 
 ## Used by components
 
+- `FlareCanvasDataGrid`
 - `FlareDataGrid`

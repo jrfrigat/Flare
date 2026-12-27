@@ -1,0 +1,113 @@
+@page "/canvas-datagrid"
+
+@* Browser host for the canvas data grid: one 60-row canvas grid on the left and a DOM grid with the
+   same data and modifiers as the style reference on the right. The browser tests drive the canvas
+   with real pointer and keyboard input and compare the probe's computed styles with the DOM grid. *@
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="padding: 1rem; display: flex; flex-direction: column; gap: 1rem">
+        <div id="canvas-grid" style="inline-size: 600px">
+            <FlareCanvasDataGrid TItem="CanvasRow"
+                                 Items="_rows"
+                                 ColumnDefinitions="_columns"
+                                 Height="340px"
+                                 Dense="true"
+                                 Striped="true"
+                                 Hoverable="true"
+                                 Bordered="true"
+                                 CellSelection="true"
+                                 EditMode="DataGridEditMode.Cell"
+                                 TableAriaLabel="Canvas data grid"
+                                 OnSortChanged="OnSortChanged"
+                                 OnFilterChanged="OnFilterChanged"
+                                 OnCellSaved="OnCellSaved" />
+        </div>
+
+        <div id="reference-grid" style="inline-size: 420px">
+            <FlareDataGrid TItem="CanvasRow" Items="_rows" Dense="true" Striped="true" Hoverable="true"
+                           Bordered="true" Height="200px" ShowPager="false">
+                <Columns>
+                    <FlareColumn Title="#" Field="@(r => r.Id)" Type="ColumnDataType.Number" Width="56px" />
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="180px" />
+                    <FlareColumn Title="Role" Field="@(r => r.Role)" Width="140px" />
+                    <FlareColumn Title="Score" Field="@(r => r.Score)" Type="ColumnDataType.Number" Width="110px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="last-sort">@_lastSort</div>
+        <div id="last-filter">@_lastFilter</div>
+        <div id="last-edit">@_lastEdit</div>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class CanvasRow
+    {
+        public int Id { get; init; }
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+        public decimal Score { get; set; }
+        public bool Active { get; set; }
+    }
+
+    private readonly CanvasRow[] _rows = Enumerable.Range(1, 60)
+        .Reverse()
+        .Select(i => new CanvasRow
+        {
+            Id = i,
+            Name = FormattableString.Invariant($"Row {i:00}"),
+            Role = i % 2 == 0 ? "Editor" : "Viewer",
+            Score = i * 1.5m,
+            Active = i % 2 == 0,
+        })
+        .ToArray();
+
+    private List<CanvasGridColumn<CanvasRow>> _columns = [];
+    private string _lastSort = "";
+    private string _lastFilter = "";
+    private string _lastEdit = "";
+
+    protected override void OnInitialized()
+    {
+        _columns =
+        [
+            new()
+            {
+                Id = "id", Title = "#", Value = r => r.Id, Type = ColumnDataType.Number, Width = "56px",
+                Frozen = true, ExcludeFromCellSelection = true,
+            },
+            new()
+            {
+                Id = "name", Title = "Name", Value = r => r.Name, Sortable = true, Filterable = true,
+                Editable = true, Width = "180px", Resizable = true,
+                SetValue = (r, v) => r.Name = v is string s ? s : "",
+            },
+            new()
+            {
+                Id = "role", Title = "Role", Value = r => r.Role, Sortable = true, Filterable = true,
+                Editable = true, Width = "140px", Resizable = true,
+                SetValue = (r, v) => r.Role = v is string s ? s : "",
+            },
+            new()
+            {
+                Id = "score", Title = "Score", Value = r => r.Score, Type = ColumnDataType.Number,
+                Format = "N0", Sortable = true, Width = "110px",
+            },
+            new()
+            {
+                Id = "active", Title = "Active", Value = r => r.Active, Type = ColumnDataType.Boolean,
+                Sortable = true, Width = "90px",
+            },
+        ];
+    }
+
+    private void OnSortChanged(IReadOnlyList<DataGridSort> sorts)
+        => _lastSort = string.Join(",", sorts.Select(s => s.Key + ":" + s.Direction));
+
+    private void OnFilterChanged(IReadOnlyList<DataGridFilter> filters)
+        => _lastFilter = string.Join(",", filters.Select(f => f.Key + ":" + f.Value));
+
+    private void OnCellSaved(CanvasGridCellEdit<CanvasRow> edit)
+        => _lastEdit = edit.ColumnKey + "=" + edit.NewValue + " (" + edit.OldValue + "->" + edit.NewValue + ")";
+}

@@ -16,4 +16,5 @@ How many rows a FlareDataGrid lets the user select.
 
 ## Used by components
 
+- `FlareCanvasDataGrid`
 - `FlareDataGrid`

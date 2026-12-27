@@ -24,6 +24,7 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareBadge`
 - `FlareButton`
 - `FlareButtonGroup`
+- `FlareCanvasDataGrid`
 - `FlareCheckbox`
 - `FlareChip`
 - `FlareClipboard`

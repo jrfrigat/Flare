@@ -47,6 +47,7 @@ This component exposes no documented public methods.
 - `FlareButton`
 - `FlareButtonGroup`
 - `FlareCalendar`
+- `FlareCanvasDataGrid`
 - `FlareCaptionButton`
 - `FlareCard`
 - `FlareCardActions`
