@@ -676,10 +676,12 @@ thead th.flare-datagrid__th { height: var(--_dg-header-height); }
    active (focus) cell gets a solid primary outline. */
 /* Not the selected layer: an Excel-style range is a different state from a selected row, and saying
    so with one token would assert they are the same. It gets its own DataGrid paint. */
-.flare-datagrid__cell--range {
+.flare-datagrid__cell--range,
+.flare-datagrid__cell--preview-range {
   background: var(--flare-datagrid-range-layer);
 }
-.flare-datagrid__cell--active {
+.flare-datagrid__cell--active,
+.flare-datagrid__cell--preview-active {
   outline: var(--flare-datagrid-active-cell-outline);
   outline-offset: -2px;
 }
@@ -920,6 +922,16 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 /* The toggle is a clickable wrapper around the built-in SVG icon; size the icon itself. */
 .flare-datagrid__tree-toggle .flare-icon {
   font-size: var(--flare-datagrid-tree-toggle-size);
+}
+
+/* Scroll-extent spacer rows above and below the rendered virtual window; the height is inline.
+   Transparent top and bottom borders match the cell divider so border-collapse gives the first
+   and last rendered rows the same height as interior rows; a borderless spacer made them half a
+   pixel shorter, and every window shift lost that half pixel from the measured scroll extent. */
+.flare-datagrid__virtual-spacer {
+  padding: 0;
+  border: 0;
+  border-block: var(--flare-border-width) solid transparent;
 }
 
 /* Infinite-scroll IntersectionObserver sentinel (visually collapsed). */

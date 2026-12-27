@@ -1,0 +1,63 @@
+@page "/datagrid-cell-edit"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <div style="inline-size:760px;padding:1rem">
+        <div id="cell-edit-log">@string.Join("|", _saved)</div>
+        <div id="cell-cancel-log">@string.Join("|", _cancelled)</div>
+        <div id="cell-click-log">@_click</div>
+        <FlareDataGrid TItem="EditRow"
+                       Items="@_items"
+                       ColumnDefinitions="@_columns"
+                       EditMode="DataGridEditMode.Cell"
+                       CellSelection="true"
+                       OnCellSaved="@OnSaved"
+                       OnCellCancelled="@OnCancelled"
+                       OnCellClick="@OnCellClick" />
+        <button id="outside" type="button">Outside</button>
+    </div>
+</FlareThemeProvider>
+
+@code {
+    private sealed class EditRow
+    {
+        public string Name { get; init; } = "";
+        public int Score { get; init; }
+        public string Locked { get; init; } = "";
+    }
+
+    private static readonly List<DataGridColumn<EditRow>> _columns =
+    [
+        new() { Title = "Name", Value = row => row.Name, Type = ColumnDataType.Text, Editable = true, Width = "180px" },
+        new() { Title = "Score", Value = row => row.Score, Type = ColumnDataType.Number, Editable = true, Width = "120px" },
+        new() { Title = "Locked", Value = row => row.Locked, Type = ColumnDataType.Text, Width = "180px" },
+    ];
+
+    private readonly List<EditRow> _items =
+    [
+        new() { Name = "Alice", Score = 10, Locked = "a" },
+        new() { Name = "Bob", Score = 20, Locked = "b" },
+        new() { Name = "Carol", Score = 30, Locked = "c" },
+    ];
+
+    private readonly List<string> _saved = [];
+    private readonly List<string> _cancelled = [];
+    private string _click = "";
+
+    private void OnSaved(DataGridCellEdit<EditRow> edit)
+    {
+        _saved.Add($"{edit.RowIndex}:{edit.ColumnIndex}:{edit.ColumnKey}:{edit.Value}");
+        StateHasChanged();
+    }
+
+    private void OnCancelled(DataGridCellEdit<EditRow> edit)
+    {
+        _cancelled.Add($"{edit.RowIndex}:{edit.ColumnIndex}:{edit.ColumnKey}:{edit.Value}");
+        StateHasChanged();
+    }
+
+    private void OnCellClick(DataGridCellClick<EditRow> click)
+    {
+        _click = $"{click.RowIndex}:{click.ColumnIndex}:{click.ColumnKey}:{click.ClickCount}";
+        StateHasChanged();
+    }
+}

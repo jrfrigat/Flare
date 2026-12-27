@@ -39,7 +39,6 @@ public partial class FlareDataGrid<TItem>
         if (count == 0) return false;
 
         _allCellRowCount = count;
-        _dragSelecting = false;
         StateHasChanged();
         return true;
     }

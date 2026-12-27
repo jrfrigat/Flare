@@ -1161,6 +1161,12 @@
   <data name="DataGrid_BatchEditingDesc" xml:space="preserve">
     <value>Выберите строки и нажмите «Редактировать выбранные», чтобы менять несколько записей сразу; панель пакетного редактирования сохраняет или отменяет их вместе с EditMode.Batch.</value>
   </data>
+  <data name="DataGrid_CellEditingTitle" xml:space="preserve">
+    <value>Редактирование ячейки</value>
+  </data>
+  <data name="DataGrid_CellEditingDesc" xml:space="preserve">
+    <value>Кликните по редактируемой ячейке (или нажмите F2), чтобы открыть редактор только в ней; Enter и Tab сохраняют и переходят дальше, Escape отменяет, уход фокуса сохраняет, с EditMode.Cell.</value>
+  </data>
   <data name="DataGrid_ColumnBandsTitle" xml:space="preserve">
     <value>Полосы колонок</value>
   </data>

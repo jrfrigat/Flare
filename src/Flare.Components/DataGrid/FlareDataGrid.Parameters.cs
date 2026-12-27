@@ -69,6 +69,14 @@ public partial class FlareDataGrid<TItem>
     /// whole set once to find out how big it is; combine the two to load rows on demand as the user
     /// scrolls.
     /// </para>
+    /// <para>
+    /// For an in-memory client-side set without grouping, banding, row details or infinite scroll, the
+    /// grid measures rendered row heights (wrapped text and templates included), keeps the overscan
+    /// above and below the visible rows, and anchors the top visible row when heights change. Replacing
+    /// <see cref="Items"/> with a new list that keeps the existing rows in place and appends new rows
+    /// keeps the measured heights and the scroll position, so a streamed result grows without flashing
+    /// the first rows.
+    /// </para>
     /// </summary>
     [Parameter] public bool? Virtual { get; set; }
     /// <summary>
@@ -126,15 +134,20 @@ public partial class FlareDataGrid<TItem>
     /// <summary>How the loading state is shown: a circular ring (default), skeleton rows, or text only.</summary>
     [Parameter] public DataGridLoadingIndicator LoadingIndicator { get; set; } = DataGridLoadingIndicator.Spinner;
     /// <summary>
-    /// Estimated row height in pixels for the virtual scroller.
+    /// Estimated row height in pixels for the virtual scroller. On the in-memory client-side path the
+    /// value is the starting estimate for rows not measured yet; rendered rows are measured and drive
+    /// the scroll extent, so wrapped rows and templates of different heights do not need a fixed value.
     /// <list type="bullet">
     ///   <item><description><c>null</c> (default): reads the theme row-height token for the active size and <see cref="Dense"/> state. For content-sized <see cref="FlareSize.Xs"/> and <see cref="FlareSize.Sm"/> rows it computes the row height from the table cell line-height, vertical padding (the dense padding when <see cref="Dense"/> is set) and border width tokens. A fixed estimate is used when the tokens are unavailable.</description></item>
-    ///   <item><description><c>&gt; 0</c>: fixed height - faster rendering, use when all rows have the same height.</description></item>
+    ///   <item><description><c>&gt; 0</c>: fixed starting estimate and item height for the provider and other fixed-item virtual paths - faster rendering, use when all rows have the same height.</description></item>
     /// </list>
     /// </summary>
     [Parameter] public float? VirtualItemSize { get; set; }
     /// <summary>
     /// Number of extra rows to render above/below the visible area (also fetched for <see cref="ItemsProvider"/>).
+    /// On the in-memory client-side path the window re-centres with at least this many rows on each side of
+    /// the visible rows and shifts in blocks rather than on every row boundary. A large count does not
+    /// inflate the window by a second overscan-sized guard band: the guard stays one screenful.
     /// <list type="bullet">
     ///   <item><description><c>null</c> (default): 20 rows, or 10 when <see cref="Dense"/> is set.</description></item>
     ///   <item><description><c>&gt; 0</c>: custom overscan count for fine-tuning.</description></item>
@@ -228,12 +241,25 @@ public partial class FlareDataGrid<TItem>
     /// <see cref="FooterContent"/> or <see cref="ToolbarContent"/>).</summary>
     [Parameter] public bool ShowPager { get; set; } = true;
 
-    /// <summary>Edit mode: None (default), Inline (row), or Cell (click individual cells).</summary>
+    /// <summary>Edit mode: None (default), Inline (one row at a time), Batch (several rows), or Cell
+    /// (one cell at a time). In Cell mode clicking, pressing F2 or Enter, or typing in an editable cell
+    /// renders an editor for that cell only; Enter and Tab commit (and move to the next editable cell),
+    /// Escape cancels, and leaving the editor commits. The row edit-actions column is not rendered.</summary>
     [Parameter] public DataGridEditMode EditMode { get; set; } = DataGridEditMode.None;
     /// <summary>Callback fired when a single row is saved (inline edit).</summary>
     [Parameter] public EventCallback<TItem> OnRowSaved { get; set; }
     /// <summary>Callback fired when a single row edit is cancelled.</summary>
     [Parameter] public EventCallback<TItem> OnRowCancelled { get; set; }
+    /// <summary>Callback fired when a single cell edit is committed in <see cref="DataGridEditMode.Cell"/>.
+    /// The payload carries the row item, column key and edited text; <see cref="GetEditValues"/> also
+    /// exposes the buffer while the callback runs.</summary>
+    [Parameter] public EventCallback<DataGridCellEdit<TItem>> OnCellSaved { get; set; }
+    /// <summary>Callback fired when a single cell edit is cancelled in <see cref="DataGridEditMode.Cell"/>.</summary>
+    [Parameter] public EventCallback<DataGridCellEdit<TItem>> OnCellCancelled { get; set; }
+    /// <summary>Raised when a data cell is clicked, with the row item, column and click details. Uses the
+    /// grid's delegated cell listener, so no per-cell handlers are attached. Materialized rows only
+    /// (windowed <see cref="ItemsProvider"/> rows do not reach this callback).</summary>
+    [Parameter] public EventCallback<DataGridCellClick<TItem>> OnCellClick { get; set; }
     /// <summary>Callback raised when batch save is requested. The parameter contains all edited items with their edit values.</summary>
     [Parameter] public EventCallback<IReadOnlyDictionary<TItem, IReadOnlyDictionary<string, string>>> OnBatchSave { get; set; }
     /// <summary>Callback raised when batch edit is cancelled.</summary>

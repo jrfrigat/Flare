@@ -12,7 +12,7 @@ public partial class FlareDataGrid<TItem>
     private int _totalColumnCount => _gridColumns.Count(c => !_hiddenColumns.Contains(c.Key))
         + (SelectionMode == SelectionMode.Multiple ? 1 : 0)
         + (RowDetailTemplate != null ? 1 : 0)
-        + (_inlineEditEnabled ? 1 : 0);
+        + (_editActionsColumn ? 1 : 0);
 
 
     // One header cell in the banded layout: a band title (Band set) or a leaf column header (Column set).
@@ -79,7 +79,7 @@ public partial class FlareDataGrid<TItem>
                 }
             }
 
-            if (row == 0 && _inlineEditEnabled) AddSpacerTh(builder, ref seq, totalRows);
+            if (row == 0 && _editActionsColumn) AddSpacerTh(builder, ref seq, totalRows);
 
             builder.CloseElement();
         }

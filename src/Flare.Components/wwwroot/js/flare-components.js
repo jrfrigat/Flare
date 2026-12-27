@@ -11,6 +11,8 @@
 
 import { all, listen, registry, scrollParent } from './flare-dom.js';
 import { startDrag } from './flare-drag.js';
+import { FlareDataGridVirtualWindow } from './flare-datagrid-virtual-window.js';
+import { FlareDataGridCellInteractions } from './flare-datagrid-cell-interactions.js';
 export { flareTimeColumns } from './flare-time-columns.js';
 
 export const flareOtp = {
@@ -307,7 +309,27 @@ export const FlareDataGrid = {
     },
     disposeInfinite(sentinel) {
         FlareDataGrid._infObs.drop(sentinel);
-    }
+    },
+    // Scroll-driven row window for the simple client-side virtual path; the variable-height engine
+    // lives in its own module.
+    initVirtualWindow(wrapperEl, dotNetRef, itemSize) {
+        FlareDataGridVirtualWindow.init(wrapperEl, dotNetRef, itemSize);
+    },
+    updateVirtualWindowItemSize(wrapperEl, itemSize) {
+        FlareDataGridVirtualWindow.updateItemSize(wrapperEl, itemSize);
+    },
+    disposeVirtualWindow(wrapperEl) {
+        FlareDataGridVirtualWindow.dispose(wrapperEl);
+    },
+    initCellInteractions(tableEl, dotNetRef) {
+        FlareDataGridCellInteractions.init(tableEl, dotNetRef);
+    },
+    focusCellEditor(tableEl) {
+        FlareDataGridCellInteractions.focusEditor(tableEl);
+    },
+    disposeCellInteractions(tableEl) {
+        FlareDataGridCellInteractions.dispose(tableEl);
+    },
 };
 
 export const FlareToc = (() => {

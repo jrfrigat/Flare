@@ -74,7 +74,7 @@ public sealed class DataGridColumn<TItem>
     public ColumnAlign? Align { get; init; }
     /// <summary>Custom cell renderer; overrides <see cref="Value"/> text when set.</summary>
     public RenderFragment<TItem>? CellTemplate { get; init; }
-    /// <summary>Custom editor renderer used while the row is being inline-edited.</summary>
+    /// <summary>Custom editor renderer used while the row (Inline/Batch) or the cell (Cell) is being edited.</summary>
     public RenderFragment<TItem>? EditTemplate { get; init; }
     /// <summary>Enables click-to-sort on this column.</summary>
     public bool Sortable { get; init; }

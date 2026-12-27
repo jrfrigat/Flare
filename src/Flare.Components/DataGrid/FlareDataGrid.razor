@@ -91,9 +91,10 @@
                aria-colcount="@_totalColumnCount"
                data-flare-grid-shortcuts="@GridShortcutMode"
                data-flare-grid-range="@(HasClipboardRange ? "" : null)"
-               @onkeydown="HandleGridKeyDown"
-               @onmouseup="OnCellMouseUp"
-               @onmouseleave="OnCellMouseUp">
+               data-flare-cell-anchor-row="@(CellSelection && _anchorRow >= 0 ? _anchorRow : (int?)null)"
+               data-flare-cell-anchor-col="@(CellSelection && _anchorCol >= 0 ? _anchorCol : (int?)null)"
+               data-flare-cell-all="@(_allCellRowCount > 0 ? "1" : null)"
+               @onkeydown="HandleGridKeyDown">
             <thead data-flare-drop="@ColumnZone"
                    data-flare-drag-group="@ColumnZone"
                    data-flare-drop-placement="between">
@@ -123,7 +124,7 @@
                         @if (_hiddenColumns.Contains(col.Key)) { continue; }
                         @RenderColumnHeaderTh(col, 1)
                     }
-                    @if (_inlineEditEnabled)
+                    @if (_editActionsColumn)
                     {
                         <th class="@Css.Classes.DataGrid.Th @Css.Classes.DataGrid.ThEditActions"></th>
                     }
@@ -158,7 +159,7 @@
                                 }
                             </th>
                         }
-                        @if (_inlineEditEnabled)
+                        @if (_editActionsColumn)
                         {
                             <th class="@Css.Classes.DataGrid.FilterTh"></th>
                         }
@@ -214,6 +215,7 @@
                     <tr @key="(RowKey is null ? null : rowKey)"
                         role="row"
                         aria-rowindex="@(_rowIndexOffset + rowIdx + 2)"
+                        data-flare-row="@(CellInteractionsEnabled ? rowIdx : (int?)null)"
                         aria-selected="@(SelectionMode == SelectionMode.None ? null : selected ? "true" : "false")"
                         aria-level="@(_treeMode ? (TreeDepthOf(item) + 1).ToString() : null)"
                         aria-expanded="@(_treeMode && HasTreeChildren(item) ? (IsExpanded(item) ? "true" : "false") : null)"
@@ -243,14 +245,14 @@
                             var isFocusCell = _focusRow == rowIdx && _focusCol == colIdx;
                             var selectable = CellSelection && !col.ExcludeFromCellSelection;
                             var inRange = selectable && InCellRange(rowIdx, colIdx);
-                            var cellClass = isEditing || inRange || (CellSelection && isFocusCell) || col.ClassFunc is not null
+                            var cellEditing = _cellEditMode && IsCellEditing(item, col);
+                            var cellClass = isEditing || cellEditing || inRange || (CellSelection && isFocusCell) || col.ClassFunc is not null
                                 ? string.Concat(baseClass,
-                                    isEditing ? " " + Css.Classes.DataGrid.TdEdit : "",
+                                    isEditing || cellEditing ? " " + Css.Classes.DataGrid.TdEdit : "",
                                     inRange ? " " + Css.Classes.DataGrid.CellRange : "",
                                     CellSelection && isFocusCell ? " " + Css.Classes.DataGrid.CellActive : "")
                                 : baseClass;
                             if (col.ClassFunc?.Invoke(item) is { Length: > 0 } extraCellClass) cellClass += " " + extraCellClass;
-                            var (mouseDown, mouseEnter) = selectable ? CellMouseHandlers(rowIdx, colIdx) : default;
                             var styleFunc = col.StyleFunc;
                             var cellStyle = styleFunc is null && !_treeMode
                                 ? null
@@ -259,10 +261,9 @@
                             <td role="gridcell" class="@cellClass"
                                 aria-selected="@(selectable ? (inRange ? "true" : "false") : null)"
                                 data-label="@(_stacked && !string.IsNullOrWhiteSpace(col.Title) ? col.Title : null)"
+                                data-flare-no-select="@(CellSelection && !selectable ? "true" : null)"
                                 style="@cellStyle"
-                                tabindex="@(isFocusCell ? "0" : "-1")"
-                                @onmousedown="@mouseDown"
-                                @onmouseenter="@mouseEnter">
+                                tabindex="@(isFocusCell ? "0" : "-1")">
                                 @if (colIdx == 0 && rowState != TableRowState.None)
                                 {
                                     @RowStateLabel(rowState)
@@ -282,7 +283,7 @@
                                         <FlareIconView Value="@(expanded ? Tree!.ExpandedIcon : Tree!.CollapsedIcon)" />
                                     </span>
                                 }
-                                @if (isEditing || isBatchEditing)
+                                @if (isEditing || isBatchEditing || cellEditing)
                                 {
                                     @RenderCellOrInput(col, item, true)
                                 }
@@ -311,7 +312,7 @@
                                 }
                             </td>
                         }
-                        @if (inlineEditEnabled)
+                        @if (_editActionsColumn)
                         {
                             <td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdEditActions" @onclick:stopPropagation>
                                 @RenderEditActions(item)
@@ -386,7 +387,7 @@
                         @if (_hiddenColumns.Contains(col.Key)) { continue; }
                         <td class="@Css.Classes.DataGrid.Td"><FlareSkeleton Variant="SkeletonVariant.Text" /></td>
                     }
-                    @if (_inlineEditEnabled)
+                    @if (_editActionsColumn)
                     {
                         <td class="@Css.Classes.DataGrid.Td"></td>
                     }
@@ -510,10 +511,33 @@
                     @* _pageItems, which is the whole filtered set when the grid does not page and the
                        current page when it does. Virtualization recycles whatever set it is handed; it
                        does not decide what that set is. *@
-                    <Virtualize @ref="_virtualizeClientRef" TItem="IndexedRow<TItem>" Items="@(new IndexedRows<TItem>(_pageItems))" SpacerElement="tr" Context="row"
-                                OverscanCount="_effectiveOverscanCount" ItemSize="@_effectiveVirtualItemSize">
-                        @DataRow(row)
-                    </Virtualize>
+                    @if (_useScrollWindow)
+                    {
+                        var rowWindow = GetVirtualWindow();
+                        RecordRenderedVirtualWindow(rowWindow);
+                        var virtualItems = _pageItems;
+                        <tr aria-hidden="true" class="@Css.Classes.DataGrid.VirtualSpacer"
+                            data-flare-virtual-spacer="before"
+                            data-flare-window-start="@rowWindow.Start"
+                            data-flare-window-total="@rowWindow.Total"
+                            data-flare-window-overscan="@_effectiveOverscanCount"
+                            data-flare-window-revision="@_dataRevision"
+                            style="@VirtualSpacerHeight(rowWindow.BeforeHeight)"></tr>
+                        @for (var i = rowWindow.Start; i < rowWindow.End; i++)
+                        {
+                            @DataRow(new IndexedRow<TItem>(i, virtualItems[i]))
+                        }
+                        <tr aria-hidden="true" class="@Css.Classes.DataGrid.VirtualSpacer"
+                            data-flare-virtual-spacer="after"
+                            style="@VirtualSpacerHeight(rowWindow.AfterHeight)"></tr>
+                    }
+                    else
+                    {
+                        <Virtualize @ref="_virtualizeClientRef" TItem="IndexedRow<TItem>" Items="@(new IndexedRows<TItem>(_pageItems))" SpacerElement="tr" Context="row"
+                                    OverscanCount="_effectiveOverscanCount" ItemSize="@_effectiveVirtualItemSize">
+                            @DataRow(row)
+                        </Virtualize>
+                    }
                 }
                 else
                 {
@@ -567,7 +591,7 @@
                                     }
                                 </td>
                             }
-                            @if (_inlineEditEnabled) { <td class="@Css.Classes.DataGrid.Td"></td> }
+                            @if (_editActionsColumn) { <td class="@Css.Classes.DataGrid.Td"></td> }
                         </tr>
                     }
                 </tfoot>
@@ -671,7 +695,7 @@
                     @RenderCell(col, item)
                 </td>
             }
-            @if (_inlineEditEnabled) { <td class="@Css.Classes.DataGrid.Td"></td> }
+            @if (_editActionsColumn) { <td class="@Css.Classes.DataGrid.Td"></td> }
         </tr>
     </text>;
 

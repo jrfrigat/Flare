@@ -10,6 +10,7 @@ namespace Flare.Components;
 // and the batch edit buffer. Split out of FlareDataGrid.razor.
 public partial class FlareDataGrid<TItem>
 {
+
     private RenderFragment RenderCell(DataGridColumn<TItem> col, TItem item) => builder => BuildCell(builder, col, item);
 
     private void BuildCell(RenderTreeBuilder builder, DataGridColumn<TItem> col, TItem item)
@@ -87,7 +88,7 @@ public partial class FlareDataGrid<TItem>
     // rendered in a hidden, zero-height block whose text keeps the column's intrinsic width unchanged.
     private RenderFragment RenderCellOrInput(DataGridColumn<TItem> col, TItem item, bool isEditing) => builder =>
     {
-        var buffer = EditBufferFor(item);
+        var buffer = EditBufferFor(item, col);
         if (isEditing && col.Editable && buffer is not null)
         {
             // Custom templates are not duplicated: their content may register JS or render interactive
@@ -123,15 +124,16 @@ public partial class FlareDataGrid<TItem>
     };
 
     // The buffer a row's editors write into: the per-row batch buffer while the row is in a batch,
-    // otherwise the single inline buffer. Null when the row is not being edited.
-    private Dictionary<string, string>? EditBufferFor(TItem item)
+    // the single inline buffer while the row is edited, or the cell buffer for the active cell.
+    private Dictionary<string, string>? EditBufferFor(TItem item, DataGridColumn<TItem> col)
     {
         if (IsBatchEditing(item))
             return _batchEditValues.TryGetValue(item, out var batch) ? batch : null;
-        return _editingItem is not null && EqualityComparer<TItem>.Default.Equals(_editingItem, item)
-            ? _editValues
-            : null;
+        if (_editingItem is not null && EqualityComparer<TItem>.Default.Equals(_editingItem, item))
+            return _editValues;
+        return IsCellEditing(item, col) ? _editValues : null;
     }
+
 
     // Seeds the edit buffer with a round-trip-safe string for the column type: invariant numbers and
     // ISO dates/times so the matching typed editor (and the consumer of GetEditValues) can parse them.
@@ -334,6 +336,26 @@ public partial class FlareDataGrid<TItem>
 
     private void BeginEdit(TItem item)
     {
+        if (_cellEditMode)
+        {
+            var columns = _visibleColumns;
+            var columnIndex = -1;
+            for (var i = 0; i < columns.Count; i++)
+            {
+                if (IsCellEditable(columns[i])) { columnIndex = i; break; }
+            }
+            if (columnIndex < 0) return;
+            var rows = _pageItems;
+            var rowIndex = -1;
+            for (var i = 0; i < rows.Count; i++)
+            {
+                if (EqualityComparer<TItem>.Default.Equals(rows[i], item)) { rowIndex = i; break; }
+            }
+            if (rowIndex < 0 || !IsRowRendered(rowIndex)) return;
+            if (_editingCellActive) ResetCellEditState();
+            BeginCellEdit(item, columns[columnIndex], rowIndex, columnIndex);
+            return;
+        }
         _editingItem = item;
         _editValues.Clear();
         foreach (var col in _gridColumns.Where(c => c.Editable && c.HasValue))

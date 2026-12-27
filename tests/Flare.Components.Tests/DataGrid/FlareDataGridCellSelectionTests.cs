@@ -250,16 +250,53 @@ public class FlareDataGridCellSelectionTests : FlareTestContext
     }
 
     [Fact]
-    public void MouseDrag_SelectsRectangularRange()
+    public async Task MouseDrag_SelectsRectangularRange()
     {
         var cut = RenderGrid();
-        cut.FindAll($"tr.{Css.Classes.DataGrid.Row}")[0].QuerySelectorAll("td")[0]
-            .TriggerEvent("onmousedown", new MouseEventArgs()); // start at (0,0)
-        // Re-query after the re-render so the handler IDs are current.
-        cut.FindAll($"tr.{Css.Classes.DataGrid.Row}")[1].QuerySelectorAll("td")[1]
-            .TriggerEvent("onmouseenter", new MouseEventArgs()); // drag to (1,1)
+        await cut.InvokeAsync(() => cut.Instance.CommitCellRangeSelectionAsync(0, 0, 1, 1, shift: false));
 
         Assert.Equal(4, cut.FindAll($"td.{Css.Classes.DataGrid.CellRange}").Count); // 2x2 block
+        Assert.Single(cut.FindAll($"td.{Css.Classes.DataGrid.CellActive}"));
+        Assert.Equal(4, cut.FindAll("td[aria-selected='true']").Count);
+    }
+
+    [Fact]
+    public void CellSelection_UsesDelegatedMouseHandlersInsteadOfPerCellHandlers()
+    {
+        var cut = RenderGrid();
+        Assert.All(cut.FindAll("td[role='gridcell']"), td =>
+        {
+            Assert.False(td.HasAttribute("blazor:onmousedown"));
+            Assert.False(td.HasAttribute("blazor:onmouseenter"));
+        });
+        Assert.False(cut.Find($".{Css.Classes.DataGrid.Table}").HasAttribute("blazor:onmouseup"));
+        Assert.False(cut.Find($".{Css.Classes.DataGrid.Table}").HasAttribute("blazor:onmouseleave"));
+    }
+
+    [Fact]
+    public async Task MouseDrag_WithExcludedColumn_StaysOnSelectableCells()
+    {
+        DataGridColumn<Row>[] columns =
+        [
+            new() { Id = "row", Title = "#", Value = row => row.A, ExcludeFromCellSelection = true },
+            new() { Id = "name", Title = "Name", Value = row => row.Name },
+            new() { Id = "b", Title = "B", Value = row => row.B },
+        ];
+        var cut = Render<FlareDataGrid<Row>>(p => p
+            .Add(x => x.Items, _rows.AsEnumerable())
+            .Add(x => x.CellSelection, true)
+            .Add(x => x.ColumnDefinitions, columns));
+
+        var excluded = cut.FindAll("td[data-flare-no-select='true']");
+        Assert.Equal(3, excluded.Count);
+        Assert.Equal("1", excluded[0].TextContent);
+        await cut.InvokeAsync(() => cut.Instance.CommitCellRangeSelectionAsync(0, 1, 1, 2, shift: false));
+        Assert.Equal(4, cut.FindAll("td[aria-selected='true']").Count);
+        Assert.All(cut.FindAll("td[data-flare-no-select='true']"), td => Assert.False(td.HasAttribute("aria-selected")));
+
+        // An excluded index is rejected outright (the JS never sends one; the boundary still validates).
+        await cut.InvokeAsync(() => cut.Instance.CommitCellRangeSelectionAsync(0, 0, 1, 2, shift: false));
+        Assert.Equal(4, cut.FindAll("td[aria-selected='true']").Count);
     }
 
     [Fact]

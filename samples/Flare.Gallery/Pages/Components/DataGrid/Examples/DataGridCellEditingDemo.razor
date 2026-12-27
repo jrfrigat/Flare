@@ -1,0 +1,32 @@
+@using System.Globalization
+@using Flare.Gallery.Pages.Components.DataGrid.Examples
+
+@* Cell editing lives in the grid: a click, F2 or typing opens an editor only in the active cell.
+   Enter and Tab commit and move to the next editable cell, Escape cancels, and OnCellSaved hands the
+   edited text to the host in the same way OnRowSaved does for inline row editing. *@
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareDataGrid Items="@DatagridData._people" PageSize="8"
+                   EditMode="DataGridEditMode.Cell"
+                   OnCellSaved="@(EventCallback.Factory.Create<DataGridCellEdit<Person>>(this, ApplyCell))">
+        <Columns>
+            <FlareColumn Title="Name" Field="@(p => p.Name)" Editable="true" />
+            <FlareColumn Title="Role" Field="@(p => p.Role)" Editable="true" />
+            <FlareColumn Title="City" Field="@(p => p.City)" />
+            <FlareColumn Title="Score" Field="@(p => p.Score)" Width="80px" Editable="true" />
+        </Columns>
+    </FlareDataGrid>
+</FlareStack>
+
+@code {
+    private void ApplyCell(DataGridCellEdit<Person> edit)
+    {
+        switch (edit.ColumnTitle)
+        {
+            case "Name": edit.Item.Name = edit.Value; break;
+            case "Role": edit.Item.Role = edit.Value; break;
+            case "Score" when int.TryParse(edit.Value, NumberStyles.Any, CultureInfo.InvariantCulture, out var score):
+                edit.Item.Score = score;
+                break;
+        }
+    }
+}

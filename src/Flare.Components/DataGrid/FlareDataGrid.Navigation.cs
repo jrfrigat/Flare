@@ -1,6 +1,7 @@
 using Flare.Components.Resources;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
 using System.Globalization;
 using System.Reflection;
 
@@ -12,39 +13,35 @@ public partial class FlareDataGrid<TItem>
     // Anchor of the current cell-range selection (the active cell is _focusRow/_focusCol). -1 = none.
     private int _anchorRow = -1;
     private int _anchorCol = -1;
-    // True while the mouse button is held to drag-select a cell range.
-    private bool _dragSelecting;
-
-    private (EventCallback<MouseEventArgs> Down, EventCallback<MouseEventArgs> Enter) CellMouseHandlers(int row, int column) =>
-        (EventCallback.Factory.Create<MouseEventArgs>(this, e => OnCellMouseDown(row, column, e)),
-            EventCallback.Factory.Create<MouseEventArgs>(this, () => OnCellMouseEnter(row, column)));
-
-    // Mouse down on a cell: start (or, with Shift, extend) a cell-range selection.
-    private void OnCellMouseDown(int row, int col, MouseEventArgs e)
+    // Called once by the delegated JS selection when the drag ends: apply the same anchor/focus rules
+    // the per-cell handlers used to apply on mousedown and enter, but with one render at the end.
+    internal Task CommitCellRangeSelectionAsync(int startRow, int startCol, int endRow, int endCol, bool shift) => InvokeAsync(() =>
     {
-        if (!CellSelection || e.Button != 0) return;
-        var start = _allCellRowCount > 0 || !e.ShiftKey || _anchorRow < 0;
+        if (!CellSelection) return;
+        var rows = _pageItems;
+        var columns = _visibleColumns;
+        var rowCount = rows.Count;
+        if (_virtualProvider && rowCount == 0)
+        {
+            rowCount = _paged
+                ? Math.Min(_effectivePageSize, Math.Max(0, _serverTotalCount - _page * _effectivePageSize))
+                : _serverTotalCount;
+        }
+        if (rowCount == 0 || columns.Count == 0) return;
+        if (startRow < 0 || startRow >= rowCount || endRow < 0 || endRow >= rowCount) return;
+        if (startCol < 0 || startCol >= columns.Count || endCol < 0 || endCol >= columns.Count) return;
+        if (columns[startCol].ExcludeFromCellSelection || columns[endCol].ExcludeFromCellSelection) return;
+        var start = _allCellRowCount > 0 || !shift || _anchorRow < 0 || _anchorCol < 0;
         _allCellRowCount = 0;
-        _focusRow = row;
-        _focusCol = col;
+        _focusRow = endRow;
+        _focusCol = endCol;
         if (start)
         {
-            _anchorRow = row;
-            _anchorCol = col;
+            _anchorRow = startRow;
+            _anchorCol = startCol;
         }
-        _dragSelecting = true;
-    }
-
-    // Mouse entering a cell while dragging extends the range to it (anchor stays put).
-    private void OnCellMouseEnter(int row, int col)
-    {
-        if (!_dragSelecting) return;
-        _focusRow = row;
-        _focusCol = col;
         StateHasChanged();
-    }
-
-    private void OnCellMouseUp() => _dragSelecting = false;
+    });
 
     // True when (rowIdx, colIdx) is inside the active cell-range rectangle (CellSelection only).
     private bool InCellRange(int rowIdx, int colIdx)
@@ -69,6 +66,7 @@ public partial class FlareDataGrid<TItem>
     {
         if (e.Key is "Control" or "Shift" or "Alt" or "Meta" || e.CtrlKey && e.Code is "KeyA" or "KeyC" or "KeyV")
             return;
+        if (_editingCellActive) return;
 
         var rows = _pageItems;
         if (rows.Count == 0) return;
@@ -80,6 +78,20 @@ public partial class FlareDataGrid<TItem>
             _allCellRowCount = 0;
             _focusRow = _focusCol = _anchorRow = _anchorCol = 0;
             return;
+        }
+
+        if (_cellEditMode)
+        {
+            if (e.Key is "F2" or "Enter")
+            {
+                TryBeginFocusedCellEdit(null);
+                return;
+            }
+            if (e.Key.Length == 1 && e.Key != " " && !e.CtrlKey && !e.AltKey && !e.MetaKey)
+            {
+                TryBeginFocusedCellEdit(e.Key);
+                return;
+            }
         }
 
         if (await HandleRowReorderKeyAsync(e, rows)) return;
@@ -109,11 +121,18 @@ public partial class FlareDataGrid<TItem>
                 }
                 break;
             case "Delete":
-                // Start editing focused row if editable
+                // Start editing focused cell (Cell mode) or row if editable.
                 if (_focusRow < rows.Count && _inlineEditEnabled)
                 {
-                    BeginEdit(rows[_focusRow]);
-                    StateHasChanged();
+                    if (_cellEditMode)
+                    {
+                        if (TryBeginFocusedCellEdit(null)) StateHasChanged();
+                    }
+                    else
+                    {
+                        BeginEdit(rows[_focusRow]);
+                        StateHasChanged();
+                    }
                 }
                 break;
             case "Escape":

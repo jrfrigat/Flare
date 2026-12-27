@@ -20,7 +20,7 @@ FlareDataGrid partial: column-band (grouped header) layout logic.
 | `ColumnsButtonLabel` | `string?` | `` | Parameter |  | Overrides the label on the column-picker button (defaults to a localized "Columns"). |
 | `Context` | `DataGridContext<TItem>?` | `` | Parameter |  | An externally-owned handle for driving this grid. Declare a DataGridContext in the page and pass it here to put pagers, column pickers, query editors or any custom control anywhere in the layout, bound to this grid. When omitted the grid uses one of its own, which children reach through the cascade. |
 | `Dense` | `bool` | `false` | Parameter |  | Compact row height and cell padding for dense tables. |
-| `EditMode` | `DataGridEditMode` | `DataGridEditMode.None` | Parameter |  | Edit mode: None (default), Inline (row), or Cell (click individual cells). |
+| `EditMode` | `DataGridEditMode` | `DataGridEditMode.None` | Parameter |  | Edit mode: None (default), Inline (one row at a time), Batch (several rows), or Cell (one cell at a time). In Cell mode clicking, pressing F2 or Enter, or typing in an editable cell renders an editor for that cell only; Enter and Tab commit (and move to the next editable cell), Escape cancels, and leaving the editor commits. The row edit-actions column is not rendered. |
 | `EmptyStateContent` | `RenderFragment?` | `` | Parameter |  | Custom content displayed when no data rows are available. Defaults to FlareEmptyState. |
 | `ExpandedItems` | `HashSet<TItem>?` | `` | Parameter |  | Controlled set of expanded tree rows. When null, expansion stays inside the grid and is seeded from Tree.InitiallyExpanded. When set, the grid is controlled: update this value from ExpandedItemsChanged. |
 | `ExpandedItemsChanged` | `EventCallback<HashSet<TItem>>` | `` | Callback |  | Raised when the user expands or collapses a tree row, with the new expanded set. |
@@ -40,6 +40,9 @@ FlareDataGrid partial: column-band (grouped header) layout logic.
 | `LoadingText` | `string?` | `` | Parameter |  | Overrides the loading indicator text. |
 | `OnBatchCancel` | `EventCallback` | `` | Callback |  | Callback raised when batch edit is cancelled. |
 | `OnBatchSave` | `EventCallback<IReadOnlyDictionary<TItem, IReadOnlyDictionary<string, string>>>` | `` | Callback |  | Callback raised when batch save is requested. The parameter contains all edited items with their edit values. |
+| `OnCellCancelled` | `EventCallback<DataGridCellEdit<TItem>>` | `` | Callback |  | Callback fired when a single cell edit is cancelled in Cell. |
+| `OnCellClick` | `EventCallback<DataGridCellClick<TItem>>` | `` | Callback |  | Raised when a data cell is clicked, with the row item, column and click details. Uses the grid's delegated cell listener, so no per-cell handlers are attached. Materialized rows only (windowed ItemsProvider rows do not reach this callback). |
+| `OnCellSaved` | `EventCallback<DataGridCellEdit<TItem>>` | `` | Callback |  | Callback fired when a single cell edit is committed in Cell. The payload carries the row item, column key and edited text; GetEditValues also exposes the buffer while the callback runs. |
 | `OnColumnOrderChanged` | `EventCallback<IReadOnlyList<string>>` | `` | Callback |  | Raised after the user reorders columns, with the new left-to-right order (column keys). |
 | `OnExpandedChanged` | `EventCallback<DataGridTreeExpandChanged<TItem>>` | `` | Callback |  | Raised for each tree expansion change, with the row and its new state. |
 | `OnFilterChanged` | `EventCallback<IReadOnlyList<DataGridFilter>>` | `` | Callback |  | Raised when a column filter changes, with the full structured filter model. |
@@ -51,7 +54,7 @@ FlareDataGrid partial: column-band (grouped header) layout logic.
 | `OnRowSaved` | `EventCallback<TItem>` | `` | Callback |  | Callback fired when a single row is saved (inline edit). |
 | `OnSortChanged` | `EventCallback<IReadOnlyList<DataGridSort>>` | `` | Callback |  | Raised when the sort changes, with all active sorts in apply order. |
 | `OnStateChanged` | `EventCallback<DataGridState>` | `` | Callback |  | Raised after any sort/filter/group/page/page-size change, with the complete grid state. |
-| `OverscanCount` | `int?` | `` | Parameter |  | Number of extra rows to render above/below the visible area (also fetched for ItemsProvider). null (default): 20 rows, or 10 when Dense is set.> 0: custom overscan count for fine-tuning. |
+| `OverscanCount` | `int?` | `` | Parameter |  | Number of extra rows to render above/below the visible area (also fetched for ItemsProvider). On the in-memory client-side path the window re-centres with at least this many rows on each side of the visible rows and shifts in blocks rather than on every row boundary. A large count does not inflate the window by a second overscan-sized guard band: the guard stays one screenful. null (default): 20 rows, or 10 when Dense is set.> 0: custom overscan count for fine-tuning. |
 | `PageSize` | `int` | `0` | Parameter |  | Number of rows on a page, or 0 (the default) for no paging at all: every row goes into one page and the grid scrolls inside whatever height it was given. Paging and scrolling are independent - a paged grid still scrolls when its page is taller than Height. Composes with Virtual: a virtualized grid recycles the rows of its current page. InfiniteScroll is the exception - loading the next page on scroll IS a paging strategy, so it replaces the pager. With an ItemsProvider or Queryable, 0 means one request for the whole set unless Virtual is on, which fetches a window at a time. That is what "no paging" has to mean against a remote source, so set a page size, Virtual or InfiniteScroll when the source is large. |
 | `PersistStateKey` | `string?` | `` | Parameter |  | When set, the grid persists sort, filter and column state (order, hidden columns, user-resized widths) to localStorage under this key. State is restored on component init and saved on every user change. A saved column order keeps a column added after the order was stored at its declared place before the following column instead of moving it to the end. |
 | `PinnedBottomRows` | `IReadOnlyList<TItem>?` | `` | Parameter |  | Rows pinned to the bottom of the grid - always shown below the scrolling data, outside sorting, filtering and paging. Sticky in scrolling grids (above any aggregate row). |
@@ -81,8 +84,8 @@ FlareDataGrid partial: column-band (grouped header) layout logic.
 | `TableAriaLabel` | `string?` | `` | Parameter |  | Accessible name of the grid's table element. AdditionalAttributes land on the root container, so this is the only way to name the table itself. |
 | `ToolbarContent` | `RenderFragment?` | `` | Parameter |  | Custom content rendered in the toolbar area above the table. Child components placed here (quick filter, presets, export, filter builder, column picker, pager) resolve the grid automatically via the cascade - no Grid binding needed. |
 | `Tree` | `DataGridTreeConfig<TItem>?` | `` | Parameter |  | Tree-grid configuration for hierarchical data. When set, enables expand/collapse UI and recursive row rendering based on the ChildrenSelector. |
-| `Virtual` | `bool?` | `` | Parameter |  | Recycles rows: only the visible window plus an overscan margin lives in the DOM. It decides nothing else - paging, grouping, the tree, detail rows, row reorder and cell selection all behave exactly as they do without it, and a paged grid recycles the rows of its current page. null (the default) lets the grid decide: it recycles an in-memory source of more than 500 rows when it has a height to scroll in (Height or FillHeight). Set it explicitly to true or false to take the decision yourself - false is the answer when every row must be in the DOM for the browser's own find or for printing. With an ItemsProvider the choice is always yours, since the grid would have to fetch the whole set once to find out how big it is; combine the two to load rows on demand as the user scrolls. |
-| `VirtualItemSize` | `float?` | `` | Parameter |  | Estimated row height in pixels for the virtual scroller. null (default): reads the theme row-height token for the active size and Dense state. For content-sized Xs and Sm rows it computes the row height from the table cell line-height, vertical padding (the dense padding when Dense is set) and border width tokens. A fixed estimate is used when the tokens are unavailable.> 0: fixed height - faster rendering, use when all rows have the same height. |
+| `Virtual` | `bool?` | `` | Parameter |  | Recycles rows: only the visible window plus an overscan margin lives in the DOM. It decides nothing else - paging, grouping, the tree, detail rows, row reorder and cell selection all behave exactly as they do without it, and a paged grid recycles the rows of its current page. null (the default) lets the grid decide: it recycles an in-memory source of more than 500 rows when it has a height to scroll in (Height or FillHeight). Set it explicitly to true or false to take the decision yourself - false is the answer when every row must be in the DOM for the browser's own find or for printing. With an ItemsProvider the choice is always yours, since the grid would have to fetch the whole set once to find out how big it is; combine the two to load rows on demand as the user scrolls. For an in-memory client-side set without grouping, banding, row details or infinite scroll, the grid measures rendered row heights (wrapped text and templates included), keeps the overscan above and below the visible rows, and anchors the top visible row when heights change. Replacing Items with a new list that keeps the existing rows in place and appends new rows keeps the measured heights and the scroll position, so a streamed result grows without flashing the first rows. |
+| `VirtualItemSize` | `float?` | `` | Parameter |  | Estimated row height in pixels for the virtual scroller. On the in-memory client-side path the value is the starting estimate for rows not measured yet; rendered rows are measured and drive the scroll extent, so wrapped rows and templates of different heights do not need a fixed value. null (default): reads the theme row-height token for the active size and Dense state. For content-sized Xs and Sm rows it computes the row height from the table cell line-height, vertical padding (the dense padding when Dense is set) and border width tokens. A fixed estimate is used when the tokens are unavailable.> 0: fixed starting estimate and item height for the provider and other fixed-item virtual paths - faster rendering, use when all rows have the same height. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `FillHeight` | `bool` | `false` | Parameter |  | Makes the component spend the height it was given rather than growing to fit its content, and pass that height on to its children. This is the screen-fit case - a grid under a filter bar, a chart beside a table, a page that fills the window instead of scrolling with it. It needs an ancestor with a height of its own, and EVERY link between that ancestor and this component needs the same switch: one link left at auto collapses the chain back to content height, silently. A page gets its first definite height from FlareLayoutContent FillHeight; anywhere else - a demo, a dialog - give the outermost box one explicitly. The box that SUPPLIES a height does not fill: when Style declares a height of its own, that height wins and this switch is ignored, because the two are contradictory instructions and the written number is the one you can see in the markup. Inherited from `FlareContainerBase`. |
@@ -225,6 +228,30 @@ Returns: `Task`.
 | --- | --- | --- |
 | `key` | `string` | The stable key of the resized column. |
 | `width` | `double` | The new width in pixels. |
+
+### `OnVirtualWindowGeometry(int start, int end, double beforeHeight, double afterHeight, double estimatedRowHeight)`
+
+Invoked from JS with the row window and spacer heights computed from the measured heights of the rows, so rows of different heights keep stable positions while scrolling.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `start` | `int` | Index of the first row to render. |
+| `end` | `int` | Exclusive index of the last row to render. |
+| `beforeHeight` | `double` | Height in pixels of the spacer row above the window. |
+| `afterHeight` | `double` | Height in pixels of the spacer row below the window. |
+| `estimatedRowHeight` | `double` | Current height estimate in pixels for rows not measured yet. |
+
+### `OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)`
+
+Invoked from JS when the scroll position, visible row count or measured row height changes in the uniform-height window; shifts the rendered window to keep the overscan above and below. JS now reports exact measured geometry through OnVirtualWindowGeometry; this entry point keeps the uniform-height contract available to direct callers.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `firstVisible` | `int` | Index of the first row at the top of the viewport. |
+| `visibleCount` | `int` | Number of rows the viewport can show, with a one-row margin. |
+| `rowHeight` | `float` | Row height in pixels, applied to every spacer row. |
 
 ### `RefreshAsync()`
 

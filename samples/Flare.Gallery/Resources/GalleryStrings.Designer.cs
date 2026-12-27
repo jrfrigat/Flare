@@ -3612,6 +3612,24 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Click an editable cell (or press F2) to open an editor in that cell only; Enter and Tab commit and move on, Escape cancels, leaving commits, with EditMode.Cell..
+        /// </summary>
+        public static string DataGrid_CellEditingDesc {
+            get {
+                return ResourceManager.GetString("DataGrid_CellEditingDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Cell Editing.
+        /// </summary>
+        public static string DataGrid_CellEditingTitle {
+            get {
+                return ResourceManager.GetString("DataGrid_CellEditingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Click-drag or Shift+Click to select cells (arrow keys / Shift+Arrow also work), Ctrl+C copies the range as tab-separated text and Ctrl+V writes it back into writable row properties; OnPaste overrides the default paste. Enable with CellSelection..
         /// </summary>
         public static string DataGrid_CellSelectionDesc {

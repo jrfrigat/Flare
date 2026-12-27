@@ -178,6 +178,12 @@ public static class DataGrid
     public const string CellRange = "flare-datagrid__cell--range";
     /// <summary>The <c>flare-datagrid__cell--active</c> CSS class.</summary>
     public const string CellActive = "flare-datagrid__cell--active";
+    /// <summary>The <c>flare-datagrid__cell--preview-range</c> CSS class: the drag preview of a
+    /// cell range painted by JS before .NET applies the selection.</summary>
+    public const string CellPreviewRange = "flare-datagrid__cell--preview-range";
+    /// <summary>The <c>flare-datagrid__cell--preview-active</c> CSS class: the drag preview of the
+    /// active cell painted by JS before .NET applies the selection.</summary>
+    public const string CellPreviewActive = "flare-datagrid__cell--preview-active";
     /// <summary>The <c>flare-datagrid--cell-select</c> CSS class.</summary>
     public const string CellSelectMode = "flare-datagrid--cell-select";
     /// <summary>The <c>flare-datagrid__sort-icon</c> CSS class.</summary>
@@ -253,6 +259,9 @@ public static class DataGrid
     public const string DetailToggleTh = "flare-datagrid__detail-toggle-th";
     /// <summary>The <c>flare-datagrid__row</c> CSS class.</summary>
     public const string Row = "flare-datagrid__row";
+    /// <summary>The <c>flare-datagrid__virtual-spacer</c> CSS class: a zero-content spacer row that
+    /// holds the scroll extent above or below the rendered virtual window.</summary>
+    public const string VirtualSpacer = "flare-datagrid__virtual-spacer";
     /// <summary>The <c>flare-datagrid__table</c> CSS class.</summary>
     public const string Table = "flare-datagrid__table";
     /// <summary>The <c>flare-datagrid__table--scroll-x</c> CSS class.</summary>

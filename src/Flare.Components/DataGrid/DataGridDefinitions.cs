@@ -86,6 +86,49 @@ public sealed record DataGridPasteCell<TItem>(TItem Item, string ColumnKey, stri
 /// <param name="Cells">The cells to write, already mapped to row items and column keys.</param>
 public sealed record DataGridPaste<TItem>(IReadOnlyList<DataGridPasteCell<TItem>> Cells);
 
+/// <summary>A single committed or cancelled cell edit from <c>FlareDataGrid</c> in
+/// <see cref="DataGridEditMode.Cell"/>.</summary>
+/// <typeparam name="TItem">Row item type.</typeparam>
+/// <param name="Item">The edited row item.</param>
+/// <param name="ColumnKey">Stable key of the edited column.</param>
+/// <param name="Value">The edit-buffer text: the entered value when saved, or the original seed when
+/// cancelled.</param>
+public sealed record DataGridCellEdit<TItem>(TItem Item, string ColumnKey, string Value)
+{
+    /// <summary>Display title of the edited column.</summary>
+    public string ColumnTitle { get; init; } = "";
+    /// <summary>Zero-based row index within the current page.</summary>
+    public int RowIndex { get; init; }
+    /// <summary>Zero-based index of the column among the visible columns.</summary>
+    public int ColumnIndex { get; init; }
+}
+
+/// <summary>A mouse click on a data cell, raised through the grid's delegated click listener.</summary>
+/// <typeparam name="TItem">Row item type.</typeparam>
+/// <param name="Item">The clicked row item.</param>
+/// <param name="ColumnKey">Stable key of the clicked column.</param>
+public sealed record DataGridCellClick<TItem>(TItem Item, string ColumnKey)
+{
+    /// <summary>Display title of the clicked column.</summary>
+    public string ColumnTitle { get; init; } = "";
+    /// <summary>Zero-based row index within the current page.</summary>
+    public int RowIndex { get; init; }
+    /// <summary>Zero-based index of the column among the visible columns.</summary>
+    public int ColumnIndex { get; init; }
+    /// <summary>Number of consecutive clicks the browser reported (2 or more for a double click).</summary>
+    public int ClickCount { get; init; } = 1;
+    /// <summary>True when <see cref="ClickCount"/> is at least two.</summary>
+    public bool IsDoubleClick => ClickCount >= 2;
+    /// <summary>True when Shift was held during the click.</summary>
+    public bool ShiftKey { get; init; }
+    /// <summary>True when Ctrl was held during the click.</summary>
+    public bool CtrlKey { get; init; }
+    /// <summary>True when Alt was held during the click.</summary>
+    public bool AltKey { get; init; }
+    /// <summary>True when Meta was held during the click.</summary>
+    public bool MetaKey { get; init; }
+}
+
 /// <summary>Where a dragged row lands relative to the row under the pointer.</summary>
 public enum DataGridRowDropPosition
 {
