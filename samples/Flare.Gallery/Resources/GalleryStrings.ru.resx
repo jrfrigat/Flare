@@ -1239,6 +1239,21 @@
   <data name="DataGrid_VirtualScrollDesc" xml:space="preserve">
     <value>2000 строк на клиенте с Virtual=true - без пагинатора: таблица прокручивается в своей рамке и рисует только видимые строки.</value>
   </data>
+  <data name="DataGrid_VirtualMode" xml:space="preserve">
+    <value>Виртуализация</value>
+  </data>
+  <data name="DataGrid_VirtualModeAuto" xml:space="preserve">
+    <value>Авто (измеряемое окно)</value>
+  </data>
+  <data name="DataGrid_VirtualModeScrollWindow" xml:space="preserve">
+    <value>Окно прокрутки (измерение строк)</value>
+  </data>
+  <data name="DataGrid_VirtualModeVirtualize" xml:space="preserve">
+    <value>Virtualize (фиксированная высота)</value>
+  </data>
+  <data name="DataGrid_VirtualModeHint" xml:space="preserve">
+    <value>VirtualMode выбирает движок: измеряемое окно прокрутки удерживает строки с переносом текста на месте, а Virtualize - запасной вариант, расставляющий строки по VirtualItemSize.</value>
+  </data>
   <data name="DataGrid_BandedVirtualTitle" xml:space="preserve">
     <value>Многоуровневые колонки (виртуализация)</value>
   </data>

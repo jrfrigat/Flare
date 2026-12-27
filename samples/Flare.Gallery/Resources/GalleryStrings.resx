@@ -1239,6 +1239,21 @@
   <data name="DataGrid_VirtualScrollDesc" xml:space="preserve">
     <value>2000 client-side rows with Virtual=true - no pager, the grid scrolls in its own box and renders only the rows in view.</value>
   </data>
+  <data name="DataGrid_VirtualMode" xml:space="preserve">
+    <value>Virtualization</value>
+  </data>
+  <data name="DataGrid_VirtualModeAuto" xml:space="preserve">
+    <value>Auto (measured window)</value>
+  </data>
+  <data name="DataGrid_VirtualModeScrollWindow" xml:space="preserve">
+    <value>Scroll window (measured rows)</value>
+  </data>
+  <data name="DataGrid_VirtualModeVirtualize" xml:space="preserve">
+    <value>Virtualize (fixed row height)</value>
+  </data>
+  <data name="DataGrid_VirtualModeHint" xml:space="preserve">
+    <value>VirtualMode picks the engine: the measured scroll window keeps wrapped rows steady, while Virtualize is an escape hatch that places rows by VirtualItemSize.</value>
+  </data>
   <data name="DataGrid_BandedVirtualTitle" xml:space="preserve">
     <value>Multi-level Columns (virtualized)</value>
   </data>

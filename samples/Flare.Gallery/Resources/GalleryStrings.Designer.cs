@@ -3448,6 +3448,51 @@ namespace Flare.Gallery.Resources {
                 return ResourceManager.GetString("DataGrid_VirtualScrollDesc", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Virtualization.
+        /// </summary>
+        public static string DataGrid_VirtualMode {
+            get {
+                return ResourceManager.GetString("DataGrid_VirtualMode", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Auto (measured window).
+        /// </summary>
+        public static string DataGrid_VirtualModeAuto {
+            get {
+                return ResourceManager.GetString("DataGrid_VirtualModeAuto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Scroll window (measured rows).
+        /// </summary>
+        public static string DataGrid_VirtualModeScrollWindow {
+            get {
+                return ResourceManager.GetString("DataGrid_VirtualModeScrollWindow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Virtualize (fixed row height).
+        /// </summary>
+        public static string DataGrid_VirtualModeVirtualize {
+            get {
+                return ResourceManager.GetString("DataGrid_VirtualModeVirtualize", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на VirtualMode picks the engine: the measured scroll window keeps wrapped rows steady, while Virtualize is an escape hatch that places rows by VirtualItemSize..
+        /// </summary>
+        public static string DataGrid_VirtualModeHint {
+            get {
+                return ResourceManager.GetString("DataGrid_VirtualModeHint", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на Multi-level Columns (virtualized).

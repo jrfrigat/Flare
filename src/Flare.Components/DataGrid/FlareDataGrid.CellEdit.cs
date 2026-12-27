@@ -178,7 +178,9 @@ public partial class FlareDataGrid<TItem>
                 break;
             }
         }
-        if (targetRow < 0 || targetColumn < 0 || !IsRowRendered(targetRow)) return;
+        if (targetRow < 0 || targetColumn < 0) return;
+        // The edited row is certainly rendered; only a move to another row depends on the window.
+        if (targetRow != rowIndex && !IsRowRendered(targetRow)) return;
         BeginCellEdit(rows[targetRow], columns[targetColumn], targetRow, targetColumn);
     }
 

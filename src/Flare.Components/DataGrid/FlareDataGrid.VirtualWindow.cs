@@ -46,8 +46,10 @@ public partial class FlareDataGrid<TItem>
     private int _dataRevision;
 
     // The final simple branch of the body: every other branch (banded composite, grouping, infinite,
-    // provider, row detail) keeps Blazor's Virtualize.
+    // provider, row detail) keeps Blazor's Virtualize, and so does the simple branch when the caller
+    // forces the fixed-item virtualizer through VirtualMode.
     private bool _useScrollWindow => _shouldVirtualize
+        && VirtualMode != DataGridVirtualizationMode.Virtualize
         && !_hasBandedComposite
         && _effectiveGroups.Count == 0
         && !_infiniteMode
