@@ -56,14 +56,20 @@ dotnet add package Flare.Theme.MaterialDesign3Expressive
 
 | Пакет | Компонент |
 | :-- | :-- |
-| `Flare.Components.Kanban` | `FlareKanban` |
-| `Flare.Components.Media` | `FlareVideoPlayer` |
-| `Flare.Components.RichTextEditor` | `FlareRichTextEditor` |
+| `Flare.Components.Barcode` | `FlareBarcode` |
+| `Flare.Components.Canvas` | `FlareCanvasDataGrid` |
 | `Flare.Components.Carousel` | `FlareCarousel` |
-| `Flare.Components.LikeC4` | `FlareLikeC4` |
-| `Flare.Components.Transfer` | `FlareTransfer` |
-| `Flare.Components.QrCode` | `FlareQrCode` |
+| `Flare.Components.Gantt` | `FlareGantt` |
 | `Flare.Components.IDE` | оболочка IDE (`FlareDockWorkspace`, ribbon, панели инструментов, ...) |
+| `Flare.Components.Kanban` | `FlareKanban` |
+| `Flare.Components.LikeC4` | `FlareLikeC4` |
+| `Flare.Components.Media` | `FlareVideoPlayer` |
+| `Flare.Components.QrCode` | `FlareQrCode` |
+| `Flare.Components.Query` | `FlareQueryBuilder` |
+| `Flare.Components.RichTextEditor` | `FlareRichTextEditor` |
+| `Flare.Components.Scheduler` | `FlareScheduler` |
+| `Flare.Components.Scheduler.Ical` | локальный адаптер RFC 5545-повторений для `FlareScheduler` |
+| `Flare.Components.Transfer` | `FlareTransfer` |
 
 ---
 

@@ -41,7 +41,8 @@ DesignTokens, от которого производится каждая лин
     возвышению заливкой, которые несет база Material 3, поэтому задает все свои токены сама
 
 Опциональные пакеты компонентов (каждый -> Flare.Components):
-  Flare.Components.Carousel, .Kanban, .Transfer, .QrCode, .RichTextEditor, .Media, .IDE, .LikeC4
+  Flare.Components.Barcode, .Canvas, .Carousel, .Gantt, .IDE, .Kanban, .LikeC4, .Media, .QrCode,
+  .Query, .RichTextEditor, .Scheduler, .Scheduler.Ical, .Transfer
 
 samples/Flare.Gallery        -> Flare (umbrella) + все пакеты тем
 tests/*                      -> Abstractions + Theming + Components + Infrastructure

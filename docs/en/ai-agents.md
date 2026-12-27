@@ -56,14 +56,20 @@ Opt-in heavier components live in their own packages - add only what you use:
 
 | Package | Component |
 | :-- | :-- |
-| `Flare.Components.Kanban` | `FlareKanban` |
-| `Flare.Components.Media` | `FlareVideoPlayer` |
-| `Flare.Components.RichTextEditor` | `FlareRichTextEditor` |
+| `Flare.Components.Barcode` | `FlareBarcode` |
+| `Flare.Components.Canvas` | `FlareCanvasDataGrid` |
 | `Flare.Components.Carousel` | `FlareCarousel` |
-| `Flare.Components.LikeC4` | `FlareLikeC4` |
-| `Flare.Components.Transfer` | `FlareTransfer` |
-| `Flare.Components.QrCode` | `FlareQrCode` |
+| `Flare.Components.Gantt` | `FlareGantt` |
 | `Flare.Components.IDE` | IDE shell (`FlareDockWorkspace`, ribbon, tool panels, ...) |
+| `Flare.Components.Kanban` | `FlareKanban` |
+| `Flare.Components.LikeC4` | `FlareLikeC4` |
+| `Flare.Components.Media` | `FlareVideoPlayer` |
+| `Flare.Components.QrCode` | `FlareQrCode` |
+| `Flare.Components.Query` | `FlareQueryBuilder` |
+| `Flare.Components.RichTextEditor` | `FlareRichTextEditor` |
+| `Flare.Components.Scheduler` | `FlareScheduler` |
+| `Flare.Components.Scheduler.Ical` | local RFC 5545 recurrence adapter for `FlareScheduler` |
+| `Flare.Components.Transfer` | `FlareTransfer` |
 
 ---
 

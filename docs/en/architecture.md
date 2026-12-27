@@ -44,7 +44,8 @@ shares that lineage's opinions; none referenced by the umbrella): the seven ship
     elevation the Material 3 baseline carries, so it states all of its own tokens instead
 
 Optional component packages (each -> Flare.Components):
-  Flare.Components.Carousel, .Kanban, .Transfer, .QrCode, .RichTextEditor, .Media, .IDE, .LikeC4
+  Flare.Components.Barcode, .Canvas, .Carousel, .Gantt, .IDE, .Kanban, .LikeC4, .Media, .QrCode,
+  .Query, .RichTextEditor, .Scheduler, .Scheduler.Ical, .Transfer
 
 samples/Flare.Gallery        -> Flare (umbrella) + all theme packages
 tests/Flare.Core.Tests       -> Abstractions + Theming + Components + Infrastructure
