@@ -97,7 +97,8 @@ builder.Services.AddFlareCanvas();
   `CancelBatchEditAsync` drive editing from code. While an overlay editor is open the canvas leaves
   its cell's old content masked and keeps the theme background underneath (inline and batch rows
   also take the DOM grid's editing-row tint), so a transparent or translucent editor never shows the
-  old value through.
+  old value through. Scrolling clips the open editor to the visible body and frozen-column band, so
+  it keeps focus and the typed value instead of committing; scrolling back restores it.
 - The look comes from the active theme, not from the renderer: a hidden probe wears the real
   `FlareDataGrid` classes and modifiers, and the canvas paints the computed styles of that probe.
   Every `--flare-datagrid-*`, table and semantic token the DOM grid reads styles it too, including

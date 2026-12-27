@@ -47,6 +47,17 @@ function setVisible(el, visible) {
     el.style.visibility = visible ? 'visible' : 'hidden';
 }
 
+function setClipPath(el, clipPath) {
+    const value = clipPath || '';
+    if (el._cgclip === value) return;
+    el._cgclip = value;
+    el.style.clipPath = value;
+}
+
+function round2(value) {
+    return Math.round(value * 100) / 100;
+}
+
 function applyFrozenStyle(el, frozen) {
     const flag = frozen ? 1 : 0;
     if (el._cgz === flag) return;
@@ -146,15 +157,19 @@ function positionMenuCells(st) {
 
 // The editors and row actions live in the editor layer; each child names its displayed row and,
 // for a cell editor, its column. Actions stick to the trailing viewport edge on the row's line.
-// Visible cell editors and the rows in inline/batch edit are collected into the renderer's mask so
-// draw() leaves their cells blank while the DOM editor covers them.
+// A cell editor is never hidden with visibility: hiding a focused control blurs it, and the
+// browser's focusout commits the edit when the row scrolls out of view. It stays positioned at
+// its cell and is clipped with clip-path to the body viewport and the visible scroll band instead,
+// so it keeps focus and reappears intact when scrolled back. Visible cell editors and the rows in
+// inline/batch edit are collected into the renderer's mask so draw() leaves their cells blank while
+// the DOM editor covers them.
 export function positionEditors(st) {
     const layer = st.els.editorHost;
     if (st.editCells) st.editCells.clear();
     if (st.editRows) st.editRows.clear();
     if (!layer || !st.layout || !st.widths) return;
     const bodyTop = st.headerH + st.filterH;
-    const { frozenWidth, trailingWidth, scrollRight } = scrollBand(st);
+    const { frozenWidth, scrollRight } = scrollBand(st);
     for (let i = 0; i < layer.children.length; i++) {
         const el = layer.children[i];
         const rowAttr = el.getAttribute('data-flare-cgd-edit-row');
@@ -164,14 +179,15 @@ export function positionEditors(st) {
             continue;
         }
         const y = bodyTop + row * st.rowHeight - st.scrollTop;
-        if (y + st.rowHeight <= bodyTop || y >= st.cssH) {
-            setVisible(el, false);
-            continue;
-        }
-        if (el.hasAttribute('data-flare-cgd-row-editing')) {
+        const rowVisible = y + st.rowHeight > bodyTop && y < st.cssH;
+        if (rowVisible && el.hasAttribute('data-flare-cgd-row-editing')) {
             (st.editRows || (st.editRows = new Set())).add(row);
         }
         if (el.hasAttribute('data-flare-cgd-edit-actions')) {
+            if (!rowVisible) {
+                setVisible(el, false);
+                continue;
+            }
             // Row actions sit after the last column, like the DOM grid's edit-actions column; the
             // spacer widens while an action exists so the scroller can reach it.
             const width = el.offsetWidth || 0;
@@ -190,11 +206,9 @@ export function positionEditors(st) {
         const frozen = isPinned(st, col);
         const x = columnX(col, st.scrollLeft, st.layout);
         const width = st.widths[col];
-        const underTrailing = trailingWidth > 0 && !frozen && x + width > scrollRight + 0.5;
-        if (!(x + width > 0 && x < st.cssW) || (!frozen && (x < frozenWidth || underTrailing))) {
-            setVisible(el, false);
-            continue;
-        }
+        const bandLeft = frozen ? 0 : frozenWidth;
+        const bandRight = frozen ? st.cssW : scrollRight;
+        const visible = rowVisible && x + width > bandLeft && x < bandRight;
         if (st.styles) {
             const padL = st.styles.cellPadL;
             const padR = st.styles.cellPadR;
@@ -209,8 +223,22 @@ export function positionEditors(st) {
         setWidth(el, width);
         setHeight(el, st.rowHeight);
         applyFrozenStyle(el, frozen);
+        let clip = '';
+        if (!visible) {
+            clip = 'inset(0px 100% 0px 0px)';
+        } else {
+            const clipTop = Math.max(0, bodyTop - y);
+            const clipRight = Math.max(0, x + width - bandRight);
+            const clipBottom = Math.max(0, y + st.rowHeight - st.cssH);
+            const clipLeft = Math.max(0, bandLeft - x);
+            if (clipTop > 0 || clipRight > 0 || clipBottom > 0 || clipLeft > 0) {
+                clip = 'inset(' + round2(clipTop) + 'px ' + round2(clipRight) + 'px '
+                    + round2(clipBottom) + 'px ' + round2(clipLeft) + 'px)';
+            }
+        }
+        setClipPath(el, clip);
         setVisible(el, true);
-        (st.editCells || (st.editCells = new Set())).add(row * EDIT_COL_STRIDE + col);
+        if (visible) (st.editCells || (st.editCells = new Set())).add(row * EDIT_COL_STRIDE + col);
     }
 }
 
