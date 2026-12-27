@@ -52,8 +52,9 @@ export function attach(host, dotNet, rowCount, iconUpPath, iconDownPath, rowOver
         scrollLeft: 0, scrollTop: 0,
         headerH: 0, filterH: 0, rowHeight: 0,
         cssW: 0, cssH: 0, dpr: 0,
-        styles: null, filterDirty: true, cellEditMode: false, menusH: -1, chWidth: 0,
+        styles: null, filterDirty: true, cellEditMode: false, reorderable: false, menusH: -1, chWidth: 0,
         selectionMode: 0, selectedRows: new Set(), selectionWidth: 0,
+        headerDrag: null,
         sort: [],
         selection: { active: false, anchorRow: 0, anchorCol: 0, focusRow: 0, focusCol: 0 },
         hover: { part: '', row: -1, col: -1, nearHandle: false }, hoverKey: '',
@@ -146,13 +147,13 @@ export function setColumns(host, keys, titles, widths, aligns, frozen, frozenRig
     const st = states.get(host);
     if (!st) return;
     st.columns = [];
-    const keep = new Set();
     for (let i = 0; i < keys.length; i++) {
         const key = keys[i] || '';
-        keep.add(key);
         st.columns.push({
             key,
             title: titles[i] || '',
+            subtitle: '',
+            headerDisabled: false,
             width: widths[i] == null ? '' : widths[i],
             align: aligns[i] || 'start',
             frozen: !!frozen[i],
@@ -166,12 +167,33 @@ export function setColumns(host, keys, titles, widths, aligns, frozen, frozenRig
             bool: !!booleanColumn && !!booleanColumn[i],
         });
     }
-    for (const key of Array.from(st.overrides.keys())) if (!keep.has(key)) st.overrides.delete(key);
+    // The pushed widths already carry the user's dragged widths (.NET stores them), so the local
+    // override map restarts from the pushed layout on every column push; only the column being
+    // dragged right now keeps its live preview width until its pointerup reports it.
+    const activeKey = st.resizing ? st.resizing.key : null;
+    for (const key of Array.from(st.overrides.keys())) if (key !== activeKey) st.overrides.delete(key);
     st.rows = null;
     clampSelection(st);
     updateActiveAria(st);
     st.filterDirty = true;
     scheduleDraw(st);
+}
+
+export function setColumnHeaders(host, subtitles, headerDisabled) {
+    const st = states.get(host);
+    if (!st) return;
+    for (let i = 0; i < st.columns.length; i++) {
+        st.columns[i].subtitle = subtitles && subtitles[i] ? String(subtitles[i]) : '';
+        st.columns[i].headerDisabled = !!(headerDisabled && headerDisabled[i]);
+    }
+    st.filterDirty = true;
+    scheduleDraw(st);
+}
+
+export function setReorderable(host, reorderable) {
+    const st = states.get(host);
+    if (!st) return;
+    st.reorderable = !!reorderable;
 }
 
 export function setSelection(host, selectionMode, selectedRows) {
@@ -326,7 +348,13 @@ function computeWidths(st) {
         let width = override > 0 ? override : resolveColumnWidth(st, col.width);
         if (!(width > 0)) {
             st.ctx.font = styles.headerFont.css;
-            const textWidth = st.ctx.measureText(col.title || '').width;
+            let textWidth = st.ctx.measureText(col.title || '').width;
+            if (col.subtitle) {
+                const subFont = styles.subtitleFont && styles.subtitleFont.css ? styles.subtitleFont.css : styles.headerFont.css;
+                st.ctx.font = subFont;
+                const subtitleWidth = st.ctx.measureText(col.subtitle).width;
+                if (subtitleWidth > textWidth) textWidth = subtitleWidth;
+            }
             width = Math.max(minWidth, pad + textWidth + sortReserve + filterReserve);
         }
         widths[i] = width;
@@ -338,7 +366,14 @@ function computeWidths(st) {
 function ensureLayout(st) {
     const styles = st.styles;
     if (!styles) return;
-    st.headerH = styles.headerHeight > 0 ? styles.headerHeight : st.headerH;
+    let hasSubtitle = false;
+    for (let i = 0; i < st.columns.length; i++) {
+        if (st.columns[i].subtitle) { hasSubtitle = true; break; }
+    }
+    const headerHeight = hasSubtitle && styles.headerTwoLineHeight > 0
+        ? styles.headerTwoLineHeight
+        : styles.headerHeight;
+    st.headerH = headerHeight > 0 ? headerHeight : st.headerH;
     st.rowHeight = styles.rowHeight > 0 ? styles.rowHeight : st.rowHeight;
     computeWidths(st);
     st.selectionWidth = st.selectionMode === 2 && styles.selectWidth > 0 ? styles.selectWidth : 0;
@@ -427,13 +462,16 @@ function requestWindowIfNeeded(st) {
     if (st.inFlight) return;
     st.inFlight = true;
     const revision = st.revision;
-    const request = { r0, r1, c0, c1 };
-    st.dotNet.invokeMethodAsync('RequestCanvasWindow', r0, r1 - r0, c0, c1 - c0)
-        .then((cells) => {
+    // The window arrives as one payload of display texts and semantic cell states; an array of two
+    // arrays also works, so either JSON property casing is accepted.
+    st.dotNet.invokeMethodAsync('RequestCanvasWindowData', r0, r1 - r0, c0, c1 - c0)
+        .then((data) => {
             st.inFlight = false;
             if (st.disposed) return;
+            const cells = Array.isArray(data) ? data[0] : (data && (data.texts ?? data.Texts));
+            const states = Array.isArray(data) ? data[1] : (data && (data.states ?? data.States));
             if (revision === st.revision && Array.isArray(cells)) {
-                st.rows = { r0, r1, c0, c1, cells, revision };
+                st.rows = { r0, r1, c0, c1, cells, states: Array.isArray(states) ? states : null, revision };
                 updateActiveAria(st);
             }
             scheduleDraw(st);

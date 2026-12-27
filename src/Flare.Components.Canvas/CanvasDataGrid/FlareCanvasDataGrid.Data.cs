@@ -16,8 +16,9 @@ public partial class FlareCanvasDataGrid<TItem>
     private List<TItem>? _rowsCache;
     private string? _quickFilterText;
 
-    /// <summary>Number of rows after the current quick filter and column filters.</summary>
-    internal int RowCount => GetRows().Count;
+    /// <summary>Number of rows the renderer shows: the current page when paging, the whole filtered
+    /// set otherwise.</summary>
+    internal int RowCount => GetDisplayedRows().Count;
 
     /// <summary>Columns in display order (frozen first).</summary>
     internal IReadOnlyList<CanvasGridColumn<TItem>> DisplayedColumns => _gridColumns;
@@ -31,7 +32,7 @@ public partial class FlareCanvasDataGrid<TItem>
         var changed = false;
         for (var i = _sorts.Count - 1; i >= 0; i--)
         {
-            if (!_gridColumns.Contains(_sorts[i].Column))
+            if (!_allColumns.Contains(_sorts[i].Column))
             {
                 _sorts.RemoveAt(i);
                 changed = true;
@@ -68,8 +69,8 @@ public partial class FlareCanvasDataGrid<TItem>
 
     private bool HasColumn(string key)
     {
-        for (var i = 0; i < _gridColumns.Count; i++)
-            if (string.Equals(_gridColumns[i].Key, key, StringComparison.Ordinal)) return true;
+        for (var i = 0; i < _allColumns.Count; i++)
+            if (string.Equals(_allColumns[i].Key, key, StringComparison.Ordinal)) return true;
         return false;
     }
 
@@ -86,7 +87,7 @@ public partial class FlareCanvasDataGrid<TItem>
 
         var filters = BuildFilters();
         var quick = BuildQuickFilter();
-        if (_sorts.Count == 0 && filters.Count == 0 && quick is null)
+        if (_sorts.Count == 0 && filters.Count == 0 && _advancedTree is null && quick is null)
         {
             _rowsCache = list is List<TItem> copy ? copy : [.. list];
             return _rowsCache;
@@ -94,7 +95,7 @@ public partial class FlareCanvasDataGrid<TItem>
 
         var sorts = BuildSorts();
         IReadOnlyList<TItem> sourceList = list as IReadOnlyList<TItem> ?? list.ToList();
-        var result = DataGridPipeline<TItem>.Execute(sourceList, sorts, filters, null, quick, null, null, 0, int.MaxValue, BuildStrategies());
+        var result = DataGridPipeline<TItem>.Execute(sourceList, sorts, filters, _advancedTree, quick, null, null, 0, int.MaxValue, BuildStrategies());
         _rowsCache = result.Items as List<TItem> ?? result.Items.ToList();
         return _rowsCache;
     }
@@ -115,7 +116,7 @@ public partial class FlareCanvasDataGrid<TItem>
         for (var i = 0; i < _gridColumns.Count; i++)
         {
             var column = _gridColumns[i];
-            if (!column.HasValue) continue;
+            if (!column.HasValue || column.IndexedValue is not null) continue;
             var value = column.GetValue(item);
             var formatted = DataGridValueFormatter.FormatText(value, ResolveType(column), column.Format, column.NullText, FormattingCulture);
             if (formatted.Contains(text, StringComparison.OrdinalIgnoreCase)) return true;
@@ -138,9 +139,9 @@ public partial class FlareCanvasDataGrid<TItem>
         Dictionary<string, ColumnDataType>? types = null;
         Dictionary<string, Comparison<TItem>>? comparers = null;
         Dictionary<string, Func<TItem, string, bool>>? filters = null;
-        for (var i = 0; i < _gridColumns.Count; i++)
+        for (var i = 0; i < _allColumns.Count; i++)
         {
-            var column = _gridColumns[i];
+            var column = _allColumns[i];
             var key = column.Key;
             if (column.EffectiveValue is { } selector) (selectors ??= new(StringComparer.Ordinal))[key] = selector;
             if (column.ValueAccessor is { } accessor) (values ??= new(StringComparer.Ordinal))[key] = accessor;
@@ -201,6 +202,7 @@ public partial class FlareCanvasDataGrid<TItem>
     private void InvalidateRows(bool resetScroll)
     {
         _rowsCache = null;
+        _pageRowsCache = null;
         _revision++;
         _rowsDirty = true;
         if (resetScroll) _pendingResetScroll = true;
@@ -243,12 +245,41 @@ public partial class FlareCanvasDataGrid<TItem>
     public async Task SortByAsync(CanvasGridColumn<TItem> column, bool shift = false)
     {
         ArgumentNullException.ThrowIfNull(column);
-        if (!_gridColumns.Contains(column)) return;
+        if (!_allColumns.Contains(column) || column.IndexedValue is not null) return;
         CancelCellEditSilently();
         ApplySort(column, shift);
+        _page = 0;
         InvalidateRows(resetScroll: true);
+        _sortsDirty = true;
         StateHasChanged();
         await OnSortChanged.InvokeAsync(BuildSorts());
+        await SaveStateAsync();
+        NotifyContext(DataGridChange.Sort | DataGridChange.Page);
+    }
+
+    /// <summary>Replaces the sort stack in one step, like the DOM grid's <c>SetSortsAsync</c>. Keys
+    /// that match no column are dropped; a <see cref="SortDirection.None"/> entry removes that column
+    /// from the stack.</summary>
+    /// <param name="sorts">The sorts to apply, outermost first.</param>
+    public async Task SetSortsAsync(IReadOnlyList<DataGridSort> sorts)
+    {
+        ArgumentNullException.ThrowIfNull(sorts);
+        _sorts.Clear();
+        for (var i = 0; i < sorts.Count; i++)
+        {
+            var sort = sorts[i];
+            if (sort.Direction == SortDirection.None) continue;
+            var column = FindColumnByKey(sort.Key);
+            if (column is not null && column.IndexedValue is null) _sorts.Add((column, sort.Direction));
+        }
+        CancelCellEditSilently();
+        _page = 0;
+        InvalidateRows(resetScroll: true);
+        _sortsDirty = true;
+        StateHasChanged();
+        await OnSortChanged.InvokeAsync(BuildSorts());
+        await SaveStateAsync();
+        NotifyContext(DataGridChange.Sort | DataGridChange.Page);
     }
 
     /// <summary>Applies a header sort click from the renderer: a plain click cycles the column ascending,
@@ -260,49 +291,80 @@ public partial class FlareCanvasDataGrid<TItem>
     {
         if (columnIndex < 0 || columnIndex >= _gridColumns.Count) return;
         var column = _gridColumns[columnIndex];
-        if (!column.Sortable) return;
+        if (!column.Sortable || column.IndexedValue is not null) return;
         CancelCellEditSilently();
         ApplySort(column, additive);
+        _page = 0;
         InvalidateRows(resetScroll: true);
+        _sortsDirty = true;
         StateHasChanged();
         await OnSortChanged.InvokeAsync(BuildSorts());
+        await SaveStateAsync();
+        NotifyContext(DataGridChange.Sort | DataGridChange.Page);
     }
 
     /// <summary>Returns the display texts of the requested row and column rectangle, row-major. Rows are
-    /// positions in the current filtered and sorted set; out-of-range cells come back empty.</summary>
+    /// positions in the current displayed set (the current page when paging); out-of-range cells come
+    /// back empty.</summary>
     /// <param name="firstRow">First row index in the displayed set.</param>
     /// <param name="rowCount">Number of rows requested.</param>
     /// <param name="firstCol">First column index in display order.</param>
     /// <param name="colCount">Number of columns requested.</param>
     [JSInvokable]
-    public Task<string[]> RequestCanvasWindow(int firstRow, int rowCount, int firstCol, int colCount)
+    public Task<string[]> RequestCanvasWindow(int firstRow, int rowCount, int firstCol, int colCount) =>
+        Task.FromResult(BuildCanvasWindow(firstRow, rowCount, firstCol, colCount, includeStates: false).Texts);
+
+    /// <summary>Returns the display texts and the semantic cell states of the requested row and column
+    /// rectangle, row-major. Rows are positions in the current displayed set (the current page when
+    /// paging); out-of-range cells come back empty with the normal state.</summary>
+    /// <param name="firstRow">First row index in the displayed set.</param>
+    /// <param name="rowCount">Number of rows requested.</param>
+    /// <param name="firstCol">First column index in display order.</param>
+    /// <param name="colCount">Number of columns requested.</param>
+    [JSInvokable]
+    public Task<CanvasGridWindow> RequestCanvasWindowData(int firstRow, int rowCount, int firstCol, int colCount) =>
+        Task.FromResult(BuildCanvasWindow(firstRow, rowCount, firstCol, colCount, includeStates: true));
+
+    private CanvasGridWindow BuildCanvasWindow(int firstRow, int rowCount, int firstCol, int colCount, bool includeStates)
     {
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         var columns = _gridColumns;
         if (rowCount <= 0 || colCount <= 0 || rows.Count == 0 || columns.Count == 0)
-            return Task.FromResult(Array.Empty<string>());
+            return new CanvasGridWindow(Array.Empty<string>(), Array.Empty<int>());
         var cells = new string[rowCount * colCount];
+        int[]? states = includeStates ? new int[cells.Length] : null;
         for (var r = 0; r < rowCount; r++)
         {
             var rowIndex = firstRow + r;
             var hasRow = rowIndex >= 0 && rowIndex < rows.Count;
             var item = hasRow ? rows[rowIndex] : default;
+            var globalRow = GlobalRowIndex(rowIndex);
             for (var c = 0; c < colCount; c++)
             {
                 var colIndex = firstCol + c;
                 var text = string.Empty;
+                var state = 0;
                 if (hasRow && colIndex >= 0 && colIndex < columns.Count)
                 {
                     var column = columns[colIndex];
                     if (column.HasValue)
-                        text = FormatCellText(column, item!, column.GetValue(item!));
+                        text = FormatCellText(column, item!, column.GetValue(item!, globalRow));
+                    if (states is not null && column.CellState is { } cellState)
+                        state = (int)cellState(item!);
                 }
-                cells[r * colCount + c] = text;
+                var cell = r * colCount + c;
+                cells[cell] = text;
+                if (states is not null) states[cell] = state;
             }
         }
-        return Task.FromResult(cells);
+        return new CanvasGridWindow(cells, states ?? Array.Empty<int>());
     }
 
     internal string FormatCellText(CanvasGridColumn<TItem> column, TItem item, object? value)
         => DataGridValueFormatter.FormatText(value, ResolveType(column), column.Format, column.NullText, FormattingCulture);
+
+    // Formats the cell at a position in the displayed set; an IndexedValue column receives the row's
+    // position in the filtered and sorted set, counting across pages.
+    internal string FormatCellTextAt(CanvasGridColumn<TItem> column, TItem item, int displayedRowIndex)
+        => FormatCellText(column, item, column.GetValue(item, GlobalRowIndex(displayedRowIndex)));
 }

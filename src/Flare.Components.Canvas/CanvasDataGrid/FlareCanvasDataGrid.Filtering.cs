@@ -10,23 +10,30 @@ public partial class FlareCanvasDataGrid<TItem>
     private readonly Dictionary<string, string> _filters = new(StringComparer.Ordinal);
     private readonly Dictionary<string, DataGridFilter> _typedFilters = new(StringComparer.Ordinal);
     private readonly Dictionary<string, IReadOnlyList<string>> _distinctValuesCache = new(StringComparer.Ordinal);
+    private DataGridFilterGroup? _advancedTree;
 
-    private const string FilterMenuSizeStorageKey = "flare-canvas-datagrid:filter-menu"; // cssaudit:allow-literal - a storage slot, not a class
+    private string FilterMenuSizeStorageKey => (PersistStateKey ?? "flare-canvas-datagrid") + ":filter-menu"; // cssaudit:allow-literal - a storage slot, not a class
 
     private List<DataGridFilter> BuildFilters()
     {
         var filters = new List<DataGridFilter>(_filters.Count + _typedFilters.Count);
         foreach (var (key, value) in _filters)
-            if (value.Length > 0) filters.Add(new DataGridFilter(key, FilterOperator.Contains, value));
-        foreach (var filter in _typedFilters.Values) filters.Add(filter);
+        {
+            if (value.Length > 0 && FindColumn(key) is not { IndexedValue: not null })
+                filters.Add(new DataGridFilter(key, FilterOperator.Contains, value));
+        }
+        foreach (var filter in _typedFilters.Values)
+        {
+            if (FindColumn(filter.Key) is not { IndexedValue: not null }) filters.Add(filter);
+        }
         return filters;
     }
 
     private CanvasGridColumn<TItem>? FindColumn(string key)
     {
-        for (var i = 0; i < _gridColumns.Count; i++)
+        for (var i = 0; i < _allColumns.Count; i++)
         {
-            var column = _gridColumns[i];
+            var column = _allColumns[i];
             if (string.Equals(column.Key, key, StringComparison.Ordinal) || string.Equals(column.Title, key, StringComparison.Ordinal))
                 return column;
         }
@@ -74,12 +81,15 @@ public partial class FlareCanvasDataGrid<TItem>
     private DataGridFilter? FilterForMenu(string key)
         => _typedFilters.TryGetValue(key, out var filter) ? filter : null;
 
-    private async Task RaiseFiltersChangedAsync(bool resetScroll)
+    private async Task RaiseFiltersChangedAsync(bool resetScroll, DataGridChange change = DataGridChange.Filter)
     {
         CancelCellEditSilently();
+        _page = 0;
         InvalidateRows(resetScroll);
         StateHasChanged();
         await OnFilterChanged.InvokeAsync(BuildFilters());
+        await SaveStateAsync();
+        NotifyContext(change | DataGridChange.Page);
     }
 
     private Task OnFilterInput(string columnKey, string? value)
@@ -129,31 +139,62 @@ public partial class FlareCanvasDataGrid<TItem>
         return RaiseFiltersChangedAsync(resetScroll: true);
     }
 
-    /// <summary>Clears every column filter, the menu filters and the quick filter text, like the DOM
-    /// grid's <c>ClearAllFiltersAsync</c>.</summary>
-    public async Task ClearAllFiltersAsync()
+    /// <summary>Sets or clears a column's structured filter, like the DOM grid's
+    /// <c>SetTypedFilterAsync</c>.</summary>
+    /// <param name="columnKey">Key of the column to filter.</param>
+    /// <param name="filter">The filter to apply; null clears the column's structured filter.</param>
+    public Task SetTypedFilterAsync(string columnKey, DataGridFilter? filter)
+    {
+        if (filter is null)
+        {
+            if (!_typedFilters.Remove(columnKey)) return Task.CompletedTask;
+        }
+        else
+        {
+            _typedFilters[columnKey] = filter;
+        }
+        return RaiseFiltersChangedAsync(resetScroll: true);
+    }
+
+    /// <summary>Applies an advanced filter tree, like the DOM grid's <c>ApplyAdvancedFilter</c>; a
+    /// bound <c>DataGridFilterBuilder</c> or <c>FlareDataGridFilterPresets</c> calls it through the
+    /// context.</summary>
+    /// <param name="filterTree">The nested filter tree to apply.</param>
+    public Task ApplyAdvancedFilter(DataGridFilterGroup filterTree)
+    {
+        ArgumentNullException.ThrowIfNull(filterTree);
+        _advancedTree = filterTree;
+        return RaiseFiltersChangedAsync(resetScroll: true);
+    }
+
+    /// <summary>Clears only the advanced filter tree, like the DOM grid's <c>ClearAdvancedFilter</c>.</summary>
+    public async Task ClearAdvancedFilter()
+    {
+        if (_advancedTree is null) return;
+        _advancedTree = null;
+        await RaiseFiltersChangedAsync(resetScroll: true);
+    }
+
+    /// <summary>Clears every column filter, the menu filters, the advanced filter tree and the quick
+    /// filter text, like the DOM grid's <c>ClearAllFiltersAsync</c>.</summary>
+    public Task ClearAllFiltersAsync()
     {
         _filters.Clear();
         _typedFilters.Clear();
+        _advancedTree = null;
         _quickFilterText = null;
-        CancelCellEditSilently();
-        InvalidateRows(resetScroll: true);
-        StateHasChanged();
-        await OnFilterChanged.InvokeAsync(BuildFilters());
+        return RaiseFiltersChangedAsync(resetScroll: true, DataGridChange.Filter | DataGridChange.QuickFilter);
     }
 
     /// <summary>Applies a global quick filter text: keeps rows where any visible column's formatted text
     /// contains <paramref name="text"/> (case-insensitive). Null or empty clears it. Combined with the
     /// <see cref="QuickFilter"/> parameter, like the DOM grid's <c>ApplyQuickFilter</c>.</summary>
     /// <param name="text">Text to search for, or null/empty to clear.</param>
-    public async Task ApplyQuickFilter(string? text)
+    public Task ApplyQuickFilter(string? text)
     {
         var normalized = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
-        if (string.Equals(_quickFilterText, normalized, StringComparison.Ordinal)) return;
+        if (string.Equals(_quickFilterText, normalized, StringComparison.Ordinal)) return Task.CompletedTask;
         _quickFilterText = normalized;
-        CancelCellEditSilently();
-        InvalidateRows(resetScroll: true);
-        StateHasChanged();
-        await OnFilterChanged.InvokeAsync(BuildFilters());
+        return RaiseFiltersChangedAsync(resetScroll: true, DataGridChange.Filter | DataGridChange.QuickFilter);
     }
 }

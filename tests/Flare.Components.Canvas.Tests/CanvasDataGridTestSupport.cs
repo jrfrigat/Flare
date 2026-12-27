@@ -51,6 +51,11 @@ public sealed class FakeCanvasJsService : ICanvasDataGridJsService
     public int EditModeCalls;
     public bool LastCellEditMode;
     public int ColumnsCalls;
+    public string[] Subtitles = [];
+    public bool[] HeaderDisabled = [];
+    public int ColumnHeadersCalls;
+    public bool LastReorderable;
+    public int ReorderableCalls;
 
     public ValueTask AttachAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
         ElementReference host, DotNetObjectReference<T> dotNetRef, int rowCount, string sortUpPath, string sortDownPath,
@@ -77,6 +82,21 @@ public sealed class FakeCanvasJsService : ICanvasDataGridJsService
         Selectable = selectable;
         FilterMenu = filterMenu;
         BooleanColumn = booleanColumn;
+        return ValueTask.CompletedTask;
+    }
+
+    public ValueTask SetColumnHeadersAsync(ElementReference host, string[] subtitles, bool[] headerDisabled)
+    {
+        ColumnHeadersCalls++;
+        Subtitles = subtitles;
+        HeaderDisabled = headerDisabled;
+        return ValueTask.CompletedTask;
+    }
+
+    public ValueTask SetReorderableAsync(ElementReference host, bool reorderable)
+    {
+        ReorderableCalls++;
+        LastReorderable = reorderable;
         return ValueTask.CompletedTask;
     }
 

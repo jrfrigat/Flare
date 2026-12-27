@@ -44,6 +44,18 @@ public interface ICanvasDataGridJsService
     ValueTask SetColumnsAsync(ElementReference host, string[] keys, string[] titles, string[] widths, string[] aligns,
         bool[] frozen, bool[] frozenRight, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn);
 
+    /// <summary>Pushes each column's optional second header line and dimmed-header flag, aligned with
+    /// the columns last pushed by <see cref="SetColumnsAsync"/>.</summary>
+    /// <param name="host">Root element of the grid.</param>
+    /// <param name="subtitles">Second header line of each column, row aligned with the columns; empty for none.</param>
+    /// <param name="headerDisabled">Dimmed-header flags, row aligned with the columns.</param>
+    ValueTask SetColumnHeadersAsync(ElementReference host, string[] subtitles, bool[] headerDisabled) => ValueTask.CompletedTask;
+
+    /// <summary>Tells the renderer whether dragging a column header reorders the columns.</summary>
+    /// <param name="host">Root element of the grid.</param>
+    /// <param name="reorderable">True when <c>ReorderableColumns</c> is set.</param>
+    ValueTask SetReorderableAsync(ElementReference host, bool reorderable) => ValueTask.CompletedTask;
+
     /// <summary>Pushes the row-selection mode and the displayed selected row indices to the renderer.</summary>
     /// <param name="host">Root element of the grid.</param>
     /// <param name="selectionMode">0 = none, 1 = single, 2 = multiple.</param>
@@ -111,6 +123,26 @@ public sealed class CanvasDataGridJsService : FlareJsModule, ICanvasDataGridJsSe
         bool[] frozen, bool[] frozenRight, bool[] resizable, bool[] sortable, bool[] editable, bool[] selectable, bool[] filterMenu, bool[] booleanColumn)
     {
         try { await InvokeVoidAsync("setColumns", host, keys, titles, widths, aligns, frozen, frozenRight, resizable, sortable, editable, selectable, filterMenu, booleanColumn); }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+        catch (InvalidOperationException) { }
+        catch (TaskCanceledException) { }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask SetColumnHeadersAsync(ElementReference host, string[] subtitles, bool[] headerDisabled)
+    {
+        try { await InvokeVoidAsync("setColumnHeaders", host, subtitles, headerDisabled); }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+        catch (InvalidOperationException) { }
+        catch (TaskCanceledException) { }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask SetReorderableAsync(ElementReference host, bool reorderable)
+    {
+        try { await InvokeVoidAsync("setReorderable", host, reorderable); }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
         catch (InvalidOperationException) { }

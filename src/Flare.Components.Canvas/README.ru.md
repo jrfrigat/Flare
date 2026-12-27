@@ -71,6 +71,25 @@ builder.Services.AddFlareCanvas();
   выбранного состояния темы. `SetRowSelectedAsync`, `SetSelectionAsync`, `SelectAllAsync`,
   `ClearSelectionAsync` и `BeginEditSelectedAsync` управляют выбором и пакетным редактированием
   выбранных строк из кода.
+- Общий контекст DataGrid и компоненты-компаньоны: `Context` / `ActiveContext` привязывают грид к
+  тому же `DataGridContext<TItem>`, что использует DOM-грид, а `ToolbarContent` / `FooterContent`
+  передают контекст каскадом, поэтому `DataGridExport`, `DataGridColumnPicker`,
+  `FlareDataGridPager`, `FlareDataGridQuickFilter`, `DataGridFilterBuilder` и
+  `FlareDataGridFilterPresets` работают внутри canvas-грида и в любом месте страницы через
+  `Context`.
+- Клик по ячейке, семантические состояния ячеек и типизированные заголовки: `OnCellClick` отдает
+  тот же `DataGridCellClick<TItem>`, что и DOM-грид (элемент строки, ключ и заголовок колонки,
+  индексы строки и колонки, число кликов и модификаторы); `CanvasGridColumn.CellState` рисует
+  ячейку приглушенной (null) или отключенной (только чтение) по токенам темы; `Subtitle` добавляет
+  вторую строку заголовка, `HeaderDisabled` приглушает заголовок. `CanvasGridColumn.IndexedValue`
+  получает индекс строки в отображаемом порядке (сквозной через страницы), поэтому колонка номера
+  строки остается верной при сортировке, фильтрации и пагинации.
+- Видимость и порядок колонок, пагинация, экспорт и персистентность: `HiddenColumns` /
+  `ColumnOrder` и `ToggleColumnAsync`, `SetColumnVisibleAsync`, `SetColumnOrderAsync`,
+  `MoveColumnAsync` (с перетаскиванием заголовков при `ReorderableColumns`), `PageSize`,
+  `RowsPerPageOptions`, `GoToPageAsync`, `SetPageSizeAsync`, `GetExportData` и `PersistStateKey` с
+  тем же `DataGridPersistedState`, что пишет DOM-грид, поэтому один ключ можно делить между обоими
+  движками.
 - Раскладка поддерживает закрепление колонок слева и справа (`Frozen`, `FrozenRight`). `Width`
   принимает пиксели (`"180px"` или число), `rem`, `em`, `ch`, процент ширины грида (`"20%"`) и
   единицы вьюпорта (`vw`/`vh`), рассчитанные по шрифтам темы и ширине области просмотра грида.
@@ -96,9 +115,12 @@ builder.Services.AddFlareCanvas();
 
 - Колонки задаются данными (`CanvasGridColumn<TItem>`): нет шаблонов ячеек, заголовков и
   редакторов, а `Width` принимает перечисленные выше длины CSS, но не произвольные выражения
-  (`calc()`, `minmax()`).
-- Нет пагинации, серверных провайдеров, перестановки и скрытия колонок и экспорта; нет
-  группировки, бэндов, дерева, detail-строк, pinned-строк, агрегатов и stacked-презентации.
+  (`calc()`, `minmax()`). Вторая строка заголовка - обычный текст (`Subtitle`), а акцент ячейки
+  задается семантическим `CanvasGridCellState` (приглушенная, отключенная), а не CSS-классами или
+  inline-стилями.
+- Нет серверных провайдеров, группировки, бэндов, дерева, detail-строк, pinned-строк, агрегатов и
+  stacked-презентации; текст быстрого фильтра и дерево расширенных фильтров не входят в
+  сохраняемое состояние (как и в DOM-гриде).
 - Колонка чекбоксов режима Multiple закреплена слева, прокручиваемые колонки уходят под нее; в
   DOM-гриде колонка выбора прокручивается вместе с колонками. Выбор строк отмечается только на
   canvas, поэтому в DOM нет атрибута `aria-selected` для каждой строки.

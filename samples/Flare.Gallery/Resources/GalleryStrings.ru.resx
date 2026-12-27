@@ -1089,6 +1089,18 @@
   <data name="CanvasDataGrid_SelectedPrefix" xml:space="preserve">
     <value>Выбрано:</value>
   </data>
+  <data name="CanvasDataGrid_ToolbarTitle" xml:space="preserve">
+    <value>Тулбар, типизированные заголовки и состояния ячеек</value>
+  </data>
+  <data name="CanvasDataGrid_ToolbarDesc" xml:space="preserve">
+    <value>Те же компоненты-компаньоны, что и у DOM-грида, находят canvas-грид по каскаду: экспорт, выбор колонок, быстрый поиск, конструктор фильтров, пресеты и пагинатор. Подзаголовок показывает тип данных колонки, null-ячейки приглушены, заблокированные ячейки затемнены, а закрепленная колонка # нумерует отображаемые строки; заголовок колонки можно перетаскивать.</value>
+  </data>
+  <data name="CanvasDataGrid_ToolbarInitialStatus" xml:space="preserve">
+    <value>Кликните по ячейке, чтобы увидеть данные события клика.</value>
+  </data>
+  <data name="CanvasDataGrid_ToolbarStatus" xml:space="preserve">
+    <value>Клик: {0}, строка {1}.</value>
+  </data>
   <data name="DataGrid_AppearanceTitle" xml:space="preserve">
     <value>Внешний вид</value>
   </data>

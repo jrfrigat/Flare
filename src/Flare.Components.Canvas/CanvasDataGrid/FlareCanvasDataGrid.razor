@@ -1,9 +1,15 @@
 @namespace Flare.Components
 @typeparam TItem
 @inherits FlareContainerBase
+@attribute [CascadingTypeParameter(nameof(TItem))]
 
+<CascadingValue TValue="DataGridContext<TItem>" Value="@ActiveContext">
 <FlareSizeScope Size="@EffectiveSize">
 <div class="@_rootClass" style="@_rootStyle" @attributes="AdditionalAttributes" @ref="_hostRef">
+    @if (ToolbarContent is not null)
+    {
+        <div class="@Css.Classes.DataGrid.Toolbar">@ToolbarContent</div>
+    }
     <div class="@Css.Classes.CanvasDataGrid.Viewport">
         @* The scroller carries the native scrollbars, the wheel and touch gestures and keyboard focus.
            The canvas above it has pointer-events: none, so every gesture reaches this element and the
@@ -159,6 +165,11 @@
         }
     </div>
 
+    @if (FooterContent is not null)
+    {
+        <div class="@Css.Classes.DataGrid.Footer">@FooterContent</div>
+    }
+
     @* Visually hidden cell named by aria-activedescendant: the screen reader reads the active cell
        through it without a DOM node per drawn cell. *@
     <div id="@_activeCellId" class="@Css.Classes.CanvasDataGrid.ActiveCell @Css.Classes.Visually.Hidden"
@@ -187,6 +198,16 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <tr class="@Css.Classes.DataGrid.Row" data-probe="thTwoLineRow">
+                            <th class="@Css.Classes.DataGrid.Th" data-probe="thTwoLine">
+                                <span class="@Css.Classes.DataGrid.ThContent">
+                                    <span class="@Css.Classes.CanvasDataGrid.ProbeColumn">
+                                        <span class="@Css.Classes.DataGrid.ThLabel" data-probe="thTwoLineLabel">Header</span>
+                                        <span class="@Css.Classes.CanvasDataGrid.ProbeSubtitle" data-probe="subtitle">Type</span>
+                                    </span>
+                                </span>
+                            </th>
+                        </tr>
                         <tr class="@Css.Classes.DataGrid.Row" data-probe="rowNormal"><td class="@Css.Classes.DataGrid.Td" data-probe="cell">Cell</td></tr>
                         <tr class="@Css.Classes.DataGrid.Row" data-probe="rowEven"><td class="@Css.Classes.DataGrid.Td">Cell</td></tr>
                         <tr class="@Css.Classes.DataGrid.Row @Css.Classes.DataGrid.RowSelected" data-probe="rowSelected"><td class="@Css.Classes.DataGrid.Td">Cell</td></tr>
@@ -211,6 +232,10 @@
         <span class="@Css.Classes.CanvasDataGrid.ProbeResizeLineActive" data-probe="resizeLineActive"></span>
         <span class="@Css.Classes.CanvasDataGrid.ProbeDivider" data-probe="divider"></span>
         <span class="@Css.Classes.CanvasDataGrid.ProbeSortSize" data-probe="sortSize"></span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeMuted" data-probe="mutedCell">Cell</span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeDisabled" data-probe="disabledCell">Cell</span>
+        <span class="@Css.Classes.CanvasDataGrid.ProbeHeaderDisabled" data-probe="headerDisabled">Header</span>
     </div>
 </div>
 </FlareSizeScope>
+</CascadingValue>

@@ -4,8 +4,61 @@ namespace Flare.Components;
 
 // The external control surface: the DataGridContext handle, the internal read views it projects, and
 // the commands that exist so an outside component never has to reach into grid internals to drive it.
-public partial class FlareDataGrid<TItem>
+public partial class FlareDataGrid<TItem> : IDataGridContextHost<TItem>
 {
+    // Explicit context-host members whose names or signatures differ from the grid's public surface.
+    // The matching ones (PickableColumns, SetSortsAsync, GetExportData, ...) implement the interface
+    // implicitly.
+    IReadOnlyList<DataGridColumn<TItem>> IDataGridContextHost<TItem>.Columns => ColumnsView;
+
+    IReadOnlyList<DataGridColumn<TItem>> IDataGridContextHost<TItem>.VisibleColumns => VisibleColumnsView;
+
+    IReadOnlyList<DataGridSort> IDataGridContextHost<TItem>.Sorts => SortsView;
+
+    IReadOnlyDictionary<string, string> IDataGridContextHost<TItem>.Filters => TextFiltersView;
+
+    IReadOnlyDictionary<string, DataGridFilter> IDataGridContextHost<TItem>.TypedFilters => TypedFiltersView;
+
+    DataGridFilterGroup? IDataGridContextHost<TItem>.AdvancedFilter => AdvancedFilterView;
+
+    string? IDataGridContextHost<TItem>.QuickFilterText => QuickFilterTextView;
+
+    int IDataGridContextHost<TItem>.CurrentPage => _page;
+
+    int IDataGridContextHost<TItem>.EffectivePageSize => EffectivePageSize;
+
+    int IDataGridContextHost<TItem>.FilteredCount => FilteredRowCount;
+
+    IReadOnlySet<TItem> IDataGridContextHost<TItem>.SelectedItems => SelectionView;
+
+    IReadOnlyList<string> IDataGridContextHost<TItem>.GroupKeys => GroupKeysView;
+
+    DataGridState<TItem> IDataGridContextHost<TItem>.Snapshot() => BuildCurrentState();
+
+    Task IDataGridContextHost<TItem>.SortByAsync(string columnKey, bool additive)
+    {
+        EnsureColumnsBuilt();
+        var col = _gridColumns.FirstOrDefault(c => c.Key == columnKey);
+        return col is null ? Task.CompletedTask : SortByAsync(col, additive);
+    }
+
+    Task IDataGridContextHost<TItem>.FilterAsync(string columnKey, string? value) =>
+        FilterByAsync(columnKey, value ?? "");
+
+    Task IDataGridContextHost<TItem>.SetQuickFilterAsync(string? text) => ApplyQuickFilter(text);
+
+    Task IDataGridContextHost<TItem>.ApplyAdvancedFilterAsync(DataGridFilterGroup? filter) =>
+        filter is null ? ClearAdvancedFilter() : ApplyAdvancedFilter(filter);
+
+    Task IDataGridContextHost<TItem>.ClearFiltersAsync() => ClearAllFiltersAsync();
+
+    Task IDataGridContextHost<TItem>.SetSelectedAsync(TItem item, bool selected) =>
+        SetRowSelectedAsync(item, selected);
+
+    Task IDataGridContextHost<TItem>.ClearSelectionAsync() => SetSelectionAsync([]);
+
+    Task IDataGridContextHost<TItem>.ResetAsync() => ResetQueryAsync();
+
     private readonly DataGridContext<TItem> _ownContext = new();
     private DataGridContext<TItem>? _attachedContext;
 

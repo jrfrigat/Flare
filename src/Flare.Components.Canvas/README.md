@@ -67,6 +67,22 @@ builder.Services.AddFlareCanvas();
   selected rows use the theme's selected layer. `SetRowSelectedAsync`, `SetSelectionAsync`,
   `SelectAllAsync`, `ClearSelectionAsync` and `BeginEditSelectedAsync` drive selection and batch
   editing of selected rows from code.
+- Shared DataGrid context and companion controls: `Context` / `ActiveContext` bind the grid to the
+  same `DataGridContext<TItem>` the DOM grid uses, and `ToolbarContent` / `FooterContent` cascade it,
+  so `DataGridExport`, `DataGridColumnPicker`, `FlareDataGridPager`, `FlareDataGridQuickFilter`,
+  `DataGridFilterBuilder` and `FlareDataGridFilterPresets` work inside the canvas grid or anywhere on
+  the page through `Context`.
+- Cell click, semantic cell states and typed headers: `OnCellClick` delivers the same
+  `DataGridCellClick<TItem>` payload as the DOM grid (item, column key and title, row and column
+  index, click count and modifiers); `CanvasGridColumn.CellState` paints a cell muted (null) or
+  disabled (read-only) from theme tokens; `Subtitle` adds a second header line and `HeaderDisabled`
+  dims a header. `CanvasGridColumn.IndexedValue` receives the displayed row index (counting across
+  pages), so a row-number column stays correct under sorting, filtering and paging.
+- Column visibility, order, paging, export and persistence: `HiddenColumns` / `ColumnOrder` and
+  `ToggleColumnAsync`, `SetColumnVisibleAsync`, `SetColumnOrderAsync`, `MoveColumnAsync` (with header
+  dragging when `ReorderableColumns` is set), `PageSize`, `RowsPerPageOptions`, `GoToPageAsync`,
+  `SetPageSizeAsync`, `GetExportData`, and `PersistStateKey` with the same
+  `DataGridPersistedState` shape the DOM grid writes, so one key can be shared across both engines.
 - Layout supports leading and trailing frozen columns (`Frozen`, `FrozenRight`). `Width` accepts
   pixels (`"180px"` or a bare number), `rem`, `em`, `ch`, percent of the grid width (`"20%"`) and
   viewport units (`vw`/`vh`), resolved against the theme's fonts and the grid's viewport.
@@ -92,8 +108,11 @@ builder.Services.AddFlareCanvas();
 
 - Columns are data (`CanvasGridColumn<TItem>`): there are no cell, header or editor templates, and
   `Width` takes the supported CSS lengths above rather than arbitrary expressions (`calc()`, `minmax()`).
-- No paging, server providers, column reordering, hiding or export; no grouping, column bands, tree
-  rows, detail rows, pinned rows, aggregates or stacked presentation.
+  The second header line is plain text (`Subtitle`), and per-cell emphasis uses the semantic
+  `CanvasGridCellState` (muted, disabled) rather than CSS classes or inline styles.
+- No server providers, grouping, column bands, tree rows, detail rows, pinned rows, aggregates or
+  stacked presentation; quick-filter text and the advanced filter tree are not part of the persisted
+  state (the same as the DOM grid).
 - The Multiple selection checkbox column stays pinned to the leading edge while scrolling columns
   move beneath it; the DOM grid's selection column scrolls with the columns. Row selection marks
   rows on canvas only, so there is no per-row `aria-selected` attribute in the DOM.

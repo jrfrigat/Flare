@@ -71,7 +71,15 @@ function sortDirectionOf(st, col) {
     return 0;
 }
 
-function drawCellText(st, ctx, row, col, x, y) {
+export function cellState(st, row, col) {
+    const data = st.rows;
+    if (!data || !data.states || data.revision !== st.revision) return 0;
+    if (row < data.r0 || row >= data.r1 || col < data.c0 || col >= data.c1) return 0;
+    const value = data.states[(row - data.r0) * (data.c1 - data.c0) + (col - data.c0)];
+    return typeof value === 'number' ? value : 0;
+}
+
+function drawCellText(st, ctx, row, col, x, y, state) {
     const styles = st.styles;
     const width = st.widths[col];
     const height = st.rowHeight;
@@ -83,7 +91,10 @@ function drawCellText(st, ctx, row, col, x, y) {
     if (maxWidth <= 0) return;
     const fitted = fitText(st, ctx, text, maxWidth, styles.cellFont.css);
     if (!fitted.text) return;
-    ctx.fillStyle = resolveColor(styles.textColor);
+    const color = state === 2 ? (styles.disabledCellColor || styles.mutedCellColor || styles.textColor)
+        : state === 1 ? (styles.mutedCellColor || styles.textColor)
+        : styles.textColor;
+    ctx.fillStyle = resolveColor(color);
     ctx.textBaseline = 'middle';
     ctx.fillText(fitted.text, alignTextX(x, width, padL, padR, fitted.width, st.columns[col].align), y + height / 2);
 }
@@ -93,6 +104,8 @@ function drawCell(st, ctx, row, col, x, y, range) {
     const width = st.widths[col];
     const height = st.rowHeight;
     const column = st.columns[col];
+    const state = cellState(st, row, col);
+    if (state === 2 && styles.disabledCellBg) fill(ctx, styles.disabledCellBg, x, y, width, height);
     if (inRange(st, range, row, col) && !column.exclude) fill(ctx, styles.rangeBg, x, y, width, height);
     let boolDrawn = false;
     if (column.bool) {
@@ -101,7 +114,7 @@ function drawCell(st, ctx, row, col, x, y, range) {
             boolDrawn = drawBoolCell(st, ctx, x, y, width, height, column, text === 'true');
         }
     }
-    if (!boolDrawn) drawCellText(st, ctx, row, col, x, y);
+    if (!boolDrawn) drawCellText(st, ctx, row, col, x, y, state);
     if (styles.cellBorder.width > 0) {
         fill(ctx, styles.cellBorder.color, x, y + height - styles.cellBorder.width, width, styles.cellBorder.width);
     }
@@ -255,6 +268,7 @@ function drawHeaderCell(st, ctx, col, x) {
     ctx.rect(x, 0, width, height);
     ctx.clip();
     if (hovered && isOpaque(styles.headerHoverBg)) fill(ctx, styles.headerHoverBg, x, 0, width, height);
+    if (column.headerDisabled && styles.headerDisabledOpacity < 1) ctx.globalAlpha = styles.headerDisabledOpacity;
 
     const direction = sortDirectionOf(st, col);
     const iconSize = styles.sortSize;
@@ -269,10 +283,37 @@ function drawHeaderCell(st, ctx, col, x) {
     const transform = styles.headerFont.transform;
     if (transform === 'uppercase') title = title.toUpperCase();
     else if (transform === 'lowercase') title = title.toLowerCase();
-
-    if (title && maxWidth > 0) {
+    const titleColor = resolveColor(hovered ? styles.headerHoverColor : styles.headerColor);
+    const twoLine = !!column.subtitle && styles.subtitleHeight > 0
+        && styles.subtitleFont && styles.subtitleFont.css && styles.headerTitleLineHeight > 0;
+    if (twoLine) {
+        const titleLine = styles.headerTitleLineHeight;
+        const subtitleLine = styles.subtitleHeight;
+        const top = Math.max(0, (height - titleLine - subtitleLine) / 2);
+        const titleY = top + titleLine / 2;
+        const subtitleY = top + titleLine + subtitleLine / 2;
+        if (title && maxWidth > 0) {
+            ctx.font = styles.headerFont.css;
+            ctx.fillStyle = titleColor;
+            ctx.textBaseline = 'middle';
+            const fitted = fitText(st, ctx, title, maxWidth, styles.headerFont.css);
+            if (fitted.text) {
+                ctx.fillText(fitted.text, alignTextX(x, width, padL, padR + reserve + menuReserve, fitted.width, column.align), titleY);
+            }
+        }
+        if (maxWidth > 0) {
+            const subtitle = column.subtitle;
+            ctx.font = styles.subtitleFont.css;
+            ctx.fillStyle = resolveColor(styles.subtitleColor || styles.headerColor);
+            ctx.textBaseline = 'middle';
+            const fittedSub = fitText(st, ctx, subtitle, maxWidth, styles.subtitleFont.css);
+            if (fittedSub.text) {
+                ctx.fillText(fittedSub.text, alignTextX(x, width, padL, padR + reserve + menuReserve, fittedSub.width, column.align), subtitleY);
+            }
+        }
+    } else if (title && maxWidth > 0) {
         ctx.font = styles.headerFont.css;
-        ctx.fillStyle = resolveColor(hovered ? styles.headerHoverColor : styles.headerColor);
+        ctx.fillStyle = titleColor;
         ctx.textBaseline = 'middle';
         const fitted = fitText(st, ctx, title, maxWidth, styles.headerFont.css);
         if (fitted.text) {
@@ -294,6 +335,22 @@ function drawHeaderCell(st, ctx, col, x) {
         }
     }
     ctx.restore();
+}
+
+function drawHeaderDropLine(st, ctx) {
+    const drag = st.headerDrag;
+    if (!drag || !drag.active || st.columns.length === 0) return;
+    const styles = st.styles;
+    const before = Math.max(0, Math.min(st.columns.length, drag.before));
+    if (before === drag.from || before === drag.from + 1) return;
+    const lineWidth = Math.max(1, styles.resizeLineWidth || 1);
+    let x;
+    if (before < st.columns.length) x = columnX(before, st.scrollLeft, st.layout);
+    else {
+        const last = st.columns.length - 1;
+        x = columnX(last, st.scrollLeft, st.layout) + st.widths[last];
+    }
+    fill(ctx, styles.resizeActiveColor || styles.resizeColor, x - lineWidth / 2, 0, lineWidth, st.headerH);
 }
 
 function drawResizeLine(st, ctx, col, color) {
@@ -363,6 +420,7 @@ function drawHeader(st, ctx) {
     } else if (st.hover.part === 'header' && st.hover.nearHandle && st.columns[st.hover.col] && st.columns[st.hover.col].resizable) {
         drawResizeLine(st, ctx, st.hover.col, styles.resizeColor);
     }
+    drawHeaderDropLine(st, ctx);
 }
 
 // The CellSelection parameter arrives through the aria-multiselectable attribute the component puts

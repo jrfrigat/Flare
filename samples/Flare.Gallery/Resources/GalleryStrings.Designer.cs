@@ -3639,6 +3639,42 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Toolbar, typed headers and cell states.
+        /// </summary>
+        public static string CanvasDataGrid_ToolbarTitle {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_ToolbarTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The same companion controls as the DOM grid resolve the canvas grid from the cascade: export, column picker, quick search, filter builder, presets and pager. Subtitles show the column type, null cells are muted, locked cells are dimmed and the frozen # column numbers the displayed rows; drag a header to reorder columns..
+        /// </summary>
+        public static string CanvasDataGrid_ToolbarDesc {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_ToolbarDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Click a cell to see the cell-click payload..
+        /// </summary>
+        public static string CanvasDataGrid_ToolbarInitialStatus {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_ToolbarInitialStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Clicked {0} in row {1}..
+        /// </summary>
+        public static string CanvasDataGrid_ToolbarStatus {
+            get {
+                return ResourceManager.GetString("CanvasDataGrid_ToolbarStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Select rows and choose Edit selected to edit several records at once; the batch toolbar saves or cancels them together with EditMode.Batch..
         /// </summary>
         public static string DataGrid_BatchEditingDesc {

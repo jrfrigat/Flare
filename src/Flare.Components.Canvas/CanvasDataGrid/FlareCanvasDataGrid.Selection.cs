@@ -30,7 +30,7 @@ public partial class FlareCanvasDataGrid<TItem>
 
     private int[] BuildSelectedRowIndices()
     {
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         if (_selection.Count == 0 || rows.Count == 0) return Array.Empty<int>();
         var indices = new List<int>();
         for (var i = 0; i < rows.Count; i++)
@@ -40,7 +40,7 @@ public partial class FlareCanvasDataGrid<TItem>
 
     private async Task ToggleRowSelectionAsync(int row)
     {
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         if (row < 0 || row >= rows.Count) return;
         var item = rows[row];
         if (SelectionMode != SelectionMode.None)
@@ -96,11 +96,11 @@ public partial class FlareCanvasDataGrid<TItem>
         await RaiseSelectionChangedAsync();
     }
 
-    /// <summary>Selects every displayed row (the filtered set), like the DOM grid's
-    /// <c>SelectAllAsync</c>.</summary>
+    /// <summary>Selects every displayed row (the current page when paging, the filtered set otherwise),
+    /// like the DOM grid's <c>SelectAllAsync</c>.</summary>
     public async Task SelectAllAsync()
     {
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         var changed = false;
         for (var i = 0; i < rows.Count; i++)
             if (_selection.Add(rows[i])) changed = true;
@@ -119,8 +119,9 @@ public partial class FlareCanvasDataGrid<TItem>
     private async Task RaiseSelectionChangedAsync()
     {
         _selectionDirty = true;
-        StateHasChanged();
         if (SelectedItemsChanged.HasDelegate) await SelectedItemsChanged.InvokeAsync(_selection);
+        NotifyContext(DataGridChange.Selection);
+        StateHasChanged();
     }
 
     /// <summary>Starts editing the selected rows, like the DOM grid's <c>BeginEditSelectedAsync</c>:
@@ -152,7 +153,7 @@ public partial class FlareCanvasDataGrid<TItem>
     public async Task OnCanvasToggleSelectAll()
     {
         if (SelectionMode != SelectionMode.Multiple) return;
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         var allSelected = rows.Count > 0;
         for (var i = 0; i < rows.Count && allSelected; i++)
             if (!_selection.Contains(rows[i])) allSelected = false;
@@ -176,4 +177,34 @@ public partial class FlareCanvasDataGrid<TItem>
     /// <summary>Clears the selected rows (Escape), raising <see cref="SelectedItemsChanged"/>.</summary>
     [JSInvokable]
     public Task OnCanvasClearSelection() => ClearSelectionAsync();
+
+    /// <summary>Raises <see cref="OnCellClick"/> for a click on the displayed cell, from the renderer:
+    /// the same payload shape as the DOM grid's cell click (row item, column key and title, row and
+    /// column indexes, click count and modifiers).</summary>
+    /// <param name="row">Zero-based row index in the displayed set (the current page when paging).</param>
+    /// <param name="columnIndex">Zero-based column index in display order.</param>
+    /// <param name="clickCount">Consecutive click count (2 or more for a double click).</param>
+    /// <param name="shift">True when Shift was held.</param>
+    /// <param name="ctrl">True when Ctrl was held.</param>
+    /// <param name="alt">True when Alt was held.</param>
+    /// <param name="meta">True when Meta was held.</param>
+    [JSInvokable]
+    public async Task OnCanvasCellClick(int row, int columnIndex, int clickCount, bool shift, bool ctrl, bool alt, bool meta)
+    {
+        if (!OnCellClick.HasDelegate) return;
+        var rows = GetDisplayedRows();
+        if ((uint)row >= (uint)rows.Count || (uint)columnIndex >= (uint)_gridColumns.Count) return;
+        var column = _gridColumns[columnIndex];
+        await OnCellClick.InvokeAsync(new DataGridCellClick<TItem>(rows[row], column.Key)
+        {
+            ColumnTitle = column.Title,
+            RowIndex = row,
+            ColumnIndex = columnIndex,
+            ClickCount = Math.Max(1, clickCount),
+            ShiftKey = shift,
+            CtrlKey = ctrl,
+            AltKey = alt,
+            MetaKey = meta,
+        });
+    }
 }

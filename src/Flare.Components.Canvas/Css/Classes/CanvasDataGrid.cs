@@ -59,6 +59,16 @@ public static class CanvasDataGrid
     public const string ProbeSortSize = "flare-canvas-grid__probe-sort-size";
     /// <summary>The <c>flare-canvas-grid__probe-check-mark</c> class: a probe painted in the checkbox check-mark color.</summary>
     public const string ProbeCheckMark = "flare-canvas-grid__probe-check-mark";
+    /// <summary>The <c>flare-canvas-grid__probe-muted</c> class: a probe painted in the muted-cell text color.</summary>
+    public const string ProbeMuted = "flare-canvas-grid__probe-muted";
+    /// <summary>The <c>flare-canvas-grid__probe-disabled</c> class: a probe painted with the disabled-cell background and text.</summary>
+    public const string ProbeDisabled = "flare-canvas-grid__probe-disabled";
+    /// <summary>The <c>flare-canvas-grid__probe-header-disabled</c> class: a probe carrying the dimmed-header opacity.</summary>
+    public const string ProbeHeaderDisabled = "flare-canvas-grid__probe-header-disabled";
+    /// <summary>The <c>flare-canvas-grid__probe-column</c> class: a stacked probe for a two-line header cell.</summary>
+    public const string ProbeColumn = "flare-canvas-grid__probe-column";
+    /// <summary>The <c>flare-canvas-grid__probe-subtitle</c> class: a probe painted with the header-subtitle typography and color.</summary>
+    public const string ProbeSubtitle = "flare-canvas-grid__probe-subtitle";
     /// <summary>The <c>flare-canvas-grid__active-cell</c> class: the visually hidden cell named by <c>aria-activedescendant</c>.</summary>
     public const string ActiveCell = "flare-canvas-grid__active-cell";
     /// <summary>The <c>flare-canvas-grid__empty</c> class: the overlay shown when there are no rows.</summary>

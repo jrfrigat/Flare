@@ -11,15 +11,34 @@ public sealed class CanvasGridColumn<TItem>
     /// <summary>Header text of the column.</summary>
     public string Title { get; init; } = "";
 
+    /// <summary>Second, smaller header line drawn under <see cref="Title"/> (for example the data type
+    /// of the column). The header row grows to fit it, and the column's automatic width considers it.</summary>
+    public string? Subtitle { get; init; }
+
+    /// <summary>Draws this column's header dimmed (for example a column that cannot be edited in the
+    /// current context).</summary>
+    public bool HeaderDisabled { get; init; }
+
     /// <summary>Explicit stable identity used as the sort/filter key; null falls back to <see cref="SortKey"/> then <see cref="Title"/>.</summary>
     public string? Id { get; init; }
 
     /// <summary>Value accessor used for cell text, sorting, filtering and editing.</summary>
     public Func<TItem, object?>? Value { get; init; }
 
+    /// <summary>Value accessor that also receives the zero-based row index in the filtered and sorted
+    /// set (counting across pages, so it stays a row number under paging). Takes precedence over
+    /// <see cref="Value"/> and <see cref="ValueAccessor"/> for cell text, copying and export; the
+    /// column does not take part in sorting, filtering or quick search because its value depends on
+    /// the displayed order.</summary>
+    public Func<TItem, int, object?>? IndexedValue { get; init; }
+
     /// <summary>Typed value accessor used for sorting and filtering. Takes precedence over <see cref="Value"/>
     /// for sort comparison and typed filters; <see cref="Value"/> still supplies the display text.</summary>
     public IDataGridColumnValue<TItem>? ValueAccessor { get; init; }
+
+    /// <summary>Semantic state of one cell given its row, for muted (null) or disabled (not editable)
+    /// values; null leaves every cell <see cref="CanvasGridCellState.Normal"/>.</summary>
+    public Func<TItem, CanvasGridCellState>? CellState { get; init; }
 
     /// <summary>Semantic data type of the column. <see cref="ColumnDataType.Auto"/> infers it from the first
     /// non-null value. A resolved <see cref="ColumnDataType.Boolean"/> column draws its cells as
@@ -107,10 +126,14 @@ public sealed class CanvasGridColumn<TItem>
     private IDataGridColumnValue<TItem>? _effectiveValueSource;
 
     // True when the column can read a value for display, editing or export.
-    internal bool HasValue => Value is not null || ValueAccessor is not null;
+    internal bool HasValue => Value is not null || ValueAccessor is not null || IndexedValue is not null;
 
     // Reads the value for display, editing and export; an explicit Value wins over the typed accessor.
     internal object? GetValue(TItem item) => Value is not null ? Value(item) : ValueAccessor?.GetValue(item);
+
+    // Reads the cell value at a displayed row position; an indexed accessor wins over the plain ones.
+    internal object? GetValue(TItem item, int rowIndex) =>
+        IndexedValue is not null ? IndexedValue(item, rowIndex) : GetValue(item);
 
     // Boxed selector for the sorting/filtering pipeline, cached because the strategies dictionary reads it.
     internal Func<TItem, object?>? EffectiveValue
@@ -142,7 +165,7 @@ public sealed record CanvasGridCellEdit<TItem>(TItem Item, string ColumnKey, str
     /// <summary>Display title of the edited column.</summary>
     public string ColumnTitle { get; init; } = "";
 
-    /// <summary>Zero-based row index in the displayed set.</summary>
+    /// <summary>Zero-based row index in the displayed set (the current page when paging).</summary>
     public int RowIndex { get; init; }
 
     /// <summary>Zero-based column index in display order.</summary>

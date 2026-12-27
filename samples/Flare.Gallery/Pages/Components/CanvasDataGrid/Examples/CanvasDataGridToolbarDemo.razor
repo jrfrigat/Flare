@@ -1,0 +1,126 @@
+@* The canvas grid under the same companion controls as the DOM grid: export, column picker, quick
+   search, filter builder, presets and pager sit in its toolbar and footer and resolve the grid from
+   the cascade. Headers carry a second type line, null cells draw muted and locked cells draw
+   disabled; the frozen leading # column numbers the displayed rows and a header drag reorders. *@
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareCanvasDataGrid TItem="OrderRow"
+                         Items="_rows"
+                         ColumnDefinitions="_columns"
+                         Height="420px"
+                         Dense="true"
+                         Striped="true"
+                         Hoverable="true"
+                         Bordered="true"
+                         CellSelection="true"
+                         ReorderableColumns="true"
+                         FilterMode="DataGridFilterMode.Menu"
+                         PageSize="10"
+                         RowsPerPageOptions="_pageSizes"
+                         PersistStateKey="gallery-canvas-grid-toolbar"
+                         TableAriaLabel="Canvas data grid toolbar demo"
+                         OnCellClick="OnCellClick">
+        <ToolbarContent>
+            <FlareStack Row Wrap Align="FlareAlignItems.Center" Gap="FlareSpacing.Small">
+                <DataGridExport FileName="canvas-orders" Exporters="_exporters" Split="true" />
+                <DataGridColumnPicker />
+                <FlareDataGridQuickFilter />
+                <DataGridFilterBuilder />
+                <FlareDataGridFilterPresets Presets="_presets" />
+            </FlareStack>
+        </ToolbarContent>
+        <FooterContent>
+            <FlareDataGridPager />
+        </FooterContent>
+    </FlareCanvasDataGrid>
+    <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@_status</FlareText>
+</FlareStack>
+
+@code {
+    private sealed class OrderRow
+    {
+        public int Id { get; init; }
+        public string Customer { get; init; } = "";
+        public string Region { get; init; } = "";
+        public decimal Amount { get; init; }
+        public string? Note { get; init; }
+        public bool Locked { get; init; }
+    }
+
+    private static readonly string[] _customers =
+        ["Northwind", "Contoso", "Fabrikam", "Adventure Works", "Tailspin", "Wide World"];
+    private static readonly string[] _regions = ["Europe", "Americas", "Asia"];
+    private static readonly string?[] _notes =
+        [null, "Priority shipment", null, "Backordered", "Gift wrapped", null];
+
+    private readonly IReadOnlyList<int> _pageSizes = [5, 10, 25];
+    private readonly IReadOnlyList<IDataGridExporter<OrderRow>> _exporters =
+    [
+        DataGridExporters.Csv<OrderRow>(),
+        DataGridExporters.Excel<OrderRow>(),
+        DataGridExporters.Json<OrderRow>(),
+    ];
+    private readonly IReadOnlyList<DataGridFilterPreset> _presets =
+    [
+        new("Europe", new DataGridFilterGroup(false, [new DataGridFilter("region", FilterOperator.Equals, "Europe")], [])),
+        new("High value", new DataGridFilterGroup(false, [new DataGridFilter("amount", FilterOperator.GreaterThan, "300")], [])),
+    ];
+    private readonly OrderRow[] _rows = BuildRows();
+    private readonly List<CanvasGridColumn<OrderRow>> _columns = [];
+    private string _status = GalleryStrings.CanvasDataGrid_ToolbarInitialStatus;
+
+    protected override void OnInitialized()
+    {
+        _columns.AddRange(
+        [
+            new CanvasGridColumn<OrderRow>
+            {
+                Id = "row", Title = "#", IndexedValue = (_, index) => index + 1, Type = ColumnDataType.Number,
+                Align = ColumnAlign.End, Width = "56px", Frozen = true, ExcludeFromCellSelection = true,
+            },
+            new CanvasGridColumn<OrderRow>
+            {
+                Id = "customer", Title = "Customer", Subtitle = "nvarchar(120)", Value = r => r.Customer,
+                Sortable = true, Filterable = true, Resizable = true, Width = "190px",
+            },
+            new CanvasGridColumn<OrderRow>
+            {
+                Id = "region", Title = "Region", Subtitle = "nvarchar(40)", Value = r => r.Region,
+                Sortable = true, Filterable = true, Resizable = true, Width = "140px",
+            },
+            new CanvasGridColumn<OrderRow>
+            {
+                Id = "amount", Title = "Amount", Subtitle = "decimal(18,2)", Value = r => r.Amount,
+                Type = ColumnDataType.Number, Format = "N2",
+                Sortable = true, Filterable = true, Resizable = true, Width = "130px",
+                CellState = r => r.Locked ? CanvasGridCellState.Disabled : CanvasGridCellState.Normal,
+            },
+            new CanvasGridColumn<OrderRow>
+            {
+                Id = "note", Title = "Note", Subtitle = "nvarchar(max)", Value = r => r.Note, NullText = "(null)",
+                Resizable = true, Width = "180px", HeaderDisabled = true,
+                CellState = r => r.Note is null ? CanvasGridCellState.Muted : CanvasGridCellState.Normal,
+            },
+        ]);
+    }
+
+    private void OnCellClick(DataGridCellClick<OrderRow> click)
+        => _status = string.Format(GalleryStrings.CanvasDataGrid_ToolbarStatus, click.ColumnTitle, click.RowIndex + 1);
+
+    private static OrderRow[] BuildRows()
+    {
+        var rows = new OrderRow[48];
+        for (var i = 0; i < rows.Length; i++)
+        {
+            rows[i] = new OrderRow
+            {
+                Id = i + 1,
+                Customer = _customers[i % _customers.Length],
+                Region = _regions[(i / 3) % _regions.Length],
+                Amount = Math.Round(40m + (i * 53 % 460), 2),
+                Note = _notes[i % _notes.Length],
+                Locked = i % 7 == 3,
+            };
+        }
+        return rows;
+    }
+}

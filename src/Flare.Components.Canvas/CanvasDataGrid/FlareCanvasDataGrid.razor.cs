@@ -19,6 +19,7 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
 {
     [Inject] private ICanvasDataGridJsService GridJs { get; set; } = default!;
     [Inject] private IFlareClipboard Clipboard { get; set; } = default!;
+    [Inject] private IBrowserStorage Storage { get; set; } = default!;
     [Inject] private IServiceProvider Services { get; set; } = default!;
     [CascadingParameter] private IFlareSizeContext? SizeContext { get; set; }
     [CascadingParameter] private FlareLocalizationState? Localization { get; set; }
@@ -41,7 +42,6 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
 
     private readonly List<CanvasGridColumn<TItem>> _gridColumns = [];
     private readonly List<int> _filterIndices = [];
-    private IEnumerable<CanvasGridColumn<TItem>>? _columnsSource;
     private object? _itemsSource;
     private int _itemsCount = -1;
     private Func<TItem, bool>? _quickFilterSource;
@@ -55,6 +55,7 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
     private int _revision;
     private int _lastRowCount;
     private bool _pushedCellEditMode;
+    private bool? _pushedReorderable;
     private bool _disposed;
 
     /// <inheritdoc />
@@ -146,10 +147,12 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
     /// <inheritdoc />
     protected override void OnParametersSet()
     {
+        SyncContext();
         EnsureColumns();
         TrackItems();
         TrackQuickFilter();
         TrackSelectionParameters();
+        SyncPagingParameters();
         if (EditMode != _lastEditMode)
         {
             _lastEditMode = EditMode;
@@ -164,43 +167,7 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         _rowsCache = null;
         _rowsDirty = true;
         _revision++;
-    }
-
-    // The column source is reference-compared: a caller that changes a column builds a new sequence.
-    // Frozen columns move to the front in declaration order so every column index the renderer, the
-    // overlays and the sort state use agrees with the drawing order.
-    private void EnsureColumns()
-    {
-        var source = ColumnDefinitions;
-        if (ReferenceEquals(source, _columnsSource)) return;
-        _columnsSource = source;
-        _gridColumns.Clear();
-        if (source is not null)
-        {
-            var columns = source as IReadOnlyList<CanvasGridColumn<TItem>> ?? source.ToList();
-            for (var i = 0; i < columns.Count; i++)
-                if (columns[i].Frozen) _gridColumns.Add(columns[i]);
-            for (var i = 0; i < columns.Count; i++)
-                if (!columns[i].Frozen && !columns[i].FrozenRight) _gridColumns.Add(columns[i]);
-            for (var i = 0; i < columns.Count; i++)
-                if (!columns[i].Frozen && columns[i].FrozenRight) _gridColumns.Add(columns[i]);
-        }
-
-        _filterIndices.Clear();
-        for (var i = 0; i < _gridColumns.Count; i++)
-            if (_gridColumns[i].Filterable) _filterIndices.Add(i);
-
-        RemoveMissingColumnState();
-        ResetEditingStateSilently();
-        _typeCache.Clear();
-        _alignCache.Clear();
-        _distinctValuesCache.Clear();
-        _strategies = null;
-        _rowsCache = null;
-        _columnsDirty = true;
-        _sortsDirty = true;
-        _rowsDirty = true;
-        _revision++;
+        NotifyContext(DataGridChange.Filter | DataGridChange.QuickFilter);
     }
 
     private void TrackItems()
@@ -221,8 +188,11 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         _distinctValuesCache.Clear();
         _strategies = null;
         _rowsCache = null;
+        _pageRowsCache = null;
         _rowsDirty = true;
+        _selectionDirty = true;
         _revision++;
+        NotifyContext(DataGridChange.Data);
     }
 
     /// <inheritdoc />
@@ -246,6 +216,11 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         {
             _pushedCellEditMode = cellEditMode;
             await GridJs.SetEditModeAsync(_hostRef, cellEditMode);
+        }
+        if (_pushedReorderable != ReorderableColumns)
+        {
+            _pushedReorderable = ReorderableColumns;
+            await GridJs.SetReorderableAsync(_hostRef, ReorderableColumns);
         }
         if (_columnsDirty)
         {
@@ -302,23 +277,28 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
         var filterMenu = new bool[count];
         var booleanColumn = new bool[count];
         var menuMode = FilterMode == DataGridFilterMode.Menu;
+        var subtitles = new string[count];
+        var headerDisabled = new bool[count];
         for (var i = 0; i < count; i++)
         {
             var column = _gridColumns[i];
             keys[i] = column.Key;
             titles[i] = column.Title;
-            widths[i] = column.Width ?? string.Empty;
+            subtitles[i] = column.Subtitle ?? string.Empty;
+            headerDisabled[i] = column.HeaderDisabled;
+            widths[i] = EffectiveColumnWidth(column) ?? string.Empty;
             aligns[i] = AlignKeyword(column);
             frozen[i] = column.Frozen;
             frozenRight[i] = !column.Frozen && column.FrozenRight;
             resizable[i] = column.Resizable;
-            sortable[i] = column.Sortable;
-            editable[i] = column.Editable;
+            sortable[i] = column.Sortable && column.IndexedValue is null;
+            editable[i] = column.Editable && column.IndexedValue is null;
             selectable[i] = !column.ExcludeFromCellSelection;
-            filterMenu[i] = menuMode && column.Filterable;
+            filterMenu[i] = menuMode && column.Filterable && column.IndexedValue is null;
             booleanColumn[i] = ResolveType(column) == ColumnDataType.Boolean;
         }
         await GridJs.SetColumnsAsync(_hostRef, keys, titles, widths, aligns, frozen, frozenRight, resizable, sortable, editable, selectable, filterMenu, booleanColumn);
+        await GridJs.SetColumnHeadersAsync(_hostRef, subtitles, headerDisabled);
     }
 
     private async Task PushSortsAsync()
@@ -348,6 +328,8 @@ public partial class FlareCanvasDataGrid<[DynamicallyAccessedMembers(Dynamically
     {
         if (_disposed) return;
         _disposed = true;
+        _attachedContext?.Detach(this);
+        _attachedContext = null;
         if (_attached)
         {
             _attached = false;

@@ -3,7 +3,7 @@
 // and intercepts Enter/Tab/Escape while a single cell is edited. .NET owns the edit state and returns
 // a status array describing where focus goes next.
 
-import { normalizeRange, scrollToShow } from './canvas-datagrid-geometry.js';
+import { columnX, normalizeRange, scrollToShow } from './canvas-datagrid-geometry.js';
 import { selectionEnabled } from './canvas-datagrid-draw.js';
 import { focusEditorWhenReady } from './canvas-datagrid-overlay.js';
 import {
@@ -96,7 +96,10 @@ function onPointerDown(st, e, schedule) {
             schedule();
             return;
         }
-        st.pointer = { kind: 'header', col: cell.col, pointerId: e.pointerId };
+        st.pointer = {
+            kind: 'header', col: cell.col, startX: e.clientX, startY: e.clientY, moved: false, pointerId: e.pointerId,
+        };
+        try { st.els.scroller.setPointerCapture(e.pointerId); } catch (_) { /* pointer capture is optional */ }
         return;
     }
     if (cell.part !== 'body') return;
@@ -142,6 +145,17 @@ function onPointerMove(st, e, schedule) {
         }
         return;
     }
+    if (st.pointer && st.pointer.kind === 'header' && (e.buttons & 1) !== 0) {
+        if (!st.pointer.moved && Math.abs(e.clientX - st.pointer.startX) > 4) {
+            st.pointer.moved = true;
+            st.els.scroller.style.cursor = 'grabbing';
+        }
+        if (st.pointer.moved && st.reorderable) {
+            st.headerDrag = { active: true, from: st.pointer.col, before: dropBeforeIndex(st, e.clientX) };
+            schedule();
+        }
+        return;
+    }
     if (st.pointer && st.pointer.kind === 'body' && (e.buttons & 1) !== 0) {
         const cell = pointToCell(st, e.clientX, e.clientY);
         if (!st.pointer.moved && (Math.abs(e.clientX - st.pointer.startX) > 3 || Math.abs(e.clientY - st.pointer.startY) > 3)) {
@@ -168,6 +182,8 @@ function onPointerUp(st, e, schedule) {
         const resizing = st.resizing;
         st.resizing = null;
         try { st.els.scroller.releasePointerCapture(resizing.pointerId); } catch (_) { /* capture may be gone */ }
+        const width = st.overrides.get(resizing.key);
+        if (typeof width === 'number' && width > 0) invoke(st, 'OnCanvasColumnResized', resizing.key, width);
         schedule();
         return;
     }
@@ -186,18 +202,58 @@ function onPointerUp(st, e, schedule) {
         invoke(st, 'OnCanvasRowClick', pointer.row);
         return;
     }
-    if (pointer.kind === 'header' && cell && cell.part === 'header' && cell.col === pointer.col) {
-        if (st.columns[pointer.col].sortable) {
+    if (pointer.kind === 'header') {
+        if (pointer.moved) {
+            const drag = st.headerDrag;
+            st.headerDrag = null;
+            st.els.scroller.style.cursor = '';
+            schedule();
+            if (drag && drag.active && st.reorderable) {
+                const before = dropBeforeIndex(st, e.clientX);
+                if (before !== pointer.col && before !== pointer.col + 1) {
+                    e.preventDefault();
+                    invoke(st, 'OnCanvasMoveColumn', pointer.col, before);
+                }
+            }
+            return;
+        }
+        if (cell && cell.part === 'header' && cell.col === pointer.col && st.columns[pointer.col].sortable) {
             e.preventDefault();
             invoke(st, 'OnCanvasSort', pointer.col, e.shiftKey);
         }
-    } else if (pointer.kind === 'body' && cell && cell.part === 'body' && !pointer.moved) {
+        return;
+    }
+    if (pointer.kind === 'body' && cell && cell.part === 'body' && !pointer.moved) {
+        const clickCount = nextClickCount(st, cell.row, cell.col, e);
+        invoke(st, 'OnCanvasCellClick', cell.row, cell.col, clickCount,
+            !!e.shiftKey, !!e.ctrlKey, !!e.altKey, !!e.metaKey);
         invoke(st, 'OnCanvasRowClick', cell.row);
     }
 }
 
+function nextClickCount(st, row, col, e) {
+    const now = typeof e.timeStamp === 'number' ? e.timeStamp : Date.now();
+    const last = st.lastClick;
+    let count = 1;
+    if (last && last.row === row && last.col === col && now - last.time <= 500) count = last.count + 1;
+    st.lastClick = { row, col, time: now, count };
+    return count;
+}
+
+function dropBeforeIndex(st, clientX) {
+    const rect = st.els.scroller.getBoundingClientRect();
+    const x = clientX - rect.left;
+    for (let i = 0; i < st.columns.length; i++) {
+        const left = columnX(i, st.scrollLeft, st.layout);
+        if (x < left + st.widths[i] / 2) return i;
+    }
+    return st.columns.length;
+}
+
 function onPointerCancel(st, e, schedule) {
     if (st.resizing) st.resizing = null;
+    st.headerDrag = null;
+    st.els.scroller.style.cursor = '';
     if (st.pointer) {
         try { st.els.scroller.releasePointerCapture(st.pointer.pointerId); } catch (_) { /* capture may be gone */ }
         st.pointer = null;

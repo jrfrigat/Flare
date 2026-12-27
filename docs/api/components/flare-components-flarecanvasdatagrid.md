@@ -11,39 +11,62 @@
 | `Bordered` | `bool` | `false` | Parameter |  | Draws vertical dividers between columns. |
 | `CellSelection` | `bool` | `false` | Parameter |  | Enables Excel-like cell-range selection, like the DOM grid. With the grid focused, arrow keys move the active cell, Shift+Arrow (and Shift+Home/End) extend a rectangular selection, click-drag and Shift+Click select with the mouse, Escape clears it and Ctrl+A selects all filtered cells. Ctrl+C copies tab-separated text and an HTML table, Ctrl+Shift+C includes the column titles, and Ctrl+V pastes tab-separated text. Off by default. |
 | `ColumnDefinitions` | `IEnumerable<CanvasGridColumn<TItem>>?` | `` | Parameter |  | The columns as data, named like the DOM grid's ColumnDefinitions. Frozen columns are laid out first, in declaration order, ahead of the scrolling columns. |
+| `ColumnOrder` | `IReadOnlyList<string>?` | `` | Parameter |  | Controlled column display order by key, like the DOM grid's ColumnOrder: columns not listed keep their relative order after the listed ones. Frozen columns stay the leading block and right-frozen columns the trailing block; the order applies inside those blocks. |
+| `Context` | `DataGridContext<TItem>?` | `` | Parameter |  | Optional context that binds the grid to the DataGrid companion controls (export, column picker, pager, quick filter, filter builder and presets), the same way it binds to FlareDataGrid. When omitted the grid uses its own context, reachable through ActiveContext and cascaded to ToolbarContent and FooterContent. |
 | `Dense` | `bool` | `false` | Parameter |  | Compact row height and cell padding, using the theme's dense table tokens. |
 | `EditMode` | `DataGridEditMode` | `DataGridEditMode.None` | Parameter |  | Editing mode, named like the DOM grid's EditMode: no editing unless columns opt in (None), one cell at a time (Cell), one row at a time (Inline) or several rows at once (Batch). Marking any column Editable enables inline row editing even when the value is None, matching the DOM grid. |
 | `EmptyStateContent` | `RenderFragment?` | `` | Parameter |  | Content shown over the grid while it has no rows. |
 | `FilterMenuMaxHeight` | `string?` | `` | Parameter |  | Maximum height of the filter menu's value checklist as a CSS length. Null uses the theme's menu token. |
 | `FilterMode` | `DataGridFilterMode` | `DataGridFilterMode.Simple` | Parameter |  | Chooses inline filters under the header (Simple) or a filter trigger in each filterable header that opens the shared filter menu (Menu). |
 | `FilterPlaceholder` | `string?` | `` | Parameter |  | Placeholder of the simple filter-row fields; null uses the localized default. |
+| `FooterContent` | `RenderFragment?` | `` | Parameter |  | Content rendered in a footer strip below the viewport, like the DOM grid's FooterContent (a pager or a status line). Companion controls placed here find the grid's context through the cascade. |
 | `Height` | `string?` | `` | Parameter |  | Height of the component's viewport as a CSS length. The canvas has no intrinsic height, so a written length, including a percentage, sizes the grid directly. Unset spends the height the parent gives it (a definite-height ancestor is needed); "auto" and "none" opt out of filling and still need an ancestor height or an explicit Style height. |
+| `HiddenColumns` | `IReadOnlyCollection<string>?` | `` | Parameter |  | Column keys to hide, like the DOM grid's HiddenColumns. Hidden columns keep their place in the order and stay in the picker; they are left out of rendering, cell selection, copying and export. When set, treat the value as controlled and update it from HiddenColumnsChanged. |
+| `HiddenColumnsChanged` | `EventCallback<IReadOnlyCollection<string>>` | `` | Callback |  | Raised with the full set of hidden column keys whenever a column is shown or hidden. |
 | `Hoverable` | `bool` | `false` | Parameter |  | Highlights the row under the pointer on hover. |
 | `Items` | `IEnumerable<TItem>?` | `` | Parameter |  | In-memory row source. The grid treats another collection reference or a changed count as new data, sorts and filters it in memory, and re-reads it on the next render. |
 | `OnBatchCancel` | `EventCallback` | `` | Callback |  | Raised when the batch edit is cancelled. |
 | `OnBatchSave` | `EventCallback<IReadOnlyDictionary<TItem, IReadOnlyDictionary<string, string>>>` | `` | Callback |  | Raised when the batch edit is saved, with every batch row and its edit-buffer values keyed by column title. When a column has SetValue the grid has already written that value. |
 | `OnCellCancelled` | `EventCallback<CanvasGridCellEdit<TItem>>` | `` | Callback |  | Raised after a single-cell edit is cancelled with Escape in Cell; the payload carries the original value text. |
+| `OnCellClick` | `EventCallback<DataGridCellClick<TItem>>` | `` | Callback |  | Raised when a data cell is clicked, with the same DataGridCellClick payload as the DOM grid's OnCellClick: row item, column key and title, row and column indexes, click count (2 or more on a double click) and modifiers. Fires for editable and read-only cells and does not prevent cell selection or a cell editor from opening. |
 | `OnCellSaved` | `EventCallback<CanvasGridCellEdit<TItem>>` | `` | Callback |  | Raised after a single-cell edit is committed in Cell, with the row item, the column, the entered text and the parsed old and new values. When SetValue is set the grid has already written the value. |
+| `OnColumnOrderChanged` | `EventCallback<IReadOnlyList<string>>` | `` | Callback |  | Raised after the column order changes (programmatically or by dragging a header when ReorderableColumns is set), with the new order of all column keys. |
 | `OnFilterChanged` | `EventCallback<IReadOnlyList<DataGridFilter>>` | `` | Callback |  | Raised after a filter field, a select filter, the filter menu or a filter method changes the filters, with all active filters: text filters first, then typed filters. |
+| `OnPageChanged` | `EventCallback<int>` | `` | Callback |  | Raised when the current page index changes. |
 | `OnPaste` | `EventCallback<DataGridPaste<TItem>>` | `` | Callback |  | Raised on Ctrl+V when CellSelection is enabled: the clipboard's tab-separated text is parsed and mapped onto the cells starting at the top-left of the current selection. The handler applies each cell's value to its row item; without a handler the grid writes each cell through SetValue or a writable public property or field named by the column key, like the DOM grid. |
 | `OnRowCancelled` | `EventCallback<TItem>` | `` | Callback |  | Raised when an inline row edit is cancelled, with the row item. |
 | `OnRowSaved` | `EventCallback<TItem>` | `` | Callback |  | Raised when an inline row edit is saved, with the row item. The edit buffer is available through GetEditValues during the callback; when a column has SetValue the grid has already written that value. |
 | `OnSortChanged` | `EventCallback<IReadOnlyList<DataGridSort>>` | `` | Callback |  | Raised after a header click or SortByAsync changes the sort stack, with all active sorts in apply order. |
 | `OverscanCount` | `int?` | `` | Parameter |  | Number of rows fetched above and below the visible window. Null uses 20 rows, or 10 when Dense is set, like the DOM grid. |
+| `PageSize` | `int` | `0` | Parameter |  | Number of rows on a page, like the DOM grid's PageSize; 0 (the default) shows every filtered row and scrolls. Bind a FlareDataGridPager through the context to page through the set. |
+| `PersistStateKey` | `string?` | `` | Parameter |  | When set, the grid persists sort, text-filter, column (order, hidden columns and widths the user dragged) and paging state to browser storage under this key, restoring it on init and saving every user change. The payload is the same DataGridPersistedState shape the DOM grid writes, so one key can be shared with a FlareDataGrid over the same columns. |
 | `QuickFilter` | `Func<TItem, bool>?` | `` | Parameter |  | Predicate applied before sorting and column filters, like the DOM grid's QuickFilter. Combined with ApplyQuickFilter when that is also active. |
-| `RowClick` | `EventCallback<TItem>` | `` | Callback |  | Raised when a body cell is clicked, with the row item of that row. |
+| `ReorderableColumns` | `bool` | `false` | Parameter |  | Lets the user reorder columns by dragging a header onto another column, like the DOM grid's ReorderableColumns. A click still sorts; a drag does not. |
+| `RowClick` | `EventCallback<TItem>` | `` | Callback |  | Raised when a body cell is clicked, with the row item of that row. Like the DOM grid, a plain click on a data cell raises both this callback and OnCellClick; a click on the selection checkbox column toggles the row without raising a cell click. |
+| `RowsLabel` | `string?` | `` | Parameter |  | Caption of the rows-per-page selector when a pager binds without its own label; null uses the localized default. |
+| `RowsPerPageOptions` | `IReadOnlyList<int>` | `` | Parameter |  | Page-size choices offered by a bound FlareDataGridPager; empty hides its selector. |
 | `SelectedItems` | `HashSet<TItem>?` | `` | Parameter |  | Optional two-way bound set of selected rows, like the DOM grid's SelectedItems. When set, the grid updates this set directly and reports changes through SelectedItemsChanged; null keeps the grid's own set. |
 | `SelectedItemsChanged` | `EventCallback<HashSet<TItem>>` | `` | Callback |  | Raised after row selection changes (row or checkbox click, Space, Ctrl+A, Escape, select-all toggle, ClearSelectionAsync) with the selected rows. |
 | `SelectionMode` | `SelectionMode` | `SelectionMode.None` | Parameter |  | How many rows the user may select, like the DOM grid's SelectionMode. Single toggles the clicked row; Multiple adds a leading checkbox column with a select-all header and toggles rows on click, Space and Ctrl+A; Escape clears the selection. Selected rows keep the theme's selected state layer and raise SelectedItemsChanged. |
 | `Size` | `FlareSize?` | `` | Parameter |  | Size step that selects the table density and typography, like the DOM grid's Size. Null keeps the enclosing FlareSizeScope or the default step. |
 | `Striped` | `bool` | `false` | Parameter |  | Alternating row background ("zebra" striping). |
 | `TableAriaLabel` | `string?` | `` | Parameter |  | Accessible name of the grid element. |
+| `ToolbarContent` | `RenderFragment?` | `` | Parameter |  | Content rendered in a toolbar strip above the viewport, like the DOM grid's ToolbarContent. Companion controls placed here find the grid's context through the cascade, so they need no explicit binding. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `FillHeight` | `bool` | `false` | Parameter |  | Makes the component spend the height it was given rather than growing to fit its content, and pass that height on to its children. This is the screen-fit case - a grid under a filter bar, a chart beside a table, a page that fills the window instead of scrolling with it. It needs an ancestor with a height of its own, and EVERY link between that ancestor and this component needs the same switch: one link left at auto collapses the chain back to content height, silently. A page gets its first definite height from FlareLayoutContent FillHeight; anywhere else - a demo, a dialog - give the outermost box one explicitly. The box that SUPPLIES a height does not fill: when Style declares a height of its own, that height wins and this switch is ignored, because the two are contradictory instructions and the written number is the one you can see in the markup. Inherited from `FlareContainerBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |
 
 ## Methods
+
+### `ApplyAdvancedFilter(DataGridFilterGroup filterTree)`
+
+Applies an advanced filter tree, like the DOM grid's ApplyAdvancedFilter; a bound DataGridFilterBuilder or FlareDataGridFilterPresets calls it through the context.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `filterTree` | `DataGridFilterGroup` | The nested filter tree to apply. |
 
 ### `ApplyQuickFilter(string text)`
 
@@ -93,9 +116,14 @@ Returns: `Task`.
 Discards every batch edit; raises OnBatchCancel.
 Returns: `Task`.
 
+### `ClearAdvancedFilter()`
+
+Clears only the advanced filter tree, like the DOM grid's ClearAdvancedFilter.
+Returns: `Task`.
+
 ### `ClearAllFiltersAsync()`
 
-Clears every column filter, the menu filters and the quick filter text, like the DOM grid's ClearAllFiltersAsync.
+Clears every column filter, the menu filters, the advanced filter tree and the quick filter text, like the DOM grid's ClearAllFiltersAsync.
 Returns: `Task`.
 
 ### `ClearSelectionAsync()`
@@ -127,10 +155,63 @@ Returns: `Task`.
 Returns the current edit buffer keyed by column title: the inline row's values while it is edited or the active cell's value in cell mode. Available during the edit callbacks, like the DOM grid's GetEditValues.
 Returns: `IReadOnlyDictionary<string, string>`.
 
+### `GetExportData(string fileName)`
+
+Builds the export snapshot for the current grid state: the visible columns in display order and the full filtered and sorted row set (all pages). Each column carries the raw value and type/format-aware display text matching what the canvas draws, including IndexedValue row numbers. Pass the result to an IDataGridExporter, or wire a DataGridExport through Context.
+Returns: `DataGridExportData<TItem>` — The export payload.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `fileName` | `string` | Base file name (without extension) the exporter applies its own extension to. |
+
+### `GoToPageAsync(int pageIndex)`
+
+Navigates to a zero-based page index (clamped to the valid range). Used by a bound FlareDataGridPager.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `pageIndex` | `int` | Zero-based target page index. |
+
+### `MoveColumnAsync(string columnKey, string beforeKey)`
+
+Moves one column so that it sits immediately before another, like the DOM grid's MoveColumnAsync.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `columnKey` | `string` | Key of the column to move. |
+| `beforeKey` | `string` | Key of the column it should precede; null moves it to the end. |
+
+### `OnCanvasCellClick(int row, int columnIndex, int clickCount, bool shift, bool ctrl, bool alt, bool meta)`
+
+Raises OnCellClick for a click on the displayed cell, from the renderer: the same payload shape as the DOM grid's cell click (row item, column key and title, row and column indexes, click count and modifiers).
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `row` | `int` | Zero-based row index in the displayed set (the current page when paging). |
+| `columnIndex` | `int` | Zero-based column index in display order. |
+| `clickCount` | `int` | Consecutive click count (2 or more for a double click). |
+| `shift` | `bool` | True when Shift was held. |
+| `ctrl` | `bool` | True when Ctrl was held. |
+| `alt` | `bool` | True when Alt was held. |
+| `meta` | `bool` | True when Meta was held. |
+
 ### `OnCanvasClearSelection()`
 
 Clears the selected rows (Escape), raising SelectedItemsChanged.
 Returns: `Task`.
+
+### `OnCanvasColumnResized(string key, double width)`
+
+Stores a width the user dragged on a column and persists the layout.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | The stable key of the resized column. |
+| `width` | `double` | The new width in pixels. |
 
 ### `OnCanvasCopy(int firstRow, int firstCol, int lastRow, int lastCol, bool includeHeaders)`
 
@@ -164,6 +245,16 @@ Returns: `Task<int[]>`.
 | --- | --- | --- |
 | `key` | `string` | Key name: Enter, Tab or Escape. |
 | `shift` | `bool` | True when Shift is held. |
+
+### `OnCanvasMoveColumn(int fromIndex, int beforeIndex)`
+
+Moves the displayed column at fromIndex before the column at beforeIndex (the column count means the end), from a header drag on the renderer.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `fromIndex` | `int` | Displayed index of the dragged column. |
+| `beforeIndex` | `int` | Displayed index to insert before, or the column count for the end. |
 
 ### `OnCanvasPaste(int firstRow, int firstCol)`
 
@@ -204,9 +295,14 @@ Returns: `Task`.
 Toggles every displayed row in or out of the selection: all filtered rows are removed when all are selected, otherwise every filtered row is added (header select-all checkbox).
 Returns: `Task`.
 
+### `RefreshAsync()`
+
+Re-reads the in-memory Items after the host changed row values in place: drops the filtered, sorted and typed-value caches and asks the renderer for fresh rows, like the DOM grid's RefreshAsync. A host that replaces Items with a new collection does not need this - the grid notices the new reference on its next render.
+Returns: `Task`.
+
 ### `RequestCanvasWindow(int firstRow, int rowCount, int firstCol, int colCount)`
 
-Returns the display texts of the requested row and column rectangle, row-major. Rows are positions in the current filtered and sorted set; out-of-range cells come back empty.
+Returns the display texts of the requested row and column rectangle, row-major. Rows are positions in the current displayed set (the current page when paging); out-of-range cells come back empty.
 Returns: `Task<string[]>`.
 
 | Parameter | Type | Description |
@@ -216,6 +312,37 @@ Returns: `Task<string[]>`.
 | `firstCol` | `int` | First column index in display order. |
 | `colCount` | `int` | Number of columns requested. |
 
+### `RequestCanvasWindowData(int firstRow, int rowCount, int firstCol, int colCount)`
+
+Returns the display texts and the semantic cell states of the requested row and column rectangle, row-major. Rows are positions in the current displayed set (the current page when paging); out-of-range cells come back empty with the normal state.
+Returns: `Task<CanvasGridWindow>`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `firstRow` | `int` | First row index in the displayed set. |
+| `rowCount` | `int` | Number of rows requested. |
+| `firstCol` | `int` | First column index in display order. |
+| `colCount` | `int` | Number of columns requested. |
+
+### `ResetColumnWidth(string key)`
+
+Clears a width the user set by resizing and returns the column to its declared width.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | The column's Key. |
+
+### `ResetLayoutAsync()`
+
+Returns the grid to its declared layout: clears the column order overlay, shows every hidden column and drops user-resized widths, then saves the state.
+Returns: `Task`.
+
+### `ResetQueryAsync()`
+
+Clears sorts, text and structured filters, the advanced filter tree, the quick filter text and the page, returning the grid to its initial query like the DOM grid's ResetQueryAsync.
+Returns: `Task`.
+
 ### `SaveBatchEditAsync()`
 
 Saves every row in the batch edit set; raises OnBatchSave.
@@ -223,13 +350,41 @@ Returns: `Task`.
 
 ### `SelectAllAsync()`
 
-Selects every displayed row (the filtered set), like the DOM grid's SelectAllAsync.
+Selects every displayed row (the current page when paging, the filtered set otherwise), like the DOM grid's SelectAllAsync.
 Returns: `Task`.
 
 ### `SelectAllCells()`
 
 Selects the data cells across all filtered local rows, skipping columns marked ExcludeFromCellSelection, like the DOM grid's SelectAllCells.
 Returns: `bool` — False when cell selection is off, there are no selectable columns or no rows.
+
+### `SetColumnOrderAsync(IReadOnlyList<string> columnKeys)`
+
+Replaces the column display order. Columns whose keys are not listed keep their relative order after the listed ones; frozen columns stay the leading block and right-frozen columns the trailing block, and the order applies inside them.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `columnKeys` | `IReadOnlyList<string>` | Column keys in the wanted order. |
+
+### `SetColumnVisibleAsync(string columnKey, bool visible)`
+
+Shows or hides one column by its stable key.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `columnKey` | `string` | The column's Key. |
+| `visible` | `bool` | True to show the column, false to hide it. |
+
+### `SetPageSizeAsync(int size)`
+
+Changes the page size and resets to the first page. Used by a bound FlareDataGridPager.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `size` | `int` | New page size (ignored when not positive). |
 
 ### `SetRowSelectedAsync(TItem item, bool selected)`
 
@@ -250,6 +405,25 @@ Returns: `Task`.
 | --- | --- | --- |
 | `items` | `IEnumerable<TItem>` | The rows to select. |
 
+### `SetSortsAsync(IReadOnlyList<DataGridSort> sorts)`
+
+Replaces the sort stack in one step, like the DOM grid's SetSortsAsync. Keys that match no column are dropped; a None entry removes that column from the stack.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `sorts` | `IReadOnlyList<DataGridSort>` | The sorts to apply, outermost first. |
+
+### `SetTypedFilterAsync(string columnKey, DataGridFilter filter)`
+
+Sets or clears a column's structured filter, like the DOM grid's SetTypedFilterAsync.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `columnKey` | `string` | Key of the column to filter. |
+| `filter` | `DataGridFilter` | The filter to apply; null clears the column's structured filter. |
+
 ### `SortByAsync(CanvasGridColumn<TItem> column, bool shift)`
 
 Applies a sort like a header click on column: a plain call cycles the column ascending, descending, unsorted; shift adds, flips or removes it in the sort stack, like the DOM grid's SortByAsync.
@@ -259,6 +433,15 @@ Returns: `Task`.
 | --- | --- | --- |
 | `column` | `CanvasGridColumn<TItem>` | A column of ColumnDefinitions. |
 | `shift` | `bool` | True to sort additively (keep the other columns in the stack). |
+
+### `ToggleColumnAsync(string key)`
+
+Toggles a column's visibility by its stable key. Used by a bound DataGridColumnPicker; honors controlled HiddenColumns.
+Returns: `Task`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | The column's Key. |
 
 
 ## Inheritance

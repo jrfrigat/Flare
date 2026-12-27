@@ -283,3 +283,35 @@
 .flare-canvas-grid__probe-check-mark {
   color: var(--flare-color-on-primary);
 }
+
+/* Semantic cell states and the two-line header: the canvas paints text and fills, so the probe
+   resolves the theme's muted text, disabled-cell background/text, dimmed-header opacity and
+   subtitle typography for the renderer to read. */
+.flare-canvas-grid__probe-muted {
+  color: var(--flare-color-on-surface-variant2);
+}
+
+.flare-canvas-grid__probe-disabled {
+  background-color: color-mix(in srgb, var(--flare-color-outline-variant) 18%, transparent);
+  color: var(--flare-color-on-surface-variant2);
+}
+
+.flare-canvas-grid__probe-header-disabled {
+  opacity: var(--flare-state-disabled-opacity);
+}
+
+.flare-canvas-grid__probe-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.flare-canvas-grid__probe-subtitle {
+  color: var(--flare-color-on-surface-variant);
+  font-family: var(--flare-typescale-label-small-font);
+  font-size: var(--flare-typescale-label-small-size);
+  font-weight: var(--flare-typescale-label-small-weight);
+  line-height: var(--flare-typescale-label-small-height);
+  letter-spacing: var(--flare-typescale-label-small-spacing);
+}

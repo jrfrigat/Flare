@@ -59,7 +59,7 @@ public partial class FlareCanvasDataGrid<TItem>
 
     private async Task<bool> CopyRangeAsync(int firstRow, int firstCol, int lastRow, int lastCol, bool includeHeaders)
     {
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         var columns = _gridColumns;
         if (rows.Count == 0 || columns.Count == 0) return false;
         var top = Math.Clamp(Math.Min(firstRow, lastRow), 0, rows.Count - 1);
@@ -84,7 +84,7 @@ public partial class FlareCanvasDataGrid<TItem>
             {
                 var column = columns[c];
                 if (column.ExcludeFromCellSelection) continue;
-                var value = header ? column.Title : FormatCellText(column, rows[r], column.GetValue(rows[r]));
+                var value = header ? column.Title : FormatCellTextAt(column, rows[r], r);
                 if (value.Length > MaxClipboardCharacters - text.Length - (first ? 0 : 1)) return false;
                 if (!first) text.Append('\t');
                 text.Append(value);

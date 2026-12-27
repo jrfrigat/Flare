@@ -42,7 +42,8 @@ public partial class FlareCanvasDataGrid<TItem>
         return false;
     }
 
-    private static bool IsCellEditable(CanvasGridColumn<TItem> column) => column.Editable && column.HasValue;
+    private static bool IsCellEditable(CanvasGridColumn<TItem> column) =>
+        column.Editable && column.HasValue && column.IndexedValue is null;
 
     private bool CellEditMode => EditMode == DataGridEditMode.Cell;
 
@@ -70,7 +71,7 @@ public partial class FlareCanvasDataGrid<TItem>
 
     private int DisplayedRowIndex(TItem item)
     {
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         for (var i = 0; i < rows.Count; i++)
             if (EqualityComparer<TItem>.Default.Equals(rows[i], item)) return i;
         return -1;
@@ -223,7 +224,7 @@ public partial class FlareCanvasDataGrid<TItem>
     public Task<bool> BeginCanvasEdit(int row, int columnIndex, string? initialText)
     {
         if (!InlineEditEnabled) return Task.FromResult(false);
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         if (columnIndex < 0 || columnIndex >= _gridColumns.Count || row < 0 || row >= rows.Count)
             return Task.FromResult(false);
         var column = _gridColumns[columnIndex];
@@ -311,7 +312,7 @@ public partial class FlareCanvasDataGrid<TItem>
 
         if (move != MoveNone && FindNextEditableCell(row, col, move, out var nextRow, out var nextCol))
         {
-            var rows = GetRows();
+            var rows = GetDisplayedRows();
             if (nextRow >= 0 && nextRow < rows.Count)
             {
                 BeginCellEdit(rows[nextRow], nextRow, _gridColumns[nextCol], nextCol, null);
@@ -448,7 +449,7 @@ public partial class FlareCanvasDataGrid<TItem>
 
     private Task ToggleBatchRowAsync(int rowIndex)
     {
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         if (rowIndex < 0 || rowIndex >= rows.Count) return Task.CompletedTask;
         ToggleBatchEdit(rows[rowIndex]);
         StateHasChanged();

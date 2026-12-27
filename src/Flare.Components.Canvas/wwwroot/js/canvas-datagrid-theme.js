@@ -38,6 +38,12 @@ export function readTheme(probe) {
     const table = probe.querySelector('table');
     const th = pick(probe, 'th');
     const thContent = pick(probe, 'thContent');
+    const thTwoLine = pick(probe, 'thTwoLine');
+    const thTwoLineLabel = pick(probe, 'thTwoLineLabel');
+    const subtitle = pick(probe, 'subtitle');
+    const mutedCell = pick(probe, 'mutedCell');
+    const disabledCell = pick(probe, 'disabledCell');
+    const headerDisabled = pick(probe, 'headerDisabled');
     const sortIcon = pick(probe, 'sortIcon');
     const filterTh = pick(probe, 'filterTh');
     const rowNormal = pick(probe, 'rowNormal');
@@ -77,6 +83,11 @@ export function readTheme(probe) {
     const resizeLineCs = resizeLine ? getComputedStyle(resizeLine) : null;
     const resizeActiveCs = resizeLineActive ? getComputedStyle(resizeLineActive) : null;
     const dividerCs = divider ? getComputedStyle(divider) : null;
+    const subtitleCs = subtitle ? getComputedStyle(subtitle) : null;
+    const mutedCs = mutedCell ? getComputedStyle(mutedCell) : null;
+    const disabledCs = disabledCell ? getComputedStyle(disabledCell) : null;
+    const headerDisabledCs = headerDisabled ? getComputedStyle(headerDisabled) : null;
+    const headerDisabledOpacityValue = headerDisabledCs ? parseFloat(headerDisabledCs.opacity) : 1;
     const classes = root.classList;
 
     return {
@@ -99,6 +110,17 @@ export function readTheme(probe) {
         headerPadB: px(thCs.paddingBottom),
         headerPadL: px(thCs.paddingLeft),
         headerHeight: th.getBoundingClientRect().height,
+        headerTwoLineHeight: thTwoLine ? thTwoLine.getBoundingClientRect().height : 0,
+        headerTitleLineHeight: thTwoLineLabel ? thTwoLineLabel.getBoundingClientRect().height : 0,
+        subtitleFont: fontOf(subtitleCs),
+        subtitleHeight: subtitle ? subtitle.getBoundingClientRect().height : 0,
+        subtitleColor: subtitleCs ? subtitleCs.color : '',
+        mutedCellColor: mutedCs ? mutedCs.color : '',
+        disabledCellBg: disabledCs ? disabledCs.backgroundColor : '',
+        disabledCellColor: disabledCs ? disabledCs.color : '',
+        headerDisabledOpacity: Number.isFinite(headerDisabledOpacityValue) && headerDisabledOpacityValue > 0
+            ? Math.min(1, headerDisabledOpacityValue)
+            : 1,
         headerGap: thContent ? px(getComputedStyle(thContent).columnGap) : 0,
         headerBorder: borderOf(thCs),
         cellBorder: borderOf(cellCs),

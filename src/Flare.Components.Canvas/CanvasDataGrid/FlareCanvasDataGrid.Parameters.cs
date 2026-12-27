@@ -134,6 +134,75 @@ public partial class FlareCanvasDataGrid<TItem>
     /// <summary>Raised when the batch edit is cancelled.</summary>
     [Parameter] public EventCallback OnBatchCancel { get; set; }
 
-    /// <summary>Raised when a body cell is clicked, with the row item of that row.</summary>
+    /// <summary>Raised when a body cell is clicked, with the row item of that row. Like the DOM grid, a
+    /// plain click on a data cell raises both this callback and <see cref="OnCellClick"/>; a click on the
+    /// selection checkbox column toggles the row without raising a cell click.</summary>
     [Parameter] public EventCallback<TItem> RowClick { get; set; }
+
+    /// <summary>Raised when a data cell is clicked, with the same <see cref="DataGridCellClick{TItem}"/>
+    /// payload as the DOM grid's <c>OnCellClick</c>: row item, column key and title, row and column
+    /// indexes, click count (2 or more on a double click) and modifiers. Fires for editable and
+    /// read-only cells and does not prevent cell selection or a cell editor from opening.</summary>
+    [Parameter] public EventCallback<DataGridCellClick<TItem>> OnCellClick { get; set; }
+
+    /// <summary>Optional context that binds the grid to the DataGrid companion controls (export, column
+    /// picker, pager, quick filter, filter builder and presets), the same way it binds to
+    /// <c>FlareDataGrid</c>. When omitted the grid uses its own context, reachable through
+    /// <see cref="ActiveContext"/> and cascaded to <see cref="ToolbarContent"/> and
+    /// <see cref="FooterContent"/>.</summary>
+    [Parameter] public DataGridContext<TItem>? Context { get; set; }
+
+    /// <summary>Content rendered in a toolbar strip above the viewport, like the DOM grid's
+    /// <c>ToolbarContent</c>. Companion controls placed here find the grid's context through the
+    /// cascade, so they need no explicit binding.</summary>
+    [Parameter] public RenderFragment? ToolbarContent { get; set; }
+
+    /// <summary>Content rendered in a footer strip below the viewport, like the DOM grid's
+    /// <c>FooterContent</c> (a pager or a status line). Companion controls placed here find the grid's
+    /// context through the cascade.</summary>
+    [Parameter] public RenderFragment? FooterContent { get; set; }
+
+    /// <summary>Column keys to hide, like the DOM grid's <c>HiddenColumns</c>. Hidden columns keep their
+    /// place in the order and stay in the picker; they are left out of rendering, cell selection,
+    /// copying and export. When set, treat the value as controlled and update it from
+    /// <see cref="HiddenColumnsChanged"/>.</summary>
+    [Parameter] public IReadOnlyCollection<string>? HiddenColumns { get; set; }
+
+    /// <summary>Raised with the full set of hidden column keys whenever a column is shown or hidden.</summary>
+    [Parameter] public EventCallback<IReadOnlyCollection<string>> HiddenColumnsChanged { get; set; }
+
+    /// <summary>Controlled column display order by key, like the DOM grid's <c>ColumnOrder</c>: columns
+    /// not listed keep their relative order after the listed ones. Frozen columns stay the leading block
+    /// and right-frozen columns the trailing block; the order applies inside those blocks.</summary>
+    [Parameter] public IReadOnlyList<string>? ColumnOrder { get; set; }
+
+    /// <summary>Raised after the column order changes (programmatically or by dragging a header when
+    /// <see cref="ReorderableColumns"/> is set), with the new order of all column keys.</summary>
+    [Parameter] public EventCallback<IReadOnlyList<string>> OnColumnOrderChanged { get; set; }
+
+    /// <summary>Lets the user reorder columns by dragging a header onto another column, like the DOM
+    /// grid's <c>ReorderableColumns</c>. A click still sorts; a drag does not.</summary>
+    [Parameter] public bool ReorderableColumns { get; set; }
+
+    /// <summary>When set, the grid persists sort, text-filter, column (order, hidden columns and widths
+    /// the user dragged) and paging state to browser storage under this key, restoring it on init and
+    /// saving every user change. The payload is the same <c>DataGridPersistedState</c> shape the DOM
+    /// grid writes, so one key can be shared with a <c>FlareDataGrid</c> over the same columns.</summary>
+    [Parameter] public string? PersistStateKey { get; set; }
+
+    /// <summary>Number of rows on a page, like the DOM grid's <c>PageSize</c>; <c>0</c> (the default)
+    /// shows every filtered row and scrolls. Bind a <c>FlareDataGridPager</c> through the context to
+    /// page through the set.</summary>
+    [Parameter] public int PageSize { get; set; }
+
+    /// <summary>Page-size choices offered by a bound <c>FlareDataGridPager</c>; empty hides its
+    /// selector.</summary>
+    [Parameter] public IReadOnlyList<int> RowsPerPageOptions { get; set; } = [];
+
+    /// <summary>Caption of the rows-per-page selector when a pager binds without its own label; null
+    /// uses the localized default.</summary>
+    [Parameter] public string? RowsLabel { get; set; }
+
+    /// <summary>Raised when the current page index changes.</summary>
+    [Parameter] public EventCallback<int> OnPageChanged { get; set; }
 }

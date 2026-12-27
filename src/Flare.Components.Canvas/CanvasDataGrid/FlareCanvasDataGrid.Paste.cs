@@ -23,7 +23,7 @@ public partial class FlareCanvasDataGrid<TItem>
         if (!CellSelection) return;
         var text = await Clipboard.ReadAsync();
         if (string.IsNullOrEmpty(text)) return;
-        var rows = GetRows();
+        var rows = GetDisplayedRows();
         if (rows.Count == 0 || _gridColumns.Count == 0) return;
 
         var grid = ParseTsv(text);
