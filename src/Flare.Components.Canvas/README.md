@@ -94,7 +94,10 @@ builder.Services.AddFlareCanvas();
   `SetValue` writes the parsed value back to the row; `OnCellSaved`/`OnCellCancelled`,
   `OnRowSaved`/`OnRowCancelled`, `OnBatchSave`/`OnBatchCancel` and `GetEditValues()` mirror the DOM
   grid's callbacks, and `BeginEditAsync`, `BeginBatchEditAsync`, `SaveBatchEditAsync`,
-  `CancelBatchEditAsync` drive editing from code.
+  `CancelBatchEditAsync` drive editing from code. While an overlay editor is open the canvas leaves
+  its cell's old content masked and keeps the theme background underneath (inline and batch rows
+  also take the DOM grid's editing-row tint), so a transparent or translucent editor never shows the
+  old value through.
 - The look comes from the active theme, not from the renderer: a hidden probe wears the real
   `FlareDataGrid` classes and modifiers, and the canvas paints the computed styles of that probe.
   Every `--flare-datagrid-*`, table and semantic token the DOM grid reads styles it too, including

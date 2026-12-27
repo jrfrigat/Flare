@@ -54,6 +54,7 @@ export function attach(host, dotNet, rowCount, iconUpPath, iconDownPath, rowOver
         cssW: 0, cssH: 0, dpr: 0,
         styles: null, filterDirty: true, cellEditMode: false, reorderable: false, menusH: -1, chWidth: 0,
         selectionMode: 0, selectedRows: new Set(), selectionWidth: 0,
+        editCells: null, editRows: null,
         headerDrag: null,
         sort: [],
         selection: { active: false, anchorRow: 0, anchorCol: 0, focusRow: 0, focusCol: 0 },
@@ -435,9 +436,11 @@ function drawFrame(st) {
     syncCanvasSize(st);
     ensureLayout(st);
     positionOverlays(st);
+    // Position and measure the editors before painting: draw() masks the cells they cover, so the
+    // mask must match this frame's visibility.
+    positionEditors(st);
     requestWindowIfNeeded(st);
     draw(st);
-    positionEditors(st);
 }
 
 function visibleRanges(st) {

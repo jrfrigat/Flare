@@ -116,7 +116,8 @@
                     <div class="@Css.Classes.CanvasDataGrid.EditorCell"
                          data-flare-cgd-editor-cell
                          data-flare-cgd-edit-row="@editRow.RowIndex"
-                         data-flare-cgd-edit-col="@colIndex">
+                         data-flare-cgd-edit-col="@colIndex"
+                         data-flare-cgd-row-editing="true">
                         @RenderTypedEditor(col, editRow.Buffer)
                     </div>
                 }
@@ -211,6 +212,7 @@
                         <tr class="@Css.Classes.DataGrid.Row" data-probe="rowNormal"><td class="@Css.Classes.DataGrid.Td" data-probe="cell">Cell</td></tr>
                         <tr class="@Css.Classes.DataGrid.Row" data-probe="rowEven"><td class="@Css.Classes.DataGrid.Td">Cell</td></tr>
                         <tr class="@Css.Classes.DataGrid.Row @Css.Classes.DataGrid.RowSelected" data-probe="rowSelected"><td class="@Css.Classes.DataGrid.Td">Cell</td></tr>
+                        <tr class="@Css.Classes.DataGrid.Row @Css.Classes.DataGrid.RowEditing" data-probe="rowEditingRow"><td class="@Css.Classes.DataGrid.Td" data-probe="rowEditing">Cell</td></tr>
                         <tr class="@Css.Classes.DataGrid.Row"><td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.CellRange" data-probe="cellRange">Cell</td></tr>
                         <tr class="@Css.Classes.DataGrid.Row"><td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.CellActive" data-probe="cellActive">Cell</td></tr>
                         <tr class="@Css.Classes.DataGrid.Row"><td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdFrozen" data-probe="cellFrozen">Cell</td></tr>

@@ -4,6 +4,19 @@
 
 import { columnX } from './canvas-datagrid-geometry.js';
 
+// Cell editors sit in the DOM above the canvas, so the renderer must not paint the old content of
+// the cells they cover. The mask is numeric and reused per frame: row * stride + col, allocated
+// only while an editor is actually visible.
+const EDIT_COL_STRIDE = 65536;
+
+export function isCellEdited(st, row, col) {
+    return !!st.editCells && st.editCells.has(row * EDIT_COL_STRIDE + col);
+}
+
+export function isRowEditing(st, row) {
+    return !!st.editRows && st.editRows.has(row);
+}
+
 // Positions by left/top rather than transform: a transformed ancestor becomes the containing block
 // of position:fixed children, which would trap the FlarePopup of a select, date or filter field
 // inside the overlay cell instead of the viewport.
@@ -133,8 +146,12 @@ function positionMenuCells(st) {
 
 // The editors and row actions live in the editor layer; each child names its displayed row and,
 // for a cell editor, its column. Actions stick to the trailing viewport edge on the row's line.
+// Visible cell editors and the rows in inline/batch edit are collected into the renderer's mask so
+// draw() leaves their cells blank while the DOM editor covers them.
 export function positionEditors(st) {
     const layer = st.els.editorHost;
+    if (st.editCells) st.editCells.clear();
+    if (st.editRows) st.editRows.clear();
     if (!layer || !st.layout || !st.widths) return;
     const bodyTop = st.headerH + st.filterH;
     const { frozenWidth, trailingWidth, scrollRight } = scrollBand(st);
@@ -150,6 +167,9 @@ export function positionEditors(st) {
         if (y + st.rowHeight <= bodyTop || y >= st.cssH) {
             setVisible(el, false);
             continue;
+        }
+        if (el.hasAttribute('data-flare-cgd-row-editing')) {
+            (st.editRows || (st.editRows = new Set())).add(row);
         }
         if (el.hasAttribute('data-flare-cgd-edit-actions')) {
             // Row actions sit after the last column, like the DOM grid's edit-actions column; the
@@ -190,6 +210,7 @@ export function positionEditors(st) {
         setHeight(el, st.rowHeight);
         applyFrozenStyle(el, frozen);
         setVisible(el, true);
+        (st.editCells || (st.editCells = new Set())).add(row * EDIT_COL_STRIDE + col);
     }
 }
 

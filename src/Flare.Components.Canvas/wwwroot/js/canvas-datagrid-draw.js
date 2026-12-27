@@ -4,6 +4,7 @@
 import { columnX, normalizeRange } from './canvas-datagrid-geometry.js';
 import { fill, isOpaque, resolveColor } from './canvas-datagrid-color.js';
 import { drawBoolCell, drawCheckbox, selectAllState } from './canvas-datagrid-icons.js';
+import { isCellEdited, isRowEditing } from './canvas-datagrid-overlay.js';
 
 function alignTextX(x, width, padL, padR, textWidth, align) {
     if (align === 'end') return x + width - padR - textWidth;
@@ -105,16 +106,23 @@ function drawCell(st, ctx, row, col, x, y, range) {
     const height = st.rowHeight;
     const column = st.columns[col];
     const state = cellState(st, row, col);
+    const rowEditing = isRowEditing(st, row);
+    const edited = isCellEdited(st, row, col);
     if (state === 2 && styles.disabledCellBg) fill(ctx, styles.disabledCellBg, x, y, width, height);
-    if (inRange(st, range, row, col) && !column.exclude) fill(ctx, styles.rangeBg, x, y, width, height);
-    let boolDrawn = false;
-    if (column.bool) {
-        const text = cellText(st, row, col);
-        if (text === 'true' || text === 'false') {
-            boolDrawn = drawBoolCell(st, ctx, x, y, width, height, column, text === 'true');
+    // A DOM editor covers the cell while it is open: keep the cell's background layers, skip the
+    // old text and bool icon so nothing shows through a transparent or translucent editor. A row in
+    // inline/batch edit paints its own editing background over the range wash, like the DOM grid.
+    if (!rowEditing && inRange(st, range, row, col) && !column.exclude) fill(ctx, styles.rangeBg, x, y, width, height);
+    if (!edited) {
+        let boolDrawn = false;
+        if (column.bool) {
+            const text = cellText(st, row, col);
+            if (text === 'true' || text === 'false') {
+                boolDrawn = drawBoolCell(st, ctx, x, y, width, height, column, text === 'true');
+            }
         }
+        if (!boolDrawn) drawCellText(st, ctx, row, col, x, y, state);
     }
-    if (!boolDrawn) drawCellText(st, ctx, row, col, x, y, state);
     if (styles.cellBorder.width > 0) {
         fill(ctx, styles.cellBorder.color, x, y + height - styles.cellBorder.width, width, styles.cellBorder.width);
     }
@@ -143,6 +151,9 @@ function drawRowBackground(st, ctx, row, y, fromX, toX) {
         fill(ctx, styles.stripeBg, fromX, y, toX - fromX, st.rowHeight);
     }
     drawStateLayers(st, ctx, row, y, fromX, toX);
+    if (isRowEditing(st, row) && styles.editingRowBg) {
+        fill(ctx, styles.editingRowBg, fromX, y, toX - fromX, st.rowHeight);
+    }
 }
 
 function drawSelectColumnBody(st, ctx, firstRow, lastRow, bodyTop) {
@@ -175,13 +186,20 @@ function drawFrozenColumns(st, ctx, firstRow, lastRow, bodyTop, bodyHeight, from
         const selected = isSelectedRow(st, r);
         const hovered = styles.hoverable && st.hover.row === r;
         const hoverLayer = selected ? styles.selectedHoverLayer : styles.hoverLayer;
+        const rowEditing = isRowEditing(st, r);
         for (let c = fromCol; c < toCol; c++) {
             const x = trailing ? columnX(c, scrollLeft, layout) : layout.lefts[c];
             const width = widths[c];
             if (x >= clipX + clipWidth || x + width <= clipX) continue;
-            fill(ctx, styles.frozenBg, x, y, width, rowHeight);
-            if (selected) fill(ctx, styles.selectedRowBg, x, y, width, rowHeight);
-            if (hovered && isOpaque(hoverLayer)) fill(ctx, hoverLayer, x, y, width, rowHeight);
+            if (rowEditing) {
+                // The DOM editing-row cell background replaces the frozen cell's own paint, so the
+                // row layers (stripe, selection, hover) and the editing tint compose as elsewhere.
+                drawRowBackground(st, ctx, r, y, x, x + width);
+            } else {
+                fill(ctx, styles.frozenBg, x, y, width, rowHeight);
+                if (selected) fill(ctx, styles.selectedRowBg, x, y, width, rowHeight);
+                if (hovered && isOpaque(hoverLayer)) fill(ctx, hoverLayer, x, y, width, rowHeight);
+            }
         }
         for (let c = fromCol; c < toCol; c++) {
             const x = trailing ? columnX(c, scrollLeft, layout) : layout.lefts[c];

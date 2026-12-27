@@ -49,6 +49,7 @@ export function readTheme(probe) {
     const rowNormal = pick(probe, 'rowNormal');
     const rowEven = pick(probe, 'rowEven');
     const rowSelected = pick(probe, 'rowSelected');
+    const rowEditing = pick(probe, 'rowEditing');
     const cell = pick(probe, 'cell');
     const cellRange = pick(probe, 'cellRange');
     const cellActive = pick(probe, 'cellActive');
@@ -78,6 +79,7 @@ export function readTheme(probe) {
     const checkboxOffIndicator = checkboxOffLabel ? checkboxOffLabel.querySelector('.flare-checkbox__indicator') : null;
     const checkboxOnCs = checkboxOnIndicator ? getComputedStyle(checkboxOnIndicator) : null;
     const checkboxOffCs = checkboxOffIndicator ? getComputedStyle(checkboxOffIndicator) : null;
+    const rowEditingCs = rowEditing ? getComputedStyle(rowEditing) : null;
     const rangeCs = cellRange ? getComputedStyle(cellRange) : null;
     const activeCs = cellActive ? getComputedStyle(cellActive) : null;
     const resizeLineCs = resizeLine ? getComputedStyle(resizeLine) : null;
@@ -126,6 +128,7 @@ export function readTheme(probe) {
         cellBorder: borderOf(cellCs),
         stripeBg: rowEven ? color(getComputedStyle(rowEven), 'backgroundColor') : '',
         selectedRowBg: rowSelected ? color(getComputedStyle(rowSelected), 'backgroundColor') : '',
+        editingRowBg: rowEditingCs ? color(rowEditingCs, 'backgroundColor') : '',
         hoverLayer: hoverLayer ? color(getComputedStyle(hoverLayer), 'backgroundColor') : '',
         selectedHoverLayer: selectedHoverLayer ? color(getComputedStyle(selectedHoverLayer), 'backgroundColor') : '',
         headerHoverBg: sortableHover ? color(getComputedStyle(sortableHover), 'backgroundColor') : '',

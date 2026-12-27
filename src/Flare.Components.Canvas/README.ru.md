@@ -102,6 +102,9 @@ builder.Services.AddFlareCanvas();
   строку; `OnCellSaved`/`OnCellCancelled`, `OnRowSaved`/`OnRowCancelled`,
   `OnBatchSave`/`OnBatchCancel` и `GetEditValues()` повторяют колбэки DOM-грида, а `BeginEditAsync`,
   `BeginBatchEditAsync`, `SaveBatchEditAsync`, `CancelBatchEditAsync` запускают правку из кода.
+  Пока overlay-редактор открыт, canvas скрывает старое содержимое своей ячейки и сохраняет фон
+  темы под ней (строки inline и batch также получают фон редактируемой строки DOM-грида), поэтому
+  прозрачный или полупрозрачный редактор не показывает старое значение сквозь себя.
 - Вид берется из активной темы, а не из рендерера: скрытый probe носит настоящие классы
   `FlareDataGrid` с модификаторами, а canvas рисует вычисленные стили этого probe. Все токены
   `--flare-datagrid-*`, табличные и семантические, которые читает DOM-грид, работают и здесь,

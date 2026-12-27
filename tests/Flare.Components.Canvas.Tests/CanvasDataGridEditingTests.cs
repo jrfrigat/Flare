@@ -335,6 +335,37 @@ public sealed class CanvasDataGridEditingTests : CanvasGridTestContext
     }
 
     [Fact]
+    public async Task OverlayEditors_MarkInlineAndBatchRowsAndTheProbeCarriesTheEditingRow()
+    {
+        // Single-cell editing: the cell editor has no row-editing marker, like the DOM grid, which
+        // adds RowEditing only to inline/batch rows. The style probe resolves the editing row paint.
+        var rows = SampleRows();
+        var cut = RenderGrid(rows: rows, configure: p => p.Add(g => g.EditMode, DataGridEditMode.Cell));
+        Assert.True(await cut.InvokeAsync(() => cut.Instance.BeginCanvasEdit(0, 1, null)));
+        var single = cut.Find(CellSelector(0, 1));
+        Assert.False(single.HasAttribute("data-flare-cgd-row-editing"));
+        var probeEditing = cut.Find("[data-probe=\"rowEditing\"]");
+        Assert.Contains(Css.Classes.DataGrid.Row, probeEditing.ParentElement!.ClassList);
+        Assert.Contains(Css.Classes.DataGrid.RowEditing, probeEditing.ParentElement.ClassList);
+        Assert.Contains(Css.Classes.DataGrid.Td, probeEditing.ClassList);
+
+        // Inline row editing: every typed row editor carries the marker.
+        var inline = RenderGrid(rows: SampleRows(), configure: p => p.Add(g => g.EditMode, DataGridEditMode.Inline));
+        Assert.True(await inline.InvokeAsync(() => inline.Instance.BeginCanvasEdit(0, 1, null)));
+        var inlineCells = inline.FindAll("[data-flare-cgd-editor-cell]");
+        Assert.Equal(3, inlineCells.Count);
+        Assert.All(inlineCells, c => Assert.Equal("true", c.GetAttribute("data-flare-cgd-row-editing")));
+
+        // Batch editing: the same marker on every editable cell of each batch row.
+        var batch = RenderGrid(rows: SampleRows(), configure: p => p.Add(g => g.EditMode, DataGridEditMode.Batch));
+        Assert.True(await batch.InvokeAsync(() => batch.Instance.BeginCanvasEdit(0, 1, null)));
+        Assert.True(await batch.InvokeAsync(() => batch.Instance.BeginCanvasEdit(1, 1, null)));
+        var batchCells = batch.FindAll("[data-flare-cgd-editor-cell]");
+        Assert.Equal(6, batchCells.Count);
+        Assert.All(batchCells, c => Assert.Equal("true", c.GetAttribute("data-flare-cgd-row-editing")));
+    }
+
+    [Fact]
     public void TypedParsingHandlesDatesTimesEnumsAndCultureFallback()
     {
         var dateColumn = new CanvasGridColumn<CanvasRow> { Value = r => r.When, Type = ColumnDataType.Date };
