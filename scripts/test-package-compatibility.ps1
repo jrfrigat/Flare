@@ -3,13 +3,29 @@
 # Example: ./scripts/test-package-compatibility.ps1 -Packages artifacts -RunExactRuntime
 param(
     [Parameter(Mandatory)][string]$Packages,
-    [string[]]$MicrosoftVersions = @('10.0.0', '10.0.13', '10.0.14'),
+    [string[]]$MicrosoftVersions = @(),
     [switch]$RunExactRuntime,
     [string]$RuntimeIdentifier = [System.Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier,
     [switch]$RestoreOnly
 )
 
 $ErrorActionPreference = 'Stop'
+
+# The packed libraries require the latest patched ASP.NET Core per TFM (see
+# Directory.Packages.props), so the consumer baseline follows that net10.0 pin unless the caller
+# names the patch versions to test.
+function Get-Net10MicrosoftBaseline {
+    $propsPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'Directory.Packages.props'
+    [xml]$props = Get-Content -LiteralPath $propsPath -Raw
+    $entry = $props.Project.ItemGroup.PackageVersion | Where-Object {
+        $_.Include -eq 'Microsoft.AspNetCore.Components.Web' -and $_.Condition -like '*net10.0*'
+    } | Select-Object -First 1
+    if (-not $entry) { throw "No net10.0 Microsoft.AspNetCore.Components.Web pin in $propsPath" }
+    $entry.Version
+}
+if (-not $MicrosoftVersions -or $MicrosoftVersions.Count -eq 0) {
+    $MicrosoftVersions = @(Get-Net10MicrosoftBaseline)
+}
 $packagePath = (Resolve-Path -LiteralPath $Packages).Path
 $work = Join-Path ([System.IO.Path]::GetTempPath()) ('flare-package-test-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null
