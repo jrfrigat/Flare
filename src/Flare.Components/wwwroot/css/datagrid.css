@@ -146,9 +146,12 @@
   padding: var(--flare-table-cell-padding-v-dense) var(--flare-table-cell-padding-h-dense);
 }
 
-/* Theme-owned row and header heights. A table row treats height as a minimum, so a wrapped cell still
-   grows; the compact Xs/Sm size steps are Flare's extension and stay content-sized, and Dense swaps in
-   the compact pair. The aliases are set on the table so a nested grid cannot inherit the outer step. */
+/* Theme-owned row and header heights for the table presentation. A table row treats height as a
+   minimum, so a wrapped cell still grows; a stacked record is a block box instead, where the same
+   height is a fixed size that would clip the card, so the height rules exclude the stacked
+   presentation. The compact Xs/Sm size steps are Flare's extension and stay content-sized, and Dense
+   swaps in the compact pair. The aliases are set on the table so a nested grid cannot inherit the
+   outer step. */
 .flare-datagrid__table.flare-table--size-md,
 .flare-datagrid__table.flare-table--size-lg,
 .flare-datagrid__table.flare-table--size-xl {
@@ -169,8 +172,8 @@
   --_dg-header-height: var(--flare-datagrid-header-height-dense);
 }
 
-tbody tr.flare-datagrid__row { height: var(--_dg-row-height); }
-thead th.flare-datagrid__th { height: var(--_dg-header-height); }
+.flare-datagrid:not(.flare-datagrid--stacked) tbody tr.flare-datagrid__row { height: var(--_dg-row-height); }
+.flare-datagrid:not(.flare-datagrid--stacked) thead th.flare-datagrid__th { height: var(--_dg-header-height); }
 
 .flare-datagrid__td {
   padding: var(--flare-table-cell-padding-v) var(--flare-table-cell-padding-h);

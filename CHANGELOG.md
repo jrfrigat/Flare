@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `FlareDataGrid` keeps its rows content-sized in the stacked presentation again: the row and header height tokens (`DataGrid.RowHeight`, `HeaderHeight` and their dense pair) now apply only to the table presentation. A stacked record is a block box, so the fixed height a theme token gave it clipped the card and let the cells overlap the next one, and the control bar took the header token's fixed height; stacked records and their control bar now size to their content in every theme, regular and dense.
+
 ## [0.75.0] - 2026-12-28
 
 ### Added

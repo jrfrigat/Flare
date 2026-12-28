@@ -1,4 +1,5 @@
 @page "/datagrid-stacked"
+@using Flare.Abstractions.Tokens
 
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <div id="grid-narrow" style="inline-size:360px;padding:1rem">
@@ -20,6 +21,35 @@
             </Columns>
         </FlareDataGrid>
     </div>
+
+    @* A theme with fixed row-height tokens (44px regular, 28px dense), in both color modes: the stacked
+       records must stay content-sized and the control bar must not be pinned to the header token. *@
+    <FlareThemeScope Theme="fluent2" Palette="fluent-blue" Mode="ThemeMode.Light">
+        <div id="grid-fluent" style="inline-size:360px;padding:1rem">
+            <FlareDataGrid TItem="Employee" Items="@_items" Presentation="DataGridPresentation.Stacked"
+                           RowKey="@(e => e.Name)">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(e => e.Name)" Sortable="true" Filterable="true" />
+                    <FlareColumn Title="City" Field="@(e => e.City)" Filterable="true" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+    </FlareThemeScope>
+
+    <FlareThemeScope Theme="fluent2" Palette="fluent-blue" Mode="ThemeMode.Dark">
+        <div id="grid-fluent-dense" style="inline-size:360px;padding:1rem">
+            <FlareDataGrid TItem="Employee" Items="@_items" Presentation="DataGridPresentation.Stacked"
+                           Dense="true" RowKey="@(e => e.Name)">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(e => e.Name)" Sortable="true" Filterable="true" />
+                    <FlareColumn Title="City" Field="@(e => e.City)" Filterable="true" />
+                    @* Wraps to two lines in the narrow control bar, so a header token pinned on the th
+                       would crop the title while a content-sized cell grows with it. *@
+                    <FlareColumn Title="Department and office location of the employee" Field="@(e => e.Department)" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+    </FlareThemeScope>
 </FlareThemeProvider>
 
 @code {
@@ -27,12 +57,13 @@
     {
         public string Name { get; set; } = "";
         public string City { get; set; } = "";
+        public string Department { get; set; } = "";
     }
 
     private readonly List<Employee> _items =
     [
-        new() { Name = "Ada", City = "London" },
-        new() { Name = "Grace", City = "New York" },
-        new() { Name = "Alan", City = "Manchester" },
+        new() { Name = "Ada", City = "London", Department = "Engineering" },
+        new() { Name = "Grace", City = "New York", Department = "Research" },
+        new() { Name = "Alan", City = "Manchester", Department = "Operations" },
     ];
 }

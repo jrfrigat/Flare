@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using Flare.Abstractions;
 using Flare.Abstractions.Tokens.Components;
+using Flare.Css.Classes;
 using Flare.Css.Tokens;
 
 namespace Flare.Guards.Tests;
@@ -38,6 +39,36 @@ public sealed class DataGridRowHeightTokenTests
 
         Assert.Contains("height: var(--_dg-row-height)", DataGridCss);
         Assert.Contains("height: var(--_dg-header-height)", DataGridCss);
+    }
+
+    [Fact]
+    public void HeightRules_SkipTheStackedPresentation()
+    {
+        // TASK-1388: a stacked record is a block box, where height is a fixed value instead of the
+        // floor a table row gives it. The row and header tokens must therefore only match the table
+        // presentation; reaching the stacked cards clips them and lets the cells overlap.
+        foreach (var token in new[] { "--_dg-row-height", "--_dg-header-height" })
+        {
+            var declaration = $"height: var({token})";
+            var selectors = SelectorsFor(DataGridCss, declaration);
+            Assert.True(selectors.Count > 0, $"The stylesheet no longer declares '{declaration}'.");
+            foreach (var selector in selectors)
+                Assert.Contains($":not(.{DataGrid.Stacked})", selector);
+        }
+    }
+
+    private static List<string> SelectorsFor(string css, string declaration)
+    {
+        var selectors = new List<string>();
+        var index = 0;
+        while ((index = css.IndexOf(declaration, index, StringComparison.Ordinal)) >= 0)
+        {
+            var open = css.LastIndexOf('{', index);
+            var close = css.LastIndexOf('}', open);
+            selectors.Add(css[(close + 1)..open].Trim());
+            index += declaration.Length;
+        }
+        return selectors;
     }
 
     [Fact]
