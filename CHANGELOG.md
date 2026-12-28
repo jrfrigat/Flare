@@ -8,6 +8,11 @@ All notable changes to Flare are documented here. This project adheres to
 ### Added
 
 - `ButtonTokens.DefaultHoverBorderColor`, `DefaultPressedBorderColor`, `OutlinedHoverBorderColor` and `OutlinedPressedBorderColor` (`--flare-btn-default-hover-border-color`, `--flare-btn-default-pressed-border-color`, `--flare-btn-outlined-hover-border-color`, `--flare-btn-outlined-pressed-border-color`): the border colour of an ordinary or outlined button while it is hovered or pressed. Each defaults to the button's resting border; Fluent UI 2 assigns its neutral hover and pressed strokes (unchanged look in every palette and mode), and a theme derived from it that repaints the ordinary button keeps its own border by naming these tokens.
+- `FlareGantt.Refresh()` and `FlareGanttPanel.Refresh()` rebuild the row layout on demand: call them after mutating item or row objects in place, or when a projection callback now returns another result for the same data. A new collection instance, a replaced element or a changed parameter rebuilds the layout on its own.
+
+### Changed
+
+- `FlareGanttPanel` keeps its row layout across re-renders that change nothing: a parent re-render (a drag preview, a page state update) with the same parameters, data and axis geometry no longer rebuilds every row and bar. Row and bar objects, lists, item buckets and the drawn window are reused; an unchanged viewport keeps its routed links; the window edge is found by binary search; `ItemSegments` keeps the returned collection as is instead of copying it; selection and scrolling re-render without rebuilding the layout. In the component test host a repeated render of 2000 tasks allocates about 0.3-0.4 MB instead of about 2.7 MB, and a rebuild on changed data about 0.4 MB instead of about 2.7 MB.
 
 ### Fixed
 

@@ -15,8 +15,11 @@ internal static class GanttFormat
 /// <summary>What <see cref="FlareGantt"/> needs from a panel.</summary>
 internal interface IGanttPanel
 {
-    /// <summary>Re-renders the panel, for example after the selection changed.</summary>
+    /// <summary>Re-renders the panel and rebuilds the row layout, for a change of axis geometry or data.</summary>
     void Refresh();
+
+    /// <summary>Re-renders the panel for a visual state change such as the selection, keeping the row layout.</summary>
+    void RefreshView();
 
     /// <summary>Updates the drawn window using the current row layout.</summary>
     void RefreshViewport();

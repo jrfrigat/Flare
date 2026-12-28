@@ -4115,6 +4115,8 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"fromKey", @"string", @"Key of the predecessor."),
                         new ApiMethodParameter(@"toKey", @"string", @"Key of the successor."),
                     }),
+                new ApiMethodInfo(@"Refresh", @"Refresh()", @"void", null, @"Rebuilds the row layout of every panel and re-renders them. Call it after mutating the data handed to the panels in place (an item's fields, a list element, child rows) or when a projection callback now returns another result for the same data; a new collection instance or a changed parameter rebuilds the panel on its own.",
+                    System.Array.Empty<ApiMethodParameter>()),
                 new ApiMethodInfo(@"ResolveDrop", @"ResolveDrop(string targetId)", @"Task<GanttDropTarget>", null, @"The row and axis unit of a drop on a panel's DropGroup: the row comes from the zone, the unit from where the pointer was released. Also reads a target already written as GanttDropTarget. Null for any other target, or when the pointer position is unknown.",
                     new ApiMethodParameter[]
                     {
@@ -4214,7 +4216,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"ItemLabel", @"Func<TItem, string?>?", null, @"Accessible name and default text of an item; the key when null.", null, false, false, false, @"FlareGanttPanel"),
                 new ApiParameterInfo(@"ItemProgress", @"Func<TItem, double?>?", null, @"Completion of an item from 0 to 1, drawn as a fill; null for none.", null, false, false, false, @"FlareGanttPanel"),
                 new ApiParameterInfo(@"ItemRow", @"Func<TItem, string>?", null, @"Key of the row an item is drawn on.", null, false, false, false, @"FlareGanttPanel"),
-                new ApiParameterInfo(@"ItemSegments", @"Func<TItem, IEnumerable<GanttSegment>?>?", null, @"Parts of an item's bar, such as work and waiting.", null, false, false, false, @"FlareGanttPanel"),
+                new ApiParameterInfo(@"ItemSegments", @"Func<TItem, IEnumerable<GanttSegment>?>?", null, @"Parts of an item's bar, such as work and waiting. The returned collection is kept as is until the next layout build, so return a stable collection for the item rather than a shared buffer that is refilled per call.", null, false, false, false, @"FlareGanttPanel"),
                 new ApiParameterInfo(@"ItemSpan", @"Func<TItem, GanttSpan?>?", null, @"Span of an item; items without a span are not drawn.", null, false, false, false, @"FlareGanttPanel"),
                 new ApiParameterInfo(@"ItemTemplate", @"RenderFragment<TItem>?", null, @"Content inside a bar; the label when null.", null, false, false, false, @"FlareGanttPanel"),
                 new ApiParameterInfo(@"ItemTitle", @"Func<TItem, string?>?", null, @"Plain hover text of an item, such as its dates and why it is at risk: the bar's title, so it costs nothing on a chart of hundreds of bars. The label when null; ignored when ItemTooltip is set.", null, false, false, false, @"FlareGanttPanel"),
@@ -4257,6 +4259,8 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"index", @"int", @"Index in the flattened visible row list."),
                         new ApiMethodParameter(@"key", @"string", @"An arrow, Home, End or Space key."),
                     }),
+                new ApiMethodInfo(@"Refresh", @"Refresh()", @"void", null, @"Rebuilds the row layout from the current parameters and callbacks and re-renders the panel. Call it after mutating item or row objects in place, or when a projection callback now returns another result for the same data; a new collection instance or a changed parameter rebuilds the layout on its own.",
+                    System.Array.Empty<ApiMethodParameter>()),
             },
             new string[]
             {

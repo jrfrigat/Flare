@@ -50,11 +50,17 @@ public static class GanttRollup
     /// <summary>Progress weighted by duration; a plain average when every child has zero length; zero for none.</summary>
     public static double Progress(IEnumerable<(GanttSpan Span, double Progress)> children)
     {
-        var list = children.ToList();
-        if (list.Count == 0) return 0;
-        var total = list.Sum(x => x.Span.Duration.TotalHours);
-        return total > 0
-            ? list.Sum(x => x.Span.Duration.TotalHours * x.Progress) / total
-            : list.Average(x => x.Progress);
+        double total = 0, weighted = 0, sum = 0;
+        var count = 0;
+        foreach (var child in children)
+        {
+            var hours = child.Span.Duration.TotalHours;
+            total += hours;
+            weighted += hours * child.Progress;
+            sum += child.Progress;
+            count++;
+        }
+        if (count == 0) return 0;
+        return total > 0 ? weighted / total : sum / count;
     }
 }

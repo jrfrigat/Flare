@@ -90,6 +90,11 @@ Returns: `Task`.
 | `fromKey` | `string` | Key of the predecessor. |
 | `toKey` | `string` | Key of the successor. |
 
+### `Refresh()`
+
+Rebuilds the row layout of every panel and re-renders them. Call it after mutating the data handed to the panels in place (an item's fields, a list element, child rows) or when a projection callback now returns another result for the same data; a new collection instance or a changed parameter rebuilds the panel on its own.
+Returns: `void`.
+
 ### `ResolveDrop(string targetId)`
 
 The row and axis unit of a drop on a panel's DropGroup: the row comes from the zone, the unit from where the pointer was released. Also reads a target already written as GanttDropTarget. Null for any other target, or when the pointer position is unknown.

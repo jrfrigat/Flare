@@ -31,7 +31,7 @@ One projection on the shared axis of a FlareGantt: rows (a list or a tree) and t
 | `ItemLabel` | `Func<TItem, string?>?` | `` | Parameter |  | Accessible name and default text of an item; the key when null. |
 | `ItemProgress` | `Func<TItem, double?>?` | `` | Parameter |  | Completion of an item from 0 to 1, drawn as a fill; null for none. |
 | `ItemRow` | `Func<TItem, string>?` | `` | Parameter |  | Key of the row an item is drawn on. |
-| `ItemSegments` | `Func<TItem, IEnumerable<GanttSegment>?>?` | `` | Parameter |  | Parts of an item's bar, such as work and waiting. |
+| `ItemSegments` | `Func<TItem, IEnumerable<GanttSegment>?>?` | `` | Parameter |  | Parts of an item's bar, such as work and waiting. The returned collection is kept as is until the next layout build, so return a stable collection for the item rather than a shared buffer that is refilled per call. |
 | `ItemSpan` | `Func<TItem, GanttSpan?>?` | `` | Parameter |  | Span of an item; items without a span are not drawn. |
 | `ItemTemplate` | `RenderFragment<TItem>?` | `` | Parameter |  | Content inside a bar; the label when null. |
 | `ItemTitle` | `Func<TItem, string?>?` | `` | Parameter |  | Plain hover text of an item, such as its dates and why it is at risk: the bar's title, so it costs nothing on a chart of hundreds of bars. The label when null; ignored when ItemTooltip is set. |
@@ -83,6 +83,11 @@ Returns: `Task`.
 | --- | --- | --- |
 | `index` | `int` | Index in the flattened visible row list. |
 | `key` | `string` | An arrow, Home, End or Space key. |
+
+### `Refresh()`
+
+Rebuilds the row layout from the current parameters and callbacks and re-renders the panel. Call it after mutating item or row objects in place, or when a projection callback now returns another result for the same data; a new collection instance or a changed parameter rebuilds the layout on its own.
+Returns: `void`.
 
 
 ## Inheritance

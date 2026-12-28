@@ -653,7 +653,8 @@
         if (_selected == key) return;
         _selected = key;
         await SelectedKeyChanged.InvokeAsync(key);
-        Refresh();
+        // The selection paints a class on the bar at render time; it changes nothing in the row layout.
+        foreach (var panel in _panels.ToArray()) panel.RefreshView();
     }
 
     /// <summary>A bar the user moved or resized with the pointer, reported by the browser once the gesture ends.</summary>
@@ -689,7 +690,11 @@
 
     internal void Unregister(IGanttPanel panel) => _panels.Remove(panel);
 
-    internal void Refresh()
+    /// <summary>Rebuilds the row layout of every panel and re-renders them. Call it after mutating the
+    /// data handed to the panels in place (an item's fields, a list element, child rows) or when a
+    /// projection callback now returns another result for the same data; a new collection instance or
+    /// a changed parameter rebuilds the panel on its own.</summary>
+    public void Refresh()
     {
         foreach (var panel in _panels.ToArray()) panel.Refresh();
     }

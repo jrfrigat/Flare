@@ -22,8 +22,9 @@
             {
                 <div class="@Css.Classes.Gantt.GridLine" style="left:@GanttFormat.Px(tick.Offset * gantt.EffectiveUnitWidth)"></div>
             }
-            @foreach (var region in _panelRegions.Where(r => gantt.InView(r.Span)))
+            @foreach (var region in _panelRegions)
             {
+                if (!gantt.InView(region.Span)) continue;
                 <div class="@WithExtraClass($"{Css.Classes.Gantt.Region} {Css.Classes.Gantt.Kind(region.Kind)}", RegionClass?.Invoke(region))" data-kind="@region.Kind" style="@SpanStyle(region.Span)" title="@region.Label">
                     @if (region.Label is not null && ShowsInsideLabel(region.LabelPlacement, gantt.Regions?.Contains(region) == true))
                     {
@@ -44,12 +45,12 @@
             var extraClass = RowClass?.Invoke(row.Row);
             var rowClass = string.IsNullOrEmpty(extraClass) ? rootClass : string.Concat(rootClass, " ", extraClass);
             <div @key="row.Key" class="@rowClass" role="row" data-row="@row.Key" aria-level="@(_isTree ? (int?)(row.Depth + 1) : null)"
-                 aria-expanded="@(row.HasChildren ? (row.Expanded ? "true" : "false") : null)" style="height:@GanttFormat.Px(row.Height)"
+                 aria-expanded="@(row.HasChildren ? (row.Expanded ? "true" : "false") : null)" style="@RowStyle(row)"
                  data-flare-tree-index="@row.Index" aria-rowindex="@(row.Index + 1)" tabindex="@(row.Key == _activeRowKey ? 0 : -1)"
                  @onfocus="() => _activeRowKey = row.Key">
                 @if (!gantt.Compact)
                 {
-                    <div class="@Css.Classes.Gantt.Side" role="rowheader" style="--_depth:@row.Depth">
+                    <div class="@Css.Classes.Gantt.Side" role="rowheader" style="@SideStyle(row)">
                         @if (row.HasChildren)
                         {
                             var key = row.Key;
@@ -72,9 +73,10 @@
                         </div>
                     </div>
                 }
-                <div class="@Css.Classes.Gantt.Track" role="gridcell" style="width:@width;height:@GanttFormat.Px(row.Height)">
-                    @foreach (var region in row.Regions.Where(r => gantt.InView(r.Span)))
+                <div class="@Css.Classes.Gantt.Track" role="gridcell" style="@TrackStyle(row)">
+                    @foreach (var region in row.Regions)
                     {
+                        if (!gantt.InView(region.Span)) continue;
                         <div class="@WithExtraClass($"{Css.Classes.Gantt.Region} {Css.Classes.Gantt.Kind(region.Kind)}", RegionClass?.Invoke(region))" data-kind="@region.Kind" style="@SpanStyle(region.Span)" title="@region.Label">
                             @if (region.Label is not null && ShowsInsideLabel(region.LabelPlacement, gantt.Regions?.Contains(region) == true))
                             {
@@ -89,8 +91,9 @@
                             <span class="@Css.Classes.Gantt.DropUnit" aria-hidden="true"></span>
                         </FlareDropZone>
                     }
-                    @foreach (var cell in row.Cells.Where(c => gantt.InView(c.Span)))
+                    @foreach (var cell in row.Cells)
                     {
+                        if (!gantt.InView(cell.Span)) continue;
                         <div class="@WithExtraClass($"{Css.Classes.Gantt.Cell} {Css.Classes.Gantt.Kind(cell.Kind)}", CellClass?.Invoke(cell))" data-kind="@cell.Kind" style="@CellStyle(cell)" title="@cell.Title">
                             @if (CellTemplate is null)
                             {
@@ -102,8 +105,9 @@
                             }
                         </div>
                     }
-                    @foreach (var bar in row.Bars.Where(Drawn))
+                    @foreach (var bar in row.Bars)
                     {
+                        if (!Drawn(bar)) continue;
                         @if (ItemDropGroup is not null && !bar.IsSummary && !bar.IsSuggested)
                         {
                             <FlareDropZone @key="@SlotKey(bar)" Group="@ItemDropGroup" Target="@GanttItemDropTarget.Format(bar.Key)" Placement="DropPlacement.Into"
@@ -118,8 +122,9 @@
                             </div>
                         }
                     }
-                    @foreach (var marker in row.Markers.Where(m => gantt.InView(gantt.X(m.At), gantt.X(m.At))))
+                    @foreach (var marker in row.Markers)
                     {
+                        if (!gantt.InView(gantt.X(marker.At), gantt.X(marker.At))) continue;
                         <div class="@WithExtraClass($"{Css.Classes.Gantt.Marker} {Css.Classes.Gantt.Kind(marker.Kind)}", MarkerClass?.Invoke(marker))" data-kind="@marker.Kind" style="left:@GanttFormat.Px(gantt.X(marker.At))" title="@marker.Label">
                             @if (marker.Label is not null && ShowsInsideLabel(marker.LabelPlacement, gantt.Markers?.Contains(marker) == true))
                             {
@@ -145,8 +150,9 @@
 
         @* In front of the rows: panel-wide markers such as "today". *@
         <div class="@($"{Css.Classes.Gantt.Overlay} {Css.Classes.Gantt.OverlayFront}")" style="width:@width" aria-hidden="true">
-            @foreach (var marker in _panelMarkers.Where(m => gantt.InView(gantt.X(m.At), gantt.X(m.At))))
+            @foreach (var marker in _panelMarkers)
             {
+                if (!gantt.InView(gantt.X(marker.At), gantt.X(marker.At))) continue;
                 <div class="@WithExtraClass($"{Css.Classes.Gantt.Marker} {Css.Classes.Gantt.Kind(marker.Kind)}", MarkerClass?.Invoke(marker))" data-kind="@marker.Kind" style="left:@GanttFormat.Px(gantt.X(marker.At))" title="@marker.Label">
                     @if (marker.Label is not null && ShowsInsideLabel(marker.LabelPlacement, gantt.Markers?.Contains(marker) == true))
                     {
@@ -230,9 +236,12 @@
     private string? TitleOf(GanttBarLayout<TItem> bar) =>
         ItemTitle is not null && bar.Item is { } item && !bar.IsSummary ? ItemTitle(item) ?? bar.Label : bar.Label;
 
-    private static string SlotKey(GanttBarLayout<TItem> bar) => (bar.IsSuggested ? "s:" : "b:") + bar.Key;
+    private static string SlotKey(GanttBarLayout<TItem> bar) =>
+        bar.CachedSlotKey ??= (bar.IsSuggested ? "s:" : "b:") + bar.Key;
 
-    private string AriaFor(GanttBarLayout<TItem> bar)
+    private string AriaFor(GanttBarLayout<TItem> bar) => bar.CachedAriaLabel ??= BuildAria(bar);
+
+    private string BuildAria(GanttBarLayout<TItem> bar)
     {
         var culture = Gantt!.Axis.Culture;
         var end = bar.Span.End.TimeOfDay == TimeSpan.Zero && bar.Span.End > bar.Span.Start ? bar.Span.End.AddDays(-1) : bar.Span.End;
