@@ -17,6 +17,7 @@
 | `ItemTemplate` | `RenderFragment<TItem>?` | `` | Parameter |  | Template used to render each tree node's content. |
 | `Items` | `IEnumerable<TItem>?` | `` | Parameter | Yes | Root-level items to render in the virtual tree. |
 | `KeySelector` | `Func<TItem, object>` | `` | Parameter | Yes | Function that returns a unique key for each item. |
+| `VirtualMode` | `VirtualizationMode` | `VirtualizationMode.Auto` | Parameter |  | Selects the virtualizer engine. The default, Auto, and ScrollWindow use the measured scroll-driven window, which follows the scroll position every frame and measures rendered node heights; Virtualize forces the fixed-item virtualizer as an escape hatch. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |

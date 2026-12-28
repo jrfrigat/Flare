@@ -1258,13 +1258,13 @@
     <value>Авто (измеряемое окно)</value>
   </data>
   <data name="DataGrid_VirtualModeScrollWindow" xml:space="preserve">
-    <value>Окно прокрутки (измерение строк)</value>
+    <value>Окно прокрутки (измерение элементов)</value>
   </data>
   <data name="DataGrid_VirtualModeVirtualize" xml:space="preserve">
-    <value>Virtualize (фиксированная высота)</value>
+    <value>Virtualize (фиксированная высота элемента)</value>
   </data>
   <data name="DataGrid_VirtualModeHint" xml:space="preserve">
-    <value>VirtualMode выбирает движок: измеряемое окно прокрутки удерживает строки с переносом текста на месте, а Virtualize - запасной вариант, расставляющий строки по VirtualItemSize.</value>
+    <value>VirtualMode выбирает движок: измеряемое окно прокрутки удерживает элементы с переносом текста на месте, а Virtualize - запасной вариант, расставляющий элементы по VirtualItemSize.</value>
   </data>
   <data name="DataGrid_BandedVirtualTitle" xml:space="preserve">
     <value>Многоуровневые колонки (виртуализация)</value>
@@ -6672,5 +6672,26 @@
   </data>
   <data name="LikeC4_Details" xml:space="preserve">
     <value>Детали</value>
+  </data>
+  <data name="List_VirtualTitle" xml:space="preserve">
+    <value>Виртуализированный список</value>
+  </data>
+  <data name="List_VirtualDesc" xml:space="preserve">
+    <value>1000 элементов с Virtual=true; движок измеряет высоты отрисованных элементов, а селектор VirtualMode переключает измеряемое окно и фиксированный Virtualize.</value>
+  </data>
+  <data name="List_VirtualItem" xml:space="preserve">
+    <value>Строка {0}</value>
+  </data>
+  <data name="List_VirtualItemSecondary" xml:space="preserve">
+    <value>Пояснение для элемента {0}</value>
+  </data>
+  <data name="Select_VirtualTitle" xml:space="preserve">
+    <value>Виртуализированный выпадающий список</value>
+  </data>
+  <data name="Select_VirtualDesc" xml:space="preserve">
+    <value>300 опций с VirtualizeThreshold=50; VirtualMode переключает опции списка между измеряемым окном прокрутки и фиксированным Virtualize.</value>
+  </data>
+  <data name="Select_VirtualItem" xml:space="preserve">
+    <value>Опция {0}</value>
   </data>
 </root>

@@ -1,7 +1,11 @@
 @* Virtual renders only the cards in view; the board's own height bounds the columns. *@
 <FlareStack Gap="FlareSpacing.Small">
+    <FlareStack MaxWidth="24rem">
+        <FlareSelect TValue="VirtualizationMode" @bind-Value="_mode" Items="_modes"
+                     ItemLabel="ModeLabel" Label="@GalleryStrings.DataGrid_VirtualMode" />
+    </FlareStack>
     <FlareStack Height="420px">
-        <FlareKanban Columns="_columns" @bind-Cards="_cards" Virtual="true" Class="@Css.Classes.Fill.Root" />
+        <FlareKanban Columns="_columns" @bind-Cards="_cards" Virtual="true" VirtualMode="@_mode" Class="@Css.Classes.Fill.Root" />
     </FlareStack>
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">
         @string.Format(GalleryStrings.Kanban_Virtual_Hint, _cards.Count)
@@ -9,6 +13,9 @@
 </FlareStack>
 
 @code {
+    private static readonly VirtualizationMode[] _modes =
+        [VirtualizationMode.Auto, VirtualizationMode.ScrollWindow, VirtualizationMode.Virtualize];
+
     private readonly List<KanbanColumn> _columns =
     [
         new("backlog", GalleryStrings.Kanban_Templates_Backlog, "#94a3b8"),
@@ -19,4 +26,13 @@
         .Select(i => new KanbanCard($"V-{i}", i % 3 == 0 ? "done" : "backlog",
             string.Format(GalleryStrings.Kanban_Virtual_Card, i)))
         .ToList();
+
+    private VirtualizationMode _mode = VirtualizationMode.Auto;
+
+    private static string ModeLabel(VirtualizationMode mode) => mode switch
+    {
+        VirtualizationMode.ScrollWindow => GalleryStrings.DataGrid_VirtualModeScrollWindow,
+        VirtualizationMode.Virtualize => GalleryStrings.DataGrid_VirtualModeVirtualize,
+        _ => GalleryStrings.DataGrid_VirtualModeAuto,
+    };
 }

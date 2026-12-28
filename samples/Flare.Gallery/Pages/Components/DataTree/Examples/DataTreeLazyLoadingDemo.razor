@@ -1,20 +1,38 @@
-<FlareDataTree TItem="TreeNode"
-                  Items="@_roots"
-                  KeySelector="@(n => n.Id)"
-                  AriaLabel="@GalleryStrings.DataTree_LazyLoading"
-                  ChildrenProvider="@LoadChildren"
-                  HasChildren="@(n => n.HasKids)"
-                  Height="320px">
-    <ItemTemplate Context="node">
-        <FlareText Typo="TypographyScale.BodyMedium">@node.Name</FlareText>
-    </ItemTemplate>
-</FlareDataTree>
+<FlareStack Gap="FlareSpacing.Small" MaxWidth="28rem">
+    <FlareSelect TValue="VirtualizationMode" @bind-Value="_mode" Items="_modes"
+                 ItemLabel="ModeLabel" Label="@GalleryStrings.DataGrid_VirtualMode" />
+    <FlareDataTree TItem="TreeNode"
+                   Items="@_roots"
+                   KeySelector="@(n => n.Id)"
+                   AriaLabel="@GalleryStrings.DataTree_LazyLoading"
+                   ChildrenProvider="@LoadChildren"
+                   HasChildren="@(n => n.HasKids)"
+                   Height="320px"
+                   VirtualMode="@_mode">
+        <ItemTemplate Context="node">
+            <FlareText Typo="TypographyScale.BodyMedium">@node.Name</FlareText>
+        </ItemTemplate>
+    </FlareDataTree>
+    <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@GalleryStrings.DataGrid_VirtualModeHint</FlareText>
+</FlareStack>
 
 @code {
+    private static readonly VirtualizationMode[] _modes =
+        [VirtualizationMode.Auto, VirtualizationMode.ScrollWindow, VirtualizationMode.Virtualize];
+
     private record TreeNode(int Id, string Name, bool HasKids);
 
     private IEnumerable<TreeNode> _roots = Enumerable.Range(1, 20)
         .Select(i => new TreeNode(i, $"Root {i}", i % 3 != 0));
+
+    private VirtualizationMode _mode = VirtualizationMode.Auto;
+
+    private static string ModeLabel(VirtualizationMode mode) => mode switch
+    {
+        VirtualizationMode.ScrollWindow => GalleryStrings.DataGrid_VirtualModeScrollWindow,
+        VirtualizationMode.Virtualize => GalleryStrings.DataGrid_VirtualModeVirtualize,
+        _ => GalleryStrings.DataGrid_VirtualModeAuto,
+    };
 
     private async Task<IEnumerable<TreeNode>> LoadChildren(TreeNode node)
     {

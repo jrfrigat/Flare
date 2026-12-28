@@ -1,0 +1,29 @@
+@* Virtual renders only the items in view; VirtualMode switches the engine between the measured
+   scroll window and the fixed-item Virtualize. *@
+<FlareStack Gap="FlareSpacing.Medium" MaxWidth="24rem">
+    <FlareSelect TValue="VirtualizationMode" @bind-Value="_mode" Items="_modes"
+                 ItemLabel="ModeLabel" Label="@GalleryStrings.DataGrid_VirtualMode" />
+    <FlareList TItem="int" Virtual="true" Items="_items" Height="320px" OverscanCount="4" VirtualMode="@_mode">
+        <ItemTemplate Context="item">
+            <FlareListItem Primary="@string.Format(GalleryStrings.List_VirtualItem, item)"
+                           Secondary="@string.Format(GalleryStrings.List_VirtualItemSecondary, item)" />
+        </ItemTemplate>
+    </FlareList>
+    <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@GalleryStrings.DataGrid_VirtualModeHint</FlareText>
+</FlareStack>
+
+@code {
+    private static readonly VirtualizationMode[] _modes =
+        [VirtualizationMode.Auto, VirtualizationMode.ScrollWindow, VirtualizationMode.Virtualize];
+
+    private static readonly IReadOnlyList<int> _items = Enumerable.Range(1, 1000).ToArray();
+
+    private VirtualizationMode _mode = VirtualizationMode.Auto;
+
+    private static string ModeLabel(VirtualizationMode mode) => mode switch
+    {
+        VirtualizationMode.ScrollWindow => GalleryStrings.DataGrid_VirtualModeScrollWindow,
+        VirtualizationMode.Virtualize => GalleryStrings.DataGrid_VirtualModeVirtualize,
+        _ => GalleryStrings.DataGrid_VirtualModeAuto,
+    };
+}

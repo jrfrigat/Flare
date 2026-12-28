@@ -19218,5 +19218,19 @@ namespace Flare.Gallery.Resources {
         public static string LikeC4_Components => ResourceManager.GetString("LikeC4_Components", resourceCulture);
         /// <summary>Looks up the localized LikeC4 details detail band.</summary>
         public static string LikeC4_Details => ResourceManager.GetString("LikeC4_Details", resourceCulture);
+        /// <summary>Looks up the localized virtualized list demo title.</summary>
+        public static string List_VirtualTitle => ResourceManager.GetString("List_VirtualTitle", resourceCulture);
+        /// <summary>Looks up the localized virtualized list demo description.</summary>
+        public static string List_VirtualDesc => ResourceManager.GetString("List_VirtualDesc", resourceCulture);
+        /// <summary>Looks up the localized virtualized list item primary text.</summary>
+        public static string List_VirtualItem => ResourceManager.GetString("List_VirtualItem", resourceCulture);
+        /// <summary>Looks up the localized virtualized list item supporting text.</summary>
+        public static string List_VirtualItemSecondary => ResourceManager.GetString("List_VirtualItemSecondary", resourceCulture);
+        /// <summary>Looks up the localized virtualized dropdown demo title.</summary>
+        public static string Select_VirtualTitle => ResourceManager.GetString("Select_VirtualTitle", resourceCulture);
+        /// <summary>Looks up the localized virtualized dropdown demo description.</summary>
+        public static string Select_VirtualDesc => ResourceManager.GetString("Select_VirtualDesc", resourceCulture);
+        /// <summary>Looks up the localized virtualized dropdown option text.</summary>
+        public static string Select_VirtualItem => ResourceManager.GetString("Select_VirtualItem", resourceCulture);
     }
 }

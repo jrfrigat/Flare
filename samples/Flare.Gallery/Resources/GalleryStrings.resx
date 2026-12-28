@@ -1258,13 +1258,13 @@
     <value>Auto (measured window)</value>
   </data>
   <data name="DataGrid_VirtualModeScrollWindow" xml:space="preserve">
-    <value>Scroll window (measured rows)</value>
+    <value>Scroll window (measured items)</value>
   </data>
   <data name="DataGrid_VirtualModeVirtualize" xml:space="preserve">
-    <value>Virtualize (fixed row height)</value>
+    <value>Virtualize (fixed item height)</value>
   </data>
   <data name="DataGrid_VirtualModeHint" xml:space="preserve">
-    <value>VirtualMode picks the engine: the measured scroll window keeps wrapped rows steady, while Virtualize is an escape hatch that places rows by VirtualItemSize.</value>
+    <value>VirtualMode picks the engine: the measured scroll window keeps wrapped items steady, while Virtualize is an escape hatch that places items by VirtualItemSize.</value>
   </data>
   <data name="DataGrid_BandedVirtualTitle" xml:space="preserve">
     <value>Multi-level Columns (virtualized)</value>
@@ -6672,5 +6672,26 @@ Read the card, check the tests, and report what is left.</value>
   </data>
   <data name="LikeC4_Details" xml:space="preserve">
     <value>Details</value>
+  </data>
+  <data name="List_VirtualTitle" xml:space="preserve">
+    <value>Virtualized list</value>
+  </data>
+  <data name="List_VirtualDesc" xml:space="preserve">
+    <value>1000 items with Virtual=true; the engine measures rendered item heights and the VirtualMode selector switches between the measured window and the fixed-item Virtualize.</value>
+  </data>
+  <data name="List_VirtualItem" xml:space="preserve">
+    <value>Row {0}</value>
+  </data>
+  <data name="List_VirtualItemSecondary" xml:space="preserve">
+    <value>Supporting text for item {0}</value>
+  </data>
+  <data name="Select_VirtualTitle" xml:space="preserve">
+    <value>Virtualized dropdown</value>
+  </data>
+  <data name="Select_VirtualDesc" xml:space="preserve">
+    <value>300 options with VirtualizeThreshold=50; VirtualMode switches the dropdown options between the measured scroll window and the fixed-item Virtualize.</value>
+  </data>
+  <data name="Select_VirtualItem" xml:space="preserve">
+    <value>Option {0}</value>
   </data>
 </root>

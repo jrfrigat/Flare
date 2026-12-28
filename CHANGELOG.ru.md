@@ -4,6 +4,26 @@
 [семантическому версионированию](https://semver.org/). Записи, отсутствующие в этом файле,
 показываются на английском из `CHANGELOG.md`.
 
+## [Unreleased]
+
+### Добавлено
+
+- `FlareVirtualizer<TItem>`: переиспользуемый виртуализатор на окне прокрутки, который измеряет реальные высоты отрисованных элементов и следует за прокруткой каждый кадр. Внутри scroll-контейнера вызывающего он выводит before-spacer, обертку с `role="presentation"` на каждый элемент окна и after-spacer, держит `OverscanCount` элементов вокруг видимых, поддерживает элементы разной высоты, append-only списки и опциональный липкий заголовок `[data-flare-virtual-header]`. Тот же движок (`FlareVirtualWindow` в JS + `VirtualWindowState`) теперь двигает и окно строк `FlareDataGrid`.
+- `VirtualizationMode` (`Auto`, `ScrollWindow`, `Virtualize`) и параметр `VirtualMode` у `FlareList` (`Virtual="true"`), `FlareDataTree`, `FlareOptionList` (пробрасывается из `FlareSelect`, `FlareMultiSelect` и `FlareCombobox`) и `FlareKanban`: `Auto` (умолчание) и `ScrollWindow` используют измеряемое окно прокрутки, `Virtualize` оставляет фиксированный `Virtualize` из Blazor как запасной вариант. `DataGridFilterMenu` использует измеряемое окно напрямую.
+- `IVirtualWindowJsService` (порт в `Flare.Abstractions`, адаптер в `Flare.Infrastructure`, регистрируется в `AddFlare`) для подключения, обновления и отключения общего окна прокрутки.
+
+### Изменено
+
+- Измеряемое окно строк `FlareDataGrid` теперь работает на общем движке виртуального окна и `VirtualWindowState`; его DOM (`tr`-спейсеры, `data-flare-window-*`, `thead` с `data-flare-virtual-header`) и публичный контракт `OnVirtualWindowScroll`/`OnVirtualWindowGeometry` не изменились. `DataGridVirtualizationMode` и `VirtualMode` остались прежними.
+
+### Удалено
+
+- **Ломающее изменение (до 1.0):** методы виртуального окна `InitVirtualWindowAsync`, `UpdateVirtualWindowItemSizeAsync` и `DisposeVirtualWindowAsync` удалены из `IDataGridJsService`; вместо них используйте `IVirtualWindowJsService`. JS-хелперы `FlareDataGrid.initVirtualWindow`/`updateVirtualWindowItemSize`/`disposeVirtualWindow` заменены на `FlareVirtualWindow`.
+
+### Примечания
+
+- Измеряемое окно прокрутки покрывает клиентские списки `Items`. Группировка, banded-записи, строки деталей, бесконечная прокрутка и `ItemsProvider` в `FlareDataGrid`, а также таймлайны Gantt/Scheduler сохраняют прежние виртуализаторы.
+
 ## [0.75.0] - 2026-12-28
 
 ### Добавлено

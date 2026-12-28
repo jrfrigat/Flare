@@ -16,7 +16,8 @@
 | `MaxHeight` | `string?` | `` | Parameter |  | Max height of the virtualized container (used instead of Height when set). |
 | `OverscanCount` | `int` | `3` | Parameter |  | Number of extra items rendered outside the visible viewport. |
 | `Size` | `FlareSize?` | `` | Parameter |  | Size step that selects the items' typography and padding, and the step controls inside the items inherit. Null (the default) resolves the nearest FlareSizeScope and keeps the default list look when none is set; Md names the default step without changing it. When Dense is also set, Dense keeps the compact block padding and row heights; Size still selects the typography and inline padding. |
-| `Virtual` | `bool` | `false` | Parameter |  | Enables Blazor Virtualize for large datasets. |
+| `Virtual` | `bool` | `false` | Parameter |  | Enables virtualized rendering for large datasets. |
+| `VirtualMode` | `VirtualizationMode` | `VirtualizationMode.Auto` | Parameter |  | Selects the virtualizer engine when Virtual is on. The default, Auto, and ScrollWindow use the measured scroll-driven window, which keeps the overscan around the visible items and measures rendered item heights; Virtualize forces the fixed-item virtualizer as an escape hatch. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |

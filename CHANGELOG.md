@@ -3,6 +3,26 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `FlareVirtualizer<TItem>`: a reusable scroll-driven virtualizer that measures rendered item heights and follows the scroll position every frame. It renders a before spacer, a presentation wrapper per item in the window and an after spacer as siblings inside the caller's scroll container, keeps `OverscanCount` items around the visible ones, supports items of different heights, append-only item lists and an optional `[data-flare-virtual-header]` sticky header. The same engine (`FlareVirtualWindow` JS + `VirtualWindowState`) drives the `FlareDataGrid` row window too.
+- `VirtualizationMode` (`Auto`, `ScrollWindow`, `Virtualize`) and a `VirtualMode` parameter on `FlareList` (`Virtual="true"`), `FlareDataTree`, `FlareOptionList` (forwarded by `FlareSelect`, `FlareMultiSelect` and `FlareCombobox`) and `FlareKanban`: `Auto` (default) and `ScrollWindow` use the measured scroll window, `Virtualize` keeps the fixed-item Blazor `Virtualize` as an escape hatch. `DataGridFilterMenu` uses the measured window directly.
+- `IVirtualWindowJsService` (port in `Flare.Abstractions`, adapter in `Flare.Infrastructure`, registered by `AddFlare`) for attaching, updating and detaching the shared scroll-driven window.
+
+### Changed
+
+- `FlareDataGrid`'s measured row window now runs on the shared virtual window engine and `VirtualWindowState`; its DOM (`tr` spacers, `data-flare-window-*`, `thead` marked `data-flare-virtual-header`) and public `OnVirtualWindowScroll`/`OnVirtualWindowGeometry` contract are unchanged. `DataGridVirtualizationMode` and `VirtualMode` stay as they were.
+
+### Removed
+
+- **Breaking (pre-1.0):** the virtual-window methods `InitVirtualWindowAsync`, `UpdateVirtualWindowItemSizeAsync` and `DisposeVirtualWindowAsync` were removed from `IDataGridJsService`; use `IVirtualWindowJsService` instead. The JavaScript `FlareDataGrid.initVirtualWindow`/`updateVirtualWindowItemSize`/`disposeVirtualWindow` helpers were replaced by `FlareVirtualWindow`.
+
+### Notes
+
+- The measured scroll window covers client-side `Items` lists. `FlareDataGrid` grouping, banded records, row details, infinite scroll and `ItemsProvider`, and the Gantt/Scheduler timelines keep their existing virtualizers.
+
 ## [0.75.0] - 2026-12-28
 
 ### Added

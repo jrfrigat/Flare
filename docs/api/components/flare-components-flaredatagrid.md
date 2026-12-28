@@ -245,7 +245,7 @@ Returns: `Task`.
 
 ### `OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)`
 
-Invoked from JS when the scroll position, visible row count or measured row height changes in the uniform-height window; shifts the rendered window to keep the overscan above and below. JS now reports exact measured geometry through OnVirtualWindowGeometry; this entry point keeps the uniform-height contract available to direct callers.
+Invoked from JS when the scroll position, visible row count or measured row height changes in the uniform-height window; shifts the rendered window to keep the overscan above and below. JS reports exact measured geometry through OnVirtualWindowGeometry; this entry point keeps the uniform-height contract available to direct callers.
 Returns: `Task`.
 
 | Parameter | Type | Description |

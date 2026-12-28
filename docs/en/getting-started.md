@@ -424,6 +424,14 @@ A default-fill grid cannot know its parent's height at render time, so give a la
 explicitly. Set it to `false` when
 every row must be in the DOM for the browser's own find or for printing.
 
+On the in-memory client-side path the grid measures rendered row heights and follows the scroll
+position every frame; `VirtualMode` picks the engine (`Auto` and `ScrollWindow` use that measured
+window, `Virtualize` is the fixed-item escape hatch). The same measured window is available on
+`FlareList`, `FlareDataTree`, `FlareOptionList` (and the select family) and `FlareKanban` through
+their `VirtualMode` parameter, and as a standalone `FlareVirtualizer<TItem>` primitive for custom
+scrollable lists. Grouping, banded records, row details, infinite scroll and `ItemsProvider` keep
+the fixed-item virtualizer.
+
 ---
 
 ## Next steps

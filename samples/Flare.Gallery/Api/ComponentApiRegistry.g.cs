@@ -2122,6 +2122,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"SearchFunc", @"Func<string, CancellationToken, Task<IEnumerable<TValue>>>?", null, @"Async, cancelable search callback; when set it owns filtering and the engine shows its results as-is.", null, false, false, false, @"FlareCombobox"),
                 new ApiParameterInfo(@"Value", @"TValue?", null, @"Currently selected value (supports @bind-Value).", null, false, false, false, @"FlareCombobox"),
                 new ApiParameterInfo(@"ValueChanged", @"EventCallback<TValue?>", null, @"Callback invoked when the selected value changes, enabling @bind-Value.", null, false, true, false, @"FlareCombobox"),
+                new ApiParameterInfo(@"VirtualMode", @"VirtualizationMode", @"VirtualizationMode.Auto", @"Selects the virtualizer engine when the dropdown virtualizes. The default, Auto, and ScrollWindow use the measured scroll-driven window; Virtualize forces the fixed-item virtualizer as an escape hatch.", null, false, false, false, @"FlareCombobox"),
                 new ApiParameterInfo(@"VirtualizeThreshold", @"int", @"50", @"Option count above which the dropdown virtualizes (when not grouped). Default: 50.", null, false, false, false, @"FlareCombobox"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -2631,7 +2632,7 @@ public static class ComponentApiRegistry
                         new ApiMethodParameter(@"afterHeight", @"double", @"Height in pixels of the spacer row below the window."),
                         new ApiMethodParameter(@"estimatedRowHeight", @"double", @"Current height estimate in pixels for rows not measured yet."),
                     }),
-                new ApiMethodInfo(@"OnVirtualWindowScroll", @"OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)", @"Task", null, @"Invoked from JS when the scroll position, visible row count or measured row height changes in the uniform-height window; shifts the rendered window to keep the overscan above and below. JS now reports exact measured geometry through OnVirtualWindowGeometry; this entry point keeps the uniform-height contract available to direct callers.",
+                new ApiMethodInfo(@"OnVirtualWindowScroll", @"OnVirtualWindowScroll(int firstVisible, int visibleCount, float rowHeight)", @"Task", null, @"Invoked from JS when the scroll position, visible row count or measured row height changes in the uniform-height window; shifts the rendered window to keep the overscan above and below. JS reports exact measured geometry through OnVirtualWindowGeometry; this entry point keeps the uniform-height contract available to direct callers.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"firstVisible", @"int", @"Index of the first row at the top of the viewport."),
@@ -2826,6 +2827,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"ItemTemplate", @"RenderFragment<TItem>?", null, @"Template used to render each tree node's content.", null, false, false, false, @"FlareDataTree"),
                 new ApiParameterInfo(@"Items", @"IEnumerable<TItem>?", null, @"Root-level items to render in the virtual tree.", null, false, false, true, @"FlareDataTree"),
                 new ApiParameterInfo(@"KeySelector", @"Func<TItem, object>", null, @"Function that returns a unique key for each item.", null, false, false, true, @"FlareDataTree"),
+                new ApiParameterInfo(@"VirtualMode", @"VirtualizationMode", @"VirtualizationMode.Auto", @"Selects the virtualizer engine. The default, Auto, and ScrollWindow use the measured scroll-driven window, which follows the scroll position every frame and measures rendered node heights; Virtualize forces the fixed-item virtualizer as an escape hatch.", null, false, false, false, @"FlareDataTree"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -4590,6 +4592,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"ReadOnly", @"bool", @"false", @"Disables pointer and keyboard card movement while preserving readable, focusable card content.", null, false, false, false, @"FlareKanban"),
                 new ApiParameterInfo(@"Virtual", @"bool", @"false", @"Renders only the cards visible in each column, for columns of hundreds of cards. Each column's card list becomes its own scroll container and the columns stretch to the board's height, so the board needs a bounded height (for example Style=""height:70vh""); without one every card is visible and nothing is saved. Dragging with a pointer, the drop highlight and auto-scroll work as without it. Keyboard reordering reaches every position in each column, revealing the destination as it moves beyond the rendered window.", null, false, false, false, @"FlareKanban"),
                 new ApiParameterInfo(@"VirtualItemSize", @"float", @"72", @"Estimated height of one card in pixels, gap included, used by Virtual to size the scroll area before the cards have been measured.", null, false, false, false, @"FlareKanban"),
+                new ApiParameterInfo(@"VirtualMode", @"VirtualizationMode", @"VirtualizationMode.Auto", @"Selects the virtualizer engine when Virtual is on. The default, Auto, and ScrollWindow use the measured scroll-driven window, which measures card heights and keeps the overscan around the visible cards; Virtualize forces the fixed-item virtualizer as an escape hatch.", null, false, false, false, @"FlareKanban"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -4904,7 +4907,8 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"MaxHeight", @"string?", null, @"Max height of the virtualized container (used instead of Height when set).", null, false, false, false, @"FlareList"),
                 new ApiParameterInfo(@"OverscanCount", @"int", @"3", @"Number of extra items rendered outside the visible viewport.", null, false, false, false, @"FlareList"),
                 new ApiParameterInfo(@"Size", @"FlareSize?", null, @"Size step that selects the items' typography and padding, and the step controls inside the items inherit. Null (the default) resolves the nearest FlareSizeScope and keeps the default list look when none is set; Md names the default step without changing it. When Dense is also set, Dense keeps the compact block padding and row heights; Size still selects the typography and inline padding.", null, false, false, false, @"FlareList"),
-                new ApiParameterInfo(@"Virtual", @"bool", @"false", @"Enables Blazor Virtualize for large datasets.", null, false, false, false, @"FlareList"),
+                new ApiParameterInfo(@"Virtual", @"bool", @"false", @"Enables virtualized rendering for large datasets.", null, false, false, false, @"FlareList"),
+                new ApiParameterInfo(@"VirtualMode", @"VirtualizationMode", @"VirtualizationMode.Auto", @"Selects the virtualizer engine when Virtual is on. The default, Auto, and ScrollWindow use the measured scroll-driven window, which keeps the overscan around the visible items and measures rendered item heights; Virtualize forces the fixed-item virtualizer as an escape hatch.", null, false, false, false, @"FlareList"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -5605,6 +5609,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"ShowSelectAll", @"bool", @"false", @"Shows a select-all row at the top of the dropdown.", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"Values", @"IReadOnlyList<TValue>", null, @"The bound collection of selected values (supports @bind-Values).", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"ValuesChanged", @"EventCallback<IReadOnlyList<TValue>>", null, @"Callback invoked when the selection changes, enabling @bind-Values.", null, false, true, false, @"FlareMultiSelect"),
+                new ApiParameterInfo(@"VirtualMode", @"VirtualizationMode", @"VirtualizationMode.Auto", @"Selects the virtualizer engine when the dropdown virtualizes. The default, Auto, and ScrollWindow use the measured scroll-driven window; Virtualize forces the fixed-item virtualizer as an escape hatch.", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"VirtualizeThreshold", @"int", @"50", @"Option count above which the dropdown virtualizes (when not grouped). Default: 50.", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -5937,6 +5942,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"Rows", @"IReadOnlyList<ComboboxRow<TItem>>", null, @"The header+option rows to render, already ordered and grouped (from the engine's cached projection).", null, false, false, true, @"FlareOptionList"),
                 new ApiParameterInfo(@"ShowCheck", @"bool", @"false", @"Renders a trailing check mark on the selected option (single-select).", null, false, false, false, @"FlareOptionList"),
                 new ApiParameterInfo(@"ShowCheckbox", @"bool", @"false", @"Renders a leading visual checkbox on each option (multi-select).", null, false, false, false, @"FlareOptionList"),
+                new ApiParameterInfo(@"VirtualMode", @"VirtualizationMode", @"VirtualizationMode.Auto", @"Selects the virtualizer engine when the list virtualizes. The default, Auto, and ScrollWindow use the measured scroll-driven window; Virtualize forces the fixed-item virtualizer as an escape hatch.", null, false, false, false, @"FlareOptionList"),
                 new ApiParameterInfo(@"Virtualize", @"bool", @"false", @"Enables virtualized rendering above VirtualizeThreshold when not grouped.", null, false, false, false, @"FlareOptionList"),
                 new ApiParameterInfo(@"VirtualizeThreshold", @"int", @"50", @"Option count above which virtualized rendering kicks in. Default: 50.", null, false, false, false, @"FlareOptionList"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
@@ -7433,6 +7439,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"SelectedTemplate", @"RenderFragment<TValue>?", null, @"Custom render template for the selected value in the trigger. Falls back to ItemTemplate.", null, false, false, false, @"FlareSelect"),
                 new ApiParameterInfo(@"Value", @"TValue?", null, @"Currently selected value (supports @bind-Value).", null, false, false, false, @"FlareSelect"),
                 new ApiParameterInfo(@"ValueChanged", @"EventCallback<TValue?>", null, @"Callback invoked when the selection changes, enabling @bind-Value.", null, false, true, false, @"FlareSelect"),
+                new ApiParameterInfo(@"VirtualMode", @"VirtualizationMode", @"VirtualizationMode.Auto", @"Selects the virtualizer engine when the dropdown virtualizes. The default, Auto, and ScrollWindow use the measured scroll-driven window; Virtualize forces the fixed-item virtualizer as an escape hatch.", null, false, false, false, @"FlareSelect"),
                 new ApiParameterInfo(@"VirtualizeThreshold", @"int", @"50", @"Option count above which the dropdown virtualizes (when not grouped). Default: 50.", null, false, false, false, @"FlareSelect"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -9484,6 +9491,39 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareComponentBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
+        c[@"FlareVirtualizer"] = new ApiComponentInfo(
+            @"FlareVirtualizer",
+            @"Flare.Components.FlareVirtualizer",
+            @"Flare.Components",
+            null,
+            null,
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"ItemSize", @"float", @"50", @"Starting height estimate of one item in pixels, used for items not measured yet and for the initial window before the browser reports measurements. Default: 50.", null, false, false, false, @"FlareVirtualizer"),
+                new ApiParameterInfo(@"ItemTemplate", @"RenderFragment<TItem>?", null, @"Template rendered for each item in the window. The template may output any markup; every item is wrapped in a presentation element whose height the window measures.", null, false, false, false, @"FlareVirtualizer"),
+                new ApiParameterInfo(@"Items", @"IReadOnlyList<TItem>?", null, @"Items to render inside the window. The component reads them by index and never copies the list; a new list reference that only appends items keeps the measured heights and the scroll position.", null, false, false, false, @"FlareVirtualizer"),
+                new ApiParameterInfo(@"OverscanCount", @"int", @"3", @"Number of extra items to render above and below the visible rows. Default: 3.", null, false, false, false, @"FlareVirtualizer"),
+            },
+            new ApiMethodInfo[]
+            {
+                new ApiMethodInfo(@"OnVirtualWindowGeometry", @"OnVirtualWindowGeometry(int start, int end, double beforeHeight, double afterHeight, double estimatedRowHeight)", @"Task", null, @"Invoked from JS with the item window and spacer heights computed from the measured heights of the rendered items.",
+                    new ApiMethodParameter[]
+                    {
+                        new ApiMethodParameter(@"start", @"int", @"Index of the first item to render."),
+                        new ApiMethodParameter(@"end", @"int", @"Exclusive index of the last item to render."),
+                        new ApiMethodParameter(@"beforeHeight", @"double", @"Height in pixels of the spacer above the window."),
+                        new ApiMethodParameter(@"afterHeight", @"double", @"Height in pixels of the spacer below the window."),
+                        new ApiMethodParameter(@"estimatedRowHeight", @"double", @"Current height estimate in pixels for items not measured yet."),
+                    }),
+            },
+            new string[]
+            {
                 @"ComponentBase",
                 @"object",
             },
@@ -12433,6 +12473,29 @@ public static class ComponentApiRegistry
                 @"FlareTimeSpanPicker",
                 @"FlareToggleButton",
                 @"FlareWeekPicker",
+            });
+
+        e[@"VirtualizationMode"] = new ApiEnumInfo(
+            @"VirtualizationMode",
+            @"Flare.Components.VirtualizationMode",
+            @"Flare.Components",
+            @"Selects the engine that renders the visible window of a virtualized list of items.",
+            null,
+            new ApiEnumMember[]
+            {
+                new ApiEnumMember(@"Auto", @"0", @"Lets the component choose: the measured scroll-driven window where it applies, and the fixed-item virtualizer (Blazor's Virtualize) on paths that need it."),
+                new ApiEnumMember(@"ScrollWindow", @"1", @"Forces the scroll-driven window that measures rendered item heights and follows the scroll position every frame. Applies where the component can measure its items; paths that cannot keep the fixed-item virtualizer."),
+                new ApiEnumMember(@"Virtualize", @"2", @"Forces the fixed-item virtualizer (Blazor's Virtualize), which places items by an estimated item size instead of measuring them. An escape hatch for content or a host the measured window misbehaves with."),
+            },
+            new string[]
+            {
+                @"FlareCombobox",
+                @"FlareDataTree",
+                @"FlareKanban",
+                @"FlareList",
+                @"FlareMultiSelect",
+                @"FlareOptionList",
+                @"FlareSelect",
             });
 
         e[@"WebPushSubscribeStatus"] = new ApiEnumInfo(
