@@ -19,6 +19,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 - **Breaking (pre-1.0):** the virtual-window methods `InitVirtualWindowAsync`, `UpdateVirtualWindowItemSizeAsync` and `DisposeVirtualWindowAsync` were removed from `IDataGridJsService`; use `IVirtualWindowJsService` instead. The JavaScript `FlareDataGrid.initVirtualWindow`/`updateVirtualWindowItemSize`/`disposeVirtualWindow` helpers were replaced by `FlareVirtualWindow`.
 - **Breaking (pre-1.0):** virtualization parameters are named consistently across components: `FlareOptionList.Virtualize` is now `Virtual`, `VirtualizeThreshold` is now `VirtualThreshold` (also on `FlareSelect`, `FlareMultiSelect` and `FlareCombobox`), `FlareGantt.Virtualize` and `FlareSchedulerTimeline.Virtualize` are now `Virtual`, and `FlareKanban.VirtualItemSize` is now `ItemSize`.
+- **Breaking (pre-1.0):** `DataGridVirtualizationMode` is replaced by the shared `VirtualizationMode` on `FlareDataGrid.VirtualMode`; `FlareDataGrid.VirtualItemSize` is now `ItemSize` (same nullable type and behavior); `DataGridConfigResolver.ResolveVirtualItemSize` is now `ResolveItemSize`.
 
 ### Notes
 

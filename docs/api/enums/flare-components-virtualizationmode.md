@@ -17,6 +17,7 @@ Selects the engine that renders the visible window of a virtualized list of item
 ## Used by components
 
 - `FlareCombobox`
+- `FlareDataGrid`
 - `FlareDataTree`
 - `FlareKanban`
 - `FlareList`

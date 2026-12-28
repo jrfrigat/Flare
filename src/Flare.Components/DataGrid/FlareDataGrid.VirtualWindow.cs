@@ -21,7 +21,7 @@ public partial class FlareDataGrid<TItem>
     // provider, row detail) keeps Blazor's Virtualize, and so does the simple branch when the caller
     // forces the fixed-item virtualizer through VirtualMode.
     private bool _useScrollWindow => _shouldVirtualize
-        && VirtualMode != DataGridVirtualizationMode.Virtualize
+        && VirtualMode != VirtualizationMode.Virtualize
         && !_hasBandedComposite
         && _effectiveGroups.Count == 0
         && !_infiniteMode

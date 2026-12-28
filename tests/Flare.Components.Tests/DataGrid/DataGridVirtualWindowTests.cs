@@ -40,7 +40,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
              .Add(x => x.Virtual, true)
              .Add(x => x.Columns, Columns());
             if (height is not null) p.Add(x => x.Height, height);
-            if (itemSize is not null) p.Add(x => x.VirtualItemSize, itemSize.Value);
+            if (itemSize is not null) p.Add(x => x.ItemSize, itemSize.Value);
             if (overscan is not null) p.Add(x => x.OverscanCount, overscan.Value);
         });
 
@@ -59,7 +59,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             p.Add(x => x.Items, data ?? Data)
              .Add(x => x.Virtual, true)
              .Add(x => x.Height, "400px")
-             .Add(x => x.VirtualItemSize, 40f)
+             .Add(x => x.ItemSize, 40f)
              .Add(x => x.OverscanCount, 5)
              .Add(x => x.EditMode, DataGridEditMode.Cell)
              .Add(x => x.Columns, EditableColumns());
@@ -146,7 +146,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, smaller)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
 
@@ -229,7 +229,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, smaller)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
 
@@ -255,7 +255,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, appended)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
 
@@ -279,7 +279,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, replacement)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
 
@@ -299,7 +299,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, new List<Row>())
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
         Assert.Equal("0", WindowAttribute(cut, "data-flare-window-total"));
@@ -308,7 +308,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, Data)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
         Assert.Equal("1000", WindowAttribute(cut, "data-flare-window-total"));
@@ -326,7 +326,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, new List<Row>())
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
         Assert.Equal("0", WindowAttribute(cut, "data-flare-window-total"));
@@ -335,7 +335,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, Data)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
         Assert.Equal("1000", WindowAttribute(cut, "data-flare-window-total"));
@@ -354,7 +354,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, smaller)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
 
@@ -371,7 +371,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, tiny)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.Columns, Columns()));
         Assert.Equal("10", WindowAttribute(cut, "data-flare-window-total"));
@@ -408,7 +408,7 @@ public sealed class DataGridVirtualWindowTests : FlareTestContext
             .Add(x => x.Items, appended)
             .Add(x => x.Virtual, true)
             .Add(x => x.Height, "400px")
-            .Add(x => x.VirtualItemSize, 40f)
+            .Add(x => x.ItemSize, 40f)
             .Add(x => x.OverscanCount, 5)
             .Add(x => x.EditMode, DataGridEditMode.Cell)
             .Add(x => x.Columns, EditableColumns()));

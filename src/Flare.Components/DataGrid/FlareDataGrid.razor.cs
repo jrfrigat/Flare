@@ -43,7 +43,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private bool _effectiveVirtual => Virtual ?? (_provider is null && (_hasHeight || FillHeight) && _pageItems.Count > AutoVirtualizeThreshold);
     private bool _effectiveInfiniteScroll => InfiniteScroll;
     private string? _effectiveHeight => Height;
-    // Virtualize rejects a non-positive ItemSize. An explicit VirtualItemSize wins; otherwise the
+    // Virtualize rejects a non-positive ItemSize. An explicit ItemSize wins; otherwise the
     // default matches the theme row-height token the stylesheet applies at the active size and density,
     // so the virtual window and scroll extent agree with the rows actually drawn. Xs/Sm rows stay
     // content-sized, and an unreadable token falls back to a fixed estimate.
@@ -51,7 +51,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private const float DenseFallbackVirtualItemSize = 28f;
     private const int DefaultOverscanCount = 20;
     private const int DenseOverscanCount = 10;
-    private float _effectiveVirtualItemSize => VirtualItemSize > 0 ? VirtualItemSize.Value : DefaultVirtualItemSize;
+    private float _effectiveVirtualItemSize => ItemSize > 0 ? ItemSize.Value : DefaultVirtualItemSize;
     private float DefaultVirtualItemSize
     {
         get

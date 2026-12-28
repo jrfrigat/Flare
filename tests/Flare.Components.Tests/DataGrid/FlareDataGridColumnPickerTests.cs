@@ -477,7 +477,7 @@ public class FlareDataGridColumnPickerTests : FlareTestContext
     public void Virtual_WithoutItemSize_RendersWithoutThrowing()
     {
         // Virtualize throws on a non-positive ItemSize; the grid must supply a default row height
-        // when VirtualItemSize is left unset.
+        // when ItemSize is left unset.
         var data = Enumerable.Range(1, 100).Select(i => new GroupedPerson($"R{i}", "C", i)).ToList();
         var cut = Render<FlareDataGrid<GroupedPerson>>(p => p
             .Add(x => x.Items, data.AsEnumerable())

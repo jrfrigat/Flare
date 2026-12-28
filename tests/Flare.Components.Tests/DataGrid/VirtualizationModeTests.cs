@@ -7,7 +7,7 @@ namespace Flare.Components.Tests;
 /// default, or the fixed-item Blazor Virtualize as an escape hatch. Branches that always virtualize
 /// through Blazor Virtualize ignore the scroll-window choice.
 /// </summary>
-public sealed class DataGridVirtualizationModeTests : FlareTestContext
+public sealed class VirtualizationModeTests : FlareTestContext
 {
     private sealed record Row(string Name, int Qty);
 
@@ -39,13 +39,13 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
     };
 
     private static void AddSimpleGrid(ComponentParameterCollectionBuilder<FlareDataGrid<Row>> p,
-        DataGridVirtualizationMode? mode, IEnumerable<Row>? data = null,
+        VirtualizationMode? mode, IEnumerable<Row>? data = null,
         DataGridEditMode editMode = DataGridEditMode.None, RenderFragment? grouping = null)
     {
         p.Add(x => x.Items, data ?? Data)
          .Add(x => x.Virtual, true)
          .Add(x => x.Height, "400px")
-         .Add(x => x.VirtualItemSize, 40f)
+         .Add(x => x.ItemSize, 40f)
          .Add(x => x.OverscanCount, 5)
          .Add(x => x.Columns, Columns(editMode != DataGridEditMode.None));
         if (mode is not null) p.Add(x => x.VirtualMode, mode.Value);
@@ -53,7 +53,7 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
         if (grouping is not null) p.Add(x => x.Grouping, grouping);
     }
 
-    private IRenderedComponent<FlareDataGrid<Row>> RenderGrid(DataGridVirtualizationMode? mode,
+    private IRenderedComponent<FlareDataGrid<Row>> RenderGrid(VirtualizationMode? mode,
         IEnumerable<Row>? data = null, DataGridEditMode editMode = DataGridEditMode.None)
         => Render<FlareDataGrid<Row>>(p => AddSimpleGrid(p, mode, data, editMode));
 
@@ -75,7 +75,7 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
             .GetAttribute("data-flare-window-total"));
         Assert.Equal(15, RowCount(byDefault));
 
-        var auto = RenderGrid(DataGridVirtualizationMode.Auto);
+        var auto = RenderGrid(VirtualizationMode.Auto);
         Assert.True(HasScrollWindow(auto));
         Assert.Equal(15, RowCount(auto));
     }
@@ -83,7 +83,7 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
     [Fact]
     public void ScrollWindow_ForcesTheMeasuredScrollWindow()
     {
-        var cut = RenderGrid(DataGridVirtualizationMode.ScrollWindow);
+        var cut = RenderGrid(VirtualizationMode.ScrollWindow);
         Assert.True(HasScrollWindow(cut));
         Assert.Equal("0", cut.Find("tr[data-flare-virtual-spacer='before']")
             .GetAttribute("data-flare-window-start"));
@@ -93,7 +93,7 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
     [Fact]
     public void Virtualize_ForcesTheFixedItemVirtualizerOnTheSimplePath()
     {
-        var cut = RenderGrid(DataGridVirtualizationMode.Virtualize);
+        var cut = RenderGrid(VirtualizationMode.Virtualize);
         Assert.False(HasScrollWindow(cut));
         // Older TFMs render the whole set before JS measures; the point here is the engine, not the window size.
         Assert.True(RowCount(cut) > 0, "The fixed-item virtualizer renders rows.");
@@ -105,7 +105,7 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
     {
         var rows = Data.Take(100).ToList();
         var cut = Render<FlareDataGrid<Row>>(p =>
-            AddSimpleGrid(p, DataGridVirtualizationMode.ScrollWindow, rows, grouping: Grouping()));
+            AddSimpleGrid(p, VirtualizationMode.ScrollWindow, rows, grouping: Grouping()));
 
         Assert.False(HasScrollWindow(cut));
         Assert.NotEmpty(cut.FindAll($"tr.{Css.Classes.DataGrid.GroupHeader}"));
@@ -114,17 +114,17 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
     [Fact]
     public async Task SwitchingModesAtRuntime_SwapsTheRendererAndDropsTheOldGeometry()
     {
-        var cut = RenderGrid(DataGridVirtualizationMode.Auto);
+        var cut = RenderGrid(VirtualizationMode.Auto);
         Assert.True(HasScrollWindow(cut));
         await cut.InvokeAsync(() => cut.Instance.OnVirtualWindowGeometry(400, 420, 16000, 23200, 40d));
         Assert.Equal("400", cut.Find("tr[data-flare-virtual-spacer='before']")
             .GetAttribute("data-flare-window-start"));
 
-        cut.Render(p => AddSimpleGrid(p, DataGridVirtualizationMode.Virtualize));
+        cut.Render(p => AddSimpleGrid(p, VirtualizationMode.Virtualize));
         Assert.False(HasScrollWindow(cut));
         Assert.True(RowCount(cut) > 0);
 
-        cut.Render(p => AddSimpleGrid(p, DataGridVirtualizationMode.ScrollWindow));
+        cut.Render(p => AddSimpleGrid(p, VirtualizationMode.ScrollWindow));
         Assert.True(HasScrollWindow(cut));
         Assert.Equal("0", cut.Find("tr[data-flare-virtual-spacer='before']")
             .GetAttribute("data-flare-window-start"));
@@ -134,8 +134,8 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
     [Fact]
     public void SortingAfterSwitchingFromVirtualizeToScrollWindow_DoesNotThrow()
     {
-        var cut = RenderGrid(DataGridVirtualizationMode.Virtualize);
-        cut.Render(p => AddSimpleGrid(p, DataGridVirtualizationMode.ScrollWindow));
+        var cut = RenderGrid(VirtualizationMode.Virtualize);
+        cut.Render(p => AddSimpleGrid(p, VirtualizationMode.ScrollWindow));
 
         cut.Find($"th.{Css.Classes.DataGrid.ThSortable}").Click();
 
@@ -146,7 +146,7 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
     [Fact]
     public async Task VirtualizeMode_CellEditorOpensAndTabStaysInTheRenderedRow()
     {
-        var cut = RenderGrid(DataGridVirtualizationMode.Virtualize, Data.Take(100).ToList(), DataGridEditMode.Cell);
+        var cut = RenderGrid(VirtualizationMode.Virtualize, Data.Take(100).ToList(), DataGridEditMode.Cell);
         await cut.InvokeAsync(() => cut.Instance.HandleCellActivatedAsync(0, 0, 1, false, false, false, false));
         Assert.Equal("R1", EditorValue(cut));
 
@@ -161,11 +161,11 @@ public sealed class DataGridVirtualizationModeTests : FlareTestContext
     public void VirtualizeMode_ReplacingItemsWithAppendedRows_KeepsRendering()
     {
         var initial = Data.Take(100).ToList();
-        var cut = RenderGrid(DataGridVirtualizationMode.Virtualize, initial);
+        var cut = RenderGrid(VirtualizationMode.Virtualize, initial);
         var appended = new List<Row>(initial);
         appended.AddRange(Enumerable.Range(101, 50).Select(i => new Row($"R{i}", i)));
 
-        cut.Render(p => AddSimpleGrid(p, DataGridVirtualizationMode.Virtualize, appended));
+        cut.Render(p => AddSimpleGrid(p, VirtualizationMode.Virtualize, appended));
 
         Assert.False(HasScrollWindow(cut));
         Assert.Equal("150", cut.Find("table").GetAttribute("aria-rowcount"));

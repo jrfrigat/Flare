@@ -25,9 +25,9 @@
 | `Rows` | `IReadOnlyList<ComboboxRow<TItem>>` | `` | Parameter | Yes | The header+option rows to render, already ordered and grouped (from the engine's cached projection). |
 | `ShowCheck` | `bool` | `false` | Parameter |  | Renders a trailing check mark on the selected option (single-select). |
 | `ShowCheckbox` | `bool` | `false` | Parameter |  | Renders a leading visual checkbox on each option (multi-select). |
+| `Virtual` | `bool` | `false` | Parameter |  | Enables virtualized rendering above VirtualThreshold when not grouped. |
 | `VirtualMode` | `VirtualizationMode` | `VirtualizationMode.Auto` | Parameter |  | Selects the virtualizer engine when the list virtualizes. The default, Auto, and ScrollWindow use the measured scroll-driven window; Virtualize forces the fixed-item virtualizer as an escape hatch. |
-| `Virtualize` | `bool` | `false` | Parameter |  | Enables virtualized rendering above VirtualizeThreshold when not grouped. |
-| `VirtualizeThreshold` | `int` | `50` | Parameter |  | Option count above which virtualized rendering kicks in. Default: 50. |
+| `VirtualThreshold` | `int` | `50` | Parameter |  | Option count above which virtualized rendering kicks in. Default: 50. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |

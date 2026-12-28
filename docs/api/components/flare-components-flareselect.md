@@ -30,7 +30,7 @@ Single-value dropdown over a list of items: a select-only combobox by default, o
 | `Value` | `TValue?` | `` | Parameter |  | Currently selected value (supports @bind-Value). |
 | `ValueChanged` | `EventCallback<TValue?>` | `` | Callback |  | Callback invoked when the selection changes, enabling @bind-Value. |
 | `VirtualMode` | `VirtualizationMode` | `VirtualizationMode.Auto` | Parameter |  | Selects the virtualizer engine when the dropdown virtualizes. The default, Auto, and ScrollWindow use the measured scroll-driven window; Virtualize forces the fixed-item virtualizer as an escape hatch. |
-| `VirtualizeThreshold` | `int` | `50` | Parameter |  | Option count above which the dropdown virtualizes (when not grouped). Default: 50. |
+| `VirtualThreshold` | `int` | `50` | Parameter |  | Option count above which the dropdown virtualizes (when not grouped). Default: 50. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Disabled` | `bool` | `false` | Parameter |  | Disables the field (no input, dimmed). Inherited from `FlareFieldBase`. |

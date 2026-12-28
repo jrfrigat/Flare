@@ -6,7 +6,7 @@
 <FlareStack Gap="FlareSpacing.Medium">
     <FlareStack Row Wrap Gap="FlareSpacing.Medium" MaxWidth="24rem">
         <FlareStack FlexGrow="1" FlexBasis="0" MinWidth="14rem">
-            <FlareSelect TValue="DataGridVirtualizationMode" @bind-Value="_mode" Items="_modes"
+            <FlareSelect TValue="VirtualizationMode" @bind-Value="_mode" Items="_modes"
                          ItemLabel="ModeLabel" Label="@GalleryStrings.DataGrid_VirtualMode" />
         </FlareStack>
     </FlareStack>
@@ -29,15 +29,15 @@
         ["Northgate", "Harbour Logistics Terminal", "Old Mill", "Airport Cargo Hub",
          "Riverside Cold Storage", "Summit", "Depot 7"];
 
-    private static readonly DataGridVirtualizationMode[] _modes =
-        [DataGridVirtualizationMode.Auto, DataGridVirtualizationMode.ScrollWindow, DataGridVirtualizationMode.Virtualize];
+    private static readonly VirtualizationMode[] _modes =
+        [VirtualizationMode.Auto, VirtualizationMode.ScrollWindow, VirtualizationMode.Virtualize];
 
-    private DataGridVirtualizationMode _mode = DataGridVirtualizationMode.Auto;
+    private VirtualizationMode _mode = VirtualizationMode.Auto;
 
-    private static string ModeLabel(DataGridVirtualizationMode mode) => mode switch
+    private static string ModeLabel(VirtualizationMode mode) => mode switch
     {
-        DataGridVirtualizationMode.ScrollWindow => GalleryStrings.DataGrid_VirtualModeScrollWindow,
-        DataGridVirtualizationMode.Virtualize => GalleryStrings.DataGrid_VirtualModeVirtualize,
+        VirtualizationMode.ScrollWindow => GalleryStrings.DataGrid_VirtualModeScrollWindow,
+        VirtualizationMode.Virtualize => GalleryStrings.DataGrid_VirtualModeVirtualize,
         _ => GalleryStrings.DataGrid_VirtualModeAuto,
     };
 

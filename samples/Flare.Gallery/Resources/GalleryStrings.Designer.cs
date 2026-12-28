@@ -3486,7 +3486,7 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Ищет локализованную строку, похожую на VirtualMode picks the engine: the measured scroll window keeps wrapped rows steady, while Virtualize is an escape hatch that places rows by VirtualItemSize..
+        ///   Ищет локализованную строку, похожую на VirtualMode picks the engine: the measured scroll window keeps wrapped items steady, while Virtualize is an escape hatch that places items by ItemSize..
         /// </summary>
         public static string DataGrid_VirtualModeHint {
             get {

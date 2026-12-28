@@ -76,25 +76,25 @@ public partial class FlareDataGrid<TItem>
     /// <see cref="Items"/> with a new list that keeps the existing rows in place and appends new rows
     /// keeps the measured heights and the scroll position, so a streamed result grows without flashing
     /// the first rows. Set <see cref="VirtualMode"/> to
-    /// <see cref="DataGridVirtualizationMode.Virtualize"/> to force the fixed-item virtualizer on that
+    /// <see cref="VirtualizationMode.Virtualize"/> to force the fixed-item virtualizer on that
     /// path instead.
     /// </para>
     /// </summary>
     [Parameter] public bool? Virtual { get; set; }
     /// <summary>
     /// Which virtualizer renders the rows when the grid virtualizes. The default,
-    /// <see cref="DataGridVirtualizationMode.Auto"/>, keeps the measured scroll-driven window on the
+    /// <see cref="VirtualizationMode.Auto"/>, keeps the measured scroll-driven window on the
     /// simple client-side path and the fixed-item virtualizer (<c>Virtualize</c>) everywhere else;
-    /// <see cref="DataGridVirtualizationMode.Virtualize"/> forces the fixed-item virtualizer on the
+    /// <see cref="VirtualizationMode.Virtualize"/> forces the fixed-item virtualizer on the
     /// simple path too as an escape hatch, and
-    /// <see cref="DataGridVirtualizationMode.ScrollWindow"/> forces the measured window where it
+    /// <see cref="VirtualizationMode.ScrollWindow"/> forces the measured window where it
     /// applies.
     /// <para>
     /// Grouping, banded composite records, row details, infinite scroll and an
     /// <see cref="ItemsProvider"/> always use the fixed-item virtualizer, whichever mode is set.
     /// </para>
     /// </summary>
-    [Parameter] public DataGridVirtualizationMode VirtualMode { get; set; } = DataGridVirtualizationMode.Auto;
+    [Parameter] public VirtualizationMode VirtualMode { get; set; } = VirtualizationMode.Auto;
     /// <summary>
     /// Accumulates rows chunk by chunk as the user reaches the bottom, instead of paging. No pager is
     /// shown: this is a paging strategy of its own and it replaces <see cref="PageSize"/>'s.
@@ -158,7 +158,7 @@ public partial class FlareDataGrid<TItem>
     ///   <item><description><c>&gt; 0</c>: fixed starting estimate and item height for the provider and other fixed-item virtual paths - faster rendering, use when all rows have the same height.</description></item>
     /// </list>
     /// </summary>
-    [Parameter] public float? VirtualItemSize { get; set; }
+    [Parameter] public float? ItemSize { get; set; }
     /// <summary>
     /// Number of extra rows to render above/below the visible area (also fetched for <see cref="ItemsProvider"/>).
     /// On the in-memory client-side path the window re-centres with at least this many rows on each side of

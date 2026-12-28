@@ -20,6 +20,7 @@
 
 - **Ломающее изменение (до 1.0):** методы виртуального окна `InitVirtualWindowAsync`, `UpdateVirtualWindowItemSizeAsync` и `DisposeVirtualWindowAsync` удалены из `IDataGridJsService`; вместо них используйте `IVirtualWindowJsService`. JS-хелперы `FlareDataGrid.initVirtualWindow`/`updateVirtualWindowItemSize`/`disposeVirtualWindow` заменены на `FlareVirtualWindow`.
 - **Ломающее изменение (до 1.0):** параметры виртуализации названы единообразно во всех компонентах: `FlareOptionList.Virtualize` теперь `Virtual`, `VirtualizeThreshold` теперь `VirtualThreshold` (также в `FlareSelect`, `FlareMultiSelect` и `FlareCombobox`), `FlareGantt.Virtualize` и `FlareSchedulerTimeline.Virtualize` теперь `Virtual`, а `FlareKanban.VirtualItemSize` теперь `ItemSize`.
+- **Ломающее изменение (до 1.0):** `DataGridVirtualizationMode` заменен общим `VirtualizationMode` у `FlareDataGrid.VirtualMode`; `FlareDataGrid.VirtualItemSize` теперь `ItemSize` (тот же nullable-тип и поведение); `DataGridConfigResolver.ResolveVirtualItemSize` теперь `ResolveItemSize`.
 
 ### Примечания
 

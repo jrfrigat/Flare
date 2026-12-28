@@ -24,7 +24,7 @@ public static class DataGridConfigResolver
         grouped?.Threshold ?? flat ?? defaultVal;
 
     /// <summary>Resolves the fixed row height (px) used by the virtualizer.</summary>
-    public static float ResolveVirtualItemSize(float? flat, DataGridVirtualization? grouped, float defaultVal = 44f) =>
+    public static float ResolveItemSize(float? flat, DataGridVirtualization? grouped, float defaultVal = 44f) =>
         grouped?.ItemSize ?? flat ?? defaultVal;
 
     /// <summary>Resolves how many extra rows the virtualizer renders outside the viewport.</summary>
