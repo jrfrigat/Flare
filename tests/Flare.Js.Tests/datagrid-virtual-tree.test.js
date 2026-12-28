@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import {
     appendRows, buildTree, ensureRowStorage, rowsBefore, treeAdd, treeSum,
-} from '../../src/Flare.Components/wwwroot/js/flare-datagrid-virtual-tree.js';
+} from '../../src/Flare.Components/wwwroot/js/flare-virtual-tree.js';
 
 function stateFor(total, fill = 0) {
     const state = {

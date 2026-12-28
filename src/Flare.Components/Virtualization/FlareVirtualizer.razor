@@ -1,0 +1,137 @@
+@namespace Flare.Components
+@typeparam TItem
+@attribute [Microsoft.AspNetCore.Components.CascadingTypeParameter(nameof(TItem))]
+@implements IAsyncDisposable
+@inject Flare.Components.Services.IVirtualWindowJsService VirtualWindow
+
+@* Fragment-style virtualizer: place it inside a scrollable container the way Blazor's Virtualize is
+   placed. It renders the before spacer, one wrapper element per item in the window and the after
+   spacer as siblings. The engine measures the rendered wrappers between the spacers, so the item
+   template can render arbitrary content and items of different heights keep stable positions. *@
+@{
+    var window = _state.GetWindow(_total, ItemSize, overscan, heightCss: null);
+    _state.RecordRendered(window);
+    var items = Items;
+    var template = ItemTemplate;
+}
+<div @ref="_beforeRef"
+     aria-hidden="true"
+     data-flare-virtual-spacer="before"
+     data-flare-window-start="@window.Start"
+     data-flare-window-total="@window.Total"
+     data-flare-window-overscan="@overscan"
+     data-flare-window-revision="@_dataRevision"
+     style="@SpacerStyle(window.BeforeHeight)"></div>
+@if (template is not null && items is not null)
+{
+    @for (var i = window.Start; i < window.End; i++)
+    {
+        <div role="presentation" data-flare-virtual-item>@template(items[i])</div>
+    }
+}
+<div aria-hidden="true"
+     data-flare-virtual-spacer="after"
+     style="@SpacerStyle(window.AfterHeight)"></div>
+
+@code {
+    /// <summary>Items to render inside the window. The component reads them by index and never
+    /// copies the list; a new list reference that only appends items keeps the measured heights
+    /// and the scroll position.</summary>
+    [Parameter] public IReadOnlyList<TItem>? Items { get; set; }
+
+    /// <summary>Template rendered for each item in the window. The template may output any markup;
+    /// every item is wrapped in a presentation element whose height the window measures.</summary>
+    [Parameter] public RenderFragment<TItem>? ItemTemplate { get; set; }
+
+    /// <summary>Starting height estimate of one item in pixels, used for items not measured yet and
+    /// for the initial window before the browser reports measurements. Default: 50.</summary>
+    [Parameter] public float ItemSize { get; set; } = 50f;
+
+    /// <summary>Number of extra items to render above and below the visible rows. Default: 3.</summary>
+    [Parameter] public int OverscanCount { get; set; } = 3;
+
+    private readonly VirtualWindowState _state = new();
+    private ElementReference _beforeRef;
+    private DotNetObjectReference<FlareVirtualizer<TItem>>? _ref;
+    private bool _attached;
+    private float _attachedItemSize;
+    private int _dataRevision;
+    private IReadOnlyList<TItem>? _lastItems;
+
+    private int _total => Items?.Count ?? 0;
+    private int overscan => OverscanCount > 0 ? OverscanCount : 0;
+
+    protected override void OnParametersSet()
+    {
+        var items = Items;
+        if (ReferenceEquals(items, _lastItems)) return;
+        if (VirtualWindowState.IsAppendOnly(_lastItems, items))
+        {
+            _lastItems = items;
+            return;
+        }
+        if (_lastItems is not null || items is not null) _dataRevision++;
+        _lastItems = items;
+    }
+
+    private static string SpacerStyle(double height)
+    {
+        if (!double.IsFinite(height) || height <= 0d) height = 0d;
+        return FormattableString.Invariant($"height:{height:0.##}px;flex:none");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender && _attached && float.IsFinite(ItemSize)
+            && Math.Abs(_attachedItemSize - ItemSize) <= 0.01f)
+            return;
+        try
+        {
+            if (!_attached)
+            {
+                _ref ??= DotNetObjectReference.Create(this);
+                await VirtualWindow.InitAsync(_beforeRef, _ref, ItemSize);
+                _attached = true;
+                _attachedItemSize = ItemSize;
+            }
+            else if (!float.IsFinite(ItemSize) || Math.Abs(_attachedItemSize - ItemSize) > 0.01f)
+            {
+                await VirtualWindow.UpdateItemSizeAsync(_beforeRef, ItemSize);
+                _attachedItemSize = ItemSize;
+            }
+        }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        catch (JSException) { }
+    }
+
+    /// <summary>Invoked from JS with the item window and spacer heights computed from the measured
+    /// heights of the rendered items.</summary>
+    /// <param name="start">Index of the first item to render.</param>
+    /// <param name="end">Exclusive index of the last item to render.</param>
+    /// <param name="beforeHeight">Height in pixels of the spacer above the window.</param>
+    /// <param name="afterHeight">Height in pixels of the spacer below the window.</param>
+    /// <param name="estimatedRowHeight">Current height estimate in pixels for items not measured yet.</param>
+    [JSInvokable]
+    public Task OnVirtualWindowGeometry(int start, int end, double beforeHeight, double afterHeight, double estimatedRowHeight)
+        => InvokeAsync(() =>
+        {
+            if (_state.ApplyGeometry(start, end, beforeHeight, afterHeight, estimatedRowHeight, _total))
+                StateHasChanged();
+        });
+
+    /// <summary>Detaches the scroll-driven window from the browser.</summary>
+    public async ValueTask DisposeAsync()
+    {
+        if (_attached)
+        {
+            try { await VirtualWindow.DisposeAsync(_beforeRef); }
+            catch (InvalidOperationException) { }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+            _attached = false;
+        }
+        _ref?.Dispose();
+        _ref = null;
+    }
+}

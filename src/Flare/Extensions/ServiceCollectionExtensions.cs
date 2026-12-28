@@ -127,6 +127,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Flare.Components.Services.IInfiniteScrollJsService, Flare.Components.Services.InfiniteScrollJsService>();
         services.AddScoped<Flare.Components.Services.ITocJsService, Flare.Components.Services.TocJsService>();
         services.AddScoped<Flare.Components.Services.IDataGridJsService, Flare.Components.Services.DataGridJsService>();
+        services.AddScoped<Flare.Components.Services.IVirtualWindowJsService, Flare.Components.Services.VirtualWindowJsService>();
 
         return services;
     }

@@ -12,8 +12,10 @@
 import { all, listen, registry, scrollParent } from './flare-dom.js';
 import { startDrag } from './flare-drag.js';
 import { FlareDataGridVirtualWindow } from './flare-datagrid-virtual-window.js';
+import { FlareVirtualWindow } from './flare-virtual-window.js';
 import { FlareDataGridCellInteractions } from './flare-datagrid-cell-interactions.js';
 export { flareTimeColumns } from './flare-time-columns.js';
+export { FlareVirtualWindow };
 
 export const flareOtp = {
     focus: function (el) {

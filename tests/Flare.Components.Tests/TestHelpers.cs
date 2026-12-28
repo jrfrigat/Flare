@@ -231,5 +231,6 @@ public class FlareTestContext : BunitContext
         Services.AddScoped<Flare.Components.Services.IInfiniteScrollJsService, Flare.Components.Services.InfiniteScrollJsService>();
         Services.AddScoped<Flare.Components.Services.ITocJsService, Flare.Components.Services.TocJsService>();
         Services.AddScoped<Flare.Components.Services.IDataGridJsService, Flare.Components.Services.DataGridJsService>();
+        Services.AddScoped<Flare.Components.Services.IVirtualWindowJsService, Flare.Components.Services.VirtualWindowJsService>();
     }
 }
