@@ -6,6 +6,7 @@
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @using Microsoft.AspNetCore.Components.Rendering
 @inject Flare.Components.Services.IDataGridJsService Grid
+@inject Flare.Components.Services.IVirtualWindowJsService VirtualWindow
 @inject IFlareDownload Download
 @inject IFlareClipboard Clipboard
 @inject IBrowserStorage Storage
@@ -97,7 +98,8 @@
                @onkeydown="HandleGridKeyDown">
             <thead data-flare-drop="@ColumnZone"
                    data-flare-drag-group="@ColumnZone"
-                   data-flare-drop-placement="between">
+                   data-flare-drop-placement="between"
+                   data-flare-virtual-header>
                 @if (_hasBandedComposite)
                 {
                     @RenderBandedCompositeHead()

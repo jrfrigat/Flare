@@ -39,19 +39,6 @@ public sealed class DataGridJsService : FlareJsModule, IDataGridJsService
         InvokeVoidAsync("FlareDataGrid.disposeInfinite", sentinel);
 
     /// <inheritdoc />
-    public ValueTask InitVirtualWindowAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
-        ElementReference wrapper, DotNetObjectReference<T> dotNetRef, float itemSize) where T : class
-        => InvokeVoidAsync("FlareDataGrid.initVirtualWindow", wrapper, dotNetRef, itemSize);
-
-    /// <inheritdoc />
-    public ValueTask UpdateVirtualWindowItemSizeAsync(ElementReference wrapper, float itemSize) =>
-        InvokeVoidAsync("FlareDataGrid.updateVirtualWindowItemSize", wrapper, itemSize);
-
-    /// <inheritdoc />
-    public ValueTask DisposeVirtualWindowAsync(ElementReference wrapper) =>
-        InvokeVoidAsync("FlareDataGrid.disposeVirtualWindow", wrapper);
-
-    /// <inheritdoc />
     public ValueTask InitCellInteractionsAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] T>(
         ElementReference table, DotNetObjectReference<T> dotNetRef) where T : class
         => InvokeVoidAsync("FlareDataGrid.initCellInteractions", table, dotNetRef);
