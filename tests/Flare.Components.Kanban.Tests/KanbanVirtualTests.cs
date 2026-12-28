@@ -53,13 +53,26 @@ public sealed class KanbanVirtualTests : FlareTestContext
         var cut = RenderBoard(true, _ => { });
 
         Assert.Contains(Css.Classes.Kanban.Virtual, cut.Find("[role=group]").ClassName);
-        // How many cards a Virtualize renders with no browser to measure differs between runtimes; the
-        // window itself is measured in the browser suite.
+        // The default mode uses the measured scroll-driven window; the browser suite measures it.
+        Assert.Equal(2, cut.FindComponents<FlareVirtualizer<KanbanCard>>().Count);
+        Assert.Empty(cut.FindComponents<Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<KanbanCard>>());
+    }
+
+    [Fact]
+    public void AVirtualBoardCanForceTheFixedItemVirtualizer()
+    {
+        var cut = Render<FlareKanban>(p => p
+            .Add(x => x.Columns, _columns)
+            .Add(x => x.Cards, ManyCards())
+            .Add(x => x.Virtual, true)
+            .Add(x => x.VirtualMode, VirtualizationMode.Virtualize));
+
         Assert.Equal(2, cut.FindComponents<Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<KanbanCard>>().Count);
+        Assert.Empty(cut.FindComponents<FlareVirtualizer<KanbanCard>>());
     }
 
     // The same Cards reference means the same column lists: a board re-render for its own reasons must not
-    // hand Virtualize new Items and make every column load its window again.
+    // hand the virtualizer new Items and make every column load its window again.
     [Fact]
     public void AReRenderWithTheSameCardsKeepsTheColumnItemLists()
     {
@@ -68,8 +81,8 @@ public sealed class KanbanVirtualTests : FlareTestContext
             .Add(x => x.Columns, _columns)
             .Add(x => x.Cards, cards)
             .Add(x => x.Virtual, true));
-        ICollection<KanbanCard>?[] Items() => cut
-            .FindComponents<Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<KanbanCard>>()
+        IReadOnlyList<KanbanCard>?[] Items() => cut
+            .FindComponents<FlareVirtualizer<KanbanCard>>()
             .Select(v => v.Instance.Items)
             .ToArray();
 

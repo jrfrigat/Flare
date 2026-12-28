@@ -183,4 +183,32 @@ public class FlareOptionListTests : FlareTestContext
 
         Assert.True(cut.Find($".{Css.Classes.Listbox.Root}").HasAttribute("aria-multiselectable"));
     }
+
+    [Fact]
+    public void AutoVirtualMode_RendersTheScrollWindowAboveThreshold()
+    {
+        var rows = Rows(Enumerable.Range(0, 80).Select(i => $"Option {i}").ToArray());
+        var cut = Render<FlareOptionList<string>>(p => p
+            .Add(x => x.Rows, rows)
+            .Add(x => x.Virtualize, true)
+            .Add(x => x.VirtualizeThreshold, 50));
+
+        Assert.NotEmpty(cut.FindAll("[data-flare-virtual-spacer='before']"));
+        Assert.Equal("80", cut.Find("[data-flare-virtual-spacer='before']").GetAttribute("data-flare-window-total"));
+        Assert.Empty(cut.FindComponents<Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<ComboboxRow<string>>>());
+    }
+
+    [Fact]
+    public void VirtualizeVirtualMode_KeepsTheFixedItemVirtualizer()
+    {
+        var rows = Rows(Enumerable.Range(0, 80).Select(i => $"Option {i}").ToArray());
+        var cut = Render<FlareOptionList<string>>(p => p
+            .Add(x => x.Rows, rows)
+            .Add(x => x.Virtualize, true)
+            .Add(x => x.VirtualizeThreshold, 50)
+            .Add(x => x.VirtualMode, VirtualizationMode.Virtualize));
+
+        Assert.Empty(cut.FindAll("[data-flare-virtual-spacer='before']"));
+        Assert.Single(cut.FindComponents<Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<ComboboxRow<string>>>());
+    }
 }

@@ -85,4 +85,31 @@ public class FlareDataTreeExtendedTests : FlareTestContext
 
         Assert.NotEmpty(cut.FindAll($".{Css.Classes.TreeView.VTree}"));
     }
+
+    [Fact]
+    public void AutoVirtualMode_RendersTheScrollWindow()
+    {
+        var items = new[] { "Root", "Leaf" };
+        var cut = Render<FlareDataTree<string>>(p => p
+            .Add(x => x.Items, items)
+            .Add(x => x.KeySelector, (Func<string, object>)(s => s)));
+
+        Assert.NotEmpty(cut.FindAll("[data-flare-virtual-spacer='before']"));
+        Assert.Equal(2, cut.FindAll("[data-flare-virtual-item]").Count);
+        Assert.Equal(2, cut.FindAll("[role='treeitem']").Count);
+    }
+
+    [Fact]
+    public void VirtualizeVirtualMode_KeepsTheFixedItemVirtualizer()
+    {
+        var items = new[] { "Root", "Leaf" };
+        var cut = Render<FlareDataTree<string>>(p => p
+            .Add(x => x.Items, items)
+            .Add(x => x.KeySelector, (Func<string, object>)(s => s))
+            .Add(x => x.VirtualMode, VirtualizationMode.Virtualize));
+
+        Assert.Empty(cut.FindAll("[data-flare-virtual-spacer='before']"));
+        Assert.Equal(2, cut.FindAll("[role='treeitem']").Count);
+        Assert.NotEmpty(cut.FindComponents<Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<VirtualTreeNode<string>>>());
+    }
 }

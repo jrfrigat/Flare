@@ -130,6 +130,7 @@
                                  ShowCheck
                                  OptionClass="@Css.Classes.Select.Option"
                                  Virtualize
+                                 VirtualMode="@VirtualMode"
                                  VirtualizeThreshold="VirtualizeThreshold"
                                  AriaLabelledBy="@(_hasLabel ? _labelId : null)"
                                  OnSelect="HandleSelectAsync"
@@ -213,6 +214,14 @@
 
     /// <summary>Option count above which the dropdown virtualizes (when not grouped). Default: 50.</summary>
     [Parameter] public int VirtualizeThreshold { get; set; } = 50;
+
+    /// <summary>
+    /// Selects the virtualizer engine when the dropdown virtualizes. The default,
+    /// <see cref="VirtualizationMode.Auto"/>, and <see cref="VirtualizationMode.ScrollWindow"/> use
+    /// the measured scroll-driven window; <see cref="VirtualizationMode.Virtualize"/> forces the
+    /// fixed-item virtualizer as an escape hatch.
+    /// </summary>
+    [Parameter] public VirtualizationMode VirtualMode { get; set; } = VirtualizationMode.Auto;
 
     // Variant, Size and Typo are inherited from FlareFieldBase.
 

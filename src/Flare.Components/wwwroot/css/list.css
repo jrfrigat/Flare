@@ -76,6 +76,12 @@
 
 .flare-list-item:last-child { border-bottom: none; }
 
+/* A virtualized list wraps every item in a presentation element, so each item is the only child of
+   its wrapper: restore the divider on every rendered item that is followed by another one. */
+.flare-list > [data-flare-virtual-item]:has(~ [data-flare-virtual-item]) > .flare-list-item {
+    border-bottom: var(--flare-list-divider);
+}
+
 /* A two-line item (has supporting text) grows to the two-line height. */
 .flare-list-item:has(.flare-list-item__secondary) { min-height: var(--flare-list-item-height-two-line); }
 

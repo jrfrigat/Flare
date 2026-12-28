@@ -9,12 +9,19 @@
          style="@_containerStyle"
          role="list"
          @attributes="AdditionalAttributes">
-        <Virtualize Items="@_virtualizeItems" Context="item" OverscanCount="@OverscanCount">
-            @if (ItemTemplate is not null)
-            {
-                @ItemTemplate(item)
-            }
-        </Virtualize>
+        @if (VirtualMode == VirtualizationMode.Virtualize)
+        {
+            <Virtualize Items="@_virtualizeItems" Context="item" OverscanCount="@OverscanCount">
+                @if (ItemTemplate is not null)
+                {
+                    @ItemTemplate(item)
+                }
+            </Virtualize>
+        }
+        else
+        {
+            <FlareVirtualizer TItem="TItem" Items="@Items" ItemTemplate="@ItemTemplate" ItemSize="50f" OverscanCount="@OverscanCount" />
+        }
     </div>
 }
 else
@@ -33,8 +40,16 @@ else
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>Reduces vertical padding for a compact appearance.</summary>
     [Parameter] public bool Dense { get; set; }
-    /// <summary>Enables Blazor Virtualize for large datasets.</summary>
+    /// <summary>Enables virtualized rendering for large datasets.</summary>
     [Parameter] public bool Virtual { get; set; }
+    /// <summary>
+    /// Selects the virtualizer engine when <see cref="Virtual"/> is on. The default,
+    /// <see cref="VirtualizationMode.Auto"/>, and <see cref="VirtualizationMode.ScrollWindow"/> use
+    /// the measured scroll-driven window, which keeps the overscan around the visible items and
+    /// measures rendered item heights; <see cref="VirtualizationMode.Virtualize"/> forces the
+    /// fixed-item virtualizer as an escape hatch.
+    /// </summary>
+    [Parameter] public VirtualizationMode VirtualMode { get; set; } = VirtualizationMode.Auto;
     /// <summary>Data source when Virtual=true.</summary>
     [Parameter] public IReadOnlyList<TItem>? Items { get; set; }
     /// <summary>Template used to render each item when Virtual=true.</summary>

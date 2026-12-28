@@ -7,11 +7,12 @@ namespace Flare.Components.Tests;
 public class FlareListTests : FlareTestContext
 {
     [Fact]
-    public void VirtualizeUsesALiveIndexedViewOfReadOnlyItems()
+    public void VirtualizeFallbackUsesALiveIndexedViewOfReadOnlyItems()
     {
         var source = new List<int> { 1, 2, 3 };
         var cut = Render<FlareList<int>>(p => p
             .Add(x => x.Virtual, true)
+            .Add(x => x.VirtualMode, VirtualizationMode.Virtualize)
             .Add(x => x.Items, new ReadOnlyRows(source)));
         var child = cut.FindComponent<Virtualize<int>>();
         var view = Assert.IsAssignableFrom<IList<int>>(child.Instance.Items);
@@ -24,6 +25,19 @@ public class FlareListTests : FlareTestContext
         int[] replacement = [5, 6];
         cut.Render(p => p.Add(x => x.Items, replacement));
         Assert.Same(replacement, child.Instance.Items);
+    }
+
+    [Fact]
+    public void AutoVirtualModeUsesTheScrollWindowVirtualizer()
+    {
+        var cut = Render<FlareList<int>>(p => p
+            .Add(x => x.Virtual, true)
+            .Add(x => x.Items, new ReadOnlyRows([1, 2, 3]))
+            .Add(x => x.ItemTemplate, (RenderFragment<int>)(item => b => b.AddContent(0, item))));
+
+        Assert.NotEmpty(cut.FindAll("[data-flare-virtual-spacer='before']"));
+        Assert.Equal(3, cut.FindAll("[data-flare-virtual-item]").Count);
+        Assert.Empty(cut.FindComponents<Virtualize<int>>());
     }
 
     private sealed class ReadOnlyRows(List<int> rows) : IReadOnlyList<int>

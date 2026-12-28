@@ -26,9 +26,17 @@
     }
     else if (Virtualize && !HasHeaders(Rows) && _optionCount > VirtualizeThreshold)
     {
-        <Virtualize Items="AsCollection(Rows)" Context="row" OverscanCount="4">
-            @_renderRow(row)
-        </Virtualize>
+        if (VirtualMode == VirtualizationMode.Virtualize)
+        {
+            <Virtualize Items="AsCollection(Rows)" Context="row" OverscanCount="4">
+                @_renderRow(row)
+            </Virtualize>
+        }
+        else
+        {
+            <FlareVirtualizer TItem="ComboboxRow<TItem>" Items="Rows" ItemTemplate="@_renderRow"
+                              ItemSize="50f" OverscanCount="4" />
+        }
     }
     else
     {
@@ -69,6 +77,14 @@
 
     /// <summary>Option count above which virtualized rendering kicks in. Default: 50.</summary>
     [Parameter] public int VirtualizeThreshold { get; set; } = 50;
+
+    /// <summary>
+    /// Selects the virtualizer engine when the list virtualizes. The default,
+    /// <see cref="VirtualizationMode.Auto"/>, and <see cref="VirtualizationMode.ScrollWindow"/> use
+    /// the measured scroll-driven window; <see cref="VirtualizationMode.Virtualize"/> forces the
+    /// fixed-item virtualizer as an escape hatch.
+    /// </summary>
+    [Parameter] public VirtualizationMode VirtualMode { get; set; } = VirtualizationMode.Auto;
 
     /// <summary>Content rendered above the options (e.g. a select-all row).</summary>
     [Parameter] public RenderFragment? HeaderContent { get; set; }

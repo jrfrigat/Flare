@@ -58,11 +58,13 @@
             <div class="@Css.Classes.DataGrid.FilterMenuListScroll">
                 @* Remounting on a new search resets the scroll window, so the first matches are what
                    the user sees instead of wherever the previous list happened to be scrolled. *@
-                <Virtualize @key="_search" Items="@VisibleValues()" Context="value" ItemSize="24f" OverscanCount="8">
-                    <FlareCheckbox TValue="bool" Label="@value"
-                                   Value="@_checked.Contains(value)"
-                                   ValueChanged="@((bool on) => SetChecked(value, on))" />
-                </Virtualize>
+                <FlareVirtualizer @key="_search" TItem="string" Items="@VisibleValues()" ItemSize="24f" OverscanCount="8">
+                    <ItemTemplate Context="value">
+                        <FlareCheckbox TValue="bool" Label="@value"
+                                       Value="@_checked.Contains(value)"
+                                       ValueChanged="@((bool on) => SetChecked(value, on))" />
+                    </ItemTemplate>
+                </FlareVirtualizer>
             </div>
         </div>
 

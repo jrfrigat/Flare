@@ -186,7 +186,7 @@ public partial class DataGridFilterMenu
 
     // The distinct values, narrowed by the search text. The list is the grid's cached one, so this
     // scans the column's values only, never the rows.
-    private ICollection<string> VisibleValues()
+    private IReadOnlyList<string> VisibleValues()
     {
         if (string.IsNullOrEmpty(_search)) return _values;
         var matches = new List<string>();

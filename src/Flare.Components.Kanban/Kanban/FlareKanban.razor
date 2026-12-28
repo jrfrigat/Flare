@@ -35,8 +35,16 @@
                     <div class="@Css.Classes.Kanban.Cards" role="list" data-flare-virtual-count="@(Virtual ? colCards.Count : (int?)null)">
                         @if (Virtual)
                         {
-                            <Virtualize Items="colCards" ItemContent="RenderCard" ItemSize="VirtualItemSize"
-                                        OverscanCount="OverscanCount" />
+                            if (VirtualMode == VirtualizationMode.Virtualize)
+                            {
+                                <Virtualize Items="colCards" ItemContent="RenderCard" ItemSize="VirtualItemSize"
+                                            OverscanCount="OverscanCount" />
+                            }
+                            else
+                            {
+                                <FlareVirtualizer TItem="KanbanCard" Items="colCards" ItemTemplate="RenderCard"
+                                                  ItemSize="VirtualItemSize" OverscanCount="OverscanCount" />
+                            }
                         }
                         else
                         {
@@ -82,6 +90,15 @@
 
     /// <summary>Number of cards rendered above and below the visible ones when <see cref="Virtual"/> is on.</summary>
     [Parameter] public int OverscanCount { get; set; } = 3;
+
+    /// <summary>
+    /// Selects the virtualizer engine when <see cref="Virtual"/> is on. The default,
+    /// <see cref="VirtualizationMode.Auto"/>, and <see cref="VirtualizationMode.ScrollWindow"/> use
+    /// the measured scroll-driven window, which measures card heights and keeps the overscan around
+    /// the visible cards; <see cref="VirtualizationMode.Virtualize"/> forces the fixed-item
+    /// virtualizer as an escape hatch.
+    /// </summary>
+    [Parameter] public VirtualizationMode VirtualMode { get; set; } = VirtualizationMode.Auto;
 
     protected override string ComponentCssClass =>
         Virtual ? Css.Classes.Kanban.Root + " " + Css.Classes.Kanban.Virtual : Css.Classes.Kanban.Root;
