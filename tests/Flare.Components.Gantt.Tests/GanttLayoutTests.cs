@@ -52,7 +52,7 @@ public sealed class GanttLayoutTests : GanttTestBase
     public void Virtualized_panels_draw_only_rows_near_the_visible_part()
     {
         var rows = Enumerable.Range(0, 200).Select(i => new Node($"r{i}")).ToArray();
-        var cut = Chart(p => p.Add(x => x.Rows, rows), g => g.Add(x => x.Virtualize, true));
+        var cut = Chart(p => p.Add(x => x.Rows, rows), g => g.Add(x => x.Virtual, true));
         int Drawn() => cut.FindAll(".flare-gantt__row").Count;
 
         // Rows of 30 px: before the browser reports what is visible, the first screen with a margin is drawn, not every row.
@@ -75,7 +75,7 @@ public sealed class GanttLayoutTests : GanttTestBase
         // then, with 80 px visible from 240, the window 160-400 px is drawn, that is days 4-9.
         var cut = Chart(p => p.Add(x => x.Rows, new[] { new Node("r") })
                 .Add(x => x.Items, new[] { new Work("early", "r", Day(0), Day(0)), new Work("late", "r", Day(12), Day(12)) }),
-            g => g.Add(x => x.Virtualize, true));
+            g => g.Add(x => x.Virtual, true));
         var projections = 0;
         cut.FindComponent<FlareGanttPanel<Node, Work>>().Render(p => p.Add(x => x.ItemSpan, item =>
         {
@@ -141,7 +141,7 @@ public sealed class GanttLayoutTests : GanttTestBase
         var (rows, items, links) = FarAndNearLinks();
         var projections = 0;
         var cut = Chart(p => p.Add(x => x.Rows, rows).Add(x => x.Items, items).Add(x => x.Links, links),
-            g => g.Add(x => x.Virtualize, true));
+            g => g.Add(x => x.Virtual, true));
         var renderedPanel = cut.FindComponent<FlareGanttPanel<Node, Work>>();
         renderedPanel.Render(p => p.Add(x => x.ItemSpan, (Func<Work, GanttSpan?>)(item =>
         {

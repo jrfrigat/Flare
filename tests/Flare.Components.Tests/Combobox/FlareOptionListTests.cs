@@ -190,8 +190,8 @@ public class FlareOptionListTests : FlareTestContext
         var rows = Rows(Enumerable.Range(0, 80).Select(i => $"Option {i}").ToArray());
         var cut = Render<FlareOptionList<string>>(p => p
             .Add(x => x.Rows, rows)
-            .Add(x => x.Virtualize, true)
-            .Add(x => x.VirtualizeThreshold, 50));
+            .Add(x => x.Virtual, true)
+            .Add(x => x.VirtualThreshold, 50));
 
         Assert.NotEmpty(cut.FindAll("[data-flare-virtual-spacer='before']"));
         Assert.Equal("80", cut.Find("[data-flare-virtual-spacer='before']").GetAttribute("data-flare-window-total"));
@@ -204,8 +204,8 @@ public class FlareOptionListTests : FlareTestContext
         var rows = Rows(Enumerable.Range(0, 80).Select(i => $"Option {i}").ToArray());
         var cut = Render<FlareOptionList<string>>(p => p
             .Add(x => x.Rows, rows)
-            .Add(x => x.Virtualize, true)
-            .Add(x => x.VirtualizeThreshold, 50)
+            .Add(x => x.Virtual, true)
+            .Add(x => x.VirtualThreshold, 50)
             .Add(x => x.VirtualMode, VirtualizationMode.Virtualize));
 
         Assert.Empty(cut.FindAll("[data-flare-virtual-spacer='before']"));

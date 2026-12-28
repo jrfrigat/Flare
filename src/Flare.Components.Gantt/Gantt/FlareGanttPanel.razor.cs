@@ -183,7 +183,7 @@ public partial class FlareGanttPanel<TRow, TItem> : IGanttPanel
 
     string IGanttPanel.Id => _id;
 
-    bool IGanttPanel.Uncovered(double from, double to) => Gantt!.Virtualize && (from < _keepFrom || to > _keepTo);
+    bool IGanttPanel.Uncovered(double from, double to) => Gantt!.Virtual && (from < _keepFrom || to > _keepTo);
 
     // Before the browser has told what is visible, a virtualized panel draws its first screen.
     private const double FirstScreen = 1200;
@@ -198,7 +198,7 @@ public partial class FlareGanttPanel<TRow, TItem> : IGanttPanel
         _spacer = 0;
         _windowRows.Clear();
         _windowKeys.Clear();
-        if (!Gantt!.Virtualize) return _rows;
+        if (!Gantt!.Virtual) return _rows;
         var (from, to) = Gantt.VisibleOf(_id) ?? (0, FirstScreen);
         var margin = Math.Max(600, to - from);
         _keepFrom = from - margin / 2;
@@ -376,7 +376,7 @@ public partial class FlareGanttPanel<TRow, TItem> : IGanttPanel
         {
             if (LinkTypes is not null && !LinkTypes.Contains(link.Type)) continue;
             if (!_bars.TryGetValue(link.FromKey, out var from) || !_bars.TryGetValue(link.ToKey, out var to)) continue;
-            if (gantt.Virtualize && (!_windowKeys.Contains(from.RowKey) || !_windowKeys.Contains(to.RowKey))) continue;
+            if (gantt.Virtual && (!_windowKeys.Contains(from.RowKey) || !_windowKeys.Contains(to.RowKey))) continue;
             _links.Add(new(link, GanttRouting.Path(from.Box, to.Box, link.Type, gantt.LinkGap),
                 ShowCriticalPath && _critical.Contains(link.FromKey) && _critical.Contains(link.ToKey)));
         }

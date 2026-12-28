@@ -387,7 +387,7 @@ public sealed class GanttRenderTests : GanttTestBase
     {
         var cut = Chart(
             p => p.Add(x => x.Rows, new[] { new Node("anna") }).Add(x => x.Items, new[] { new Work("w", "anna", Day(0), Day(3)) }),
-            g => g.Add(x => x.Virtualize, true)
+            g => g.Add(x => x.Virtual, true)
                   .Add(x => x.Regions, new[] { new GanttRegion("sprint", GanttSpan.FromDays(Day(2), Day(3)), Label: "Sprint") { LabelPlacement = GanttLabelPlacement.AxisHeader } }));
 
         Assert.Empty(cut.FindAll("." + Flare.Css.Classes.Gantt.AxisCaption));

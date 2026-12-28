@@ -143,7 +143,7 @@ public sealed class SchedulerCompositionTests : FlareTestContext
         calendar.Render(p => p.Add(x => x.Context, source.Instance.Snapshot));
         Assert.Empty(calendar.FindAll("[role=gridcell][aria-selected=true]"));
         var timeline = Render<FlareSchedulerTimeline<SchedulerEventData>>(p => p.Add(x => x.Context, source.Instance.Snapshot)
-            .Add(x => x.Virtualize, false).Add(x => x.Scale, Flare.Components.Gantt.GanttScale.Day)
+            .Add(x => x.Virtual, false).Add(x => x.Scale, Flare.Components.Gantt.GanttScale.Day)
             .Add(x => x.RowHeight, 48d).Add(x => x.UnitWidth, 72d));
         var gantt = timeline.FindComponent<FlareGantt>().Instance;
         Assert.Equal("one", gantt.Selected);

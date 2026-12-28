@@ -24,7 +24,7 @@
     {
         @EmptyContent
     }
-    else if (Virtualize && !HasHeaders(Rows) && _optionCount > VirtualizeThreshold)
+    else if (Virtual && !HasHeaders(Rows) && _optionCount > VirtualThreshold)
     {
         if (VirtualMode == VirtualizationMode.Virtualize)
         {
@@ -72,11 +72,11 @@
     /// <summary>Renders a trailing check mark on the selected option (single-select).</summary>
     [Parameter] public bool ShowCheck { get; set; }
 
-    /// <summary>Enables virtualized rendering above <see cref="VirtualizeThreshold"/> when not grouped.</summary>
-    [Parameter] public bool Virtualize { get; set; }
+    /// <summary>Enables virtualized rendering above <see cref="VirtualThreshold"/> when not grouped.</summary>
+    [Parameter] public bool Virtual { get; set; }
 
     /// <summary>Option count above which virtualized rendering kicks in. Default: 50.</summary>
-    [Parameter] public int VirtualizeThreshold { get; set; } = 50;
+    [Parameter] public int VirtualThreshold { get; set; } = 50;
 
     /// <summary>
     /// Selects the virtualizer engine when the list virtualizes. The default,

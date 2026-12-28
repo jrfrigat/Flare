@@ -42,7 +42,7 @@ public sealed class GanttVisibleCacheTests : GanttTestBase
     public void TurningVirtualizeOffBringsEveryTickBack()
     {
         var cut = Chart(p => p.Add(x => x.Rows, new[] { new Node("r") }),
-            g => g.Add(x => x.Virtualize, true));
+            g => g.Add(x => x.Virtual, true));
         Assert.Empty(cut.FindAll(".flare-gantt__scale-row:not(.flare-gantt__scale-row--major) .flare-gantt__tick"));
 
         cut.InvokeAsync(() => cut.Instance.Horizontal(240, 80));
@@ -51,12 +51,12 @@ public sealed class GanttVisibleCacheTests : GanttTestBase
 
         // The drawn window belongs to the virtualized session: with Virtualize off the whole axis is drawn,
         // not the last window the cached visible set was built for.
-        cut.Render(p => p.Add(x => x.Virtualize, false));
+        cut.Render(p => p.Add(x => x.Virtual, false));
         Assert.Equal(14, cut.FindAll(".flare-gantt__scale-row:not(.flare-gantt__scale-row--major) .flare-gantt__tick").Count);
 
         // On again with no report yet: the whole-axis set is not a virtualized window, so nothing is drawn
         // until the reattached script reports the view.
-        cut.Render(p => p.Add(x => x.Virtualize, true));
+        cut.Render(p => p.Add(x => x.Virtual, true));
         Assert.Empty(cut.FindAll(".flare-gantt__scale-row:not(.flare-gantt__scale-row--major) .flare-gantt__tick"));
     }
 }

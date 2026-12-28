@@ -185,7 +185,7 @@ The latter receives SchedulerTimeGridContext with View and the exact visible Dat
 work-week filtering. Calendar exposes month, weekday and date headings. Its Scheduler events use
 Calendar.EventContainerTemplate rather than placing nested actions in Calendar's default control.
 Timeline uses Gantt.ItemInteractionTemplate, whose context preserves the standard item/axis commands.
-Timeline also exposes Scale, UnitWidth, RowHeight and RowHeaderTemplate. Its default virtualized mode needs viewport measurement; set Virtualize=false for a small static server-rendered projection.
+Timeline also exposes Scale, UnitWidth, RowHeight and RowHeaderTemplate. Its default virtualized mode needs viewport measurement; set Virtual=false for a small static server-rendered projection.
 Mark secondary bar actions with data-gantt-no-drag; input fields retain native editing behavior.
 
 ## All-day lanes and overflow

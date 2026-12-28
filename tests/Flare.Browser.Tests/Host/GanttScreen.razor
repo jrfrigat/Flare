@@ -3,7 +3,7 @@
 
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <main>
-        <FlareGantt id="chart" Range="_range" Scale="GanttScale.Day" UnitWidth="40" RowHeight="30" Virtualize="true"
+        <FlareGantt id="chart" Range="_range" Scale="GanttScale.Day" UnitWidth="40" RowHeight="30" Virtual="true"
                     Style="--flare-gantt-max-height:400px;" AriaLabel="Plan">
             <FlareGanttPanel TRow="string" TItem="Work" Rows="_rows" RowKey="r => r" Items="_items"
                              ItemKey="w => w.Key" ItemRow="w => w.Row" ItemSpan="w => w.Span" Links="_links"

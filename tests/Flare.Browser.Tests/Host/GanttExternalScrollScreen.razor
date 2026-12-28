@@ -6,7 +6,7 @@
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <div id="external" style="height:300px; overflow:auto">
         <div style="height:600px"></div>
-        <FlareGantt id="chart" Range="_range" Scale="GanttScale.Day" UnitWidth="40" RowHeight="30" Virtualize="true"
+        <FlareGantt id="chart" Range="_range" Scale="GanttScale.Day" UnitWidth="40" RowHeight="30" Virtual="true"
                     AriaLabel="Plan">
             <FlareGanttPanel TRow="string" TItem="Work" Rows="_rows" RowKey="r => r" Items="_items"
                              ItemKey="w => w.Key" ItemRow="w => w.Row" ItemSpan="w => w.Span" />

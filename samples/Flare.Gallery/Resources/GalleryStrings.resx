@@ -1264,7 +1264,7 @@
     <value>Virtualize (fixed item height)</value>
   </data>
   <data name="DataGrid_VirtualModeHint" xml:space="preserve">
-    <value>VirtualMode picks the engine: the measured scroll window keeps wrapped items steady, while Virtualize is an escape hatch that places items by VirtualItemSize.</value>
+    <value>VirtualMode picks the engine: the measured scroll window keeps wrapped items steady, while Virtualize is an escape hatch that places items by ItemSize.</value>
   </data>
   <data name="DataGrid_BandedVirtualTitle" xml:space="preserve">
     <value>Multi-level Columns (virtualized)</value>
@@ -6689,7 +6689,7 @@ Read the card, check the tests, and report what is left.</value>
     <value>Virtualized dropdown</value>
   </data>
   <data name="Select_VirtualDesc" xml:space="preserve">
-    <value>300 options with VirtualizeThreshold=50; VirtualMode switches the dropdown options between the measured scroll window and the fixed-item Virtualize.</value>
+    <value>300 options with VirtualThreshold=50; VirtualMode switches the dropdown options between the measured scroll window and the fixed-item Virtualize.</value>
   </data>
   <data name="Select_VirtualItem" xml:space="preserve">
     <value>Option {0}</value>

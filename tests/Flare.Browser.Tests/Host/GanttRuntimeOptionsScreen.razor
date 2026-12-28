@@ -5,7 +5,7 @@
     <main>
         <button id="toggle-virtualize" type="button" @onclick="() => _virtualize = !_virtualize">Toggle virtualize</button>
         <FlareGantt id="chart" Range="_range" Scale="GanttScale.Day" UnitWidth="40" RowHeight="30"
-                    Virtualize="_virtualize" Style="--flare-gantt-max-height:300px;" AriaLabel="Plan">
+                    Virtual="_virtualize" Style="--flare-gantt-max-height:300px;" AriaLabel="Plan">
             <FlareGanttPanel TRow="string" TItem="Work" Rows="_rows" RowKey="r => r" Items="_items"
                              ItemKey="w => w.Key" ItemRow="w => w.Row" ItemSpan="w => w.Span" />
         </FlareGantt>

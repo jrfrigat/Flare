@@ -186,7 +186,7 @@ TimeGrid предоставляет DayHeaderTemplate, неинтерактив�
 Calendar предоставляет заголовки месяца, дня недели и даты. Scheduler использует
 Calendar.EventContainerTemplate, чтобы не вкладывать действия в стандартный control Calendar.
 Timeline использует Gantt.ItemInteractionTemplate с сохранением команд объекта/оси.
-Timeline также предоставляет Scale, UnitWidth, RowHeight и RowHeaderTemplate. Стандартная виртуализация требует измерения viewport; для небольшого статического серверного вида задайте Virtualize=false.
+Timeline также предоставляет Scale, UnitWidth, RowHeight и RowHeaderTemplate. Стандартная виртуализация требует измерения viewport; для небольшого статического серверного вида задайте Virtual=false.
 Отмечайте вторичные действия бара атрибутом data-gantt-no-drag; поля сохраняют нативное редактирование.
 
 ## Полоса событий на весь день

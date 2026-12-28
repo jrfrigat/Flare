@@ -1,10 +1,10 @@
-@* A long option list virtualizes above VirtualizeThreshold; VirtualMode switches the dropdown
+@* A long option list virtualizes above VirtualThreshold; VirtualMode switches the dropdown
    between the measured scroll window and the fixed-item Virtualize. *@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="24rem">
     <FlareSelect TValue="VirtualizationMode" @bind-Value="_mode" Items="_modes"
                  ItemLabel="ModeLabel" Label="@GalleryStrings.DataGrid_VirtualMode" />
     <FlareSelect TValue="string" @bind-Value="_selected" Items="_options"
-                 Label="@GalleryStrings.Select_VirtualTitle" VirtualizeThreshold="50" VirtualMode="@_mode" />
+                 Label="@GalleryStrings.Select_VirtualTitle" VirtualThreshold="50" VirtualMode="@_mode" />
     <FlareText Typo="TypographyScale.BodySmall" Color="FlareColor.OnSurfaceVariant">@GalleryStrings.DataGrid_VirtualModeHint</FlareText>
 </FlareStack>
 

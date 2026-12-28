@@ -3,7 +3,7 @@
 @inherits FlareSchedulerViewBase<TItem>
 
 <div class="@BuildCssClass(Css.Classes.Scheduler.Timeline)" style="@Style" @attributes="AdditionalAttributes">
-<FlareGantt @ref="_timeline" Range="Range" Scale="Scale" Culture="Context.Culture" Virtualize="Virtualize"
+<FlareGantt @ref="_timeline" Range="Range" Scale="Scale" Culture="Context.Culture" Virtual="Virtual"
             @attributes="AxisParameters"
             AriaLabel="@Context.AriaLabel" SelectedKey="@Context.SelectedEvent?.Identity">
     <FlareGanttPanel TRow="SchedulerResource" TItem="SchedulerOccurrence<TItem>" Rows="_rows"
@@ -26,7 +26,7 @@
     /// <summary>Axis scale of the reused Gantt projection.</summary>
     [Parameter] public GanttScale Scale { get; set; } = GanttScale.Hour;
     /// <summary>Virtualizes rows and columns. Disable for a small static server-rendered timeline.</summary>
-    [Parameter] public bool Virtualize { get; set; } = true;
+    [Parameter] public bool Virtual { get; set; } = true;
     /// <summary>Axis unit width in pixels; null preserves the Gantt default.</summary>
     [Parameter] public double? UnitWidth { get; set; }
     /// <summary>Resource-row height in pixels; null preserves the Gantt default.</summary>

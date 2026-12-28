@@ -44,7 +44,7 @@ public sealed class SchedulerRenderingTests : FlareTestContext
                     b.OpenComponent(0, projection == SchedulerView.Timeline
                         ? typeof(FlareSchedulerTimeline<SchedulerEventData>) : typeof(FlareSchedulerSurface<SchedulerEventData>));
                     b.AddAttribute(1, "Context", view);
-                    if (projection == SchedulerView.Timeline) b.AddAttribute(2, "Virtualize", false);
+                    if (projection == SchedulerView.Timeline) b.AddAttribute(2, "Virtual", false);
                     b.CloseComponent();
                 })
             });

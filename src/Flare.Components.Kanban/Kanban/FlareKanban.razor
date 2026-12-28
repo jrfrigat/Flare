@@ -37,13 +37,13 @@
                         {
                             if (VirtualMode == VirtualizationMode.Virtualize)
                             {
-                                <Virtualize Items="colCards" ItemContent="RenderCard" ItemSize="VirtualItemSize"
+                                <Virtualize Items="colCards" ItemContent="RenderCard" ItemSize="@ItemSize"
                                             OverscanCount="OverscanCount" />
                             }
                             else
                             {
                                 <FlareVirtualizer TItem="KanbanCard" Items="colCards" ItemTemplate="RenderCard"
-                                                  ItemSize="VirtualItemSize" OverscanCount="OverscanCount" />
+                                                  ItemSize="@ItemSize" OverscanCount="OverscanCount" />
                             }
                         }
                         else
@@ -86,7 +86,7 @@
 
     /// <summary>Estimated height of one card in pixels, gap included, used by <see cref="Virtual"/> to size
     /// the scroll area before the cards have been measured.</summary>
-    [Parameter] public float VirtualItemSize { get; set; } = 72f;
+    [Parameter] public float ItemSize { get; set; } = 72f;
 
     /// <summary>Number of cards rendered above and below the visible ones when <see cref="Virtual"/> is on.</summary>
     [Parameter] public int OverscanCount { get; set; } = 3;

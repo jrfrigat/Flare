@@ -104,7 +104,7 @@
     /// call per scroll, so a scroll costs one round trip on Blazor Server.
     /// </para>
     /// </summary>
-    [Parameter] public bool Virtualize { get; set; }
+    [Parameter] public bool Virtual { get; set; }
 
     /// <summary>
     /// An axis without ends: when the visible part comes within a screen of an edge, the chart asks for a longer
@@ -273,7 +273,7 @@
         var unitWidth = EffectiveUnitWidth;
         if (key == _visibleKey &&
             unitWidth == _visibleUnitWidth &&
-            Virtualize == _visibleVirtualize &&
+            Virtual == _visibleVirtualize &&
             ReferenceEquals(_ticks, _visibleTicksSource) &&
             ReferenceEquals(_major, _visibleMajorSource) &&
             ReferenceEquals(NonWorkingSpans, _visibleNonWorkingSource) &&
@@ -285,7 +285,7 @@
 
         _visibleKey = key;
         _visibleUnitWidth = unitWidth;
-        _visibleVirtualize = Virtualize;
+        _visibleVirtualize = Virtual;
         _visibleTicksSource = _ticks;
         _visibleMajorSource = _major;
         _visibleNonWorkingSource = NonWorkingSpans;
@@ -413,7 +413,7 @@
     public async Task Horizontal(double left, double width)
     {
         _view = (left, width);
-        if (Virtualize && width > 0 && (_drawn is not { } drawn || left < drawn.From + width / 2 || left + width > drawn.To - width / 2))
+        if (Virtual && width > 0 && (_drawn is not { } drawn || left < drawn.From + width / 2 || left + width > drawn.To - width / 2))
         {
             _drawn = (left - width, left + 2 * width);
             // Scrolling changes what is drawn within the axis and panels, not their parameters.
@@ -432,7 +432,7 @@
     };
 
     /// <summary>True when the stretch from <paramref name="left"/> to <paramref name="right"/> pixels is among the drawn columns.</summary>
-    internal bool InView(double left, double right) => !Virtualize
+    internal bool InView(double left, double right) => !Virtual
         || (_drawn is { } drawn && right > drawn.From && left < drawn.To);
 
     /// <summary>True when the header cell <paramref name="tick"/> is among the drawn columns.</summary>
@@ -526,7 +526,7 @@
     {
         // The script captures the flags in its listeners, so turning Virtualize or Endless on after mounting has to
         // reattach it. Compact has no scroll region to watch; a chart that leaves Compact attaches on that render.
-        if (!Compact && !_attaching && (_browser is null || _jsVirtualize != Virtualize || _jsEndless != Endless))
+        if (!Compact && !_attaching && (_browser is null || _jsVirtualize != Virtual || _jsEndless != Endless))
         {
             _attaching = true;
             try
@@ -534,9 +534,9 @@
                 if (_browser is not null) await _browser.DisposeAsync();
                 _browser = null;
                 _self ??= DotNetObjectReference.Create(this);
-                _jsVirtualize = Virtualize;
+                _jsVirtualize = Virtual;
                 _jsEndless = Endless;
-                _browser = await GanttJs.AttachAsync(_root, _self, Virtualize, Endless);
+                _browser = await GanttJs.AttachAsync(_root, _self, Virtual, Endless);
             }
             finally
             {
@@ -591,9 +591,9 @@
         _sideDefault = DefaultSideWidth ?? SideWidth;
         // A drawn window belongs to a virtualized session: turning Virtualize off returns to the whole
         // axis, and turning it on again waits for the freshly attached script to report the view.
-        if (_virtualizeSeen != Virtualize)
+        if (_virtualizeSeen != Virtual)
         {
-            _virtualizeSeen = Virtualize;
+            _virtualizeSeen = Virtual;
             _drawn = null;
         }
         var culture = Culture ?? FormattingCulture;

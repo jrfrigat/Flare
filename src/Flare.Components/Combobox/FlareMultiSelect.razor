@@ -129,9 +129,9 @@
                                  ShowCheckbox
                                  Multiselectable
                                  OptionClass="@Css.Classes.Multiselect.Option"
-                                 Virtualize
+                                 Virtual
                                  VirtualMode="@VirtualMode"
-                                 VirtualizeThreshold="VirtualizeThreshold"
+                                 VirtualThreshold="VirtualThreshold"
                                  AriaLabelledBy="@(_hasLabel ? _labelId : null)"
                                  OnSelect="HandleSelectAsync"
                                  OnHighlight="HandleHover"
@@ -244,7 +244,7 @@
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
 
     /// <summary>Option count above which the dropdown virtualizes (when not grouped). Default: 50.</summary>
-    [Parameter] public int VirtualizeThreshold { get; set; } = 50;
+    [Parameter] public int VirtualThreshold { get; set; } = 50;
 
     /// <summary>
     /// Selects the virtualizer engine when the dropdown virtualizes. The default,
