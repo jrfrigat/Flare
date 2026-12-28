@@ -318,6 +318,11 @@ public class FluentUI2Tokens
         DefaultContainer = "var(--flare-color-surface)",
         DefaultContent = "var(--flare-color-on-surface)",
         DefaultBorderColor = "var(--flare-color-outline)",
+        // Official secondary button: colorNeutralStroke1Hover / colorNeutralStroke1Pressed firm up
+        // the stroke on hover and press. As component tokens a derived theme that repaints the
+        // ordinary button keeps its own stroke instead of inheriting the neutral one.
+        DefaultHoverBorderColor = "var(--flare-fluent-stroke-hover)",
+        DefaultPressedBorderColor = "var(--flare-fluent-stroke-pressed)",
         DefaultHoverShadow = "none",
         // Explicit Text without a Color is the Subtle appearance: a neutral label, not the brand.
         TextContent = "var(--flare-color-on-surface-variant)",
@@ -353,6 +358,9 @@ public class FluentUI2Tokens
         TextIconInset = "0",
         OutlinedColor = "var(--flare-color-on-surface-variant)",
         OutlinedBorderColor = "var(--flare-color-outline-variant)",
+        // Official outline button: colorNeutralStroke1Hover / colorNeutralStroke1Pressed on hover and press.
+        OutlinedHoverBorderColor = "var(--flare-fluent-stroke-hover)",
+        OutlinedPressedBorderColor = "var(--flare-fluent-stroke-pressed)",
 
         // Label typography: the official per-size ramp - 12/400 small, 14/600 medium, 16/600 large.
         LabelXs = Typography.LabelLarge,

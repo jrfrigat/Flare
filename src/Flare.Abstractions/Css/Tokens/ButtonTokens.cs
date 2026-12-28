@@ -263,6 +263,12 @@ public static class Button
     /// <summary>CSS custom-property name for the outline colour of an Outlined button that has no Color
     /// of its own.</summary>
     public const string OutlinedBorderColor = "--flare-btn-outlined-border-color";
+    /// <summary>CSS custom-property name for the outline colour of an Outlined button that has no Color
+    /// of its own while a pointer hovers it. Defaults to the resting outline.</summary>
+    public const string OutlinedHoverBorderColor = "--flare-btn-outlined-hover-border-color";
+    /// <summary>CSS custom-property name for the outline colour of an Outlined button that has no Color
+    /// of its own while it is pressed. Defaults to the resting outline.</summary>
+    public const string OutlinedPressedBorderColor = "--flare-btn-outlined-pressed-border-color";
 
     // Variant paint. The component picks which role each variant uses; these tokens let a theme retarget
     // the default without touching the role palette, and a Color on the button still wins over them.
@@ -277,6 +283,12 @@ public static class Button
     public const string DefaultContent = "--flare-btn-default-content";
     /// <summary>Border colour of the ordinary button with no Color set.</summary>
     public const string DefaultBorderColor = "--flare-btn-default-border-color";
+    /// <summary>Border colour of the ordinary button with no Color set while a pointer hovers it.
+    /// Defaults to the resting border.</summary>
+    public const string DefaultHoverBorderColor = "--flare-btn-default-hover-border-color";
+    /// <summary>Border colour of the ordinary button with no Color set while it is pressed. Defaults to
+    /// the resting border.</summary>
+    public const string DefaultPressedBorderColor = "--flare-btn-default-pressed-border-color";
     /// <summary>Shadow the ordinary button lifts to on hover.</summary>
     public const string DefaultHoverShadow = "--flare-btn-default-hover-shadow";
     /// <summary>Label and icon colour of a Text button with no Color set.</summary>

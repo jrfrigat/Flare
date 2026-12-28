@@ -296,6 +296,13 @@ public sealed record ButtonTokens
     [CssVar(Button.OutlinedColor)] public string OutlinedColor { get; init; } = Var(Css.Tokens.Color.Primary);
     /// <summary>Outline colour of an Outlined button with no Color set.</summary>
     [CssVar(Button.OutlinedBorderColor)] public string OutlinedBorderColor { get; init; } = Var(Css.Tokens.Color.Outline);
+    /// <summary>Outline colour of an Outlined button with no Color set while a pointer hovers it.
+    /// Defaults to the resting outline, so a language that firms up the stroke on hover names that
+    /// stroke here instead; a Color on the button still wins.</summary>
+    [CssVar(Button.OutlinedHoverBorderColor)] public string OutlinedHoverBorderColor { get; init; } = Var(Button.OutlinedBorderColor);
+    /// <summary>Outline colour of an Outlined button with no Color set while it is pressed. Defaults to
+    /// the resting outline.</summary>
+    [CssVar(Button.OutlinedPressedBorderColor)] public string OutlinedPressedBorderColor { get; init; } = Var(Button.OutlinedBorderColor);
 
     /// <summary>Fill of a Filled button with no Color set. A Color on the button still wins.</summary>
     [CssVar(Button.FilledContainer)] public string FilledContainer { get; init; } = Var(Css.Tokens.Color.Primary);
@@ -311,6 +318,13 @@ public sealed record ButtonTokens
     /// keeps the border invisible on a filled default; a theme with a outlined ordinary button names
     /// its stroke here.</summary>
     [CssVar(Button.DefaultBorderColor)] public string DefaultBorderColor { get; init; } = Var(Css.Tokens.Color.Primary);
+    /// <summary>Border colour of the ordinary button with no Color set while a pointer hovers it.
+    /// Defaults to the resting border, so a language that firms up the stroke on hover names that
+    /// stroke here instead; a Color on the button still wins.</summary>
+    [CssVar(Button.DefaultHoverBorderColor)] public string DefaultHoverBorderColor { get; init; } = Var(Button.DefaultBorderColor);
+    /// <summary>Border colour of the ordinary button with no Color set while it is pressed. Defaults to
+    /// the resting border.</summary>
+    [CssVar(Button.DefaultPressedBorderColor)] public string DefaultPressedBorderColor { get; init; } = Var(Button.DefaultBorderColor);
     /// <summary>Shadow the ordinary button lifts to on hover. A flat theme parks this at zero elevation.</summary>
     [CssVar(Button.DefaultHoverShadow)] public string DefaultHoverShadow { get; init; } = Var(Css.Tokens.Elevation.Level1);
     /// <summary>Label and icon colour of a Text button with no Color set. A language whose toolbar and

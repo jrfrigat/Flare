@@ -1,4 +1,5 @@
 using Flare.Css;
+using Flare.Theme.FluentUI2.Tokens;
 using Microsoft.Playwright;
 using static Flare.Css.Tokens.Vars;
 using static Microsoft.Playwright.Assertions;
@@ -144,6 +145,93 @@ public sealed class ButtonDefaultTests(BrowserFixture fixture) : IClassFixture<B
         await Expect(copied).ToHaveCSSAsync("color", foreground);
         Assert.NotEqual(initialMarkup, await icon.InnerHTMLAsync());
         Assert.Equal("Copied value", await page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
+    }
+
+    // TASK-1389: Fluent UI 2's ordinary (secondary) and outlined buttons firm up the stroke on hover
+    // and press - colorNeutralStroke1Hover/Pressed, the theme's stroke roles. The strokes are button
+    // tokens now, and the theme assigns the roles unchanged, so the computed colours stay as before.
+    [Theory]
+    [InlineData("light")]
+    [InlineData("dark")]
+    public async Task Fluent_HoverAndPressBordersTakeTheNeutralStrokeRoles(string mode)
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        page.SetDefaultTimeout(8000);
+        await page.GotoAsync($"{fixture.BaseUrl}/button-default/fluent2/{mode}");
+
+        var root = page.Locator($".button-default.{Css.Classes.Theme.ForTheme("fluent2")}.{Css.Classes.Theme.Mode(mode == "dark")}");
+        await Expect(root).ToBeVisibleAsync();
+        var hoverBorder = await ResolveColorAsync(root, $"var({FluentCssVars.StrokeHover})");
+        var pressedBorder = await ResolveColorAsync(root, $"var({FluentCssVars.StrokePressed})");
+
+        foreach (var id in new[] { "plain", "outlined" })
+            await AssertBorderStatesAsync(page, root.Locator($"#{id}"), hoverBorder, pressedBorder);
+    }
+
+    // An explicit Color still wins over the token: Fluent's outlined button used to drop its coloured
+    // border on hover and press because the theme rule read the neutral stroke directly.
+    [Theory]
+    [InlineData("light")]
+    [InlineData("dark")]
+    public async Task Fluent_OutlinedWithColorKeepsItsBorderOnHoverAndPress(string mode)
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        page.SetDefaultTimeout(8000);
+        await page.GotoAsync($"{fixture.BaseUrl}/button-default/fluent2/{mode}");
+
+        var root = page.Locator($".button-default.{Css.Classes.Theme.ForTheme("fluent2")}.{Css.Classes.Theme.Mode(mode == "dark")}");
+        await Expect(root).ToBeVisibleAsync();
+        var error = await ResolveColorAsync(root, Var(Css.Tokens.Color.Error));
+        var button = root.Locator("#outlined-error");
+
+        await page.Mouse.MoveAsync(0, 0);
+        await Expect(button).ToHaveCSSAsync("border-top-color", error);
+        await AssertBorderStatesAsync(page, button, error, error);
+    }
+
+    // A theme derived from Fluent UI 2 that repaints the ordinary button as a filled primary command
+    // keeps its own border on hover and press through the button tokens; before they existed the
+    // Fluent rule put the neutral stroke on it.
+    [Fact]
+    public async Task DerivedTheme_KeepsItsOrdinaryBorderOnHoverAndPress()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        page.SetDefaultTimeout(8000);
+        await page.GotoAsync($"{fixture.BaseUrl}/button-default/derived-default/light");
+
+        var root = page.Locator($".button-default.{Css.Classes.Theme.ForTheme("derived-default")}");
+        await Expect(root).ToBeVisibleAsync();
+        var primary = await ResolveColorAsync(root, Var(Css.Tokens.Color.Primary));
+        var plain = root.Locator("#plain");
+
+        await Expect(plain).ToHaveCSSAsync("background-color", primary);
+        await page.Mouse.MoveAsync(0, 0);
+        await Expect(plain).ToHaveCSSAsync("border-top-color", primary);
+        await AssertBorderStatesAsync(page, plain, primary, primary);
+    }
+
+    private static async Task AssertBorderStatesAsync(IPage page, ILocator button, string hoverBorder, string pressedBorder)
+    {
+        await page.Mouse.MoveAsync(0, 0);
+        await button.HoverAsync();
+        await WaitForBorderAsync(button, hoverBorder, "hover");
+        await page.Mouse.DownAsync();
+        await WaitForBorderAsync(button, pressedBorder, "press");
+        await page.Mouse.UpAsync();
+        await page.Mouse.MoveAsync(0, 0);
+    }
+
+    private static async Task WaitForBorderAsync(ILocator button, string expected, string state)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(3);
+        string actual;
+        while ((actual = await button.EvaluateAsync<string>("el => getComputedStyle(el).borderTopColor")) != expected
+               && DateTime.UtcNow < deadline)
+            await Task.Delay(50, TestContext.Current.CancellationToken);
+        Assert.True(actual == expected, $"The border on {state} is {actual}, expected {expected}.");
     }
 
     private static Task<string> ResolveFillAsync(ILocator element, string theme, string value) =>

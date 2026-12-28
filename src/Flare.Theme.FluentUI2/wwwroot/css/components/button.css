@@ -55,16 +55,18 @@
         --flare-state-focus-hover-layer: color-mix(in srgb, #000 13%, transparent);
     }
 
-    /* Secondary: the neutral stroke firms up on hover and press, while the fill uses the shared
-       neutral state wash. Focus is the double ring, not a fill, so it paints nothing and keeps the
-       hover fill when both are present. An explicit Color keeps its own fill as the stroke through
-       --fc-main. */
+    /* Secondary: the neutral stroke firms up on hover and press (colorNeutralStroke1Hover/Pressed),
+       while the fill uses the shared neutral state wash. Focus is the double ring, not a fill, so it
+       paints nothing and keeps the hover fill when both are present. The hover and pressed strokes
+       are button tokens - this theme assigns them its stroke roles - so a theme derived from Fluent
+       that repaints the ordinary button keeps its own border. An explicit Color keeps its own fill
+       as the stroke through --fc-main. */
     .flare-btn--default {
         --flare-state-focus-layer: transparent;
         --flare-state-focus-hover-layer: var(--flare-state-hover-layer);
     }
-    .flare-btn--default:hover { border-color: var(--fc-main, var(--flare-fluent-stroke-hover)); }
-    .flare-btn--default:active { border-color: var(--fc-main, var(--flare-fluent-stroke-pressed)); }
+    .flare-btn--default:hover { border-color: var(--fc-main, var(--flare-btn-default-hover-border-color)); }
+    .flare-btn--default:active { border-color: var(--fc-main, var(--flare-btn-default-pressed-border-color)); }
 
     /*
        5. SUBTLE (--text): the neutral subtle greys [specs]
@@ -78,15 +80,17 @@
         --flare-state-focus-hover-layer: var(--flare-fluent-subtle-hover);
     }
 
-    /* Outlined: Fluent keeps the fill transparent and darkens only the stroke. A fill token cannot
-       express a border, so the layer paints nothing on hover and press and the stroke rules stay.
-       Focus is deliberately left on the theme's default layer - that is what it renders today. */
+    /* Outlined: Fluent keeps the fill transparent and darkens only the stroke
+       (colorNeutralStroke1Hover/Pressed). A fill token cannot express a border, so the layer paints
+       nothing on hover and press and the stroke rules stay; the strokes are button tokens, and an
+       explicit Color keeps its own stroke through --fc-main. Focus is deliberately left on the
+       theme's default layer - that is what it renders today. */
     .flare-btn--outlined {
         --flare-state-hover-layer: transparent;
         --flare-state-pressed-layer: transparent;
     }
-    .flare-btn--outlined:hover  { border-color: var(--flare-fluent-stroke-hover); }
-    .flare-btn--outlined:active { border-color: var(--flare-fluent-stroke-pressed); }
+    .flare-btn--outlined:hover  { border-color: var(--fc-main, var(--flare-btn-outlined-hover-border-color)); }
+    .flare-btn--outlined:active { border-color: var(--fc-main, var(--flare-btn-outlined-pressed-border-color)); }
 
     /*
        6. TOGGLE CHECKED STATES (FLUENT UI 2)

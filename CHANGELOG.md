@@ -5,9 +5,14 @@ All notable changes to Flare are documented here. This project adheres to
 
 ## [0.75.1] - 2026-12-28
 
+### Added
+
+- `ButtonTokens.DefaultHoverBorderColor`, `DefaultPressedBorderColor`, `OutlinedHoverBorderColor` and `OutlinedPressedBorderColor` (`--flare-btn-default-hover-border-color`, `--flare-btn-default-pressed-border-color`, `--flare-btn-outlined-hover-border-color`, `--flare-btn-outlined-pressed-border-color`): the border colour of an ordinary or outlined button while it is hovered or pressed. Each defaults to the button's resting border; Fluent UI 2 assigns its neutral hover and pressed strokes (unchanged look in every palette and mode), and a theme derived from it that repaints the ordinary button keeps its own border by naming these tokens.
+
 ### Fixed
 
 - `FlareDataGrid` keeps its rows content-sized in the stacked presentation again: the row and header height tokens (`DataGrid.RowHeight`, `HeaderHeight` and their dense pair) now apply only to the table presentation. A stacked record is a block box, so the fixed height a theme token gave it clipped the card and let the cells overlap the next one, and the control bar took the header token's fixed height; stacked records and their control bar now size to their content in every theme, regular and dense.
+- `FlareButton`'s ordinary (default) and outlined borders in Fluent UI 2 now follow the theme tokens on hover and press: a theme derived from Fluent UI 2 that repaints the ordinary button (for example as a filled primary command) keeps its own border instead of the neutral stroke, and an outlined button with an explicit `Color` keeps that colour while hovered or pressed. Fluent UI 2 itself draws the same neutral hover and pressed strokes as before.
 
 ## [0.75.0] - 2026-12-28
 

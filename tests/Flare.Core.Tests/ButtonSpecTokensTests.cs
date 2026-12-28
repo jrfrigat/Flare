@@ -1,6 +1,7 @@
 using Flare.Abstractions;
 using Flare.Theme.Aero;
 using Flare.Theme.FluentUI2;
+using Flare.Theme.FluentUI2.Tokens;
 using Flare.Theme.LiquidGlass;
 using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
@@ -97,6 +98,20 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("0", flat[Css.Tokens.Button.IconInset]);
         Assert.Equal("0", flat[Css.Tokens.Button.TextIconInset]);
         Assert.Equal($"var({Css.Tokens.Shape.Small})", flat[Css.Tokens.Button.Radius.LgTopLeft]);
+    }
+
+    [Fact]
+    public void Fluent_HoverAndPressStrokesAreTheNeutralStrokeRoles()
+    {
+        var flat = new FluentUI2Theme().Design.FlattenDesign();
+
+        // Official secondary and outline button: colorNeutralStroke1Hover / colorNeutralStroke1Pressed
+        // on hover and press. As button tokens they keep the Fluent paint and let a derived theme
+        // repaint the ordinary button without the neutral stroke.
+        Assert.Equal($"var({FluentCssVars.StrokeHover})", flat[Css.Tokens.Button.DefaultHoverBorderColor]);
+        Assert.Equal($"var({FluentCssVars.StrokePressed})", flat[Css.Tokens.Button.DefaultPressedBorderColor]);
+        Assert.Equal($"var({FluentCssVars.StrokeHover})", flat[Css.Tokens.Button.OutlinedHoverBorderColor]);
+        Assert.Equal($"var({FluentCssVars.StrokePressed})", flat[Css.Tokens.Button.OutlinedPressedBorderColor]);
     }
 
     [Fact]

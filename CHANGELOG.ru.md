@@ -6,9 +6,14 @@
 
 ## [0.75.1] - 2026-12-28
 
+### Добавлено
+
+- `ButtonTokens.DefaultHoverBorderColor`, `DefaultPressedBorderColor`, `OutlinedHoverBorderColor` и `OutlinedPressedBorderColor` (`--flare-btn-default-hover-border-color`, `--flare-btn-default-pressed-border-color`, `--flare-btn-outlined-hover-border-color`, `--flare-btn-outlined-pressed-border-color`): цвет рамки обычной и outlined-кнопки на hover и press. По умолчанию равен рамке покоя; Fluent UI 2 назначает им свои нейтральные штрихи hover/pressed (вид не меняется ни в одной палитре и режиме), а полученная от него тема, перекрашивающая обычную кнопку, сохраняет свою рамку, задав эти токены.
+
 ### Исправлено
 
 - `FlareDataGrid` в stacked-представлении снова растет по содержимому: токены высоты строк и заголовка (`DataGrid.RowHeight`, `HeaderHeight` и их dense-пара) теперь применяются только к табличному представлению. Stacked-запись - блочный элемент, поэтому фиксированная высота из токена темы обрезала карточку и содержимое ячеек наезжало на следующую, а контрол-бар шапки получал фиксированную высоту токена заголовка; теперь stacked-записи и их контрол-бар растут по содержимому во всех темах, в обычном и dense-режиме.
+- Рамки обычной (Default) и outlined-кнопок `FlareButton` в Fluent UI 2 на hover и press теперь следуют токенам темы: полученная от Fluent UI 2 тема, перекрашивающая обычную кнопку (например, в залитую primary), сохраняет свою рамку вместо нейтрального штриха, а outlined-кнопка с явным `Color` не теряет свой цвет при наведении и нажатии. Сам Fluent UI 2 рисует те же нейтральные штрихи hover/pressed, что и раньше.
 
 ## [0.75.0] - 2026-12-28
 

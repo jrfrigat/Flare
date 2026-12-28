@@ -11,6 +11,8 @@ using Flare.Theme.MaterialDesign2;
 using Flare.Theme.MaterialDesign3;
 using Flare.Theme.MaterialDesign3Expressive;
 using Flare.Theme.VisualStudio;
+using Flare.Theming;
+using static Flare.Css.Tokens.Vars;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
@@ -54,6 +56,22 @@ public sealed class BrowserFixture : IAsyncLifetime
         builder.Services.AddFlareTheme(new AeroTheme());
         builder.Services.AddFlareTheme(new LiquidGlassTheme());
         builder.Services.AddFlareTheme(new VisualStudioTheme());
+        // TASK-1389: a theme derived from Fluent UI 2 that repaints the ordinary button as a filled
+        // primary command, the shape a consumer theme takes; its hover and pressed strokes are tokens.
+        builder.Services.AddFlareTheme(new FluentUI2Theme().Derive(
+            id: "derived-default",
+            displayName: "Derived Default",
+            design: d => d with
+            {
+                Button = d.Button with
+                {
+                    DefaultContainer = Var(Css.Tokens.Color.Primary),
+                    DefaultContent = Var(Css.Tokens.Color.OnPrimary),
+                    DefaultBorderColor = Var(Css.Tokens.Color.Primary),
+                    DefaultHoverBorderColor = Var(Css.Tokens.Button.DefaultBorderColor),
+                    DefaultPressedBorderColor = Var(Css.Tokens.Button.DefaultBorderColor),
+                },
+            }));
         builder.Services.AddFlareIde();
         builder.Services.AddFlareGantt();
         builder.Services.AddFlareCanvas();
