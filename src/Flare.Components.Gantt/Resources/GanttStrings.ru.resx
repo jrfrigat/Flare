@@ -13,4 +13,5 @@
   <data name="Gantt_LinkCreated" xml:space="preserve"><value>Связь создана: {0} → {1}.</value></data>
   <data name="Gantt_Moved" xml:space="preserve"><value>{0} перенесен: {1}.</value></data>
   <data name="Gantt_ResizeSide" xml:space="preserve"><value>Ширина колонки: тяните мышью, стрелки, Home - сброс</value></data>
+  <data name="Gantt_ResizePanel" xml:space="preserve"><value>Высота панели: тяните мышью, стрелки, Home - к минимуму</value></data>
 </root>

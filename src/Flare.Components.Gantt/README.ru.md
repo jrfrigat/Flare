@@ -51,14 +51,26 @@ builder.Services.AddFlareGantt();
 - `FlareGantt` - общая ось: `Range`, `Scale`, `UnitWidth`, `RowHeight`, `BarInset`, `SideWidth`, `Culture`,
   `NonWorking`, общие `Markers` и `Regions`, `SelectedKey`/`SelectedKeyChanged`, `Compact`, `Corner`,
   `FillWidth`, `Virtual` (рисует только строки и колонки рядом с видимой частью), `Endless` + `@bind-Range`,
-  `ResizableSide` + `SideWidthChanged` (край колонки - `FlareSplitter`), `ScrollTo(момент)`.
+  `ResizableSide` + `SideWidthChanged` (край колонки - `FlareSplitter`), `Height`,
+  `ResizablePanels` + `PanelSizes`/`PanelSizesChanged`, `ScrollTo(момент)`.
 - `FlareGanttPanel<TRow, TItem>` - одна проекция. Панели на одной оси делят шкалу, прокрутку и выбор по ключу
   элемента. Строки (`Rows`, `RowKey`, `RowChildren`, `RowHeader`, `RowClass`), элементы (`Items`, `ItemKey`, `ItemRow`,
   `ItemSpan`, `ItemKind`, `ItemSegments`, `ItemProgress`, `ItemLabel`, `ItemTemplate`, `ItemTooltip`, `OnItemClick`),
   слои (`Cells`, `Regions`, `Markers`, `Links`, `ShowCriticalPath`, `Suggested`, `RollupParents`), редактирование
   (`Editable`, `ScheduleMode`, `AllowRowChange`, `ItemCover`, `NewLinkType`, `OnChange`, `OnLinkCreate`,
-  `OnLinkRejected`, `DropGroup`, `ItemDropGroup`).
+  `OnLinkRejected`, `DropGroup`, `ItemDropGroup`), размер панели (`PanelKey`, `MinHeight`, `MaxHeight`).
 - `FlareGanttLegend` - легенда, образцы которой - те же элементы, что рисует график.
+
+### Регулируемые панели
+
+При `ResizablePanels="true"` и заданной `Height` панели делят высоту графика вместо высоты по содержимому: каждая
+панель прокручивает строки вертикально в собственном scrollport, все панели делят горизонтальную прокрутку и ось
+времени, а вертикальный `FlareSplitter` между соседними панелями меняет высоту обоих соседей мышью или клавиатурой
+в пределах их `MinHeight`/`MaxHeight` (пиксели; минимум по умолчанию - две строки). `PanelSizes` хранит доли высоты
+с ключами по `PanelKey` (по `0.5`, если не задано; двусторонняя привязка с `PanelSizesChanged`); панели без записи
+делят остаток поровну, панели можно добавлять и удалять на ходу. Шапка, прилипающая колонка заголовков строк и
+виртуализация работают в каждой панели; горизонтальная прокрутка, сдвиг шапки и Alt+колесо синхронизированы между
+панелями. Раскладка по умолчанию с выключенным флагом не меняется.
 
 ## Взаимодействие
 

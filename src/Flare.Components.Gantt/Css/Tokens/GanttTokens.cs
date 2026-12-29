@@ -47,6 +47,12 @@ public static class Vars
     public const string PanelGap = "--flare-gantt-panel-gap";
     /// <summary>CSS custom property <c>--flare-gantt-panel-gap-color</c>.</summary>
     public const string PanelGapColor = "--flare-gantt-panel-gap-color";
+    /// <summary>CSS custom property <c>--flare-gantt-panel-splitter-size</c>.</summary>
+    public const string PanelSplitterSize = "--flare-gantt-panel-splitter-size";
+    /// <summary>CSS custom property <c>--flare-gantt-panel-splitter-color</c>.</summary>
+    public const string PanelSplitterColor = "--flare-gantt-panel-splitter-color";
+    /// <summary>CSS custom property <c>--flare-gantt-panel-splitter-hover-color</c>.</summary>
+    public const string PanelSplitterHoverColor = "--flare-gantt-panel-splitter-hover-color";
     /// <summary>CSS custom property <c>--flare-gantt-bar-bg</c>.</summary>
     public const string BarBg = "--flare-gantt-bar-bg";
     /// <summary>CSS custom property <c>--flare-gantt-bar-fg</c>.</summary>

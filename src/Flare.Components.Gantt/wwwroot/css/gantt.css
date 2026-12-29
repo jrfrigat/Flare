@@ -21,6 +21,13 @@
     max-height: var(--flare-gantt-max-height, none);
 }
 
+/* The panel container and the scroll wrapper around a panel body take no box in the stacked layout; the
+   resizable pane layout further down turns them into the flex column and the per-panel scrollports. */
+.flare-gantt__panels,
+.flare-gantt__panel-scroll {
+    display: contents;
+}
+
 /* Header: the corner above the row headers and the two-line scale. */
 .flare-gantt__header {
     position: sticky;
@@ -604,6 +611,86 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+}
+
+/* Resizable panes: the outer box is a column with a fixed horizontal header above the stacked panel
+   scrollports. Each panel shrinks to the share written on its style, the header stays aligned with the panes,
+   and the row-header column keeps sticking to the left inside its own panel scrollport. */
+.flare-gantt--panels .flare-gantt__scroll {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: none;
+}
+
+.flare-gantt--panels .flare-gantt__header {
+    position: relative;
+    top: auto;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.flare-gantt--panels .flare-gantt__header::-webkit-scrollbar {
+    display: none;
+}
+
+.flare-gantt--panels .flare-gantt__panels {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.flare-gantt--panels .flare-gantt__panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.flare-gantt--panels .flare-gantt__panel + .flare-gantt__panel {
+    border-top: 0;
+}
+
+.flare-gantt--panels .flare-gantt__panel-header {
+    position: static;
+    flex: none;
+    width: auto;
+    max-width: none;
+    overflow: hidden;
+}
+
+.flare-gantt--panels .flare-gantt__panel-scroll {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+}
+
+/* The handle between panes reads the Gantt-level splitter tokens first and falls back to the shared splitter
+   tokens, so a theme or a page can tune the panel separator on its own. */
+.flare-gantt__panel-splitter {
+    background: var(--flare-gantt-panel-splitter-color, var(--flare-splitter-color));
+}
+
+.flare-gantt__panel-splitter.flare-splitter--vertical {
+    height: var(--flare-gantt-panel-splitter-size, var(--flare-splitter-gutter-size));
+}
+
+.flare-gantt__panel-splitter:hover,
+.flare-gantt__panel-splitter:focus-visible {
+    background: var(--flare-gantt-panel-splitter-hover-color, var(--flare-splitter-hover-color));
 }
 
 @media (prefers-reduced-motion: reduce) {

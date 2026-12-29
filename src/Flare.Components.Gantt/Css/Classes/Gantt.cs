@@ -7,8 +7,16 @@ public static class Gantt
     public const string Root = "flare-gantt";
     /// <summary>The <c>flare-gantt--compact</c> CSS class.</summary>
     public const string Compact = "flare-gantt--compact";
+    /// <summary>The <c>flare-gantt--panels</c> CSS class: the panels are laid out as resizable panes.</summary>
+    public const string PanelsMode = "flare-gantt--panels";
     /// <summary>The <c>flare-gantt__scroll</c> CSS class.</summary>
     public const string Scroll = "flare-gantt__scroll";
+    /// <summary>The <c>flare-gantt__panels</c> CSS class: the container of the chart's panels.</summary>
+    public const string PanelsContainer = "flare-gantt__panels";
+    /// <summary>The <c>flare-gantt__panel-scroll</c> CSS class: the scrollport wrapping a panel's body in the pane layout.</summary>
+    public const string PanelScroll = "flare-gantt__panel-scroll";
+    /// <summary>The <c>flare-gantt__panel-splitter</c> CSS class: the separator between adjacent resizable panels.</summary>
+    public const string PanelSplitter = "flare-gantt__panel-splitter";
     /// <summary>The <c>flare-gantt__header</c> CSS class.</summary>
     public const string Header = "flare-gantt__header";
     /// <summary>The <c>flare-gantt__corner</c> CSS class.</summary>

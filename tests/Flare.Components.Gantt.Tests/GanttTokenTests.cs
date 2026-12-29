@@ -20,4 +20,14 @@ public sealed class GanttTokenTests : FlareTestContext
         Assert.Equal(Var(Flare.Css.Tokens.Border.Width), flat[Vars.DropCandidateRing]);
         Assert.Equal($"calc({Var(Flare.Css.Tokens.Border.Width)} * 3)", flat[Vars.DropOverRing]);
     }
+
+    [Fact]
+    public void PanelSplitterFollowsTheSharedSplitterTokens()
+    {
+        var flat = new GanttTokens().FlattenTokens();
+
+        Assert.Equal(Var(Flare.Css.Tokens.Splitter.GutterSize), flat[Vars.PanelSplitterSize]);
+        Assert.Equal(Var(Flare.Css.Tokens.Splitter.Color), flat[Vars.PanelSplitterColor]);
+        Assert.Equal(Var(Flare.Css.Tokens.Splitter.HoverColor), flat[Vars.PanelSplitterHoverColor]);
+    }
 }

@@ -13,4 +13,5 @@
   <data name="Gantt_LinkCreated" xml:space="preserve"><value>Link created: {0} -> {1}.</value></data>
   <data name="Gantt_Moved" xml:space="preserve"><value>{0} moved to {1}.</value></data>
   <data name="Gantt_ResizeSide" xml:space="preserve"><value>Resize the column: drag, arrow keys, Home to reset</value></data>
+  <data name="Gantt_ResizePanel" xml:space="preserve"><value>Resize the panel: drag, arrow keys, Home to minimum</value></data>
 </root>

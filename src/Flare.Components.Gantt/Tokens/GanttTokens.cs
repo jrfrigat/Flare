@@ -51,6 +51,15 @@ public sealed record GanttTokens
     [CssVar(Names.PanelGap)] public string PanelGap { get; init; } = Var(Css.Tokens.Spacing.S2);
     /// <summary>Design override for <c>--flare-gantt-panel-gap-color</c>.</summary>
     [CssVar(Names.PanelGapColor)] public string PanelGapColor { get; init; } = Var(Css.Tokens.Color.SurfaceContainer);
+    /// <summary>Design override for <c>--flare-gantt-panel-splitter-size</c>: thickness of the handle between
+    /// resizable panels. Defaults to the shared splitter gutter size.</summary>
+    [CssVar(Names.PanelSplitterSize)] public string PanelSplitterSize { get; init; } = Var(Css.Tokens.Splitter.GutterSize);
+    /// <summary>Design override for <c>--flare-gantt-panel-splitter-color</c>: idle color of the handle between
+    /// resizable panels. Defaults to the shared splitter color.</summary>
+    [CssVar(Names.PanelSplitterColor)] public string PanelSplitterColor { get; init; } = Var(Css.Tokens.Splitter.Color);
+    /// <summary>Design override for <c>--flare-gantt-panel-splitter-hover-color</c>: hover and focus color of the
+    /// handle between resizable panels. Defaults to the shared splitter hover color.</summary>
+    [CssVar(Names.PanelSplitterHoverColor)] public string PanelSplitterHoverColor { get; init; } = Var(Css.Tokens.Splitter.HoverColor);
     /// <summary>Design override for <c>--flare-gantt-bar-bg</c>.</summary>
     [CssVar(Names.BarBg)] public string BarBg { get; init; } = Var(Css.Tokens.Color.Primary);
     /// <summary>Design override for <c>--flare-gantt-bar-fg</c>.</summary>

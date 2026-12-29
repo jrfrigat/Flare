@@ -6,6 +6,46 @@ import { startDrag } from '../../Flare.Components/js/flare-drag.js';
 export function attach(root, dotnet, virtualize, endless) {
     const scroll = root.querySelector('.flare-gantt__scroll');
     const corner = root.querySelector('.flare-gantt__corner');
+    const header = root.querySelector('.flare-gantt__header');
+
+    // Resizable panes: the outer box holds a non-scrolling header and one scrollport per panel, so every
+    // horizontal scroll is mirrored across the header and all panel scrollports, and the axis width is that
+    // of a panel rather than the outer box.
+    const isSplit = () => root.classList.contains('flare-gantt--panels');
+    const panelScrolls = () => root.querySelectorAll('.flare-gantt__panel-scroll');
+    const activeScroll = () => isSplit() ? (root.querySelector('.flare-gantt__panel-scroll') ?? header ?? scroll) : scroll;
+    // The header reserves the panel's vertical scrollbar width on its right, so the scale and the rows end at
+    // the same place at every horizontal scroll position.
+    const alignHeader = () => {
+        if (!isSplit() || !header) return;
+        const first = root.querySelector('.flare-gantt__panel-scroll');
+        if (!first) return;
+        const bar = Math.max(0, first.offsetWidth - first.clientWidth);
+        const padding = bar ? bar + 'px' : '';
+        if (header.style.paddingRight !== padding) header.style.paddingRight = padding;
+    };
+    let syncedLeft = 0;
+    const syncHorizontal = source => {
+        if (!isSplit()) return;
+        alignHeader();
+        let x = source.scrollLeft;
+        if (source === header) {
+            // The header's right padding lets it reach the panes' maximum; a wheel over the header itself cannot
+            // carry the panes further than their own scroll range.
+            const first = root.querySelector('.flare-gantt__panel-scroll');
+            const limit = first ? Math.max(0, first.scrollWidth - first.clientWidth) : x;
+            if (x > limit) {
+                x = limit;
+                header.scrollLeft = limit;
+            }
+        }
+        // A vertical scroll also fires a scroll event, and so does our own write to another scroller. Only a
+        // horizontal offset that really moved is the new shared position; echoes and vertical scrolls leave it be.
+        if (Math.abs(x - syncedLeft) <= 0.5) return;
+        syncedLeft = x;
+        if (header && header !== source && Math.abs(header.scrollLeft - x) > 0.5) header.scrollLeft = x;
+        for (const el of panelScrolls()) if (el !== source && Math.abs(el.scrollLeft - x) > 0.5) el.scrollLeft = x;
+    };
 
     const side = () => corner ? corner.getBoundingClientRect().width : 0;
     let sent = [-1, -1];
@@ -13,7 +53,8 @@ export function attach(root, dotnet, virtualize, endless) {
     // .NET hears only a settled width: a menu or window animation changes it every frame, and redrawing the axis is costly.
     const send = () => {
         pending = 0;
-        const width = scroll.clientWidth, column = side();
+        const active = activeScroll();
+        const width = active ? active.clientWidth : scroll.clientWidth, column = side();
         if (Math.abs(width - sent[0]) < 1 && Math.abs(column - sent[1]) < 1) return;
         sent = [width, column];
         dotnet.invokeMethodAsync('Viewport', width, column).catch(() => { });
@@ -55,13 +96,23 @@ export function attach(root, dotnet, virtualize, endless) {
     document.addEventListener('pointermove', track, { capture: true, passive: true });
     document.addEventListener('pointerup', track, { capture: true, passive: true });
 
-    // Alt + wheel scrolls the axis sideways; Shift + wheel and touchpads already do.
+    // Alt + wheel scrolls the axis sideways; Shift + wheel and touchpads already do. In the pane layout the
+    // wheel lands on a panel scrollport or the header instead of the outer box.
     const wheel = e => {
-        if (!e.altKey || e.ctrlKey) return;
+        if (isSplit() || !e.altKey || e.ctrlKey) return;
         e.preventDefault();
         scroll.scrollLeft += e.deltaY || e.deltaX;
     };
     scroll.addEventListener('wheel', wheel, { passive: false });
+    const paneWheel = e => {
+        if (!isSplit() || !e.altKey || e.ctrlKey) return;
+        const target = e.target instanceof Element ? e.target.closest('.flare-gantt__panel-scroll, .flare-gantt__header') : null;
+        if (!target || target.closest('.flare-gantt') !== root) return;
+        e.preventDefault();
+        target.scrollLeft += e.deltaY || e.deltaX;
+        syncHorizontal(target);
+    };
+    root.addEventListener('wheel', paneWheel, { passive: false });
 
     // Virtualized panels draw only the rows near what is on screen: report, per panel body, which part of it is
     // visible - inside the chart's own scroll box, its scrolling ancestors and the window. Not while a drag is on:
@@ -91,16 +142,28 @@ export function attach(root, dotnet, virtualize, endless) {
         windowTimer = 0;
         if (root.querySelector('.flare-drop-zone--candidate')) return;
         const [top, bottom] = clipBounds();
+        const split = isSplit();
         const ids = [], from = [], to = [];
         for (const body of root.querySelectorAll('.flare-gantt__body[data-panel]')) {
             const r = body.getBoundingClientRect();
+            let bodyTop = top, bodyBottom = bottom;
+            if (split) {
+                // Each panel is its own vertical scrollport: only what is inside both the chart and the pane counts.
+                const viewport = body.closest('.flare-gantt__panel-scroll');
+                if (viewport) {
+                    const v = viewport.getBoundingClientRect();
+                    bodyTop = Math.max(bodyTop, v.top);
+                    bodyBottom = Math.min(bodyBottom, v.bottom);
+                }
+            }
             ids.push(body.dataset.panel);
-            from.push(top - r.top);
-            to.push(bottom - r.top);
+            from.push(bodyTop - r.top);
+            to.push(bodyBottom - r.top);
         }
         if (virtualize && ids.length) dotnet.invokeMethodAsync('Visible', ids, from, to).catch(() => { });
         // The visible part of the time area: columns far from it are not drawn, and an endless axis grows near its edges.
-        dotnet.invokeMethodAsync('Horizontal', scroll.scrollLeft, Math.max(0, scroll.clientWidth - side())).catch(() => { });
+        const active = activeScroll();
+        dotnet.invokeMethodAsync('Horizontal', active ? active.scrollLeft : 0, Math.max(0, (active ? active.clientWidth : 0) - side())).catch(() => { });
     };
     const onScroll = () => { if (!windowTimer) windowTimer = setTimeout(visible, 60); };
     if (virtualize || endless) {
@@ -111,6 +174,51 @@ export function attach(root, dotnet, virtualize, endless) {
         clipObserver = new ResizeObserver(onScroll);
         for (const el of clipNodes) clipObserver.observe(el);
         visible();
+    }
+    // A panel scrollport can start or stop showing a vertical scrollbar, change height with a separator drag, or
+    // appear later; watch each one for size changes and keep the horizontal scroll in step with the rest.
+    let panelObserver = null;
+    const observedPanels = new WeakSet();
+    const observePanels = () => {
+        if (!panelObserver) return;
+        for (const el of panelScrolls()) {
+            if (observedPanels.has(el)) continue;
+            observedPanels.add(el);
+            panelObserver.observe(el);
+        }
+    };
+    if (typeof ResizeObserver !== 'undefined') {
+        panelObserver = new ResizeObserver(() => {
+            report();
+            if (virtualize || endless) onScroll();
+        });
+        observePanels();
+    }
+    const onAnyScroll = e => {
+        if (!isSplit()) return;
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        if (target === header || target.classList.contains('flare-gantt__panel-scroll')) {
+            syncHorizontal(target);
+            if (virtualize || endless) onScroll();
+        }
+    };
+    root.addEventListener('scroll', onAnyScroll, { capture: true, passive: true });
+    let panelsObserver = null;
+    if (typeof MutationObserver !== 'undefined') {
+        const container = root.querySelector('.flare-gantt__panels');
+        if (container) {
+            panelsObserver = new MutationObserver(() => {
+                if (!isSplit()) return;
+                observePanels();
+                alignHeader();
+                const x = (header ?? scroll).scrollLeft;
+                syncedLeft = x;
+                for (const el of panelScrolls()) if (Math.abs(el.scrollLeft - x) > 0.5) el.scrollLeft = x;
+                if (virtualize || endless) onScroll();
+            });
+            panelsObserver.observe(container, { childList: true });
+        }
     }
 
     // Bars move, resize and link through the one gesture every Flare drag uses (flare-drag.js): the browser
@@ -240,10 +348,24 @@ export function attach(root, dotnet, virtualize, endless) {
         // The retry aims at the same moment: a shift from growth on the left in between moves the target with it.
         scrollTo(x) {
             target = Math.max(0, x);
-            scroll.scrollLeft = target;
+            const active = activeScroll();
+            if (active) {
+                active.scrollLeft = target;
+                if (isSplit()) {
+                    syncedLeft = active.scrollLeft;
+                    syncHorizontal(active);
+                }
+            }
             clearTimeout(retry);
             retry = setTimeout(() => {
-                if (target !== null && Math.abs(scroll.scrollLeft - target) > 1) scroll.scrollLeft = target;
+                const current = activeScroll();
+                if (target !== null && current && Math.abs(current.scrollLeft - target) > 1) {
+                    current.scrollLeft = target;
+                    if (isSplit()) {
+                        syncedLeft = current.scrollLeft;
+                        syncHorizontal(current);
+                    }
+                }
                 target = null;
                 if (virtualize || endless) visible();
             }, 300);
@@ -251,9 +373,22 @@ export function attach(root, dotnet, virtualize, endless) {
         },
         // The axis grew on the left: keep the same moment under the eye, and tell .NET at once where the view is now.
         shift(px) {
-            scroll.scrollLeft += px;
+            const active = activeScroll();
+            if (active) {
+                active.scrollLeft += px;
+                if (isSplit()) {
+                    syncedLeft = active.scrollLeft;
+                    syncHorizontal(active);
+                }
+            }
             if (target !== null) target += px;
             if (virtualize || endless) visible();
+        },
+        // Combined height of the panels in the resizable pane layout, in pixels.
+        panelsHeight() {
+            let total = 0;
+            for (const panel of root.querySelectorAll('.flare-gantt__panel')) total += panel.getBoundingClientRect().height;
+            return total;
         },
         // Where the pointer was last seen, in pixels from the start of the time area; null before any movement.
         pointerX() { return pointer && scale ? pointer.x - scale.getBoundingClientRect().left : null; },
@@ -267,6 +402,10 @@ export function attach(root, dotnet, virtualize, endless) {
             clearTimeout(windowTimer);
             clearTimeout(retry);
             scroll.removeEventListener('wheel', wheel);
+            root.removeEventListener('wheel', paneWheel);
+            root.removeEventListener('scroll', onAnyScroll, { capture: true });
+            panelObserver?.disconnect();
+            panelsObserver?.disconnect();
             scroll.removeEventListener('scroll', onScroll);
             document.removeEventListener('scroll', onScroll, { capture: true });
             window.removeEventListener('resize', onScroll);

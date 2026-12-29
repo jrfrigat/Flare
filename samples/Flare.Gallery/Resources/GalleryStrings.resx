@@ -5554,7 +5554,7 @@ Read the card, check the tests, and report what is left.</value>
     <value>Two-dimensional Gantt: tasks and people on one axis</value>
   </data>
   <data name="Gantt_TwoDHint" xml:space="preserve">
-    <value>Drag a bar to move it, drag its edge to resize it, drag the dot at its end onto another bar to link them; Ctrl+arrows do the same from the keyboard. In the people panel a bar dragged to another lane goes to that person. Cells show the hours assigned per day.</value>
+    <value>Drag a bar to move it, drag its edge to resize it, drag the dot at its end onto another bar to link them; Ctrl+arrows do the same from the keyboard. In the people panel a bar dragged to another lane goes to that person. Cells show the hours assigned per day. Drag the separator between the panels to change their heights; the arrow keys do the same when it is focused.</value>
   </data>
   <data name="Gantt_Mini" xml:space="preserve">
     <value>Mini Gantt</value>

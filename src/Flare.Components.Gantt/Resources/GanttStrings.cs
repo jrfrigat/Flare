@@ -31,6 +31,8 @@ public sealed class GanttStrings
     public static string Moved => Get("Gantt_Moved");
     /// <summary>Accessible name of the row-header separator.</summary>
     public static string ResizeSide => Get("Gantt_ResizeSide");
+    /// <summary>Accessible name of the separator between two resizable panels.</summary>
+    public static string ResizePanel => Get("Gantt_ResizePanel");
 
     /// <summary>Describes a refused dependency using the current UI culture; returns null for valid links.</summary>
     /// <param name="validation">Dependency validation result.</param>

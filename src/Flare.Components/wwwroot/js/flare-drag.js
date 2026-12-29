@@ -459,18 +459,37 @@ function _flareSplitterReflect(gutter, horiz) {
     gutter.setAttribute('aria-orientation', horiz ? 'vertical' : 'horizontal');
 }
 
-// Apply new sizes to the previous/next siblings, keeping their combined size constant.
-function _flareSplitterRange(gutter, value, total, minPx, maxPx) {
-    const min = Math.min(Math.max(0, minPx || 0), total / 2);
-    const max = Math.max(min, Math.min(maxPx || total, total - min));
+// Optional bounds of the next sibling travel on the handle as data attributes, read when used, so a
+// parameter change reaches an open page without a second registration. Undefined means "use MinSize".
+function _flareNextLimit(gutter, name) {
+    const raw = gutter.dataset[name];
+    return raw ? _flareParsePx(raw) : undefined;
+}
+
+// The range the previous sibling may take: its own bounds mirrored around the combined size by the next
+// sibling's bounds. Without next bounds the two stay symmetrical; inconsistent limits fall back to the
+// symmetrical rule so the handle remains usable.
+function _flareSplitterRange(gutter, value, total, minPx, maxPx, nextMinPx, nextMaxPx) {
+    const previousMin = Math.max(0, minPx || 0);
+    const nextMin = nextMinPx === undefined ? previousMin : Math.max(0, nextMinPx);
+    const previousMax = maxPx || total;
+    const nextMax = nextMaxPx === undefined ? Infinity : Math.max(0, nextMaxPx);
+    let min = Math.max(previousMin, total - nextMax);
+    let max = Math.min(previousMax, total - nextMin);
+    if (min > max) {
+        min = Math.min(previousMin, total / 2);
+        max = Math.max(min, Math.min(previousMax, total - min));
+    }
+    min = Math.max(0, Math.min(min, total));
+    max = Math.max(min, Math.min(max, total));
     gutter.setAttribute('aria-valuemin', String(Math.round(min)));
     gutter.setAttribute('aria-valuemax', String(Math.round(max)));
     gutter.setAttribute('aria-valuenow', String(Math.round(value)));
     gutter.setAttribute('aria-valuetext', Math.round(value) + 'px');
     return { min, max };
 }
-function _flareApplySiblingSize(gutter, prev, next, horiz, newPrev, total, minPx, maxPx, dotNetRef) {
-    const { min, max } = _flareSplitterRange(gutter, newPrev, total, minPx, maxPx);
+function _flareApplySiblingSize(gutter, prev, next, horiz, newPrev, total, minPx, maxPx, nextMinPx, nextMaxPx, dotNetRef) {
+    const { min, max } = _flareSplitterRange(gutter, newPrev, total, minPx, maxPx, nextMinPx, nextMaxPx);
     const p = Math.max(min, Math.min(newPrev, max));
     const n = total - p;
     const dim = horiz ? 'width' : 'height';
@@ -478,7 +497,7 @@ function _flareApplySiblingSize(gutter, prev, next, horiz, newPrev, total, minPx
     prev.style[dim] = p + 'px';
     next.style.flex = '0 0 ' + n + 'px';
     next.style[dim] = n + 'px';
-    _flareSplitterRange(gutter, p, total, minPx, maxPx);
+    _flareSplitterRange(gutter, p, total, minPx, maxPx, nextMinPx, nextMaxPx);
     if (dotNetRef) dotNetRef.invokeMethodAsync('OnSplitChanged', Math.round(p) + 'px').catch(() => { });
 }
 
@@ -602,8 +621,16 @@ export function registerSiblingSplitter(gutter, orientation, minSize, maxSize, d
         total = prevSize + (horiz ? next.getBoundingClientRect().width : next.getBoundingClientRect().height);
         return true;
     };
-    const apply = value => _flareApplySiblingSize(gutter, prev, next, horiz, value, total,
-        _flareParsePx(limit('flareSplitterMin', minSize)), _flareParsePx(limit('flareSplitterMax', maxSize)), dotNetRef);
+    const limits = () => ({
+        minPx: _flareParsePx(limit('flareSplitterMin', minSize)),
+        maxPx: _flareParsePx(limit('flareSplitterMax', maxSize)),
+        nextMinPx: _flareNextLimit(gutter, 'flareSplitterNextMin'),
+        nextMaxPx: _flareNextLimit(gutter, 'flareSplitterNextMax'),
+    });
+    const apply = value => {
+        const l = limits();
+        _flareApplySiblingSize(gutter, prev, next, horiz, value, total, l.minPx, l.maxPx, l.nextMinPx, l.nextMaxPx, dotNetRef);
+    };
     const step = () => Math.max(1, Number(gutter.dataset.flareSplitterKeyboardStep) || 16);
     const keyboard = e => {
         if (e.target !== gutter || !measure()) return;
@@ -616,7 +643,24 @@ export function registerSiblingSplitter(gutter, orientation, minSize, maxSize, d
         e.preventDefault();
     };
     gutter.addEventListener('keydown', keyboard);
-    if (measure()) _flareSplitterRange(gutter, prevSize, total, _flareParsePx(limit('flareSplitterMin', minSize)), _flareParsePx(limit('flareSplitterMax', maxSize)));
+    const reflectRange = () => {
+        // Not while a gesture owns the sizes: measure() writes the shared prevSize/total the drag reads.
+        if (document.body.style.cursor || !measure()) return;
+        const l = limits();
+        _flareSplitterRange(gutter, prevSize, total, l.minPx, l.maxPx, l.nextMinPx, l.nextMaxPx);
+    };
+    if (measure()) {
+        const l = limits();
+        _flareSplitterRange(gutter, prevSize, total, l.minPx, l.maxPx, l.nextMinPx, l.nextMaxPx);
+    }
+    // A theme arriving, a parent reflowing or a pane being added changes the neighbours without a gesture:
+    // keep the accessible range describing the layout that is actually there.
+    let rangeObserver;
+    if (typeof ResizeObserver !== 'undefined') {
+        rangeObserver = new ResizeObserver(reflectRange);
+        if (gutter.previousElementSibling) rangeObserver.observe(gutter.previousElementSibling);
+        if (gutter.nextElementSibling) rangeObserver.observe(gutter.nextElementSibling);
+    }
     const off = startDrag(gutter, {
         onStart() {
             prev = gutter.previousElementSibling;
@@ -634,8 +678,9 @@ export function registerSiblingSplitter(gutter, orientation, minSize, maxSize, d
             const along = horiz ? dx : dy;
             // The browser resizes the neighbours live; .NET needs one value when the drag ends, not a
             // round trip for every pointer event.
+            const l = limits();
             _flareApplySiblingSize(gutter, prev, next, horiz, prevSize + _flareVisualSign(gutter, horiz) * along, total,
-                _flareParsePx(limit('flareSplitterMin', minSize)), _flareParsePx(limit('flareSplitterMax', maxSize)), null);
+                l.minPx, l.maxPx, l.nextMinPx, l.nextMaxPx, null);
         },
         onEnd() {
             document.body.style.cursor = '';
@@ -646,6 +691,7 @@ export function registerSiblingSplitter(gutter, orientation, minSize, maxSize, d
         },
     });
     _splitters.keep(gutter, _flareWatchAxis(gutter, orientation, () => {
+        rangeObserver?.disconnect();
         off(); gutter.removeEventListener('keydown', keyboard);
     }));
 }
@@ -662,7 +708,8 @@ export function nudgeSiblingSplitter(gutter, orientation, deltaPx, keyAxis, minS
     const nextSize = horiz ? next.getBoundingClientRect().width : next.getBoundingClientRect().height;
     const total = prevSize + nextSize;
     _flareApplySiblingSize(gutter, prev, next, horiz, prevSize + deltaPx, total,
-        _flareParsePx(minSize), _flareParsePx(maxSize), dotNetRef);
+        _flareParsePx(minSize), _flareParsePx(maxSize),
+        _flareNextLimit(gutter, 'flareSplitterNextMin'), _flareNextLimit(gutter, 'flareSplitterNextMax'), dotNetRef);
 }
 
 export function removeSiblingSplitter(gutter) {

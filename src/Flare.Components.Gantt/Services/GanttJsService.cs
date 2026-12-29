@@ -37,6 +37,10 @@ public interface IGanttView : IAsyncDisposable
 
     /// <summary>Moves the keyboard focus to the bar of <paramref name="key"/>, if it is drawn.</summary>
     ValueTask FocusItemAsync(string key);
+
+    /// <summary>Combined height of the panels in pixels in the resizable pane layout; zero when the chart is not
+    /// in that layout or the browser cannot be reached.</summary>
+    ValueTask<double> PanelsHeightAsync() => ValueTask.FromResult(0d);
 }
 
 /// <inheritdoc cref="IGanttJsService" />
@@ -76,6 +80,14 @@ public sealed class GanttJsService : FlareJsModule, IGanttJsService
             catch (JSDisconnectedException) { return null; }
             catch (JSException) { return null; }
             catch (TaskCanceledException) { return null; }
+        }
+
+        public async ValueTask<double> PanelsHeightAsync()
+        {
+            try { return await handle.InvokeAsync<double>("panelsHeight"); }
+            catch (JSDisconnectedException) { return 0d; }
+            catch (JSException) { return 0d; }
+            catch (TaskCanceledException) { return 0d; }
         }
 
         public async ValueTask DisposeAsync()

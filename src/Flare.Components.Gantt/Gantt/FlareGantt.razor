@@ -8,7 +8,7 @@
 @* The shared time axis. Panels inside it are projections the consumer builds; they all use this axis, this
    scroll and this selection, which is what makes several panels one synchronised view. *@
 <div @ref="_root" class="@RootClass" style="@RootStyle" data-unit="@GanttFormat.Number(EffectiveUnitWidth)" role="group" aria-label="@AriaLabel" @attributes="AdditionalAttributes">
-    <div class="@Css.Classes.Gantt.Scroll">
+    <div class="@Css.Classes.Gantt.Scroll" style="@ScrollStyle">
         <div class="@Css.Classes.Gantt.Header">
             @if (!Compact)
             {
@@ -51,9 +51,11 @@
                 </div>
             </text>)
         </div>
-        <CascadingValue Value="this" IsFixed="true">
-            @ChildContent
-        </CascadingValue>
+        <div class="@Css.Classes.Gantt.PanelsContainer">
+            <CascadingValue Value="this" IsFixed="true">
+                @ChildContent
+            </CascadingValue>
+        </div>
     </div>
     @if (ResizableSide && !Compact)
     {
@@ -130,6 +132,30 @@
     /// <summary>Raised with the new row-header width as a CSS length in pixels when the user has dragged the edge, used a key on it or a step.</summary>
     [Parameter] public EventCallback<string> SideWidthChanged { get; set; }
 
+    /// <summary>Definite height of the chart's scroll area as a CSS length (for example "32rem" or "70vh"). When set
+    /// the chart takes that height and scrolls within it; with <see cref="ResizablePanels"/> the panes split it.
+    /// Null keeps the content height capped by the <c>--flare-gantt-max-height</c> token.</summary>
+    [Parameter] public string? Height { get; set; }
+
+    /// <summary>
+    /// Lays the panels out as resizable panes sharing a definite height (give <see cref="Height"/>): each panel scrolls
+    /// its rows vertically inside its own scroll area, horizontal scrolling and the time axis stay shared across all
+    /// panels, and a separator between adjacent panels resizes their two neighbours by pointer or keyboard. The
+    /// panes take the shares of <see cref="PanelSizes"/>, or equal shares when unset. Null/false keeps the panels
+    /// stacked in one scroll area as before.
+    /// </summary>
+    [Parameter] public bool ResizablePanels { get; set; }
+
+    /// <summary>Height shares of the panels in <see cref="ResizablePanels"/> mode, keyed by each panel's
+    /// <c>PanelKey</c>, as fractions of the panes' height (for example 0.5 and 0.5, or 0.6 and 0.4). Panels without
+    /// an entry share what is left equally. Supports two-way binding; while <see cref="PanelSizesChanged"/> is bound
+    /// the caller owns the value, otherwise a resize updates the chart's own shares until this parameter changes.</summary>
+    [Parameter] public IReadOnlyDictionary<string, double>? PanelSizes { get; set; }
+
+    /// <summary>Raised after a drag or keyboard resize with the new height shares as a snapshot keyed like
+    /// <see cref="PanelSizes"/>.</summary>
+    [Parameter] public EventCallback<IReadOnlyDictionary<string, double>?> PanelSizesChanged { get; set; }
+
     /// <summary>Narrowest the row-header column may get, in pixels.</summary>
     private const double MinSidePixels = 120;
 
@@ -195,6 +221,8 @@
     private string? _sideParameter;
     private string? _sideDefault;
     private readonly Dictionary<string, (double From, double To)> _visible = [];
+    /// <summary>Number of panels the browser has reported a visible window for. Internal diagnostic for tests.</summary>
+    internal int VisibleWindows => _visible.Count;
     private (double Left, double Width)? _view;
     private (double From, double To)? _drawn;
     // Width of the chart reported by the browser: the cap of the row-header column. Zero until it has been measured.
@@ -207,6 +235,8 @@
     private Func<DateOnly, bool>? _lastNonWorking;
     private bool? _virtualizeSeen;
     private double _pendingShift;
+    private string? _heightParameter;
+    private string? _scrollStyle;
 
     /// <summary>The axis built from <see cref="Range"/>, <see cref="Scale"/> and <see cref="Culture"/>.</summary>
     public GanttAxis Axis { get; private set; } = new(new GanttSpan(DateTime.Today, DateTime.Today.AddDays(1)), GanttScale.Day);
@@ -545,6 +575,13 @@
         }
         // An endless axis may have grown while the module was still attaching: what waited is applied once it is here.
         await ApplyPending();
+        // Panels register and leave during a child render; the chart lays their shares out on the next render,
+        // when every panel of the batch is known.
+        if (_panelsDirty)
+        {
+            _panelsDirty = false;
+            StateHasChanged();
+        }
     }
 
     // A scroll asked for (when its moment is on the axis) or the shift left by growth on the left; one of them.
@@ -645,6 +682,18 @@
             }
             NonWorkingSpans = spans;
         }
+        if (_heightParameter != Height)
+        {
+            _heightParameter = Height;
+            var clean = GanttFormat.SafeLength(Height);
+            _scrollStyle = clean is null ? null : $"height:{clean}";
+        }
+        if (_lastResizablePanels != ResizablePanels)
+        {
+            _lastResizablePanels = ResizablePanels;
+            _panelsDirty = true;
+        }
+        ApplyPanelSizes();
     }
 
     /// <summary>Selects <paramref name="key"/> (or clears with null) and refreshes every panel.</summary>
@@ -686,9 +735,6 @@
         return ValueTask.CompletedTask;
     }
 
-    internal void Register(IGanttPanel panel) => _panels.Add(panel);
-
-    internal void Unregister(IGanttPanel panel) => _panels.Remove(panel);
 
     /// <summary>Rebuilds the row layout of every panel and re-renders them. Call it after mutating the
     /// data handed to the panels in place (an item's fields, a list element, child rows) or when a
@@ -699,9 +745,17 @@
         foreach (var panel in _panels.ToArray()) panel.Refresh();
     }
 
-    private string RootClass => Compact ? BuildCssClass(Css.Classes.Gantt.Compact) : BuildCssClass();
+    private string RootClass => (Compact, ResizablePanels) switch
+    {
+        (true, true) => BuildCssClass(Css.Classes.Gantt.Compact, Css.Classes.Gantt.PanelsMode),
+        (true, false) => BuildCssClass(Css.Classes.Gantt.Compact),
+        (false, true) => BuildCssClass(Css.Classes.Gantt.PanelsMode),
+        _ => BuildCssClass()
+    };
 
     private string RootStyle => $"--_gantt-side:{(Compact ? "0px" : SideLength)};{Style}";
+
+    private string? ScrollStyle => _scrollStyle;
 
     /// <summary>Widest the row-header column may get, so the axis stays on screen beside it; endless until the
     /// browser reports the chart box, where nothing is capped.</summary>

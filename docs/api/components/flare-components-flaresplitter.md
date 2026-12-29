@@ -19,7 +19,9 @@
 | `KeyboardLargeStep` | `int?` | `` | Parameter |  | Step in pixels for Shift+arrow in value mode. Null uses KeyboardStep. |
 | `KeyboardStep` | `int` | `16` | Parameter |  | Keyboard step (px) applied when the handle is focused and arrowed. Default 16. |
 | `MaxSize` | `string?` | `` | Parameter |  | Maximum size in pixels (e.g. "600px") for the previous (left/top) neighbour. In value mode, a percentage is relative to the width or height of ValueScope. Optional. |
-| `MinSize` | `string?` | `` | Parameter |  | Minimum size in pixels (e.g. "120px") that either neighbour may be dragged to. Optional. |
+| `MinSize` | `string?` | `` | Parameter |  | Minimum size in pixels (e.g. "120px") that either neighbour may be dragged to. In the sibling layout NextMinSize can give the next neighbour its own minimum. Optional. |
+| `NextMaxSize` | `string?` | `` | Parameter |  | Maximum size in pixels (e.g. "400px") of the next (right/bottom) neighbour in the sibling layout; null leaves it bounded only by the previous neighbour's minimum. Ignored in value mode. |
+| `NextMinSize` | `string?` | `` | Parameter |  | Minimum size in pixels (e.g. "80px") of the next (right/bottom) neighbour in the sibling layout. Null uses MinSize, keeping the two neighbours symmetrical. Ignored in value mode. |
 | `OnSizeChanged` | `EventCallback<string>` | `` | Callback |  | Invoked with the previous neighbour's new pixel size (e.g. "240px") after a resize; with Value set, with the new value once a drag, a key or a step has ended. |
 | `Orientation` | `SplitterOrientation` | `SplitterOrientation.Auto` | Parameter |  | Resize axis. Default Auto: the splitter reads the parent flex container's direction, so you usually do not need to set this. Provide an explicit value only to override (e.g. a non-flex parent). |
 | `Reverse` | `bool` | `false` | Parameter |  | Reverses value-mode drag and arrow direction, for a trailing or bottom region. |

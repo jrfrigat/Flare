@@ -2,13 +2,24 @@
 @typeparam TRow
 @typeparam TItem
 @inherits FlareLocalizedComponentBase
-@{ Layout(); var gantt = Gantt!; var width = GanttFormat.Px(gantt.Width); }
+@{ Layout(); var gantt = Gantt!; var width = GanttFormat.Px(gantt.Width); var previous = gantt.ResizablePanels ? gantt.PreviousPanel(this) : null; }
 
-<section class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes">
+@if (previous is not null)
+{
+    <FlareSplitter Class="@Css.Classes.Gantt.PanelSplitter" Orientation="FlareSplitter.SplitterOrientation.Vertical"
+                   MinSize="@GanttFormat.Px(previous.MinHeightPx)"
+                   MaxSize="@(previous.MaxHeightPx is { } previousMax ? GanttFormat.Px(previousMax) : null)"
+                   NextMinSize="@GanttFormat.Px(PanelMinHeightPx)"
+                   NextMaxSize="@(PanelMaxHeightPx is { } nextMax ? GanttFormat.Px(nextMax) : null)"
+                   AriaLabel="@GanttText["Gantt_ResizePanel"].Value" OnSizeChanged="OnPanelSplitterChanged" />
+}
+
+<section class="@BuildCssClass()" style="@PanelStyleAttribute" @attributes="AdditionalAttributes">
     @if (Header is not null)
     {
         <div class="@Css.Classes.Gantt.PanelHeader">@Header</div>
     }
+    <div class="@Css.Classes.Gantt.PanelScroll">
     <div class="@Css.Classes.Gantt.Body" role="@(_isTree ? "treegrid" : "grid")" aria-label="@AriaLabel" data-panel="@_id" style="height:@GanttFormat.Px(_height)"
          data-editable="@(CanEdit ? "true" : null)" data-row-change="@(CanEdit && AllowRowChange ? "true" : null)"
          @ref="_rowKeyboardRoot" aria-rowcount="@_rows.Count" data-flare-tree-offset="@RowFocusOffset">
@@ -161,6 +172,7 @@
                 </div>
             }
         </div>
+    </div>
     </div>
     <div class="@Css.Classes.Gantt.Announce" role="status" aria-live="polite">@_announcement</div>
 </section>

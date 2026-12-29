@@ -51,14 +51,27 @@ Rows and items are **your own types** with selectors - no wrappers. A **Kind** i
 - `FlareGantt` - the shared axis: `Range`, `Scale`, `UnitWidth`, `RowHeight`, `BarInset`, `SideWidth`, `Culture`,
   `NonWorking`, chart-wide `Markers` and `Regions`, `SelectedKey`/`SelectedKeyChanged`, `Compact`, `Corner`,
   `FillWidth`, `Virtual` (draws only the rows and columns near the view), `Endless` + `@bind-Range`,
-  `ResizableSide` + `SideWidthChanged` (the column edge is a `FlareSplitter`), `ScrollTo(moment)`.
+  `ResizableSide` + `SideWidthChanged` (the column edge is a `FlareSplitter`), `Height`,
+  `ResizablePanels` + `PanelSizes`/`PanelSizesChanged`, `ScrollTo(moment)`.
 - `FlareGanttPanel<TRow, TItem>` - one projection. Any number of panels share the axis, the scroll and the
   selection by item key. Rows (`Rows`, `RowKey`, `RowChildren`, `RowHeader`, `RowClass`), items (`Items`, `ItemKey`,
   `ItemRow`, `ItemSpan`, `ItemKind`, `ItemSegments`, `ItemProgress`, `ItemLabel`, `ItemTemplate`, `ItemTooltip`,
   `OnItemClick`), layers (`Cells`, `Regions`, `Markers`, `Links`, `ShowCriticalPath`, `Suggested`, `RollupParents`),
   editing (`Editable`, `ScheduleMode`, `AllowRowChange`, `ItemCover`, `NewLinkType`, `OnChange`, `OnLinkCreate`,
-  `OnLinkRejected`, `DropGroup`, `ItemDropGroup`).
+  `OnLinkRejected`, `DropGroup`, `ItemDropGroup`), pane sizing (`PanelKey`, `MinHeight`, `MaxHeight`).
 - `FlareGanttLegend` - a key whose samples are the same elements the chart draws.
+
+### Resizable panes
+
+With `ResizablePanels="true"` and a definite `Height` the panels share the chart height instead of taking their
+content height: each panel scrolls its rows vertically in its own scrollport, all panels share horizontal scrolling
+and the time axis, and a vertical `FlareSplitter` between adjacent panels resizes its two neighbours by pointer or
+keyboard within their `MinHeight`/`MaxHeight` (pixels; the default minimum is two rows). `PanelSizes` holds the
+height shares as fractions keyed by `PanelKey` (`0.5` each when unset, two-way bindable with
+`PanelSizesChanged`); panels without an entry share what is left equally, and panels may be added or removed while
+the chart runs. The header, the sticky row-header column and virtualization keep working per pane; horizontal
+scrolling, the header offset and Alt+wheel stay synchronized across all panes. The stacked layout with the flag off
+is unchanged.
 
 ## Interaction
 

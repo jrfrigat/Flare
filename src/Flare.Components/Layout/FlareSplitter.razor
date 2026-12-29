@@ -17,6 +17,7 @@
      data-flare-splitter-large-step="@KeyboardLargeStep" data-flare-splitter-reverse="@(Reverse ? "true" : null)"
      data-flare-splitter-orientation="@_axis"
      data-flare-splitter-min="@MinSize" data-flare-splitter-max="@MaxSize"
+     data-flare-splitter-next-min="@NextMinSize" data-flare-splitter-next-max="@NextMaxSize"
      data-flare-splitter-variable="@(_valueMode ? ValueVariable : null)" data-flare-splitter-scope="@(_valueMode ? ValueScope : null)"
      data-flare-splitter-target="@ValueTarget"
      data-flare-splitter-value="@(_valueMode ? Number(Value) ?? string.Empty : null)" data-flare-splitter-default="@(_valueMode ? Number(DefaultValue) : null)"
@@ -59,12 +60,21 @@
     /// value only to override (e.g. a non-flex parent).</summary>
     [Parameter] public SplitterOrientation Orientation { get; set; } = SplitterOrientation.Auto;
 
-    /// <summary>Minimum size in pixels (e.g. "120px") that either neighbour may be dragged to. Optional.</summary>
+    /// <summary>Minimum size in pixels (e.g. "120px") that either neighbour may be dragged to. In the sibling
+    /// layout <see cref="NextMinSize"/> can give the next neighbour its own minimum. Optional.</summary>
     [Parameter] public string? MinSize { get; set; }
 
     /// <summary>Maximum size in pixels (e.g. "600px") for the previous (left/top) neighbour. In value mode,
     /// a percentage is relative to the width or height of <see cref="ValueScope"/>. Optional.</summary>
     [Parameter] public string? MaxSize { get; set; }
+
+    /// <summary>Minimum size in pixels (e.g. "80px") of the next (right/bottom) neighbour in the sibling
+    /// layout. Null uses <see cref="MinSize"/>, keeping the two neighbours symmetrical. Ignored in value mode.</summary>
+    [Parameter] public string? NextMinSize { get; set; }
+
+    /// <summary>Maximum size in pixels (e.g. "400px") of the next (right/bottom) neighbour in the sibling
+    /// layout; null leaves it bounded only by the previous neighbour's minimum. Ignored in value mode.</summary>
+    [Parameter] public string? NextMaxSize { get; set; }
 
     /// <summary>Keyboard step (px) applied when the handle is focused and arrowed. Default 16.</summary>
     [Parameter] public int KeyboardStep { get; set; } = 16;

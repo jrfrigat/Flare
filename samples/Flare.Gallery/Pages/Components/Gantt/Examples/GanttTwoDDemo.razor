@@ -8,12 +8,13 @@
     </FlareStack>
 
     <FlareGantt Range="_plan.Range" Scale="GanttScale.Day" UnitWidth="36" RowHeight="34" SideWidth="15rem" ResizableSide="true"
+                Height="min(34rem, 70vh)" ResizablePanels="true" PanelSizes="_sizes" PanelSizesChanged="OnPanelSizesChanged"
                 NonWorking="GanttSample.IsWeekend" Markers="_plan.Today" Regions="_plan.Sprint" @bind-SelectedKey="_selected"
                 AriaLabel="@GalleryStrings.Gantt_TwoD">
         <Corner><FlareText Element="span" Inherit>@GalleryStrings.Gantt_Corner</FlareText></Corner>
         <ChildContent>
             <FlareGanttPanel TRow="GanttNode" TItem="GanttWork" Rows="_plan.Tree" RowKey="n => n.Key" RowChildren="n => n.Children"
-                             RowHeader="Title" Items="_plan.Work" ItemKey="w => w.Key" ItemRow="w => w.Node" ItemSpan="w => w.Span"
+                             PanelKey="tasks" RowHeader="Title" Items="_plan.Work" ItemKey="w => w.Key" ItemRow="w => w.Node" ItemSpan="w => w.Span"
                              ItemLabel="w => w.Title" ItemProgress="w => w.Progress" ItemSegments="GanttSample.Segments"
                              Links="_plan.Links" ShowCriticalPath="_critical" RollupParents="true"
                              Editable="true" AllowRowChange="false" OnChange="Change" OnLinkCreate="Link"
@@ -21,7 +22,7 @@
                 <Header>@GalleryStrings.Gantt_TasksPanel</Header>
             </FlareGanttPanel>
             <FlareGanttPanel TRow="GanttPerson" TItem="GanttWork" Rows="_plan.People" RowKey="p => p.Key"
-                             RowHeader="Person" Items="_plan.Work" ItemKey="w => w.Key" ItemRow="w => w.Person" ItemSpan="w => w.Span"
+                             PanelKey="people" RowHeader="Person" Items="_plan.Work" ItemKey="w => w.Key" ItemRow="w => w.Person" ItemSpan="w => w.Span"
                              ItemLabel="w => w.Title" Cells="_plan.Load()"
                              Editable="true" OnChange="Change" AriaLabel="@GalleryStrings.Gantt_PeoplePanel">
                 <Header>@GalleryStrings.Gantt_PeoplePanel</Header>
@@ -36,6 +37,13 @@
     private readonly GanttSample _plan = new();
     private bool _critical;
     private string? _selected;
+    private IReadOnlyDictionary<string, double> _sizes = new Dictionary<string, double> { ["tasks"] = 0.5, ["people"] = 0.5 };
+
+    // The page owns the shares: the chart proposes the new ones, the page keeps them across re-renders.
+    private void OnPanelSizesChanged(IReadOnlyDictionary<string, double>? sizes)
+    {
+        if (sizes is not null) _sizes = sizes;
+    }
 
     private readonly GanttLegendItem[] _legend =
     [

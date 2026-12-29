@@ -41,11 +41,14 @@ One projection on the shared axis of a FlareGantt: rows (a list or a tree) and t
 | `Links` | `IEnumerable<GanttLink>?` | `` | Parameter |  | Dependencies between items. |
 | `MarkerClass` | `Func<GanttMarker, string?>?` | `` | Parameter |  | Extra CSS class for a marker, appended next to the kind and structural classes. It also applies to chart-level markers that span every row, because the panel renders them. |
 | `Markers` | `IEnumerable<GanttMarker>?` | `` | Parameter |  | Markers of this panel; those without a row key span the whole panel. |
+| `MaxHeight` | `string?` | `` | Parameter |  | Tallest the panel may get in pixels (for example "320px") in the chart's resizable pane layout; null leaves it unbounded and a value below MinHeight behaves as the minimum. Ignored in the default stacked layout. |
+| `MinHeight` | `string?` | `` | Parameter |  | Narrowest the panel may get in pixels (for example "96px") in the chart's resizable pane layout; null keeps two rows of the chart's row height as the minimum. Ignored in the default stacked layout. |
 | `NewLinkType` | `GanttLinkType` | `GanttLinkType.FinishToStart` | Parameter |  | Type of links the user creates. |
 | `OnChange` | `EventCallback<GanttChangeEventArgs>` | `` | Callback |  | Raised with the proposed positions when the user moves or resizes an item. |
 | `OnItemClick` | `EventCallback<TItem>` | `` | Callback |  | Raised when a bar is clicked. |
 | `OnLinkCreate` | `EventCallback<GanttLinkEventArgs>` | `` | Callback |  | Raised when the user creates a link that passed the cycle check. |
 | `OnLinkRejected` | `EventCallback<GanttLinkRejectedEventArgs>` | `` | Callback |  | Raised when a link the user asked for was refused. |
+| `PanelKey` | `string?` | `` | Parameter |  | Stable key of the panel in the chart's PanelSizes and PanelSizesChanged when the panels are resizable. Keys must be unique among the chart's panels; null uses a key that lives while the panel is mounted. |
 | `RegionClass` | `Func<GanttRegion, string?>?` | `` | Parameter |  | Extra CSS class for a region, appended next to the kind and structural classes. It also applies to chart-level regions that span every row, because the panel renders them. |
 | `Regions` | `IEnumerable<GanttRegion>?` | `` | Parameter |  | Regions of this panel; those without a row key span the whole panel. |
 | `RollupParents` | `bool` | `false` | Parameter |  | Draws a summary bar over the descendants' items on tree rows that have no items of their own. |

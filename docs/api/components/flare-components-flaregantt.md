@@ -17,12 +17,16 @@
 | `DefaultSideWidth` | `string?` | `` | Parameter |  | Width the row-header column returns to on reset (Home on the separator, or a double click on it); SideWidth when null. |
 | `Endless` | `bool` | `false` | Parameter |  | An axis without ends: when the visible part comes within a screen of an edge, the chart asks for a longer Range through RangeChanged (use @bind-Range) and keeps the same moment in view when it grows on the left. The unit is not stretched to fill the width - the axis grows instead. |
 | `FillWidth` | `bool` | `false` | Parameter |  | Stretches the axis to the visible width: UnitWidth becomes the narrowest a unit gets, and a short range no longer leaves an empty strip on the right. |
+| `Height` | `string?` | `` | Parameter |  | Definite height of the chart's scroll area as a CSS length (for example "32rem" or "70vh"). When set the chart takes that height and scrolls within it; with ResizablePanels the panes split it. Null keeps the content height capped by the --flare-gantt-max-height token. |
 | `LinkGap` | `double` | `8` | Parameter |  | How far a connector steps out of a bar before turning, in pixels. |
 | `Markers` | `IEnumerable<GanttMarker>?` | `` | Parameter |  | Markers drawn across every panel, such as "today". |
 | `NonWorking` | `Func<DateOnly, bool>?` | `` | Parameter |  | Days to shade as non-working. Used on hour and day scales. |
+| `PanelSizes` | `IReadOnlyDictionary<string, double>?` | `` | Parameter |  | Height shares of the panels in ResizablePanels mode, keyed by each panel's PanelKey, as fractions of the panes' height (for example 0.5 and 0.5, or 0.6 and 0.4). Panels without an entry share what is left equally. Supports two-way binding; while PanelSizesChanged is bound the caller owns the value, otherwise a resize updates the chart's own shares until this parameter changes. |
+| `PanelSizesChanged` | `EventCallback<IReadOnlyDictionary<string, double>?>` | `` | Callback |  | Raised after a drag or keyboard resize with the new height shares as a snapshot keyed like PanelSizes. |
 | `Range` | `GanttSpan` | `` | Parameter | Yes | Visible time. |
 | `RangeChanged` | `EventCallback<GanttSpan>` | `` | Callback |  | Raised with a longer range when an Endless axis needs more time; the consumer loads data for it and sets Range. |
 | `Regions` | `IEnumerable<GanttRegion>?` | `` | Parameter |  | Regions drawn across every panel, such as a sprint window. |
+| `ResizablePanels` | `bool` | `false` | Parameter |  | Lays the panels out as resizable panes sharing a definite height (give Height): each panel scrolls its rows vertically inside its own scroll area, horizontal scrolling and the time axis stay shared across all panels, and a separator between adjacent panels resizes their two neighbours by pointer or keyboard. The panes take the shares of PanelSizes, or equal shares when unset. Null/false keeps the panels stacked in one scroll area as before. |
 | `ResizableSide` | `bool` | `false` | Parameter |  | Lets the user drag the right edge of the row-header column. |
 | `RowHeight` | `double` | `36` | Parameter |  | Height of one lane in pixels; a row is as tall as its lanes. |
 | `Scale` | `GanttScale` | `GanttScale.Day` | Parameter |  | Step of one axis unit. |

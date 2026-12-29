@@ -126,6 +126,20 @@ public partial class FlareGanttPanel<TRow, TItem> : IGanttPanel
     /// <summary>Title row of the panel.</summary>
     [Parameter] public RenderFragment? Header { get; set; }
 
+    /// <summary>Stable key of the panel in the chart's <see cref="FlareGantt.PanelSizes"/> and
+    /// <see cref="FlareGantt.PanelSizesChanged"/> when the panels are resizable. Keys must be unique among the
+    /// chart's panels; null uses a key that lives while the panel is mounted.</summary>
+    [Parameter] public string? PanelKey { get; set; }
+
+    /// <summary>Narrowest the panel may get in pixels (for example "96px") in the chart's resizable pane layout;
+    /// null keeps two rows of the chart's row height as the minimum. Ignored in the default stacked layout.</summary>
+    [Parameter] public string? MinHeight { get; set; }
+
+    /// <summary>Tallest the panel may get in pixels (for example "320px") in the chart's resizable pane layout;
+    /// null leaves it unbounded and a value below <see cref="MinHeight"/> behaves as the minimum. Ignored in the
+    /// default stacked layout.</summary>
+    [Parameter] public string? MaxHeight { get; set; }
+
     /// <summary>Accessible name of the panel's grid.</summary>
     [Parameter] public string? AriaLabel { get; set; }
 
@@ -182,6 +196,58 @@ public partial class FlareGanttPanel<TRow, TItem> : IGanttPanel
     }
 
     string IGanttPanel.Id => _id;
+
+    string IGanttPanel.SizeKey => SizeKey;
+
+    double IGanttPanel.MinHeightPx => PanelMinHeightPx;
+
+    double? IGanttPanel.MaxHeightPx => PanelMaxHeightPx;
+
+    private string SizeKey => string.IsNullOrEmpty(PanelKey) ? _id : PanelKey;
+
+    private double PanelMinHeightPx => GanttFormat.ParsePx(MinHeight) ?? Math.Max(1, (Gantt?.RowHeight ?? 36) * 2);
+
+    private double? PanelMaxHeightPx => GanttFormat.ParsePx(MaxHeight) is { } maximum ? Math.Max(maximum, PanelMinHeightPx) : null;
+
+    // The inline style of the pane: flex share and pixel bounds, then the consumer's own style. The revision
+    // custom property changes on a resize even when a controlled chart rejects the new share, so Blazor writes
+    // the attribute back and clears the pixel sizes the browser left on the neighbours during the drag.
+    private string? PanelStyleAttribute
+    {
+        get
+        {
+            var user = Style;
+            if (Gantt is not { ResizablePanels: true } gantt) return user;
+            var fraction = gantt.PanelFractionOf(this);
+            var minimum = PanelMinHeightPx;
+            var maximum = PanelMaxHeightPx;
+            var revision = gantt.PanelStyleRevision;
+            if (_paneStyleRevision == revision && _paneStyleFraction == fraction && _paneStyleMin == minimum
+                && _paneStyleMax == maximum && string.Equals(_paneStyleUser, user, StringComparison.Ordinal))
+                return _paneStyle;
+            _paneStyleRevision = revision;
+            _paneStyleFraction = fraction;
+            _paneStyleMin = minimum;
+            _paneStyleMax = maximum;
+            _paneStyleUser = user;
+            var maxCss = maximum is { } limit ? $";max-height:{GanttFormat.Px(limit)}" : string.Empty;
+            var pane = $"flex:{GanttFormat.Fraction(fraction)} 1 0;min-height:{GanttFormat.Px(minimum)}{maxCss};--_gantt-panel-rev:{revision}";
+            _paneStyle = string.IsNullOrEmpty(user) ? pane : $"{pane};{user}";
+            return _paneStyle;
+        }
+    }
+
+    private double _paneStyleFraction = double.NaN;
+    private double _paneStyleMin = double.NaN;
+    private double? _paneStyleMax;
+    private int _paneStyleRevision = -1;
+    private string? _paneStyleUser;
+    private string _paneStyle = string.Empty;
+
+    private Task OnPanelSplitterChanged(string size) =>
+        Gantt is { ResizablePanels: true } gantt && gantt.PreviousPanel(this) is { } previous
+            ? gantt.ResizePanelBoundaryAsync(previous, this, size)
+            : Task.CompletedTask;
 
     bool IGanttPanel.Uncovered(double from, double to) => Gantt!.Virtual && (from < _keepFrom || to > _keepTo);
 

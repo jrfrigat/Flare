@@ -1,0 +1,66 @@
+@page "/gantt-panels"
+@using Flare.Components.Gantt
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main style="width:100%;max-width:420px;">
+        <FlareGantt id="chart" Range="_range" Scale="GanttScale.Day" UnitWidth="40" RowHeight="30" SideWidth="160px"
+                    Height="420px" ResizablePanels="true" PanelSizes="_sizes" PanelSizesChanged="OnSizesChanged"
+                    Virtual="_virtual" AriaLabel="Plan">
+            <Corner><span>Work</span></Corner>
+            <ChildContent>
+                <FlareGanttPanel TRow="string" TItem="string" Rows="@(_virtual ? _manyTasks : _tasks)" RowKey="r => r"
+                                 PanelKey="tasks" MinHeight="100px" AriaLabel="Tasks panel">
+                    <Header>Tasks</Header>
+                </FlareGanttPanel>
+                @if (_people)
+                {
+                    <FlareGanttPanel TRow="string" TItem="string" Rows="@(_virtual ? _manyPeople : _peopleRows)" RowKey="r => r"
+                                     PanelKey="people" MaxHeight="200px" AriaLabel="People panel">
+                        <Header>People</Header>
+                    </FlareGanttPanel>
+                }
+                @if (_third)
+                {
+                    <FlareGanttPanel TRow="string" TItem="string" Rows="_thirdRows" RowKey="r => r"
+                                     PanelKey="third" AriaLabel="Third panel">
+                        <Header>Third</Header>
+                    </FlareGanttPanel>
+                }
+            </ChildContent>
+        </FlareGantt>
+        <div>
+            <button id="add-third" @onclick="() => _third = true">Add third</button>
+            <button id="toggle-people" @onclick="() => _people = !_people">Toggle people</button>
+            <button id="virtual" @onclick="() => _virtual = !_virtual">Virtual</button>
+        </div>
+        <p id="events">@_events</p>
+        <p id="sizes">@string.Join(",", _sizes.OrderBy(p => p.Key).Select(p => FormattableString.Invariant($"{p.Key}={p.Value:0.###}")))</p>
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private readonly GanttSpan _range = GanttSpan.FromDays(new DateOnly(2026, 10, 12), new DateOnly(2026, 10, 25));
+    private static readonly string[] _tasks = Rows("t", 30);
+    private static readonly string[] _peopleRows = Rows("p", 10);
+    private static readonly string[] _thirdRows = Rows("x", 5);
+    private static readonly string[] _manyTasks = Rows("t", 200);
+    private static readonly string[] _manyPeople = Rows("p", 200);
+    private IReadOnlyDictionary<string, double> _sizes = new Dictionary<string, double> { ["tasks"] = 0.5, ["people"] = 0.5 };
+    private bool _people = true;
+    private bool _third;
+    private bool _virtual;
+    private int _events;
+
+    private static string[] Rows(string prefix, int count)
+    {
+        var rows = new string[count];
+        for (var i = 0; i < count; i++) rows[i] = $"{prefix}{i}";
+        return rows;
+    }
+
+    private void OnSizesChanged(IReadOnlyDictionary<string, double>? sizes)
+    {
+        _events++;
+        if (sizes is not null) _sizes = sizes;
+    }
+}
