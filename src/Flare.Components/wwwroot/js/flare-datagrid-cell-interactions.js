@@ -17,12 +17,24 @@ const inOverlay = node => {
 };
 
 const hasOpenOverlay = () => {
+    const isVisible = el => {
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+    };
     const candidates = document.querySelectorAll(
         '[data-flare-popup-layer], [data-flare-top-layer], [role="dialog"], [role="listbox"], [role="menu"]');
     for (const el of candidates) {
-        if (el.getClientRects().length > 0) return true;
+        if (isVisible(el)) return true;
     }
-    try { return !!document.querySelector(':popover-open'); } catch (_) { return false; }
+    try {
+        const popovers = document.querySelectorAll(':popover-open');
+        for (const el of popovers) {
+            if (isVisible(el)) return true;
+        }
+        return false;
+    } catch (_) {
+        return false;
+    }
 };
 
 export const FlareDataGridCellInteractions = {
