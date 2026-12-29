@@ -20,6 +20,7 @@ All notable changes to Flare are documented here. This project adheres to
 
 - `FlareDataGrid` keeps its rows content-sized in the stacked presentation again: the row and header height tokens (`DataGrid.RowHeight`, `HeaderHeight` and their dense pair) now apply only to the table presentation. A stacked record is a block box, so the fixed height a theme token gave it clipped the card and let the cells overlap the next one, and the control bar took the header token's fixed height; stacked records and their control bar now size to their content in every theme, regular and dense.
 - `FlareButton`'s ordinary (default) and outlined borders in Fluent UI 2 now follow the theme tokens on hover and press: a theme derived from Fluent UI 2 that repaints the ordinary button (for example as a filled primary command) keeps its own border instead of the neutral stroke, and an outlined button with an explicit `Color` keeps that colour while hovered or pressed. Fluent UI 2 itself draws the same neutral hover and pressed strokes as before.
+- `FlareDataGrid` and `FlareCanvasDataGrid` cell editors keep Enter, Tab and Escape working when the page mounts a `FlareSnackbarProvider`: an overlay counts as open only when it has a rendered non-empty rectangle, is not `visibility: hidden`, and is not the snackbar status layer, so an empty snackbar host or a toast on screen no longer swallows the editor keys; listboxes, menus, dialogs and open popovers still own the keys while visible.
 
 ## [0.75.0] - 2026-12-28
 

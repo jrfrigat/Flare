@@ -6,28 +6,13 @@
 import { columnX, normalizeRange, scrollToShow } from './canvas-datagrid-geometry.js';
 import { selectionEnabled } from './canvas-datagrid-draw.js';
 import { focusEditorWhenReady } from './canvas-datagrid-overlay.js';
+import { hasOpenOverlay, inOverlay } from '../../Flare.Components/js/flare-dom.js';
 import {
     clampSelection, clearHover, firstSelectableColumn, getSelectionRangeInState, nearResizeHandle,
     pointToCell, selectable, selectAllInState, updateActiveAria, updateHover,
 } from './canvas-datagrid-hit.js';
 
 export { clampSelection, getSelectionRangeInState, selectAllInState, updateActiveAria };
-
-const inOverlay = (node) => {
-    if (!(node instanceof Element)) return false;
-    if (node.closest('[data-flare-top-layer], [data-flare-popup-layer]')) return true;
-    if (node.closest('[role="dialog"], [role="listbox"], [role="menu"], [role="tree"]')) return true;
-    try { return !!node.closest(':popover-open'); } catch (_) { return false; }
-};
-
-const hasOpenOverlay = () => {
-    const candidates = document.querySelectorAll(
-        '[data-flare-popup-layer], [data-flare-top-layer], [role="dialog"], [role="listbox"], [role="menu"]');
-    for (let i = 0; i < candidates.length; i++) {
-        if (candidates[i].getClientRects().length > 0) return true;
-    }
-    try { return !!document.querySelector(':popover-open'); } catch (_) { return false; }
-};
 
 function invoke(st, name, ...args) {
     try {

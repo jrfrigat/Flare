@@ -2,40 +2,12 @@
 // editor focus/blur hooks. One listener set on the table resolves cells from data-flare-row and the
 // td[role="gridcell"] order, previews the selection locally while dragging, and reports the final
 // selection, clicks and editor blur to .NET once instead of wiring Blazor handlers on every cell.
-import { listen, registry } from './flare-dom.js';
+import { hasOpenOverlay, inOverlay, listen, registry } from './flare-dom.js';
 
 const RANGE = 'flare-datagrid__cell--preview-range';
 const ACTIVE = 'flare-datagrid__cell--preview-active';
 const SELECT_MODE = 'flare-datagrid--cell-select';
 const teardowns = registry();
-
-const inOverlay = node => {
-    if (!(node instanceof Element)) return false;
-    if (node.closest('[data-flare-top-layer], [data-flare-popup-layer]')) return true;
-    if (node.closest('[role="dialog"], [role="listbox"], [role="menu"], [role="tree"]')) return true;
-    try { return !!node.closest(':popover-open'); } catch (_) { return false; }
-};
-
-const hasOpenOverlay = () => {
-    const isVisible = el => {
-        const rect = el.getBoundingClientRect();
-        return rect.width > 0 && rect.height > 0;
-    };
-    const candidates = document.querySelectorAll(
-        '[data-flare-popup-layer], [data-flare-top-layer], [role="dialog"], [role="listbox"], [role="menu"]');
-    for (const el of candidates) {
-        if (isVisible(el)) return true;
-    }
-    try {
-        const popovers = document.querySelectorAll(':popover-open');
-        for (const el of popovers) {
-            if (isVisible(el)) return true;
-        }
-        return false;
-    } catch (_) {
-        return false;
-    }
-};
 
 export const FlareDataGridCellInteractions = {
     init(table, dotNetRef) {

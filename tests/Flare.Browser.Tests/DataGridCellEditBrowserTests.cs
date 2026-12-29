@@ -74,4 +74,82 @@ public sealed class DataGridCellEditBrowserTests(BrowserFixture fixture) : IClas
         await Expect(page.Locator("#cell-edit-log")).ToContainTextAsync("0:0:Name:Click");
         await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToHaveValueAsync("20");
     }
+
+    [Fact]
+    public async Task SnackbarLayer_DoesNotBlockCellEditorKeys()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 1000, Height = 800 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/datagrid-cell-edit");
+        var grid = page.GetByRole(AriaRole.Grid);
+        await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        var cells = grid.Locator("tbody td[role='gridcell']");
+        await Expect(cells.First).ToBeVisibleAsync();
+
+        // The empty provider is on the page from the start; the shown toast is a status layer and
+        // must not swallow the cell editor keys either.
+        await page.Locator("#toast").ClickAsync();
+        var toast = page.Locator($".{Flare.Css.Classes.Snackbar.Root}");
+        await Expect(toast).ToBeVisibleAsync();
+
+        await cells.Nth(0).ClickAsync();
+        var input = grid.Locator($".{DataGrid.EditInput} input");
+        await Expect(input).ToBeFocusedAsync();
+        await input.FillAsync("TabToast");
+        await page.Keyboard.PressAsync("Tab");
+        await Expect(page.Locator("#cell-edit-log")).ToContainTextAsync("0:0:Name:TabToast");
+        await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToHaveValueAsync("10");
+
+        await page.Keyboard.PressAsync("Enter");
+        await Expect(page.Locator("#cell-edit-log")).ToContainTextAsync("0:1:Score:10");
+        await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToHaveValueAsync("20");
+
+        await page.Keyboard.PressAsync("Escape");
+        await Expect(page.Locator("#cell-cancel-log")).ToContainTextAsync("1:1:Score:20");
+        await Expect(grid.Locator($".{DataGrid.EditInput}")).ToHaveCountAsync(0);
+        await Expect(toast).ToBeVisibleAsync();
+    }
+
+    [Fact]
+    public async Task VisibleOverlay_YieldsCellEditorKeysUntilItIsGone()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 1000, Height = 800 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/datagrid-cell-edit");
+        var grid = page.GetByRole(AriaRole.Grid);
+        await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        var cells = grid.Locator("tbody td[role='gridcell']");
+        await Expect(cells.First).ToBeVisibleAsync();
+
+        await cells.Nth(0).ClickAsync();
+        var input = grid.Locator($".{DataGrid.EditInput} input");
+        await Expect(input).ToHaveValueAsync("Alice");
+        await page.EvaluateAsync("""
+            () => {
+                const overlay = document.createElement('div');
+                overlay.id = 'test-overlay';
+                overlay.setAttribute('role', 'dialog');
+                overlay.setAttribute('aria-label', 'Overlay');
+                overlay.style.cssText = 'position:fixed;left:8px;top:8px;width:120px;height:48px;pointer-events:none';
+                document.body.append(overlay);
+            }
+            """);
+
+        // An open overlay owns the keys: Enter does not commit the cell underneath.
+        await page.Keyboard.PressAsync("Enter");
+        await Expect(page.Locator("#cell-edit-log")).ToHaveTextAsync("");
+        await Expect(input).ToHaveValueAsync("Alice");
+        await Expect(input).ToBeFocusedAsync();
+
+        await page.EvaluateAsync("() => document.querySelector('#test-overlay')?.remove()");
+        await page.Keyboard.PressAsync("Enter");
+        await Expect(page.Locator("#cell-edit-log")).ToContainTextAsync("0:0:Name:Alice");
+        await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToHaveValueAsync("Bob");
+    }
 }

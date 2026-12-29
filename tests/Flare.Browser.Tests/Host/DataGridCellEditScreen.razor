@@ -1,4 +1,5 @@
 @page "/datagrid-cell-edit"
+@inject ISnackbarService Snackbar
 
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <div style="inline-size:760px;padding:1rem">
@@ -14,6 +15,8 @@
                        OnCellCancelled="@OnCancelled"
                        OnCellClick="@OnCellClick" />
         <button id="outside" type="button">Outside</button>
+        <button id="toast" type="button" @onclick="ShowToast">Toast</button>
+        <FlareSnackbarProvider />
     </div>
 </FlareThemeProvider>
 
@@ -60,4 +63,6 @@
         _click = $"{click.RowIndex}:{click.ColumnIndex}:{click.ColumnKey}:{click.ClickCount}";
         StateHasChanged();
     }
+
+    private void ShowToast() => Snackbar.Show("Toast", SnackbarSeverity.Info, 0);
 }

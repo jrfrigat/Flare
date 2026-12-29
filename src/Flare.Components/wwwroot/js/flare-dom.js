@@ -81,3 +81,43 @@ export function scrollParent(el, axis) {
     }
     return null;
 }
+
+// Grid cell editors let an open overlay own Enter/Tab/Escape: a popup's listbox or a dialog handles
+// those keys itself. An element only parked in the DOM - an empty snackbar host, a closed menu - has
+// no rendered box and is not open, and the snackbar stack is a status surface rather than a keyboard
+// owner, so a visible toast must not swallow the cell editor's keys either.
+const OVERLAY_SELECTOR =
+    '[data-flare-top-layer], [data-flare-popup-layer], [role="dialog"], [role="listbox"], [role="menu"]';
+const IN_OVERLAY_SELECTOR =
+    '[data-flare-top-layer], [data-flare-popup-layer], [role="dialog"], [role="listbox"], [role="menu"], [role="tree"]';
+
+function isRenderedOverlay(el) {
+    if (el.getAttribute('data-flare-top-layer') === 'toast') return false;
+    const rect = el.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) return false;
+    return getComputedStyle(el).visibility !== 'hidden';
+}
+
+// True when the node sits inside an overlay: moving focus into a popup or a toast action must not
+// read as leaving the cell editor that opened it.
+export function inOverlay(node) {
+    if (!(node instanceof Element)) return false;
+    if (node.closest(IN_OVERLAY_SELECTOR)) return true;
+    try { return !!node.closest(':popover-open'); } catch (_) { return false; }
+}
+
+// True when a visible overlay is open: a top-layer panel, a menu/dialog/listbox with a rendered box, or
+// an open popover that is not the snackbar status layer.
+export function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+        if (isRenderedOverlay(candidates[i])) return true;
+    }
+    try {
+        const popovers = document.querySelectorAll(':popover-open');
+        for (let i = 0; i < popovers.length; i++) {
+            if (isRenderedOverlay(popovers[i])) return true;
+        }
+    } catch (_) { }
+    return false;
+}
