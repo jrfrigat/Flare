@@ -3,7 +3,7 @@
 
 <FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
     <main style="width:100%;max-width:420px;">
-        <FlareGantt id="chart" Range="_range" Scale="GanttScale.Day" UnitWidth="40" RowHeight="30" SideWidth="160px"
+        <FlareGantt @ref="_chart" id="chart" Range="_range" Scale="GanttScale.Day" UnitWidth="40" RowHeight="30" SideWidth="160px"
                     Height="420px" ResizablePanels="true" PanelSizes="_sizes" PanelSizesChanged="OnSizesChanged"
                     Virtual="_virtual" AriaLabel="Plan">
             <Corner><span>Work</span></Corner>
@@ -32,6 +32,8 @@
             <button id="add-third" @onclick="() => _third = true">Add third</button>
             <button id="toggle-people" @onclick="() => _people = !_people">Toggle people</button>
             <button id="virtual" @onclick="() => _virtual = !_virtual">Virtual</button>
+            <button id="scroll-to-first" @onclick="ScrollToFirst">Scroll first</button>
+            <button id="scroll-to-second" @onclick="ScrollToSecond">Scroll second</button>
         </div>
         <p id="events">@_events</p>
         <p id="sizes">@string.Join(",", _sizes.OrderBy(p => p.Key).Select(p => FormattableString.Invariant($"{p.Key}={p.Value:0.###}")))</p>
@@ -50,6 +52,11 @@
     private bool _third;
     private bool _virtual;
     private int _events;
+    private FlareGantt? _chart;
+
+    private Task ScrollToFirst() => _chart?.ScrollTo(_range.Start.AddDays(3)) ?? Task.CompletedTask;
+
+    private Task ScrollToSecond() => _chart?.ScrollTo(_range.Start.AddDays(5)) ?? Task.CompletedTask;
 
     private static string[] Rows(string prefix, int count)
     {

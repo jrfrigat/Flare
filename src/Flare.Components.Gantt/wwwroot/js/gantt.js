@@ -24,6 +24,8 @@ export function attach(root, dotnet, virtualize, endless) {
         const padding = bar ? bar + 'px' : '';
         if (header.style.paddingRight !== padding) header.style.paddingRight = padding;
     };
+    // Last shared horizontal position. A programmatic write must not update it before syncHorizontal:
+    // the comparison there would treat the write as an echo and leave the header and other panels behind.
     let syncedLeft = 0;
     const syncHorizontal = source => {
         if (!isSplit()) return;
@@ -351,20 +353,14 @@ export function attach(root, dotnet, virtualize, endless) {
             const active = activeScroll();
             if (active) {
                 active.scrollLeft = target;
-                if (isSplit()) {
-                    syncedLeft = active.scrollLeft;
-                    syncHorizontal(active);
-                }
+                if (isSplit()) syncHorizontal(active);
             }
             clearTimeout(retry);
             retry = setTimeout(() => {
                 const current = activeScroll();
                 if (target !== null && current && Math.abs(current.scrollLeft - target) > 1) {
                     current.scrollLeft = target;
-                    if (isSplit()) {
-                        syncedLeft = current.scrollLeft;
-                        syncHorizontal(current);
-                    }
+                    if (isSplit()) syncHorizontal(current);
                 }
                 target = null;
                 if (virtualize || endless) visible();
@@ -376,10 +372,7 @@ export function attach(root, dotnet, virtualize, endless) {
             const active = activeScroll();
             if (active) {
                 active.scrollLeft += px;
-                if (isSplit()) {
-                    syncedLeft = active.scrollLeft;
-                    syncHorizontal(active);
-                }
+                if (isSplit()) syncHorizontal(active);
             }
             if (target !== null) target += px;
             if (virtualize || endless) visible();

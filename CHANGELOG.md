@@ -3,6 +3,12 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `FlareGantt` keeps the header and all panes of the resizable pane layout horizontally in step after programmatic scrolling: `ScrollTo` (including its retry once the axis is measured), the scroll shift when an `Endless` axis grows on the left, and repeated calls now broadcast the clamped position to the header and every pane instead of moving only the first pane.
+
 ## [0.76.0] - 2026-12-29
 
 ### Added

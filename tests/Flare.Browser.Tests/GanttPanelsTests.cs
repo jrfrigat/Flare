@@ -186,6 +186,31 @@ public sealed class GanttPanelsTests(BrowserFixture fixture) : IClassFixture<Bro
     }
 
     [Fact]
+    public async Task ScrollTo_MovesTheHeaderAndEveryPane_OnFirstAndRepeatedCalls()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await OpenAsync(context);
+
+        await page.Locator("#scroll-to-first").ClickAsync();
+        await page.WaitForFunctionAsync($@"() => {{
+            const panes = document.querySelectorAll('#chart {PanelScroll}');
+            const head = document.querySelector('#chart {Header}');
+            return panes.length === 2 && Math.abs(panes[0].scrollLeft - 120) < 1
+                && Math.abs(head.scrollLeft - panes[0].scrollLeft) < 1
+                && Math.abs(panes[1].scrollLeft - panes[0].scrollLeft) < 1;
+        }}");
+
+        await page.Locator("#scroll-to-second").ClickAsync();
+        await page.WaitForFunctionAsync($@"() => {{
+            const panes = document.querySelectorAll('#chart {PanelScroll}');
+            const head = document.querySelector('#chart {Header}');
+            return panes.length === 2 && Math.abs(panes[0].scrollLeft - 200) < 1
+                && Math.abs(head.scrollLeft - panes[0].scrollLeft) < 1
+                && Math.abs(panes[1].scrollLeft - panes[0].scrollLeft) < 1;
+        }}");
+    }
+
+    [Fact]
     public async Task VirtualizedPanes_DrawSeparateWindowsAroundTheirOwnScrollports()
     {
         await using var context = await fixture.Browser.NewContextAsync();
