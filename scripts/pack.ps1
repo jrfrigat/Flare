@@ -30,14 +30,14 @@ if (Test-Path $outDir) { Remove-Item "$outDir/*.nupkg", "$outDir/*.snupkg" -Erro
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
 # MinVer owns the version, so a plain -p:Version is ignored; override it via MinVerVersionOverride.
-$args = @("-c", $Configuration, "-o", $outDir)
-if ($Version) { $args += "-p:MinVerVersionOverride=$Version" }
+$packArgs = @("-c", $Configuration, "-o", $outDir)
+if ($Version) { $packArgs += "-p:MinVerVersionOverride=$Version" }
 
 Get-ChildItem -Path (Join-Path $root "src") -Recurse -Filter *.csproj | ForEach-Object {
     Write-Host "==> pack $($_.Name)" -ForegroundColor Cyan
-    & dotnet pack $_.FullName @args
+    & dotnet pack $_.FullName @packArgs
     if ($LASTEXITCODE -ne 0) { throw "pack failed for $($_.Name)" }
 }
 
-Write-Host "`nPackages written to $outDir:" -ForegroundColor Green
+Write-Host "`nPackages written to ${outDir}:" -ForegroundColor Green
 Get-ChildItem "$outDir/*.nupkg" | ForEach-Object { Write-Host "  $($_.Name)" }
