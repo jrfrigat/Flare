@@ -158,4 +158,48 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
         await Expect(gutter).ToHaveAttributeAsync("aria-valuenow", "400");
         await Expect(size).ToHaveTextAsync("400px");
     }
+
+    [Fact]
+    public async Task SplitterNextToAScrollbar_DoesNotCaptureHoverOverTheScrollbar()
+    {
+        await using var context = await fixture.Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 900, Height = 700 }
+        });
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'fluent2');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/splitter-scroll");
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("fluent2")} #splitter-columns [role=separator]");
+
+        // Fluent UI 2 has a 0.5rem gutter; the old 24px hit area reached eight pixels into each neighbour.
+        foreach (var (group, scroll, horizontal) in new[]
+                 {
+                     ("#splitter-columns", "#scroll-left", true),
+                     ("#splitter-rows", "#scroll-top", false),
+                 })
+        {
+            var splitter = page.Locator($"{group} [role='separator']");
+            var box = (await splitter.BoundingBoxAsync())!;
+            Assert.InRange(horizontal ? box.Width : box.Height, 7.0, 9.0);
+            var overflows = await page.Locator(scroll).EvaluateAsync<bool>(
+                horizontal ? "el => el.scrollHeight > el.clientHeight" : "el => el.scrollWidth > el.clientWidth");
+            Assert.True(overflows, $"{group}: the scroll port should overflow along the axis next to the splitter");
+
+            await page.Mouse.MoveAsync(box.X + box.Width / 2, box.Y + box.Height / 2);
+            await page.EvaluateAsync<bool>("() => new Promise(resolve => requestAnimationFrame(() => resolve(true)))");
+            Assert.True(await splitter.EvaluateAsync<bool>("el => el.matches(':hover')"),
+                $"{group}: the splitter itself must still take hover");
+
+            var x = horizontal ? box.X - 4 : box.X + box.Width / 2;
+            var y = horizontal ? box.Y + box.Height / 2 : box.Y - 4;
+            await page.Mouse.MoveAsync(x, y);
+            await page.EvaluateAsync<bool>("() => new Promise(resolve => requestAnimationFrame(() => resolve(true)))");
+            Assert.False(await splitter.EvaluateAsync<bool>("el => el.matches(':hover')"),
+                $"{group}: hovering the neighbouring scroll bar must not hover the splitter");
+            var hitSplitter = await page.EvaluateAsync<bool>(
+                "([x, y]) => document.elementFromPoint(x, y)?.closest('[role=separator]') !== null",
+                new[] { (double)x, (double)y });
+            Assert.False(hitSplitter, $"{group}: elementFromPoint inside the neighbour found the splitter");
+        }
+    }
 }

@@ -8,6 +8,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Fixed
 
 - `FlareGantt` keeps the header and all panes of the resizable pane layout horizontally in step after programmatic scrolling: `ScrollTo` (including its retry once the axis is measured), the scroll shift when an `Endless` axis grows on the left, and repeated calls now broadcast the clamped position to the header and every pane instead of moving only the first pane.
+- `FlareSplitter` responds only inside its own gutter: a transparent 24px hit area used to extend beyond a narrow gutter (8px in most themes) and sat over the neighbouring pane, so hovering or pressing a scroll bar next to a splitter highlighted the splitter and showed its resize cursor. The handle itself is the pointer target (`--flare-splitter-gutter-size`), and on coarse pointers it still grows to `--flare-touch-target-min`.
 
 ## [0.76.0] - 2026-12-29
 
