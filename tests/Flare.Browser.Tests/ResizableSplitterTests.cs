@@ -30,6 +30,8 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
 
         await page.Locator("#raise-max").ClickAsync();
         await Expect(page.Locator("#max-value")).ToHaveTextAsync("500px");
+        await page.WaitForFunctionAsync(
+            "() => document.querySelector('#resizable-box [role=separator]')?.getAttribute('aria-valuemax') === '500'");
         await handle.FocusAsync();
         await page.Keyboard.PressAsync("End");
         await Expect(page.Locator($"#resizable-box .{Css.Classes.Resizable.Root}")).ToHaveCSSAsync("width", "500px");

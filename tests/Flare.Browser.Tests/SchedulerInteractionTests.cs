@@ -79,6 +79,18 @@ public sealed class SchedulerInteractionTests(BrowserFixture fixture, ITestOutpu
         await page.Locator($".{Css.Classes.Scheduler.Viewport}").EvaluateAsync("e => e.scrollTop = 600");
         return page;
     }
+    // The scheduler's selected-event resize handle can be replaced by the render that also updates
+    // #change; wait until the same handle element stays connected for two frames before acting on it.
+    private static Task WaitForStableHandleAsync(IPage page) =>
+        page.WaitForFunctionAsync("""
+            (sel) => new Promise(resolve => {
+                const first = document.querySelector(sel);
+                if (!first) { resolve(false); return; }
+                requestAnimationFrame(() => requestAnimationFrame(() =>
+                    resolve(first.isConnected && document.querySelector(sel) === first)));
+            })
+            """, $".{Css.Classes.Resizable.Handle}", new() { PollingInterval = 50 });
+
     private static async Task DragAsync(IPage page, string from, string to)
     {
         var source = (await page.Locator(from).BoundingBoxAsync())!;
@@ -101,6 +113,7 @@ public sealed class SchedulerInteractionTests(BrowserFixture fixture, ITestOutpu
         await DragAsync(page, $".{Css.Classes.Drag.Handle}", ".flare-scheduler__slot[data-flare-tree-index='22']");
         await Expect(page.Locator("#change")).ToHaveTextAsync("Move:11:00-12:00:Occurrence:False");
         var handle = page.Locator($".{Css.Classes.Resizable.Handle}");
+        await WaitForStableHandleAsync(page);
         await handle.ScrollIntoViewIfNeededAsync();
         await ListenerWait.ForAsync(page, $".{Css.Classes.Resizable.Handle}", "pointerdown");
         var box = (await handle.BoundingBoxAsync())!;
@@ -109,6 +122,7 @@ public sealed class SchedulerInteractionTests(BrowserFixture fixture, ITestOutpu
         await page.Mouse.MoveAsync(box.X + box.Width / 2, box.Y + box.Height / 2 + 40, new() { Steps = 8 });
         await page.Mouse.UpAsync();
         await Expect(page.Locator("#change")).ToHaveTextAsync("Resize:11:00-12:30:Occurrence:False");
+        await WaitForStableHandleAsync(page);
 
         await handle.PressAsync("ArrowDown");
         await Expect(page.Locator("#change")).ToHaveTextAsync("Resize:11:00-13:00:Occurrence:False");
