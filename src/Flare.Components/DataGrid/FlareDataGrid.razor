@@ -173,25 +173,19 @@
                 }
             </thead>
             @{
-                var bodyColumns = new List<(DataGridColumn<TItem> Column, string CssClass, string? BoolOnClass, string? BoolOffClass)>(_gridColumns.Count);
+                var bodyColumns = new List<(DataGridColumn<TItem> Column, string CssClass)>(_gridColumns.Count);
                 foreach (var column in _gridColumns)
                 {
                     if (_hiddenColumns.Contains(column.Key)) continue;
                     var cellClass = Css.Classes.DataGrid.Td;
                     if (_tdFrozenClass(column) is { Length: > 0 } frozen) cellClass += " " + frozen;
                     if (AlignClass(column) is { Length: > 0 } alignment) cellClass += " " + alignment;
-                    // Boolean-capable columns get the icon classes on the CELL, shared by every row in
-                    // this render: the icon is painted by ::before, so a row carries no extra elements.
-                    string? boolOnClass = null;
-                    string? boolOffClass = null;
-                    if ((column.Type is ColumnDataType.Auto or ColumnDataType.Boolean)
-                        && column.CellTemplate is null && !column.IsComposite)
-                    {
-                        boolOnClass = $"{cellClass} {Css.Classes.DataGrid.BoolCell} {Css.Classes.DataGrid.BoolOn}";
-                        boolOffClass = $"{cellClass} {Css.Classes.DataGrid.BoolCell} {Css.Classes.DataGrid.BoolOff}";
-                    }
-                    bodyColumns.Add((column, cellClass, boolOnClass, boolOffClass));
+                    bodyColumns.Add((column, cellClass));
                 }
+                // Boolean cells carry the icon classes on the CELL; the strings are built once per
+                // boolean column per render (and not at all for a grid with text-only columns) so the
+                // rows reuse one reference and the icon is painted by ::before with no extra elements.
+                string?[]? boolClasses = null;
                 var inlineEditEnabled = _inlineEditEnabled;
 
                 // THE data row. Every branch below renders through this one fragment - paged, unpaged,
@@ -253,7 +247,7 @@
                         }
                         @for (var colIdx = 0; colIdx < bodyColumns.Count; colIdx++)
                         {
-                            var (col, baseClass, boolOnClass, boolOffClass) = bodyColumns[colIdx];
+                            var (col, baseClass) = bodyColumns[colIdx];
                             var isFocusCell = _focusRow == rowIdx && _focusCol == colIdx;
                             var selectable = CellSelection && !col.ExcludeFromCellSelection;
                             var inRange = selectable && InCellRange(rowIdx, colIdx);
@@ -263,7 +257,7 @@
                             var cellType = simpleCell ? DataGridValueFormatter.Resolve(col.Type, cellValue) : ColumnDataType.Text;
                             var isBoolCell = false;
                             var boolValue = false;
-                            if (simpleCell && boolOnClass is not null && cellType == ColumnDataType.Boolean && cellValue is bool b)
+                            if (simpleCell && cellType == ColumnDataType.Boolean && cellValue is bool b)
                             {
                                 isBoolCell = true;
                                 boolValue = b;
@@ -277,10 +271,24 @@
                             if (col.ClassFunc?.Invoke(item) is { Length: > 0 } extraCellClass) cellClass += " " + extraCellClass;
                             if (isBoolCell)
                             {
-                                cellClass = cellClass == baseClass
-                                    ? (boolValue ? boolOnClass! : boolOffClass!)
-                                    : string.Concat(cellClass, " ", Css.Classes.DataGrid.BoolCell, " ",
+                                if (cellClass == baseClass)
+                                {
+                                    boolClasses ??= new string?[bodyColumns.Count * 2];
+                                    var cacheIdx = colIdx * 2;
+                                    var onClass = boolClasses[cacheIdx];
+                                    if (onClass is null)
+                                    {
+                                        onClass = $"{baseClass} {Css.Classes.DataGrid.BoolCell} {Css.Classes.DataGrid.BoolOn}";
+                                        boolClasses[cacheIdx] = onClass;
+                                        boolClasses[cacheIdx + 1] = $"{baseClass} {Css.Classes.DataGrid.BoolCell} {Css.Classes.DataGrid.BoolOff}";
+                                    }
+                                    cellClass = boolValue ? onClass : boolClasses[cacheIdx + 1]!;
+                                }
+                                else
+                                {
+                                    cellClass = string.Concat(cellClass, " ", Css.Classes.DataGrid.BoolCell, " ",
                                         boolValue ? Css.Classes.DataGrid.BoolOn : Css.Classes.DataGrid.BoolOff);
+                                }
                             }
                             var styleFunc = col.StyleFunc;
                             var cellStyle = styleFunc is null && !_treeMode
