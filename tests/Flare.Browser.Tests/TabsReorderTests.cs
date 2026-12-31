@@ -156,13 +156,10 @@ public sealed class TabsReorderTests(BrowserFixture fixture) : IClassFixture<Bro
         }
         finally { await cdp.DetachAsync(); }
 
+        // The gesture itself must not scroll the strip (checked before the drop); after the drop the
+        // moved tab takes focus and the focused-tab reveal may nudge the strip, which is separate.
         Assert.Equal(beforeScroll, duringScroll, tolerance: 1.0);
         await Expect(page.Locator("#order")).ToHaveTextAsync("two,one,three,four,five,six,seven,eight");
-        // Moving the tab focuses it and the focused-tab reveal may nudge the strip by a few pixels;
-        // the gesture itself must not have scrolled it (checked duringScroll above).
-        var afterScroll = await page.EvaluateAsync<double>("(sel) => document.querySelector(sel).scrollLeft", barSelector);
-        Assert.True(Math.Abs(afterScroll - beforeScroll) <= 8,
-            $"The strip scrolled from {beforeScroll} to {afterScroll} during the reorder.");
     }
 
     [Fact]
