@@ -57,6 +57,40 @@ public class QueryConditionEditorTests : FlareTestContext
         QueryBuilder.From(Schema, "requests", "r").Select("r", "route").CountRows("total").Build(), Schema);
 
     [Fact]
+    public void CustomCaptions_ReachNestedNodes()
+    {
+        var group = new QueryConditionGroupDraft();
+        var nested = new QueryConditionGroupDraft { Or = true };
+        nested.Conditions.Add(new() { Alias = "r", Field = "at", Operator = QueryOperator.GreaterThan, Value = "x" });
+        nested.Conditions.Add(new() { Alias = "r", Field = "route", Operator = QueryOperator.In, Values = "a" });
+        group.Groups.Add(nested);
+
+        var cut = Render<QueryConditionEditor>(p => p
+            .Add(x => x.Group, group)
+            .Add(x => x.Schema, Schema)
+            .Add(x => x.Choices, Choices)
+            .Add(x => x.AndLabel, "CUSTOM_AND")
+            .Add(x => x.OrLabel, "CUSTOM_OR")
+            .Add(x => x.AddConditionLabel, "CUSTOM_ADD_CONDITION")
+            .Add(x => x.AddGroupLabel, "CUSTOM_ADD_GROUP")
+            .Add(x => x.RemoveLabel, "CUSTOM_REMOVE")
+            .Add(x => x.ValueHint, "CUSTOM_VALUE")
+            .Add(x => x.ValuesHint, "CUSTOM_VALUES")
+            .Add(x => x.RelativeLabel, "CUSTOM_RELATIVE"));
+
+        var nestedGroup = cut.FindAll($".{Flare.Css.Classes.QueryBuilder.Group}")[1];
+        var text = nestedGroup.TextContent;
+        Assert.Contains("CUSTOM_OR", text);
+        Assert.Contains("CUSTOM_ADD_CONDITION", text);
+        Assert.Contains("CUSTOM_ADD_GROUP", text);
+        Assert.Contains("CUSTOM_RELATIVE", text);
+        var markup = nestedGroup.OuterHtml;
+        Assert.Contains("aria-label=\"CUSTOM_REMOVE\"", markup);
+        Assert.Contains("placeholder=\"CUSTOM_VALUE\"", markup);
+        Assert.Contains("placeholder=\"CUSTOM_VALUES\"", markup);
+    }
+
+    [Fact]
     public void CustomOperatorCaptions_ReachNestedNodes_AndUpdateWithTheLabels()
     {
         var group = new QueryConditionGroupDraft();

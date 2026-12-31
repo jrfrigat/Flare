@@ -99,7 +99,12 @@
         @foreach (var nested in Group.Groups)
         {
             <QueryConditionEditor Group="nested" Parent="Group" Schema="Schema" Choices="Choices"
-                                  AllowAggregates="AllowAggregates" Labels="EffectiveLabels" OnChanged="OnChanged" />
+                                  AllowAggregates="AllowAggregates" Labels="EffectiveLabels"
+                                  AndLabel="@AndLabel" OrLabel="@OrLabel"
+                                  AddConditionLabel="@AddConditionLabel" AddGroupLabel="@AddGroupLabel"
+                                  RemoveLabel="@RemoveLabel" ValueHint="@ValueHint"
+                                  ValuesHint="@ValuesHint" RelativeLabel="@RelativeLabel"
+                                  OnChanged="OnChanged" />
         }
     </div>
 </div>
