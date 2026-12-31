@@ -138,7 +138,36 @@
     // them into the top layer - scrim first, then the open drawers - because a child renders (and runs
     // OnAfterRender) before its parent: a drawer raising its own panel first would land under the
     // scrim. A drawer opened later is shown later, so the show order is the stacking order.
+    // The sync awaits JS interop between each raise/drop; a render arriving meanwhile (an Escape close
+    // during an in-flight raise, for example) must not start a second pass over the shared lists -
+    // it only asks for one more pass after the current one finishes.
+    private bool _topLayerSyncing;
+    private bool _topLayerSyncPending;
+
     private async Task SyncOverlayTopLayerAsync()
+    {
+        if (_topLayerSyncing)
+        {
+            _topLayerSyncPending = true;
+            return;
+        }
+
+        _topLayerSyncing = true;
+        try
+        {
+            do
+            {
+                _topLayerSyncPending = false;
+                await SyncOverlayTopLayerCoreAsync();
+            } while (_topLayerSyncPending);
+        }
+        finally
+        {
+            _topLayerSyncing = false;
+        }
+    }
+
+    private async Task SyncOverlayTopLayerCoreAsync()
     {
         _ctx.CollectOverlayOpenDrawers(_overlayOpen);
 
