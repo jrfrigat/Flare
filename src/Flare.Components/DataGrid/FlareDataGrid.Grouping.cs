@@ -8,6 +8,7 @@ public partial class FlareDataGrid<TItem>
     private const string GroupPathSeparator = "";
 
     private List<object>? _groupedCache;
+    private List<int>? _groupedOrdinalsCache;
     private IReadOnlyList<TItem>? _groupedSource;
     private int _groupedPage;
     private int _groupedPageSize;
@@ -26,6 +27,7 @@ public partial class FlareDataGrid<TItem>
         if (groups.Count == 0)
         {
             _groupedLines = [];
+            _groupedRowOrdinals = [];
             return;
         }
 
@@ -35,12 +37,16 @@ public partial class FlareDataGrid<TItem>
             _groupedPage == _page && _groupedPageSize == _effectivePageSize && _groupedShape == shape)
         {
             _groupedLines = _groupedCache;
+            _groupedRowOrdinals = _groupedOrdinalsCache ?? [];
             return;
         }
 
         _groupedLines = [];
-        AddGroupLevel(_pageItems, 0, "");
+        _groupedRowOrdinals = [];
+        var ordinal = _rowIndexOffset;
+        AddGroupLevel(_pageItems, 0, "", ref ordinal);
         _groupedCache = _groupedLines;
+        _groupedOrdinalsCache = _groupedRowOrdinals;
         _groupedSource = source;
         _groupedPage = _page;
         _groupedPageSize = _effectivePageSize;
@@ -67,7 +73,7 @@ public partial class FlareDataGrid<TItem>
         return hash.ToHashCode();
     }
 
-    private void AddGroupLevel(IEnumerable<TItem> items, int level, string parentPath)
+    private void AddGroupLevel(IEnumerable<TItem> items, int level, string parentPath, ref int ordinal)
     {
         var groups = _effectiveGroups;
         var group = groups[level];
@@ -78,14 +84,18 @@ public partial class FlareDataGrid<TItem>
             var members = grp.ToList();
             var display = $"{group.Key}: {keyText}";
             _groupedLines.Add(new GroupLine(path, display, level, members.Count, ComputeGroupAggs(members, group), group.HeaderTemplate));
+            _groupedRowOrdinals.Add(-1);
 
             if (_collapsedGroups.Contains(path)) continue;
 
             if (level + 1 < groups.Count)
-                AddGroupLevel(members, level + 1, path);
+                AddGroupLevel(members, level + 1, path, ref ordinal);
             else
                 foreach (var item in members)
+                {
                     _groupedLines.Add(item!);
+                    _groupedRowOrdinals.Add(ordinal++);
+                }
         }
     }
 

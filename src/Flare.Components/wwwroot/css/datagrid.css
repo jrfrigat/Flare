@@ -109,7 +109,8 @@
   color: var(--flare-table-row-state-deleted-color);
   background: var(--flare-table-row-state-deleted-tint);
 }
-.flare-datagrid__row--deleted > td {
+.flare-datagrid__row--deleted > td,
+.flare-datagrid__row--deleted > .flare-datagrid__row-header {
   text-decoration: var(--flare-table-row-state-deleted-decoration);
 }
 :where(.flare-datagrid__row--error) {
@@ -184,6 +185,12 @@
   letter-spacing: var(--flare-table-cell-spacing);
   border-bottom: var(--flare-border-divider);
   vertical-align: middle;
+}
+
+/* Leading row header: a table th scope=row that looks like the body cell it is. */
+.flare-datagrid__row-header {
+  text-align: start;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Selected row: the theme's selected layer, painted on the ROW for the same reason the hover moved
@@ -1409,6 +1416,26 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 .flare-datagrid--stacked .flare-datagrid__filter-row > th {
   flex: 1 1 12rem;
   padding: var(--flare-spacing-2) var(--flare-spacing-4);
+}
+
+/* An unlabeled row-header header cell would leave an empty flex item in the stacked control bar. */
+.flare-datagrid--stacked thead > tr > th.flare-datagrid__row-header:empty {
+  display: none;
+}
+
+/* The row header stays a record line on the card, above the labeled fields. */
+.flare-datagrid--stacked tbody > tr.flare-datagrid__row > .flare-datagrid__row-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--flare-spacing-4);
+  width: auto !important;
+  max-width: none !important;
+  padding: var(--flare-spacing-2) var(--flare-spacing-4);
+  border: 0;
+  text-align: start;
+  position: static !important;
+  background: transparent;
 }
 
 .flare-datagrid--stacked .flare-datagrid__resize-handle {

@@ -357,8 +357,18 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private readonly Dictionary<string, ColumnWidthOverride> _columnWidths = new(StringComparer.Ordinal);
     private DotNetObjectReference<FlareDataGrid<TItem>>? _resizeRef;
     // When any column is frozen the table must be allowed to exceed the wrapper width
-    // (so it scrolls horizontally and the sticky columns have something to pin over).
-    private bool _hasFrozen => _gridColumns.Any(c => c.Frozen || c.FrozenRight);
+    // (so it scrolls horizontally and the sticky columns have something to pin over). A frozen
+    // leading row header is the first sticky column in each row, so frozen data columns stack after it.
+    private bool _hasFrozen => (_hasRowHeader && RowHeaderFrozen)
+        || _gridColumns.Any(c => c.Frozen || c.FrozenRight);
+    private bool _hasRowHeader => RowHeaderTemplate is not null;
+    private bool _rowHeaderSeen;
+    private string? _rowHeaderWidthSeen;
+    private bool _rowHeaderFrozenSeen;
+    private string? _rowHeaderCellClassCache;
+    private string RowHeaderCellClass => _rowHeaderCellClassCache ??= string.Concat(
+        Css.Classes.DataGrid.Td, " ", Css.Classes.DataGrid.RowHeader,
+        RowHeaderFrozen ? " " + Css.Classes.DataGrid.TdFrozen : string.Empty);
     // Last layout signature pushed to JS (resize handles / frozen offsets), to skip redundant interop.
     private string? _lastSyncedLayout;
 
@@ -395,6 +405,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     // (each line is either a GroupLine header or a boxed TItem data row).
     private readonly HashSet<string> _collapsedGroups = new(StringComparer.Ordinal);
     private List<object> _groupedLines = [];
+    private List<int> _groupedRowOrdinals = [];
 
     /// <summary>One group-header render line: a stable path, display text, nesting level, row count
     /// and the per-group aggregate (title, formatted-value) pairs.</summary>
@@ -492,6 +503,18 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
         {
             _hiddenColumns.Clear();
             foreach (var key in HiddenColumns) _hiddenColumns.Add(key);
+            MarkColumnsDirty();
+        }
+        // The row-header slot takes part in the column count, width cache and layout signature, so
+        // enabling it, its width or its frozen state rebuilds those caches once.
+        var hasRowHeader = RowHeaderTemplate is not null;
+        if (hasRowHeader != _rowHeaderSeen || RowHeaderWidth != _rowHeaderWidthSeen
+            || RowHeaderFrozen != _rowHeaderFrozenSeen)
+        {
+            _rowHeaderSeen = hasRowHeader;
+            _rowHeaderWidthSeen = RowHeaderWidth;
+            _rowHeaderFrozenSeen = RowHeaderFrozen;
+            _rowHeaderCellClassCache = null;
             MarkColumnsDirty();
         }
         // A FlareColumn reports its own parameter changes; the grid only watches the definitions it
@@ -881,7 +904,7 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
                 catch (JSDisconnectedException) { }
                 catch (JSException) { }
             }
-            if (_gridColumns.Any(c => c.Frozen || c.FrozenRight))
+            if (_hasFrozen)
             {
                 try { await Grid.UpdateFrozenOffsetsAsync(_tableRef); }
                 catch (InvalidOperationException) { }

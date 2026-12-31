@@ -10,6 +10,7 @@ public partial class FlareDataGrid<TItem>
 {
 
     private int _totalColumnCount => _gridColumns.Count(c => !_hiddenColumns.Contains(c.Key))
+        + (_hasRowHeader ? 1 : 0)
         + (SelectionMode == SelectionMode.Multiple ? 1 : 0)
         + (RowDetailTemplate != null ? 1 : 0)
         + (_editActionsColumn ? 1 : 0);
@@ -57,6 +58,7 @@ public partial class FlareDataGrid<TItem>
             // Prefix spacer cells span the full header height; render on the first row only.
             if (row == 0)
             {
+                if (_hasRowHeader) builder.AddContent(seq++, RenderRowHeaderHeadTh(totalRows));
                 if (RowDetailTemplate != null) AddSpacerTh(builder, ref seq, totalRows);
                 if (SelectionMode == SelectionMode.Multiple) AddSpacerTh(builder, ref seq, totalRows);
             }

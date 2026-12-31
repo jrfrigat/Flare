@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.Web;
@@ -161,6 +162,8 @@ public partial class FlareDataGrid<TItem>
     // composite host column is excluded from the sum today, so a grid that has one can never be
     // "exact" - making it exact from the flat columns alone set the table to e.g. 90px when a 280px
     // card column sat beside it, leaving the grid narrow and detached from the wrapper's width.
+    // A leading row header joins the sum when it declares a plain width; without one its automatic
+    // width makes the sum impossible, so the table keeps filling its wrapper instead.
     private bool _visibleColumnWidthsExact => _visibleColumnWidthsExactCache;
 
     // The sum is written as a calc() width, so the table is definite: max-content would follow the
@@ -180,6 +183,13 @@ public partial class FlareDataGrid<TItem>
         var visible = 0;
         var exact = true;
         var widths = new List<string>();
+        if (_hasRowHeader)
+        {
+            var headerWidth = RowHeaderWidth;
+            if (!string.IsNullOrWhiteSpace(headerWidth)) _hasVisibleColumnWidthCache = true;
+            if (IsPlainLength(headerWidth)) widths.Add(headerWidth!.Trim());
+            else exact = false;
+        }
         foreach (var column in _gridColumns)
         {
             if (_hiddenColumns.Contains(column.Key)) continue;
@@ -200,6 +210,75 @@ public partial class FlareDataGrid<TItem>
         _visibleColumnWidthsExactCache = exact && visible > 0;
         if (_visibleColumnWidthsExactCache)
             _exactTableWidthStyleCache = $"width:calc({string.Join(" + ", widths)})";
+    }
+
+    // Frozen header cells keep their sticky side offset in the rendered style too: a width change
+    // replaces the header's style attribute, and without the side offset the resized header would
+    // drop its pinning until the next layout sync (which a resize step deliberately does not run).
+    // Only plain pixel widths are summed here; anything else is left to updateFrozenOffsets.
+    private readonly Dictionary<string, string> _frozenHeaderSideStyleCache = new(StringComparer.Ordinal);
+
+    private void BuildFrozenHeaderStyles()
+    {
+        _frozenHeaderSideStyleCache.Clear();
+        if (_gridColumns.Any(c => c.IsComposite)) return;
+        if (!_visibleColumnsCache.Any(c => c.Frozen || c.FrozenRight)) return;
+
+        var leftKnown = true;
+        double leftPx = 0;
+        if (_hasRowHeader && RowHeaderFrozen)
+        {
+            if (TryParsePx(RowHeaderWidth, out var rowHeaderPx)) leftPx = rowHeaderPx;
+            else leftKnown = false;
+        }
+        foreach (var column in _visibleColumnsCache)
+        {
+            if (!column.Frozen) continue;
+            if (leftKnown)
+                _frozenHeaderSideStyleCache[column.Key] = FormattableString.Invariant($"left:{leftPx:0.##}px");
+            if (leftKnown && TryParsePx(ColumnWidth(column), out var widthPx)) leftPx += widthPx;
+            else leftKnown = false;
+        }
+
+        var rightKnown = true;
+        double rightPx = 0;
+        for (var i = _visibleColumnsCache.Count - 1; i >= 0; i--)
+        {
+            var column = _visibleColumnsCache[i];
+            if (!column.FrozenRight) continue;
+            if (rightKnown)
+                _frozenHeaderSideStyleCache[column.Key] = FormattableString.Invariant($"right:{rightPx:0.##}px");
+            if (rightKnown && TryParsePx(ColumnWidth(column), out var widthPx)) rightPx += widthPx;
+            else rightKnown = false;
+        }
+    }
+
+    private static bool TryParsePx(string? value, out double pixels)
+    {
+        pixels = 0;
+        if (string.IsNullOrWhiteSpace(value)) return false;
+        var span = value.AsSpan().Trim();
+        if (span.EndsWith("px", StringComparison.OrdinalIgnoreCase)) span = span[..^2].TrimEnd();
+        else if (span is not "0") return false;
+        return double.TryParse(span, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out pixels) && pixels >= 0;
+    }
+
+    private string? ColumnHeaderStyle(DataGridColumn<TItem> column)
+    {
+        var width = ColumnWidth(column);
+        var hasSide = _frozenHeaderSideStyleCache.TryGetValue(column.Key, out var side);
+        if (string.IsNullOrEmpty(width)) return hasSide ? side : null;
+        return hasSide ? $"width:{width};{side}" : $"width:{width}";
+    }
+
+    private string? RowHeaderHeadStyle
+    {
+        get
+        {
+            var hasWidth = !string.IsNullOrEmpty(RowHeaderWidth);
+            if (!hasWidth) return RowHeaderFrozen ? "left:0px" : null;
+            return RowHeaderFrozen ? $"width:{RowHeaderWidth};left:0px" : $"width:{RowHeaderWidth}";
+        }
     }
 
     private static readonly string[] LengthUnits =
@@ -376,10 +455,12 @@ public partial class FlareDataGrid<TItem>
         foreach (var column in list) _headerClasses[column] = BuildThClass(column);
         _visibleColumnsCache = list.Where(c => !_hiddenColumns.Contains(c.Key)).ToList();
         BuildWidthCaches();
+        BuildFrozenHeaderStyles();
         _columnStrategies = null; // depends only on the column set; rebuilt lazily
         InvalidateSelectorCache();
         _layoutSignature = string.Join("|", _visibleColumnsCache
-            .Select(c => $"{c.Key}:{ColumnWidth(c)}:{c.Frozen}:{c.FrozenRight}"));
+            .Select(c => $"{c.Key}:{ColumnWidth(c)}:{c.Frozen}:{c.FrozenRight}"))
+            + (_hasRowHeader ? $"|rh:{RowHeaderWidth}:{RowHeaderFrozen}" : "");
         _columnsSignature = ColumnStructureSignature();
         _columnsBuilt = true;
         ColumnRebuildCount++;

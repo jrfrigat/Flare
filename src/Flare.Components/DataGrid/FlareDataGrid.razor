@@ -111,6 +111,10 @@
                 else
                 {
                 <tr role="row" aria-rowindex="1">
+                    @if (_hasRowHeader)
+                    {
+                        @RenderRowHeaderHeadTh(1)
+                    }
                     @if (RowDetailTemplate != null)
                     {
                         <th class="@Css.Classes.DataGrid.Th @Css.Classes.DataGrid.DetailToggleTh"></th>
@@ -143,6 +147,10 @@
                     <tr class="@Css.Classes.DataGrid.FilterRow @Css.Classes.Input.VariantOutlined"
                         @onkeydown:stopPropagation
                         @onmouseup:stopPropagation>
+                        @if (_hasRowHeader)
+                        {
+                            <th class="@Css.Classes.DataGrid.FilterTh @(RowHeaderFrozen ? Css.Classes.DataGrid.ThFrozen : null)"></th>
+                        }
                         @if (RowDetailTemplate != null)
                         {
                             <th class="@Css.Classes.DataGrid.FilterTh"></th>
@@ -201,6 +209,7 @@
                         var item = row.Item;
                         var rowIdx = row.Index;
                         var rowKey = _rowKey(item);
+                        var rowHeaderIndex = row.LogicalIndex >= 0 ? row.LogicalIndex : _rowIndexOffset + rowIdx;
                         var isEditing = inlineEditEnabled && _editingItem is not null && EqualityComparer<TItem>.Default.Equals(_editingItem, item);
                         var isBatchEditing = inlineEditEnabled && IsBatchEditing(item);
                         var isExpandedDetail = RowDetailTemplate != null && _expandedRows.Contains(rowKey);
@@ -230,6 +239,10 @@
                         data-flare-drag="@(RowReorderable ? RowDragId(rowIdx) : null)"
                         data-flare-drag-group="@(RowReorderable ? RowZone : null)"
                         @onclick="@(() => HandleRowClickAsync(item))">
+                        @if (_hasRowHeader)
+                        {
+                            @RenderRowHeaderBodyTh(item, rowHeaderIndex)
+                        }
                         @if (RowDetailTemplate != null)
                         {
                             <td class="@Css.Classes.DataGrid.DetailToggle">
@@ -397,7 +410,7 @@
                     }
                     else
                     {
-                        @DataRow(new IndexedRow<TItem>(line.Index, (TItem)line.Item))
+                        @DataRow(new IndexedRow<TItem>(line.Index, (TItem)line.Item, line.LogicalIndex))
                     }
                 </text>;
 
@@ -405,6 +418,10 @@
                 // Skeleton placeholder row (per virtual row not yet loaded, or while loading in skeleton mode).
                 RenderFragment SkeletonRow =
                 @<tr class="@Css.Classes.DataGrid.Row @Css.Classes.DataGrid.PlaceholderRow">
+                    @if (_hasRowHeader)
+                    {
+                        <td class="@RowHeaderCellClass"></td>
+                    }
                     @if (SelectionMode == SelectionMode.Multiple)
                     {
                         <td class="@Css.Classes.DataGrid.Td @Css.Classes.DataGrid.TdSelect"></td>
@@ -462,14 +479,14 @@
                         <Virtualize @ref="_virtualizeClientRef" TItem="IndexedRow<TItem>" Items="@(new IndexedRows<TItem>(_pageItems))"
                                     SpacerElement="tr" Context="row"
                                     OverscanCount="_effectiveOverscanCount" ItemSize="@_recordItemSize">
-                            @RenderBandedCompositeRecord(row.Item)
+                            @RenderBandedCompositeRecord(row.Item, row.Index)
                         </Virtualize>
                     }
                     else
                     {
-                        @foreach (var item in _pageItems)
+                        for (var recordIdx = 0; recordIdx < _pageItems.Count; recordIdx++)
                         {
-                            @RenderBandedCompositeRecord(item)
+                            @RenderBandedCompositeRecord(_pageItems[recordIdx], recordIdx)
                         }
                     }
                     @if (!_loading && !_pageItems.Any() && !_shouldVirtualize)
@@ -497,7 +514,7 @@
                     BuildGroupedLines();
                     @if (_shouldVirtualize)
                     {
-                        <Virtualize @ref="_virtualizeLineRef" TItem="IndexedRow<object>" Items="@(new IndexedRows<object>(_groupedLines))"
+                        <Virtualize @ref="_virtualizeLineRef" TItem="IndexedRow<object>" Items="@(new IndexedRows<object>(_groupedLines, _groupedRowOrdinals))"
                                     SpacerElement="tr" Context="line"
                                     OverscanCount="_effectiveOverscanCount" ItemSize="@_effectiveVirtualItemSize">
                             @LineRow(line)
@@ -508,7 +525,8 @@
                         var _lineIdx = 0;
                         @foreach (var line in _groupedLines)
                         {
-                            @LineRow(new IndexedRow<object>(_lineIdx++, line))
+                            @LineRow(new IndexedRow<object>(_lineIdx, line, _groupedRowOrdinals[_lineIdx]))
+                            _lineIdx++;
                         }
                     }
                 }
@@ -605,6 +623,7 @@
                         // Reuse the already-materialised sorted list - avoids a second full enumeration.
                         var aggSrc = _sortedCache ?? Sorted();
                         <tr class="@Css.Classes.DataGrid.AggregateRow">
+                            @if (_hasRowHeader) { <td class="@RowHeaderCellClass @Css.Classes.DataGrid.TdAggregate"></td> }
                             @if (RowDetailTemplate != null) { <td class="@Css.Classes.DataGrid.Td"></td> }
                             @if (SelectionMode == SelectionMode.Multiple) { <td class="@Css.Classes.DataGrid.Td"></td> }
                             @foreach (var col in _gridColumns)
@@ -688,6 +707,10 @@
     @<text>
         @{ var rowState = RowStateFunc?.Invoke(item) ?? TableRowState.None; var stateLabelAdded = false; }
         <tr class="@(Css.Classes.DataGrid.PinnedRow + (RowStateClass(rowState) is { Length: > 0 } stateClass ? " " + stateClass : ""))" role="row">
+            @if (_hasRowHeader)
+            {
+                <td class="@RowHeaderCellClass"></td>
+            }
             @if (RowDetailTemplate != null)
             {
                 <td class="@Css.Classes.DataGrid.Td">
@@ -740,11 +763,30 @@
     private RenderFragment RowStateLabel(TableRowState state) =>
         @<FlareVisuallyHidden>@CoreText[TableRowStateText.Key(state)!]</FlareVisuallyHidden>;
 
+    // Leading row-header column: the column header is a plain non-sortable th, and every body row gets
+    // a real th scope=row outside the data columns, so selection, clipboard and export never see it.
+    private RenderFragment RenderRowHeaderHeadTh(int rowSpan) =>
+    @<th role="columnheader" scope="col"
+        class="@Css.Classes.DataGrid.Th @Css.Classes.DataGrid.RowHeader @(RowHeaderFrozen ? Css.Classes.DataGrid.ThFrozen : null)"
+        style="@RowHeaderHeadStyle"
+        rowspan="@(rowSpan > 1 ? rowSpan.ToString() : null)">
+        @if (!string.IsNullOrWhiteSpace(RowHeaderTitle))
+        {
+            <span class="@Css.Classes.DataGrid.ThLabel">@RowHeaderTitle</span>
+        }
+    </th>;
+
+    private RenderFragment RenderRowHeaderBodyTh(TItem item, int index, int rowSpan = 1) =>
+    @<th scope="row" role="rowheader" class="@RowHeaderCellClass"
+        rowspan="@(rowSpan > 1 ? rowSpan.ToString() : null)">
+        @RowHeaderTemplate!(new DataGridRowHeader<TItem>(item, index))
+    </th>;
+
     // Shared leaf column header th (used by both the flat header row and the banded header).
     private RenderFragment RenderColumnHeaderTh(DataGridColumn<TItem> col, int rowSpan) =>
     @<th role="columnheader"
         class="@_thClass(col) @(ReorderableColumns ? Css.Classes.Drag.Item : "")"
-        style="@(ColumnWidth(col) is { } width ? $"width:{width}" : null)"
+        style="@ColumnHeaderStyle(col)"
         rowspan="@(rowSpan > 1 ? rowSpan.ToString() : null)"
         aria-sort="@_ariaSort(col)"
         data-flare-column-key="@col.Key"

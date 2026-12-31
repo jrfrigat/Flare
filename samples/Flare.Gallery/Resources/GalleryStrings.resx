@@ -1302,6 +1302,12 @@
   <data name="DataGrid_RowStateDesc" xml:space="preserve">
     <value>Semantic row states - deleted, error, warning, info, success and muted - painted by the theme tokens.</value>
   </data>
+  <data name="DataGrid_RowHeaderTitle" xml:space="preserve">
+    <value>Row Header Slot</value>
+  </data>
+  <data name="DataGrid_RowHeaderDesc" xml:space="preserve">
+    <value>RowHeaderTemplate adds a leading th scope=row column that receives each row's item and logical one-based ordinal for the current sorted, filtered and paged view. The row header stays outside data columns, selection, clipboard copy and export; RowHeaderFrozen pins it like a frozen column.</value>
+  </data>
   <data name="DataGrid_ConditionalFormattingTitle" xml:space="preserve">
     <value>Conditional Formatting</value>
   </data>

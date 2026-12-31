@@ -64,6 +64,26 @@ public enum CompositeMode
     Card,
 }
 
+/// <summary>
+/// Data passed to <c>FlareDataGrid.RowHeaderTemplate</c> for one data row: the row item and its
+/// logical position in the grid's current ordered and filtered view.
+/// </summary>
+/// <typeparam name="TItem">Row item type.</typeparam>
+/// <param name="Item">The row item the leading row header belongs to.</param>
+/// <param name="Index">Zero-based logical index of the row in the current ordered and filtered view.
+/// It is computed from the data sequence, never from the DOM, so virtualization does not change it and
+/// sorting or filtering renumbers the view from zero. Paging continues the numbering across pages
+/// (<c>page * pageSize + position in page</c>), while an <c>ItemsProvider</c> supplies the requested
+/// absolute start index. With <c>InfiniteScroll</c> only the rows loaded so far are numbered; the
+/// index does not assume a remote total the provider has not reported, and loaded rows keep their
+/// numbers as more chunks arrive. In grouped mode only data rows receive a row header and are
+/// numbered in display order; group header rows are not numbered.</param>
+public readonly record struct DataGridRowHeader<TItem>(TItem Item, int Index)
+{
+    /// <summary>One-based logical ordinal for display: <see cref="Index"/> + 1.</summary>
+    public int Ordinal => Index + 1;
+}
+
 /// <summary>A named, reusable advanced filter shown by <c>FlareDataGridFilterPresets</c>. Selecting
 /// the preset applies its <see cref="Filter"/> tree to the grid.</summary>
 /// <param name="Name">Display name shown in the preset list.</param>

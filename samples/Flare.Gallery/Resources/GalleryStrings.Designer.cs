@@ -4296,6 +4296,24 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на RowHeaderTemplate adds a leading th scope=row column that receives each row's item and logical one-based ordinal for the current sorted, filtered and paged view. The row header stays outside data columns, selection, clipboard copy and export; RowHeaderFrozen pins it like a frozen column..
+        /// </summary>
+        public static string DataGrid_RowHeaderDesc {
+            get {
+                return ResourceManager.GetString("DataGrid_RowHeaderDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Row Header Slot.
+        /// </summary>
+        public static string DataGrid_RowHeaderTitle {
+            get {
+                return ResourceManager.GetString("DataGrid_RowHeaderTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Semantic row states - deleted, error, warning, info, success and muted - painted by the theme tokens..
         /// </summary>
         public static string DataGrid_RowStateDesc {

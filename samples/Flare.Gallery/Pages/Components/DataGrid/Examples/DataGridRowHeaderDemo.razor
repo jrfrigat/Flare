@@ -1,0 +1,16 @@
+@* The optional leading row header is a real th scope=row outside the data columns. It renders
+   the logical one-based ordinal of the current sorted, filtered and paged view, and sorting or
+   filtering renumbers it from 1. *@
+
+<FlareDataGrid Items="@DatagridData._people" PageSize="5"
+               RowHeaderTitle="#" RowHeaderWidth="56px" RowHeaderFrozen="true">
+    <RowHeaderTemplate Context="row">
+        <FlareText Typo="TypographyScale.LabelMedium" Color="FlareColor.OnSurfaceVariant">@row.Ordinal</FlareText>
+    </RowHeaderTemplate>
+    <Columns>
+        <FlareColumn Title="Name" Field="@(p => p.Name)" Sortable="true" Filterable="true" />
+        <FlareColumn Title="Role" Field="@(p => p.Role)" Sortable="true" Filterable="true" />
+        <FlareColumn Title="City" Field="@(p => p.City)" Filterable="true" />
+        <FlareColumn Title="Score" Field="@(p => p.Score)" Width="90px" Sortable="true" />
+    </Columns>
+</FlareDataGrid>

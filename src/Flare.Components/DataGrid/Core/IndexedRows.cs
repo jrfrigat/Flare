@@ -11,7 +11,9 @@ namespace Flare.Components;
 // a five-million-row set costs one wrapper. IList is implemented for the same reason - Enumerable.Skip
 // takes an O(1) path over an IList and an O(skip) one over a bare IEnumerable, and Virtualize skips to
 // its window on every scroll.
-internal readonly record struct IndexedRow<T>(int Index, T Item);
+// LogicalIndex carries an explicit row-header ordinal for grouped lines, where the line index also
+// counts group headers. -1 means the row header derives its index from Index plus the page offset.
+internal readonly record struct IndexedRow<T>(int Index, T Item, int LogicalIndex = -1);
 
 // One page of a row list, as a VIEW. `Skip(n).Take(m)` walks n elements every time it is enumerated,
 // and the page is read several times per render - the aggregate footer, the select-all tri-state, the
@@ -72,12 +74,20 @@ internal sealed class ListWindow<T> : IList<T>, IReadOnlyList<T>
 internal sealed class IndexedRows<T> : IList<IndexedRow<T>>, IReadOnlyList<IndexedRow<T>>
 {
     private readonly IList<T> _source;
+    private readonly IReadOnlyList<int>? _logicalIndexes;
 
-    public IndexedRows(IList<T> source) => _source = source;
+    public IndexedRows(IList<T> source, IReadOnlyList<int>? logicalIndexes = null)
+    {
+        _source = source;
+        _logicalIndexes = logicalIndexes;
+    }
+
+    private IndexedRow<T> Row(int index) =>
+        new(index, _source[index], _logicalIndexes is null ? -1 : _logicalIndexes[index]);
 
     public IndexedRow<T> this[int index]
     {
-        get => new(index, _source[index]);
+        get => Row(index);
         set => throw new NotSupportedException();
     }
 
@@ -87,7 +97,7 @@ internal sealed class IndexedRows<T> : IList<IndexedRow<T>>, IReadOnlyList<Index
     public IEnumerator<IndexedRow<T>> GetEnumerator()
     {
         for (var i = 0; i < _source.Count; i++)
-            yield return new IndexedRow<T>(i, _source[i]);
+            yield return Row(i);
     }
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
@@ -100,7 +110,7 @@ internal sealed class IndexedRows<T> : IList<IndexedRow<T>>, IReadOnlyList<Index
     public void CopyTo(IndexedRow<T>[] array, int arrayIndex)
     {
         for (var i = 0; i < _source.Count; i++)
-            array[arrayIndex + i] = new IndexedRow<T>(i, _source[i]);
+            array[arrayIndex + i] = Row(i);
     }
 
     public void Add(IndexedRow<T> item) => throw new NotSupportedException();

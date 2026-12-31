@@ -25,6 +25,7 @@ public partial class FlareDataGrid<TItem>
     // Total leaf columns across the banded table (composite hosts contribute their own column count).
     private int _bandedColumnCount =>
         _visibleSlots.Sum(c => c.IsComposite && c.CompositeMode == CompositeMode.Banded ? CompositeHostColumns(c) : 1)
+        + (_hasRowHeader ? 1 : 0)
         + (SelectionMode == SelectionMode.Multiple ? 1 : 0) + (RowDetailTemplate != null ? 1 : 0);
 
     // A composite host's own sub-column count = widest row (by summed field colspans).
@@ -153,6 +154,7 @@ public partial class FlareDataGrid<TItem>
 
             if (r == 0)
             {
+                if (_hasRowHeader) builder.AddContent(seq++, RenderRowHeaderHeadTh(rows));
                 if (RowDetailTemplate != null) AddSpacerTh(builder, ref seq, rows);
                 if (SelectionMode == SelectionMode.Multiple)
                 {
@@ -236,8 +238,9 @@ public partial class FlareDataGrid<TItem>
     };
 
     // One record rendered as N table rows; composite fields fill their cells, plain/card columns
-    // span the full record height.
-    private RenderFragment RenderBandedCompositeRecord(TItem item) => builder =>
+    // span the full record height. recordIndex is the item's zero-based page/virtual position, so
+    // the row header keeps the same logical numbering as the flat renderer.
+    private RenderFragment RenderBandedCompositeRecord(TItem item, int recordIndex) => builder =>
     {
         var slots = _visibleSlots.ToList();
         var rows = _recordRows;
@@ -271,6 +274,8 @@ public partial class FlareDataGrid<TItem>
 
             if (r == 0)
             {
+                if (_hasRowHeader)
+                    builder.AddContent(seq++, RenderRowHeaderBodyTh(item, _rowIndexOffset + recordIndex, rows));
                 if (RowDetailTemplate != null)
                 {
                     builder.OpenElement(seq++, "td");

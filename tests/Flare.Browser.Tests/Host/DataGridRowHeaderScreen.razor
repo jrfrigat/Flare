@@ -1,0 +1,171 @@
+@page "/datagrid-row-header"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main style="padding:16px;display:flex;flex-direction:column;gap:16px">
+        <div id="rh-basic" style="width:640px">
+            <FlareDataGrid TItem="Row" Items="@_basicRows" PageSize="0"
+                           RowHeaderTemplate="@OrdinalHeader" RowHeaderTitle="#" RowHeaderWidth="56px">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Sortable="true" Filterable="true"
+                                 FilterDebounceMs="0" Width="260px" />
+                    <FlareColumn Title="Score" Field="@(r => r.Score)" Width="120px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="rh-dense" style="width:640px">
+            <FlareDataGrid TItem="Row" Items="@_basicRows" PageSize="0" Dense="true"
+                           RowHeaderTemplate="@OrdinalHeader" RowHeaderTitle="#" RowHeaderWidth="56px">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="260px" />
+                    <FlareColumn Title="Score" Field="@(r => r.Score)" Width="120px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="rh-virtual" style="width:640px">
+            <FlareDataGrid TItem="Row" Items="@_manyRows" PageSize="0" Height="260px" Virtual="true"
+                           OverscanCount="5" RowHeaderTemplate="@OrdinalHeader" RowHeaderTitle="#"
+                           RowHeaderWidth="56px">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="260px" />
+                    <FlareColumn Title="Score" Field="@(r => r.Score)" Width="120px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="rh-paged" style="width:640px">
+            <FlareDataGrid TItem="Row" Items="@_pagedRows" PageSize="5"
+                           RowHeaderTemplate="@OrdinalHeader" RowHeaderTitle="#" RowHeaderWidth="56px">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="260px" />
+                    <FlareColumn Title="Score" Field="@(r => r.Score)" Width="120px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="rh-provider" style="width:640px">
+            <FlareDataGrid TItem="Row" ItemsProvider="LoadProviderPage" PageSize="4"
+                           RowHeaderTemplate="@OrdinalHeader" RowHeaderTitle="#" RowHeaderWidth="56px">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="260px" />
+                    <FlareColumn Title="Score" Field="@(r => r.Score)" Width="120px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="rh-infinite" style="width:640px;height:220px">
+            <FlareDataGrid TItem="Row" ItemsProvider="LoadInfiniteChunk" InfiniteScroll="true"
+                           PageSize="3" Height="220px" RowHeaderTemplate="@OrdinalHeader"
+                           RowHeaderTitle="#" RowHeaderWidth="56px">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="260px" />
+                    <FlareColumn Title="Score" Field="@(r => r.Score)" Width="120px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+
+        <div id="rh-select" style="width:640px">
+            <FlareDataGrid TItem="Row" Items="@_selectRows" PageSize="0" CellSelection="true"
+                           SelectionMode="SelectionMode.Single" RowClick="OnRowClick"
+                           RowHeaderTemplate="@OrdinalHeader" RowHeaderTitle="#" RowHeaderWidth="56px">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="180px" />
+                    <FlareColumn Title="Score" Field="@(r => r.Score)" Width="100px" />
+                </Columns>
+            </FlareDataGrid>
+            <output id="rh-selected">@_selected</output>
+        </div>
+
+        <div id="rh-frozen" style="width:420px">
+            <FlareDataGrid TItem="Row" Items="@_frozenRows" PageSize="0" Height="200px" StickyHeader="true"
+                           RowHeaderTemplate="@OrdinalHeader" RowHeaderTitle="#" RowHeaderWidth="48px"
+                           RowHeaderFrozen="true">
+                <Columns>
+                    <FlareColumn Title="Name" Field="@(r => r.Name)" Width="160px" Frozen="true" Resizable="true" />
+                    <FlareColumn Title="Role" Field="@(r => r.Role)" Width="220px" />
+                    <FlareColumn Title="City" Field="@(r => r.City)" Width="220px" />
+                    <FlareColumn Title="Notes" Field="@(r => r.Notes)" Width="220px" />
+                </Columns>
+            </FlareDataGrid>
+        </div>
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private sealed class Row
+    {
+        public string Name { get; set; } = "";
+        public int Score { get; set; }
+        public string Role { get; set; } = "";
+        public string City { get; set; } = "";
+        public string Notes { get; set; } = "";
+    }
+
+    private static readonly RenderFragment<DataGridRowHeader<Row>> OrdinalHeader = context => builder =>
+    {
+        builder.OpenElement(0, "span");
+        builder.AddAttribute(1, "class", "rh-ordinal");
+        builder.AddAttribute(2, "data-index", context.Index);
+        builder.AddAttribute(3, "data-item", context.Item.Name);
+        builder.AddContent(4, context.Ordinal);
+        builder.CloseElement();
+    };
+
+    private readonly Row[] _basicRows =
+    [
+        new() { Name = "Delta", Score = 40 },
+        new() { Name = "Alpha", Score = 10 },
+        new() { Name = "Echo", Score = 50 },
+        new() { Name = "Bravo", Score = 20 },
+        new() { Name = "Charlie", Score = 30 },
+    ];
+
+    private readonly Row[] _manyRows = Enumerable.Range(1, 200)
+        .Select(i => new Row { Name = $"Row {i:000}", Score = i }).ToArray();
+
+    private readonly Row[] _pagedRows = Enumerable.Range(1, 12)
+        .Select(i => new Row { Name = $"P{i:00}", Score = i }).ToArray();
+
+    private readonly Row[] _providerRows = Enumerable.Range(1, 10)
+        .Select(i => new Row { Name = $"Remote {i:00}", Score = i }).ToArray();
+
+    private readonly Row[] _infiniteRows = Enumerable.Range(1, 8)
+        .Select(i => new Row { Name = $"Chunk {i:00}", Score = i }).ToArray();
+
+    private readonly Row[] _selectRows =
+    [
+        new() { Name = "Alpha", Score = 10 },
+        new() { Name = "Bravo", Score = 20 },
+        new() { Name = "Charlie", Score = 30 },
+    ];
+
+    private readonly Row[] _frozenRows = Enumerable.Range(1, 12)
+        .Select(i => new Row
+        {
+            Name = $"Frozen {i:00}",
+            Score = i,
+            Role = "Engineer with a long role",
+            City = "Berlin",
+            Notes = "A long note that keeps the table wider than its wrapper",
+        }).ToArray();
+
+    private string _selected = "";
+
+    private void OnRowClick(Row row) => _selected = row.Name;
+
+    private Task<DataGridResult<Row>> LoadProviderPage(DataGridRequest request)
+    {
+        var size = request.PageSize;
+        var items = _providerRows.Skip(request.Page * size).Take(size).ToArray();
+        return Task.FromResult(new DataGridResult<Row>(items, _providerRows.Length));
+    }
+
+    private Task<DataGridResult<Row>> LoadInfiniteChunk(DataGridRequest request)
+    {
+        const int size = 3;
+        var items = _infiniteRows.Skip(request.Page * size).Take(size).ToArray();
+        // TotalCount 0 = the remote end is unknown; the grid numbers the loaded chunks only.
+        return Task.FromResult(new DataGridResult<Row>(items, 0));
+    }
+}

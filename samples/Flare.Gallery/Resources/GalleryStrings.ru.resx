@@ -1302,6 +1302,12 @@
   <data name="DataGrid_RowStateDesc" xml:space="preserve">
     <value>Семантические состояния строки - удалено, ошибка, предупреждение, информация, успех и приглушено - рисуются токенами темы.</value>
   </data>
+  <data name="DataGrid_RowHeaderTitle" xml:space="preserve">
+    <value>Слот заголовка строки</value>
+  </data>
+  <data name="DataGrid_RowHeaderDesc" xml:space="preserve">
+    <value>RowHeaderTemplate добавляет ведущую колонку th scope=row, которая получает элемент строки и логический номер (с 1) в текущем отсортированном, отфильтрованном и постраничном представлении. Заголовок строки не входит в колонки данных, выделение, копирование и экспорт; RowHeaderFrozen закрепляет его как frozen-колонку.</value>
+  </data>
   <data name="DataGrid_ConditionalFormattingTitle" xml:space="preserve">
     <value>Условное форматирование</value>
   </data>

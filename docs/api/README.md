@@ -249,6 +249,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 ## Supporting types
 
 - [`DataGridColumn`](types/flare-components-datagridcolumn.md) — A column as data: everything FlareDataGrid needs to render, sort, filter and edit one column, with no component attached. Declarative <FlareColumn> markup is projected into this shape, and a list of these can be handed to the grid directly through FlareDataGrid.ColumnDefinitions - which is how columns are generated from metadata, kept in a field, shared between grids or reordered in C# rather than in markup.
+- [`DataGridRowHeader`](types/flare-components-datagridrowheader.md) — Data passed to FlareDataGrid.RowHeaderTemplate for one data row: the row item and its logical position in the grid's current ordered and filtered view.
 - [`DockGroup`](types/flare-components-ide-dockgroup.md) — A group of docked tabs with its own selection.
 - [`DockGroupTabs`](types/flare-components-ide-dockgrouptabs.md) — Presentation of one dock group's tab strip.
 - [`DockItem`](types/flare-components-ide-dockitem.md) — A presentation entry whose key can appear in a dock group.

@@ -243,6 +243,33 @@ public partial class FlareDataGrid<TItem>
     [Parameter] public EventCallback<TItem> RowClick { get; set; }
     /// <summary>Template rendered as an expandable detail row below each data row.</summary>
     [Parameter] public RenderFragment<TItem>? RowDetailTemplate { get; set; }
+
+    /// <summary>
+    /// Optional leading row-header slot: a dedicated column before the data columns whose cells are
+    /// <c>&lt;th scope="row"&gt;</c> and receive the row item and its logical position through
+    /// <see cref="DataGridRowHeader{TItem}"/>. Null (the default) renders no row-header column.
+    /// <para>
+    /// Unlike a <see cref="DataGridColumn{TItem}"/> it is not a data column: it is outside the column
+    /// picker, sorting, filtering, editing, cell-range selection, clipboard copy and export, and it
+    /// carries no <c>role="gridcell"</c>. Its cell is not keyed by a DOM position, so virtualization,
+    /// paging, sorting and filtering produce the logical <see cref="DataGridRowHeader{TItem}.Index"/>
+    /// documented on that type (paged grids continue numbering across pages; infinite scroll numbers
+    /// only the rows loaded so far rather than assuming an unknown remote total).
+    /// </para>
+    /// </summary>
+    [Parameter] public RenderFragment<DataGridRowHeader<TItem>>? RowHeaderTemplate { get; set; }
+
+    /// <summary>Header text of the leading row-header column, e.g. <c>"#"</c> or a localized row label.
+    /// Empty by default; the body cells keep their <c>&lt;th scope="row"&gt;</c> semantics without it.</summary>
+    [Parameter] public string? RowHeaderTitle { get; set; }
+
+    /// <summary>Fixed CSS width of the leading row-header column (for example <c>"3rem"</c>). Null lets
+    /// the table size it from its content and header.</summary>
+    [Parameter] public string? RowHeaderWidth { get; set; }
+
+    /// <summary>Sticks the leading row-header column to the start edge while the table scrolls
+    /// horizontally, like a frozen column; frozen data columns stack after it. Default false.</summary>
+    [Parameter] public bool RowHeaderFrozen { get; set; }
     /// <summary>Custom content rendered in the toolbar area above the table. Child components placed
     /// here (quick filter, presets, export, filter builder, column picker, pager) resolve the grid
     /// automatically via the cascade - no <c>Grid</c> binding needed.</summary>

@@ -154,6 +154,9 @@ public static class DataGrid
     public const string RecordFirst = "flare-datagrid__row--record-first";
     /// <summary>The <c>flare-datagrid__td</c> CSS class.</summary>
     public const string Td = "flare-datagrid__td";
+    /// <summary>The <c>flare-datagrid__row-header</c> CSS class: the leading row-header cell and its
+    /// column header (a table <c>th scope="row"</c> in the body).</summary>
+    public const string RowHeader = "flare-datagrid__row-header";
     /// <summary>The <c>flare-datagrid__td--frozen</c> CSS class.</summary>
     public const string TdFrozen = "flare-datagrid__td--frozen";
     /// <summary>The <c>flare-datagrid__td--frozen-right</c> CSS class.</summary>
