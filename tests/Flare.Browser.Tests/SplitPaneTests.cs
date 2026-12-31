@@ -19,11 +19,13 @@ public sealed class SplitPaneTests(BrowserFixture fixture) : IClassFixture<Brows
 
         var first = page.Locator("#first-pane");
         await Expect(first).ToBeVisibleAsync();
+        await BrowserReady.WaitAsync(page);
         var before = await first.BoundingBoxAsync();
         Assert.NotNull(before);
         Assert.InRange(before!.Width, 280, 320);
 
         var handle = page.Locator("#pane-root [role=separator]");
+        await ListenerWait.ForAsync(page, "#pane-root [role=separator]", "pointerdown");
         var box = await handle.BoundingBoxAsync();
         Assert.NotNull(box);
         var x = box!.X + box.Width / 2;
@@ -50,14 +52,20 @@ public sealed class SplitPaneTests(BrowserFixture fixture) : IClassFixture<Brows
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/split-pane");
+        await BrowserReady.WaitAsync(page);
 
         var split = page.Locator("#horizontal-limits");
         var handle = split.GetByRole(AriaRole.Separator);
         var second = split.Locator($".{Css.Classes.SplitPane.Second}");
         await Expect(handle).ToHaveAttributeAsync("aria-valuemin", "100");
+        await ListenerWait.ForAsync(page, "#horizontal-limits [role=separator]", "keydown");
         Assert.InRange((await second.BoundingBoxAsync())!.Width, 99, 101);
         await handle.PressAsync("ArrowRight");
         Assert.InRange((await second.BoundingBoxAsync())!.Width, 99, 101);
+        // The keyboard commit settles its live preview through the .NET round trip; a resize that lands
+        // while the preview variable is still set is skipped by the range observer.
+        await page.WaitForFunctionAsync(
+            "() => !document.querySelector('#horizontal-limits [data-flare-splitpane]').style.getPropertyValue('--_flare-splitpane-preview')");
 
         var previousMaximum = await handle.GetAttributeAsync("aria-valuemax");
         await split.EvaluateAsync("split => split.style.width = '350px'");
@@ -71,11 +79,13 @@ public sealed class SplitPaneTests(BrowserFixture fixture) : IClassFixture<Brows
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/split-pane");
+        await BrowserReady.WaitAsync(page);
 
         var split = page.Locator("#vertical-limits");
         var handle = split.GetByRole(AriaRole.Separator);
         var first = split.Locator("[data-flare-splitpane-first]");
         await Expect(handle).ToHaveAttributeAsync("aria-valuemax", "150");
+        await ListenerWait.ForAsync(page, "#vertical-limits [role=separator]", "keydown");
         Assert.InRange((await first.BoundingBoxAsync())!.Height, 149, 151);
         await handle.PressAsync("Home");
         Assert.InRange((await first.BoundingBoxAsync())!.Height, 59, 61);
@@ -89,12 +99,14 @@ public sealed class SplitPaneTests(BrowserFixture fixture) : IClassFixture<Brows
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/split-pane");
+        await BrowserReady.WaitAsync(page);
 
         var split = page.Locator("#controlled-limits");
         var handle = split.GetByRole(AriaRole.Separator);
         var root = split.Locator("[data-flare-splitpane]");
         var first = split.Locator("[data-flare-splitpane-first]");
         await Expect(handle).ToHaveAttributeAsync("aria-valuemin", "0");
+        await ListenerWait.ForAsync(page, "#controlled-limits [role=separator]", "keydown");
         var initial = (await first.BoundingBoxAsync())!.Width;
         await handle.PressAsync("Home");
 

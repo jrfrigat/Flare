@@ -18,7 +18,9 @@ public sealed class ShortcutIsolationTests(BrowserFixture fixture) : IClassFixtu
             page.PageError += (_, error) => errors.Add(error);
             page.Console += (_, message) => { if (message.Type == "error") errors.Add(message.Text); };
             await page.GotoAsync(fixture.BaseUrl + "/shortcuts-test");
+            await BrowserReady.WaitAsync(page);
             await Expect(page.Locator("#main")).ToHaveTextAsync("0");
+            await ListenerWait.ForDocumentAsync(page, "keydown");
         }
         await first.Keyboard.PressAsync("Control+Alt+J");
         await Expect(first.Locator("#main")).ToHaveTextAsync("1");

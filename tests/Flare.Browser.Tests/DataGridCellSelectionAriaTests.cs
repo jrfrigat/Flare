@@ -23,6 +23,7 @@ public sealed class DataGridCellSelectionAriaTests(BrowserFixture fixture) : ICl
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
         var grid = page.GetByRole(AriaRole.Grid);
         await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        await ListenerWait.ForAsync(page, "table[role=grid]", "mousedown");
         await grid.PressAsync("Control+a");
         await Expect(grid.Locator("td[aria-selected='true']")).ToHaveCountAsync(6);
         Assert.Equal("", await page.EvaluateAsync<string>("() => getSelection().toString()"));
@@ -101,6 +102,8 @@ public sealed class DataGridCellSelectionAriaTests(BrowserFixture fixture) : ICl
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
         await Expect(page.Locator("[data-flare-theme]")).ToHaveAttributeAsync("data-flare-theme", theme);
+        await BrowserReady.WaitAsync(page);
+        await ListenerWait.ForAsync(page, "table[role=grid]", "mousedown");
 
         var firstCell = page.Locator("tbody tr").First.Locator("td").First;
         await firstCell.ClickAsync();
@@ -125,6 +128,7 @@ public sealed class DataGridCellSelectionAriaTests(BrowserFixture fixture) : ICl
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
         var grid = page.GetByRole(AriaRole.Grid);
         await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        await ListenerWait.ForAsync(page, "table[role=grid]", "mousedown");
         var cells = grid.Locator("tbody td[role='gridcell']");
         var from = await cells.Nth(0).BoundingBoxAsync();
         var to = await cells.Nth(3).BoundingBoxAsync();
@@ -157,6 +161,7 @@ public sealed class DataGridCellSelectionAriaTests(BrowserFixture fixture) : ICl
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
         var grid = page.GetByRole(AriaRole.Grid);
         await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        await ListenerWait.ForAsync(page, "table[role=grid]", "mousedown");
         var cells = grid.Locator("tbody td[role='gridcell']");
         await cells.Nth(0).ClickAsync();
         await Expect(grid.Locator("td[aria-selected='true']")).ToHaveCountAsync(1);

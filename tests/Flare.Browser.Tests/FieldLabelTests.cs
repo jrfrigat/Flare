@@ -16,6 +16,7 @@ public sealed class FieldLabelTests(BrowserFixture fixture) : IClassFixture<Brow
         await cdp.SendAsync("Audits.enable");
         await page.GotoAsync($"{fixture.BaseUrl}/field-labels");
         await Expect(page.GetByRole(AriaRole.Combobox, new() { Name = "Choice", Exact = true })).ToBeVisibleAsync();
+        await BrowserReady.WaitAsync(page);
         await AssertLabelsAsync(page);
         var names = page.GetByRole(AriaRole.Textbox, new() { Name = "Name", Exact = true });
         await Expect(names).ToHaveCountAsync(2);
@@ -40,8 +41,20 @@ public sealed class FieldLabelTests(BrowserFixture fixture) : IClassFixture<Brow
 
     private static async Task AssertLabelsAsync(IPage page)
     {
-        Assert.Empty(await page.Locator("label").EvaluateAllAsync<string[]>("xs => xs.filter(x=>!x.control).map(x=>x.outerHTML)"));
-        Assert.Empty(await page.Locator("[aria-labelledby]").EvaluateAllAsync<string[]>(
-            "xs => xs.flatMap(x=>x.getAttribute('aria-labelledby').split(/\\s+/)).filter(id=>id&&!document.getElementById(id))"));
+        // The last toggle is a server render away; wait for the association to hold before claiming it.
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        string[] badLabels = [];
+        string[] missingTargets = [];
+        while (DateTime.UtcNow < deadline)
+        {
+            badLabels = await page.Locator("label").EvaluateAllAsync<string[]>(
+                "xs => xs.filter(x=>!x.control).map(x=>x.outerHTML)");
+            missingTargets = await page.Locator("[aria-labelledby]").EvaluateAllAsync<string[]>(
+                "xs => xs.flatMap(x=>x.getAttribute('aria-labelledby').split(/\\s+/)).filter(id=>id&&!document.getElementById(id))");
+            if (badLabels.Length == 0 && missingTargets.Length == 0) return;
+            await Task.Delay(50);
+        }
+        Assert.Empty(badLabels);
+        Assert.Empty(missingTargets);
     }
 }

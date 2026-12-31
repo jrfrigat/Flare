@@ -55,6 +55,7 @@ public sealed class BadgeStandaloneSizeTests(BrowserFixture fixture) : IClassFix
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/badge-standalone");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#count-Md")).ToBeVisibleAsync();
         await page.Locator(themeId == "fluent2" ? "#fluent" : "#md3e").ClickAsync();
         await Expect(page.Locator($".{Css.Classes.Theme.Root}"))

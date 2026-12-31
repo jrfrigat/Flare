@@ -19,6 +19,7 @@ public sealed class QueryContainerTests(BrowserFixture fixture) : IClassFixture<
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/container-hidden");
 
+        await BrowserReady.WaitAsync(page);
         var row = page.Locator($"#{RowId}");
         var target = page.Locator($"#{TargetId}");
         await Expect(target).ToBeVisibleAsync();

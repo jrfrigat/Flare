@@ -15,6 +15,7 @@ public sealed class CardActivationTests(BrowserFixture fixture) : IClassFixture<
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/card-activation");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#selectable-card")).ToBeVisibleAsync();
         return page;
     }

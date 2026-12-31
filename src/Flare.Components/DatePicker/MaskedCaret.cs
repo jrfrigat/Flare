@@ -16,7 +16,7 @@ internal static class MaskedCaret
     {
         try
         {
-            var selection = await js.GetSelectionAsync(input);
+            var selection = await js.GetInputSelectionAsync(input, raw);
             if (selection is not { Length: 2 } || selection[0] < 0) return -1;
             return MaskedInput.DigitsBefore(raw, selection[0]);
         }
@@ -25,10 +25,16 @@ internal static class MaskedCaret
     }
 
     /// <summary>Writes the masked text and the caret back. The value is rewritten too: Blazor skips the DOM write when
-    /// the masked text equals the previous one (a deleted separator), which would keep the half-edited text.</summary>
-    public static async Task RestoreAsync(IElementJsService js, ElementReference input, string text, int caret)
+    /// the masked text equals the previous one (a deleted separator), which would keep the half-edited text.
+    /// When <paramref name="expectedRaw"/> is known, a control whose text has already moved on to another edit
+    /// is left alone, so a delayed restore cannot overwrite or re-position a newer keystroke.</summary>
+    public static async Task RestoreAsync(IElementJsService js, ElementReference input, string text, int caret, string? expectedRaw = null)
     {
-        try { await js.SetValueAndCaretAsync(input, text, caret, caret); }
+        try
+        {
+            if (expectedRaw is null) await js.SetValueAndCaretAsync(input, text, caret, caret);
+            else await js.SetValueAndCaretIfCurrentAsync(input, expectedRaw, text, caret, caret);
+        }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
     }

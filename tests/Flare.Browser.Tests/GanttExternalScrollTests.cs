@@ -12,6 +12,7 @@ public sealed class GanttExternalScrollTests(BrowserFixture fixture) : IClassFix
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/gantt-external-scroll");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#external")).ToBeAttachedAsync();
         await Expect(page.Locator("#chart")).ToBeVisibleAsync();
 

@@ -15,6 +15,7 @@ public sealed class GanttSideColumnTests(BrowserFixture fixture) : IClassFixture
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/gantt-side");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator(Edge)).ToBeAttachedAsync();
         // The splitter's keys, steps and drag come from its module, which attaches after the first render.
         await ListenerWait.ForAsync(page, Edge, "keydown");

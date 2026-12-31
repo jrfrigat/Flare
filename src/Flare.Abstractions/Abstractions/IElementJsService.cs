@@ -46,11 +46,23 @@ public interface IElementJsService
     /// back on the segment the user was editing.</summary>
     ValueTask<int[]?> GetSelectionAsync(ElementReference element);
 
+    /// <summary>The selection of the input event that produced <paramref name="raw"/>: the browser records
+    /// it synchronously at the event, so a later render or keystroke cannot move the answer. Falls back to
+    /// the live selection when no matching event was recorded.</summary>
+    ValueTask<int[]?> GetInputSelectionAsync(ElementReference element, string raw) =>
+        GetSelectionAsync(element);
+
     /// <summary>Writes <paramref name="value"/> to <paramref name="element"/> when the DOM differs from it and,
     /// only while the element has focus, puts the caret at <c>[start, end)</c>; focus is never moved. Blazor
     /// skips the DOM update when the rendered text equals the previous text, so a field that rewrites its
     /// value on input uses this to keep the DOM in step.</summary>
     ValueTask SetValueAndCaretAsync(ElementReference element, string value, int start, int end);
+
+    /// <summary>Like <see cref="SetValueAndCaretAsync"/>, but skipped when the control's current text is
+    /// neither <paramref name="expectedRaw"/> nor <paramref name="value"/>: the user typed again after this
+    /// restore was scheduled, so applying the older text or caret would clobber the newer edit.</summary>
+    ValueTask SetValueAndCaretIfCurrentAsync(ElementReference element, string expectedRaw, string value, int start, int end) =>
+        SetValueAndCaretAsync(element, value, start, end);
 
     /// <summary>Returns the element's viewport rectangle and the current viewport size.</summary>
     ValueTask<ElementBounds> GetBoundsAsync(ElementReference element);

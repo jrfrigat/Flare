@@ -42,6 +42,7 @@ public sealed class ToggleGroupRtlTests(BrowserFixture fixture) : IClassFixture<
         await page.WaitForFunctionAsync(
             "sel => { const el = document.querySelector(sel); return !!el && getComputedStyle(el).borderTopLeftRadius !== '0px'; }",
             $"#h > .{Css.Classes.Button.Root}");
+        await BrowserReady.WaitAsync(page);
         // Park the pointer off the segments: a hover morph of an expressive button changes its corners.
         await page.Mouse.MoveAsync(0, 0);
         return page;

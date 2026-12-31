@@ -18,7 +18,7 @@ public sealed class BottomNavSafeAreaTests(BrowserFixture fixture) : IClassFixtu
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.GotoAsync($"{fixture.BaseUrl}/bottomnav-safe-area");
         await Expect(page.Locator("#nav")).ToBeVisibleAsync();
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "() => parseFloat(getComputedStyle(document.querySelector('#nav')).height) > 0");
 

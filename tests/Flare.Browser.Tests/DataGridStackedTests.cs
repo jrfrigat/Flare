@@ -20,8 +20,7 @@ public sealed class DataGridStackedTests(BrowserFixture fixture) : IClassFixture
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-stacked");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
 
         var narrowRoot = page.Locator($"#grid-narrow .{DataGrid.Root}");
         var wideRoot = page.Locator($"#grid-wide .{DataGrid.Root}");
@@ -88,8 +87,7 @@ public sealed class DataGridStackedTests(BrowserFixture fixture) : IClassFixture
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-stacked");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
 
         // #grid-narrow runs the default theme; the fluent grids run one with fixed row-height tokens
         // (44px regular, 28px dense) in light and dark mode. None may reach the stacked records.

@@ -19,7 +19,7 @@ public sealed class DrawerMiniFocusTests(BrowserFixture fixture) : IClassFixture
         await page.SetViewportSizeAsync(width, 800);
         await page.GotoAsync($"{fixture.BaseUrl}/drawer-mini");
         await Expect(page.Locator(Mini)).ToBeVisibleAsync();
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The rail width comes from the theme's token bundle; before it lands the width is the
         // stylesheet fallback and every measurement below compares the wrong numbers.
         await page.WaitForFunctionAsync(

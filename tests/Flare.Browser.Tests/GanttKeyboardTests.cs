@@ -11,6 +11,7 @@ public sealed class GanttKeyboardTests(BrowserFixture fixture) : IClassFixture<B
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/gantt-keyboard");
+        await BrowserReady.WaitAsync(page);
         await ListenerWait.ForAsync(page, "[role=treegrid]", "keydown");
         ILocator Row(string key) => page.Locator($"[role=row][data-row='{key}']");
         await Expect(page.Locator("[role=row][tabindex='0']")).ToHaveCountAsync(1);
@@ -43,6 +44,7 @@ public sealed class GanttKeyboardTests(BrowserFixture fixture) : IClassFixture<B
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/gantt");
+        await BrowserReady.WaitAsync(page);
         await ListenerWait.ForAsync(page, "[role=grid]", "keydown");
         var first = page.Locator("[role=row][data-row='r0']");
         await first.FocusAsync();

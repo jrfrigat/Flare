@@ -87,8 +87,10 @@ public partial class FlareTimePicker
     private string? _syncedText;
     private bool _is24Hour;
     // Caret position to restore after the next render (an auto-separator rewrite moved it to the end);
-    // -1 when there is nothing to restore.
+    // -1 when there is nothing to restore. Raw is the input event's text that produced it, so a delayed
+    // restore can tell that the control has already taken a newer keystroke.
     private int _pendingCaret = -1;
+    private string? _pendingCaretRaw;
     private bool _focused;
     private FocusReceiver? _focusReceiver;
     private EventCallback<FocusEventArgs> FocusHandler =>
@@ -221,7 +223,11 @@ public partial class FlareTimePicker
         if (generation != _editGeneration || Disabled || ReadOnly) return;
         _text = MaskTime(raw);
         HighlightTypedTime(raw);
-        if (caretDigits >= 0) _pendingCaret = MaskedInput.CaretAfterDigit(_text, caretDigits);
+        if (caretDigits >= 0)
+        {
+            _pendingCaret = MaskedInput.CaretAfterDigit(_text, caretDigits);
+            _pendingCaretRaw = raw;
+        }
         if (_text.Count(char.IsAsciiDigit) == (ShowSeconds ? 6 : 4) && TryParseTime(_text, out var shown)
             && Compose(shown) is var t && TimeInRange(t))
             await Commit(t);
@@ -340,10 +346,12 @@ public partial class FlareTimePicker
         if (_pendingCaret >= 0)
         {
             var caret = _pendingCaret;
+            var raw = _pendingCaretRaw;
             _pendingCaret = -1;
+            _pendingCaretRaw = null;
             // Only restore while the field still holds focus: the selection read is awaited, so the user may
             // have left the field meanwhile, and pulling focus back onto it would be wrong.
-            if (_focused) await MaskedCaret.RestoreAsync(ElementJs, _inputEl, _text, caret);
+            if (_focused) await MaskedCaret.RestoreAsync(ElementJs, _inputEl, _text, caret, raw);
         }
 
         // The popup sits under the field in the top layer (escaping a Card's overflow:hidden) and holds Tab

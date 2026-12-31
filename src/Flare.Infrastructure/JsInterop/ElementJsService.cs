@@ -36,8 +36,16 @@ public sealed class ElementJsService : FlareJsModule, IElementJsService
         InvokeAsync<int[]?>("flareField.selection", element);
 
     /// <inheritdoc />
+    public ValueTask<int[]?> GetInputSelectionAsync(ElementReference element, string raw) =>
+        InvokeAsync<int[]?>("flareField.selection", element, raw);
+
+    /// <inheritdoc />
     public ValueTask SetValueAndCaretAsync(ElementReference element, string value, int start, int end) =>
         InvokeVoidAsync("flareField.setValueAndCaret", element, value, start, end);
+
+    /// <inheritdoc />
+    public ValueTask SetValueAndCaretIfCurrentAsync(ElementReference element, string expectedRaw, string value, int start, int end) =>
+        InvokeVoidAsync("flareField.setValueAndCaret", element, value, start, end, expectedRaw);
 
     /// <inheritdoc />
     public ValueTask<ElementBounds> GetBoundsAsync(ElementReference element) =>

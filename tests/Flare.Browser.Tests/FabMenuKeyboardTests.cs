@@ -13,6 +13,7 @@ public sealed class FabMenuKeyboardTests(BrowserFixture fixture) : IClassFixture
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/fab-menu");
+        await BrowserReady.WaitAsync(page);
         await Expect(Trigger(page)).ToBeVisibleAsync();
         await Trigger(page).FocusAsync();
         return page;

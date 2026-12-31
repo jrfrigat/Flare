@@ -16,6 +16,7 @@ public sealed class GanttRuntimeOptionsTests(BrowserFixture fixture) : IClassFix
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/gantt-runtime");
 
+        await BrowserReady.WaitAsync(page);
         var rows = page.Locator($"#chart .{Css.Classes.Gantt.Row}");
         var ticks = page.Locator(
             $"#chart .{Css.Classes.Gantt.ScaleRow}:not(.{Css.Classes.Gantt.ScaleRowMajor}) .{Css.Classes.Gantt.Tick}");

@@ -37,6 +37,7 @@ public sealed class ButtonDefaultTests(BrowserFixture fixture) : IClassFixture<B
 
         var root = page.Locator($".button-default.{Css.Classes.Theme.ForTheme(theme)}.{Css.Classes.Theme.Mode(mode == "dark")}");
         await Expect(root).ToBeVisibleAsync();
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             """
             tokens => tokens.every(token =>
@@ -132,6 +133,7 @@ public sealed class ButtonDefaultTests(BrowserFixture fixture) : IClassFixture<B
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/button-default/md3/light");
+        await BrowserReady.WaitAsync(page);
 
         var button = page.Locator("#copy-default");
         var foreground = await ResolveColorAsync(button, Var(Css.Tokens.Button.DefaultContent));
@@ -162,6 +164,7 @@ public sealed class ButtonDefaultTests(BrowserFixture fixture) : IClassFixture<B
 
         var root = page.Locator($".button-default.{Css.Classes.Theme.ForTheme("fluent2")}.{Css.Classes.Theme.Mode(mode == "dark")}");
         await Expect(root).ToBeVisibleAsync();
+        await BrowserReady.WaitAsync(page);
         var hoverBorder = await ResolveColorAsync(root, $"var({FluentCssVars.StrokeHover})");
         var pressedBorder = await ResolveColorAsync(root, $"var({FluentCssVars.StrokePressed})");
 
@@ -183,6 +186,7 @@ public sealed class ButtonDefaultTests(BrowserFixture fixture) : IClassFixture<B
 
         var root = page.Locator($".button-default.{Css.Classes.Theme.ForTheme("fluent2")}.{Css.Classes.Theme.Mode(mode == "dark")}");
         await Expect(root).ToBeVisibleAsync();
+        await BrowserReady.WaitAsync(page);
         var error = await ResolveColorAsync(root, Var(Css.Tokens.Color.Error));
         var button = root.Locator("#outlined-error");
 
@@ -204,6 +208,7 @@ public sealed class ButtonDefaultTests(BrowserFixture fixture) : IClassFixture<B
 
         var root = page.Locator($".button-default.{Css.Classes.Theme.ForTheme("derived-default")}");
         await Expect(root).ToBeVisibleAsync();
+        await BrowserReady.WaitAsync(page);
         var primary = await ResolveColorAsync(root, Var(Css.Tokens.Color.Primary));
         var plain = root.Locator("#plain");
 

@@ -223,6 +223,7 @@ public sealed class VisualStudio2026MetricsTests(BrowserFixture fixture) : IClas
         await using var context = await OpenDarkContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await BrowserReady.WaitAsync(page);
         var scroller = page.Locator("#metric-scroller");
 
         // Chromium paints ::-webkit-scrollbar only while the standard properties stay at auto; the

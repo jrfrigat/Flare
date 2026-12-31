@@ -20,8 +20,7 @@ public sealed class DataGridFilterDismissTests(BrowserFixture fixture) : IClassF
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
-        await page.WaitForSelectorAsync($"[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
 
         var firstTrigger = page.Locator($"button.{Css.Classes.DataGrid.FilterTrigger}").First;
         var menu = page.Locator($".{Css.Classes.DataGrid.FilterMenu}");
@@ -29,6 +28,7 @@ public sealed class DataGridFilterDismissTests(BrowserFixture fixture) : IClassF
         await firstTrigger.ClickAsync();
         // Placement is measurable before the ready panel accepts interaction.
         await Expect(menu).ToHaveAttributeAsync("data-flare-placed", "");
+        await Expect(menu).Not.ToHaveAttributeAsync("data-flare-popup-pending", string.Empty);
 
         // A click inside the menu is inside the widget and must not dismiss it - not even on text that
         // cannot take focus, where the browser hands focus to the grid's table outside the widget.
@@ -51,19 +51,20 @@ public sealed class DataGridFilterDismissTests(BrowserFixture fixture) : IClassF
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
-        await page.WaitForSelectorAsync($"[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
 
         var firstTrigger = page.Locator($"button.{Css.Classes.DataGrid.FilterTrigger}").First;
         var menu = page.Locator($".{Css.Classes.DataGrid.FilterMenu}");
 
         await firstTrigger.ClickAsync();
         await Expect(menu).ToBeVisibleAsync();
+        await Expect(menu).Not.ToHaveAttributeAsync("data-flare-popup-pending", string.Empty);
         await page.Keyboard.PressAsync("Escape");
         await Expect(menu).ToBeHiddenAsync();
 
         await firstTrigger.ClickAsync();
         await Expect(menu).ToBeVisibleAsync();
+        await Expect(menu).Not.ToHaveAttributeAsync("data-flare-popup-pending", string.Empty);
         await firstTrigger.ClickAsync();
         await Expect(menu).ToBeHiddenAsync();
     }
@@ -77,8 +78,7 @@ public sealed class DataGridFilterDismissTests(BrowserFixture fixture) : IClassF
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
-        await page.WaitForSelectorAsync($"[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
 
         var triggers = page.Locator($"button.{Css.Classes.DataGrid.FilterTrigger}");
         await triggers.Nth(0).ClickAsync();

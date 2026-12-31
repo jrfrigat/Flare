@@ -11,12 +11,27 @@ namespace Flare.Browser.Tests;
 /// </summary>
 public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>
 {
+    // The pending hover line fades in; wait until its colour has reached the spec value.
+    private static Task<bool> WaitForPseudoColorAsync(ILocator element, string pseudo, string expected) =>
+        element.EvaluateAsync<bool>("""
+            async (el, args) => {
+                const [pseudo, expected] = args;
+                const deadline = performance.now() + 15000;
+                while (performance.now() < deadline) {
+                    if (getComputedStyle(el, pseudo).backgroundColor === expected) return true;
+                    await new Promise(resolve => requestAnimationFrame(resolve));
+                }
+                return false;
+            }
+            """, new object[] { pseudo, expected });
+
     [Fact]
     public async Task LightTabsFollowTheFluentSpec()
     {
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-theme-spec");
+        await BrowserReady.WaitAsync(page);
 
         var light = page.Locator("#tabs-light");
         var active = light.Locator("[role=tab][aria-selected=true]");
@@ -51,6 +66,7 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
 
         // The pending indicator is the hover affordance; there is no hover fill.
         await inactive.HoverAsync();
+        Assert.True(await WaitForPseudoColorAsync(inactive, "::before", "rgb(199, 199, 199)"));
         Assert.Equal("rgb(199, 199, 199)", await inactive.EvaluateAsync<string>(
             "el => getComputedStyle(el, '::before').backgroundColor"));
         Assert.Equal("2px", await inactive.EvaluateAsync<string>(
@@ -66,6 +82,7 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-theme-spec");
+        await BrowserReady.WaitAsync(page);
 
         var dark = page.Locator("#tabs-dark");
         var active = dark.Locator("[role=tab][aria-selected=true]");
@@ -86,6 +103,7 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-theme-spec");
+        await BrowserReady.WaitAsync(page);
 
         var icon = page.Locator($"#{scopeId} [role=tab][aria-selected=true] .{Css.Classes.Icon.Root}");
         await Expect(icon).ToBeVisibleAsync();
@@ -100,6 +118,7 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-theme-spec");
+        await BrowserReady.WaitAsync(page);
 
         var active = page.Locator("#tabs-md3 [role=tab][aria-selected=true]");
         await Expect(active).ToBeVisibleAsync();
@@ -117,6 +136,7 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-theme-spec");
+        await BrowserReady.WaitAsync(page);
 
         var excel = page.Locator("#tabs-excel");
         var active = excel.Locator("[role=tab][aria-selected=true]");
@@ -148,6 +168,7 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-theme-spec");
+        await BrowserReady.WaitAsync(page);
 
         var scope = page.Locator($"#{scopeId}");
         var active = scope.Locator("[role=tab][aria-selected=true]");
@@ -161,6 +182,7 @@ public sealed class TabsThemeSpecTests(BrowserFixture fixture) : IClassFixture<B
             await active.EvaluateAsync<string>("el => getComputedStyle(el, '::after').right"));
 
         await inactive.HoverAsync();
+        Assert.True(await WaitForPseudoColorAsync(inactive, "::before", "rgb(199, 199, 199)"));
         var hoverEdge = Edge(
             await inactive.EvaluateAsync<string>("el => getComputedStyle(el, '::before').left"),
             await inactive.EvaluateAsync<string>("el => getComputedStyle(el, '::before').right"));

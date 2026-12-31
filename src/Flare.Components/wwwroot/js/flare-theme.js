@@ -8,6 +8,7 @@ import './flare-link-button.js';
 import './flare-backdrop.js';
 import './flare-focus-proxy.js';
 import './flare-file-upload.js';
+import './flare-input-selection.js';
 
 export function setCssVariables(vars) {
     const root = document.documentElement;

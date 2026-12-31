@@ -18,6 +18,7 @@ public sealed class TabsFitTests(BrowserFixture fixture) : IClassFixture<Browser
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fit");
 
+        await BrowserReady.WaitAsync(page);
         var tabs = page.Locator("#narrow-frame [role=tab]");
         await Expect(tabs).ToHaveCountAsync(3);
         await Expect(tabs.Nth(0)).ToHaveAttributeAsync("data-flare-tab-compact", string.Empty);
@@ -37,6 +38,7 @@ public sealed class TabsFitTests(BrowserFixture fixture) : IClassFixture<Browser
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fit");
 
+        await BrowserReady.WaitAsync(page);
         var tabs = page.Locator("#wide-frame [role=tab]");
         await Expect(tabs).ToHaveCountAsync(3);
         foreach (var index in new[] { 0, 1, 2 })
@@ -50,6 +52,7 @@ public sealed class TabsFitTests(BrowserFixture fixture) : IClassFixture<Browser
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fit");
 
+        await BrowserReady.WaitAsync(page);
         var tab = page.Locator("#wide-frame [role=tab]").First;
         await Expect(tab).Not.ToHaveAttributeAsync("data-flare-tab-compact", string.Empty);
 

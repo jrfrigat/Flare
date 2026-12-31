@@ -19,6 +19,7 @@ public sealed class TabsContractParityTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}{url}");
 
+        await BrowserReady.WaitAsync(page);
         var tabs = page.Locator("[role=tab]");
         await Expect(tabs.First).ToBeVisibleAsync();
         var count = await tabs.CountAsync();

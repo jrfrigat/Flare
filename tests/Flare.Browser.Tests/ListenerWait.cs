@@ -10,7 +10,15 @@ namespace Flare.Browser.Tests;
 internal static class ListenerWait
 {
     /// <summary>Returns once the first element matching <paramref name="selector"/> has a listener of <paramref name="type"/>.</summary>
-    public static async Task ForAsync(IPage page, string selector, string type)
+    public static Task ForAsync(IPage page, string selector, string type) =>
+        WaitAsync(page, $"document.querySelector({JsonSerializer.Serialize(selector)})", type,
+            $"No '{type}' listener on {selector}.");
+
+    /// <summary>Returns once the document itself has a listener of <paramref name="type"/> (global shortcuts).</summary>
+    public static Task ForDocumentAsync(IPage page, string type) =>
+        WaitAsync(page, "document", type, $"No '{type}' listener on document.");
+
+    private static async Task WaitAsync(IPage page, string expression, string type, string failure)
     {
         var cdp = await page.Context.NewCDPSessionAsync(page);
         try
@@ -18,8 +26,8 @@ internal static class ListenerWait
             var deadline = DateTime.UtcNow.AddSeconds(15);
             while (true)
             {
-                if (await HasListenerAsync(cdp, selector, type)) return;
-                if (DateTime.UtcNow > deadline) throw new TimeoutException($"No '{type}' listener on {selector}.");
+                if (await HasListenerAsync(cdp, expression, type)) return;
+                if (DateTime.UtcNow > deadline) throw new TimeoutException(failure);
                 await Task.Delay(100);
             }
         }
@@ -29,11 +37,11 @@ internal static class ListenerWait
         }
     }
 
-    private static async Task<bool> HasListenerAsync(ICDPSession cdp, string selector, string type)
+    private static async Task<bool> HasListenerAsync(ICDPSession cdp, string expression, string type)
     {
         var found = await cdp.SendAsync("Runtime.evaluate", new()
         {
-            ["expression"] = $"document.querySelector({JsonSerializer.Serialize(selector)})",
+            ["expression"] = expression,
         });
         if (found is not { } result || !result.GetProperty("result").TryGetProperty("objectId", out var id)) return false;
         var listeners = await cdp.SendAsync("DOMDebugger.getEventListeners", new() { ["objectId"] = id.GetString()! });

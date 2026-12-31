@@ -18,6 +18,7 @@ public sealed class OverlayBackdropTests(BrowserFixture fixture) : IClassFixture
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/overlay-backdrop");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             $"() => getComputedStyle(document.documentElement).getPropertyValue('{Css.Tokens.Color.Scrim}').trim() !== ''");
         await Expect(page.Locator($"#surface .{Css.Classes.Overlay.Scrim}")).ToBeVisibleAsync();

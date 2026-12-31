@@ -18,6 +18,7 @@ public sealed class CarouselKeyboardTests(BrowserFixture fixture) : IClassFixtur
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/carousel-keyboard");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             $"() => document.querySelector('.{Css.Classes.Carousel.Root}')?.__flareCarouselKeyboard !== undefined");
         await Expect(page.Locator("#slide-input")).ToBeVisibleAsync();

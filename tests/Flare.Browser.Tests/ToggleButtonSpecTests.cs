@@ -15,10 +15,10 @@ public sealed class ToggleButtonSpecTests(BrowserFixture fixture) : IClassFixtur
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-button-spec");
         await page.WaitForSelectorAsync("#tg-tonal-on");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The selected radius is transitioned with the Expressive morph; wait for it to settle.
         await page.WaitForFunctionAsync("""
-            () => Math.abs(parseFloat(getComputedStyle(document.querySelector('#tg-tonal-on')).borderTopLeftRadius) - 16) < 0.6
+            () => { const el = document.querySelector('#tg-tonal-on'); return el && !el.getAnimations().some(a => a.playState === 'running') && Math.abs(parseFloat(getComputedStyle(el).borderTopLeftRadius) - 16) < 0.6; }
             """);
 
         var values = await page.EvaluateAsync<double[]>("""
@@ -95,7 +95,7 @@ public sealed class ToggleButtonSpecTests(BrowserFixture fixture) : IClassFixtur
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-button-spec");
         await page.WaitForSelectorAsync(".flare-theme-md2.flare-palette-md2-purple #tg-outlined-on");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The theme applies after the first render, so the paint transitions into place.
         await page.WaitForFunctionAsync("""
             () => {
@@ -159,7 +159,7 @@ public sealed class ToggleButtonSpecTests(BrowserFixture fixture) : IClassFixtur
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-button-spec");
         await page.WaitForSelectorAsync(".flare-theme-fluent2.flare-palette-fluent-blue #tg-outlined-on");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The theme and palette land after the first render, so every paint transitions into place.
         // Wait until the checked secondary fill has reached the settled secondary-container value and
         // the checked outline frame is the 3px strokeWidthThicker marker.

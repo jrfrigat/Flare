@@ -29,12 +29,12 @@ public sealed class SelectSpecTests(BrowserFixture fixture) : IClassFixture<Brow
         await page.GotoAsync($"{fixture.BaseUrl}/select-spec");
         var trigger = $"#spec-select .{Css.Classes.Select.Control}";
         await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme(theme)} {trigger}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         await page.Locator(trigger).ClickAsync();
         await page.WaitForSelectorAsync(
             $".{Css.Classes.Listbox.Root}", new() { State = WaitForSelectorState.Visible });
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         var panel = $".{Css.Classes.Listbox.Root}";
         var option = $".{Css.Classes.Listbox.Option}";

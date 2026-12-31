@@ -13,6 +13,7 @@ public sealed class FabMenuPlacementTests(BrowserFixture fixture) : IClassFixtur
         var page = await context.NewPageAsync();
         await page.SetViewportSizeAsync(width, 720);
         await page.GotoAsync($"{fixture.BaseUrl}/fab-menu-placement");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#clipped-fab")).ToBeVisibleAsync();
         return page;
     }

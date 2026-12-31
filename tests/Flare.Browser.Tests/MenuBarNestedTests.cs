@@ -12,6 +12,7 @@ public sealed class MenuBarNestedTests(BrowserFixture fixture) : IClassFixture<B
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/menu-bar-nested");
 
+        await BrowserReady.WaitAsync(page);
         var fileButton = page.GetByRole(AriaRole.Button, new() { Name = "File", Exact = true });
         var filePanel = page.GetByRole(AriaRole.Group, new() { Name = "File panel" });
         var exportButton = filePanel.GetByRole(AriaRole.Button, new() { Name = "Export" });
@@ -42,6 +43,7 @@ public sealed class MenuBarNestedTests(BrowserFixture fixture) : IClassFixture<B
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/menu-bar-nested");
 
+        await BrowserReady.WaitAsync(page);
         var panel = page.GetByRole(AriaRole.Group, new() { Name = "Standalone panel" });
         var inside = page.Locator("#menu-input");
         var outside = page.Locator("#outside-input");

@@ -45,9 +45,15 @@ export const flareField = {
         }
     },
     // The caret/selection of a text control as [start, end), or null when it is not one. Read before a
-    // masked field rewrites its value so the caret can be restored on the segment being edited.
-    selection: function (el) {
+    // masked field rewrites its value so the caret can be restored on the segment being edited. When the
+    // raw text of the input event is passed and the page-wide recorder kept that event's selection, that
+    // snapshot wins: the live control may already show a newer keystroke or an older render by now.
+    selection: function (el, raw) {
         if (el && typeof el.selectionStart === 'number') {
+            if (typeof raw === 'string' && typeof globalThis.__flareLastInputSelection === 'function') {
+                const recorded = globalThis.__flareLastInputSelection(el);
+                if (recorded && recorded.value === raw) return [recorded.start, recorded.end];
+            }
             return [el.selectionStart, el.selectionEnd];
         }
         return null;
@@ -56,9 +62,12 @@ export const flareField = {
     // control has focus. Blazor skips the DOM write when the rendered text is unchanged, so a masked field
     // that rewrites its value on input (e.g. deleting a separator) uses this to keep the DOM in step with
     // the component. Focus is never moved: the call is deferred and may land after the user left the field.
-    setValueAndCaret: function (el, value, start, end) {
+    // When expectedRaw is given, a control whose text is neither expectedRaw nor value has already taken a
+    // newer edit: the delayed restore leaves it untouched instead of overwriting it or moving its caret.
+    setValueAndCaret: function (el, value, start, end, expectedRaw) {
         if (!el) return;
         try {
+            if (expectedRaw != null && el.value !== expectedRaw && el.value !== value) return;
             if (el.value !== value) el.value = value;
             if (document.activeElement === el && typeof el.setSelectionRange === 'function') {
                 el.setSelectionRange(start, end);

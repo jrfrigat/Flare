@@ -21,6 +21,7 @@ public sealed class SkeletonMotionTests(BrowserFixture fixture) : IClassFixture<
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/skeleton-motion");
 
+        await BrowserReady.WaitAsync(page);
         var wave = page.Locator("#wave");
         var pulse = page.Locator("#pulse");
         var none = page.Locator("#none");

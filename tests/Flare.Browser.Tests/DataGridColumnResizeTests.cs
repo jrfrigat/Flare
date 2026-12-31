@@ -23,9 +23,11 @@ public sealed class DataGridColumnResizeTests(BrowserFixture fixture) : IClassFi
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
         await Expect(page.Locator("[data-flare-theme]")).ToHaveAttributeAsync("data-flare-theme", theme);
+        await BrowserReady.WaitAsync(page);
 
         var handle = page.Locator($".{DataGrid.ResizeHandle}").First;
         await Expect(handle).ToBeVisibleAsync();
+        await ListenerWait.ForAsync(page, "." + DataGrid.ResizeHandle, "keydown");
         await Expect(handle).ToHaveAttributeAsync("role", "separator");
         await Expect(handle).ToHaveAttributeAsync("tabindex", "0");
         await Expect(handle).ToHaveAttributeAsync("aria-orientation", "vertical");

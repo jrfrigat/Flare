@@ -100,6 +100,7 @@ public sealed class FileUploadInteractionTests(BrowserFixture fixture) : IClassF
         page.PageError += (_, e) => _errors.Add(e);
         page.Console += (_, e) => { if (e.Type == "error") _errors.Add(e.Text); };
         await page.GotoAsync($"{fixture.BaseUrl}/file-upload");
+        await BrowserReady.WaitAsync(page);
         await ListenerWait.ForAsync(page, "#upload-zone input", "change");
         return page;
     }

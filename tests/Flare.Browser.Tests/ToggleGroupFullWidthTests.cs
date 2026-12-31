@@ -15,6 +15,7 @@ public sealed class ToggleGroupFullWidthTests(BrowserFixture fixture) : IClassFi
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-group?full={full}");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#group")).ToBeVisibleAsync();
         // [container, group, scrollWidth, ...segments]
         var m = await page.EvaluateAsync<double[]>(@"() => {

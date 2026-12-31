@@ -11,6 +11,11 @@ public sealed class DockTabMiddleClickTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-middle-click");
+        await BrowserReady.WaitAsync(page);
+        // The dock's capture-phase middle-click listener must be attached before the probe below and
+        // before the presses: a press sent while the module is still loading is not suppressed.
+        await ListenerWait.ForDocumentAsync(page, "mousedown");
+        await Expect(Tab(page, "A")).ToBeVisibleAsync();
         await page.EvaluateAsync("""
             () => {
                 window.flareMiddleDefaults = [];
@@ -43,6 +48,8 @@ public sealed class DockTabMiddleClickTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-middle-click");
+        await BrowserReady.WaitAsync(page);
+        await ListenerWait.ForDocumentAsync(page, "mousedown");
         var tabA = Tab(page, "A");
         var tabB = Tab(page, "B");
         await Expect(tabB).ToBeVisibleAsync();

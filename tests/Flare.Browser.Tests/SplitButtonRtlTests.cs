@@ -20,7 +20,7 @@ public sealed class SplitButtonRtlTests(BrowserFixture fixture) : IClassFixture<
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.GotoAsync($"{fixture.BaseUrl}/split-button");
         await Expect(page.Locator("[data-testid=split-Md]")).ToBeVisibleAsync();
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         return page;
     }
 

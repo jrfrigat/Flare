@@ -20,6 +20,7 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-overflow");
+        await BrowserReady.WaitAsync(page);
         var frame = page.Locator($"#{id}-frame");
         var workspace = page.Locator($"#{id}");
         var tab = workspace.GetByRole(AriaRole.Tab, new() { Name = First, Exact = true });
@@ -75,6 +76,7 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-overflow");
+        await BrowserReady.WaitAsync(page);
         var workspace = page.Locator("#dock-custom");
         var first = workspace.GetByRole(AriaRole.Tab, new() { Name = First });
         var second = workspace.GetByRole(AriaRole.Tab, new() { Name = Second });
@@ -88,6 +90,7 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await Expect(second).ToHaveAttributeAsync("aria-selected", "true");
         await Expect(first.Locator($".flare-dock__compact-icon .{Css.Classes.Icon.Root}")).ToBeVisibleAsync();
 
+        await ListenerWait.ForAsync(page, $".{Css.Classes.Drag.Context}:has(#dock-custom)", "pointerdown");
         var source = (await first.Locator(".flare-dock__grip").BoundingBoxAsync())!;
         var fourth = workspace.GetByRole(AriaRole.Tab, new() { Name = Fourth });
         var target = (await fourth.BoundingBoxAsync())!;
@@ -109,6 +112,7 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-overflow");
+        await BrowserReady.WaitAsync(page);
         var workspace = page.Locator("#dock-custom");
         var tab = workspace.GetByRole(AriaRole.Tab, new() { Name = First });
         var template = tab.Locator("[data-test-title]");
@@ -134,6 +138,7 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-overflow");
+        await BrowserReady.WaitAsync(page);
         var workspace = page.Locator("#dock-selective");
         var left = workspace.GetByRole(AriaRole.Tab, new() { Name = First });
         var right = workspace.GetByRole(AriaRole.Tab, new() { Name = Fourth });
@@ -164,6 +169,7 @@ public sealed class DockTabCompressionTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-overflow");
+        await BrowserReady.WaitAsync(page);
         var workspace = page.Locator(workspaceSelector);
         var tabs = workspace.GetByRole(AriaRole.Tab);
         var selected = tabs.Last;

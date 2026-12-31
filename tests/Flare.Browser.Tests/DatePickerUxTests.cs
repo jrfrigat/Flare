@@ -16,6 +16,7 @@ public sealed partial class DatePickerUxTests(BrowserFixture fixture) : IClassFi
         var page = await context.NewPageAsync();
         await page.GotoAsync(fixture.BaseUrl + "/date-ux" + query);
         await Expect(page.GetByTestId("subject").Locator("input")).ToBeVisibleAsync(new() { Timeout = 15000 });
+        await BrowserReady.WaitAsync(page);
         await check(page);
     }
 
@@ -27,6 +28,7 @@ public sealed partial class DatePickerUxTests(BrowserFixture fixture) : IClassFi
         await page.GetByLabel("Mode", new() { Exact = true }).SelectOptionAsync(mode);
         await Expect(page.Locator("main")).ToHaveAttributeAsync("data-ready-mode", mode);
         await page.EvaluateAsync("async () => { await Promise.all(document.getAnimations().map(a => a.finished.catch(() => {}))); }");
+        await BrowserReady.WaitAsync(page);
     }
 
     [Fact]
@@ -102,16 +104,32 @@ public sealed partial class DatePickerUxTests(BrowserFixture fixture) : IClassFi
         await Expect(panel).ToHaveAttributeAsync("data-flare-placed", "");
         await page.Keyboard.PressAsync("ArrowRight");                 // from the 15th to the 16th
         await Expect(cursor).ToHaveAttributeAsync("aria-label", "Friday, October 16, 2026");
+        await Expect(cursor).ToBeFocusedAsync();
         await page.Keyboard.PressAsync("Enter");                      // picks the 16th and closes
         await Expect(page.GetByTestId("value")).ToHaveTextAsync("2026-10-16");
-        await Expect(panel).ToBeHiddenAsync();                        // the focus trap is gone before typing
+        await Expect(panel).ToBeHiddenAsync();
+        // The close path releases the focus trap and then returns focus to the toggle; wait for that
+        // hand-back before taking the field, or the stale close would move focus away mid-typing.
+        await Expect(subject.Locator("button[aria-haspopup]")).ToBeFocusedAsync();
 
         var input = subject.Locator("input");
         await input.FocusAsync();                                     // focus, not click: a click opens the popup
         await input.PressAsync("Control+A");
-        // One digit per server roundtrip: the mask rewrites the field and restores the caret after each key.
-        await input.PressSequentiallyAsync("10202026", new() { Delay = 60 });
-        await Expect(input).ToHaveValueAsync("10/20/2026");
+        // One digit per server roundtrip: wait for the mask and the restored caret before the next key.
+        foreach (var (digit, masked) in new[]
+                 {
+                     ("1", "1"), ("0", "10"), ("2", "10/2"), ("0", "10/20"),
+                     ("2", "10/20/2"), ("0", "10/20/20"), ("2", "10/20/202"), ("6", "10/20/2026"),
+                 })
+        {
+            await input.PressAsync(digit);
+            await Expect(input).ToHaveValueAsync(masked);
+            var element = await input.ElementHandleAsync();
+            await page.WaitForFunctionAsync("""
+                el => document.activeElement === el
+                    && el.selectionStart === el.value.length && el.selectionEnd === el.value.length
+                """, element);
+        }
         await page.Keyboard.PressAsync("Enter");
         await Expect(page.GetByTestId("value")).ToHaveTextAsync("2026-10-20");
 
@@ -120,6 +138,7 @@ public sealed partial class DatePickerUxTests(BrowserFixture fixture) : IClassFi
         await Expect(cursor).ToHaveAttributeAsync("aria-label", "Tuesday, October 20, 2026");
         await page.Keyboard.PressAsync("ArrowRight");
         await Expect(cursor).ToHaveAttributeAsync("aria-label", "Wednesday, October 21, 2026");
+        await Expect(cursor).ToBeFocusedAsync();
         await page.Keyboard.PressAsync("Enter");
         await Expect(page.GetByTestId("value")).ToHaveTextAsync("2026-10-21");
         await Expect(panel).ToBeHiddenAsync();

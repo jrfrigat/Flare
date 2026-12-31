@@ -17,7 +17,7 @@ public sealed class LayoutRtlTests(BrowserFixture fixture) : IClassFixture<Brows
         await page.GotoAsync($"{fixture.BaseUrl}/layout-rtl");
         await Expect(page.Locator("#start-drawer")).ToBeVisibleAsync();
         await Expect(page.Locator("#end-drawer")).ToBeVisibleAsync();
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The drawer width and its top offset come from the theme's token bundle.
         await page.WaitForFunctionAsync(
             "() => parseFloat(getComputedStyle(document.querySelector('#start-drawer')).width) > 0");

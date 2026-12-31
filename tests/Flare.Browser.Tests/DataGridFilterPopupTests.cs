@@ -19,8 +19,7 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}{path}");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         return page;
     }
 
@@ -52,14 +51,15 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
 
         await trigger.ClickAsync();
         await Expect(menu).ToHaveAttributeAsync("data-flare-placed", "");
-        // The size observer attaches on the first render after opening; a real gesture follows it.
-        await page.WaitForTimeoutAsync(250);
+        await Expect(menu).Not.ToHaveAttributeAsync("data-flare-popup-pending", string.Empty);
+        // The shared resize grip; the panel grows away from its top-left anchor. Wait for the gate to
+        // be armed before pressing it, and for the stored size's render before measuring.
+        var grip = menu.Locator($".{DataGrid.FilterResizer}");
+        await Expect(grip).ToBeVisibleAsync();
+        await ListenerWait.ForAsync(page, $".{DataGrid.FilterMenu} .{DataGrid.FilterResizer}", "pointerdown");
         var before = await menu.BoundingBoxAsync();
         Assert.NotNull(before);
 
-        // The shared resize grip; the panel grows away from its top-left anchor.
-        var grip = menu.Locator($".{DataGrid.FilterResizer}");
-        await Expect(grip).ToBeVisibleAsync();
         var handle = await grip.BoundingBoxAsync();
         Assert.NotNull(handle);
         var x = handle!.X + handle.Width / 2;
@@ -68,9 +68,7 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
         await page.Mouse.DownAsync();
         await page.Mouse.MoveAsync(x + 140, y + 90, new() { Steps = 12 });
         await page.Mouse.UpAsync();
-        // The pointer-up handler stores the size and re-renders the panel; let that render land before
-        // measuring, or the test sees the pre-render box and misses a lost placement.
-        await page.WaitForTimeoutAsync(300);
+        await Expect(menu).ToHaveClassAsync(new System.Text.RegularExpressions.Regex(DataGrid.FilterMenuSized));
 
         var resized = await menu.BoundingBoxAsync();
         Assert.NotNull(resized);
@@ -101,7 +99,7 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
 
         // And so does a reload, which is the persistence half.
         await page.ReloadAsync();
-        await page.WaitForSelectorAsync("[data-flare-theme]");
+        await BrowserReady.WaitAsync(page);
         await trigger.ClickAsync();
         await Expect(menu).ToBeVisibleAsync();
         var afterReload = await menu.BoundingBoxAsync();
@@ -121,6 +119,7 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
 
         var grip = menu.Locator($".{DataGrid.FilterResizer}");
         await Expect(grip).ToBeVisibleAsync();
+        await ListenerWait.ForAsync(page, $".{DataGrid.FilterMenu} .{DataGrid.FilterResizer}", "pointerdown");
         var handle = await grip.BoundingBoxAsync();
         Assert.NotNull(handle);
         var x = handle!.X + handle.Width / 2;
@@ -129,7 +128,7 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
         await page.Mouse.DownAsync();
         await page.Mouse.MoveAsync(x - 400, y - 400, new() { Steps = 12 });
         await page.Mouse.UpAsync();
-        await page.WaitForTimeoutAsync(300);
+        await Expect(menu).ToHaveClassAsync(new System.Text.RegularExpressions.Regex(DataGrid.FilterMenuSized));
 
         var panel = await menu.BoundingBoxAsync();
         var apply = await menu.Locator($".{DataGrid.FilterMenuActions} button").Last.BoundingBoxAsync();
@@ -150,16 +149,31 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
         var menu = page.Locator($".{DataGrid.FilterMenu}");
         await trigger.ClickAsync();
         await Expect(menu).ToHaveAttributeAsync("data-flare-placed", "");
+        await Expect(menu).Not.ToHaveAttributeAsync("data-flare-popup-pending", string.Empty);
 
         var grip = menu.Locator($".{DataGrid.FilterResizer}");
         await Expect(grip).ToBeVisibleAsync();
+        await ListenerWait.ForAsync(page, $".{DataGrid.FilterMenu} .{DataGrid.FilterResizer}", "keydown");
         var before = await menu.BoundingBoxAsync();
         Assert.NotNull(before);
 
         await grip.FocusAsync();
+        await Expect(grip).ToBeFocusedAsync();
         for (var i = 0; i < 4; i++) await page.Keyboard.PressAsync("ArrowRight");
         for (var i = 0; i < 3; i++) await page.Keyboard.PressAsync("ArrowDown");
-        await page.WaitForTimeoutAsync(250);
+        await page.WaitForFunctionAsync("""
+            ([sel, minW, minH]) => {
+                const el = document.querySelector(sel);
+                if (!el) return false;
+                const r = el.getBoundingClientRect();
+                return r.width >= minW && r.height >= minH;
+            }
+            """, new object[]
+            {
+                $".{DataGrid.FilterMenu}",
+                (double)before.Width + 50d,
+                (double)before.Height + 35d,
+            });
 
         var after = await menu.BoundingBoxAsync();
         Assert.NotNull(after);
@@ -178,6 +192,8 @@ public sealed class DataGridFilterPopupTests(BrowserFixture fixture) : IClassFix
         await page.Locator($"button.{DataGrid.FilterTrigger}").First.ClickAsync();
         var menu = page.Locator($".{DataGrid.FilterMenu}");
         await Expect(menu).ToBeVisibleAsync();
+        await Expect(menu).Not.ToHaveAttributeAsync("data-flare-popup-pending", string.Empty);
+        await ListenerWait.ForAsync(page, $".{DataGrid.FilterMenu} .{DataGrid.FilterResizer}", "pointerdown");
         // Let the one-time placement/presentation observers settle; they may render the grid once.
         await page.WaitForTimeoutAsync(600);
         var opened = await probe.GetAttributeAsync("data-renders");

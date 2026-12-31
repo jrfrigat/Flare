@@ -10,6 +10,7 @@ public sealed class DrawerSelectEscapeTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.SetViewportSizeAsync(width, 844);
         await page.GotoAsync($"{fixture.BaseUrl}/drawer-select");
+        await BrowserReady.WaitAsync(page);
         await page.Locator("#open").ClickAsync();
         await Expect(page.GetByRole(AriaRole.Dialog)).ToBeVisibleAsync();
         // The trap moves focus into the drawer after the Escape handler is registered.

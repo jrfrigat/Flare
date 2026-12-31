@@ -18,6 +18,7 @@ public sealed class ListItemSlotTests(BrowserFixture fixture) : IClassFixture<Br
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/list-item");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#slot-action")).ToBeVisibleAsync();
 
         await page.Locator("#slot-action").PressAsync(key);
@@ -40,6 +41,7 @@ public sealed class ListItemSlotTests(BrowserFixture fixture) : IClassFixture<Br
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/list-item");
 
+        await BrowserReady.WaitAsync(page);
         var row = page.GetByRole(AriaRole.Button, new() { Name = "Fine" });
         await row.FocusAsync();
         await page.Keyboard.PressAsync(key);
@@ -55,6 +57,7 @@ public sealed class ListItemSlotTests(BrowserFixture fixture) : IClassFixture<Br
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/list-item");
 
+        await BrowserReady.WaitAsync(page);
         var row = page.GetByRole(AriaRole.Button, new() { Name = "Fine" });
         await row.FocusAsync();
         await page.Keyboard.PressAsync("ArrowDown");
@@ -72,6 +75,7 @@ public sealed class ListItemSlotTests(BrowserFixture fixture) : IClassFixture<Br
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/list-item");
 
+        await BrowserReady.WaitAsync(page);
         await page.Locator("#slot-action").ClickAsync();
 
         await Expect(page.Locator("#button-clicks")).ToHaveTextAsync("1");

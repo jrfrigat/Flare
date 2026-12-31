@@ -15,7 +15,7 @@ public sealed class ToggleGroupSpecTests(BrowserFixture fixture) : IClassFixture
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-group-spec");
         await page.WaitForSelectorAsync($"#tg-group .{Css.Classes.Button.Selected}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The theme lands after the first render, so the selected paint transitions into place.
         await page.WaitForFunctionAsync("""
             () => {
@@ -98,7 +98,7 @@ public sealed class ToggleGroupSpecTests(BrowserFixture fixture) : IClassFixture
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-group-spec");
         await page.WaitForSelectorAsync(
             $".{Css.Classes.Theme.ForTheme("md3")}.{Css.Classes.Theme.ForPalette("md3-violet")} #tg-group .{Css.Classes.Button.Selected}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The theme lands after the first render, so both paints transition into place.
         await page.WaitForFunctionAsync("""
             () => {
@@ -162,7 +162,7 @@ public sealed class ToggleGroupSpecTests(BrowserFixture fixture) : IClassFixture
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-group-spec");
         await page.WaitForSelectorAsync(
             $".{Css.Classes.Theme.ForTheme("md2")}.{Css.Classes.Theme.ForPalette("md2-purple")} #tg-group .{Css.Classes.Button.Selected}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // Wait until the checked wash, its label and its frame share have settled.
         await page.WaitForFunctionAsync("""
             () => {
@@ -249,7 +249,7 @@ public sealed class ToggleGroupSpecTests(BrowserFixture fixture) : IClassFixture
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-group-spec");
         await page.WaitForSelectorAsync(
             $".{Css.Classes.Theme.ForTheme("fluent2")}.{Css.Classes.Theme.ForPalette("fluent-blue")} #tg-group .{Css.Classes.Button.Selected}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The theme lands after the first render, so the selected paint transitions into place.
         await page.WaitForFunctionAsync("""
             () => {

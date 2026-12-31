@@ -25,6 +25,7 @@ public sealed class BadgeOffsetTests(BrowserFixture fixture) : IClassFixture<Bro
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/badge-offset");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#count-top-right")).ToBeVisibleAsync();
         return page;
     }

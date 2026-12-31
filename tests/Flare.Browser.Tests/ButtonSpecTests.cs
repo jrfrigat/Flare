@@ -16,11 +16,11 @@ public sealed class ButtonSpecTests(BrowserFixture fixture) : IClassFixture<Brow
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/button-spec");
         await page.WaitForSelectorAsync("#btn-square-md");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The button's border-radius is transitioned, so the theme application animates it from its
         // pre-theme value. Wait until the square sits on its spec radius before reading the rest.
         await page.WaitForFunctionAsync("""
-            () => Math.abs(parseFloat(getComputedStyle(document.querySelector('#btn-square-md')).borderTopLeftRadius) - 16) < 0.6
+            () => { const el = document.querySelector('#btn-square-md'); return el && !el.getAnimations().some(a => a.playState === 'running') && Math.abs(parseFloat(getComputedStyle(el).borderTopLeftRadius) - 16) < 0.6; }
             """);
 
         var values = await page.EvaluateAsync<double[]>("""
@@ -51,11 +51,11 @@ public sealed class ButtonSpecTests(BrowserFixture fixture) : IClassFixture<Brow
         await page.EvaluateAsync("() => localStorage.setItem('flare-theme', 'fluent2')");
         await page.GotoAsync($"{fixture.BaseUrl}/button-spec");
         await page.WaitForSelectorAsync(".flare-theme-fluent2 #btn-fluent-sm");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync("""
             () => {
               const el = document.querySelector('#btn-fluent-lg');
-              return el && Math.abs(parseFloat(getComputedStyle(el).borderTopLeftRadius) - 4) < 0.6;
+              return el && !el.getAnimations().some(a => a.playState === 'running') && Math.abs(parseFloat(getComputedStyle(el).borderTopLeftRadius) - 4) < 0.6;
             }
             """);
 

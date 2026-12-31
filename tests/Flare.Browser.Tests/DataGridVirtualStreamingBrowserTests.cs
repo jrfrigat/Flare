@@ -225,8 +225,7 @@ public sealed class DataGridVirtualStreamingBrowserTests(BrowserFixture fixture)
     private static async Task OpenAsync(IPage page, BrowserFixture fixture, string selector)
     {
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-virtual-streaming");
-        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
-        await BrowserFonts.WaitAsync(page.Locator(selector));
+        await BrowserReady.WaitAsync(page);
         await page.WaitForSelectorAsync($"{selector} tbody tr.{DataGrid.Row}");
         await ResetSettleAsync(page);
         await WaitSettledAsync(page, selector);

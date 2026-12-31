@@ -17,12 +17,13 @@ public sealed class DialogInteractionTests(BrowserFixture fixture) : IClassFixtu
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.SetViewportSizeAsync(width, height);
         await page.GotoAsync($"{fixture.BaseUrl}/dialog-audit");
+        await BrowserReady.WaitAsync(page);
         await page.Locator("#open-dialog").ClickAsync();
         await Expect(page.Locator(Panel)).ToBeVisibleAsync();
         await BrowserFonts.WaitAsync(page.Locator(Panel));
         await page.WaitForFunctionAsync("sel => document.querySelector(sel)?.style.touchAction === 'none'",
             $".{Css.Classes.Dialog.Header}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "sel => { const el = document.querySelector(sel); return !!el && el.getBoundingClientRect().width > 0; }",
             Panel);
@@ -60,6 +61,8 @@ public sealed class DialogInteractionTests(BrowserFixture fixture) : IClassFixtu
         var nudged = await RectAsync(page);
         Assert.True(nudged[0] >= -0.5 && nudged[0] < dragged[0], "the header arrow did not move the panel");
 
+        await page.WaitForFunctionAsync("sel => document.querySelector(sel)?.style.touchAction === 'none'",
+            $".{Css.Classes.Dialog.Resizer}");
         var resizer = await page.Locator($".{Css.Classes.Dialog.Resizer}").BoundingBoxAsync();
         Assert.NotNull(resizer);
         await page.Mouse.MoveAsync(resizer!.X + 4, resizer.Y + 4);

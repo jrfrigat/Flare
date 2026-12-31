@@ -14,6 +14,7 @@ public sealed class ToggleGroupAccessibilityTests(BrowserFixture fixture) : ICla
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/toggle-group");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#named")).ToBeVisibleAsync();
         return page;
     }

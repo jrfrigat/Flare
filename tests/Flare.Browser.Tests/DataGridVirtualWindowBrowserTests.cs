@@ -221,9 +221,7 @@ public sealed class DataGridVirtualWindowBrowserTests(BrowserFixture fixture) : 
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-virtual-window");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForSelectorAsync($"#variable-grid tbody tr.{DataGrid.Row}");
         await WaitSettledAsync(page);
 
@@ -303,9 +301,7 @@ public sealed class DataGridVirtualWindowBrowserTests(BrowserFixture fixture) : 
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-virtual-window");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForSelectorAsync($"#variable-grid tbody tr.{DataGrid.Row}");
         await WaitSettledAsync(page);
         await ResetSettleAsync(page);
@@ -331,9 +327,7 @@ public sealed class DataGridVirtualWindowBrowserTests(BrowserFixture fixture) : 
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-virtual-window");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForSelectorAsync($"#variable-grid tbody tr.{DataGrid.Row}");
         await WaitSettledAsync(page);
         var initial = await ReadStateAsync(page);
@@ -341,7 +335,8 @@ public sealed class DataGridVirtualWindowBrowserTests(BrowserFixture fixture) : 
 
         var fling = await VirtualWindowProbe.FlingAsync(page, "#variable-grid", DataGrid.Wrapper, DataGrid.Row, 50, 120);
         Assert.True(fling.Frames == 50, $"Fling ran {fling.Frames} frames.");
-        Assert.True(fling.Uncovered == 0, $"The fling left {fling.Uncovered}/{fling.Frames} frames uncovered.");
+        Assert.True(fling.Uncovered == 0,
+            $"The fling left {fling.Uncovered}/{fling.Frames} frames uncovered. Notes: {string.Join(" | ", fling.Notes)}");
         Assert.True(fling.WindowShifts < fling.Frames, $"The window shifted {fling.WindowShifts} times in {fling.Frames} frames.");
         Assert.True(fling.MaxScrollHeight - fling.MinScrollHeight <= initial.ScrollHeight * 0.05,
             $"scrollHeight moved by {fling.MaxScrollHeight - fling.MinScrollHeight}px during the fling.");

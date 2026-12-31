@@ -19,8 +19,7 @@ public sealed class DataGridStackedFormattingTests(BrowserFixture fixture) : ICl
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-stacked-formatting");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
 
         var root = page.Locator($"#grid-format .{DataGrid.Root}");
         await page.WaitForSelectorAsync($"#grid-format .{DataGrid.Stacked}");

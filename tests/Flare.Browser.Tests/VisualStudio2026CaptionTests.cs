@@ -23,6 +23,7 @@ public sealed class VisualStudio2026CaptionTests(BrowserFixture fixture) : IClas
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync("""
             () => document.documentElement.classList.contains('flare-mode-dark')
                 && getComputedStyle(document.documentElement).getPropertyValue('--flare-spacing-20').trim() !== ''

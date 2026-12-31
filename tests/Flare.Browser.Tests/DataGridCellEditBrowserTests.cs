@@ -19,8 +19,11 @@ public sealed class DataGridCellEditBrowserTests(BrowserFixture fixture) : IClas
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-cell-edit");
+
+        await BrowserReady.WaitAsync(page);
         var grid = page.GetByRole(AriaRole.Grid);
         await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        await ListenerWait.ForAsync(page, "table[role=grid]", "mousedown");
         var cells = grid.Locator("tbody td[role='gridcell']");
         await Expect(cells.First).ToBeVisibleAsync();
         await Expect(grid.Locator($".{DataGrid.EditInput}")).ToHaveCountAsync(0);
@@ -44,6 +47,7 @@ public sealed class DataGridCellEditBrowserTests(BrowserFixture fixture) : IClas
         await page.Keyboard.PressAsync("Enter");
         await Expect(page.Locator("#cell-edit-log")).ToContainTextAsync("0:1:Score:10");
         await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToHaveValueAsync("20");
+        await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToBeFocusedAsync();
         var focusedCell = await grid.EvaluateAsync<string>(
             $"el => {{ const td = el.querySelector('td.{DataGrid.TdEdit}'); return td ? td.parentElement.dataset.flareRow + ':' + [...td.parentElement.children].filter(c => c.getAttribute('role') === 'gridcell').indexOf(td) : ''; }}");
         Assert.Equal("1:1", focusedCell);
@@ -84,8 +88,11 @@ public sealed class DataGridCellEditBrowserTests(BrowserFixture fixture) : IClas
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-cell-edit");
+
+        await BrowserReady.WaitAsync(page);
         var grid = page.GetByRole(AriaRole.Grid);
         await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        await ListenerWait.ForAsync(page, "table[role=grid]", "mousedown");
         var cells = grid.Locator("tbody td[role='gridcell']");
         await Expect(cells.First).ToBeVisibleAsync();
 
@@ -102,10 +109,12 @@ public sealed class DataGridCellEditBrowserTests(BrowserFixture fixture) : IClas
         await page.Keyboard.PressAsync("Tab");
         await Expect(page.Locator("#cell-edit-log")).ToContainTextAsync("0:0:Name:TabToast");
         await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToHaveValueAsync("10");
+        await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToBeFocusedAsync();
 
         await page.Keyboard.PressAsync("Enter");
         await Expect(page.Locator("#cell-edit-log")).ToContainTextAsync("0:1:Score:10");
         await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToHaveValueAsync("20");
+        await Expect(grid.Locator($".{DataGrid.EditInput} input")).ToBeFocusedAsync();
 
         await page.Keyboard.PressAsync("Escape");
         await Expect(page.Locator("#cell-cancel-log")).ToContainTextAsync("1:1:Score:20");
@@ -122,14 +131,18 @@ public sealed class DataGridCellEditBrowserTests(BrowserFixture fixture) : IClas
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-cell-edit");
+
+        await BrowserReady.WaitAsync(page);
         var grid = page.GetByRole(AriaRole.Grid);
         await Expect(grid).ToHaveAttributeAsync("data-flare-grid-shortcuts-ready", "1");
+        await ListenerWait.ForAsync(page, "table[role=grid]", "mousedown");
         var cells = grid.Locator("tbody td[role='gridcell']");
         await Expect(cells.First).ToBeVisibleAsync();
 
         await cells.Nth(0).ClickAsync();
         var input = grid.Locator($".{DataGrid.EditInput} input");
         await Expect(input).ToHaveValueAsync("Alice");
+        await Expect(input).ToBeFocusedAsync();
         await page.EvaluateAsync("""
             () => {
                 const overlay = document.createElement('div');

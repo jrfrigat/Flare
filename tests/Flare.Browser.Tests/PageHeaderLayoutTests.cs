@@ -23,6 +23,7 @@ public sealed class PageHeaderLayoutTests(BrowserFixture fixture) : IClassFixtur
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/page-header");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator($"#narrow .{Css.Classes.PageHeader.Title}")).ToBeVisibleAsync();
         // The theme's tokens land after the first render; until then every title reads the browser default.
         await page.WaitForFunctionAsync(

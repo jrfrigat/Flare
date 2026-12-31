@@ -59,6 +59,7 @@ public sealed class VisualStudio2026SelectFocusTests(BrowserFixture fixture) : I
         await using var context = await OpenDarkContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"#metric-combo .{Css.Classes.Select.Control}");
         await WaitForFieldTokensAsync(page, $"#metric-combo .{Css.Classes.Input.Field}");
 
@@ -74,6 +75,7 @@ public sealed class VisualStudio2026SelectFocusTests(BrowserFixture fixture) : I
         await using var context = await OpenDarkContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"#metric-combo .{Css.Classes.Select.Control}");
         await WaitForFieldTokensAsync(page, $"#metric-combo .{Css.Classes.Input.Field}");
 
@@ -90,6 +92,7 @@ public sealed class VisualStudio2026SelectFocusTests(BrowserFixture fixture) : I
         await using var context = await OpenDarkContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"#metric-multiselect .{Css.Classes.Multiselect.Control}");
         await WaitForFieldTokensAsync(page, $"#metric-multiselect .{Css.Classes.Input.Field}");
 
@@ -105,6 +108,7 @@ public sealed class VisualStudio2026SelectFocusTests(BrowserFixture fixture) : I
         await using var context = await OpenDarkContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"#metric-multiselect .{Css.Classes.Multiselect.Control}");
         await WaitForFieldTokensAsync(page, $"#metric-multiselect .{Css.Classes.Input.Field}");
 
@@ -121,6 +125,7 @@ public sealed class VisualStudio2026SelectFocusTests(BrowserFixture fixture) : I
         await using var context = await OpenDarkContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await BrowserReady.WaitAsync(page);
         var field = page.Locator($"#metric-field .{Css.Classes.Input.Field}");
         var input = page.Locator($"#metric-field .{Css.Classes.Input.Control}");
         await WaitForFieldTokensAsync(page, $"#metric-field .{Css.Classes.Input.Field}");
@@ -138,6 +143,7 @@ public sealed class VisualStudio2026SelectFocusTests(BrowserFixture fixture) : I
         await using var context = await OpenDarkContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs2026-metrics");
+        await BrowserReady.WaitAsync(page);
         var field = page.Locator($"#metric-search-combo .{Css.Classes.Input.Field}");
         var search = page.Locator($"#metric-search-combo .{Css.Classes.Select.Search}");
         await WaitForFieldTokensAsync(page, $"#metric-search-combo .{Css.Classes.Input.Field}");

@@ -147,8 +147,7 @@ public sealed class DataGridVirtualTransitionsBrowserTests(BrowserFixture fixtur
         var errors = new List<string>();
         page.PageError += (_, error) => errors.Add(error);
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-virtual-transitions");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForSelectorAsync("#empty-grid tbody tr[data-flare-virtual-spacer='before']",
             new() { State = WaitForSelectorState.Attached });
 

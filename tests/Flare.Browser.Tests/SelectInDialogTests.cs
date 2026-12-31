@@ -15,6 +15,7 @@ public sealed class SelectInDialogTests(BrowserFixture fixture) : IClassFixture<
         var page = await context.NewPageAsync();
         await page.SetViewportSizeAsync(900, 700);
         await page.GotoAsync($"{fixture.BaseUrl}/select-in-dialog");
+        await BrowserReady.WaitAsync(page);
         await page.Locator("#open-dialog").ClickAsync();
         await Expect(page.GetByRole(AriaRole.Dialog)).ToBeVisibleAsync();
         return page;

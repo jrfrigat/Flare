@@ -20,12 +20,13 @@ public class MaskedCaretRestoreTests : FlareTestContext
         return module;
     }
 
-    private static void AssertRestored(BunitJSModuleInterop module, string text, int caret)
+    private static void AssertRestored(BunitJSModuleInterop module, string text, int caret, string raw)
     {
         var call = Assert.Single(module.Invocations["flareField.setValueAndCaret"]);
         Assert.Equal(text, call.Arguments[1]);
         Assert.Equal(caret, call.Arguments[2]);
         Assert.Equal(caret, call.Arguments[3]);
+        Assert.Equal(raw, call.Arguments[4]);
         Assert.Empty(module.Invocations["flareField.selectRange"]);
     }
 
@@ -40,7 +41,7 @@ public class MaskedCaretRestoreTests : FlareTestContext
         cut.Find("input").Focus();
         cut.Find("input").Input("1.10.2026");
 
-        AssertRestored(module, "11.02.026", 1);
+        AssertRestored(module, "11.02.026", 1, "1.10.2026");
     }
 
     [Fact]
@@ -54,7 +55,7 @@ public class MaskedCaretRestoreTests : FlareTestContext
         cut.Find("input").Focus();
         cut.Find("input").Input("1.10.2026 12:30");
 
-        AssertRestored(module, "11.02.0261 23:0", 1);
+        AssertRestored(module, "11.02.0261 23:0", 1, "1.10.2026 12:30");
     }
 
     [Fact]
@@ -66,7 +67,7 @@ public class MaskedCaretRestoreTests : FlareTestContext
         cut.Find("input").Focus();
         cut.Find("input").Input("1:33");
 
-        AssertRestored(module, "13:3", 1);
+        AssertRestored(module, "13:3", 1, "1:33");
     }
 
     [Fact]

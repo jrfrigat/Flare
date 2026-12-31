@@ -17,13 +17,25 @@ public sealed class LayoutMotionMiniTests(BrowserFixture fixture) : IClassFixtur
     private const string Content = Css.Classes.Layout.Content;
     private const string TrackClosing = Css.Classes.Layout.TrackClosing;
 
+    // A transition runs after the next style recalc; wait for the frames to start it and for every
+    // active animation to finish instead of guessing its duration.
+    private static async Task WaitForAnimationsAsync(IPage page)
+    {
+        await page.EvaluateAsync("""
+            async () => {
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                await Promise.all(document.getAnimations().map(a => a.finished.catch(() => {})));
+            }
+            """);
+    }
+
     private async Task<IPage> OpenAsync(IBrowserContext context, int width)
     {
         var page = await context.NewPageAsync();
         await page.SetViewportSizeAsync(width, 800);
         await page.GotoAsync($"{fixture.BaseUrl}/layout-motion-mini");
         await page.WaitForSelectorAsync("#mini-panel");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The rail width comes from the theme's token bundle; before it lands both widths fall back
         // to the stylesheet defaults and the comparison below would read the wrong numbers.
         await page.WaitForFunctionAsync(
@@ -41,7 +53,7 @@ public sealed class LayoutMotionMiniTests(BrowserFixture fixture) : IClassFixtur
         // The layout flips the drawer from a track Mini to a floating one once the viewport service
         // reports the breakpoint; the inner's width is still settling from that flip. Let it finish,
         // so the window below measures only the open transition.
-        await page.WaitForTimeoutAsync(600);
+        await WaitForAnimationsAsync(page);
 
         await page.ClickAsync("#mini-toggle");
         await page.WaitForFunctionAsync(
@@ -104,7 +116,7 @@ public sealed class LayoutMotionMiniTests(BrowserFixture fixture) : IClassFixtur
         Assert.True(opening[0] > 200,
             $"the content did not make room before the panel moved: {closedLeft:0.#} -> {opening[0]:0.#}");
 
-        await page.WaitForTimeoutAsync(600);
+        await WaitForAnimationsAsync(page);
         var openLeft = await page.Locator($".{Content}").EvaluateAsync<double>(
             "el => el.getBoundingClientRect().left");
 
@@ -124,7 +136,7 @@ public sealed class LayoutMotionMiniTests(BrowserFixture fixture) : IClassFixtur
         Assert.True(closing[0] > 200,
             $"the content reclaimed the space before the panel left: {openLeft:0.#} -> {closing[0]:0.#}");
 
-        await page.WaitForTimeoutAsync(600);
+        await WaitForAnimationsAsync(page);
         var afterClose = await page.Locator($".{Content}").EvaluateAsync<double>(
             "el => el.getBoundingClientRect().left");
         Assert.True(afterClose < 120, $"the content did not reclaim the space after closing: {afterClose:0.#}");

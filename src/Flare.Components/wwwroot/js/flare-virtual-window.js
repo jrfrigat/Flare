@@ -86,7 +86,9 @@ export const FlareVirtualWindow = {
             width: -1, locked: false, estimate: 0, weights: null, measured: null, tree: null,
             capacity: 0, forceSend: false, rowHeights: null, anchor: null, schedule: null,
             // Scroll speed (px/ms) and render latency (ms) drive the adaptive guard and window margin.
-            velocity: 0, lastScrollTop: 0, lastScrollAt: 0, latencyMs: 0, flushAt: 0, uniform: true,
+            // variableLatencyMs keeps a slower-decaying peak for variable-height rows, whose wide
+            // guard band is what absorbs a latency spike while a fling is already moving.
+            velocity: 0, lastScrollTop: 0, lastScrollAt: 0, latencyMs: 0, variableLatencyMs: 0, flushAt: 0, uniform: true,
         };
 
         // Read the spacer height from the authored style attribute: CSSOM rounds large pixel values
@@ -128,12 +130,16 @@ export const FlareVirtualWindow = {
         // render is in flight the scroll keeps moving, so newer frames must already sit in the window.
         const recordLatency = (now) => {
             if (!state.flushAt) return;
-            const sample = Math.max(8, Math.min(250, now - state.flushAt));
+            const raw = Math.max(8, Math.min(500, now - state.flushAt));
+            const sample = Math.min(250, raw);
             // Start from a conservative round-trip: the first measured request can be cheaper than a
             // full window swap, and the guard for that first swap must already cover the real one.
             state.latencyMs = state.latencyMs > 0
                 ? state.latencyMs + (sample - state.latencyMs) * 0.3
                 : Math.max(60, sample);
+            state.variableLatencyMs = state.variableLatencyMs > 0
+                ? Math.max(raw, state.variableLatencyMs * 0.9)
+                : raw;
             state.flushAt = 0;
         };
 
@@ -470,7 +476,13 @@ export const FlareVirtualWindow = {
                 guard = adaptiveGuard;
                 margin = Math.max(overscan, guard + Math.max(7, Math.ceil(latencyRows) + 1));
             } else {
-                guard = Math.max(visibleCount, overscan, adaptiveGuard);
+                // Variable-height rows need a wide band: their measured heights also move the extent,
+                // so a fast fling under server load must pre-render enough rows for the latency peak.
+                const variableLatency = state.variableLatencyMs > 0 ? state.variableLatencyMs : 60;
+                const variableRows = state.velocity * variableLatency / rowPitch;
+                const variableCap = Math.max(visibleCount, overscan, 64);
+                const variableGuard = Math.max(5, Math.min(variableCap, Math.ceil(variableRows) + 3));
+                guard = Math.max(visibleCount, overscan, variableGuard);
                 margin = Math.max(overscan, guard + Math.min(overscan, visibleCount));
             }
             const windowValid = !recenter

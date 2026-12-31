@@ -18,7 +18,7 @@ public sealed class TooltipAuditTests(BrowserFixture fixture) : IClassFixture<Br
         await page.SetViewportSizeAsync(width, 800);
         await page.GotoAsync($"{fixture.BaseUrl}/tooltip-audit");
         await Expect(page.Locator("#tip-trigger")).ToBeVisibleAsync();
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "sel => { const el = document.querySelector(sel); return !!el && parseFloat(getComputedStyle(el).maxWidth) > 0; }",
             Bubble);

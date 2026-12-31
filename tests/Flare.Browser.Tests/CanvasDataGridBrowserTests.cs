@@ -23,7 +23,7 @@ public sealed class CanvasDataGridBrowserTests(BrowserFixture fixture) : IClassF
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}{route}");
         await page.WaitForSelectorAsync("#canvas-grid .flare-canvas-grid");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         // The renderer positions the filter strip and sizes the spacer on its first frame, so the
         // inline left offset is the signal that the grid is laid out, not just styled.
         var filterCheck = waitFilters

@@ -14,11 +14,11 @@ public sealed class FabSpecTests(BrowserFixture fixture) : IClassFixture<Browser
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/fab-spec");
         await page.WaitForSelectorAsync("#fab-square-md");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The FAB's radius is transitioned with the Expressive morph, so the theme application
         // animates it from its pre-theme value. Wait until the baseline step sits on its radius.
         await page.WaitForFunctionAsync("""
-            () => Math.abs(parseFloat(getComputedStyle(document.querySelector('#fab-square-md')).borderTopLeftRadius) - 16) < 0.6
+            () => { const el = document.querySelector('#fab-square-md'); return el && !el.getAnimations().some(a => a.playState === 'running') && Math.abs(parseFloat(getComputedStyle(el).borderTopLeftRadius) - 16) < 0.6; }
             """);
 
         var boxes = await page.EvaluateAsync<double[]>("""
@@ -81,9 +81,9 @@ public sealed class FabSpecTests(BrowserFixture fixture) : IClassFixture<Browser
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/fab-spec");
         await page.WaitForSelectorAsync("#fab-square-md");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync("""
-            () => Math.abs(parseFloat(getComputedStyle(document.querySelector('#fab-square-md')).borderTopLeftRadius) - 16) < 0.6
+            () => { const el = document.querySelector('#fab-square-md'); return el && !el.getAnimations().some(a => a.playState === 'running') && Math.abs(parseFloat(getComputedStyle(el).borderTopLeftRadius) - 16) < 0.6; }
             """);
 
         var rest = await page.EvaluateAsync<string>(

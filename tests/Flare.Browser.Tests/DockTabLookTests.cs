@@ -17,6 +17,7 @@ public sealed class DockTabLookTests(BrowserFixture fixture) : IClassFixture<Bro
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-look");
+        await BrowserReady.WaitAsync(page);
 
         var dockTab = page.Locator($"#dock-vs [role=tablist] .{Css.Classes.Tabs.TabActive}");
         var referenceTab = page.Locator("#tabs-vs [role=tab][aria-selected=true]");

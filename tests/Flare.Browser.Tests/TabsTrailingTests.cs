@@ -26,6 +26,7 @@ public sealed class TabsTrailingTests(BrowserFixture fixture) : IClassFixture<Br
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 900, Height = 600 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-trailing");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#add-view")).ToBeVisibleAsync();
 
         var result = await page.EvaluateAsync<int[]>(Measure);
@@ -41,6 +42,7 @@ public sealed class TabsTrailingTests(BrowserFixture fixture) : IClassFixture<Br
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 900, Height = 600 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-trailing");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#add-view")).ToBeVisibleAsync();
 
         await page.EvaluateAsync("() => document.getElementById('host').style.inlineSize = '180px'");

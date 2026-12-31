@@ -9,6 +9,7 @@ public sealed class ButtonLinkTests(BrowserFixture fixture) : IClassFixture<Brow
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/button-link");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#pressed-link")).ToBeVisibleAsync();
         return page;
     }

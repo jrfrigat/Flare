@@ -19,8 +19,7 @@ public sealed class DataGridFilterSimpleTests(BrowserFixture fixture) : IClassFi
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter-simple");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
 
         var probe = page.Locator(".header-probe");
         var renders = await probe.GetAttributeAsync("data-renders");

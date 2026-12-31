@@ -22,6 +22,7 @@ public sealed class ScrollTopMotionTests(BrowserFixture fixture) : IClassFixture
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/scroll-top-motion");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForSelectorAsync("#scroller");
 
         var first = await ScrollToTopAndCollectAsync(page);

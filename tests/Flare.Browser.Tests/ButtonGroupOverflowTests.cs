@@ -12,6 +12,7 @@ public sealed class ButtonGroupOverflowTests(BrowserFixture fixture) : IClassFix
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/button-group");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#bold")).ToBeVisibleAsync();
         return page;
     }

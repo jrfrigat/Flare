@@ -26,7 +26,7 @@ public sealed class ButtonGroupSpecTests(BrowserFixture fixture) : IClassFixture
         await page.WaitForFunctionAsync(
             "name => getComputedStyle(document.documentElement).getPropertyValue(name).trim().length > 0",
             Css.Tokens.ButtonGroup.ConnectedInnerRadius.Md);
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         return page;
     }
 

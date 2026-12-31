@@ -21,6 +21,7 @@ public sealed class TabsFoldTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
+        await BrowserReady.WaitAsync(page);
         var more = page.Locator($"#fold .{Css.Classes.Tabs.More}");
         await Expect(more).ToBeVisibleAsync();
         await Expect(page.Locator($"#fold .{Css.Classes.Tabs.Scroll}")).ToHaveCountAsync(0);
@@ -63,6 +64,7 @@ public sealed class TabsFoldTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
+        await BrowserReady.WaitAsync(page);
         var section = page.Locator("#contained-fold");
         var more = section.Locator($".{Css.Classes.Tabs.More}");
         await Expect(more).ToBeVisibleAsync();
@@ -70,6 +72,9 @@ public sealed class TabsFoldTests(BrowserFixture fixture) : IClassFixture<Browse
         await more.Locator("button").ClickAsync();
         var menu = section.Locator($".{Css.Classes.Menu.Panel}");
         await Expect(menu).ToBeVisibleAsync();
+        // Placement and the document-level dismiss listener are registered after the panel renders;
+        // a click sent before the pending marker clears would reach no handler.
+        await Expect(menu).Not.ToHaveAttributeAsync("data-flare-menu-pending", "");
 
         await page.Mouse.ClickAsync(5, 5);
         await Expect(menu).ToHaveCountAsync(0);
@@ -85,6 +90,7 @@ public sealed class TabsFoldTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
+        await BrowserReady.WaitAsync(page);
         // Wait for the app to render before measuring; a count assertion on an element that should be
         // absent passes vacuously against an empty page.
         await Expect(page.Locator($"#scrolling .{Css.Classes.Tabs.Bar}")).ToBeVisibleAsync();
@@ -109,6 +115,7 @@ public sealed class TabsFoldTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator($"#vertical .{Css.Classes.Tabs.More}")).ToBeVisibleAsync();
         await Expect(page.Locator($"#vertical .{Css.Classes.Tabs.Item}[data-flare-tabs-hidden]").First)
             .ToHaveCountAsync(1);
@@ -121,6 +128,7 @@ public sealed class TabsFoldTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
+        await BrowserReady.WaitAsync(page);
         var section = page.Locator("#fold");
         var more = section.Locator($".{Css.Classes.Tabs.More}");
         await Expect(more).ToBeVisibleAsync();
@@ -137,6 +145,7 @@ public sealed class TabsFoldTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fold");
 
+        await BrowserReady.WaitAsync(page);
         var section = page.Locator("#fold");
         await Expect(section.Locator($".{Css.Classes.Tabs.More}")).ToBeVisibleAsync();
         await SetTabWidthsAsync(section, 30, 160);

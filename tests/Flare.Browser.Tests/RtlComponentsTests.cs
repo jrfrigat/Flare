@@ -21,7 +21,7 @@ public sealed class RtlComponentsTests(BrowserFixture fixture) : IClassFixture<B
         await page.GotoAsync($"{fixture.BaseUrl}/rtl-components");
         await page.WaitForFunctionAsync(
             $"() => getComputedStyle(document.documentElement).getPropertyValue('{Css.Tokens.Spacing.S4}').trim() !== ''");
-        await page.EvaluateAsync("() => document.fonts.ready");
+        await BrowserReady.WaitAsync(page);
 
         var rtlPrev = page.Locator("#rtl-pagination button[aria-label='Previous page']");
         var rtlNext = page.Locator("#rtl-pagination button[aria-label='Next page']");

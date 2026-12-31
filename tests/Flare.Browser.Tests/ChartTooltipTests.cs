@@ -28,6 +28,7 @@ public sealed class ChartTooltipTests(BrowserFixture fixture) : IClassFixture<Br
         await page.GetByRole(AriaRole.Combobox, new() { Name = "Mode", Exact = true }).SelectOptionAsync(dark ? "Dark" : "Light");
         await page.GetByRole(AriaRole.Combobox, new() { Name = "Chart type", Exact = true }).SelectOptionAsync(type);
         await Expect(page.Locator("[data-flare-theme]")).ToHaveAttributeAsync("data-flare-theme", theme);
+        await BrowserReady.WaitAsync(page);
         var chart = page.GetByTestId("subject");
         await chart.EvaluateAsync("el => {el.style.transform='scale(.8)';el.style.transformOrigin='top left';}");
         await chart.ScrollIntoViewIfNeededAsync();

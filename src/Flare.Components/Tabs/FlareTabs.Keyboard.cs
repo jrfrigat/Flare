@@ -36,6 +36,7 @@ public partial class FlareTabs
     // and the arrows, Home, End and Delete stayed dead for the life of the page.
     private async Task RegisterKeyboardAsync()
     {
+        var wasRegistered = _jsKeyboardRegistered;
         try
         {
             await Ui.RegisterTabKeyboardAsync(_barRef, _dotNetRef!);
@@ -45,6 +46,12 @@ public partial class FlareTabs
         catch (InvalidOperationException) { _jsKeyboardRegistered = false; }
         catch (JSDisconnectedException) { _jsKeyboardRegistered = false; }
         catch (JSException) { _jsKeyboardRegistered = false; }
+
+        // The marker is part of the markup: a child tab render can land while the module call is in
+        // flight, so the bar has to re-render after the outcome is known or it keeps reporting the
+        // C# fallback even though the module owns the keyboard.
+        if (_jsKeyboardRegistered != wasRegistered)
+            StateHasChanged();
 
         if (!_jsKeyboardRegistered && _keyboardRegistrationAttempts == 0)
         {

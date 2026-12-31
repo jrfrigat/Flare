@@ -19,6 +19,7 @@ public sealed class NavRailAccessibleNameTests(BrowserFixture fixture) : IClassF
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/nav-rail");
 
+        await BrowserReady.WaitAsync(page);
         var link = page.GetByRole(AriaRole.Link, new() { Name = "Dashboard", Exact = true });
         await Expect(link).ToBeVisibleAsync();
         await Expect(link).ToHaveAccessibleNameAsync("Dashboard");

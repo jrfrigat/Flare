@@ -25,6 +25,7 @@ public sealed class SelectClearLayoutTests(BrowserFixture fixture) : IClassFixtu
         var page = await context.NewPageAsync();
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.GotoAsync($"{fixture.BaseUrl}/select-layout");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("[data-testid=wide-plain]")).ToBeVisibleAsync();
         return page;
     }

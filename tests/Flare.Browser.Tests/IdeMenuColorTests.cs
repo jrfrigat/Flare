@@ -36,6 +36,8 @@ public sealed class IdeMenuColorTests(BrowserFixture fixture) : IClassFixture<Br
         page.SetDefaultTimeout(8000);
         await page.GotoAsync($"{fixture.BaseUrl}/ide-menu-colors/{theme}/{mode}");
 
+
+        await BrowserReady.WaitAsync(page);
         var root = page.Locator($".ide-menu-colors.{Css.Classes.Theme.ForTheme(theme)}.{Css.Classes.Theme.Mode(mode == "dark")}");
         await Expect(root).ToBeVisibleAsync();
         await page.WaitForFunctionAsync(

@@ -28,6 +28,8 @@ public sealed class CommandColorTests(BrowserFixture fixture) : IClassFixture<Br
         page.SetDefaultTimeout(8000);
         await page.GotoAsync($"{fixture.BaseUrl}/command-colors/{theme}/{mode}");
 
+
+        await BrowserReady.WaitAsync(page);
         var modeClass = Css.Classes.Theme.Mode(mode == "dark");
         var root = page.Locator($".command-colors.{Css.Classes.Theme.ForTheme(theme)}.{modeClass}");
         await Expect(root).ToBeVisibleAsync();
@@ -62,8 +64,10 @@ public sealed class CommandColorTests(BrowserFixture fixture) : IClassFixture<Br
 
         await root.Locator("#menu-command").ClickAsync();
         await Expect(root.GetByRole(AriaRole.Menuitem, new() { Name = "Refresh" })).ToHaveCSSAsync("color", neutralText);
+        var otherMenu = root.GetByRole(AriaRole.Menu, new() { Name = "Other commands" });
+        await Expect(otherMenu).Not.ToHaveAttributeAsync("data-flare-menu-pending", string.Empty);
         await page.Keyboard.PressAsync("Escape");
-        await root.GetByRole(AriaRole.Menu, new() { Name = "Other commands" }).WaitForAsync(new() { State = WaitForSelectorState.Hidden });
+        await otherMenu.WaitForAsync(new() { State = WaitForSelectorState.Hidden });
         await page.Mouse.MoveAsync(0, 0);
 
         var neutralFill = root.Locator("#neutral-fill-reference");

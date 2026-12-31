@@ -19,6 +19,7 @@ public sealed class SkeletonSizeTests(BrowserFixture fixture) : IClassFixture<Br
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/skeleton-size");
 
+        await BrowserReady.WaitAsync(page);
         // The exact height is the theme's call (the token references its spacing scale), so the fact is
         // that the bare skeleton draws at all, fills the container, and shares the default with a
         // width-only one.

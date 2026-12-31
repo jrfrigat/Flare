@@ -130,6 +130,8 @@ public sealed class DialogTopLayerTests(BrowserFixture fixture) : IClassFixture<
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dialog-top-layer");
+
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#open-dialog")).ToBeVisibleAsync();
         // The overlay module is evaluated on the first interop call; importing it waits for the same
         // module so a click cannot arrive before its exports exist.

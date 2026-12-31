@@ -18,11 +18,9 @@ public sealed class SplitButtonSpecTests(BrowserFixture fixture) : IClassFixture
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/split-button-spec");
         await page.WaitForSelectorAsync(MdMain);
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The theme application animates the outer corner to the container shape (56 / 2 = 28).
-        await page.WaitForFunctionAsync("""
-            sel => Math.abs(parseFloat(getComputedStyle(document.querySelector(sel)).borderTopLeftRadius) - 28) < 0.6
-            """, MdMain);
+        await WaitForCornerAsync(page, MdMain, "borderTopLeftRadius", 28);
 
         var rest = await page.EvaluateAsync<double[]>("""
             ([mdSel, xsSel]) => {
@@ -41,9 +39,7 @@ public sealed class SplitButtonSpecTests(BrowserFixture fixture) : IClassFixture
         Assert.InRange(rest[4], 3.4, 4.6);    // xs seam at rest = 4
 
         await page.Locator(MdMain).HoverAsync();
-        await page.WaitForFunctionAsync("""
-            sel => Math.abs(parseFloat(getComputedStyle(document.querySelector(sel)).borderTopRightRadius) - 12) < 0.6
-            """, MdMain);
+        await WaitForCornerAsync(page, MdMain, "borderTopRightRadius", 12);
         var hovered = await ReadCorners(page, MdMain);
         Assert.InRange(hovered[0], 11.4, 12.6);  // md seam on hover = 12
         Assert.InRange(hovered[1], 27.4, 28.6);  // outer end stays round
@@ -51,6 +47,7 @@ public sealed class SplitButtonSpecTests(BrowserFixture fixture) : IClassFixture
         await page.Mouse.DownAsync();
         try
         {
+            await WaitForCornerAsync(page, MdMain, "borderTopRightRadius", 12);
             var pressed = await ReadCorners(page, MdMain);
             Assert.InRange(pressed[0], 11.4, 12.6);  // md seam on press = 12
             Assert.InRange(pressed[1], 27.4, 28.6);  // outer end stays round
@@ -61,9 +58,7 @@ public sealed class SplitButtonSpecTests(BrowserFixture fixture) : IClassFixture
         }
 
         await page.Locator(XsMain).HoverAsync();
-        await page.WaitForFunctionAsync("""
-            sel => Math.abs(parseFloat(getComputedStyle(document.querySelector(sel)).borderTopRightRadius) - 8) < 0.6
-            """, XsMain);
+        await WaitForCornerAsync(page, XsMain, "borderTopRightRadius", 8);
         var xsHovered = await ReadCorners(page, XsMain);
         Assert.InRange(xsHovered[0], 7.4, 8.6);   // xs seam on hover = 8
         Assert.InRange(xsHovered[1], 15.4, 16.6); // outer end = height / 2
@@ -87,7 +82,7 @@ public sealed class SplitButtonSpecTests(BrowserFixture fixture) : IClassFixture
         await page.GotoAsync($"{fixture.BaseUrl}/split-button-spec");
         await page.WaitForSelectorAsync(
             $".{Css.Classes.Theme.ForTheme(theme)}.{Css.Classes.Theme.ForPalette(palette)} #button-filled");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The theme applies after the first render, so the paint transitions into place. Wait until the
         // plain filled button, the menu button and both split halves all carry the variant's own primary
         // fill and on-primary content.
@@ -113,6 +108,17 @@ public sealed class SplitButtonSpecTests(BrowserFixture fixture) : IClassFixture
             }
             """);
     }
+
+    // A spring-shaped radius overshoots its target before settling; the value is ready only once the
+    // element's own transitions have finished.
+    private static Task WaitForCornerAsync(IPage page, string selector, string property, double expected) =>
+        page.WaitForFunctionAsync("""
+            ([sel, prop, expected]) => {
+                const el = document.querySelector(sel);
+                if (!el || el.getAnimations().some(a => a.playState === 'running')) return false;
+                return Math.abs(parseFloat(getComputedStyle(el)[prop]) - expected) <= 0.05;
+            }
+            """, new object[] { selector, property, expected });
 
     private static async Task<double[]> ReadCorners(IPage page, string selector) =>
         await page.EvaluateAsync<double[]>("""

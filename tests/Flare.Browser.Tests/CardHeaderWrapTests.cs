@@ -18,6 +18,7 @@ public sealed class CardHeaderWrapTests(BrowserFixture fixture) : IClassFixture<
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = width, Height = 800 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/card-header");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#long-card")).ToBeVisibleAsync();
 
         // [title client, title scroll, subtitle client, subtitle scroll, avatar, action, card right, action right]
@@ -42,6 +43,7 @@ public sealed class CardHeaderWrapTests(BrowserFixture fixture) : IClassFixture<
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 360, Height = 800 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/card-header");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#prose-card")).ToBeVisibleAsync();
 
         // Every line break of the rendered title falls on a space: no word is split.

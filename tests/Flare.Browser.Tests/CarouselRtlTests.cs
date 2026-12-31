@@ -18,6 +18,7 @@ public sealed class CarouselRtlTests(BrowserFixture fixture) : IClassFixture<Bro
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/carousel-rtl");
+        await BrowserReady.WaitAsync(page);
         // The theme injects the carousel tokens after the first paint; the arrows are positioned by
         // --flare-carousel-arrow-inset, so measuring before it is live puts both at their static spot.
         await page.WaitForFunctionAsync(

@@ -182,8 +182,10 @@ public partial class FlareDateTimePicker
     // its awaited selection read in an older generation is stale and drops its result.
     private int _editGeneration;
     // Caret position to restore after the next render (an auto-separator rewrite moved it to the end);
-    // -1 when there is nothing to restore.
+    // -1 when there is nothing to restore. Raw is the input event's text that produced it, so a delayed
+    // restore can tell that the control has already taken a newer keystroke.
     private int _pendingCaret = -1;
+    private string? _pendingCaretRaw;
 
     // A calendar whose months are not the Gregorian grid's is swapped for Gregorian.
     // The culture on the calendar the picker shows and writes dates on.
@@ -281,7 +283,11 @@ public partial class FlareDateTimePicker
         var caretDigits = await MaskedCaret.DigitsBeforeAsync(ElementJs, _inputEl, raw);
         if (generation != _editGeneration || Disabled || ReadOnly || !AllowInput) return;
         _text = MaskDateTime(raw);
-        if (caretDigits >= 0) _pendingCaret = MaskedInput.CaretAfterDigit(_text, caretDigits);
+        if (caretDigits >= 0)
+        {
+            _pendingCaret = MaskedInput.CaretAfterDigit(_text, caretDigits);
+            _pendingCaretRaw = raw;
+        }
         if (_text.Length == _editLength && TryParse(_text, out var dt) && IsAllowed(dt))
             await CommitValue(dt);
     }
@@ -508,10 +514,12 @@ public partial class FlareDateTimePicker
         if (_pendingCaret >= 0)
         {
             var caret = _pendingCaret;
+            var raw = _pendingCaretRaw;
             _pendingCaret = -1;
+            _pendingCaretRaw = null;
             // Only restore while the field still holds focus: the selection read is awaited, so the user may
             // have left the field meanwhile, and pulling focus back onto it would be wrong.
-            if (_focused) await MaskedCaret.RestoreAsync(ElementJs, _inputEl, _text, caret);
+            if (_focused) await MaskedCaret.RestoreAsync(ElementJs, _inputEl, _text, caret, raw);
         }
 
         // The popup is a modal dialog: the cursor day takes focus on open. An inline picker is part of the

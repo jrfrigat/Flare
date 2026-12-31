@@ -72,6 +72,7 @@ public sealed class BackdropDismissalTests(BrowserFixture fixture) : IClassFixtu
         await page.SetViewportSizeAsync(900, 700);
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.GotoAsync($"{fixture.BaseUrl}/backdrop-dismissal");
+        await BrowserReady.WaitAsync(page);
         await page.EvaluateAsync("() => import('./_content/Flare.Components/js/flare-theme.js')");
         await page.Locator($"#open-{kind}").ClickAsync();
         await Expect(page.Locator("#active")).ToHaveTextAsync(kind);

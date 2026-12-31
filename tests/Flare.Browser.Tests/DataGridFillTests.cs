@@ -19,8 +19,7 @@ public sealed class DataGridFillTests(BrowserFixture fixture) : IClassFixture<Br
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-fill");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         return (context, page);
     }
 

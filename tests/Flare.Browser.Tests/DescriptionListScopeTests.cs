@@ -19,6 +19,7 @@ public sealed class DescriptionListScopeTests(BrowserFixture fixture) : IClassFi
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/description-list-scope");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             $"() => document.querySelector('#outer-2 > dt') !== null"
             + $" && getComputedStyle(document.querySelector('#outer-2 > dt')).backgroundColor !== '{Transparent}'");

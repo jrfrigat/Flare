@@ -36,6 +36,7 @@ public sealed class TabsHeaderZonesTests(BrowserFixture fixture) : IClassFixture
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 900, Height = 600 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-header-zones");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("[role=tab]").First).ToBeVisibleAsync();
 
         var failures = new List<string>();

@@ -257,6 +257,7 @@ public sealed partial class TimePickerScrollTests(BrowserFixture fixture) : ICla
             if (route == "/date") await page.WaitForFunctionAsync("window.flareTestReady === true");
             await page.GetByLabel("Theme").SelectOptionAsync(theme);
             await Expect(page.Locator("[data-flare-theme]")).ToHaveAttributeAsync("data-flare-theme", theme);
+            await BrowserReady.WaitAsync(page);
             await test(page);
             Assert.Empty(errors);
             await context.Tracing.StopAsync();

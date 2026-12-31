@@ -20,7 +20,7 @@ public sealed class LayoutMotionTests(BrowserFixture fixture) : IClassFixture<Br
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.GotoAsync($"{fixture.BaseUrl}/layout-motion");
         await page.WaitForSelectorAsync("#surface-panel");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             $"() => getComputedStyle(document.querySelector('.{DrawerInner}')).position === 'absolute'");
 

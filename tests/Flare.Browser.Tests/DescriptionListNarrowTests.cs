@@ -18,6 +18,7 @@ public sealed class DescriptionListNarrowTests(BrowserFixture fixture) : IClassF
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/description-list-narrow");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#dl")).ToHaveCSSAsync("display", "grid");
 
         await AssertFitsAsync(page, "320px");

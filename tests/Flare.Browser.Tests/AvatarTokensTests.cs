@@ -18,6 +18,7 @@ public sealed class AvatarTokensTests(BrowserFixture fixture) : IClassFixture<Br
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/avatar-tokens");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#md")).ToHaveCSSAsync("width", "40px");
 
         await Expect(page.Locator("#xs")).ToHaveCSSAsync("width", "24px");

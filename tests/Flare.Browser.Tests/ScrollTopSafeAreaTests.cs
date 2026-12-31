@@ -19,6 +19,8 @@ public sealed class ScrollTopSafeAreaTests(BrowserFixture fixture) : IClassFixtu
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/scroll-top-safe-area");
+
+        await BrowserReady.WaitAsync(page);
         var button = page.Locator($".{Css.Classes.Scroll.Top}");
         await Expect(button).ToHaveCountAsync(1);
         await Expect(button).ToHaveCSSAsync("position", "fixed");

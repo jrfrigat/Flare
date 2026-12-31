@@ -75,6 +75,7 @@ public sealed class DialogCloseGuardBrowserTests(BrowserFixture fixture) : IClas
         await page.SetViewportSizeAsync(900, 700);
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.GotoAsync($"{fixture.BaseUrl}/dialog-guard");
+        await BrowserReady.WaitAsync(page);
         await page.EvaluateAsync("() => import('./_content/Flare.Components/js/flare-theme.js')");
         await page.Locator($"#open-{mode}").ClickAsync();
         await Expect(page.Locator("#guard-name")).ToBeVisibleAsync();

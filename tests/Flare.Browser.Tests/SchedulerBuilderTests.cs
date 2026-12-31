@@ -29,11 +29,28 @@ public sealed class SchedulerBuilderTests(BrowserFixture fixture) : IClassFixtur
         await title.FillAsync("Unsaved draft");
         await title.PressAsync("ArrowLeft");
         var caret = await title.EvaluateAsync<int>("e => e.selectionStart");
+        await title.EvaluateAsync("e => window.__schedTitle = e");
         await title.PressAsync("Control+Alt+l");
         title = page.GetByRole(AriaRole.Textbox, new() { Name = "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435", Exact = true });
         await Expect(title).ToHaveValueAsync("Unsaved draft");
         await Expect(title).ToBeFocusedAsync();
-        Assert.Equal(caret, await title.EvaluateAsync<int>("e => e.selectionStart"));
+        var actualCaret = await title.EvaluateAsync<int>("e => e.selectionStart");
+        if (actualCaret != caret)
+        {
+            var dump = await page.EvaluateAsync<string>("""
+                () => {
+                    const e = window.__schedTitle;
+                    return JSON.stringify({
+                        same: document.activeElement === e,
+                        connected: e.isConnected,
+                        value: e.value,
+                        caret: e.selectionStart,
+                        active: document.activeElement?.outerHTML?.slice(0, 160),
+                    });
+                }
+                """);
+            Assert.Fail($"Caret expected {caret}, actual {actualCaret}: {dump}");
+        }
         await page.GetByRole(AriaRole.Button, new() { Name = "\u041e\u0442\u043c\u0435\u043d\u0430", Exact = true }).ClickAsync();
         await Expect(page.GetByRole(AriaRole.Dialog)).ToHaveCountAsync(0);
         await Expect(page.Locator("#original")).ToHaveTextAsync("Planning");

@@ -72,6 +72,7 @@ public sealed class SchedulerInteractionTests(BrowserFixture fixture, ITestOutpu
         page.Console += (_, message) => { if (message.Type == "error") output.WriteLine(message.Text); };
         page.PageError += (_, error) => output.WriteLine(error);
         await page.GotoAsync($"{fixture.BaseUrl}/scheduler");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator($".{Css.Classes.Scheduler.EventBody}")).ToHaveTextAsync("Planning");
         await Expect(page.Locator(".flare-scheduler__slot[data-flare-tree-index='0']")).ToHaveCSSAsync("height", "40px");
         await ListenerWait.ForAsync(page, $".{Css.Classes.Drag.Context}", "pointerdown");

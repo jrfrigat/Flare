@@ -30,6 +30,7 @@ public sealed class TextScaleBottomNavTests(BrowserFixture fixture) : IClassFixt
         await page.GotoAsync($"{fixture.BaseUrl}/text-scale-bottomnav?theme={theme}");
         await Expect(page.Locator(BarSelector)).ToBeVisibleAsync();
         await Expect(page.Locator($".{Css.Classes.Theme.Root}")).ToHaveAttributeAsync("data-flare-theme", theme);
+        await BrowserReady.WaitAsync(page);
 
         await page.EvaluateAsync($"document.documentElement.style.fontSize = '{textScale}%'");
         if (lineHeight is not null)

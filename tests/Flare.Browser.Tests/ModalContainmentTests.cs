@@ -120,8 +120,24 @@ public sealed class ModalContainmentTests(BrowserFixture fixture) : IClassFixtur
         await Expect(overlay).ToBeVisibleAsync();
         Assert.Null(await overlay.GetAttributeAsync("popover"));
 
-        var host = await BoxAsync(page, "#absolute-host");
-        var box = await BoxAsync(page, AbsoluteOverlay);
+        // Read both boxes in one frame so a late font or layout shift cannot move one between reads.
+        var rects = await page.EvaluateAsync<JsonElement>("""
+            (selector) => {
+                const box = el => {
+                    const r = el.getBoundingClientRect();
+                    return { x: r.x, y: r.y, width: r.width, height: r.height };
+                };
+                return { host: box(document.querySelector('#absolute-host')), overlay: box(document.querySelector(selector)) };
+            }
+            """, AbsoluteOverlay);
+        var host = new Box(rects.GetProperty("host").GetProperty("x").GetDouble(),
+            rects.GetProperty("host").GetProperty("y").GetDouble(),
+            rects.GetProperty("host").GetProperty("width").GetDouble(),
+            rects.GetProperty("host").GetProperty("height").GetDouble());
+        var box = new Box(rects.GetProperty("overlay").GetProperty("x").GetDouble(),
+            rects.GetProperty("overlay").GetProperty("y").GetDouble(),
+            rects.GetProperty("overlay").GetProperty("width").GetDouble(),
+            rects.GetProperty("overlay").GetProperty("height").GetDouble());
         Assert.InRange(Math.Abs(box.X - host.X), 0, 1);
         Assert.InRange(Math.Abs(box.Y - host.Y), 0, 1);
         Assert.InRange(Math.Abs(box.Width - host.Width), 0, 1);
@@ -133,6 +149,7 @@ public sealed class ModalContainmentTests(BrowserFixture fixture) : IClassFixtur
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/modal-containment");
         await Expect(page.Locator("#open-drawer")).ToBeVisibleAsync();
+        await BrowserReady.WaitAsync(page);
         // The overlay module is evaluated on the first interop call; importing it waits for the same
         // module so a click cannot arrive before its exports exist.
         await page.EvaluateAsync("() => import('./_content/Flare.Components/js/flare-overlay.js')");

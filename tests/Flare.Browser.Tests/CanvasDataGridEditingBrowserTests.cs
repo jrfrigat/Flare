@@ -24,7 +24,7 @@ public sealed class CanvasDataGridEditingBrowserTests(BrowserFixture fixture) : 
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}{route}");
         await page.WaitForSelectorAsync("#canvas-grid .flare-canvas-grid");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "() => { const c = document.querySelector('#canvas-grid [data-flare-cgd-canvas]');" +
             " const s = document.querySelector('#canvas-grid [data-flare-cgd-spacer]');" +
@@ -156,6 +156,11 @@ public sealed class CanvasDataGridEditingBrowserTests(BrowserFixture fixture) : 
         var editors = page.Locator("#canvas-grid [data-flare-cgd-editor-cell]");
         await Expect(editors).ToHaveCountAsync(3);
         await Expect(page.Locator("#canvas-grid [data-flare-cgd-editor-bar]")).ToBeVisibleAsync();
+        // The renderer positions the overlay editors on its next paint after Blazor inserts them.
+        await page.WaitForFunctionAsync("""
+            sel => { const el = document.querySelector(sel);
+                return !!el && el.style.left !== '' && el.style.width !== '' && el.style.visibility === 'visible'; }
+            """, CellSelector(0, 1));
 
         var firstBox = await page.Locator(CellSelector(0, 1)).BoundingBoxAsync();
         Assert.NotNull(firstBox);

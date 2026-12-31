@@ -15,7 +15,7 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/layout-spec");
         await page.WaitForSelectorAsync("#inset-divider");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The insets exist only once the theme has emitted its tokens; before that the var() resolves
         // to the property's initial value.
         await page.WaitForFunctionAsync(
@@ -43,7 +43,7 @@ public sealed class LayoutSpecTests(BrowserFixture fixture) : IClassFixture<Brow
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/card-activation");
         await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("fluent2")} #selectable-card");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         var card = page.Locator("#selectable-card");
         // The medium Fluent card is 4px; the outline appearance has no container and a stroke1 frame.

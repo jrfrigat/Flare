@@ -21,7 +21,7 @@ public sealed class CanvasDataGridSelectionBrowserTests(BrowserFixture fixture) 
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/canvas-datagrid");
         await page.WaitForSelectorAsync("#canvas-grid .flare-canvas-grid");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "() => { const c = document.querySelector('#canvas-grid [data-flare-cgd-canvas]');" +
             " const s = document.querySelector('#canvas-grid [data-flare-cgd-spacer]');" +

@@ -23,6 +23,7 @@ public sealed class SizeGridTests(BrowserFixture fixture) : IClassFixture<Browse
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/size-grid");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator($"#size-grid-{theme}")).ToBeVisibleAsync();
 
         await AssertGridAsync(page, theme, [xs, sm, md, lg, xl]);
@@ -41,6 +42,7 @@ public sealed class SizeGridTests(BrowserFixture fixture) : IClassFixture<Browse
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/size-grid");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator($"#size-grid-{theme}")).ToBeVisibleAsync();
 
         var steps = new[] { "xs", "sm", "md", "lg", "xl" };

@@ -26,7 +26,27 @@ public sealed class KanbanVirtualTests(BrowserFixture fixture) : IClassFixture<B
         await page.Keyboard.PressAsync("Space");
         await Expect(page.Locator("#first-index")).ToHaveTextAsync("299");
         await Expect(source).ToBeFocusedAsync();
-        Assert.True(await page.Locator("[data-flare-drop='todo'] [data-flare-drag]").CountAsync() < 60);
+        // The column stays virtualized after the move. Its adaptive scroll cushion may legitimately hold
+        // more than a resting overscan window right after the drag, so check the window itself rather
+        // than a fixed row count that depends on how fast the recentre render landed.
+        var virtualized = await page.EvaluateAsync<int[]>("""
+            () => {
+                const list = document.querySelector("[data-flare-drop='todo'] .flare-kanban__cards");
+                const before = list?.querySelector('[data-flare-virtual-spacer="before"]');
+                const after = list?.querySelector('[data-flare-virtual-spacer="after"]');
+                return [
+                    list ? list.querySelectorAll('[data-flare-drag]').length : -1,
+                    Number(before?.dataset.flareWindowTotal || 0),
+                    before ? 1 : 0,
+                    after ? 1 : 0,
+                ];
+            }
+            """);
+        Assert.Equal(500, virtualized[1]);
+        Assert.True(virtualized[0] > 0 && virtualized[0] < virtualized[1],
+            $"The virtualized column rendered {virtualized[0]} of {virtualized[1]} cards.");
+        Assert.Equal(1, virtualized[2]);
+        Assert.Equal(1, virtualized[3]);
     }
 
     [Fact]
@@ -74,6 +94,7 @@ public sealed class KanbanVirtualTests(BrowserFixture fixture) : IClassFixture<B
         await page.WaitForFunctionAsync(
             "() => parseFloat(getComputedStyle(document.querySelector('[data-flare-drag=d0]')).paddingTop) > 0");
         await BrowserFonts.WaitAsync(page.Locator("#board"));
+        await ListenerWait.ForAsync(page, $".{Css.Classes.Drag.Context}:has(#board)", "pointerdown");
 
         await page.EvaluateAsync(@"() => {
             const list = document.querySelector('[data-flare-drop=""todo""] .flare-kanban__cards');

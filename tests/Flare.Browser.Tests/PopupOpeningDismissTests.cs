@@ -31,6 +31,7 @@ public sealed class PopupOpeningDismissTests(BrowserFixture fixture) : IClassFix
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-filter");
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"button.{Css.Classes.DataGrid.FilterTrigger}").First;
         var menu = page.Locator($".{Css.Classes.DataGrid.FilterMenu}");
         await trigger.ClickAsync();

@@ -19,6 +19,7 @@ public sealed class OnThisPageRefreshTests(BrowserFixture fixture) : IClassFixtu
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/on-this-page-refresh");
+        await BrowserReady.WaitAsync(page);
         var links = page.Locator($".{Css.Classes.TableOfContents.Link}");
 
         // Only headings inside the named root count - the page's own "Outside" heading stays out.

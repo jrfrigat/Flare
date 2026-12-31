@@ -21,6 +21,8 @@ public sealed class TabsFallbackSequenceTests(BrowserFixture fixture) : IClassFi
         await page.RouteAsync("**/flare-ui.js*", route => route.AbortAsync());
 
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fallback");
+
+        await BrowserReady.WaitAsync(page);
         var first = page.GetByRole(AriaRole.Tab, new() { Name = "One", Exact = true });
         await Expect(first).ToBeVisibleAsync();
         var bar = page.Locator($"[role=tablist]");
@@ -49,6 +51,8 @@ public sealed class TabsFallbackSequenceTests(BrowserFixture fixture) : IClassFi
         var page = await context.NewPageAsync();
 
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fallback");
+
+        await BrowserReady.WaitAsync(page);
         var first = page.GetByRole(AriaRole.Tab, new() { Name = "One", Exact = true });
         await Expect(first).ToBeVisibleAsync();
         await Expect(page.Locator($"[role=tablist]")).Not.ToHaveAttributeAsync("data-flare-keyboard-fallback", "true");

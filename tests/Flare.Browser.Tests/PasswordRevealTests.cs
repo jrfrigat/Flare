@@ -14,6 +14,7 @@ public sealed class PasswordRevealTests(BrowserFixture fixture) : IClassFixture<
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/password-reveal");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#normal input")).ToBeVisibleAsync();
         return page;
     }

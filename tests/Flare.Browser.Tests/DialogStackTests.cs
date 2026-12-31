@@ -133,6 +133,7 @@ public sealed class DialogStackTests(BrowserFixture fixture) : IClassFixture<Bro
         var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dialog-stack");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#new")).ToBeVisibleAsync();
         // The overlay module remembers focus from the moment it is evaluated, which an app starts at start-up; a
         // test reaches the first button sooner than a person could. Importing the same URL waits for that module.

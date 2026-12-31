@@ -17,6 +17,7 @@ public sealed class VsChromeTests(BrowserFixture fixture) : IClassFixture<Browse
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/vs-chrome");
+        await BrowserReady.WaitAsync(page);
         // The scope applies its theme and palette after the first paint, and the button colours
         // transition; read the computed values only once both have settled.
         await page.WaitForFunctionAsync(

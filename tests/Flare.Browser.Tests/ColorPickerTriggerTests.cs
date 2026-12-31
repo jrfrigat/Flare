@@ -20,6 +20,7 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
 
+        await BrowserReady.WaitAsync(page);
         var row = page.Locator($"#cp-grid .cp-row[data-size={size}]");
         var trigger = row.Locator($".{Css.Classes.Colorpicker.Trigger}");
         var reference = row.Locator("button").Last;
@@ -40,6 +41,7 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
 
+        await BrowserReady.WaitAsync(page);
         var row = page.Locator("#cp-grid .cp-row[data-size=text]");
         var trigger = row.Locator($".{Css.Classes.Colorpicker.Trigger}");
         var reference = row.Locator("button").Last;
@@ -57,6 +59,7 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
 
+        await BrowserReady.WaitAsync(page);
         var smallSwatch = page.Locator($"#cp-sm .{Css.Classes.Colorpicker.TriggerSwatch}");
         var largeSwatch = page.Locator($"#cp-xl .{Css.Classes.Colorpicker.TriggerSwatch}");
         await SwatchesSettleAsync(smallSwatch, largeSwatch);
@@ -69,6 +72,7 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
 
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"#cp-md .{Css.Classes.Colorpicker.Trigger}");
         await Expect(trigger).ToHaveAttributeAsync("aria-haspopup", "dialog");
         await Expect(trigger).ToHaveAttributeAsync("aria-expanded", "false");
@@ -86,6 +90,7 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
 
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"#cp-md .{Css.Classes.Colorpicker.Trigger}");
         var panel = page.Locator($"#cp-md [role=dialog]");
         await trigger.ClickAsync();
@@ -112,6 +117,7 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
 
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"#cp-contained .{Css.Classes.Colorpicker.Trigger}");
         await Expect(trigger).ToBeVisibleAsync();
         await trigger.ClickAsync();
@@ -130,6 +136,7 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
 
+        await BrowserReady.WaitAsync(page);
         var trigger = page.Locator($"#cp-md .{Css.Classes.Colorpicker.Trigger}");
         await trigger.ClickAsync();
         var panel = page.Locator("#cp-md [role=dialog]");

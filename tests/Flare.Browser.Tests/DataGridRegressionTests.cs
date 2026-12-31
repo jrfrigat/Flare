@@ -20,8 +20,7 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
         var page = await context.NewPageAsync();
         if (initScript is not null) await page.AddInitScriptAsync(initScript);
         await page.GotoAsync($"{fixture.BaseUrl}{route}");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         return (context, page);
     }
 
@@ -187,7 +186,7 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
         await grid.Locator($".{DataGrid.TdEditActions} button").First.ClickAsync();
         var editingRow = grid.Locator($"tbody tr.{DataGrid.RowEditing}");
         await Expect(editingRow).ToHaveCountAsync(1);
-        await page.WaitForTimeoutAsync(150); // let the table finish re-laying out the editors
+        await Expect(editingRow).ToBeVisibleAsync();
 
         AssertWidthsUnchanged(headers, await HeaderWidthsAsync(grid));
 
@@ -231,19 +230,25 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
 
         var grid = page.Locator($".{DataGrid.Root}");
         var rows = grid.Locator($"tbody tr.{DataGrid.Row}");
-        await Expect(rows).ToHaveCountAsync(25);
+        await page.WaitForFunctionAsync(
+            $"() => document.querySelectorAll('tbody tr.{DataGrid.Row}').length >= 25",
+            null, new() { Timeout = 20_000 });
 
-        // Two appends: the second one proves the observer is re-registered when the sentinel element
-        // is replaced by the appended page's render.
-        for (var expected = 50; expected <= 75; expected += 25)
+        // The first sentinel can already be visible while the loading placeholder is on screen, so
+        // the observer may append a second chunk before the first scroll. Each scroll must append at
+        // least one more chunk; the second scroll proves the observer was re-registered when the
+        // sentinel element was replaced by the first append's render.
+        for (var i = 0; i < 2; i++)
         {
+            var before = await rows.CountAsync();
             await grid.Locator($".{DataGrid.Wrapper}").EvaluateAsync(
                 "el => { el.scrollTop = el.scrollHeight; }");
             await page.WaitForFunctionAsync(
-                $"() => document.querySelectorAll('tbody tr.{DataGrid.Row}').length >= {expected}",
-                null, new() { Timeout = 20_000 });
-            await Expect(rows).ToHaveCountAsync(expected);
+                $"before => document.querySelectorAll('tbody tr.{DataGrid.Row}').length > before",
+                before, new() { Timeout = 20_000 });
         }
+        Assert.True(await rows.CountAsync() >= 75,
+            $"Infinite scroll only reached {await rows.CountAsync()} rows.");
     }
 
     [Fact]
@@ -312,6 +317,7 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
 
         var search = menu.Locator("input").First;
         await Expect(search).ToBeVisibleAsync();
+        await ListenerWait.ForAsync(page, $"#filter-reorder-grid .{Css.Classes.Drag.Context}", "pointerdown");
         await search.FillAsync("HelloWorld");
 
         // Drag across the input text from its end toward the start: text selection must win over the

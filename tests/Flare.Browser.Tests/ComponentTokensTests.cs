@@ -11,6 +11,7 @@ public sealed class ComponentTokensTests(BrowserFixture fixture) : IClassFixture
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/component-tokens");
+        await BrowserReady.WaitAsync(page);
         var canvas = page.Locator("#signature canvas");
         await ListenerWait.ForAsync(page, "#signature canvas", "pointerdown");
         await page.Locator("#ink").ClickAsync();
@@ -34,6 +35,7 @@ public sealed class ComponentTokensTests(BrowserFixture fixture) : IClassFixture
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/component-tokens");
+        await BrowserReady.WaitAsync(page);
         var bar = page.Locator($"#chart .{Css.Classes.Gantt.Bar}");
         await Expect(bar).ToBeVisibleAsync();
         await page.Locator("#base").ClickAsync();

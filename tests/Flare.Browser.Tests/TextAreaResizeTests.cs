@@ -13,6 +13,7 @@ public sealed class TextAreaResizeTests(BrowserFixture fixture) : IClassFixture<
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/textarea-autogrow");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#grow textarea")).ToBeVisibleAsync();
         return page;
     }

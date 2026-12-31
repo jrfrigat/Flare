@@ -14,10 +14,10 @@ public sealed class IconButtonSpecTests(BrowserFixture fixture) : IClassFixture<
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/icon-button-spec");
         await page.WaitForSelectorAsync("#icon-standard");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The selected shape is transitioned with the Expressive morph; wait for the theme to land.
         await page.WaitForFunctionAsync("""
-            () => Math.abs(parseFloat(getComputedStyle(document.querySelector('#icon-standard')).borderTopLeftRadius) - 16) < 0.6
+            () => { const el = document.querySelector('#icon-standard'); return el && !el.getAnimations().some(a => a.playState === 'running') && Math.abs(parseFloat(getComputedStyle(el).borderTopLeftRadius) - 16) < 0.6; }
             """);
 
         var values = await page.EvaluateAsync<string[]>("""

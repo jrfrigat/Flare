@@ -22,6 +22,7 @@ public sealed class DockTabFitTests(BrowserFixture fixture) : IClassFixture<Brow
 
         var bar = page.Locator($"#{id} [role=tablist]");
         await Expect(bar).ToBeVisibleAsync();
+        await BrowserReady.WaitAsync(page);
 
         var overflow = await bar.EvaluateAsync<bool>("el => el.scrollHeight > el.clientHeight + 1");
         Assert.False(overflow, $"{id} tab strip overflows vertically");

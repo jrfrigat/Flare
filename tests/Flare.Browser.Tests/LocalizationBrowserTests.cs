@@ -12,6 +12,7 @@ public sealed class LocalizationBrowserTests(BrowserFixture fixture) : IClassFix
         page.PageError += (_, message) => _errors.Add(message);
         page.Console += (_, message) => { if (message.Type == "error") _errors.Add(message.Text); };
         await page.GotoAsync($"{fixture.BaseUrl}/localization-test?ui={ui}");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#ui")).ToHaveTextAsync(ui);
         return page;
     }

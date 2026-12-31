@@ -16,7 +16,7 @@ public sealed class CanvasDataGridFilterMenuBrowserTests(BrowserFixture fixture)
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/canvas-datagrid-menu");
         await page.WaitForSelectorAsync("#canvas-grid .flare-canvas-grid");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "() => { const host = document.querySelector('#canvas-grid .flare-canvas-grid');" +
             " const c = host.querySelector('[data-flare-cgd-canvas]');" +

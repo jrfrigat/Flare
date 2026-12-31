@@ -23,6 +23,7 @@ public sealed class StepperLayoutTests(BrowserFixture fixture) : IClassFixture<B
         await page.GotoAsync($"{fixture.BaseUrl}/stepper?rtl={rtl}&russian={russian}");
         await page.GetByLabel("Theme", new() { Exact = true }).SelectOptionAsync(theme);
         await Expect(page.Locator("main")).ToHaveAttributeAsync("data-ready-theme", theme);
+        await BrowserReady.WaitAsync(page);
         foreach (var width in new[] { 280, 900 })
         foreach (var size in new[] { 24, 32, 48 })
         {

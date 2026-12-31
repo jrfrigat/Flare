@@ -19,6 +19,7 @@ public sealed class OverlayTokensTests(BrowserFixture fixture) : IClassFixture<B
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/overlay-tokens");
 
+        await BrowserReady.WaitAsync(page);
         // By default the overlay stands on the shared ladder's modal rung and dims like every other scrim.
         await page.WaitForFunctionAsync(
             $"() => getComputedStyle(document.documentElement).getPropertyValue('{Css.Tokens.Layer.Modal}').trim() !== ''");

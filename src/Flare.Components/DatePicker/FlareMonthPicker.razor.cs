@@ -100,6 +100,8 @@ public partial class FlareMonthPicker
     private bool _focused;
     private int _editGeneration;
     private int _pendingCaret = -1;
+    // Raw input that produced the pending caret, so a delayed restore leaves a newer edit alone.
+    private string? _pendingCaretRaw;
 
     private CultureInfo _culture => CalendarMath.PickerCulture(Culture ?? FormattingCulture, Calendar);
     private System.Globalization.Calendar _gridCalendar => CalendarMath.GridCalendar(_culture);
@@ -272,8 +274,10 @@ public partial class FlareMonthPicker
         if (_pendingCaret >= 0)
         {
             var caret = _pendingCaret;
+            var raw = _pendingCaretRaw;
             _pendingCaret = -1;
-            if (_focused) await MaskedCaret.RestoreAsync(ElementJs, _inputEl, _text, caret);
+            _pendingCaretRaw = null;
+            if (_focused) await MaskedCaret.RestoreAsync(ElementJs, _inputEl, _text, caret, raw);
         }
         if (Inline) return;
         await _popup.SyncAsync(_open, _fieldEl, _panelEl, null, _inputEl, AllowPicker ? _toggleEl : null,
@@ -303,7 +307,11 @@ public partial class FlareMonthPicker
         var caretDigits = await MaskedCaret.DigitsBeforeAsync(ElementJs, _inputEl, raw);
         if (generation != _editGeneration || Disabled || ReadOnly || !AllowInput) return;
         _text = MaskedInput.MaskByPattern(raw, _numericPattern);
-        if (caretDigits >= 0) _pendingCaret = MaskedInput.CaretAfterDigit(_text, caretDigits);
+        if (caretDigits >= 0)
+        {
+            _pendingCaret = MaskedInput.CaretAfterDigit(_text, caretDigits);
+            _pendingCaretRaw = raw;
+        }
         if (_text.Length == _numericPattern.Length && TryParseMonth(_text, out var first)) await CommitAsync(first);
     }
 

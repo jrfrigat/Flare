@@ -21,6 +21,8 @@ public sealed class TabsReorderTests(BrowserFixture fixture) : IClassFixture<Bro
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fallback");
+
+        await BrowserReady.WaitAsync(page);
         await WaitForKeyboardAsync(page);
 
         var first = page.GetByRole(AriaRole.Tab, new() { Name = "One", Exact = true });
@@ -39,6 +41,8 @@ public sealed class TabsReorderTests(BrowserFixture fixture) : IClassFixture<Bro
         var page = await context.NewPageAsync();
         await page.RouteAsync("**/flare-ui.js*", route => route.AbortAsync());
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fallback");
+
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("[role=tablist]")).ToHaveAttributeAsync("data-flare-keyboard-fallback", "true");
 
         await page.GetByRole(AriaRole.Tab, new() { Name = "One", Exact = true }).FocusAsync();

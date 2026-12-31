@@ -14,6 +14,7 @@
     @if (_open)
     {
         <div id="@_panelId" @ref="_panelEl" class="@Css.Classes.Menu.Panel @_anchorClass @_contextClass @_scrollClass" style="@_panelStyle" role="@_panelRole" tabindex="-1"
+             data-flare-menu-pending="@(_open && MenuBarContext is null && !_dismissRegistered ? "" : null)"
              aria-label="@AriaLabel" aria-activedescendant="@_focusedItem?.ItemId"
              @onkeydown="HandleMenuKeyDown" @onkeydown:preventDefault="_ownsKeyboard"
              @onkeydown:stopPropagation="@(ParentMenuContext is not null)">
@@ -247,6 +248,7 @@
             {
                 await Overlay.RegisterDismissAsync(_panelId + "-dismiss", _rootEl, _selfRef, nameof(CloseFromDismiss));
                 _dismissRegistered = true;
+                StateHasChanged();
             }
             catch (JSDisconnectedException) { }
             catch (JSException) { }

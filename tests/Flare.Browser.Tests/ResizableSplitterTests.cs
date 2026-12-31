@@ -18,10 +18,12 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/resizable-splitter");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "() => document.querySelector('#resizable-box [role=separator]')?.hasAttribute('aria-valuenow')");
 
         var handle = page.Locator("#resizable-box [role='separator']");
+        await ListenerWait.ForAsync(page, "#resizable-box [role=separator]", "keydown");
         await handle.FocusAsync();
         await page.Keyboard.PressAsync("End");
         await Expect(page.Locator($"#resizable-box .{Css.Classes.Resizable.Root}")).ToHaveCSSAsync("width", "300px");
@@ -42,25 +44,53 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/resizable-splitter");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "() => document.querySelector('#resizable-box [role=separator]')?.hasAttribute('aria-valuenow')");
 
         var splitter = page.Locator("#splitter-row [role='separator']");
         await splitter.HoverAsync();
-        await page.WaitForFunctionAsync(
-            "() => getComputedStyle(document.querySelector('#splitter-row [role=separator]')).backgroundColor !== 'rgba(0, 0, 0, 0)'");
-        var splitterHover = await page.EvaluateAsync<string>(
-            "() => getComputedStyle(document.querySelector('#splitter-row [role=separator]')).backgroundColor");
+        var splitterHover = await WaitForBackgroundAsync(splitter);
 
         var handle = page.Locator("#resizable-box [role='separator']");
         await handle.HoverAsync();
-        await page.WaitForFunctionAsync(
-            "expected => getComputedStyle(document.querySelector('#resizable-box [role=separator]')).backgroundColor === expected",
-            splitterHover);
-
-        var handleHover = await page.EvaluateAsync<string>(
-            "() => getComputedStyle(document.querySelector('#resizable-box [role=separator]')).backgroundColor");
+        var handleHover = await WaitForBackgroundAsync(handle, splitterHover);
         Assert.Equal(splitterHover, handleHover);
+    }
+
+    // A transparent computed color is reported as oklab(0 0 0 / 0) as well as rgba(0, 0, 0, 0), so
+    // compare real alpha and wait for the hover transition to settle before reading the paint.
+    private static async Task<string> WaitForBackgroundAsync(ILocator element, string? expected = null)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(5);
+        while (true)
+        {
+            var color = await element.EvaluateAsync<string>("""
+                (el, expected) => {
+                    const color = getComputedStyle(el).backgroundColor;
+                    let alpha = 0;
+                    if (color && color !== 'transparent') {
+                        const slash = color.match(/\/\s*([0-9.]+)(%?)\s*\)/);
+                        if (slash) alpha = slash[2] === '%' ? parseFloat(slash[1]) / 100 : parseFloat(slash[1]);
+                        else {
+                            const rgba = color.match(/^rgba?\(([^)]+)\)$/);
+                            if (rgba) {
+                                const parts = rgba[1].split(',').map(Number);
+                                alpha = parts.length === 4 ? parts[3] : 1;
+                            } else alpha = 1;
+                        }
+                    }
+                    if (!(alpha > 0)) return null;
+                    if (el.getAnimations().some(a => a.playState === 'running')) return null;
+                    if (expected !== null && color !== expected) return null;
+                    return color;
+                }
+                """, expected);
+            if (color is not null) return color;
+            if (DateTime.UtcNow > deadline)
+                throw new TimeoutException($"No settled background on {element} (expected {expected ?? "opaque"}).");
+            await Task.Delay(25);
+        }
     }
 
     [Fact]
@@ -72,10 +102,12 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/resizable-splitter");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             $"() => document.querySelector('#splitter-row [role=separator]')?.classList.contains('{Css.Classes.Splitter.Horizontal}')");
 
         var gutter = page.Locator("#splitter-row [role='separator']");
+        await ListenerWait.ForAsync(page, "#splitter-row [role=separator]", "keydown");
         await gutter.FocusAsync();
         await page.Keyboard.PressAsync("End");
 
@@ -94,11 +126,14 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/resizable-splitter");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             "() => document.querySelector('#resizable-box [role=separator]')?.hasAttribute('aria-valuenow')");
 
         var root = page.Locator($"#resizable-box .{Css.Classes.Resizable.Root}");
         var handle = page.Locator("#resizable-box [role='separator']");
+        await ListenerWait.ForAsync(page, "#resizable-box [role=separator]", "pointerdown");
+        await ListenerWait.ForAsync(page, "#resizable-box [role=separator]", "keydown");
 
         var box = await handle.BoundingBoxAsync();
         await page.Mouse.MoveAsync(box!.X + box.Width / 2, box.Y + box.Height / 2);
@@ -132,11 +167,14 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/resizable-splitter");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             $"() => document.querySelector('#splitter-row [role=separator]')?.classList.contains('{Css.Classes.Splitter.Horizontal}')");
 
         var gutter = page.Locator("#splitter-row [role='separator']");
         var size = page.Locator("#split-size");
+        await ListenerWait.ForAsync(page, "#splitter-row [role=separator]", "pointerdown");
+        await ListenerWait.ForAsync(page, "#splitter-row [role=separator]", "keydown");
 
         await gutter.FocusAsync();
         await page.Keyboard.PressAsync("Home");
@@ -170,6 +208,7 @@ public sealed class ResizableSplitterTests(BrowserFixture fixture) : IClassFixtu
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/splitter-scroll");
         await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("fluent2")} #splitter-columns [role=separator]");
+        await BrowserReady.WaitAsync(page);
 
         // Fluent UI 2 has a 0.5rem gutter; the old 24px hit area reached eight pixels into each neighbour.
         foreach (var (group, scroll, horizontal) in new[]

@@ -135,9 +135,7 @@ public sealed class DataGridWideVirtualWindowBrowserTests(BrowserFixture fixture
         var errors = new List<string>();
         page.PageError += (_, error) => errors.Add(error);
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-wide-virtual");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
-        await BrowserFonts.WaitAsync(page.Locator(Selector));
+        await BrowserReady.WaitAsync(page);
         await page.WaitForSelectorAsync($"#wide-grid tbody tr.{DataGrid.Row}");
         await WaitSettledAsync(page);
 
@@ -199,9 +197,7 @@ public sealed class DataGridWideVirtualWindowBrowserTests(BrowserFixture fixture
         var errors = new List<string>();
         page.PageError += (_, error) => errors.Add(error);
         await page.GotoAsync($"{fixture.BaseUrl}/datagrid-wide-virtual?overscan=50");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.WaitForFunctionAsync("() => !!document.getElementById('flare-theme-static')");
-        await BrowserFonts.WaitAsync(page.Locator(Selector));
+        await BrowserReady.WaitAsync(page);
         await page.WaitForSelectorAsync($"#wide-grid tbody tr.{DataGrid.Row}");
         await WaitSettledAsync(page);
 

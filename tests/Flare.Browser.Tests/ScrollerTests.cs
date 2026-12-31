@@ -18,6 +18,7 @@ public sealed class ScrollerTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/scroller");
 
+        await BrowserReady.WaitAsync(page);
         var strip = page.Locator("#scroller-buttons");
         var content = strip.Locator("[data-flare-scroller-bar]");
         await Expect(strip.Locator($".{Css.Classes.Tabs.Scroll}")).ToHaveCountAsync(2);
@@ -36,6 +37,7 @@ public sealed class ScrollerTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/scroller");
 
+        await BrowserReady.WaitAsync(page);
         var strip = page.Locator("#scroller-hidden");
         var content = strip.Locator("[data-flare-scroller-bar]");
         await Expect(strip.Locator($".{Css.Classes.Tabs.Scroll}")).ToHaveCountAsync(0);
@@ -54,6 +56,7 @@ public sealed class ScrollerTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/scroller");
 
+        await BrowserReady.WaitAsync(page);
         var strip = page.Locator("#scroller-tabs");
         var bar = strip.Locator("[role=tablist]");
         await Expect(strip.Locator($".{Css.Classes.Tabs.Scroll}")).ToHaveCountAsync(2);
@@ -71,6 +74,7 @@ public sealed class ScrollerTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/scroller");
 
+        await BrowserReady.WaitAsync(page);
         var strip = page.Locator("#scroller-placement");
         var bar = strip.Locator("[role=tablist]");
         var arrows = strip.Locator($".{Css.Classes.Tabs.Scroll}");
@@ -99,6 +103,7 @@ public sealed class ScrollerTests(BrowserFixture fixture) : IClassFixture<Browse
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-overflow");
 
+        await BrowserReady.WaitAsync(page);
         var strip = page.Locator("#dock-overflow");
         var bar = strip.Locator("[data-flare-dock-tabs]");
         await Expect(strip.Locator($".{Css.Classes.Tabs.Scroll}")).ToHaveCountAsync(2);

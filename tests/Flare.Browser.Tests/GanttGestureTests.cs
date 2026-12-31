@@ -15,6 +15,7 @@ public sealed class GanttGestureTests(BrowserFixture fixture) : IClassFixture<Br
     {
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/gantt");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator(Bar("w1"))).ToBeVisibleAsync();
         // The module attaches after the first render; until then a press is the browser's own.
         await ListenerWait.ForAsync(page, "#chart", "pointerdown");

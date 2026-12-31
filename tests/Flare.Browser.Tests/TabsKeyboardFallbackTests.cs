@@ -18,6 +18,8 @@ public sealed class TabsKeyboardFallbackTests(BrowserFixture fixture) : IClassFi
         await page.RouteAsync("**/flare-ui.js*", route => route.AbortAsync());
 
         await page.GotoAsync($"{fixture.BaseUrl}/tabs-fallback");
+
+        await BrowserReady.WaitAsync(page);
         var first = page.GetByRole(AriaRole.Tab, new() { Name = "One", Exact = true });
         await Expect(first).ToBeVisibleAsync();
 

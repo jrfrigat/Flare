@@ -24,7 +24,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         var control = $"#field-md .{Css.Classes.Input.Control}";
         var well = $"#field-md .{Css.Classes.Input.Field}";
         await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme(theme)} {control}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The theme lands after the first render, so the step's text size settles after a paint.
         await page.WaitForFunctionAsync(
             $"sel => getComputedStyle(document.querySelector(sel)).fontSize === '{fontSize}px'", control);
@@ -58,7 +58,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         var disabledFrame = $"#field-outlined-disabled .{Css.Classes.Input.Field}";
         await page.WaitForSelectorAsync(
             $".{Css.Classes.Theme.ForTheme(theme)} {frame}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         var rested = await ReadFrameAsync(page, frame, Css.Tokens.InputField.HoverBorderBottomColor);
 
@@ -91,7 +91,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         var disabledFrame = $"#field-outlined-disabled .{Css.Classes.Input.Field}";
         var errorFrame = $"#field-outlined-error .{Css.Classes.Input.Field}";
         await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("fluent2")} {frame}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         // Resting outline: neutral sides and the darker accessible bottom edge. The theme lands after
         // the first render, so wait for the resting frame to settle on its tokens.
@@ -150,7 +150,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         var outlinedFrame = $"#field-outlined .{Css.Classes.Input.Field}";
         var outlinedDisabled = $"#field-outlined-disabled .{Css.Classes.Input.Field}";
         await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("aero")} {defaultFrame}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         // Hover answers with the era's light-blue glow around the whole frame.
         await page.Locator(defaultFrame).HoverAsync();
@@ -182,7 +182,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         var disabledFrame = $"#field-md-disabled .{Css.Classes.Input.Field}";
         await page.WaitForSelectorAsync(
             $".{Css.Classes.Theme.ForTheme("liquid-glass")} {defaultFrame}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         // Hover adds neither a line nor a wash - the sheen and the fill carry the feedback.
         await page.Locator(defaultFrame).HoverAsync();
@@ -229,7 +229,7 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         var disabledFrame = $"#field-md-disabled .{Css.Classes.Input.Field}";
         await page.WaitForSelectorAsync(
             $".{Css.Classes.Theme.ForTheme("visualstudio")} {frame}");
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         // Hover firms the whole boxed stroke, not just the bottom edge.
         await page.Locator(frame).HoverAsync();

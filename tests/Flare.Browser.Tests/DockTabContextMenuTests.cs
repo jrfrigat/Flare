@@ -12,6 +12,7 @@ public sealed class DockTabContextMenuTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 360, Height = 350 } });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-context-menu");
+        await BrowserReady.WaitAsync(page);
         var dock = page.Locator("#context-dock");
         var source = dock.GetByRole(AriaRole.Tablist, new() { Name = "source" });
         var inactive = source.GetByRole(AriaRole.Tab, new() { Name = "B", Exact = true });
@@ -51,6 +52,7 @@ public sealed class DockTabContextMenuTests(BrowserFixture fixture) : IClassFixt
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/dock-tab-context-menu");
+        await BrowserReady.WaitAsync(page);
         var dock = page.Locator("#context-dock");
         var tab = dock.GetByRole(AriaRole.Tab, new() { Name = "B", Exact = true });
         var menu = page.GetByRole(AriaRole.Menu, new() { Name = "Tab actions" });

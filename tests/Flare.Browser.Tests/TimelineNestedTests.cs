@@ -18,6 +18,7 @@ public sealed class TimelineNestedTests(BrowserFixture fixture) : IClassFixture<
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/timeline-nested");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#outer-1")).ToBeVisibleAsync();
 
         // The outer list mirrors its rows; the nested list keeps the default direction.

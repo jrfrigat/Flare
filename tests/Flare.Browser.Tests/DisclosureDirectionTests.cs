@@ -51,7 +51,7 @@ public sealed class DisclosureDirectionTests(BrowserFixture fixture) : IClassFix
         await page.GotoAsync($"{fixture.BaseUrl}/disclosure-menu");
         await Expect(page.Locator("#acc button[aria-expanded]").First).ToBeVisibleAsync();
         // Text metrics decide where the lines break; wait for the real font before measuring them.
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
         // The animated transforms below are read as they settle; measurement is about the resting
         // value, not the frame the transition happens to be on.
         await page.AddStyleTagAsync(new() { Content = "*, *::before, *::after { transition: none !important; animation: none !important; }" });
@@ -65,7 +65,7 @@ public sealed class DisclosureDirectionTests(BrowserFixture fixture) : IClassFix
         await page.WaitForFunctionAsync(
             "sel => { const el = document.querySelector(sel); return !!el && parseFloat(getComputedStyle(el).paddingLeft) > 0; }",
             $"#acc .{Css.Classes.Accordion.Header}");
-        await BrowserFonts.WaitAsync(page.Locator("main"));
+        await BrowserReady.WaitAsync(page, page.Locator("main"));
         return page;
     }
 

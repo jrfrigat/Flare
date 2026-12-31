@@ -50,6 +50,24 @@ public class FlareTabsKeyboardFallbackTests : FlareTestContext
     }
 
     [Fact]
+    public void SuccessfulRegistration_ClearsTheFallbackMarker()
+    {
+        var module = JSInterop.SetupModule(Module);
+        module.Mode = JSRuntimeMode.Loose;
+        var pending = module.SetupVoid("registerTabKeyboard", _ => true);
+        var cut = RenderTabs();
+
+        // A child tab's registration render can land while the module call is still in flight.
+        cut.Render();
+        Assert.Equal("true", cut.Find("[role=tablist]").GetAttribute("data-flare-keyboard-fallback"));
+
+        pending.SetVoidResult();
+        cut.WaitForAssertion(
+            () => Assert.Null(cut.Find("[role=tablist]").GetAttribute("data-flare-keyboard-fallback")),
+            TimeSpan.FromSeconds(5));
+    }
+
+    [Fact]
     public void FailedRegistration_KeysStillNavigate()
     {
         JSInterop.SetupModule(Module)

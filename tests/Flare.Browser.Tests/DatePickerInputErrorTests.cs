@@ -18,8 +18,7 @@ public sealed class DatePickerInputErrorTests(BrowserFixture fixture) : IClassFi
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/datepicker-input-error");
-        await page.WaitForSelectorAsync("[data-flare-theme]");
-        await page.EvaluateAsync("async () => { await document.fonts.ready; }");
+        await BrowserReady.WaitAsync(page);
 
         var input = page.Locator("input[type=text]");
         await input.FocusAsync();

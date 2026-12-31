@@ -11,6 +11,7 @@ public sealed class MultiSelectSelectAllTests(BrowserFixture fixture) : IClassFi
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/multiselect");
+        await BrowserReady.WaitAsync(page);
         var combo = page.GetByRole(AriaRole.Combobox);
         await Expect(combo).ToHaveAttributeAsync("aria-keyshortcuts", "Control+A Meta+A");
 

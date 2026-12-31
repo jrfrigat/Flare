@@ -20,6 +20,7 @@ public sealed class SwitchRtlTests(BrowserFixture fixture) : IClassFixture<Brows
         var page = await context.NewPageAsync();
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.GotoAsync($"{fixture.BaseUrl}/switch");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator($"#rtl .{Css.Classes.Switch.Handle}")).ToBeVisibleAsync();
         return page;
     }

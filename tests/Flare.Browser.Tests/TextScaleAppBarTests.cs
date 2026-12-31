@@ -24,6 +24,7 @@ public sealed class TextScaleAppBarTests(BrowserFixture fixture) : IClassFixture
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/text-scale-appbar");
+        await BrowserReady.WaitAsync(page);
         await Expect(page.Locator("#appbar-trailing")).ToBeVisibleAsync();
 
         await page.EvaluateAsync($"document.documentElement.style.fontSize = '{textScale}%'");

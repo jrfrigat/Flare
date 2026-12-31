@@ -83,5 +83,6 @@ public sealed class ModalFocusTests(BrowserFixture fixture) : IClassFixture<Brow
         await page.GotoAsync($"{fixture.BaseUrl}/modal-focus?drawer={drawer}&content={content}&interactive={interactive}");
         await page.GetByLabel("Theme", new() { Exact = true }).SelectOptionAsync(theme);
         await Expect(page.Locator("main")).ToHaveAttributeAsync("data-ready-theme", theme);
+        await BrowserReady.WaitAsync(page);
     }
 }

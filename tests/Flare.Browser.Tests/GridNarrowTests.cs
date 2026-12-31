@@ -17,7 +17,7 @@ public sealed class GridNarrowTests(BrowserFixture fixture) : IClassFixture<Brow
         await page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
         await page.GotoAsync($"{fixture.BaseUrl}/grid-narrow");
         await Expect(page.Locator("#grid")).ToBeVisibleAsync();
-        await page.EvaluateAsync<bool>("() => document.fonts.ready.then(() => true)");
+        await BrowserReady.WaitAsync(page);
 
         var sizes = await page.EvaluateAsync<double[]>(
             """

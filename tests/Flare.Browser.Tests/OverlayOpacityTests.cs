@@ -18,6 +18,7 @@ public sealed class OverlayOpacityTests(BrowserFixture fixture) : IClassFixture<
         });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/overlay-opacity");
+        await BrowserReady.WaitAsync(page);
         await page.WaitForFunctionAsync(
             $"() => getComputedStyle(document.documentElement).getPropertyValue('{Css.Tokens.Color.Scrim}').trim() !== ''");
 

@@ -16,6 +16,7 @@ public sealed class SkeletonAccessibilityTests(BrowserFixture fixture) : IClassF
         await using var context = await fixture.Browser.NewContextAsync();
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/skeleton");
+        await BrowserReady.WaitAsync(page);
         var skeleton = $"#loading-area .{Css.Classes.Skeleton.Root}";
         await Expect(page.Locator(skeleton).First).ToBeVisibleAsync();
 
