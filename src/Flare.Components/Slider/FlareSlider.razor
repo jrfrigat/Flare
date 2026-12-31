@@ -97,10 +97,10 @@
                     </div>
                 }
 
-                @if (_marks.Count > 0)
+                @if (_markItems.Count > 0)
                 {
                     <div class="@Css.Classes.Slider.Marks" aria-hidden="true">
-                        @foreach (var mark in _marks)
+                        @foreach (var mark in _markItems)
                         {
                             <span class="@(mark.Active ? $"{Css.Classes.Slider.Mark} {Css.Classes.Slider.MarkActive}" : Css.Classes.Slider.Mark)"
                                   style="@(Vertical ? "inset-block-end" : "inset-inline-start"):@(mark.Pct.ToString("F2", CultureInfo.InvariantCulture))%">@mark.Label</span>
@@ -260,7 +260,7 @@
     private string _indicatorClass => Indicator ? Css.Classes.Slider.WithIndicator : string.Empty;
     private string _verticalClass => Vertical ? Css.Classes.Slider.Vertical : string.Empty;
     private string _rangeClass => Range ? Css.Classes.Slider.Range : string.Empty;
-    private string _marksClass => _marks.Count > 0 ? Css.Classes.Slider.WithMarks : string.Empty;
+    private string _marksClass => _markItems.Count > 0 ? Css.Classes.Slider.WithMarks : string.Empty;
     private string _handleOnHoverClass => HandleOnHover ? Css.Classes.Slider.HandleOnHover : string.Empty;
 
     // Accent color: role -> shared flare-color-* class (sets --fc-main); custom -> inline --fc-main.
@@ -287,6 +287,7 @@
     };
 
     private FieldIdentifier _fieldId;
+    private EditContext? _subscribedContext;
     private readonly string _controlId = $"flare-slider-{Guid.NewGuid():N}";
     private string _labelId => $"{_controlId}-label";
     private string _helperId => $"{_controlId}-help";
@@ -341,7 +342,6 @@
     {
         get
         {
-            var notches = _notchCenters;
             foreach (var z in _zones.Typed<FlareZone>(nameof(FlareSlider), "<FlareZone Start=\"..\" End=\"..\" /> children"))
             {
                 var lo = _pctOf(Math.Min(z.Start ?? _safeMin, z.End ?? _safeMin));
@@ -352,7 +352,7 @@
                     ? Css.Classes.Slider.Zone
                     : $"{Css.Classes.Slider.Zone} {z.Color.CssClass}";
                 var colorStyle = z.Color.StyleMain();
-                foreach (var piece in _bandPieces(lo, hi, notches))
+                foreach (var piece in _bandPieces(lo, hi, _notches))
                     yield return (cls, piece + colorStyle);
             }
         }
@@ -363,25 +363,36 @@
 
     private string _pctText(double d) => d.ToString("F2", CultureInfo.InvariantCulture) + "%";
 
-    // Where the rail is cut: around each handle, plus the Init anchor (single mode, when strictly interior).
-    private List<double> _notchCenters
+    // Reused per parameter set: the rail is cut around the handles and the Init anchor, so the list holds
+    // at most two entries and never needs a fresh allocation while dragging.
+    private readonly List<double> _notches = new(2);
+    private readonly List<(double Pct, string Label, bool Active)> _markItems = [];
+
+    private void UpdateGeometryCache()
     {
-        get
+        _notches.Clear();
+        if (Range)
         {
-            var centers = new List<double>();
-            if (Range)
-            {
-                centers.Add(_lowPct);
-                if (Math.Abs(_highPct - _lowPct) > 0.001) centers.Add(_highPct);
-            }
-            else
-            {
-                centers.Add(_lowPct);
-                if (_initPercent > 0.001 && _initPercent < 99.999 && Math.Abs(_initPercent - _lowPct) > 0.001)
-                    centers.Add(_initPercent);
-            }
-            centers.Sort();
-            return centers;
+            _notches.Add(_lowPct);
+            if (Math.Abs(_highPct - _lowPct) > 0.001) _notches.Add(_highPct);
+        }
+        else
+        {
+            _notches.Add(_lowPct);
+            if (_initPercent > 0.001 && _initPercent < 99.999 && Math.Abs(_initPercent - _lowPct) > 0.001)
+                _notches.Add(_initPercent);
+        }
+        if (_notches.Count > 1) _notches.Sort();
+
+        _markItems.Clear();
+        if (Marks is not { Count: > 0 }) return;
+        var lo = Range ? _effLow : Math.Min(_initValue, Value);
+        var hi = Range ? _effHigh : Math.Max(_initValue, Value);
+        foreach (var kv in Marks)
+        {
+            if (kv.Key < _safeMin - 1e-9 || kv.Key > _safeMax + 1e-9) continue;
+            var active = kv.Key >= lo - 1e-9 && kv.Key <= hi + 1e-9;
+            _markItems.Add((_pctOf(kv.Key), kv.Value, active));
         }
     }
 
@@ -441,7 +452,6 @@
         {
             var lo = _spanLoPct;
             var hi = _spanHiPct;
-            var notches = _notchCenters;
 
             bool IsActive(double a, double b)
             {
@@ -449,17 +459,27 @@
                 return hi - lo > 0.001 && mid > lo - 0.001 && mid < hi + 0.001;
             }
 
-            // Bounds of each piece, to decide activity: the track start, every interior notch, the end.
-            var bounds = new List<double> { 0.0 };
-            bounds.AddRange(notches.Where(c => c > 0.001 && c < 99.999));
-            bounds.Add(100.0);
-
-            var i = 0;
-            foreach (var piece in _bandPieces(0, 100, notches))
+            var start = 0.0;
+            var startOuter = true;
+            foreach (var c in _notches)
             {
-                yield return (IsActive(bounds[i], bounds[i + 1]), piece);
-                i++;
+                if (c <= start + 0.001 || c >= 99.999) continue;
+                var style = _band(
+                    startOuter ? "0" : $"calc({_pctText(start)} + var(--_gap))",
+                    $"calc(100% - {_pctText(c)} + var(--_gap))",
+                    startOuter ? TrackRadius : GapRadius,
+                    GapRadius);
+                yield return (IsActive(start, c), style);
+                start = c;
+                startOuter = false;
             }
+
+            var endStyle = _band(
+                startOuter ? "0" : $"calc({_pctText(start)} + var(--_gap))",
+                "0",
+                startOuter ? TrackRadius : GapRadius,
+                TrackRadius);
+            yield return (IsActive(start, 100.0), endStyle);
         }
     }
 
@@ -493,36 +513,23 @@
         }
     }
 
-    // Labeled marks (value -> label). Active when the value lies within the selected span.
-    private IReadOnlyList<(double Pct, string Label, bool Active)> _marks
-    {
-        get
-        {
-            if (Marks is null || Marks.Count == 0) return [];
-            var lo = Range ? _effLow : Math.Min(_initValue, Value);
-            var hi = Range ? _effHigh : Math.Max(_initValue, Value);
-            var list = new List<(double, string, bool)>(Marks.Count);
-            foreach (var kv in Marks)
-            {
-                if (kv.Key < _safeMin - 1e-9 || kv.Key > _safeMax + 1e-9) continue;
-                var active = kv.Key >= lo - 1e-9 && kv.Key <= hi + 1e-9;
-                list.Add((_pctOf(kv.Key), kv.Value, active));
-            }
-            return list;
-        }
-    }
-
-    protected override void OnInitialized()
-    {
-        base.OnInitialized();
-        if (EditContext is not null)
-            EditContext.OnValidationStateChanged += OnValidationChanged;
-    }
-
     protected override void OnParametersSet()
     {
         if (EditContext is not null && For is not null)
             _fieldId = FieldIdentifier.Create(For);
+        SyncValidationContext();
+        UpdateGeometryCache();
+    }
+
+    // Follows a replacement cascaded EditContext; see FlareCheckbox for the same contract.
+    private void SyncValidationContext()
+    {
+        if (ReferenceEquals(_subscribedContext, EditContext)) return;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= OnValidationChanged;
+        _subscribedContext = EditContext;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged += OnValidationChanged;
     }
 
     private void OnValidationChanged(object? sender, ValidationStateChangedEventArgs e)
@@ -530,15 +537,21 @@
 
     public override async ValueTask DisposeAsync()
     {
-        if (EditContext is not null)
-            EditContext.OnValidationStateChanged -= OnValidationChanged;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= OnValidationChanged;
         await base.DisposeAsync();
     }
 
-    private string? _validationError =>
-        EditContext is not null && For is not null
-            ? EditContext.GetValidationMessages(_fieldId).FirstOrDefault()
-            : null;
+    private string? _validationError
+    {
+        get
+        {
+            if (EditContext is null || For is null) return null;
+            foreach (var message in EditContext.GetValidationMessages(_fieldId))
+                return message;
+            return null;
+        }
+    }
 
     private string? _displayedError => ErrorText ?? _validationError;
 
@@ -571,15 +584,23 @@
         }
     }
 
+    // Moves to the adjacent step on the Min..Max grid instead of adding to the raw double: repeated
+    // wheel notches with a fractional Step would otherwise accumulate representation noise (0.30000000000000004).
+    private double StepOnGrid(double value, int direction)
+    {
+        var grid = Math.Round((value - _safeMin) / _safeStep, MidpointRounding.AwayFromZero) + direction;
+        return Math.Round(_safeMin + grid * _safeStep, 12);
+    }
+
     private async Task HandleWheel(WheelEventArgs e)
     {
         if (!MouseWheel || Disabled || e.DeltaY == 0) return;
         // Scroll up (DeltaY < 0) increases; scroll down decreases. One step per notch.
-        var delta = (e.DeltaY < 0 ? 1 : -1) * _safeStep;
+        var direction = e.DeltaY < 0 ? 1 : -1;
         if (Range && e.CtrlKey)
         {
             // Ctrl+wheel adjusts the high handle (ValueEnd); it cannot drop below the low handle.
-            var next = Math.Clamp(ValueEnd + delta, _effLow, _safeMax);
+            var next = Math.Clamp(StepOnGrid(ValueEnd, direction), _effLow, _safeMax);
             if (next == ValueEnd) return;
             await ValueEndChanged.InvokeAsync(next);
         }
@@ -587,7 +608,7 @@
         {
             // Plain wheel adjusts Value; in range mode that is the low handle and it cannot pass the high one.
             var upper = Range ? _effHigh : _safeMax;
-            var next = Math.Clamp(Value + delta, _safeMin, upper);
+            var next = Math.Clamp(StepOnGrid(Value, direction), _safeMin, upper);
             if (next == Value) return;
             await ValueChanged.InvokeAsync(next);
         }

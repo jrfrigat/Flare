@@ -8,12 +8,12 @@
 <label class="@BuildCssClass(_selected ? Css.Classes.ChoiceCard.Selected : null, _disabled ? Css.Classes.ChoiceCard.Disabled : null)"
        style="@Style">
     <input class="@Css.Classes.ChoiceCard.Input"
+           @attributes="AdditionalAttributes"
            type="radio"
            name="@GroupContext?.GroupName"
            checked="@_selected"
            disabled="@_disabled"
-           @onchange="HandleChange"
-           @attributes="AdditionalAttributes" />
+           @onchange="HandleChange" />
     <span class="@Css.Classes.ChoiceCard.Body">
         @if (!string.IsNullOrEmpty(Title))
         {

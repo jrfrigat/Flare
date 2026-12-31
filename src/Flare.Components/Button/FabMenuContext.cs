@@ -40,10 +40,18 @@ internal sealed class FabMenuItems
     /// <param name="first">True for the first enabled action, false for the last.</param>
     internal ValueTask FocusEdgeAsync(bool first)
     {
-        var enabled = Enabled();
-        return enabled.Count == 0
-            ? ValueTask.CompletedTask
-            : FocusAsync(first ? enabled[0] : enabled[^1]);
+        var items = _items;
+        if (first)
+        {
+            for (var i = 0; i < items.Count; i++)
+                if (!items[i].Disabled) return FocusAsync(items[i]);
+        }
+        else
+        {
+            for (var i = items.Count - 1; i >= 0; i--)
+                if (!items[i].Disabled) return FocusAsync(items[i]);
+        }
+        return ValueTask.CompletedTask;
     }
 
     /// <summary>Focuses the enabled action after (or before) <paramref name="from"/>, wrapping at the
@@ -52,17 +60,36 @@ internal sealed class FabMenuItems
     /// <param name="step">+1 for the next action, -1 for the previous one.</param>
     internal ValueTask MoveAsync(FlareFloatingActionMenuItem from, int step)
     {
-        var enabled = Enabled();
-        if (enabled.Count == 0) return ValueTask.CompletedTask;
+        var items = _items;
+        var count = items.Count;
+        if (count == 0) return ValueTask.CompletedTask;
 
-        var index = enabled.IndexOf(from);
-        var next = index < 0
-            ? (step > 0 ? 0 : enabled.Count - 1)
-            : (index + step + enabled.Count) % enabled.Count;
-        return FocusAsync(enabled[next]);
+        var index = items.IndexOf(from);
+        if (index < 0 || items[index].Disabled)
+        {
+            if (step > 0)
+            {
+                for (var i = 0; i < count; i++)
+                    if (!items[i].Disabled) return FocusAsync(items[i]);
+            }
+            else
+            {
+                for (var i = count - 1; i >= 0; i--)
+                    if (!items[i].Disabled) return FocusAsync(items[i]);
+            }
+            return ValueTask.CompletedTask;
+        }
+
+        for (var offset = 1; offset < count; offset++)
+        {
+            var next = index + step * offset;
+            next %= count;
+            if (next < 0) next += count;
+            if (!items[next].Disabled) return FocusAsync(items[next]);
+        }
+        // A sole enabled item is already the focused one; keep the focus there.
+        return FocusAsync(from);
     }
-
-    private List<FlareFloatingActionMenuItem> Enabled() => _items.Where(item => !item.Disabled).ToList();
 
     private static async ValueTask FocusAsync(FlareFloatingActionMenuItem item)
     {

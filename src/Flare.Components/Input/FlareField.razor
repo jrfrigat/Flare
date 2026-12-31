@@ -20,7 +20,7 @@
     RenderFragment _counter = @<span class="@Css.Classes.Input.Counter" aria-hidden="true">@_charCount@(MaxLength > 0 ? $"/{MaxLength}" : null)</span>;
 }
 
-<FlareFieldChrome Variant="Variant" Size="EffectiveSize"
+<FlareFieldChrome Variant="Variant" Size="EffectiveSize" Required="Required"
                   Invalid="_hasError" Disabled="Disabled" ReadOnly="ReadOnly"
                   ExtraClass="@_extraClass"
                   FloatingLabel="FloatingLabel"
@@ -67,8 +67,8 @@
                                DebounceInterval="DebounceInterval"
                                OnKeyDown="OnKeyDown"
                                OnKeyUp="OnKeyUp"
-                               OnFocus="HandleFocus"
-                               OnBlur="HandleBlur"
+                               OnFocus="@(HelperTextOnFocus ? HandleFocusCallback : OnFocus)"
+                               OnBlur="@(HelperTextOnFocus ? HandleBlurCallback : OnBlur)"
                                Style="@_typoStyle"
                                AdditionalAttributes="InputAttributes" />
             @if (Clearable && _hasValue && !Disabled && !ReadOnly)
@@ -189,6 +189,12 @@
 
     private FlareTextInput? _input;
     private bool _focused;
+    private EventCallback<FocusEventArgs>? _handleFocusCallback;
+    private EventCallback<FocusEventArgs>? _handleBlurCallback;
+    private EventCallback<FocusEventArgs> HandleFocusCallback =>
+        _handleFocusCallback ??= EventCallback.Factory.Create<FocusEventArgs>(this, HandleFocus);
+    private EventCallback<FocusEventArgs> HandleBlurCallback =>
+        _handleBlurCallback ??= EventCallback.Factory.Create<FocusEventArgs>(this, HandleBlur);
 
     /// <inheritdoc />
     protected override ValueTask FocusCoreAsync() => _input?.FocusAsync() ?? ValueTask.CompletedTask;
@@ -220,7 +226,10 @@
     {
         get
         {
-            var support = SupportDescribedBy;
+            // HelperTextOnFocus renders no helper until focus, so the raw HelperText must not leave a
+            // dangling aria-describedby pointing at an element that is not in the DOM.
+            var support = !string.IsNullOrEmpty(DisplayedErrorText) ? ErrorId :
+                !string.IsNullOrEmpty(_effectiveHelperText) ? HelperId : null;
             if (string.IsNullOrEmpty(AriaDescribedBy))
                 return string.IsNullOrEmpty(support) ? null : support;
             return string.IsNullOrEmpty(support) ? AriaDescribedBy : string.Concat(support, " ", AriaDescribedBy);

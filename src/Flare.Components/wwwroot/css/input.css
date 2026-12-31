@@ -100,7 +100,8 @@ label.flare-input__label[for] { pointer-events: auto; }
 
 /* Required-field indicator: an asterisk after the label. Child combinator so a form-field wrapper
    (FlareFormField) marks only its OWN label, never a nested field's label. */
-.flare-input--required > .flare-input__label::after {
+.flare-input--required > .flare-input__label::after,
+.flare-input--required .flare-input__label--floating::after {
     content: ' *';
     color: var(--flare-color-error);
 }
@@ -325,8 +326,8 @@ label.flare-input__label[for] { pointer-events: auto; }
 .flare-input__adornment--end   { order: 2; }
 
 /* Drop the control's edge padding on the side that already has an adornment. */
-.flare-input--has-adornment-start .flare-input__control { padding-left: 0; }
-.flare-input--has-adornment-end   .flare-input__control { padding-right: 0; }
+.flare-input--has-adornment-start .flare-input__control { padding-inline-start: 0; }
+.flare-input--has-adornment-end   .flare-input__control { padding-inline-end: 0; }
 
 .flare-input__clear {
     --_flare-icon-size: var(--flare-input-icon-size);
@@ -390,9 +391,9 @@ label.flare-input__label[for] { pointer-events: auto; }
 }
 .flare-input__helper--error { color: var(--flare-color-error); }
 
-/* Counter sits at the trailing edge; margin-left:auto keeps it right-aligned when no helper text. */
+/* Counter sits at the trailing edge; margin-inline-start:auto keeps it aligned there when no helper text. */
 .flare-input__counter {
-    margin-left: auto;
+    margin-inline-start: auto;
     flex-shrink: 0;
     font-size: var(--flare-typescale-body-small-size);
     color: var(--flare-color-on-surface-variant);

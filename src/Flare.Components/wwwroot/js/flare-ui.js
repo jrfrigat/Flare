@@ -385,7 +385,10 @@ export function applyButtonGroupOverflow(root, dotNetRef) {
 
     const hidden = segs.length - visible;
     if (more && hidden === 0) more.setAttribute(HIDDEN_ATTR, '');
-    if (dotNetRef) dotNetRef.invokeMethodAsync('OnOverflowChanged', hidden).catch(() => {});
+    if (dotNetRef && root.__flareBgHidden !== hidden) {
+        root.__flareBgHidden = hidden;
+        dotNetRef.invokeMethodAsync('OnOverflowChanged', hidden).catch(() => {});
+    }
     return hidden;
 }
 
@@ -399,7 +402,12 @@ export function registerButtonGroupCollapse(root, dotNetRef) {
     // group's own render. The observer gives the new nodes their unique ids before they can be read.
     const mo = new MutationObserver(() => {
         const panel = root.querySelector(':scope > .flare-btn-group__more .flare-btn-group__overflow-list');
-        if (panel) _uniqueOverflowIds(panel);
+        if (panel) {
+            _uniqueOverflowIds(panel);
+            // The panel is a fresh copy of the content: give it the current fold state too instead of
+            // leaving every segment visible until the next resize.
+            applyButtonGroupOverflow(root, null);
+        }
     });
     mo.observe(root, { childList: true, subtree: true });
     _groupCollapsers.keep(root, () => { ro.disconnect(); mo.disconnect(); });
@@ -409,6 +417,10 @@ export function registerButtonGroupCollapse(root, dotNetRef) {
 
 export function removeButtonGroupCollapse(root) {
     _groupCollapsers.drop(root);
+    if (!root) return;
+    // Switching Collapsible off must bring back every segment the fold hid.
+    root.querySelectorAll(`[${HIDDEN_ATTR}]`).forEach(el => el.removeAttribute(HIDDEN_ATTR));
+    delete root.__flareBgHidden;
 }
 
 // A collapsible tab bar folds the tabs that no longer fit into its trailing overflow menu instead of

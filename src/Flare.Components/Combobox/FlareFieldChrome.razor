@@ -17,11 +17,11 @@
     {
         @if (!string.IsNullOrEmpty(LabelFor))
         {
-            <label class="@Css.Classes.Input.Label" id="@LabelId" for="@LabelFor">@Caption</label>
+            <label class="@Css.Classes.Input.Label" id="@LabelId" for="@LabelFor">@if (LabelContent is not null) { @LabelContent } else { @Label }</label>
         }
         else
         {
-            <span class="@Css.Classes.Input.Label" id="@LabelId">@Caption</span>
+            <span class="@Css.Classes.Input.Label" id="@LabelId">@if (LabelContent is not null) { @LabelContent } else { @Label }</span>
         }
     }
     @Field
@@ -114,7 +114,6 @@
     [Parameter] public RenderFragment? CounterContent { get; set; }
 
     private ElementReference _root;
-    private RenderFragment Caption => LabelContent ?? (builder => builder.AddContent(0, Label));
 
     /// <inheritdoc />
     protected override string ComponentCssClass => Css.Classes.Input.Root;
@@ -128,18 +127,14 @@
     // The shared root always carries .flare-input; the component modifier + the universal state/variant/size
     // modifier classes + any extra component modifier follow. State precedence is Disabled-first (a disabled
     // field never also shows the error indicator), matching the field shells.
-    private string RootClass()
-    {
-        var sb = new System.Text.StringBuilder(Css.Classes.Input.Root);
-        Append(sb, ComponentClass);
-        Append(sb, Disabled ? Css.Classes.Input.Disabled : Invalid ? Css.Classes.Input.Error : null);
-        Append(sb, Required ? Css.Classes.Input.Required : null);
-        Append(sb, VariantClassOf());
-        Append(sb, SizeClass());
-        Append(sb, ExtraClass);
-        Append(sb, Class);
-        return sb.ToString();
-    }
+    private string RootClass() => BuildCssClassFromModifiers(
+        [ComponentClass,
+         Disabled ? Css.Classes.Input.Disabled : Invalid ? Css.Classes.Input.Error : null,
+         Required ? Css.Classes.Input.Required : null,
+         VariantClassOf(),
+         SizeClass(),
+         ExtraClass,
+         Class]);
 
     private string? SizeClass() => EffectiveSize switch
     {
@@ -157,9 +152,4 @@
         InputVariant.Bare => Css.Classes.Input.VariantBare,
         _ => null,
     };
-
-    private static void Append(System.Text.StringBuilder sb, string? cls)
-    {
-        if (!string.IsNullOrEmpty(cls)) { sb.Append(' '); sb.Append(cls); }
-    }
 }

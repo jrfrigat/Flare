@@ -10,6 +10,7 @@
 .flare-btn--labelled:where(.flare-btn--xl) { min-width: var(--flare-btn-min-width-xl); }
 .flare-btn-group .flare-btn--labelled,
 .flare-split-btn .flare-btn--labelled,
+.flare-togglegroup .flare-btn--labelled,
 .flare-chart .flare-btn--labelled { min-width: 0; }
 
 .flare-btn {

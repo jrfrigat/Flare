@@ -5,7 +5,10 @@
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Forms
 
-<fieldset class="@BuildCssClass(_inlineClass, _errorClass, _colorClass, _labelClass)" style="@_inlineStyle" @attributes="AdditionalAttributes">
+@{
+    var error = _displayedError;
+}
+<fieldset class="@BuildCssClass(_inlineClass, !string.IsNullOrEmpty(error) ? Css.Classes.RadioGroup.Error : null, _colorClass, _labelClass)" style="@_inlineStyle" @attributes="AdditionalAttributes">
     @if (!string.IsNullOrEmpty(Label))
     {
         <legend class="@Css.Classes.RadioGroup.Legend">@Label</legend>
@@ -15,9 +18,9 @@
     <CascadingValue Value="_context">
         @ChildContent
     </CascadingValue>
-    @if (!string.IsNullOrEmpty(_displayedError))
+    @if (!string.IsNullOrEmpty(error))
     {
-        <span id="@_errorId" class="@Css.Classes.RadioGroup.ErrorMsg" role="alert">@_displayedError</span>
+        <span id="@_errorId" class="@Css.Classes.RadioGroup.ErrorMsg" role="alert">@error</span>
     }
 </fieldset>
 
@@ -53,7 +56,6 @@
     protected override string ComponentCssClass => Css.Classes.RadioGroup.Root;
 
     private string _inlineClass => Inline ? Css.Classes.RadioGroup.Inline : string.Empty;
-    private string _errorClass => !string.IsNullOrEmpty(_displayedError) ? Css.Classes.RadioGroup.Error : string.Empty;
     private string _colorClass => Color.CssClass ?? string.Empty;
     private string _labelClass => LabelPlacement == LabelPlacement.Start ? Css.Classes.RadioGroup.GroupLabelStart : string.Empty;
     private string? _inlineStyle => Color.IsCustom ? $"{Css.Tokens.LocalColor.Main}:{Color.Value};{Style}" : Style;
@@ -67,22 +69,28 @@
     private IFlareSizeContext? _lastOuter;
     private Func<object?, Task>? _selectDelegate;
     private readonly string _groupName = $"flare-radio-{Guid.NewGuid():N}";
+    private string? _errorIdCache;
     // Every radio describes itself with the error while it is shown; the id stays stable across updates.
-    private string _errorId => $"{_groupName}-err";
-
-    protected override void OnInitialized()
-    {
-        base.OnInitialized();
-        if (EditContext is not null)
-            EditContext.OnValidationStateChanged += OnValidationChanged;
-    }
+    private string _errorId => _errorIdCache ??= $"{_groupName}-err";
+    private EditContext? _subscribedContext;
 
     protected override void OnParametersSet()
     {
         if (EditContext is not null && For is not null)
             _fieldId = FieldIdentifier.Create(For);
-
+        SyncValidationContext();
         UpdateContext();
+    }
+
+    // Follows a replacement cascaded EditContext; see FlareCheckbox for the same contract.
+    private void SyncValidationContext()
+    {
+        if (ReferenceEquals(_subscribedContext, EditContext)) return;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= OnValidationChanged;
+        _subscribedContext = EditContext;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged += OnValidationChanged;
     }
 
     // The error id reaches the radios through the context, and validation changes arrive without a
@@ -130,15 +138,21 @@
 
     public override async ValueTask DisposeAsync()
     {
-        if (EditContext is not null)
-            EditContext.OnValidationStateChanged -= OnValidationChanged;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= OnValidationChanged;
         await base.DisposeAsync();
     }
 
-    private string? _validationError =>
-        EditContext is not null && For is not null
-            ? EditContext.GetValidationMessages(_fieldId).FirstOrDefault()
-            : null;
+    private string? _validationError
+    {
+        get
+        {
+            if (EditContext is null || For is null) return null;
+            foreach (var message in EditContext.GetValidationMessages(_fieldId))
+                return message;
+            return null;
+        }
+    }
 
     private string? _displayedError => ErrorText ?? _validationError;
 

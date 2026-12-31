@@ -119,9 +119,13 @@
     {
         get
         {
-            var extra = string.Join(' ', new[] { _edgeClass, _widthClass }.Where(c => c.Length > 0));
-            if (extra.Length == 0) return Class ?? string.Empty;
-            return string.IsNullOrEmpty(Class) ? extra : string.Concat(extra, " ", Class);
+            var edge = _edgeClass;
+            var width = _widthClass;
+            string? extra = edge.Length == 0
+                ? (width.Length == 0 ? null : width)
+                : (width.Length == 0 ? edge : string.Concat(edge, " ", width));
+            if (extra is null) return Class ?? string.Empty;
+            return string.IsNullOrWhiteSpace(Class) ? extra : string.Concat(extra, " ", Class);
         }
     }
 

@@ -10,7 +10,8 @@
    own increment gestures - arrows, wheel, the phone keypad - all work without this component
    implementing any of them. *@
 
-<FlareFieldChrome Variant="Variant" Size="EffectiveSize"
+<FlareFieldChrome ComponentClass="@Css.Classes.TimeSpanField.Root"
+                  Variant="Variant" Size="EffectiveSize" Required="Required"
                   Invalid="@(!string.IsNullOrEmpty(DisplayedErrorText))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   Label="@Label" LabelContent="@LabelContent" LabelFor="@ControlId"
@@ -47,6 +48,7 @@
                            value="@Part(unit)"
                            disabled="@Disabled"
                            readonly="@ReadOnly"
+                           style="@_typoStyle"
                            aria-label="@UnitLabel(unit)"
                            aria-invalid="@(!string.IsNullOrEmpty(DisplayedErrorText) ? "true" : null)"
                            aria-describedby="@SupportDescribedBy"
@@ -104,24 +106,51 @@
 
     // Only consulted at zero, where the value itself cannot carry a sign.
     private bool _signAtZero;
+    private string? _typoStyle => Typo is { } typo ? FlareTypography.FontStyle(typo) : null;
 
     private TimeSpan Current => Value ?? TimeSpan.Zero;
 
     private bool _negative => Current < TimeSpan.Zero || (Current == TimeSpan.Zero && _signAtZero);
 
     // Largest first, and only what Units asks for. The order is the reading order, so it is fixed here
-    // rather than following the flags enum's declaration.
-    private TimeSpanUnits[] _visibleUnits =>
-        new[] { TimeSpanUnits.Days, TimeSpanUnits.Hours, TimeSpanUnits.Minutes, TimeSpanUnits.Seconds }
-            .Where(u => Units.HasFlag(u))
-            .ToArray();
+    // rather than following the flags enum's declaration. Rebuilt only when Units changes, not on every
+    // render or segment calculation.
+    private TimeSpanUnits[] _visibleUnits = [];
+    private TimeSpanUnits _unitsCache;
+    private bool _unitsBuilt;
+    private TimeSpanUnits _largestUnit;
+
+    private void UpdateVisibleUnits()
+    {
+        if (_unitsBuilt && Units == _unitsCache) return;
+        _unitsBuilt = true;
+        _unitsCache = Units;
+        var count = (Units.HasFlag(TimeSpanUnits.Days) ? 1 : 0)
+            + (Units.HasFlag(TimeSpanUnits.Hours) ? 1 : 0)
+            + (Units.HasFlag(TimeSpanUnits.Minutes) ? 1 : 0)
+            + (Units.HasFlag(TimeSpanUnits.Seconds) ? 1 : 0);
+        var units = new TimeSpanUnits[count];
+        var index = 0;
+        if (Units.HasFlag(TimeSpanUnits.Days)) units[index++] = TimeSpanUnits.Days;
+        if (Units.HasFlag(TimeSpanUnits.Hours)) units[index++] = TimeSpanUnits.Hours;
+        if (Units.HasFlag(TimeSpanUnits.Minutes)) units[index++] = TimeSpanUnits.Minutes;
+        if (Units.HasFlag(TimeSpanUnits.Seconds)) units[index++] = TimeSpanUnits.Seconds;
+        _visibleUnits = units;
+        _largestUnit = count > 0 ? units[0] : TimeSpanUnits.Days;
+    }
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        UpdateVisibleUnits();
+    }
 
     // Each segment shows its own place, except the largest, which absorbs everything above it - a field
     // showing only hours on a two-day duration must read 48, not 0.
     private int Part(TimeSpanUnits unit)
     {
         var abs = Current.Duration();
-        var largest = _visibleUnits.Length > 0 ? _visibleUnits[0] : TimeSpanUnits.Days;
+        var largest = _largestUnit;
 
         return unit switch
         {
@@ -135,7 +164,7 @@
     // The largest segment has no ceiling - it is the one that carries the overflow.
     private int? Ceiling(TimeSpanUnits unit)
     {
-        if (_visibleUnits.Length > 0 && unit == _visibleUnits[0]) return null;
+        if (unit == _largestUnit && _visibleUnits.Length > 0) return null;
         return unit switch
         {
             TimeSpanUnits.Hours => 23,
@@ -167,17 +196,21 @@
     {
         if (Disabled || ReadOnly) return Task.CompletedTask;
         var next = !_negative;
-        _signAtZero = next;
+        if (Current == TimeSpan.Zero)
+        {
+            _signAtZero = next;
+            return CommitAsync(TimeSpan.Zero, next);
+        }
         return CommitAsync(next ? -Current.Duration() : Current.Duration());
     }
 
     // Clamping happens once, here, so every path in - a segment, the sign toggle - lands inside the range.
-    private async Task CommitAsync(TimeSpan value)
+    private async Task CommitAsync(TimeSpan value, bool? zeroSign = null)
     {
         if (Min is { } min && value < min) value = min;
         if (Max is { } max && value > max) value = max;
 
-        _signAtZero = value < TimeSpan.Zero;
+        _signAtZero = value == TimeSpan.Zero && zeroSign is { } sign ? sign : value < TimeSpan.Zero;
         Value = value;
         await ValueChanged.InvokeAsync(value);
     }

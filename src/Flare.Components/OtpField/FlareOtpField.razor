@@ -96,8 +96,9 @@
 
         if (Value != _lastValue)
         {
+            var value = Value ?? string.Empty;
             for (var i = 0; i < Length; i++)
-                _digits[i] = i < Value.Length ? Value[i].ToString() : string.Empty;
+                _digits[i] = i < value.Length ? value[i].ToString() : string.Empty;
             _lastValue = Value;
         }
 
@@ -223,6 +224,7 @@
         for (var i = 0; i < Length; i++) _digits[i] = string.Empty;
         _lastValue = string.Empty;
         await ValueChanged.InvokeAsync(string.Empty);
+        NotifyFieldChanged();
         await FocusCell(0);
         StateHasChanged();
     }

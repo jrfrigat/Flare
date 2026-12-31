@@ -20,7 +20,7 @@
     }
 
     /* 1. Outlined hover: Google requires a semi-transparent background tint [specs] */
-    .flare-btn--outlined:hover {
+    .flare-btn--outlined:not(.flare-btn--selected):hover {
         background-color: color-mix(in srgb, currentColor 8%, transparent);
     }
 

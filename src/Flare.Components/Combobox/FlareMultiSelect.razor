@@ -12,7 +12,7 @@
 
 <FlareFieldChrome @ref="_chrome"
                   ComponentClass="@Css.Classes.Multiselect.Root"
-                  Variant="Variant" Size="EffectiveSize"
+                  Variant="Variant" Size="EffectiveSize" Required="Required"
                   Invalid="@(!string.IsNullOrEmpty(_displayedError))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   ExtraClass="@(_state.IsOpen ? Css.Classes.Multiselect.Open : null)"
@@ -56,7 +56,7 @@
                     }
                     else
                     {
-                        @string.Join(", ", _selected.Select(ResolveLabel))
+                        @SelectedText()
                     }
                 }
                 @if (_showPlaceholder)
@@ -306,17 +306,39 @@
         _state.ScrollRequested += OnScrollRequested;
     }
 
-    private ComboboxPolicy<TValue> BuildPolicy() => ComboboxPolicy<TValue>.ForMultiSelect() with
+    private Func<TValue, string>? _labelDelegate;
+    private Func<TValue, bool>? _disabledDelegate;
+    private ComboboxPolicy<TValue>? _policyCache;
+    private Func<TValue, string>? _policyLabel;
+    private Func<TValue, string>? _policyGroup;
+    private Func<TValue, string, double>? _policyRank;
+    private bool _policyFuzzy;
+    private int _policyMaxSelections;
+
+    private ComboboxPolicy<TValue> BuildPolicy()
     {
-        Label = ResolveLabel,
-        Group = GroupBy,
-        ItemDisabled = ResolveDisabled,
-        Fuzzy = Fuzzy,
-        RankScorer = RankFunc,
-        Comparer = EqualityComparer<TValue>.Default,
-        MaxSelections = MaxSelections,
-        Searchable = true,
-    };
+        var label = ItemLabel ?? (_labelDelegate ??= ResolveLabel);
+        if (_policyCache is not null && ReferenceEquals(_policyLabel, label)
+            && ReferenceEquals(_policyGroup, GroupBy) && ReferenceEquals(_policyRank, RankFunc)
+            && _policyFuzzy == Fuzzy && _policyMaxSelections == MaxSelections)
+            return _policyCache;
+        _policyLabel = label;
+        _policyGroup = GroupBy;
+        _policyRank = RankFunc;
+        _policyFuzzy = Fuzzy;
+        _policyMaxSelections = MaxSelections;
+        return _policyCache = ComboboxPolicy<TValue>.ForMultiSelect() with
+        {
+            Label = label,
+            Group = GroupBy,
+            ItemDisabled = _disabledDelegate ??= ResolveDisabled,
+            Fuzzy = Fuzzy,
+            RankScorer = RankFunc,
+            Comparer = EqualityComparer<TValue>.Default,
+            MaxSelections = MaxSelections,
+            Searchable = true,
+        };
+    }
 
     /// <inheritdoc />
     protected override void OnParametersSet()
@@ -373,6 +395,20 @@
             ? declared.Values
             : Items is null ? System.Array.Empty<TValue>() : Items as IReadOnlyList<TValue> ?? Items.ToList();
         return _sourceCache;
+    }
+
+    private string SelectedText()
+    {
+        var selected = _selected;
+        if (selected.Count == 0) return string.Empty;
+        if (selected.Count == 1) return ResolveLabel(selected[0]);
+        var sb = new System.Text.StringBuilder();
+        for (var i = 0; i < selected.Count; i++)
+        {
+            if (i > 0) sb.Append(", ");
+            sb.Append(ResolveLabel(selected[i]));
+        }
+        return sb.ToString();
     }
 
     private string ResolveLabel(TValue item)
@@ -508,7 +544,7 @@
             case "Enter":
             case " ":
                 if (e.Key == " " && Searchable) return;
-                if (_state.IsOpen && _state.HighlightedItem is { } hi) await HandleSelectAsync(hi);
+                if (_state.IsOpen && _state.HighlightedIndex >= 0) await HandleSelectAsync(_state.HighlightedItem!);
                 else { _state.Open(); await NotifyOpenAsync(); }
                 break;
             case "Backspace":
@@ -518,7 +554,12 @@
                 break;
             case "Escape":
                 ResetTypeaheadNow();
-                if (_state.IsOpen) { _state.Close(); await NotifyOpenAsync(); }
+                if (_state.IsOpen)
+                {
+                    _state.SetInput(string.Empty);
+                    _state.Close();
+                    await NotifyOpenAsync();
+                }
                 break;
             case "Delete":
                 // Keyboard clear for a Clearable multiselect: Delete drops every value at once; Backspace
@@ -543,14 +584,14 @@
     private async Task HandleClearAsync()
     {
         _state.SetSelection(System.Array.Empty<TValue>());
-        _state.SetInputSilent(string.Empty);
+        _state.SetInput(string.Empty);
         await PushValuesAsync();
     }
 
     private async Task HandleDismissAsync()
     {
         ResetTypeaheadNow();
-        _state.SetInputSilent(string.Empty);
+        _state.SetInput(string.Empty);
         _state.Close();
         await NotifyOpenAsync();
     }

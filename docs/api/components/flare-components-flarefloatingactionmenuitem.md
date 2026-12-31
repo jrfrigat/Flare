@@ -8,6 +8,7 @@
 
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
+| `AriaLabel` | `string?` | `` | Parameter |  | Accessible name of the action button; falls back to Label. Lets an icon-only action - which has no visible label - still be named for assistive technology. |
 | `Disabled` | `bool` | `false` | Parameter |  | Prevents the action from being clicked. |
 | `Icon` | `FlareIcon` | `` | Parameter |  | Icon displayed on this action's small FAB - any provider. Defaults to the built-in star. |
 | `Label` | `string?` | `` | Parameter |  | Label shown beside the action button. |

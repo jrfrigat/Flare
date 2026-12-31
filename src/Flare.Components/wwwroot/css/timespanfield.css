@@ -21,6 +21,8 @@
   gap: var(--flare-spacing-1);
   width: 100%;
   padding: var(--flare-input-padding-md);
+  font-family: var(--flare-typescale-body-large-font);
+  font-size: var(--flare-typescale-body-large-size);
 }
 
 .flare-timespan__segment {
@@ -35,8 +37,8 @@
   border: none;
   background: transparent;
   color: var(--flare-color-on-surface);
-  font-family: var(--flare-typescale-body-large-font);
-  font-size: var(--flare-typescale-body-large-size);
+  font-family: inherit;
+  font-size: inherit;
   font-variant-numeric: tabular-nums;
   text-align: end;
   padding: 0;
@@ -69,8 +71,8 @@
   background: transparent;
   cursor: pointer;
   color: var(--flare-color-on-surface-variant);
-  font-family: var(--flare-typescale-body-large-font);
-  font-size: var(--flare-typescale-body-large-size);
+  font-family: inherit;
+  font-size: inherit;
   padding: 0 var(--flare-spacing-1);
   border-radius: var(--flare-shape-extra-small);
 }

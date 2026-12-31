@@ -2,13 +2,12 @@
 @inherits FlareEditableFieldBase
 @implements IFlareField<string>
 @using System.Linq.Expressions
-@using System.Text.RegularExpressions
 @using Microsoft.AspNetCore.Components.Web
 
-<FlareFieldChrome Variant="Variant" Size="EffectiveSize"
+<FlareFieldChrome Variant="Variant" Size="EffectiveSize" Required="Required"
                   Invalid="@(!string.IsNullOrEmpty(DisplayedErrorText))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
-                  Label="@Label" LabelContent="@LabelContent" LabelFor="@ControlId"
+                  Label="@Label" LabelContent="@LabelContent" LabelFor="@EffectiveControlId"
                   HelperText="@HelperText" HelperId="@HelperId"
                   ErrorText="@DisplayedErrorText" ErrorId="@ErrorId"
                   Class="@Class" Style="@Style" Attributes="AdditionalAttributes">
@@ -18,7 +17,7 @@
                                Value="@_display"
                                ValueChanged="OnInput"
                                Immediate
-                               Id="@ControlId"
+                               Id="@EffectiveControlId"
                                Type="text"
                                InputMode="@EffectiveInputMode"
                                Placeholder="@(string.IsNullOrEmpty(Placeholder) ? _derivedPlaceholder : Placeholder)"
@@ -76,6 +75,9 @@
     [Parameter] public EventCallback<MouseEventArgs> OnClearButtonClick { get; set; }
 
     protected override string ComponentCssClass => Css.Classes.Input.Root;
+
+    // A consumer-supplied id rides InputAttributes onto the input and must also drive the label's for.
+    protected override string EffectiveControlId => FieldInputAttributes.Id(InputAttributes, ControlId);
 
     private string _display = string.Empty;
     private FlareTextInput? _input;
@@ -152,18 +154,6 @@
 
     private string FormatValue(string? value) =>
         string.IsNullOrEmpty(value) ? string.Empty : AutoApply ? ApplyMask(value) : value;
-
-    private static readonly TimeSpan RegexTimeout = TimeSpan.FromMilliseconds(100);
-
-    private bool MatchesMask(string value)
-    {
-        if (string.IsNullOrEmpty(Pattern)) return true;
-        try
-        {
-            return Regex.IsMatch(value, Pattern, RegexOptions.None, RegexTimeout);
-        }
-        catch (RegexMatchTimeoutException) { return false; }
-    }
 
     private async Task OnInput(string? raw)
     {

@@ -11,7 +11,7 @@
 @* Composes the shared FlareFieldChrome frame (root + label + helper/error). The numeric input is complex
    (type=number, min/max/step, focus-swap text mode, clamp-on-change-vs-not-on-input), so it keeps its own
    control inside the frame's Field slot rather than the shared FlareTextInput. *@
-<FlareFieldChrome Variant="Variant" Size="EffectiveSize"
+<FlareFieldChrome Variant="Variant" Size="EffectiveSize" Required="Required"
                   Invalid="@(!string.IsNullOrEmpty(DisplayedErrorText))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   Label="@Label" LabelContent="@LabelContent" LabelFor="@EffectiveControlId"
@@ -40,13 +40,7 @@
                    aria-invalid="@(!string.IsNullOrEmpty(DisplayedErrorText) ? "true" : null)"
                    aria-describedby="@SupportDescribedBy"
                    @ref="_inputEl"
-                   @onfocus="HandleFocus"
-                   @onchange="HandleChange"
-                   @oninput="HandleInput"
-                   @onblur="HandleBlur"
-                   @onkeydown="HandleKeyDown"
-                   @onkeyup="OnKeyUp"
-                   @attributes="InputAttributes" />
+                   @attributes="AttributesForRender" />
             @if (!string.IsNullOrEmpty(Suffix))
             {
                 <span class="@Css.Classes.Numericfield.Suffix">@Suffix</span>
@@ -145,9 +139,17 @@
     /// <summary>Decreases the value by <see cref="Step"/> (default 1), clamped to <see cref="Min"/>/<see cref="Max"/>.</summary>
     public Task Decrement() => StepBy(-(Step ?? 1));
 
+    private int _debounceGeneration;
+
+    private void CancelPendingDebounce()
+    {
+        _debounceGeneration++;
+        _debounceCts.Cancel();
+    }
+
     private async Task HandleClear(MouseEventArgs e)
     {
-        _debounceCts.Cancel();
+        CancelPendingDebounce();
         await ValueChanged.InvokeAsync(default);
         if (_useTextMode) _text = string.Empty;
         NotifyFieldChanged();
@@ -166,7 +168,7 @@
         var valueChanged = !_hasLastValue || !EqualityComparer<TValue?>.Default.Equals(_lastValue, Value);
         _hasLastValue = true;
         _lastValue = Value;
-        if (valueChanged || Disabled || ReadOnly) _debounceCts.Cancel();
+        if (valueChanged || Disabled || ReadOnly) CancelPendingDebounce();
     }
 
     public override async ValueTask DisposeAsync()
@@ -228,7 +230,7 @@
     private async Task StepBy(double delta)
     {
         if (ReadOnly || Disabled) return;
-        _debounceCts.Cancel();
+        CancelPendingDebounce();
 
         // decimal and the integral types must not go through double: a long above 2^53 or a decimal
         // with more than ~15 significant digits is changed by the conversion, not by the step.
@@ -282,6 +284,74 @@
     }
 
     private readonly CancelScope _debounceCts = new();
+    private readonly Dictionary<string, object> _eventAttributes = new(6);
+    private Dictionary<string, object>? _combinedAttributes;
+    private object? _changeEvent;
+    private object? _inputEvent;
+    private object? _focusEvent;
+    private object? _blurEvent;
+    private object? _keyDownEvent;
+
+    // Listeners that have nothing to do are omitted from the render tree, so a plain number field does
+    // not round-trip on every keystroke, focus or blur. The internal callbacks are cached because the
+    // framework otherwise recreates their delegates on every render.
+    private IReadOnlyDictionary<string, object> AttributesForRender
+    {
+        get
+        {
+            _changeEvent ??= EventCallback.Factory.Create<ChangeEventArgs>(this, HandleChange);
+            _eventAttributes["onchange"] = _changeEvent;
+            if (Immediate || _useTextMode)
+            {
+                _inputEvent ??= EventCallback.Factory.Create<ChangeEventArgs>(this, HandleInput);
+                _eventAttributes["oninput"] = _inputEvent;
+            }
+            else
+            {
+                _eventAttributes.Remove("oninput");
+            }
+            if (_useTextMode || SelectAllOnFocus || OnFocus.HasDelegate)
+            {
+                _focusEvent ??= EventCallback.Factory.Create<FocusEventArgs>(this, HandleFocus);
+                _eventAttributes["onfocus"] = _focusEvent;
+            }
+            else
+            {
+                _eventAttributes.Remove("onfocus");
+            }
+            if (_useTextMode || OnBlur.HasDelegate)
+            {
+                _blurEvent ??= EventCallback.Factory.Create<FocusEventArgs>(this, HandleBlur);
+                _eventAttributes["onblur"] = _blurEvent;
+            }
+            else
+            {
+                _eventAttributes.Remove("onblur");
+            }
+            if (_useTextMode || OnKeyDown.HasDelegate)
+            {
+                _keyDownEvent ??= EventCallback.Factory.Create<KeyboardEventArgs>(this, HandleKeyDown);
+                _eventAttributes["onkeydown"] = _keyDownEvent;
+            }
+            else
+            {
+                _eventAttributes.Remove("onkeydown");
+            }
+            SetEvent("onkeyup", OnKeyUp);
+            if (InputAttributes is not { Count: > 0 } extra) return _eventAttributes;
+            var combined = _combinedAttributes ??= new Dictionary<string, object>(_eventAttributes.Count + extra.Count);
+            combined.Clear();
+            foreach (var entry in _eventAttributes) combined[entry.Key] = entry.Value;
+            foreach (var entry in extra) combined[entry.Key] = entry.Value;
+            return combined;
+        }
+    }
+
+    private void SetEvent<T>(string name, EventCallback<T> callback)
+    {
+        if (callback.HasDelegate) _eventAttributes[name] = callback;
+        else _eventAttributes.Remove(name);
+    }
 
     private async Task HandleFocus(FocusEventArgs e)
     {
@@ -314,7 +384,7 @@
         if (_useTextMode) _text = raw ?? string.Empty;
         // Commit the clamped value now; a debounced unclamped commit from the last keystroke must not
         // land afterwards and put the out-of-range value back.
-        _debounceCts.Cancel();
+        CancelPendingDebounce();
         return Commit(raw, clamp: true);
     }
 
@@ -325,11 +395,16 @@
         if (!Immediate) return;
         // While typing, do not clamp (lets the user pass through intermediate values like "-").
         if (DebounceInterval <= 0) { await Commit(raw, clamp: false); return; }
+        var generation = _debounceGeneration;
         var token = _debounceCts.Next();
         try
         {
             await Task.Delay(DebounceInterval, token);
-            await InvokeAsync(() => Commit(raw, clamp: false));
+            await InvokeAsync(async () =>
+            {
+                if (generation != _debounceGeneration) return;
+                await Commit(raw, clamp: false);
+            });
         }
         catch (TaskCanceledException) { }
     }

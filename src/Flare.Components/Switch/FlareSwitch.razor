@@ -4,6 +4,9 @@
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Forms
 
+@{
+    var error = _displayedError;
+}
 <label class="@BuildCssClass(_stateClass, _withIconClass, _colorClass, _labelClass, _sizeClass)" style="@_inlineStyle" @attributes="AdditionalAttributes">
     <span class="@Css.Classes.Switch.Track">
         <input class="@Css.Classes.Switch.Input"
@@ -12,8 +15,8 @@
                role="switch"
                aria-checked="@(Value ? "true" : "false")"
                aria-labelledby="@(_hasLabel ? _labelTextId : null)"
-               aria-describedby="@(_displayedError is null ? null : _errorId)"
-               aria-invalid="@(_displayedError is null ? null : "true")"
+               aria-describedby="@(error is null ? null : _errorId)"
+               aria-invalid="@(error is null ? null : "true")"
                checked="@Value"
                disabled="@Disabled"
                @onchange="HandleChange" />
@@ -25,9 +28,9 @@
     {
         <span id="@_labelTextId" class="@Css.Classes.Switch.Label">@if (ChildContent is not null) { @ChildContent } else { @Label }</span>
     }
-    @if (!string.IsNullOrEmpty(_displayedError))
+    @if (!string.IsNullOrEmpty(error))
     {
-        <span id="@_errorId" class="@Css.Classes.Switch.Error" role="alert">@_displayedError</span>
+        <span id="@_errorId" class="@Css.Classes.Switch.Error" role="alert">@error</span>
     }
 </label>
 
@@ -100,18 +103,24 @@
     private string? _inlineStyle => Color.IsCustom ? $"{Css.Tokens.LocalColor.Main}:{Color.Value};{Style}" : Style;
     private RenderFragment? _handleIcon => Value ? SelectedIcon : UnselectedIcon;
     private FieldIdentifier _fieldId;
-
-    protected override void OnInitialized()
-    {
-        base.OnInitialized();
-        if (EditContext is not null)
-            EditContext.OnValidationStateChanged += OnValidationChanged;
-    }
+    private EditContext? _subscribedContext;
 
     protected override void OnParametersSet()
     {
         if (EditContext is not null && For is not null)
             _fieldId = FieldIdentifier.Create(For);
+        SyncValidationContext();
+    }
+
+    // Follows a replacement cascaded EditContext; see FlareCheckbox for the same contract.
+    private void SyncValidationContext()
+    {
+        if (ReferenceEquals(_subscribedContext, EditContext)) return;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= OnValidationChanged;
+        _subscribedContext = EditContext;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged += OnValidationChanged;
     }
 
     private void OnValidationChanged(object? sender, ValidationStateChangedEventArgs e)
@@ -119,15 +128,21 @@
 
     public override async ValueTask DisposeAsync()
     {
-        if (EditContext is not null)
-            EditContext.OnValidationStateChanged -= OnValidationChanged;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= OnValidationChanged;
         await base.DisposeAsync();
     }
 
-    private string? _validationError =>
-        EditContext is not null && For is not null
-            ? EditContext.GetValidationMessages(_fieldId).FirstOrDefault()
-            : null;
+    private string? _validationError
+    {
+        get
+        {
+            if (EditContext is null || For is null) return null;
+            foreach (var message in EditContext.GetValidationMessages(_fieldId))
+                return message;
+            return null;
+        }
+    }
 
     private string? _displayedError => ErrorText ?? _validationError;
 

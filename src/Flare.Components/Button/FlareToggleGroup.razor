@@ -100,14 +100,26 @@
     // layer makes a scope around the group visible to items that do not set a size.
     [CascadingParameter] private IFlareSizeContext? OuterSizeContext { get; set; }
 
-    private HashSet<object?> _selected = new();
+    private readonly HashSet<object?> _selected = new();
+    private readonly HashSet<object?> _selectionScratch = new();
     private FlareToggleGroupContext _context = null!;
+    private Func<object?, Task>? _toggleDelegate;
     // Tracks the last cascaded settings so the context is rebuilt when they change (not only on selection change).
     private (FlareSize? Size, FlareColor? Color, bool Disabled, bool CheckMark, IFlareSizeContext? Outer) _lastCascade;
 
     // Closed-generic statics: the answer is fixed by TValue, so it is computed once per instantiation.
     private static readonly bool LacksEmptyValue =
         typeof(TValue).IsValueType && Nullable.GetUnderlyingType(typeof(TValue)) is null;
+    private bool _valueSupplied;
+    private bool _valuesSupplied;
+
+    /// <inheritdoc />
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        _valueSupplied = parameters.TryGetValue(nameof(Value), out TValue? _);
+        _valuesSupplied = parameters.TryGetValue(nameof(Values), out IReadOnlyList<TValue?>? _);
+        return base.SetParametersAsync(parameters);
+    }
 
     protected override void OnParametersSet()
     {
@@ -124,26 +136,70 @@
                 "type (for example TValue=\"int?\" or MyEnum?), a reference type such as string, or MultiSelect.");
         }
 
-        var newSelected = MultiSelect
-            ? new HashSet<object?>(Values?.Cast<object?>() ?? Enumerable.Empty<object?>())
-            : Value is not null ? new HashSet<object?> { Value } : new HashSet<object?>();
-
         var cascade = (Size, Color, Disabled, CheckMark, OuterSizeContext);
-        // Rebuild the context when the selection set OR a cascaded setting changed, to avoid
-        // forcing a full subtree re-render on every unrelated parent parameter set.
-        if (_context is null || !newSelected.SetEquals(_selected) || cascade != _lastCascade)
+        // An uncontrolled group owns its selection locally: a parent re-render that supplied neither
+        // value nor a change callback must not clear what the user selected.
+        var selectionControlled = MultiSelect
+            ? (_valuesSupplied || ValuesChanged.HasDelegate)
+            : (_valueSupplied || ValueChanged.HasDelegate);
+        var selectionMatches = !selectionControlled || SelectionMatches();
+        // Rebuild the context when the selection set OR a cascaded setting changed, to avoid forcing
+        // a full subtree re-render (and allocating fresh sets) on every unrelated parent parameter set.
+        if (_context is null || !selectionMatches || cascade != _lastCascade)
         {
-            _selected = newSelected;
+            if (!selectionMatches) RebuildSelection();
             _lastCascade = cascade;
             _context = BuildContext(_selected);
         }
     }
 
+    // Compares the incoming selection with the stored one without allocating a new set on every render.
+    private bool SelectionMatches()
+    {
+        if (!MultiSelect)
+        {
+            if (Value is null) return _selected.Count == 0;
+            return _selected.Count == 1 && _selected.Contains(Value);
+        }
+
+        var values = Values;
+        if (values is null) return _selected.Count == 0;
+        if (values.Count != _selected.Count) return false;
+        if (values.Count == 0) return true;
+
+        _selectionScratch.Clear();
+        for (var i = 0; i < values.Count; i++)
+        {
+            var value = values[i];
+            if (!_selected.Contains(value) || !_selectionScratch.Add(value)) return false;
+        }
+        return true;
+    }
+
+    private void RebuildSelection()
+    {
+        _selected.Clear();
+        if (MultiSelect)
+        {
+            var values = Values;
+            if (values is not null)
+                for (var i = 0; i < values.Count; i++)
+                    _selected.Add(values[i]);
+        }
+        else if (Value is not null)
+        {
+            _selected.Add(Value);
+        }
+    }
+
     private FlareToggleGroupContext BuildContext(IEnumerable<object?> selected)
-        => new(new HashSet<object?>(selected), MultiSelect, HandleToggle, Size, Color, Disabled, CheckMark)
+    {
+        _toggleDelegate ??= HandleToggle;
+        return new FlareToggleGroupContext(new HashSet<object?>(selected), MultiSelect, _toggleDelegate, Size, Color, Disabled, CheckMark)
         {
             Outer = OuterSizeContext,
         };
+    }
 
     private async Task HandleToggle(object? value)
     {
@@ -153,14 +209,19 @@
                 _selected.Remove(value);
 
             _context = BuildContext(_selected);
-            await ValuesChanged.InvokeAsync(_selected.Cast<TValue?>().ToList());
+            var snapshot = new TValue?[_selected.Count];
+            var i = 0;
+            foreach (var item in _selected)
+                snapshot[i++] = (TValue?)item;
+            await ValuesChanged.InvokeAsync(snapshot);
         }
         else
         {
             // Single-select: clicking the active item deselects it, unless Mandatory keeps one always selected.
             if (Mandatory && _selected.Contains(value)) return;
             var next = _selected.Contains(value) ? default : (TValue?)value;
-            _selected = next is not null ? new HashSet<object?> { next } : new HashSet<object?>();
+            _selected.Clear();
+            if (next is not null) _selected.Add(next);
             _context = BuildContext(_selected);
             await ValueChanged.InvokeAsync(next);
         }

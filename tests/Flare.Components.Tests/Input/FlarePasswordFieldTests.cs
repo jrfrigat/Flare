@@ -94,7 +94,8 @@ public class FlarePasswordFieldTests : FlareTestContext
         var cut = Render<FlarePasswordField>(p => p
             .Add(x => x.ValueChanged, v => { captured = v; }));
 
-        cut.Find("input").Input("typing"); // oninput is gated behind Immediate
+        // Without Immediate there is no input listener; typing waits for change/blur.
+        Assert.Throws<Bunit.MissingEventHandlerException>(() => cut.Find("input").Input("typing"));
 
         Assert.Null(captured);
     }

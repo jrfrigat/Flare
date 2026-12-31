@@ -6,7 +6,7 @@
 {
     @* Speed-dial mode: the FAB is the trigger for a child FlareFloatingActionMenu. The trigger comes
        first in the DOM so Tab leaves the popup instead of landing back on it. *@
-    <div class="@_menuWrapperClass" style="@(Position == FabPosition.Static ? Style : null)">
+    <div @ref="_rootEl" class="@_menuWrapperClass" style="@Style">
         @RenderFab(isTrigger: true)
         <CascadingValue Value="Context">
             @ChildContent
@@ -57,8 +57,10 @@ else
 
     private bool _open;
     private ElementReference _element;
+    private ElementReference _rootEl;
     private DotNetObjectReference<FlareFloatingActionButton>? _selfRef;
     private bool _escapeLayerRegistered;
+    private bool _dismissRegistered;
     private readonly string _escapeLayerId = "flare-fab-menu-" + Guid.NewGuid().ToString("N")[..8];
     private readonly string _generatedTriggerId = "flare-fab-trigger-" + Guid.NewGuid().ToString("N")[..8];
     private readonly string _menuId = "flare-fab-list-" + Guid.NewGuid().ToString("N")[..8];
@@ -73,7 +75,26 @@ else
             ? provided
             : _generatedTriggerId;
 
-    private FabMenuContext Context => new(_open, Close, _menuId, TriggerId, _items);
+    private FabMenuContext? _context;
+    private string? _contextTriggerId;
+    private Action<bool>? _closeAction;
+
+    // Rebuilt only when the open state or the trigger id moves: a fresh record on every render would
+    // notify the speed-dial list through the cascading value each time this button redraws.
+    private FabMenuContext Context
+    {
+        get
+        {
+            var triggerId = TriggerId;
+            if (_context is null || _context.Open != _open || _contextTriggerId != triggerId)
+            {
+                _closeAction ??= Close;
+                _context = new FabMenuContext(_open, _closeAction, _menuId, triggerId, _items);
+                _contextTriggerId = triggerId;
+            }
+            return _context;
+        }
+    }
 
     /// <summary>Sets keyboard focus to the FAB element.</summary>
     public ValueTask FocusAsync() => _element.FocusAsync();
@@ -103,6 +124,26 @@ else
             _escapeLayerRegistered = false;
         }
 
+        // Outside dismissal: clicking away or tabbing out of the action list closes the speed dial too.
+        if (_open && !_dismissRegistered)
+        {
+            _selfRef ??= DotNetObjectReference.Create(this);
+            try
+            {
+                await Overlay.RegisterDismissAsync(_escapeLayerId + "-dismiss", _rootEl, _selfRef, nameof(CloseFromDismiss));
+                _dismissRegistered = true;
+            }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
+        else if (!_open && _dismissRegistered)
+        {
+            try { await Overlay.RemoveDismissAsync(_escapeLayerId + "-dismiss"); }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+            _dismissRegistered = false;
+        }
+
         if (_focusOnClose && !_open)
         {
             _focusOnClose = false;
@@ -126,12 +167,22 @@ else
     [JSInvokable]
     public Task CloseFromEscape() => InvokeAsync(() => Close(true));
 
+    /// <summary>Closes the speed-dial menu when a pointer lands outside it or focus leaves it.</summary>
+    [JSInvokable]
+    public Task CloseFromDismiss() => InvokeAsync(() => Close(false));
+
     /// <inheritdoc />
     public override async ValueTask DisposeAsync()
     {
         if (_escapeLayerRegistered)
         {
             try { await Overlay.RemovePopupLayerAsync(_escapeLayerId); }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+        }
+        if (_dismissRegistered)
+        {
+            try { await Overlay.RemoveDismissAsync(_escapeLayerId + "-dismiss"); }
             catch (JSDisconnectedException) { }
             catch (JSException) { }
         }
@@ -251,7 +302,7 @@ else
                 aria-label="@AriaLabel"
                 aria-haspopup="@(isTrigger ? "menu" : null)"
                 aria-controls="@(isTrigger ? _menuId : null)"
-                aria-expanded="@(isTrigger ? _open.ToString().ToLowerInvariant() : null)"
+                aria-expanded="@(isTrigger ? (_open ? "true" : "false") : null)"
                 type="button"
                 disabled="@Disabled"
                 @onclick="HandleClick"

@@ -62,6 +62,13 @@ public sealed class SelectionManager<TItem>
     private bool SelectionEquals(IEnumerable<TItem>? items)
     {
         if (items is null) return _order.Count == 0;
+        if (items is IReadOnlyList<TItem> list)
+        {
+            if (list.Count != _order.Count) return false;
+            for (var i = 0; i < list.Count; i++)
+                if (!_policy.Comparer.Equals(_order[i], list[i])) return false;
+            return true;
+        }
         if (items is IReadOnlyCollection<TItem> collection && collection.Count != _order.Count) return false;
         using var enumerator = items.GetEnumerator();
         foreach (var current in _order)

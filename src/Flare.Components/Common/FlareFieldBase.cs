@@ -70,7 +70,8 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField,
     /// <c>aria-*</c> belong: an unmatched attribute written directly on the component lands on the field's
     /// root element, following the same rule as every other Flare component, and a test that targets it
     /// would be pointing at the wrapper.
-    /// A field built from several equal inputs - the OTP field - has no single control and ignores this.
+    /// A field built from several equal inputs - the OTP field and the duration picker - has no single
+    /// control and ignores this.
     /// </summary>
     [Parameter] public IReadOnlyDictionary<string, object>? InputAttributes { get; set; }
 
@@ -147,6 +148,7 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField,
         if (_validationContext is not null)
             _validationContext.OnValidationStateChanged -= HandleValidationStateChanged;
         _validationContext = EditContext;
+        InvalidateValidationError();
         if (_validationContext is not null)
             _validationContext.OnValidationStateChanged += HandleValidationStateChanged;
     }
@@ -159,6 +161,7 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField,
     /// <param name="accessor">Lambda selecting the bound model field, or null when the field is unbound.</param>
     protected void UpdateFieldIdentifier<TField>(Expression<Func<TField>>? accessor)
     {
+        InvalidateValidationError();
         if (EditContext is not null && accessor is not null)
         {
             FieldId = FieldIdentifier.Create(accessor);
@@ -202,16 +205,47 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField,
         _registeredControlId = null;
     }
 
+    private bool _validationErrorCached;
+    private string? _cachedValidationError;
+
+    private void InvalidateValidationError()
+    {
+        _validationErrorCached = false;
+        _cachedValidationError = null;
+    }
+
     /// <summary>The first validation message for the bound field, or null when the field is unbound or valid.</summary>
-    protected string? ValidationError =>
-        EditContext is not null && _hasBoundField
-            ? EditContext.GetValidationMessages(FieldId).FirstOrDefault()
-            : null;
+    protected string? ValidationError
+    {
+        get
+        {
+            if (EditContext is null || !_hasBoundField) return null;
+            if (_validationErrorCached) return _cachedValidationError;
+            string? error = null;
+            foreach (var message in EditContext.GetValidationMessages(FieldId))
+            {
+                error = message;
+                break;
+            }
+            _cachedValidationError = error;
+            _validationErrorCached = true;
+            return error;
+        }
+    }
 
     /// <summary>The error shown to the user: an explicit <paramref name="errorText"/> override wins over validation.</summary>
     /// <param name="errorText">The component's <c>ErrorText</c> parameter value.</param>
     /// <returns>The override, the first validation message, or null.</returns>
-    protected string? DisplayedError(string? errorText) => errorText ?? ValidationError;
+    protected string? DisplayedError(string? errorText)
+    {
+        var error = errorText ?? ValidationError;
+        if (!_usesCustomValidationRendering && EditContext is not null)
+        {
+            _lastRenderedError = error;
+            _readValidationOutput = true;
+        }
+        return error;
+    }
 
     /// <summary>A stable, unique DOM id for this field's control element. Wires the label's <c>for</c>
     /// and the <c>aria-describedby</c> targets; generated once per component instance.</summary>
@@ -222,28 +256,19 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField,
     /// <c>InputAttributes["id"]</c> overrides it with that value.</summary>
     protected virtual string EffectiveControlId => ControlId;
 
+    private string? _helperId;
+    private string? _errorId;
+
     /// <summary>The DOM id of the helper-text element (derived from <see cref="ControlId"/>).</summary>
-    protected string HelperId => $"{ControlId}-help";
+    protected string HelperId => _helperId ??= $"{ControlId}-help";
 
     /// <summary>The DOM id of the error-text element (derived from <see cref="ControlId"/>).</summary>
-    protected string ErrorId => $"{ControlId}-err";
+    protected string ErrorId => _errorId ??= $"{ControlId}-err";
 
     /// <summary>The error currently shown: the <see cref="ErrorText"/> override, else the bound
     /// validation message, else null. Parameterless convenience over <see cref="DisplayedError"/> that
     /// reads the inherited <see cref="ErrorText"/>.</summary>
-    protected string? DisplayedErrorText
-    {
-        get
-        {
-            var error = DisplayedError(ErrorText);
-            if (!_usesCustomValidationRendering && EditContext is not null)
-            {
-                _lastRenderedError = error;
-                _readValidationOutput = true;
-            }
-            return error;
-        }
-    }
+    protected string? DisplayedErrorText => DisplayedError(ErrorText);
 
     /// <summary>The <c>aria-describedby</c> target for the control: the error id when an error is shown,
     /// else the helper id when helper text is present, else null. Fields with an EXTRA describedby source
@@ -264,8 +289,10 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField,
 
     private void RenderValidationChange()
     {
-        if (!_usesCustomValidationRendering && _readValidationOutput
-            && string.Equals(_lastRenderedError, DisplayedError(ErrorText), StringComparison.Ordinal))
+        InvalidateValidationError();
+        if (!_usesCustomValidationRendering
+            && (!_readValidationOutput
+                || string.Equals(_lastRenderedError, ErrorText ?? ValidationError, StringComparison.Ordinal)))
             return;
         StateHasChanged();
     }

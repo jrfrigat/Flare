@@ -23,6 +23,11 @@
 
 ## Methods
 
+### `CloseFromDismiss()`
+
+Closes the speed-dial menu when a pointer lands outside it or focus leaves it.
+Returns: `Task`.
+
 ### `CloseFromEscape()`
 
 Closes the speed-dial menu when the overlay layer receives Escape.

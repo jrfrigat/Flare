@@ -99,7 +99,8 @@ public class FlareTextInputTests : FlareTestContext
         var cut = Render<FlareTextInput>(p => p
             .Add(x => x.Immediate, false)
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string?>(this, v => captured = v)));
-        cut.Find("input").Input("abc");
+        // No input listener is attached at all, so no keystroke round trips to .NET.
+        Assert.Throws<Bunit.MissingEventHandlerException>(() => cut.Find("input").Input("abc"));
         Assert.Null(captured);   // waits for change/blur
     }
 

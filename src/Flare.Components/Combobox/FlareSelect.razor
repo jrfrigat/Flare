@@ -13,7 +13,7 @@
 
 <FlareFieldChrome @ref="_chrome"
                   ComponentClass="@Css.Classes.Select.Root"
-                  Variant="Variant" Size="EffectiveSize"
+                  Variant="Variant" Size="EffectiveSize" Required="Required"
                   Invalid="@(!string.IsNullOrEmpty(_displayedError))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   ExtraClass="@(_state.IsOpen ? Css.Classes.Select.Open : null)"
@@ -263,6 +263,7 @@
     // Controlled vs uncontrolled (mirrors the pre-rebuild FlareSelect).
     private TValue? _internal;
     private TValue? _prevValue;
+    private TValue[]? _singleSelection;
     private bool _seeded;
     private bool Controlled => ValueChanged.HasDelegate;
     private TValue? Current => Controlled ? Value : _internal;
@@ -276,17 +277,57 @@
         _state.ScrollRequested += OnScrollRequested;
     }
 
-    private ComboboxPolicy<TValue> BuildPolicy() => ComboboxPolicy<TValue>.ForSingleSelect() with
+    private Func<TValue, string>? _labelDelegate;
+    private Func<TValue, bool>? _disabledDelegate;
+    private Func<TValue, bool>? _pinnedDelegate;
+    private Func<TValue, string>? _wrappedItemLabel;
+    private Func<TValue, string>? _wrappedLabel;
+    private ComboboxPolicy<TValue>? _policyCache;
+    private Func<TValue, string>? _policyLabel;
+    private Func<TValue, string>? _policyGroup;
+    private Func<TValue, string, double>? _policyRank;
+    private bool _policyFuzzy;
+
+    // Keeps the policy delegate stable while ItemLabel is unchanged, and makes it a new identity when
+    // the caller changes ItemLabel so the grouped/filtered projection refreshes for the new labels.
+    private Func<TValue, string> SelectLabelForPolicy()
     {
-        Label = ResolveLabel,
-        Group = GroupBy,
-        ItemDisabled = ResolveDisabled,
-        Fuzzy = Fuzzy,
-        RankScorer = RankFunc,
-        Comparer = EqualityComparer<TValue>.Default,
-        Pinned = IsNullOption,
-        Searchable = true,
-    };
+        if (ItemLabel is null) return _labelDelegate ??= ResolveLabel;
+        if (!ReferenceEquals(_wrappedItemLabel, ItemLabel) || _wrappedLabel is null)
+        {
+            _wrappedItemLabel = ItemLabel;
+            var itemLabel = ItemLabel;
+            _wrappedLabel = item => item is null
+                ? (HasNullOption ? NullOption! : string.Empty)
+                : itemLabel(item);
+        }
+        return _wrappedLabel;
+    }
+
+    private ComboboxPolicy<TValue> BuildPolicy()
+    {
+        var label = SelectLabelForPolicy();
+        if (_policyCache is not null && ReferenceEquals(_policyLabel, label)
+            && ReferenceEquals(_policyGroup, GroupBy) && ReferenceEquals(_policyRank, RankFunc)
+            && _policyFuzzy == Fuzzy)
+            return _policyCache;
+        _policyLabel = label;
+        _policyGroup = GroupBy;
+        _policyRank = RankFunc;
+        _policyFuzzy = Fuzzy;
+        return _policyCache = ComboboxPolicy<TValue>.ForSingleSelect() with
+        {
+            Label = label,
+            Group = GroupBy,
+            ItemDisabled = _disabledDelegate ??= ResolveDisabled,
+            Fuzzy = Fuzzy,
+            RankScorer = RankFunc,
+            Comparer = EqualityComparer<TValue>.Default,
+            Pinned = _pinnedDelegate ??= IsNullOption,
+            Searchable = true,
+            ClearFilterOnSelect = true,
+        };
+    }
 
     /// <inheritdoc />
     protected override void OnParametersSet()
@@ -310,7 +351,15 @@
         _state.SetSource(SourceItems());
         // With a null option "no value" IS a selection - the row renders checked - so an empty selection
         // set only means "nothing chosen" when there is no such row.
-        _state.SetSelection(Current is null && !HasNullOption ? System.Array.Empty<TValue>() : new[] { Current! });
+        if (Current is null && !HasNullOption)
+        {
+            _state.SetSelection(System.Array.Empty<TValue>());
+        }
+        else
+        {
+            (_singleSelection ??= new TValue[1])[0] = Current!;
+            _state.SetSelection(_singleSelection);
+        }
 
         // Two-way Open is only honored when the consumer controls it (binds OpenChanged); otherwise the
         // open state is internal and must not be forced closed by an unbound Open=false on every re-render.
@@ -476,7 +525,13 @@
                 break;
             case "Escape":
                 ResetTypeaheadNow();
-                if (_state.IsOpen) { _state.Close(); _editing = false; await NotifyOpenAsync(); }
+                if (_state.IsOpen)
+                {
+                    _state.SetInput(string.Empty);
+                    _state.Close();
+                    _editing = false;
+                    await NotifyOpenAsync();
+                }
                 break;
             case "Delete":
                 // Keyboard clear for a Clearable select. In the searchable mode Delete with text in the
@@ -499,7 +554,7 @@
 
     private async Task HandleClearAsync()
     {
-        _state.SetInputSilent(string.Empty);
+        _state.SetInput(string.Empty);
         _editing = false;
         if (Current is not null) await CommitValueAsync(default);
     }
@@ -508,7 +563,7 @@
     {
         ResetTypeaheadNow();
         _editing = false;
-        _state.SetInputSilent(string.Empty);
+        _state.SetInput(string.Empty);
         _state.Close();
         await NotifyOpenAsync();
     }

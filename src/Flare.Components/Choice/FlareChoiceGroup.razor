@@ -46,6 +46,14 @@
     private readonly string _groupName = $"flare-choice-{Guid.NewGuid():N}";
     private readonly string _labelId = $"flare-choice-label-{Guid.NewGuid():N}";
     private FlareChoiceGroupContext _context = default!;
+    private bool _contextBuilt;
+    private TValue? _lastValue;
+    private bool _lastDisabled;
+    private Func<object?, Task>? _selectDelegate;
+    private string? _gridStyleCache;
+    private bool _gridStyleBuilt;
+    private int _lastColumns;
+    private string? _lastStyle;
 
     private string? _disabledClass => Disabled ? Css.Classes.ChoiceGroup.Disabled : null;
 
@@ -58,14 +66,30 @@
         get
         {
             var columns = Columns < 1 ? 1 : Columns;
+            if (_gridStyleBuilt && columns == _lastColumns && ReferenceEquals(Style, _lastStyle))
+                return _gridStyleCache;
+            _gridStyleBuilt = true;
+            _lastColumns = columns;
+            _lastStyle = Style;
             var grid = $"--_cc-columns:{columns}";
-            return string.IsNullOrWhiteSpace(Style) ? grid : $"{grid};{Style}";
+            _gridStyleCache = string.IsNullOrWhiteSpace(Style) ? grid : $"{grid};{Style}";
+            return _gridStyleCache;
         }
     }
 
     protected override void OnParametersSet()
     {
-        _context = new FlareChoiceGroupContext(Value, Disabled, SelectBoxedAsync, _groupName);
+        if (_contextBuilt
+            && EqualityComparer<TValue?>.Default.Equals(Value, _lastValue)
+            && Disabled == _lastDisabled)
+        {
+            return;
+        }
+        _contextBuilt = true;
+        _lastValue = Value;
+        _lastDisabled = Disabled;
+        _selectDelegate ??= SelectBoxedAsync;
+        _context = new FlareChoiceGroupContext(Value, Disabled, _selectDelegate, _groupName);
     }
 
     private async Task SelectBoxedAsync(object? boxedValue)

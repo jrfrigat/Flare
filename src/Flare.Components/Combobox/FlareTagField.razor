@@ -14,7 +14,7 @@
 
 <FlareFieldChrome @ref="_chrome"
                   ComponentClass="@Css.Classes.TagInput.Root"
-                  Variant="Variant" Size="EffectiveSize"
+                  Variant="Variant" Size="EffectiveSize" Required="Required"
                   Invalid="@(!string.IsNullOrEmpty(_displayedError))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   Label="@Label" LabelContent="@LabelContent" LabelId="@_labelId"
@@ -55,7 +55,7 @@
                        @onfocus="HandleFocusAsync"
                        @onblur="HandleBlurAsync"
                        @onkeydown="HandleKeyDownAsync"
-                       @attributes="InputAttributes" />
+                       @attributes="FieldInputAttributes.Forwardable(InputAttributes)" />
             }
         </div>
         @if (_hasSuggestions && _chrome is not null)
@@ -209,6 +209,7 @@
             _prevValues = Values;
             _tags.Clear();
             _tags.AddRange(Values);
+            _localSourceDirty = true;
         }
         if (Disabled || ReadOnly)
         {
@@ -240,10 +241,30 @@
         catch (ObjectDisposedException) { }
     }
 
+    private IEnumerable<TValue>? _localSuggestionSource;
+    private int _localSuggestionCount;
+    private bool _localSourceDirty = true;
+
     private void RefreshLocalSource()
     {
         if (SearchFunc is not null) return;
-        _state.SetSource((Suggestions ?? Enumerable.Empty<TValue>()).Where(s => !IsTagged(s)).ToList());
+        var source = Suggestions;
+        var count = source is ICollection<TValue> collection ? collection.Count : -1;
+        if (!_localSourceDirty && ReferenceEquals(source, _localSuggestionSource)
+            && count == _localSuggestionCount)
+            return;
+        _localSuggestionSource = source;
+        _localSuggestionCount = count;
+        _localSourceDirty = false;
+        if (source is null)
+        {
+            _state.SetSource(System.Array.Empty<TValue>());
+            return;
+        }
+        var list = new List<TValue>();
+        foreach (var suggestion in source)
+            if (!IsTagged(suggestion)) list.Add(suggestion);
+        _state.SetSource(list);
     }
 
     private bool IsTagged(TValue item)
@@ -351,8 +372,10 @@
 
         if (Separators.Contains(e.Key))
         {
-            if (_hasSuggestions && _state.IsOpen && _state.HighlightedItem is { } hi)
-                await PickSuggestionAsync(hi);
+            // Enter accepts the highlighted suggestion; a typed separator (comma, semicolon, or a custom
+            // one) commits what the user typed instead of silently substituting the first match.
+            if (e.Key == "Enter" && _hasSuggestions && _state.IsOpen && _state.HighlightedIndex >= 0)
+                await PickSuggestionAsync(_state.HighlightedItem!);
             else if (!string.IsNullOrWhiteSpace(_state.Input))
                 await CommitCustomAsync(_state.Input);
         }
@@ -385,26 +408,36 @@
         if (_state.Collection.IsDisabled(item)) return;
         await AddTagAsync(item);
         _state.SetInput(string.Empty);
+        _state.Close();
         RefreshLocalSource();
-        if (_state.IsOpen) _state.HighlightFirst();
         await FocusInputAsync();
     }
 
     private async Task CommitCustomAsync(string text)
     {
-        var value = CreateCustom(text.Trim());
+        if (!TryCreateCustom(text.Trim(), out var value)) return;
         if (value is null) return;
         await AddTagAsync(value);
         _state.SetInput(string.Empty);
+        _state.Close();
         RefreshLocalSource();
     }
 
-    private TValue? CreateCustom(string text)
+    private bool TryCreateCustom(string text, out TValue? value)
     {
-        if (string.IsNullOrEmpty(text)) return default;
-        if (CustomValueFactory is not null) return CustomValueFactory(text);
-        if (typeof(TValue) == typeof(string)) return (TValue)(object)text;
-        return default; // non-string tags require a factory
+        value = default;
+        if (string.IsNullOrEmpty(text)) return false;
+        if (CustomValueFactory is not null)
+        {
+            value = CustomValueFactory(text);
+            return true;
+        }
+        if (typeof(TValue) == typeof(string))
+        {
+            value = (TValue)(object)text;
+            return true;
+        }
+        return false; // non-string tags require a factory
     }
 
     private async Task AddTagAsync(TValue tag)
@@ -413,6 +446,7 @@
         if (MaxTags > 0 && _tags.Count >= MaxTags) return;
         if (!AllowDuplicates && IsTagged(tag)) return;
         _tags.Add(tag);
+        _localSourceDirty = true;
         await CommitTagsAsync();
     }
 
@@ -422,6 +456,7 @@
         var cmp = EqualityComparer<TValue>.Default;
         for (var i = _tags.Count - 1; i >= 0; i--)
             if (cmp.Equals(_tags[i], tag)) { _tags.RemoveAt(i); break; }
+        _localSourceDirty = true;
         await CommitTagsAsync();
         RefreshLocalSource();
     }

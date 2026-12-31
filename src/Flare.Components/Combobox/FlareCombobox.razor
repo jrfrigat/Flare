@@ -13,7 +13,7 @@
 
 <FlareFieldChrome @ref="_chrome"
                   ComponentClass="@Css.Classes.Autocomplete.Root"
-                  Variant="Variant" Size="EffectiveSize"
+                  Variant="Variant" Size="EffectiveSize" Required="Required"
                   Invalid="@(!string.IsNullOrEmpty(_displayedError))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   Label="@Label" LabelContent="@LabelContent" LabelId="@_labelId"
@@ -46,7 +46,7 @@
                    @oninput="HandleInputAsync"
                    @onfocus="HandleFocus"
                    @onkeydown="HandleKeyDownAsync"
-                   @attributes="InputAttributes" />
+                   @attributes="FieldInputAttributes.Forwardable(InputAttributes)" />
             @if (Clearable && !Disabled && !ReadOnly && (Current is not null || !string.IsNullOrEmpty(_state.Input)))
             {
                 <button type="button" class="@Css.Classes.Autocomplete.Clear"
@@ -243,6 +243,7 @@
     // keeps its own selection seeded from any one-way Value (mirrors FlareSelect).
     private TValue? _internal;
     private TValue? _prevValue;
+    private TValue[]? _singleSelection;
     private bool _seeded;
     private bool Controlled => ValueChanged.HasDelegate;
     private TValue? Current => Controlled ? Value : _internal;
@@ -256,16 +257,39 @@
         _state.ScrollRequested += OnScrollRequested;
     }
 
-    private ComboboxPolicy<TValue> BuildPolicy() => ComboboxPolicy<TValue>.ForCombobox() with
+    private Func<TValue, string>? _labelDelegate;
+    private Func<TValue, bool>? _disabledDelegate;
+    private ComboboxPolicy<TValue>? _policyCache;
+    private Func<TValue, string>? _policyLabel;
+    private Func<TValue, string>? _policyGroup;
+    private Func<TValue, string, double>? _policyRank;
+    private bool _policyFuzzy;
+    private bool _policySearchable;
+
+    private ComboboxPolicy<TValue> BuildPolicy()
     {
-        Label = ResolveLabel,
-        Group = GroupBy,
-        ItemDisabled = ResolveDisabled,
-        Fuzzy = Fuzzy,
-        RankScorer = RankFunc,
-        Comparer = EqualityComparer<TValue>.Default,
-        Searchable = SearchFunc is null,
-    };
+        var label = ItemText ?? (_labelDelegate ??= ResolveLabel);
+        var searchable = SearchFunc is null;
+        if (_policyCache is not null && ReferenceEquals(_policyLabel, label)
+            && ReferenceEquals(_policyGroup, GroupBy) && ReferenceEquals(_policyRank, RankFunc)
+            && _policyFuzzy == Fuzzy && _policySearchable == searchable)
+            return _policyCache;
+        _policyLabel = label;
+        _policyGroup = GroupBy;
+        _policyRank = RankFunc;
+        _policyFuzzy = Fuzzy;
+        _policySearchable = searchable;
+        return _policyCache = ComboboxPolicy<TValue>.ForCombobox() with
+        {
+            Label = label,
+            Group = GroupBy,
+            ItemDisabled = _disabledDelegate ??= ResolveDisabled,
+            Fuzzy = Fuzzy,
+            RankScorer = RankFunc,
+            Comparer = EqualityComparer<TValue>.Default,
+            Searchable = searchable,
+        };
+    }
 
     /// <inheritdoc />
     protected override void OnParametersSet()
@@ -298,7 +322,15 @@
             _declared = DeclaredOptions.ParseOrNull<TValue>(ChildContent, EqualityComparer<TValue>.Default);
         }
         if (SearchFunc is null) _state.SetSource(SourceItems());
-        _state.SetSelection(Current is null ? System.Array.Empty<TValue>() : new[] { Current });
+        if (Current is null)
+        {
+            _state.SetSelection(System.Array.Empty<TValue>());
+        }
+        else
+        {
+            (_singleSelection ??= new TValue[1])[0] = Current;
+            _state.SetSelection(_singleSelection);
+        }
 
         // Two-way Open is only honored when the consumer controls it (binds OpenChanged); otherwise the
         // open state is internal and must not be forced closed by an unbound Open=false on every re-render.
@@ -449,8 +481,8 @@
             case "ArrowDown": _state.MoveHighlight(1); await NotifyOpenAsync(); break;
             case "ArrowUp": _state.MoveHighlight(-1); await NotifyOpenAsync(); break;
             case "Enter":
-                if (_state.IsOpen && _state.HighlightedItem is { } hi)
-                    await HandleSelectAsync(hi);
+                if (_state.IsOpen && _state.HighlightedIndex >= 0)
+                    await HandleSelectAsync(_state.HighlightedItem!);
                 else
                     await TryCommitCustomAsync();
                 break;
@@ -502,8 +534,7 @@
             return;
         }
 
-        var custom = CreateCustom(text);
-        if (custom is null)
+        if (!TryCreateCustom(text, out var custom) || custom is null)
         {
             RevertDisplay();
             return;
@@ -516,11 +547,20 @@
         await NotifyOpenAsync();
     }
 
-    private TValue? CreateCustom(string text)
+    private bool TryCreateCustom(string text, out TValue? custom)
     {
-        if (CustomValueFactory is not null) return CustomValueFactory(text);
-        if (typeof(TValue) == typeof(string)) return (TValue)(object)text;
-        return default; // non-string custom values require a factory
+        custom = default;
+        if (CustomValueFactory is not null)
+        {
+            custom = CustomValueFactory(text);
+            return true;
+        }
+        if (typeof(TValue) == typeof(string))
+        {
+            custom = (TValue)(object)text;
+            return true;
+        }
+        return false; // non-string custom values require a factory
     }
 
     private bool MatchesCurrent() =>

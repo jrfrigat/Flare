@@ -155,6 +155,7 @@
     private bool _checked => Value is bool b && b;
 
     private FieldIdentifier _fieldId;
+    private EditContext? _subscribedContext;
 
     protected override void OnInitialized()
     {
@@ -163,14 +164,25 @@
             throw new InvalidOperationException(
                 $"FlareCheckbox<{typeof(TValue).Name}>: TValue must be bool or bool?. A checkbox holds a "
                 + "yes/no answer; use bool? when the third (indeterminate) state is needed.");
-        if (EditContext is not null)
-            EditContext.OnValidationStateChanged += OnValidationChanged;
     }
 
     protected override void OnParametersSet()
     {
         if (EditContext is not null && For is not null)
             _fieldId = FieldIdentifier.Create(For);
+        SyncValidationContext();
+    }
+
+    // An EditForm that receives a new model creates a new EditContext, so the subscription has to
+    // follow the cascaded context rather than stay on the one seen when the box first rendered.
+    private void SyncValidationContext()
+    {
+        if (ReferenceEquals(_subscribedContext, EditContext)) return;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= OnValidationChanged;
+        _subscribedContext = EditContext;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged += OnValidationChanged;
     }
 
     private void OnValidationChanged(object? sender, ValidationStateChangedEventArgs e)
@@ -178,15 +190,21 @@
 
     public override async ValueTask DisposeAsync()
     {
-        if (EditContext is not null)
-            EditContext.OnValidationStateChanged -= OnValidationChanged;
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= OnValidationChanged;
         await base.DisposeAsync();
     }
 
-    private string? _validationError =>
-        EditContext is not null && For is not null
-            ? EditContext.GetValidationMessages(_fieldId).FirstOrDefault()
-            : null;
+    private string? _validationError
+    {
+        get
+        {
+            if (EditContext is null || For is null) return null;
+            foreach (var message in EditContext.GetValidationMessages(_fieldId))
+                return message;
+            return null;
+        }
+    }
 
     private string? _displayedError => ErrorText ?? _validationError;
 

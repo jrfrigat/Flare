@@ -41,7 +41,7 @@
 }
 
 .flare-otp--disabled .flare-otp__cell {
-    opacity: 0.38;
+    opacity: var(--flare-input-disabled-opacity);
     cursor: not-allowed;
     pointer-events: none;
 }

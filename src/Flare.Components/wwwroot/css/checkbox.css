@@ -166,7 +166,7 @@
     align-items: center;
     justify-content: center;
     color: var(--flare-color-on-surface-variant);
-    font-size: 1.125rem;
+    font-size: var(--_cb-size);
 }
 .flare-checkbox--custom-icon .flare-checkbox__input:checked + .flare-checkbox__indicator {
     background: transparent;
@@ -175,9 +175,8 @@
 .flare-checkbox--custom-icon .flare-checkbox__indicator::after {
     content: none !important;
 }
-.flare-checkbox--custom-icon .flare-checkbox__indicator .flare-icon,
 .flare-checkbox--custom-icon .flare-checkbox__indicator .flare-icon {
-    font-size: 1.125rem;
+    font-size: var(--_cb-size);
     width: 1em;
     height: 1em;
 }

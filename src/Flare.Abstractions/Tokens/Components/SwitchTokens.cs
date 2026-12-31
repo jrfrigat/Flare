@@ -4,10 +4,10 @@ using static Flare.Css.Tokens.Vars;
 namespace Flare.Abstractions.Tokens.Components;
 
 /// <summary>
-/// Design tokens for the Switch. Track radius, transition, disabled/pressed-layer and the sm/lg size
-/// variants are NOT tokens here - switch.css reuses the shared shape/motion/state scales and its own size
-/// classes. The remaining tokens are the per-state geometry and colors the CSS reads (off/on/pressed track,
-/// thumb and icon).
+/// Design tokens for the Switch. The theme owns the per-size geometry ramp (track width/height, thumb
+/// diameters and thumb positions for xs..xl), the per-state paints (off, on, hover, focus and pressed
+/// layers for track, thumb and icon) and the disabled colors. Switch.css selects the matching size step
+/// and reads the shared theme scales for shape, motion and spacing.
 /// </summary>
 public sealed record SwitchTokens
 {

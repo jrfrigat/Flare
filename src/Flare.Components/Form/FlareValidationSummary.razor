@@ -4,12 +4,15 @@
 @using Microsoft.JSInterop
 @inject Flare.Components.Services.IUiJsService Ui
 
-@if (_messages.Count > 0)
+@{
+    var messages = _messages;
+}
+@if (messages.Count > 0)
 {
     <div class="@BuildCssClass()" role="alert" tabindex="-1" style="@Style"
          @ref="_summaryEl" @attributes="AdditionalAttributes">
         <ul class="@Css.Classes.Validation.SummaryList">
-            @foreach (var (message, targetId) in _messages)
+            @foreach (var (message, targetId) in messages)
             {
                 <li class="@Css.Classes.Validation.SummaryItem">
                     @if (targetId is null)

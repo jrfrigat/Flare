@@ -200,6 +200,7 @@
     private async Task StopObservingAsync()
     {
         _observing = false;
+        _hiddenCount = 0;
         try { await Ui.RemoveButtonGroupCollapseAsync(_root); }
         catch (Microsoft.JSInterop.JSException) { }
         catch (ObjectDisposedException) { }

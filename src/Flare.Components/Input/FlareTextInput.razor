@@ -33,13 +33,7 @@
               aria-invalid="@(AriaInvalid ? "true" : null)"
               aria-describedby="@AriaDescribedBy"
               @ref="_element"
-              @onchange="HandleChange"
-              @oninput="HandleInput"
-              @onfocus="OnFocus"
-              @onblur="OnBlur"
-              @onkeydown="OnKeyDown"
-              @onkeyup="OnKeyUp"
-              @attributes="AdditionalAttributes"></textarea>
+              @attributes="AttributesForRender"></textarea>
 }
 else
 {
@@ -63,13 +57,7 @@ else
            aria-invalid="@(AriaInvalid ? "true" : null)"
            aria-describedby="@AriaDescribedBy"
            @ref="_element"
-           @onchange="HandleChange"
-           @oninput="HandleInput"
-           @onfocus="OnFocus"
-           @onblur="OnBlur"
-           @onkeydown="OnKeyDown"
-           @onkeyup="OnKeyUp"
-           @attributes="AdditionalAttributes" />
+           @attributes="AttributesForRender" />
 }
 
 @code {
@@ -189,6 +177,53 @@ else
     private bool _hasLastConfig;
     private bool _lastImmediate;
     private int _lastDebounce;
+    private readonly Dictionary<string, object> _eventAttributes = new(6);
+    private object? _changeEvent;
+    private object? _inputEvent;
+
+    // A non-immediate field commits on change/blur only, so it must not register an input listener at
+    // all - otherwise every keystroke makes a round trip to a handler that returns immediately. The
+    // same applies to focus, blur and key events nobody subscribed to. Splatting the handlers lets the
+    // render tree omit unused listeners; the change/input callbacks are cached so a redraw does not
+    // create fresh delegates.
+    private Dictionary<string, object>? _combinedAttributes;
+
+    // One splat: the event handlers plus the caller's attributes, with the caller's attributes last so
+    // they keep the same override precedence they had as a separate splat.
+    private IReadOnlyDictionary<string, object> AttributesForRender
+    {
+        get
+        {
+            _changeEvent ??= EventCallback.Factory.Create<ChangeEventArgs>(this, HandleChange);
+            _eventAttributes["onchange"] = _changeEvent;
+            if (Immediate)
+            {
+                _inputEvent ??= EventCallback.Factory.Create<ChangeEventArgs>(this, HandleInput);
+                _eventAttributes["oninput"] = _inputEvent;
+            }
+            else
+            {
+                _eventAttributes.Remove("oninput");
+            }
+            SetExternalEvent("onfocus", OnFocus);
+            SetExternalEvent("onblur", OnBlur);
+            SetExternalEvent("onkeydown", OnKeyDown);
+            SetExternalEvent("onkeyup", OnKeyUp);
+            var extra = AdditionalAttributes;
+            if (extra is null || extra.Count == 0) return _eventAttributes;
+            var combined = _combinedAttributes ??= new Dictionary<string, object>(_eventAttributes.Count + extra.Count);
+            combined.Clear();
+            foreach (var entry in _eventAttributes) combined[entry.Key] = entry.Value;
+            foreach (var entry in extra) combined[entry.Key] = entry.Value;
+            return combined;
+        }
+    }
+
+    private void SetExternalEvent<T>(string name, EventCallback<T> callback)
+    {
+        if (callback.HasDelegate) _eventAttributes[name] = callback;
+        else _eventAttributes.Remove(name);
+    }
 
     // A pending debounced write belongs to the text the control was editing. A commit, an external
     // value change or a change that makes it non-editable means that text is no longer what the field
@@ -215,6 +250,7 @@ else
         _lastImmediate = Immediate;
         _lastDebounce = DebounceInterval;
 
+        if (valueChanged && !echoOfOwnWrite) _lastPublished = null;
         if ((valueChanged && !echoOfOwnWrite) || Disabled || ReadOnly || configChanged)
             CancelPending();
     }
@@ -253,6 +289,10 @@ else
         // older text a second time, possibly after the parent already reset the value.
         CancelPending();
         var raw = e.Value?.ToString();
+        // With Immediate, the last input already published this exact text; the browser's blur/change
+        // event must not raise a second identical ValueChanged and field notification.
+        if (Immediate && string.Equals(raw, _lastPublished, StringComparison.Ordinal))
+            return Task.CompletedTask;
         _lastPublished = raw;
         return ValueChanged.InvokeAsync(raw);
     }
