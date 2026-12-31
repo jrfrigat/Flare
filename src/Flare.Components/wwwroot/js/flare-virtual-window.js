@@ -23,6 +23,21 @@ import {
 const states = new Map();
 const teardowns = registry();
 
+// Uniform-height rows use a compact adaptive margin. The measured latency converts to rows, but the
+// latency term is capped: an extreme CPU stall must not make one recentre render most of the list.
+// The cap is at least the visible count and the requested overscan, and at least 48 rows so a normal
+// fling under moderate load keeps its cushion between renders.
+export function adaptiveUniformWindow(velocity, latencyMs, rowPitch, visibleCount, overscan) {
+    const pitch = rowPitch > 0 ? rowPitch : 32;
+    const latency = latencyMs > 0 ? latencyMs : 60;
+    const latencyRows = Math.max(0, Math.ceil(velocity * latency / pitch));
+    const rowCap = Math.max(1, visibleCount, overscan, 48);
+    const cappedLatencyRows = Math.min(latencyRows, rowCap);
+    const guard = Math.max(5, Math.min(Math.max(visibleCount, 24), cappedLatencyRows + 3));
+    const margin = Math.max(overscan, guard + Math.max(7, cappedLatencyRows + 1));
+    return { guard, margin, cappedLatencyRows };
+}
+
 function findScrollContainer(startEl) {
     for (let el = startEl; el; el = el.parentElement) {
         const overflow = getComputedStyle(el).overflowY;
@@ -455,8 +470,8 @@ export const FlareVirtualWindow = {
             // Adaptive hysteresis: the guard is the scroll that can happen while one render is in
             // flight (speed x measured latency, in rows) plus three rows for frame jitter, floored at
             // five rows and capped so an extreme latency cannot render half the table. Uniform rows
-            // use the compact margin: the requested overscan, widened only for fast scrolling to
-            // one guard band plus a 7-row shift block, and collapsing back once the speed drops.
+            // use the compact margin with a capped latency term (adaptiveUniformWindow), so a stall
+            // keeps the window bounded while fast flinging still gets its cushion between renders.
             // Variable-height rows keep the guard band of a screenful plus overscan: their measured
             // heights round the scroll extent differently and the wide band keeps those shifts stable.
             const visibleCount = Math.max(1, endVisible - firstVisible);
@@ -467,14 +482,12 @@ export const FlareVirtualWindow = {
                 ? Math.min(total, visibleFirst + visibleCount)
                 : endVisible;
             const rowPitch = state.estimate > 0 ? state.estimate : 32;
-            const latencyMs = state.latencyMs > 0 ? state.latencyMs : 60;
-            const latencyRows = state.velocity * latencyMs / rowPitch;
-            const adaptiveGuard = Math.max(5, Math.min(Math.max(visibleCount, 24), Math.ceil(latencyRows) + 3));
             let guard;
             let margin;
             if (state.uniform) {
-                guard = adaptiveGuard;
-                margin = Math.max(overscan, guard + Math.max(7, Math.ceil(latencyRows) + 1));
+                const uniformWindow = adaptiveUniformWindow(state.velocity, state.latencyMs, rowPitch, visibleCount, overscan);
+                guard = uniformWindow.guard;
+                margin = uniformWindow.margin;
             } else {
                 // Variable-height rows need a wide band: their measured heights also move the extent,
                 // so a fast fling under server load must pre-render enough rows for the latency peak.
