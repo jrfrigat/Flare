@@ -30,17 +30,21 @@ public class FlareDataGridTypedCellTests : FlareTestContext
         b.CloseComponent();
     };
 
-    // The cell is an inline SVG (FlareIconView), not an icon-font ligature span, so identity is read
-    // from the accessible label and the state class - never from the element's text, which is empty.
+    // The boolean cell carries the icon classes and accessible label on the cell itself and paints
+    // its glyph with a pseudo-element, so a rendered row has no icon element inside the cell.
     [Fact]
     public void BoolColumn_AutoDetected_RendersCheckboxIcon()
     {
         var cut = Render(Grid());
-        var icons = cut.FindAll($".{Css.Classes.DataGrid.BoolCell}");
-        Assert.Equal(2, icons.Count);
-        Assert.All(icons, i => Assert.Equal("svg", i.NodeName, ignoreCase: true));
-        Assert.Contains(icons, i => i.GetAttribute("aria-label") == "true");   // Alice = true
-        Assert.Contains(icons, i => i.GetAttribute("aria-label") == "false");  // Bob = false
+        var a = cut.FindAll($".{Css.Classes.DataGrid.BoolCell}");
+        Assert.Equal(2, a.Count);
+        Assert.All(a, cell =>
+        {
+            Assert.Equal("td", cell.NodeName, ignoreCase: true);
+            Assert.Empty(cell.Children);
+        });
+        Assert.Contains(a, cell => cell.GetAttribute("aria-label") == "true");   // Alice = true
+        Assert.Contains(a, cell => cell.GetAttribute("aria-label") == "false");  // Bob = false
     }
 
     [Fact]
@@ -49,6 +53,16 @@ public class FlareDataGridTypedCellTests : FlareTestContext
         var cut = Render(Grid());
         Assert.Contains(cut.FindAll($".{Css.Classes.DataGrid.BoolOn}"), i => i.GetAttribute("aria-label") == "true");
         Assert.Contains(cut.FindAll($".{Css.Classes.DataGrid.BoolOff}"), i => i.GetAttribute("aria-label") == "false");
+    }
+
+    [Fact]
+    public void PlainHeader_SkipsTheAffixWrapper()
+    {
+        var cut = Render(Grid());
+        var th = cut.Find("thead th");
+        Assert.Equal("Active", th.TextContent.Trim());
+        Assert.Null(th.QuerySelector($".{Css.Classes.DataGrid.ThContent}"));
+        Assert.NotNull(th.QuerySelector($".{Css.Classes.DataGrid.ThLabel}"));
     }
 
     [Fact]

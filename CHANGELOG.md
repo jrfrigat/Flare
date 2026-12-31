@@ -3,6 +3,13 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- `FlareDataGrid` virtual row window adapts to scroll speed and render latency: at rest or slow scrolling the in-memory scroll window holds `OverscanCount` rows around the visible area, and it only widens while fast scrolling needs a cushion wide enough to keep the viewport covered until the next render arrives; rows of different heights keep the previous guard band. The compact resting window renders far fewer rows and removes long main-thread frames during a fast fling while keeping the scroll height stable.
+- `FlareDataGrid` boolean cells paint their check icon with the cell's `::before` pseudo-element (the icon size, state classes and tokens are unchanged), and a plain column header no longer wraps its label in a flex content wrapper. A 100-column row renders 101 DOM elements instead of 121 and the header 202 instead of 302; the boolean cell keeps its accessible name through `aria-label`.
+
 ## [0.76.1] - 2026-12-31
 
 ### Fixed

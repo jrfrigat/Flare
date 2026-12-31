@@ -85,6 +85,8 @@ export const FlareVirtualWindow = {
             sent: null, sentAt: 0, pending: null, pendingAnchor: null, total: -1, revision: null,
             width: -1, locked: false, estimate: 0, weights: null, measured: null, tree: null,
             capacity: 0, forceSend: false, rowHeights: null, anchor: null, schedule: null,
+            // Scroll speed (px/ms) and render latency (ms) drive the adaptive guard and window margin.
+            velocity: 0, lastScrollTop: 0, lastScrollAt: 0, latencyMs: 0, flushAt: 0, uniform: true,
         };
 
         // Read the spacer height from the authored style attribute: CSSOM rounds large pixel values
@@ -122,6 +124,19 @@ export const FlareVirtualWindow = {
             };
         };
 
+        // Time from a geometry request to its applied DOM is what the guard has to cover: while a
+        // render is in flight the scroll keeps moving, so newer frames must already sit in the window.
+        const recordLatency = (now) => {
+            if (!state.flushAt) return;
+            const sample = Math.max(8, Math.min(250, now - state.flushAt));
+            // Start from a conservative round-trip: the first measured request can be cheaper than a
+            // full window swap, and the guard for that first swap must already cover the real one.
+            state.latencyMs = state.latencyMs > 0
+                ? state.latencyMs + (sample - state.latencyMs) * 0.3
+                : Math.max(60, sample);
+            state.flushAt = 0;
+        };
+
         const flush = () => {
             if (state.disposed || state.inFlight || !state.pending) return;
             const geometry = state.pending;
@@ -130,6 +145,7 @@ export const FlareVirtualWindow = {
             state.inFlight = true;
             state.sent = geometry;
             state.sentAt = Date.now();
+            state.flushAt = performance.now();
             state.pendingAnchor = geometry.anchor || null;
             let settled = false;
             const done = () => {
@@ -159,6 +175,7 @@ export const FlareVirtualWindow = {
                 || Math.abs(sent.before - readSpacerHeight(beforeEl)) > 0.05
                 || Math.abs(sent.after - readSpacerHeight(afterEl)) > 0.05)
                 return;
+            recordLatency(performance.now());
             const anchor = state.pendingAnchor;
             state.pendingAnchor = null;
             const pos = anchor.index - domStart;
@@ -178,6 +195,35 @@ export const FlareVirtualWindow = {
             if (!parts) return;
             const { wrapperEl: container, contentEl, beforeEl, afterEl, rows } = parts;
             if (!container.isConnected || container.clientHeight <= 0) return;
+
+            const now = performance.now();
+            const topNow = container.scrollTop;
+            if (state.lastScrollAt === 0) {
+                state.lastScrollTop = topNow;
+                state.lastScrollAt = now;
+            } else {
+                const elapsed = now - state.lastScrollAt;
+                const moved = topNow - state.lastScrollTop;
+                if (Math.abs(moved) > 0.5) {
+                    if (Math.abs(moved) > 2000) {
+                        // A jump (scrollbar drag, programmatic ScrollTo) is not sustained speed:
+                        // recentre compactly at the new position instead of a fling-sized cushion.
+                        state.velocity = 0;
+                    } else {
+                        const sampleMs = elapsed > 100 ? 16.7 : Math.max(8, elapsed);
+                        const instant = Math.abs(moved) / sampleMs;
+                        state.velocity = state.velocity > 0
+                            ? state.velocity + (instant - state.velocity) * 0.35
+                            : instant;
+                    }
+                    state.lastScrollTop = topNow;
+                    state.lastScrollAt = now;
+                } else if (elapsed > 120) {
+                    state.velocity = 0;
+                    state.lastScrollTop = topNow;
+                    state.lastScrollAt = now;
+                }
+            }
 
             const domStart = Number(beforeEl.dataset.flareWindowStart || '0');
             const total = Number(beforeEl.dataset.flareWindowTotal || '0');
@@ -235,6 +281,7 @@ export const FlareVirtualWindow = {
                     if (!state.inFlight && Date.now() - state.sentAt > 1000) state.sent = null;
                     else return;
                 }
+                recordLatency(performance.now());
             }
 
             // The top visible item keeps its content offset through the render that applies it.
@@ -274,10 +321,18 @@ export const FlareVirtualWindow = {
                 state.rowHeights = new Float32Array(rowCount);
             }
             const heights = state.rowHeights;
+            let minHeight = Infinity;
+            let maxHeight = 0;
             for (let i = 0; i < rowCount; i++) {
                 const height = rows[i].getBoundingClientRect().height;
-                heights[i] = height > 0.5 && Number.isFinite(height) ? height + gap : 0;
+                const measuredHeight = height > 0.5 && Number.isFinite(height) ? height + gap : 0;
+                heights[i] = measuredHeight;
+                if (measuredHeight > 0) {
+                    if (measuredHeight < minHeight) minHeight = measuredHeight;
+                    if (measuredHeight > maxHeight) maxHeight = measuredHeight;
+                }
             }
+            if (maxHeight > 0) state.uniform = maxHeight - minHeight <= 0.75;
 
             if (!state.locked) {
                 let sum = 0;
@@ -391,11 +446,13 @@ export const FlareVirtualWindow = {
                 : Math.min(rowsBefore(tree, total, yBottom - 0.001), total - 1);
             const endVisible = Math.min(total, Math.max(firstVisible + 1, lastVisible + 1));
 
-            // Hysteresis: hold the rendered window while the visible items stay a screenful away
-            // from both edges, then recentre with a full overscan (or a screenful plus one overscan
-            // block, whichever is larger) on each side. Capping the guard at a screenful keeps the
-            // coverage cushion that a fast fling needs without doubling the window for a large
-            // OverscanCount: OverscanCount=50 used to margin 100 items per side.
+            // Adaptive hysteresis: the guard is the scroll that can happen while one render is in
+            // flight (speed x measured latency, in rows) plus three rows for frame jitter, floored at
+            // five rows and capped so an extreme latency cannot render half the table. Uniform rows
+            // use the compact margin: the requested overscan, widened only for fast scrolling to
+            // one guard band plus a 7-row shift block, and collapsing back once the speed drops.
+            // Variable-height rows keep the guard band of a screenful plus overscan: their measured
+            // heights round the scroll extent differently and the wide band keeps those shifts stable.
             const visibleCount = Math.max(1, endVisible - firstVisible);
             const visibleFirst = rescaleAnchor
                 ? Math.min(Math.max(rescaleAnchor.index, 0), total - 1)
@@ -403,13 +460,27 @@ export const FlareVirtualWindow = {
             const visibleEnd = rescaleAnchor
                 ? Math.min(total, visibleFirst + visibleCount)
                 : endVisible;
-            const guard = visibleCount;
-            const margin = Math.max(overscan, guard + Math.min(overscan, visibleCount));
+            const rowPitch = state.estimate > 0 ? state.estimate : 32;
+            const latencyMs = state.latencyMs > 0 ? state.latencyMs : 60;
+            const latencyRows = state.velocity * latencyMs / rowPitch;
+            const adaptiveGuard = Math.max(5, Math.min(Math.max(visibleCount, 24), Math.ceil(latencyRows) + 3));
+            let guard;
+            let margin;
+            if (state.uniform) {
+                guard = adaptiveGuard;
+                margin = Math.max(overscan, guard + Math.max(7, Math.ceil(latencyRows) + 1));
+            } else {
+                guard = Math.max(visibleCount, overscan, adaptiveGuard);
+                margin = Math.max(overscan, guard + Math.min(overscan, visibleCount));
+            }
             const windowValid = !recenter
                 && rows.length > 0
                 && domEnd > domStart
                 && (domStart <= 0 || visibleFirst - domStart >= guard)
-                && (domEnd >= total || domEnd - visibleEnd >= guard);
+                && (domEnd >= total || domEnd - visibleEnd >= guard)
+                // A held window must also stay lean: once the margin shrinks, an old larger window
+                // is re-centred instead of lingering until the next scroll reaches its edge.
+                && domEnd - domStart <= visibleCount + 2 * margin + 4;
             const start = windowValid
                 ? domStart
                 : Math.max(0, Math.min(total - 1, visibleFirst - margin));

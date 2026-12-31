@@ -173,14 +173,24 @@
                 }
             </thead>
             @{
-                var bodyColumns = new List<(DataGridColumn<TItem> Column, string CssClass)>(_gridColumns.Count);
+                var bodyColumns = new List<(DataGridColumn<TItem> Column, string CssClass, string? BoolOnClass, string? BoolOffClass)>(_gridColumns.Count);
                 foreach (var column in _gridColumns)
                 {
                     if (_hiddenColumns.Contains(column.Key)) continue;
                     var cellClass = Css.Classes.DataGrid.Td;
                     if (_tdFrozenClass(column) is { Length: > 0 } frozen) cellClass += " " + frozen;
                     if (AlignClass(column) is { Length: > 0 } alignment) cellClass += " " + alignment;
-                    bodyColumns.Add((column, cellClass));
+                    // Boolean-capable columns get the icon classes on the CELL, shared by every row in
+                    // this render: the icon is painted by ::before, so a row carries no extra elements.
+                    string? boolOnClass = null;
+                    string? boolOffClass = null;
+                    if ((column.Type is ColumnDataType.Auto or ColumnDataType.Boolean)
+                        && column.CellTemplate is null && !column.IsComposite)
+                    {
+                        boolOnClass = $"{cellClass} {Css.Classes.DataGrid.BoolCell} {Css.Classes.DataGrid.BoolOn}";
+                        boolOffClass = $"{cellClass} {Css.Classes.DataGrid.BoolCell} {Css.Classes.DataGrid.BoolOff}";
+                    }
+                    bodyColumns.Add((column, cellClass, boolOnClass, boolOffClass));
                 }
                 var inlineEditEnabled = _inlineEditEnabled;
 
@@ -243,11 +253,21 @@
                         }
                         @for (var colIdx = 0; colIdx < bodyColumns.Count; colIdx++)
                         {
-                            var (col, baseClass) = bodyColumns[colIdx];
+                            var (col, baseClass, boolOnClass, boolOffClass) = bodyColumns[colIdx];
                             var isFocusCell = _focusRow == rowIdx && _focusCol == colIdx;
                             var selectable = CellSelection && !col.ExcludeFromCellSelection;
                             var inRange = selectable && InCellRange(rowIdx, colIdx);
                             var cellEditing = _cellEditMode && IsCellEditing(item, col);
+                            var simpleCell = !(isEditing || isBatchEditing || cellEditing) && !col.IsComposite && col.CellTemplate is null;
+                            var cellValue = simpleCell ? col.GetValue(item) : null;
+                            var cellType = simpleCell ? DataGridValueFormatter.Resolve(col.Type, cellValue) : ColumnDataType.Text;
+                            var isBoolCell = false;
+                            var boolValue = false;
+                            if (simpleCell && boolOnClass is not null && cellType == ColumnDataType.Boolean && cellValue is bool b)
+                            {
+                                isBoolCell = true;
+                                boolValue = b;
+                            }
                             var cellClass = isEditing || cellEditing || inRange || (CellSelection && isFocusCell) || col.ClassFunc is not null
                                 ? string.Concat(baseClass,
                                     isEditing || cellEditing ? " " + Css.Classes.DataGrid.TdEdit : "",
@@ -255,12 +275,20 @@
                                     CellSelection && isFocusCell ? " " + Css.Classes.DataGrid.CellActive : "")
                                 : baseClass;
                             if (col.ClassFunc?.Invoke(item) is { Length: > 0 } extraCellClass) cellClass += " " + extraCellClass;
+                            if (isBoolCell)
+                            {
+                                cellClass = cellClass == baseClass
+                                    ? (boolValue ? boolOnClass! : boolOffClass!)
+                                    : string.Concat(cellClass, " ", Css.Classes.DataGrid.BoolCell, " ",
+                                        boolValue ? Css.Classes.DataGrid.BoolOn : Css.Classes.DataGrid.BoolOff);
+                            }
                             var styleFunc = col.StyleFunc;
                             var cellStyle = styleFunc is null && !_treeMode
                                 ? null
                                 : CombineStyle(GetTreeIndentStyle(col, item), styleFunc?.Invoke(item));
                             if (string.IsNullOrEmpty(cellStyle)) cellStyle = null;
                             <td role="gridcell" class="@cellClass"
+                                aria-label="@(isBoolCell ? (boolValue ? "true" : "false") : null)"
                                 aria-selected="@(selectable ? (inRange ? "true" : "false") : null)"
                                 data-label="@(_stacked && !string.IsNullOrWhiteSpace(col.Title) ? col.Title : null)"
                                 data-flare-no-select="@(CellSelection && !selectable ? "true" : null)"
@@ -297,20 +325,9 @@
                                 {
                                     @col.CellTemplate(item)
                                 }
-                                else
+                                else if (!isBoolCell)
                                 {
-                                    var value = col.GetValue(item);
-                                    var resolved = DataGridValueFormatter.Resolve(col.Type, value);
-                                    if (resolved == ColumnDataType.Boolean && value is bool boolValue)
-                                    {
-                                        <FlareIconView Value="@(boolValue ? FlareIcons.CheckBox : FlareIcons.CheckBoxOutlineBlank)"
-                                                       Class="@($"{Css.Classes.DataGrid.BoolCell} {(boolValue ? Css.Classes.DataGrid.BoolOn : Css.Classes.DataGrid.BoolOff)}")"
-                                                       AriaLabel="@(boolValue ? "true" : "false")" />
-                                    }
-                                    else
-                                    {
-                                        @DataGridValueFormatter.FormatText(value, resolved, col.Format, col.NullText, FormattingCulture)
-                                    }
+                                    @DataGridValueFormatter.FormatText(cellValue, cellType, col.Format, col.NullText, FormattingCulture)
                                 }
                             </td>
                         }
@@ -727,48 +744,60 @@
         data-flare-drag-group="@(ReorderableColumns ? ColumnZone : null)"
         @onclick="@(async (e) => await OnHeaderClick(col, e))">
         @* One flex row for the label and every affix: inline vertical-align put the 24px filter
-           trigger and the sort arrow off the text's optical center. *@
-        <span class="@Css.Classes.DataGrid.ThContent">
-            @if (col.TitleContent is not null) { @col.TitleContent }
-            else { <span class="@Css.Classes.DataGrid.ThLabel">@col.Title</span> }
-            @if (col.Sortable)
-            {
-                var sortIdx = _sortStack.FindIndex(s => s.Column.Key == col.Key);
-                if (sortIdx >= 0)
+           trigger and the sort arrow off the text's optical center. A plain title cell has no
+           affixes to align, so it renders the label alone and saves the wrapper element per header. *@
+        @{
+            var simpleHeader = col.TitleContent is null && !col.Sortable && !col.Resizable
+                && !(FilterMode == DataGridFilterMode.Menu && col.Filterable);
+        }
+        @if (simpleHeader)
+        {
+            <span class="@Css.Classes.DataGrid.ThLabel">@col.Title</span>
+        }
+        else
+        {
+            <span class="@Css.Classes.DataGrid.ThContent">
+                @if (col.TitleContent is not null) { @col.TitleContent }
+                else { <span class="@Css.Classes.DataGrid.ThLabel">@col.Title</span> }
+                @if (col.Sortable)
                 {
-                    <FlareIconView Value="@(_sortStack[sortIdx].Direction == SortDirection.Ascending ? FlareIcons.ArrowUpward : FlareIcons.ArrowDownward)" Class="@Css.Classes.DataGrid.SortIcon" />
+                    var sortIdx = _sortStack.FindIndex(s => s.Column.Key == col.Key);
+                    if (sortIdx >= 0)
+                    {
+                        <FlareIconView Value="@(_sortStack[sortIdx].Direction == SortDirection.Ascending ? FlareIcons.ArrowUpward : FlareIcons.ArrowDownward)" Class="@Css.Classes.DataGrid.SortIcon" />
+                    }
+                    if (_sortStack.Count > 1 && sortIdx >= 0)
+                    {
+                        <span class="@Css.Classes.DataGrid.SortPriority">@(sortIdx + 1)</span>
+                    }
                 }
-                if (_sortStack.Count > 1 && sortIdx >= 0)
+                @if (col.Resizable)
                 {
-                    <span class="@Css.Classes.DataGrid.SortPriority">@(sortIdx + 1)</span>
+                    @* Focusable and named so the width can change without a pointer: the arrows on this
+                       separator resize the column, and the JS side keeps aria-valuenow/max in step. *@
+                    <span class="@Css.Classes.DataGrid.ResizeHandle"
+                          role="separator"
+                          aria-orientation="vertical"
+                          tabindex="0"
+                          aria-label="@CoreText["DataGrid_ResizeColumn", string.IsNullOrWhiteSpace(col.Title) ? col.Key : col.Title]"
+                          aria-valuemin="40"
+                          @onclick:stopPropagation></span>
                 }
-            }
-            @if (col.Resizable)
-            {
-                @* Focusable and named so the width can change without a pointer: the arrows on this
-                   separator resize the column, and the JS side keeps aria-valuenow/max in step. *@
-                <span class="@Css.Classes.DataGrid.ResizeHandle"
-                      role="separator"
-                      aria-orientation="vertical"
-                      tabindex="0"
-                      aria-label="@CoreText["DataGrid_ResizeColumn", string.IsNullOrWhiteSpace(col.Title) ? col.Key : col.Title]"
-                      aria-valuemin="40"
-                      @onclick:stopPropagation></span>
-            }
-            @if (FilterMode == DataGridFilterMode.Menu && col.Filterable)
-            {
-                @* The trigger, popup and drafts live in one widget; a keystroke there re-renders only
-                   the popup, never this grid. *@
-                <DataGridFilterMenu ColumnKey="@col.Key"
-                                    Title="@col.Title"
-                                    DistinctValues="@(() => DistinctValues(col.Key))"
-                                    Filter="@FilterForMenu(col.Key)"
-                                    Active="@_typedFilters.ContainsKey(col.Key)"
-                                    SizeStorageKey="@_filterMenuSizeStorageKey"
-                                    MaxHeight="@FilterMenuMaxHeight"
-                                    Applied="@(filter => ApplyFilterMenu(col.Key, filter))" />
-            }
-        </span>
+                @if (FilterMode == DataGridFilterMode.Menu && col.Filterable)
+                {
+                    @* The trigger, popup and drafts live in one widget; a keystroke there re-renders only
+                       the popup, never this grid. *@
+                    <DataGridFilterMenu ColumnKey="@col.Key"
+                                        Title="@col.Title"
+                                        DistinctValues="@(() => DistinctValues(col.Key))"
+                                        Filter="@FilterForMenu(col.Key)"
+                                        Active="@_typedFilters.ContainsKey(col.Key)"
+                                        SizeStorageKey="@_filterMenuSizeStorageKey"
+                                        MaxHeight="@FilterMenuMaxHeight"
+                                        Applied="@(filter => ApplyFilterMenu(col.Key, filter))" />
+                }
+            </span>
+        }
     </th>;
 
 }

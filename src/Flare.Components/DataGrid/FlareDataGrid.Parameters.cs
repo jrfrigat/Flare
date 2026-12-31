@@ -162,8 +162,10 @@ public partial class FlareDataGrid<TItem>
     /// <summary>
     /// Number of extra rows to render above/below the visible area (also fetched for <see cref="ItemsProvider"/>).
     /// On the in-memory client-side path the window re-centres with at least this many rows on each side of
-    /// the visible rows and shifts in blocks rather than on every row boundary. A large count does not
-    /// inflate the window by a second overscan-sized guard band: the guard stays one screenful.
+    /// the visible rows and shifts in blocks rather than on every row boundary. While the grid is idle or
+    /// scrolling slowly the window holds only this overscan; during a fast scroll it widens just enough to
+    /// cover the rows that can pass while the next render is in flight, so a large count does not inflate
+    /// the window by a second overscan-sized guard band.
     /// <list type="bullet">
     ///   <item><description><c>null</c> (default): 20 rows, or 10 when <see cref="Dense"/> is set.</description></item>
     ///   <item><description><c>&gt; 0</c>: custom overscan count for fine-tuning.</description></item>

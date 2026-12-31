@@ -37,6 +37,8 @@ internal static class VirtualWindowProbe
                     start,
                     scrollHeight: wrapper.scrollHeight,
                     rowCount: rows.length,
+                    gapTop: Math.round((first.top - topBound) * 10) / 10,
+                    gapBottom: Math.round((rect.bottom - last.bottom) * 10) / 10,
                 };
             };
             let uncovered = 0, shifts = 0, minSh = Infinity, maxSh = 0, maxRows = 0;
@@ -48,6 +50,9 @@ internal static class VirtualWindowProbe
                 await new Promise(resolve => requestAnimationFrame(resolve));
                 const m = measure();
                 if (!m.covers) uncovered++;
+                if (!m.covers && notes.length < 12) {
+                    notes.push(`uncovered frame ${i}: scrollTop=${wrapper.scrollTop}, start=${m.start}, rows=${m.rowCount}, gapTop=${m.gapTop}, gapBottom=${m.gapBottom}`);
+                }
                 if (m.rowCount > maxRows) maxRows = m.rowCount;
                 if (m.start !== lastStart) { shifts++; lastStart = m.start; }
                 if (lastSh !== null && Math.abs(m.scrollHeight - lastSh) > 0.5 && notes.length < 12) {

@@ -718,8 +718,13 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 .flare-datagrid__cell--center { text-align: center; }
 .flare-datagrid__cell--end { text-align: end; }
 
-/* Boolean cell: read-only checkbox icon (true = primary, false = muted outline) */
-.flare-datagrid__bool {
+/* Boolean cell: read-only checkbox icon (true = primary, false = muted outline). A plain cell
+   paints the glyph on ::before from an SVG mask, so a rendered row adds no element for it; editing
+   and composite cells still render FlareIconView, which keeps the icon sizing below. The masks use
+   the same 24x24 paths as FlareIcons.CheckBox and FlareIcons.CheckBoxOutlineBlank. */
+/* Icon elements and the canvas grid's hidden color probe keep the icon sizing contract; the table
+   cell itself inherits its table cell font and draws the glyph on ::before instead. */
+.flare-datagrid__bool:not(td) {
     --_flare-icon-size: var(--flare-datagrid-bool-icon-size);
     font-size: var(--_flare-icon-size);
     line-height: 1;
@@ -730,6 +735,28 @@ tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
 }
 .flare-datagrid__bool--off {
     color: var(--flare-color-outline);
+}
+.flare-datagrid__td.flare-datagrid__bool::before {
+    content: "";
+    display: inline-block;
+    inline-size: var(--flare-datagrid-bool-icon-size);
+    block-size: var(--flare-datagrid-bool-icon-size);
+    vertical-align: middle;
+    background-color: currentColor;
+    -webkit-mask-image: var(--_dg-bool-mask);
+    mask-image: var(--_dg-bool-mask);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+.flare-datagrid__td.flare-datagrid__bool--on {
+    --_dg-bool-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+}
+.flare-datagrid__td.flare-datagrid__bool--off {
+    --_dg-bool-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E");
 }
 
 /* Banded multi-row composite: each record spans several rows; cells align across the table */

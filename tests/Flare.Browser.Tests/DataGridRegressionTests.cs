@@ -90,6 +90,28 @@ public sealed class DataGridRegressionTests(BrowserFixture fixture) : IClassFixt
     }
 
     [Fact]
+    public async Task BooleanCells_PaintTheirIconWithoutChildElements()
+    {
+        var (context, page) = await OpenAsync("/datagrid-regressions");
+        await using var _ = context;
+
+        var grid = page.Locator($"#inline-grid .{DataGrid.Root}");
+        await Expect(grid.Locator($"tbody tr.{DataGrid.Row}").First).ToBeVisibleAsync();
+        var cell = grid.Locator($"td.{DataGrid.BoolCell}").First;
+        await Expect(cell).ToBeVisibleAsync();
+
+        Assert.Equal(0, await cell.EvaluateAsync<int>("el => el.children.length"));
+        var label = await cell.GetAttributeAsync("aria-label");
+        Assert.True(label is "true" or "false", $"Unexpected boolean cell aria-label: {label}.");
+
+        var icon = await cell.EvaluateAsync<string[]>(
+            "el => { const b = getComputedStyle(el, '::before'); return [b.maskImage || b.webkitMaskImage, b.width, b.height]; }");
+        Assert.Contains("data:image/svg+xml", icon[0]);
+        Assert.NotEqual("0px", icon[1]);
+        Assert.Equal(icon[1], icon[2]);
+    }
+
+    [Fact]
     public async Task AltWheel_ScrollsTheGridBodyHorizontally_AndAPlainWheelStaysVertical()
     {
         var (context, page) = await OpenAsync("/datagrid-regressions");

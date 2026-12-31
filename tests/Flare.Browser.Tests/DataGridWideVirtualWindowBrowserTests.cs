@@ -214,7 +214,8 @@ public sealed class DataGridWideVirtualWindowBrowserTests(BrowserFixture fixture
 
         var fling = await VirtualWindowProbe.FlingAsync(page, Selector, DataGrid.Wrapper, DataGrid.Row, 60, 120);
         Assert.Equal(60, fling.Frames);
-        Assert.Equal(0, fling.Uncovered);
+        Assert.True(fling.Uncovered == 0,
+            $"The fling left {fling.Uncovered}/{fling.Frames} frames uncovered. Notes: {string.Join(" | ", fling.Notes)}");
         Assert.True(fling.WindowShifts < fling.Frames,
             $"The window shifted {fling.WindowShifts} times in {fling.Frames} frames.");
         // Recentring holds overscan 50 on each side (visible + 100 rows); the old guard+overscan
