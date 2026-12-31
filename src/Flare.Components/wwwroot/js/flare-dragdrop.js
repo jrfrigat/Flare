@@ -393,10 +393,16 @@ export function registerDragContext(root, dotNetRef) {
             if (!item || item.dataset.flareDragDisabled === 'true') return false;
             if (_ownerContext(item, item.dataset.flareDragGroup || '') !== root) return false;
             // An item that declares a handle of its own is picked up only by it; the rest of it keeps
-            // its clicks, its text selection and, on a touch screen, its scrolling.
+            // its clicks, its text selection and, on a touch screen, its scrolling. A touch-only
+            // handle (data-flare-drag-touch-handle) narrows touch to the handle while mouse and pen
+            // keep using the ordinary handle on the item itself.
             if (_hasOwnHandle(item)) {
                 const handle = target ? target.closest(HANDLE) : null;
-                return !!handle && handle.closest(ITEM) === item;
+                if (!handle || handle.closest(ITEM) !== item) return false;
+                const touchOnly = item.querySelector('[data-flare-drag-touch-handle]');
+                if (e.pointerType === 'touch' && touchOnly && !handle.hasAttribute('data-flare-drag-touch-handle'))
+                    return false;
+                return true;
             }
             // An explicit opt-out (a popup or filter widget rendered inside a draggable header) and
             // controls inside the item keep their own pointer gestures: typing, selecting text in an

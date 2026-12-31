@@ -13270,7 +13270,7 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Drag or Alt+Arrow to reorder.
+        ///   Ищет локализованную строку, похожую на Drag, touch grip or Alt+Arrow to reorder.
         /// </summary>
         public static string Tabs_Reorder {
             get {

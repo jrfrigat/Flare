@@ -41,6 +41,8 @@ public static class Tabs
     public const string TabActive = "flare-tabs__tab--active";
     /// <summary>The <c>flare-tabs__tab-close</c> CSS class.</summary>
     public const string TabClose = "flare-tabs__tab-close";
+    /// <summary>The <c>flare-tabs__grip</c> CSS class: the touch drag handle shown inside a reorderable tab.</summary>
+    public const string Grip = "flare-tabs__grip";
     /// <summary>The <c>flare-tabs__panels</c> CSS class.</summary>
     public const string Panels = "flare-tabs__panels";
     /// <summary>The <c>flare-tabs__panel</c> CSS class.</summary>

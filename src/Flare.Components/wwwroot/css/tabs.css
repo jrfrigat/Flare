@@ -405,6 +405,25 @@
 
 .flare-tabs__item { position: relative; display: inline-flex; flex-shrink: 0; }
 .flare-tabs__item > .flare-tabs__tab { width: 100%; }
+/* Reorderable tabs: a mouse drags the tab itself; on a touch screen only the grip starts a drag,
+   so the rest of the tab keeps the strip's native horizontal scrolling. */
+.flare-tabs__item[data-flare-drag]:not([data-flare-drag-disabled="true"]) > .flare-tabs__tab { cursor: grab; }
+.flare-tabs__item[data-flare-drag]:not([data-flare-drag-disabled="true"]) > .flare-tabs__tab:active { cursor: grabbing; }
+.flare-tabs__tab > .flare-tabs__grip {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--flare-touch-target-min);
+  min-block-size: var(--flare-touch-target-min);
+  font-size: var(--flare-tabs-icon-size);
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+}
+@media (any-pointer: coarse) {
+  .flare-tabs__tab > .flare-tabs__grip { display: inline-flex; }
+}
 .flare-tabs__item:has(> .flare-tabs__tab-close) > .flare-tabs__tab {
   padding-inline-end: calc(var(--flare-spacing-6) + 1.25rem);
 }

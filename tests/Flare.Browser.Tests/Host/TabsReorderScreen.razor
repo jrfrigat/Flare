@@ -1,0 +1,31 @@
+@page "/tabs-reorder"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main>
+        <FlareTabs Reorderable="true" TabOrderChanged="OnOrder">
+            @foreach (var tab in _tabs)
+            {
+                <FlareTab @key="tab.Key" Key="@tab.Key" Label="@tab.Label" />
+            }
+        </FlareTabs>
+        <output id="order">@string.Join(",", _order)</output>
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private readonly (string Key, string Label)[] _tabs =
+    [
+        ("one", "Overview"),
+        ("two", "Activity"),
+        ("three", "Settings"),
+        ("four", "Reports"),
+        ("five", "Members"),
+        ("six", "Billing"),
+        ("seven", "Integrations"),
+        ("eight", "Security"),
+    ];
+
+    private IReadOnlyList<string> _order = ["one", "two", "three", "four", "five", "six", "seven", "eight"];
+
+    private void OnOrder(IReadOnlyList<string> order) => _order = order;
+}

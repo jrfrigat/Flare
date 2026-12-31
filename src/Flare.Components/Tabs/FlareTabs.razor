@@ -105,7 +105,7 @@
                      data-flare-drag="@(Reorderable ? tab.EffectiveKey : null)"
                      data-flare-drag-group="@(Reorderable ? TabDragGroup : null)"
                      data-flare-drag-disabled="@(Reorderable && tab.Disabled ? "true" : null)">
-                <button type="button" class="@Css.Classes.Tabs.TabButton @(isActive ? Css.Classes.Tabs.TabActive : "") @(Reorderable && !tab.Disabled ? Css.Classes.Drag.Handle : null)"
+                <button type="button" class="@Css.Classes.Tabs.TabButton @(isActive ? Css.Classes.Tabs.TabActive : "")"
                         id="@tab.TabId"
                         @ref="_tabElements[tab]"
                         role="tab"
@@ -120,6 +120,12 @@
                         tabindex="@(tab == tabStop ? 0 : -1)"
                         disabled="@tab.Disabled"
                         @onclick="@(() => OnTabClick(tab))">
+                    @if (Reorderable && !tab.Disabled)
+                    {
+                        @* The touch handle is the only part a finger may start a drag from; the tab
+                           body stays a native horizontal scroller. Mouse and pen still drag the tab. *@
+                        <FlareDragHandle Class="@Css.Classes.Tabs.Grip" data-flare-drag-touch-handle />
+                    }
                     @if (tab.LeadingIcon is not null)
                     {
                         @tab.LeadingIcon

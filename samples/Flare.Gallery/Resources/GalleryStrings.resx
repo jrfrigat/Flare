@@ -3395,7 +3395,7 @@ Read the card, check the tests, and report what is left.</value>
     <value>Closeable Tabs</value>
   </data>
   <data name="Tabs_Reorder" xml:space="preserve">
-    <value>Drag or Alt+Arrow to reorder</value>
+    <value>Drag, touch grip or Alt+Arrow to reorder</value>
   </data>
   <data name="Tabs_Vertical" xml:space="preserve">
     <value>Vertical, icons &amp; disabled</value>

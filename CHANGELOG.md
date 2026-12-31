@@ -8,6 +8,7 @@ All notable changes to Flare are documented here. This project adheres to
 ### Added
 
 - `FlareDataGrid` opt-in leading row-header column: `RowHeaderTemplate` receives each row's item and logical position as `DataGridRowHeader<TItem>` (`Item`, zero-based `Index` and one-based `Ordinal`), with `RowHeaderTitle`, `RowHeaderWidth` and `RowHeaderFrozen` for its header and sticky placement. Row headers are real `<th scope="row">` cells outside the data columns: they follow sorting, filtering, paging, virtualization, `ItemsProvider` and `InfiniteScroll` by logical order rather than the DOM, are not part of cell selection, clipboard copy or export, and keep 0/1/N rows, grouped data rows and dense or regular grids working. In grouped mode only data rows are numbered; infinite scroll numbers loaded rows without assuming an unknown remote total.
+- `FlareTabs` supports touch reordering: with `Reorderable` a tab shows a drag grip on touch screens while the rest of the strip keeps native horizontal scrolling; mouse dragging and Alt+Arrow keyboard reordering stay unchanged.
 
 ### Changed
 

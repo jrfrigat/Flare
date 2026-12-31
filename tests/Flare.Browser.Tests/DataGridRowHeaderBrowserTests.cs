@@ -197,7 +197,7 @@ public sealed class DataGridRowHeaderBrowserTests(BrowserFixture fixture) : ICla
         {
             actual = (await page.EvaluateAsync<string>("async () => await navigator.clipboard.readText()")).ReplaceLineEndings("\n");
             if (actual == expected) break;
-            await Task.Delay(25);
+            await Task.Delay(25, TestContext.Current.CancellationToken);
         }
         Assert.Equal(expected, actual);
         Assert.DoesNotContain("row-header", actual);
