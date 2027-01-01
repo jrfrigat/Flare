@@ -24,7 +24,7 @@
                   ErrorText="@displayedError" ErrorId="@_errorId"
                   Class="@Class" Style="@Style" Attributes="AdditionalAttributes">
     <Field>
-        <div class="@Css.Classes.Input.Field @Css.Classes.Multiselect.Control"
+        <div class="@(Chips ? _chipsControlClass : _controlClass)"
              @ref="_controlEl"
              style="@_typoStyle"
              role="@(Searchable ? null : "combobox")"

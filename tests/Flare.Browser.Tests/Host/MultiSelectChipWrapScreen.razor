@@ -1,0 +1,24 @@
+@page "/multiselect-chips-wrap"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main>
+        <div id="wrap-four" style="max-width:24rem">
+            <FlareMultiSelect TValue="string"
+                              Items="Languages"
+                              Chips="true"
+                              Searchable="true"
+                              ShowSelectAll="true"
+                              MaxSelections="4"
+                              Placeholder="Languages"
+                              @bind-Values="_selected" />
+        </div>
+        <span id="after">After</span>
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private static readonly string[] Languages =
+        ["C#", "C++", "Go", "Java", "JavaScript", "Kotlin", "PHP", "Python", "TypeScript"];
+
+    private IReadOnlyList<string> _selected = [];
+}

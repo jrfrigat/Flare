@@ -111,6 +111,13 @@ public partial class FlareMultiSelect<TValue>
     /// <inheritdoc />
     protected override string ComponentCssClass => Css.Classes.Multiselect.Root;
 
+    // Chips wrap to rows inside the well, so the well grows from the family height ramp as a floor
+    // (FieldGrow) instead of clipping the rows at the fixed single-line height.
+    private static readonly string _controlClass =
+        Css.Classes.Input.Field + " " + Css.Classes.Multiselect.Control;
+    private static readonly string _chipsControlClass =
+        _controlClass + " " + Css.Classes.Input.FieldGrow;
+
     private ComboboxState<TValue> _state = default!;
     private readonly CancelScope _typeaheadCts = new();
     private FlareFieldChrome? _chrome;
