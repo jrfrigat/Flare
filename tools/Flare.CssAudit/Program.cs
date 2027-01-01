@@ -549,20 +549,6 @@ internal static class Program
         return "flare-" + (i < 0 ? rest : rest[..i]);
     }
 
-    // The component prefix of a class: everything before the first "__" or "--" (else the whole class).
-    private static string ClassBlockPrefix(string cls)
-    {
-        var i = cls.IndexOf("__", StringComparison.Ordinal);
-        var j = cls.IndexOf("--", StringComparison.Ordinal);
-        var cut = (i, j) switch
-        {
-            ( < 0, < 0) => cls.Length,
-            ( < 0, _) => j,
-            (_, < 0) => i,
-            _ => Math.Min(i, j),
-        };
-        return cls[..cut];
-    }
 
     private static string RelName(string cls, string prefix)
     {

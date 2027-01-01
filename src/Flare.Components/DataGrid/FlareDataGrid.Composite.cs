@@ -121,13 +121,6 @@ public partial class FlareDataGrid<TItem>
         return null;
     }
 
-    // True when the banded composite has at least one filterable field (drives the inline header filter).
-    private bool _hasBandedCompositeFilter => _gridColumns
-        .Where(c => c.IsComposite && c.CompositeMode == CompositeMode.Banded)
-        .SelectMany(c => c.CompositeRows!)
-        .SelectMany(r => r.Fields.Cast<FlareColumnBase<TItem>>())
-        .Any(f => f.Filterable);
-
     private int CompositeFieldSortIndex(DataGridColumn<TItem> host, FlareColumnBase<TItem> field)
         => _sortStack.FindIndex(s => s.Column.Key == CompositeFieldKey(host, field));
 

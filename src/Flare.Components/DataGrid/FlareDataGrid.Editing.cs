@@ -404,17 +404,6 @@ public partial class FlareDataGrid<TItem>
         }
     }
 
-    private void UpdateBatchEditValue(TItem item, string columnTitle, string value)
-    {
-        if (_batchEditValues.TryGetValue(item, out var values))
-            values[columnTitle] = value;
-    }
-
-    private IReadOnlyDictionary<string, string>? GetBatchEditValues(TItem item)
-    {
-        return _batchEditValues.TryGetValue(item, out var values) ? values : null;
-    }
-
     private bool IsBatchEditing(TItem item) => _batchEditingItems.Contains(item);
 
     private async Task SaveBatchAsync()

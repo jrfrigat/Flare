@@ -129,10 +129,6 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     // loading state, and a grid that large is already a different problem.
     private int _skeletonRowCount => _effectivePageSize > 0 ? Math.Min(_effectivePageSize, 50) : 5;
 
-    private DataGridLoadingIndicator _effectiveLoadingIndicator => LoadingIndicator;
-    private string? _effectiveLoadingText => LoadingText;
-
-    private bool _effectiveInlineEdit => EditMode != DataGridEditMode.None;
     private bool _effectiveStriped => Striped;
     private bool _effectiveHoverable => Hoverable;
     private bool _effectiveDense => Dense;
@@ -323,7 +319,6 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private readonly List<FlareColumnBase> _headerNodes = [];
     // These read caches refreshed by RebuildGridColumns (structure changes only) - see Columns.cs.
     private List<FlareColumnBase> _orderedHeaderNodes => _orderedHeaderNodesCache;
-    private List<FlareColumnBand> _topBands => _topBandsCache;
     private bool _hasBands => _hasBandsCache;
     // Number of band-title rows above the leaf column header row.
     private int _bandRowCount => _bandRowCountCache;
@@ -421,7 +416,6 @@ public partial class FlareDataGrid<[DynamicallyAccessedMembers(DynamicallyAccess
     private readonly List<DataGridGroup<TItem>> _groupComponents = [];
     private IReadOnlyList<DataGridGroup<TItem>> _effectiveGroups => _groupComponents;
 
-    private readonly HashSet<TItem> _expandedItems = new();
     private bool _treeMode => Tree is not null;
 
     private readonly HashSet<string> _hiddenColumns = [];

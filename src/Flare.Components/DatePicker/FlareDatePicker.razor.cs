@@ -157,8 +157,6 @@ public partial class FlareDatePicker
     // The culture on the calendar the picker shows and writes dates on.
     private CultureInfo _culture => CalendarMath.PickerCulture(Culture ?? FormattingCulture, Calendar);
 
-    private DayOfWeek _firstDayOfWeek => _culture.DateTimeFormat.FirstDayOfWeek;
-
     // Day headers + the 6x7 grid are rendered by the shared FlareMonthGrid (CalendarMath).
 
     // Effective display/parse format (culture short pattern when not set).

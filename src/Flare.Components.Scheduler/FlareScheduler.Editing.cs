@@ -7,7 +7,6 @@ public partial class FlareScheduler<TItem>
 {
     private bool _submitting;
     private readonly SchedulerFocus _focus = new();
-    private string? _focusEvent { get => _focus.Identity; set => _focus.Identity = value; }
     internal void RejectChange()
     {
         _announcementKey = "Invalid";
@@ -111,7 +110,7 @@ public partial class FlareScheduler<TItem>
             await OnChange.InvokeAsync(change);
             if (_disposed) return false;
             _announcementKey = change.Cancel ? "Cancelled" : "Changed";
-            if (!change.Cancel && action == SchedulerEditAction.Delete) _focusEvent = null;
+            if (!change.Cancel && action == SchedulerEditAction.Delete) _focus.Identity = null;
             if (!change.Cancel) await ReloadAsync();
             else { _version++; StateHasChanged(); }
             return !change.Cancel;

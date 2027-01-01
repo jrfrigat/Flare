@@ -27,11 +27,6 @@ public partial class FlareGanttPanel<TRow, TItem>
     private Func<TItem, string?>? _inItemLabel;
     private Func<TItem, IEnumerable<GanttSegment>?>? _inItemSegments;
     private Func<TItem, double?>? _inItemProgress;
-    private IEnumerable<GanttChange>? _inSuggested;
-    private IEnumerable<GanttCell>? _inCells;
-    private IEnumerable<GanttRegion>? _inRegions;
-    private IEnumerable<GanttMarker>? _inMarkers;
-    private IEnumerable<GanttLink>? _inLinks;
     private bool _inShowCriticalPath;
     private GanttAxis? _inAxis;
     private double _inUnitWidth;
@@ -136,11 +131,6 @@ public partial class FlareGanttPanel<TRow, TItem>
         _inItemLabel = ItemLabel;
         _inItemSegments = ItemSegments;
         _inItemProgress = ItemProgress;
-        _inSuggested = Suggested;
-        _inCells = Cells;
-        _inRegions = Regions;
-        _inMarkers = Markers;
-        _inLinks = Links;
         _inShowCriticalPath = ShowCriticalPath;
         _inAxis = gantt.Axis;
         _inUnitWidth = gantt.EffectiveUnitWidth;
