@@ -6370,6 +6370,8 @@
   <data name="Demo_SizeMedium" xml:space="preserve"><value>Средний (md, по умолчанию)</value></data>
   <data name="Demo_SizeLarge" xml:space="preserve"><value>Большой (lg)</value></data>
   <data name="Demo_SizeExtraLarge" xml:space="preserve"><value>Очень большой (xl)</value></data>
+  <data name="Checkbox_CustomIconsSecondary" xml:space="preserve"><value>Свои значки с Color=Secondary</value></data>
+  <data name="Checkbox_CustomIconsExplicit" xml:space="preserve"><value>Свои значки с явным цветом FlareIconView</value></data>
   <data name="Checkbox_CustomIcons" xml:space="preserve"><value>Свои значки (сердце)</value></data>
   <data name="Checkbox_OptionA" xml:space="preserve"><value>Вариант A</value></data>
   <data name="Checkbox_OptionB" xml:space="preserve"><value>Вариант B</value></data>

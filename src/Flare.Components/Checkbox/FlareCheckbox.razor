@@ -15,11 +15,20 @@
     var errorId = error is not null ? $"{ControlId}-err" : null;
     var indeterminate = _indeterminate;
     var isChecked = _checked;
+    // With custom icons the checkbox Color belongs to the active icon: the accent tokens move from
+    // the label to the indicator only while checked/indeterminate, so an unchecked icon stays neutral
+    // and its .flare-icon inherits the indicator color. An explicit FlareIconView Color still wins
+    // locally on the icon itself.
+    var colorOnIndicator = _hasIcons && (isChecked || indeterminate);
     var indicatorClass = indeterminate
         ? Css.Classes.Checkbox.Indicator + " " + Css.Classes.Checkbox.IndicatorIndeterminate
-        : Css.Classes.Checkbox.Indicator + " ";
+        : Css.Classes.Checkbox.Indicator;
+    if (colorOnIndicator && _colorClass.Length > 0)
+        indicatorClass = indicatorClass + " " + _colorClass;
+    var labelStyle = _hasIcons ? Style : _inlineStyle;
+    var indicatorStyle = colorOnIndicator && Color.IsCustom ? Color.StyleMainOn() : null;
 }
-<label class="@CheckboxCssClass(error, indeterminate)" style="@_inlineStyle" @attributes="AdditionalAttributes">
+<label class="@CheckboxCssClass(error, indeterminate)" style="@labelStyle" @attributes="AdditionalAttributes">
     <span class="@Css.Classes.Checkbox.Container">
         <input class="@Css.Classes.Checkbox.Input"
                @attributes="InputAttributes"
@@ -31,7 +40,7 @@
                checked="@isChecked"
                disabled="@Disabled"
                @onchange="HandleChange" />
-        <span class="@indicatorClass" aria-hidden="true">
+        <span class="@indicatorClass" style="@indicatorStyle" aria-hidden="true">
             @if (_hasIcons)
             {
                 @if (indeterminate)
@@ -96,7 +105,10 @@
     /// owned by the component. <see cref="FlareComponentBase.AdditionalAttributes"/> land on the label.
     /// </summary>
     [Parameter] public IReadOnlyDictionary<string, object>? InputAttributes { get; set; }
-    /// <summary>Accent color of the checked indicator (role -> shared class, custom -> inline token). Default = primary.</summary>
+    /// <summary>Accent color of the checked indicator (role -> shared class, custom -> inline token).
+    /// Default = primary. With custom icon fragments (CheckedIcon/UncheckedIcon/IndeterminateIcon) the
+    /// color applies to the active checked or indeterminate icon while the unchecked icon stays neutral;
+    /// an explicit <see cref="FlareIconView"/> <c>Color</c> overrides it on that icon.</summary>
     [Parameter] public FlareColor Color { get; set; } = FlareColor.Default;
     /// <summary>Label position relative to the checkbox (End = after, Start = before). Default End.</summary>
     [Parameter] public LabelPlacement LabelPlacement { get; set; } = LabelPlacement.End;
@@ -211,7 +223,7 @@
     private string CheckboxCssClass(string? error, bool indeterminate)
     {
         var state = StateClass(error, indeterminate);
-        var color = _colorClass;
+        var color = _hasIcons ? string.Empty : _colorClass;
         var size = _sizeClass;
         var label = _labelClass;
         var icon = _iconClass;

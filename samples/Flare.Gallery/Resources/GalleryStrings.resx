@@ -6370,6 +6370,8 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Demo_SizeMedium" xml:space="preserve"><value>Medium (md, default)</value></data>
   <data name="Demo_SizeLarge" xml:space="preserve"><value>Large (lg)</value></data>
   <data name="Demo_SizeExtraLarge" xml:space="preserve"><value>Extra large (xl)</value></data>
+  <data name="Checkbox_CustomIconsSecondary" xml:space="preserve"><value>Custom icons with Color=Secondary</value></data>
+  <data name="Checkbox_CustomIconsExplicit" xml:space="preserve"><value>Custom icons with explicit FlareIconView color</value></data>
   <data name="Checkbox_CustomIcons" xml:space="preserve"><value>Custom icons (heart)</value></data>
   <data name="Checkbox_OptionA" xml:space="preserve"><value>Option A</value></data>
   <data name="Checkbox_OptionB" xml:space="preserve"><value>Option B</value></data>

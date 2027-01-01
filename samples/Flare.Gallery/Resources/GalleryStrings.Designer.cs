@@ -18731,6 +18731,10 @@ namespace Flare.Gallery.Resources {
         public static string Demo_SizeExtraLarge => ResourceManager.GetString("Demo_SizeExtraLarge", resourceCulture);
         /// <summary>Custom icons (heart)</summary>
         public static string Checkbox_CustomIcons => ResourceManager.GetString("Checkbox_CustomIcons", resourceCulture);
+        /// <summary>Custom icons with Color=Secondary</summary>
+        public static string Checkbox_CustomIconsSecondary => ResourceManager.GetString("Checkbox_CustomIconsSecondary", resourceCulture);
+        /// <summary>Custom icons with explicit FlareIconView color</summary>
+        public static string Checkbox_CustomIconsExplicit => ResourceManager.GetString("Checkbox_CustomIconsExplicit", resourceCulture);
         /// <summary>Option A</summary>
         public static string Checkbox_OptionA => ResourceManager.GetString("Checkbox_OptionA", resourceCulture);
         /// <summary>Option B</summary>

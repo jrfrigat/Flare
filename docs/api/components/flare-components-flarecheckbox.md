@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `CheckedIcon` | `RenderFragment?` | `` | Parameter |  | Custom icon shown when checked (replaces the default check mark). |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | Markup rendered as the label instead of Label, for a label that is more than a string - a link in a consent line, a unit, an inline badge. Writing it between the tags binds here. |
-| `Color` | `FlareColor` | `` | Parameter |  | Accent color of the checked indicator (role -> shared class, custom -> inline token). Default = primary. |
+| `Color` | `FlareColor` | `` | Parameter |  | Accent color of the checked indicator (role -> shared class, custom -> inline token). Default = primary. With custom icon fragments (CheckedIcon/UncheckedIcon/IndeterminateIcon) the color applies to the active checked or indeterminate icon while the unchecked icon stays neutral; an explicit FlareIconViewColor overrides it on that icon. |
 | `Disabled` | `bool` | `false` | Parameter |  | Disables the checkbox when true. |
 | `ErrorText` | `string?` | `` | Parameter |  | Overrides validation with a custom error message. |
 | `For` | `Expression<Func<TValue>>?` | `` | Parameter |  | Expression naming the model property this box edits, so the enclosing form can validate it and show the message. It is typed TValue like Value, so the two always name the same property - point both at a bool for a consent box (@bind-Value="Model.Accepted" For="@(() => Model.Accepted)"). |

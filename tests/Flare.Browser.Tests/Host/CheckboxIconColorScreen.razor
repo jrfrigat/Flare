@@ -1,0 +1,47 @@
+@using Flare.Icons
+@page "/checkbox-icon-color"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main>
+        <div id="cb-default">
+            <FlareCheckbox TValue="bool" Value="true" Label="Default checked">
+                <CheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></CheckedIcon>
+                <UncheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></UncheckedIcon>
+            </FlareCheckbox>
+        </div>
+        <div id="cb-default-unchecked">
+            <FlareCheckbox TValue="bool" Value="false" Label="Default unchecked">
+                <CheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></CheckedIcon>
+                <UncheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></UncheckedIcon>
+            </FlareCheckbox>
+        </div>
+        <div id="cb-secondary-checked">
+            <FlareCheckbox TValue="bool" Value="true" Color="FlareColor.Secondary" Label="Secondary checked">
+                <CheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></CheckedIcon>
+                <UncheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></UncheckedIcon>
+            </FlareCheckbox>
+        </div>
+        <div id="cb-secondary-unchecked">
+            <FlareCheckbox TValue="bool" Value="false" Color="FlareColor.Secondary" Label="Secondary unchecked">
+                <CheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></CheckedIcon>
+                <UncheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></UncheckedIcon>
+            </FlareCheckbox>
+        </div>
+        <div id="cb-custom-checked">
+            <FlareCheckbox TValue="bool" Value="true" Color="@Red" Label="Custom checked">
+                <CheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></CheckedIcon>
+                <UncheckedIcon><FlareIconView Value="@FlareIcons.Favorite" /></UncheckedIcon>
+            </FlareCheckbox>
+        </div>
+        <div id="cb-explicit">
+            <FlareCheckbox TValue="bool" Value="true" Color="FlareColor.Secondary" Label="Explicit icon color">
+                <CheckedIcon><FlareIconView Value="@FlareIcons.Favorite" Color="FlareColor.Error" /></CheckedIcon>
+                <UncheckedIcon><FlareIconView Value="@FlareIcons.Star" /></UncheckedIcon>
+            </FlareCheckbox>
+        </div>
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private static readonly FlareColor Red = FlareColor.Custom("#ff0000");
+}

@@ -9,8 +9,16 @@
     <FlareCheckbox @bind-Value="_long" Label="@GalleryStrings.Checkbox_LongLabel" />
     <FlareCheckbox @bind-Value="_e" Label="@GalleryStrings.Demo_LabelBefore" LabelPlacement="LabelPlacement.Start" />
     <FlareCheckbox @bind-Value="_f" Label="@GalleryStrings.Checkbox_CustomIcons">
-        <CheckedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Favorite" /></CheckedIcon>
+        <CheckedIcon><FlareIconView Value="@MaterialDesign3Icons.Filled.Favorite" /></CheckedIcon>
         <UncheckedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Favorite" /></UncheckedIcon>
+    </FlareCheckbox>
+    <FlareCheckbox @bind-Value="_fSecondary" Label="@GalleryStrings.Checkbox_CustomIconsSecondary" Color="FlareColor.Secondary">
+        <CheckedIcon><FlareIconView Value="@MaterialDesign3Icons.Filled.Favorite" /></CheckedIcon>
+        <UncheckedIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Favorite" /></UncheckedIcon>
+    </FlareCheckbox>
+    <FlareCheckbox @bind-Value="_fExplicit" Label="@GalleryStrings.Checkbox_CustomIconsExplicit">
+        <CheckedIcon><FlareIconView Value="@FlareIcons.Favorite" Color="FlareColor.Error" /></CheckedIcon>
+        <UncheckedIcon><FlareIconView Value="@FlareIcons.Star" /></UncheckedIcon>
     </FlareCheckbox>
     <FlareCheckbox Value="false" Label="@GalleryStrings.Demo_Disabled" Disabled="true" />
     <FlareStack Row Wrap Align="FlareAlignItems.Center" Gap="FlareSpacing.Medium">
@@ -36,4 +44,6 @@
     private bool _long;
     private bool _e = true;
     private bool _f = true;
+    private bool _fSecondary = true;
+    private bool _fExplicit = true;
 }

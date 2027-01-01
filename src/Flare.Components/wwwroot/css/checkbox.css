@@ -168,7 +168,8 @@
     color: var(--flare-color-on-surface-variant);
     font-size: var(--_cb-size);
 }
-.flare-checkbox--custom-icon .flare-checkbox__input:checked + .flare-checkbox__indicator {
+.flare-checkbox--custom-icon .flare-checkbox__input:checked + .flare-checkbox__indicator,
+.flare-checkbox--custom-icon .flare-checkbox__indicator--indeterminate {
     background: transparent;
     color: var(--fc-main, var(--flare-color-primary));
 }
