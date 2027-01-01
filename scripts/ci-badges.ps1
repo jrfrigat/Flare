@@ -44,17 +44,47 @@ $Groups = [ordered]@{
     packages   = @(
         "Flare.ApiDocGen.Tests",
         "Flare.Components.Barcode.Tests",
+        "Flare.Components.Canvas.Tests",
         "Flare.Components.Carousel.Tests",
         "Flare.Components.Gantt.Tests",
+        "Flare.Components.LikeC4.Tests",
         "Flare.Components.IDE.Tests",
         "Flare.Components.Kanban.Tests",
         "Flare.Components.Media.Tests",
         "Flare.Components.QrCode.Tests",
         "Flare.Components.Query.Tests",
         "Flare.Components.RichTextEditor.Tests",
+        "Flare.Components.Scheduler.Tests",
+        "Flare.Components.Scheduler.Ical.Tests",
         "Flare.Components.Transfer.Tests",
         "Flare.Integration.Tests"
     )
+}
+
+# Coverage is scoped to the production modules a suite owns. A test process loads its whole dependency
+# closure, so its cobertura report also lists every Flare assembly it references but never executes:
+# Flare.Components alone is 22k lines carried by the core, guards and packages reports. Counting those
+# foreign assemblies made core and guards read ~25-30% and packages ~38% no matter how well a suite
+# covered its own code. A module matches a pattern when the package name equals it or matches its `*`
+# wildcard. The scopes need not be disjoint: guards validate theme tokens without owning a component.
+$CoverageScope = [ordered]@{
+    components = @("Flare.Components", "Flare.Icons", "Flare.Infrastructure")
+    core       = @("Flare", "Flare.Abstractions", "Flare.Theming", "Flare.Theme.*")
+    guards     = @("Flare.Theming", "Flare.Theme.*")
+    packages   = @(
+        "Flare.Components.Barcode", "Flare.Components.Canvas", "Flare.Components.Carousel",
+        "Flare.Components.Gantt", "Flare.Components.IDE", "Flare.Components.Kanban",
+        "Flare.Components.LikeC4", "Flare.Components.Media", "Flare.Components.QrCode",
+        "Flare.Components.Query", "Flare.Components.RichTextEditor", "Flare.Components.Scheduler",
+        "Flare.Components.Scheduler.Ical", "Flare.Components.Transfer"
+    )
+}
+
+function Test-CoverageModule([string]$Group, [string]$Module) {
+    foreach ($pattern in $CoverageScope[$Group]) {
+        if ($Module -like $pattern) { return $true }
+    }
+    return $false
 }
 
 # A coverage number nobody should trust is worse than no number: these are the bands the badge paints.
@@ -99,14 +129,32 @@ function Get-TestBadge([string]$Group, [string[]]$Projects) {
 
     foreach ($project in $Projects) {
         $projectFailed = 0
-        # The current CI writes one TRX per project and TFM below TestResults/<project>/<tfm>/.
-        foreach ($trx in @(Get-ChildItem -LiteralPath $Results -Recurse -Filter "$project`_*.trx" -File -ErrorAction SilentlyContinue)) {
+        $best = $null
+        # One TRX per project and TFM: the same test runs once on each target framework, so raw
+        # counters sum to four times the tests for a 4-TFM project. Count tests, not executions: take
+        # the TFM with the most tests as the project count, and still fail on any TFM failure.
+        $byTfm = @{}
+        $projectRoot = Join-Path $Results $project
+        $searchRoot = if (Test-Path -LiteralPath $projectRoot -PathType Container) { $projectRoot } else { $Results }
+        foreach ($trx in @(Get-ChildItem -LiteralPath $searchRoot -Recurse -Filter "$project`_*.trx" -File -ErrorAction SilentlyContinue)) {
             $counts = Get-TrxCounts $trx.FullName
-            $total += $counts.Total
-            $passed += $counts.Passed
-            $failed += $counts.Failed
-            $projectFailed += $counts.Failed
+            $parent = Split-Path -Parent $trx.FullName | Split-Path -Leaf
+            $tfm = if ($parent -match "^net\d+(\.\d+)?$") { $parent }
+                elseif ((Split-Path -Leaf $trx.FullName) -match "_(net\d+(?:\.\d+)?)_") { $Matches[1] }
+                else { "default" }
+            if (-not $byTfm.ContainsKey($tfm)) { $byTfm[$tfm] = @{ Total = 0; Passed = 0; Failed = 0 } }
+            $byTfm[$tfm].Total += $counts.Total
+            $byTfm[$tfm].Passed += $counts.Passed
+            $byTfm[$tfm].Failed += $counts.Failed
+            if ($counts.Failed -gt $projectFailed) { $projectFailed = $counts.Failed }
         }
+        foreach ($counts in $byTfm.Values) {
+            if ($null -eq $best -or $counts.Total -gt $best.Total) { $best = $counts }
+        }
+        if ($null -eq $best) { continue }
+        $total += $best.Total
+        $passed += $best.Passed
+        $failed += $projectFailed
         if ($projectFailed -gt 0) { $failing += Get-ShortName $project }
     }
 
@@ -251,6 +299,7 @@ function Get-CoverageBadge([string]$Group, [string[]]$Projects) {
             $sources = @($root.SelectNodes("sources/source") | ForEach-Object { $_.InnerText })
             foreach ($package in @($root.SelectNodes("packages/package"))) {
                 $module = $package.GetAttribute("name")
+                if (-not (Test-CoverageModule $Group $module)) { continue }
                 [void]$observed.Add($module)
                 foreach ($class in @($package.SelectNodes("classes/class"))) {
                     $file = Get-SourcePath $class.GetAttribute("filename") $sources
@@ -346,10 +395,11 @@ function Get-CoverageBadge([string]$Group, [string[]]$Projects) {
     }
 
     $percent = if ($unionValid -gt 0) { 100.0 * $unionCovered / $unionValid } else { 0 }
-    $missingModules = @(Get-ExpectedModules | Where-Object { -not $observed.Contains($_) })
+    $missingModules = @(Get-ExpectedModules | Where-Object { (Test-CoverageModule $Group $_) -and -not $observed.Contains($_) })
     $partial = $missingProjects.Count -gt 0 -or $missingTfms.Count -gt 0
     $details = [ordered]@{
         group           = $Group
+        scope           = @($CoverageScope[$Group])
         sourceLineUnion = [ordered]@{ covered = $unionCovered; valid = $unionValid; percent = [math]::Round($percent, 2) }
         perTfm          = $perTfmOutput
         categories      = $categoriesOutput
