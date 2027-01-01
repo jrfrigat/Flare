@@ -370,6 +370,24 @@ namespace Flare.Components.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Cancel.
+        /// </summary>
+        public static string ColorPicker_Cancel {
+            get {
+                return ResourceManager.GetString("ColorPicker_Cancel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Apply.
+        /// </summary>
+        public static string ColorPicker_Apply {
+            get {
+                return ResourceManager.GetString("ColorPicker_Apply", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Color picker.
         /// </summary>
         public static string ColorPicker_Label {

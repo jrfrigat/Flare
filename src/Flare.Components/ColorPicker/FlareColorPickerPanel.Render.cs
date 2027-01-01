@@ -14,10 +14,10 @@ using Flare.Icons;
 
 namespace Flare.Components;
 
-// Panel render tree for FlareColorPicker.
-public partial class FlareColorPicker
+// Panel render tree for FlareColorPickerPanel.
+public partial class FlareColorPickerPanel
 {
-    private RenderFragment RenderPanel() => __builder =>
+    private RenderFragment RenderSurface() => __builder =>
     {
         // HSL gradient canvas area
         __builder.OpenElement(0, "div");

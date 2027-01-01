@@ -57,6 +57,8 @@ public static class Colorpicker
     public const string SliderRow = "flare-colorpicker__slider-row";
     /// <summary>The <c>flare-colorpicker__sliders</c> CSS class.</summary>
     public const string Sliders = "flare-colorpicker__sliders";
+    /// <summary>The <c>flare-colorpicker__actions</c> CSS class: the footer row of the popover panel.</summary>
+    public const string Actions = "flare-colorpicker__actions";
     /// <summary>The <c>flare-colorpicker__trigger</c> CSS class - the shared FlareButton that opens the panel.</summary>
     public const string Trigger = "flare-colorpicker__trigger";
     /// <summary>The <c>flare-colorpicker__trigger-label</c> CSS class.</summary>

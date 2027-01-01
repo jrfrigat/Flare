@@ -300,6 +300,8 @@
   <data name="DateRangePicker_ThisYear" xml:space="preserve"><value>Текущий год</value></data>
 
   <!-- ColorPicker -->
+  <data name="ColorPicker_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ColorPicker_Apply" xml:space="preserve"><value>Применить</value></data>
   <data name="ColorPicker_Label" xml:space="preserve"><value>Выбор цвета</value></data>
   <data name="ColorPicker_FormatTabs" xml:space="preserve"><value>Формат цвета</value></data>
   <data name="ColorPicker_EyeDropperTitle" xml:space="preserve"><value>Выбрать цвет с экрана</value></data>

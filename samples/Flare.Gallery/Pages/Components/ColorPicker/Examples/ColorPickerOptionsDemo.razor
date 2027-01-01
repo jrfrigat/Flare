@@ -1,10 +1,9 @@
 <FlareStack Row Wrap Gap="FlareSpacing.XLarge" Align="FlareAlignItems.Start">
-    <FlareColorPicker @bind-Value="_color" Label="Presets + eyedropper + RGB"
+    <FlareColorPicker @bind-Value="_color" Label="@GalleryStrings.ColorPicker_Options"
                       Presets="_presets" ShowEyeDropper="true" Format="ColorFormat.Rgb" />
-    <FlareColorPicker Value="#6750A4" Label="Inline" Inline="true" />
 </FlareStack>
 <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall" MarginBlockStart="FlareSpacing.Custom" MarginBlockStartValue="0.75rem">
-    Value: @_color
+    @string.Format(GalleryStrings.ColorPicker_ValueFormat, _color)
 </FlareText>
 
 @code {

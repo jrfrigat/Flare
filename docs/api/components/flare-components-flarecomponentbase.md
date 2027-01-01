@@ -72,6 +72,7 @@ This component exposes no documented public methods.
 - `FlareColorCustomizer`
 - `FlareColorModeToggle`
 - `FlareColorPicker`
+- `FlareColorPickerPanel`
 - `FlareColorScope`
 - `FlareCombobox`
 - `FlareConfirmDialogProvider`

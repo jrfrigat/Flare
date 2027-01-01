@@ -919,13 +919,22 @@
     <value>Выбор цвета</value>
   </data>
   <data name="ColorPicker_Subtitle" xml:space="preserve">
-    <value>FlareColorPicker с привязкой hex-значения и предпросмотром.</value>
+    <value>FlareColorPicker с кнопкой и FlareColorPickerPanel для полного отображения.</value>
   </data>
   <data name="ColorPicker_Presets" xml:space="preserve">
     <value>Предустановки</value>
   </data>
   <data name="ColorPicker_Options" xml:space="preserve">
-    <value>Пресеты, пипетка, формат и inline</value>
+    <value>Пресеты, пипетка и формат</value>
+  </data>
+  <data name="ColorPicker_Panel" xml:space="preserve">
+    <value>Полное отображение панели</value>
+  </data>
+  <data name="ColorPicker_ValueFormat" xml:space="preserve">
+    <value>Значение: {0}</value>
+  </data>
+  <data name="ColorPicker_DraftHint" xml:space="preserve">
+    <value>Применить фиксирует цвет; Отмена, Escape или клик снаружи отменяют черновик.</value>
   </data>
   <data name="ColorPicker_Trigger" xml:space="preserve">
     <value>Ширина, типографика и подпись триггера</value>

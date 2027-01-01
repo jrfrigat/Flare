@@ -146,6 +146,54 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         await Expect(panel).ToBeVisibleAsync();
     }
 
+    [Fact]
+    public async Task DraftIsCommittedOnlyByApply_CancelEscapeAndOutsideDiscardIt()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
+        await BrowserReady.WaitAsync(page);
+
+        var trigger = page.Locator("#cp-draft .flare-colorpicker__trigger");
+        var label = page.Locator("#cp-draft .flare-colorpicker__trigger-label");
+        var value = page.Locator("#cp-draft-value");
+        var panel = page.Locator("#cp-draft [role=dialog]");
+        await Expect(label).ToHaveTextAsync("#1188EE");
+        await Expect(value).ToHaveTextAsync("#1188ee");
+
+        await trigger.ClickAsync();
+        await Expect(panel).ToBeVisibleAsync();
+        await page.Locator("#cp-draft .flare-colorpicker__preset[title='#00FF00']").ClickAsync();
+        await Expect(label).ToHaveTextAsync("#00FF00");
+        await Expect(value).ToHaveTextAsync("#1188ee");
+        await page.Locator("#cp-draft .flare-colorpicker__actions button").Nth(0).ClickAsync();
+        await Expect(panel).ToHaveCountAsync(0);
+        await Expect(label).ToHaveTextAsync("#1188EE");
+        await Expect(value).ToHaveTextAsync("#1188ee");
+
+        await trigger.ClickAsync();
+        await page.Locator("#cp-draft .flare-colorpicker__preset[title='#00FF00']").ClickAsync();
+        await page.Locator("#cp-draft .flare-colorpicker__actions button").Nth(1).ClickAsync();
+        await Expect(panel).ToHaveCountAsync(0);
+        await Expect(value).ToHaveTextAsync("#00FF00");
+        await Expect(label).ToHaveTextAsync("#00FF00");
+
+        await trigger.ClickAsync();
+        await page.Locator("#cp-draft .flare-colorpicker__preset[title='#FF0000']").ClickAsync();
+        await Expect(label).ToHaveTextAsync("#FF0000");
+        await page.Keyboard.PressAsync("Escape");
+        await Expect(panel).ToHaveCountAsync(0);
+        await Expect(value).ToHaveTextAsync("#00FF00");
+        await Expect(label).ToHaveTextAsync("#00FF00");
+
+        await trigger.ClickAsync();
+        await page.Locator("#cp-draft .flare-colorpicker__preset[title='#FF0000']").ClickAsync();
+        await page.Mouse.ClickAsync(5, 5);
+        await Expect(panel).ToHaveCountAsync(0);
+        await Expect(value).ToHaveTextAsync("#00FF00");
+        await Expect(label).ToHaveTextAsync("#00FF00");
+    }
+
     private static async Task ExpectSameHeightAsync(ILocator a, ILocator b)
     {
         // The theme tokens land after the first paint, so a single sample can catch the trigger

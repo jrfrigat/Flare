@@ -1889,25 +1889,56 @@ public static class ComponentApiRegistry
             @"FlareColorPicker",
             @"Flare.Components.FlareColorPicker",
             @"Flare.Components",
-            @"Interactive color picker with a palette strip, canvas picker and hex input.",
+            @"Button-triggered color picker: a button showing the current swatch and value opens the FlareColorPickerPanel in a popover. Changes are a draft until Apply; Cancel, Escape and an outside click close without changing Value or raising ValueChanged. For a full always-visible picker render FlareColorPickerPanel directly.",
             null,
             new ApiParameterInfo[]
             {
                 new ApiParameterInfo(@"Disabled", @"bool", @"false", @"Disables the color picker when true.", null, false, false, false, @"FlareColorPicker"),
-                new ApiParameterInfo(@"For", @"Expression<Func<string?>>?", null, @"Expression used to bind and validate the field.", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"For", @"Expression<Func<string?>>?", null, @"Expression used to bind and validate the field in an EditForm.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Format", @"ColorFormat", @"ColorFormat.Hex", @"Output format for the color value emitted by ValueChanged. Defaults to Hex.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"FullWidth", @"bool", @"false", @"When true the picker fills the width of its container and the trigger stretches, with its value aligned to the inline start like a field value. The default keeps the inline content width.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"HideLabel", @"bool", @"false", @"Keeps the label in the accessibility tree but hides it visually; use when surrounding content such as a property row already names the field.", null, false, false, false, @"FlareColorPicker"),
-                new ApiParameterInfo(@"Inline", @"bool", @"false", @"When true the picker is always shown inline; otherwise a popover trigger is used.", null, false, false, false, @"FlareColorPicker"),
-                new ApiParameterInfo(@"Label", @"string?", null, @"Label text displayed above the trigger button (non-inline mode).", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"Label", @"string?", null, @"Label text displayed above the trigger button.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Mono", @"bool", @"false", @"Renders the trigger value in the monospace font, for hex and channel values.", null, false, false, false, @"FlareColorPicker"),
-                new ApiParameterInfo(@"Presets", @"IEnumerable<string>?", null, @"Preset color swatches shown at the bottom of the picker.", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"Presets", @"IEnumerable<string>?", null, @"Preset color swatches shown at the bottom of the picker panel.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"ShowEyeDropper", @"bool", @"false", @"Shows an eyedropper button to sample a color from the screen (Chrome/Edge only).", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Size", @"FlareSize", @"FlareSize.Md", @"Size of the trigger button, on the shared Xs..Xl scale. When the caller does not supply it, the nearest FlareSizeScope supplies the step.", null, false, false, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Typo", @"TypographyScale?", null, @"Overrides the typography of the trigger value with a type-scale role. Left null, the trigger uses the label typography of its Size.", null, false, false, false, @"FlareColorPicker"),
-                new ApiParameterInfo(@"Value", @"string?", null, @"Selected color as a hex string (#RRGGBB or #RRGGBBAA).", null, false, false, false, @"FlareColorPicker"),
-                new ApiParameterInfo(@"ValueChanged", @"EventCallback<string>", null, @"Callback invoked when the selected color changes.", null, false, true, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"Value", @"string?", null, @"Committed color as a CSS color expression (#hex, rgb()/rgba() or hsl()/hsla()).", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"ValueChanged", @"EventCallback<string>", null, @"Callback invoked when the selected color is committed (Apply).", null, false, true, false, @"FlareColorPicker"),
                 new ApiParameterInfo(@"Variant", @"ButtonVariant", @"ButtonVariant.Outlined", @"Button variant of the trigger. The default Outlined keeps the control-like frame next to form fields; use Text for a quiet toolbar trigger or another variant to match the surrounding commands.", null, false, false, false, @"FlareColorPicker"),
+                new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+                new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
+            },
+            System.Array.Empty<ApiMethodInfo>(),
+            new string[]
+            {
+                @"FlareLocalizedComponentBase",
+                @"FlareComponentBase",
+                @"ComponentBase",
+                @"object",
+            },
+            System.Array.Empty<string>()
+            );
+
+        c[@"FlareColorPickerPanel"] = new ApiComponentInfo(
+            @"FlareColorPickerPanel",
+            @"Flare.Components.FlareColorPickerPanel",
+            @"Flare.Components",
+            @"Complete color-editing surface: canvas, hue/alpha sliders, format tabs, hex/RGB/HSL inputs, presets and optional eyedropper. Render it inline for a full picker; FlareColorPicker embeds the same panel in a popover with a draft value.",
+            null,
+            new ApiParameterInfo[]
+            {
+                new ApiParameterInfo(@"Disabled", @"bool", @"false", @"Disables the panel when true.", null, false, false, false, @"FlareColorPickerPanel"),
+                new ApiParameterInfo(@"FooterContent", @"RenderFragment?", null, @"Optional footer rendered inside the panel below its controls, e.g. action buttons.", null, false, false, false, @"FlareColorPickerPanel"),
+                new ApiParameterInfo(@"For", @"Expression<Func<string?>>?", null, @"Expression used to bind and validate the field in an EditForm.", null, false, false, false, @"FlareColorPickerPanel"),
+                new ApiParameterInfo(@"Format", @"ColorFormat", @"ColorFormat.Hex", @"Output format for the color value emitted by ValueChanged. Defaults to Hex.", null, false, false, false, @"FlareColorPickerPanel"),
+                new ApiParameterInfo(@"Presets", @"IEnumerable<string>?", null, @"Preset color swatches shown at the bottom of the panel.", null, false, false, false, @"FlareColorPickerPanel"),
+                new ApiParameterInfo(@"ShowEyeDropper", @"bool", @"false", @"Shows an eyedropper button to sample a color from the screen (Chrome/Edge only).", null, false, false, false, @"FlareColorPickerPanel"),
+                new ApiParameterInfo(@"Size", @"FlareSize", @"FlareSize.Md", @"Size of the eyedropper button, on the shared Xs..Xl scale. When the caller does not supply it, the nearest FlareSizeScope supplies the step.", null, false, false, false, @"FlareColorPickerPanel"),
+                new ApiParameterInfo(@"Value", @"string?", null, @"Selected color as a CSS color expression (#hex, rgb()/rgba() or hsl()/hsla()).", null, false, false, false, @"FlareColorPickerPanel"),
+                new ApiParameterInfo(@"ValueChanged", @"EventCallback<string>", null, @"Callback invoked when the selected color changes.", null, false, true, false, @"FlareColorPickerPanel"),
                 new ApiParameterInfo(@"AdditionalAttributes", @"IReadOnlyDictionary<string, object>?", null, @"Additional attributes.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Class", @"string?", null, @"Additional CSS class(es) appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
                 new ApiParameterInfo(@"Style", @"string?", null, @"Inline style string appended to the component's root element.", null, false, false, false, @"FlareComponentBase"),
@@ -2223,6 +2254,7 @@ public static class ComponentApiRegistry
                 @"FlareColorCustomizer",
                 @"FlareColorModeToggle",
                 @"FlareColorPicker",
+                @"FlareColorPickerPanel",
                 @"FlareColorScope",
                 @"FlareCombobox",
                 @"FlareConfirmDialogProvider",
@@ -10288,6 +10320,7 @@ public static class ComponentApiRegistry
             new string[]
             {
                 @"FlareColorPicker",
+                @"FlareColorPickerPanel",
             });
 
         e[@"ColumnAlign"] = new ApiEnumInfo(
@@ -11052,6 +11085,7 @@ public static class ComponentApiRegistry
                 @"FlareChip",
                 @"FlareClipboard",
                 @"FlareColorPicker",
+                @"FlareColorPickerPanel",
                 @"FlareCombobox",
                 @"FlareDataGrid",
                 @"FlareDataGridFilterPresets",

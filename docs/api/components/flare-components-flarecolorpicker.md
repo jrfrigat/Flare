@@ -4,26 +4,25 @@
 
 `Flare.Components.FlareColorPicker`
 
-Interactive color picker with a palette strip, canvas picker and hex input.
+Button-triggered color picker: a button showing the current swatch and value opens the FlareColorPickerPanel in a popover. Changes are a draft until Apply; Cancel, Escape and an outside click close without changing Value or raising ValueChanged. For a full always-visible picker render FlareColorPickerPanel directly.
 
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |
 | --- | --- | --- | --- | --- | --- |
 | `Disabled` | `bool` | `false` | Parameter |  | Disables the color picker when true. |
-| `For` | `Expression<Func<string?>>?` | `` | Parameter |  | Expression used to bind and validate the field. |
+| `For` | `Expression<Func<string?>>?` | `` | Parameter |  | Expression used to bind and validate the field in an EditForm. |
 | `Format` | `ColorFormat` | `ColorFormat.Hex` | Parameter |  | Output format for the color value emitted by ValueChanged. Defaults to Hex. |
 | `FullWidth` | `bool` | `false` | Parameter |  | When true the picker fills the width of its container and the trigger stretches, with its value aligned to the inline start like a field value. The default keeps the inline content width. |
 | `HideLabel` | `bool` | `false` | Parameter |  | Keeps the label in the accessibility tree but hides it visually; use when surrounding content such as a property row already names the field. |
-| `Inline` | `bool` | `false` | Parameter |  | When true the picker is always shown inline; otherwise a popover trigger is used. |
-| `Label` | `string?` | `` | Parameter |  | Label text displayed above the trigger button (non-inline mode). |
+| `Label` | `string?` | `` | Parameter |  | Label text displayed above the trigger button. |
 | `Mono` | `bool` | `false` | Parameter |  | Renders the trigger value in the monospace font, for hex and channel values. |
-| `Presets` | `IEnumerable<string>?` | `` | Parameter |  | Preset color swatches shown at the bottom of the picker. |
+| `Presets` | `IEnumerable<string>?` | `` | Parameter |  | Preset color swatches shown at the bottom of the picker panel. |
 | `ShowEyeDropper` | `bool` | `false` | Parameter |  | Shows an eyedropper button to sample a color from the screen (Chrome/Edge only). |
 | `Size` | `FlareSize` | `FlareSize.Md` | Parameter |  | Size of the trigger button, on the shared Xs..Xl scale. When the caller does not supply it, the nearest FlareSizeScope supplies the step. |
 | `Typo` | `TypographyScale?` | `` | Parameter |  | Overrides the typography of the trigger value with a type-scale role. Left null, the trigger uses the label typography of its Size. |
-| `Value` | `string?` | `` | Parameter |  | Selected color as a hex string (#RRGGBB or #RRGGBBAA). |
-| `ValueChanged` | `EventCallback<string>` | `` | Callback |  | Callback invoked when the selected color changes. |
+| `Value` | `string?` | `` | Parameter |  | Committed color as a CSS color expression (#hex, rgb()/rgba() or hsl()/hsla()). |
+| `ValueChanged` | `EventCallback<string>` | `` | Callback |  | Callback invoked when the selected color is committed (Apply). |
 | `Variant` | `ButtonVariant` | `ButtonVariant.Outlined` | Parameter |  | Button variant of the trigger. The default Outlined keeps the control-like frame next to form fields; use Text for a quiet toolbar trigger or another variant to match the surrounding commands. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
@@ -31,16 +30,7 @@ Interactive color picker with a palette strip, canvas picker and hex input.
 
 ## Methods
 
-### `OnCanvasPick(double saturation, double lightness)`
-
-Updates saturation and lightness from the canvas pointer position and raises the value change.
-Returns: `Task`.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `saturation` | `double` | — |
-| `lightness` | `double` | — |
-
+This component exposes no documented public methods.
 
 ## Inheritance
 

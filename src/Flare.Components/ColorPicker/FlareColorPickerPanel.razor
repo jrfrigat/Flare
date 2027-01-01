@@ -1,0 +1,24 @@
+@namespace Flare.Components
+@inherits FlareLocalizedComponentBase
+@inject Flare.Components.Services.IUiJsService Ui
+@inject Flare.Components.Services.IColorCanvasJsService Canvas
+@using System.Linq.Expressions
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@implements IAsyncDisposable
+@implements IFlareSized
+
+@* The complete color-editing surface: saturation/lightness canvas, hue and alpha sliders, format
+   tabs, hex/RGB/HSL inputs, presets and the optional eyedropper. FlareColorPicker embeds this panel
+   in its popover with a draft value; an app can also render it inline as the full display. *@
+<div class="@BuildCssClass(_disabledClass, Css.Classes.Colorpicker.Inline)" style="@Style" @attributes="AdditionalAttributes">
+    <div class="@Css.Classes.Colorpicker.Panel">
+        @RenderSurface()
+        @FooterContent
+    </div>
+</div>
+
+@code {
+    private RenderFragment EyedropperIcon => @<FlareIconView Value="FlareIcons.Colorize" />;
+    private RenderFragment EyedropperLabel => @<span>@CoreText["ColorPicker_EyeDropperLabel"].Value</span>;
+}

@@ -1,58 +1,15 @@
-using System.Linq.Expressions;
-using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.AspNetCore.Components.Web;
-using Microsoft.AspNetCore.Components.Web.Virtualization;
-using Microsoft.JSInterop;
-using Flare.Abstractions;
-using Flare.Abstractions.Tokens;
-using Flare.Theming;
-using Flare.Components.Resources;
-using Flare.Components.Services;
-using Flare.Components.Security;
-using Flare.Icons;
+using System.Globalization;
 
 namespace Flare.Components;
 
-// Color parsing, formatting and RGB/HSL conversion helpers for FlareColorPicker.
-public partial class FlareColorPicker
+// Pure color parsing, formatting and RGB/HSL conversion shared by FlareColorPickerPanel and
+// FlareColorPicker. Keeping the math here means the trigger and the editing surface cannot disagree
+// on what a value parses to or how it is displayed.
+internal static class ColorPickerFormat
 {
-    private void ParseColorToState(string value)
-    {
-        if (TryParseColor(value, out var r, out var g, out var b, out var a))
-        {
-            RgbToHsl(r, g, b, out var h, out var sat, out var l);
-            _hue = h; _saturation = sat; _lightness = l; _alpha = a;
-            SyncInputsFromHsl();
-        }
-    }
+    internal const string DefaultHex = "#ff0000";
 
-    private void SyncInputsFromHsl()
-    {
-        var hex = AlphaToHex();
-        _hexInput = hex;
-        _currentHex = hex;
-        _currentHexSafe = HexColor.IsValid(hex);
-        _currentFormatted = FormatColor();
-        HslToRgb(_hue, _saturation, _lightness, out var r, out var g, out var b);
-        _rInput = r.ToString();
-        _gInput = g.ToString();
-        _bInput = b.ToString();
-        _hInput = ((int)Math.Round(_hue)).ToString();
-        _sInput = ((int)Math.Round(_saturation)).ToString();
-        _lInput = ((int)Math.Round(_lightness)).ToString();
-    }
-
-    private string AlphaToHex()
-    {
-        HslToRgb(_hue, _saturation, _lightness, out var r, out var g, out var b);
-        if (_alpha >= 1.0)
-            return $"#{r:X2}{g:X2}{b:X2}";
-        var a = (int)Math.Round(_alpha * 255);
-        return $"#{r:X2}{g:X2}{b:X2}{a:X2}";
-    }
-
-    private static bool TryParseHex(string hex, out int r, out int g, out int b, out double a)
+    internal static bool TryParseHex(string hex, out int r, out int g, out int b, out double a)
     {
         r = g = b = 0; a = 1.0;
         hex = hex.TrimStart('#').Trim();
@@ -60,15 +17,15 @@ public partial class FlareColorPicker
             hex = $"{hex[0]}{hex[0]}{hex[1]}{hex[1]}{hex[2]}{hex[2]}";
         if (hex.Length == 6)
         {
-            if (!int.TryParse(hex, System.Globalization.NumberStyles.HexNumber, null, out var rgb)) return false;
+            if (!int.TryParse(hex, NumberStyles.HexNumber, null, out var rgb)) return false;
             r = (rgb >> 16) & 0xFF; g = (rgb >> 8) & 0xFF; b = rgb & 0xFF;
             return true;
         }
         if (hex.Length == 8)
         {
-            if (!long.TryParse(hex, System.Globalization.NumberStyles.HexNumber, null, out var rgba)) return false;
+            if (!long.TryParse(hex, NumberStyles.HexNumber, null, out var rgba)) return false;
             r = (int)((rgba >> 24) & 0xFF); g = (int)((rgba >> 16) & 0xFF);
-            b = (int)((rgba >> 8) & 0xFF); a = ((rgba & 0xFF) / 255.0);
+            b = (int)((rgba >> 8) & 0xFF); a = (rgba & 0xFF) / 255.0;
             return true;
         }
         return false;
@@ -76,7 +33,7 @@ public partial class FlareColorPicker
 
     // Accepts a #hex (3/6/8), a CSS rgb()/rgba() or hsl()/hsla() string. Channels may be 0-255 or
     // a percentage; alpha is 0-1 (or a percentage). Returns RGB + alpha.
-    private static bool TryParseColor(string value, out int r, out int g, out int b, out double a)
+    internal static bool TryParseColor(string? value, out int r, out int g, out int b, out double a)
     {
         r = g = b = 0; a = 1.0;
         if (string.IsNullOrWhiteSpace(value)) return false;
@@ -90,7 +47,7 @@ public partial class FlareColorPicker
         var close = s.IndexOf(')');
         if (open < 0 || close <= open) return false;
         var parts = s[(open + 1)..close]
-            .Split(new[] { ',', '/' }, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+            .Split([',', '/'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length < 3) return false;
 
         if (parts.Length >= 4 && !TryAlpha(parts[3], out a)) return false;
@@ -106,8 +63,16 @@ public partial class FlareColorPicker
         return TryChannel(parts[0], out r) && TryChannel(parts[1], out g) && TryChannel(parts[2], out b);
     }
 
+    internal static bool TryParseHsl(string? value, out double h, out double s, out double l, out double a)
+    {
+        h = 0; s = 100; l = 50; a = 1.0;
+        if (!TryParseColor(value, out var r, out var g, out var b, out a)) return false;
+        RgbToHsl(r, g, b, out h, out s, out l);
+        return true;
+    }
+
     private static bool TryNumber(string s, out double v) =>
-        double.TryParse(s.Trim(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out v);
+        double.TryParse(s.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out v);
 
     private static bool TryPercent(string s, out double v)
     {
@@ -115,7 +80,6 @@ public partial class FlareColorPicker
         return TryNumber(s, out v);
     }
 
-    // An rgb() channel: 0-255 integer or a 0-100% value.
     private static bool TryChannel(string s, out int v)
     {
         v = 0;
@@ -125,7 +89,6 @@ public partial class FlareColorPicker
         return false;
     }
 
-    // Alpha: 0-1 number or a 0-100% value.
     private static bool TryAlpha(string s, out double a)
     {
         a = 1.0;
@@ -135,33 +98,60 @@ public partial class FlareColorPicker
         return false;
     }
 
-    // Serializes the current color in the requested output Format.
-    private string FormatColor() => Format switch
+    internal static string AlphaToHex(double h, double s, double l, double a)
     {
-        ColorFormat.Rgb => RgbString(),
-        ColorFormat.Hsl => HslString(),
-        _ => AlphaToHex(),
+        HslToRgb(h, s, l, out var r, out var g, out var b);
+        if (a >= 1.0)
+            return $"#{r:X2}{g:X2}{b:X2}";
+        var alpha = (int)Math.Round(a * 255);
+        return $"#{r:X2}{g:X2}{b:X2}{alpha:X2}";
+    }
+
+    internal static string FormatColor(double h, double s, double l, double a, ColorFormat format) => format switch
+    {
+        ColorFormat.Rgb => RgbString(h, s, l, a),
+        ColorFormat.Hsl => HslString(h, s, l, a),
+        _ => AlphaToHex(h, s, l, a),
     };
 
-    private string RgbString()
+    internal static string RgbString(double h, double s, double l, double a)
     {
-        HslToRgb(_hue, _saturation, _lightness, out var r, out var g, out var b);
-        return _alpha >= 1.0
+        HslToRgb(h, s, l, out var r, out var g, out var b);
+        return a >= 1.0
             ? $"rgb({r}, {g}, {b})"
-            : $"rgba({r}, {g}, {b}, {_alpha.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)})";
+            : $"rgba({r}, {g}, {b}, {a.ToString("0.###", CultureInfo.InvariantCulture)})";
     }
 
-    private string HslString()
+    internal static string HslString(double h, double s, double l, double a)
     {
-        var h = (int)Math.Round(_hue);
-        var s = (int)Math.Round(_saturation);
-        var l = (int)Math.Round(_lightness);
-        return _alpha >= 1.0
-            ? $"hsl({h}, {s}%, {l}%)"
-            : $"hsla({h}, {s}%, {l}%, {_alpha.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)})";
+        var hi = (int)Math.Round(h);
+        var si = (int)Math.Round(s);
+        var li = (int)Math.Round(l);
+        return a >= 1.0
+            ? $"hsl({hi}, {si}%, {li}%)"
+            : $"hsla({hi}, {si}%, {li}%, {a.ToString("0.###", CultureInfo.InvariantCulture)})";
     }
 
-    private static void RgbToHsl(int r, int g, int b, out double h, out double s, out double l)
+    // Formats any accepted color expression in the requested output format; unparseable input falls
+    // back to the default red exactly as the picker state does.
+    internal static string FormatValue(string? value, ColorFormat format)
+    {
+        if (!TryParseHsl(value, out var h, out var s, out var l, out var a))
+            TryParseHsl(DefaultHex, out h, out s, out l, out a);
+        return FormatColor(h, s, l, a, format);
+    }
+
+    // The opaque/alpha hex for inline swatches, or null when the value is not a color.
+    internal static string? HexValue(string? value) =>
+        TryParseHsl(value, out var h, out var s, out var l, out var a) ? AlphaToHex(h, s, l, a) : null;
+
+    internal static string SwatchStyle(string? value)
+    {
+        var hex = HexValue(value);
+        return hex is null ? string.Empty : $"background:{hex}";
+    }
+
+    internal static void RgbToHsl(int r, int g, int b, out double h, out double s, out double l)
     {
         double rf = r / 255.0, gf = g / 255.0, bf = b / 255.0;
         double max = Math.Max(rf, Math.Max(gf, bf));
@@ -177,7 +167,7 @@ public partial class FlareColorPicker
         s *= 100; l *= 100;
     }
 
-    private static void HslToRgb(double h, double s, double l, out int r, out int g, out int b)
+    internal static void HslToRgb(double h, double s, double l, out int r, out int g, out int b)
     {
         s /= 100; l /= 100;
         double c = (1 - Math.Abs(2 * l - 1)) * s;

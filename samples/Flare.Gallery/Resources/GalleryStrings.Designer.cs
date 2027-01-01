@@ -3047,6 +3047,33 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Full display panel.
+        /// </summary>
+        public static string ColorPicker_Panel {
+            get {
+                return ResourceManager.GetString("ColorPicker_Panel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Value: {0}.
+        /// </summary>
+        public static string ColorPicker_ValueFormat {
+            get {
+                return ResourceManager.GetString("ColorPicker_ValueFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Apply commits the color; Cancel, Escape or an outside click discard the draft.
+        /// </summary>
+        public static string ColorPicker_DraftHint {
+            get {
+                return ResourceManager.GetString("ColorPicker_DraftHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Trigger width, typography &amp; label.
         /// </summary>
         public static string ColorPicker_Trigger {

@@ -1,62 +1,62 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
-@inject Flare.Components.Services.IUiJsService Ui
-@inject Flare.Components.Services.IColorCanvasJsService Canvas
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.Web
 @implements IAsyncDisposable
 @implements IFlareSized
 
-@if (Inline)
-{
-    <div class="@BuildCssClass(_disabledClass, _fullClass, _monoClass)" style="@Style" @attributes="AdditionalAttributes">
-        @RenderPanel()
-    </div>
-}
-else
-{
-    <div class="@BuildCssClass(_disabledClass, _fullClass, _monoClass)" style="@Style" @attributes="AdditionalAttributes">
-        @if (!string.IsNullOrEmpty(Label))
-        {
-            <label class="@_labelClass" for="@_triggerId">@Label</label>
-        }
-        @* The picker is a FlareButton anchored by the shared popover: the button opens it, and the
-           popover owns placement, outside-click dismissal and Escape. *@
-        <FlarePopover Open="_open"
-                      OpenChanged="HandleOpenChanged"
-                      Trigger="PopoverTrigger.Manual"
-                      Placement="Placement.BottomStart"
-                      AriaLabel="@CoreText["ColorPicker_Label"]">
-            <AnchorContent>
-                <FlareButton Class="@Css.Classes.Colorpicker.Trigger"
-                             Variant="@Variant"
-                             Size="@EffectiveSize"
-                             Disabled="@Disabled"
-                             FullWidth="@FullWidth"
-                             Typo="@Typo"
-                             OnClick="TogglePanel"
-                             id="@_triggerId"
-                             aria-haspopup="dialog"
-                             aria-expanded="@_open.ToString().ToLowerInvariant()">
-                    <LeadingIcon>
-                        <span class="@Css.Classes.Colorpicker.TriggerSwatch" style="@_safeSwatchStyle"></span>
-                    </LeadingIcon>
-                    <ChildContent>
-                        <span class="@Css.Classes.Colorpicker.TriggerLabel">@_currentFormatted</span>
-                    </ChildContent>
-                </FlareButton>
-            </AnchorContent>
-            <ChildContent>
-                <div class="@Css.Classes.Colorpicker.Panel">
-                    @RenderPanel()
-                </div>
-            </ChildContent>
-        </FlarePopover>
-    </div>
-}
-
-@code {
-    private RenderFragment EyedropperIcon => @<FlareIconView Value="FlareIcons.Colorize" />;
-    private RenderFragment EyedropperLabel => @<span>@CoreText["ColorPicker_EyeDropperLabel"].Value</span>;
-}
+@* Button-triggered color picker. The editing surface is FlareColorPickerPanel, rendered inside the
+   shared popover; the popover's footer commits (Apply) or discards (Cancel/Escape/outside click) the
+   draft, so ValueChanged fires only on Apply. *@
+<div class="@BuildCssClass(_disabledClass, _fullClass, _monoClass)" style="@Style" @attributes="AdditionalAttributes">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="@_labelClass" for="@_triggerId">@Label</label>
+    }
+    @* The picker is a FlareButton anchored by the shared popover: the button opens it, and the
+       popover owns placement, outside-click dismissal and Escape. *@
+    <FlarePopover Open="_open"
+                  OpenChanged="HandleOpenChanged"
+                  Trigger="PopoverTrigger.Manual"
+                  Placement="Placement.BottomStart"
+                  AriaLabel="@CoreText["ColorPicker_Label"]">
+        <AnchorContent>
+            <FlareButton Class="@Css.Classes.Colorpicker.Trigger"
+                         Variant="@Variant"
+                         Size="@EffectiveSize"
+                         Disabled="@Disabled"
+                         FullWidth="@FullWidth"
+                         Typo="@Typo"
+                         OnClick="TogglePanel"
+                         id="@_triggerId"
+                         aria-haspopup="dialog"
+                         aria-expanded="@_open.ToString().ToLowerInvariant()">
+                <LeadingIcon>
+                    <span class="@Css.Classes.Colorpicker.TriggerSwatch" style="@_shownSwatchStyle"></span>
+                </LeadingIcon>
+                <ChildContent>
+                    <span class="@Css.Classes.Colorpicker.TriggerLabel">@_shownFormatted</span>
+                </ChildContent>
+            </FlareButton>
+        </AnchorContent>
+        <ChildContent>
+            <FlareColorPickerPanel Value="@_draftValue"
+                                   ValueChanged="OnDraftChanged"
+                                   Presets="@Presets"
+                                   Disabled="@Disabled"
+                                   ShowEyeDropper="@ShowEyeDropper"
+                                   Format="@Format"
+                                   Size="@EffectiveSize">
+                <FooterContent>
+                    <div class="@Css.Classes.Colorpicker.Actions">
+                        <FlareButton Variant="ButtonVariant.Text" Size="@EffectiveSize" Disabled="@Disabled"
+                                     OnClick="CancelPicker">@CoreText["ColorPicker_Cancel"].Value</FlareButton>
+                        <FlareButton Variant="ButtonVariant.Filled" Size="@EffectiveSize" Disabled="@Disabled"
+                                     OnClick="ApplyPicker">@CoreText["ColorPicker_Apply"].Value</FlareButton>
+                    </div>
+                </FooterContent>
+            </FlareColorPickerPanel>
+        </ChildContent>
+    </FlarePopover>
+</div>

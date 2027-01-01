@@ -17,3 +17,4 @@ Output format for the color value produced by FlareColorPicker.
 ## Used by components
 
 - `FlareColorPicker`
+- `FlareColorPickerPanel`

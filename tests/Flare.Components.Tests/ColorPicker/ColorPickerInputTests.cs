@@ -10,7 +10,7 @@ using Microsoft.JSInterop;
 namespace Flare.Components.Tests;
 
 /// <summary>
-/// FlareColorPicker publishes a colour only after its text input parses: the formats it accepts, the
+/// FlareColorPickerPanel publishes a colour only after its text input parses: the formats it accepts, the
 /// clamping of each channel and the eyedropper answer are what the host actually receives.
 /// </summary>
 public class ColorPickerInputTests : FlareTestContext
@@ -22,30 +22,29 @@ public class ColorPickerInputTests : FlareTestContext
         Services.AddScoped<IUiJsService>(_ => _ui);
     }
 
-    private IRenderedComponent<FlareColorPicker> RenderPicker(
+    private IRenderedComponent<FlareColorPickerPanel> RenderPicker(
         Action<string>? changed = null,
         string value = "#000000",
         IReadOnlyList<string>? presets = null,
         bool eyeDropper = false)
-        => Render<FlareColorPicker>(p =>
+        => Render<FlareColorPickerPanel>(p =>
         {
             p.Add(x => x.Value, value);
-            p.Add(x => x.Inline, true);
             if (changed is not null)
                 p.Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, changed));
             if (presets is not null) p.Add(x => x.Presets, presets);
             if (eyeDropper) p.Add(x => x.ShowEyeDropper, true);
         });
 
-    private static void SwitchTab(IRenderedComponent<FlareColorPicker> cut, string tab)
+    private static void SwitchTab(IRenderedComponent<FlareColorPickerPanel> cut, string tab)
         => cut.FindAll($".{Css.Classes.Tabs.TabButton}")
             .Single(b => b.TextContent.Trim() == tab)
             .Click();
 
-    private static void TypeHex(IRenderedComponent<FlareColorPicker> cut, string text)
+    private static void TypeHex(IRenderedComponent<FlareColorPickerPanel> cut, string text)
         => cut.Find($".{Css.Classes.Colorpicker.Input}").Change(text);
 
-    private static void TypeNumber(IRenderedComponent<FlareColorPicker> cut, int index, string text)
+    private static void TypeNumber(IRenderedComponent<FlareColorPickerPanel> cut, int index, string text)
         => cut.FindAll("input[type=number]")[index].Input(text);
 
     [Theory]

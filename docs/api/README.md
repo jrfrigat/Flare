@@ -53,7 +53,8 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareCollapse`](components/flare-components-flarecollapse.md)
 - [`FlareColorCustomizer`](components/flare-components-flarecolorcustomizer.md)
 - [`FlareColorModeToggle`](components/flare-components-flarecolormodetoggle.md)
-- [`FlareColorPicker`](components/flare-components-flarecolorpicker.md) — Interactive color picker with a palette strip, canvas picker and hex input.
+- [`FlareColorPicker`](components/flare-components-flarecolorpicker.md) — Button-triggered color picker: a button showing the current swatch and value opens the FlareColorPickerPanel in a popover. Changes are a draft until Apply; Cancel, Escape and an outside click close without changing Value or raising ValueChanged. For a full always-visible picker render FlareColorPickerPanel directly.
+- [`FlareColorPickerPanel`](components/flare-components-flarecolorpickerpanel.md) — Complete color-editing surface: canvas, hue/alpha sliders, format tabs, hex/RGB/HSL inputs, presets and optional eyedropper. Render it inline for a full picker; FlareColorPicker embeds the same panel in a popover with a draft value.
 - [`FlareColorScope`](components/flare-components-flarecolorscope.md)
 - [`FlareColumn`](components/flare-components-flarecolumn.md) — One data column of a FlareDataGrid: what to read from a row, how to display and edit it, and which of sorting, filtering, grouping and aggregation it takes part in. Declaring it registers the column with the enclosing grid, band or composite row - the markup is a description, not the cells themselves, which the grid draws.
 - [`FlareColumnBand`](components/flare-components-flarecolumnband.md) — A heading that spans several columns, turning a flat header into a banded one. It draws no cells of its own: nested columns and bands register into it, and the grid reads that tree to lay the header rows out. Bands may nest to any depth.

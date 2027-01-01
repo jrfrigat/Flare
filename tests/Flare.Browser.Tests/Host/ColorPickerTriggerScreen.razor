@@ -31,5 +31,14 @@
             <FlareColorPicker id="cp-contained-picker" Value="#1188ee" />
             <FlareButton Variant="ButtonVariant.Outlined">Contained reference</FlareButton>
         </div>
+        <div id="cp-draft" style="margin-top:24px">
+            <FlareColorPicker id="cp-draft-picker" @bind-Value="_draft" Presets="_presets" />
+            <span id="cp-draft-value">@_draft</span>
+        </div>
     </FlareThemeScope>
 </FlareThemeProvider>
+
+@code {
+    private string? _draft = "#1188ee";
+    private readonly string[] _presets = ["#00FF00", "#FF0000"];
+}

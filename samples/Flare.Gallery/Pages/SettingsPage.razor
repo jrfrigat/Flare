@@ -87,7 +87,7 @@
                         <FlareText Typo="TypographyScale.LabelLarge" MarginBlockEnd="FlareSpacing.Custom" MarginBlockEndValue="0.5rem" Block>@GalleryStrings.Theming_GenerateTitle</FlareText>
                         <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall" MarginBlockEnd="FlareSpacing.Custom" MarginBlockEndValue="0.75rem" Block MaxWidth="36rem">@GalleryStrings.Theming_GenerateDesc</FlareText>
                         <FlareStack Row Wrap Gap="FlareSpacing.Medium" Align="FlareAlignItems.Start">
-                            <FlareColorPicker @bind-Value="_seed" Inline="true" />
+                            <FlareColorPickerPanel @bind-Value="_seed" />
                             <FlareButton Variant="ButtonVariant.Tonal" OnClick="GenerateAsync">
                                 <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Stars" /></LeadingIcon>
                                 <ChildContent>@GalleryStrings.Theming_GenerateBtn</ChildContent>

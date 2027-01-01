@@ -300,6 +300,8 @@
   <data name="DateRangePicker_ThisYear" xml:space="preserve"><value>This year</value></data>
 
   <!-- ColorPicker -->
+  <data name="ColorPicker_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ColorPicker_Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="ColorPicker_Label" xml:space="preserve"><value>Color picker</value></data>
   <data name="ColorPicker_FormatTabs" xml:space="preserve"><value>Color format</value></data>
   <data name="ColorPicker_EyeDropperTitle" xml:space="preserve"><value>Pick color from screen</value></data>

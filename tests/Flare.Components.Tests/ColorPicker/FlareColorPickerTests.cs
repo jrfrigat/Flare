@@ -43,15 +43,6 @@ public class FlareColorPickerTests : FlareTestContext
     }
 
     [Fact]
-    public void Inline_RendersInlinePanel()
-    {
-        var cut = Render<FlareColorPicker>(p => p
-            .Add(x => x.Value, "#00ff00")
-            .Add(x => x.Inline, true));
-        Assert.NotEmpty(cut.FindAll($".{Css.Classes.Colorpicker.Root}"));
-    }
-
-    [Fact]
     public void Label_RendersAboveTrigger()
     {
         var cut = Render<FlareColorPicker>(p => p

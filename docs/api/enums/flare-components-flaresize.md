@@ -29,6 +29,7 @@ The one size scale every Flare control uses (Xs..Xl; Md is the default unless a 
 - `FlareChip`
 - `FlareClipboard`
 - `FlareColorPicker`
+- `FlareColorPickerPanel`
 - `FlareCombobox`
 - `FlareDataGrid`
 - `FlareDataGridFilterPresets`

@@ -304,10 +304,15 @@
 }
 
 .flare-colorpicker--inline .flare-colorpicker__panel {
-    position: static;
-    box-shadow: none;
     border: var(--flare-border-divider);
-    width: auto;
+}
+
+.flare-colorpicker__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--flare-spacing-3);
+    padding-top: var(--flare-spacing-3);
+    border-top: var(--flare-border-divider);
 }
 
 
