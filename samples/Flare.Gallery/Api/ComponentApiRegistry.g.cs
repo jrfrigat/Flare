@@ -5637,7 +5637,7 @@ public static class ComponentApiRegistry
             @"FlareMultiSelect",
             @"Flare.Components.FlareMultiSelect",
             @"Flare.Components",
-            @"Multi-value dropdown select over the shared field engine.",
+            @"Multi-value dropdown select over the shared field engine: choose several values from the fixed Items list or declarative <option> children, with optional in-field search, chips, select-all, clear and max selections. Typed text never creates a value; for free-typed tags with suggestions use FlareTagField. Both share the field chrome, popup/listbox engine and FlareChipStrip.",
             null,
             new ApiParameterInfo[]
             {
@@ -5651,7 +5651,7 @@ public static class ComponentApiRegistry
                 new ApiParameterInfo(@"ItemDisabled", @"Func<TValue, bool>?", null, @"Returns whether an item is disabled (shown, never committable).", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"ItemLabel", @"Func<TValue, string>?", null, @"Returns the display text for an item.", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"ItemTemplate", @"RenderFragment<TValue>?", null, @"Custom render template for a dropdown option row.", null, false, false, false, @"FlareMultiSelect"),
-                new ApiParameterInfo(@"Items", @"IEnumerable<TValue>?", null, @"Collection of items to populate the dropdown.", null, false, false, false, @"FlareMultiSelect"),
+                new ApiParameterInfo(@"Items", @"IEnumerable<TValue>?", null, @"Fixed collection of items to choose from. For values created from free text use FlareTagField.", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"MaxSelections", @"int", @"0", @"Maximum number of selected items; 0 means unlimited.", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"NoResultsText", @"string?", null, @"Text shown in the dropdown when a search query matches no options.", null, false, false, false, @"FlareMultiSelect"),
                 new ApiParameterInfo(@"OnMaxSelectionsReached", @"EventCallback", null, @"Invoked when a pick is rejected because MaxSelections is reached.", null, false, true, false, @"FlareMultiSelect"),
@@ -8458,7 +8458,7 @@ public static class ComponentApiRegistry
             @"FlareTagField",
             @"Flare.Components.FlareTagField",
             @"Flare.Components",
-            null,
+            @"Free-typed tag field: each committed token (Enter, separators, blur or a custom factory) becomes a value, with optional local or asynchronous suggestions that exclude already-added tags. Values are not limited to a fixed options list; for choosing from a fixed list use FlareMultiSelect. Both share the field chrome, popup/listbox engine and FlareChipStrip.",
             null,
             new ApiParameterInfo[]
             {

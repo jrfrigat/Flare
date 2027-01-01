@@ -17,7 +17,11 @@ using System.Globalization;
 namespace Flare.Components;
 
 // Code-behind for FlareMultiSelect: parameters, selection state and engine wiring.
-/// <summary>Multi-value dropdown select over the shared field engine.</summary>
+/// <summary>Multi-value dropdown select over the shared field engine: choose several values from
+/// the fixed <see cref="Items"/> list or declarative <c>&lt;option&gt;</c> children, with optional
+/// in-field search, chips, select-all, clear and max selections. Typed text never creates a value;
+/// for free-typed tags with suggestions use <see cref="FlareTagField{TValue}"/>. Both share the
+/// field chrome, popup/listbox engine and FlareChipStrip.</summary>
 public partial class FlareMultiSelect<TValue>
 {
     /// <summary>The bound collection of selected values (supports <c>@bind-Values</c>).</summary>
@@ -29,7 +33,7 @@ public partial class FlareMultiSelect<TValue>
     /// <summary>Expression used to bind and validate the field against an <c>EditContext</c>.</summary>
     [Parameter] public Expression<Func<IReadOnlyList<TValue>>>? For { get; set; }
 
-    /// <summary>Collection of items to populate the dropdown.</summary>
+    /// <summary>Fixed collection of items to choose from. For values created from free text use <see cref="FlareTagField{TValue}"/>.</summary>
     [Parameter] public IEnumerable<TValue>? Items { get; set; }
 
     /// <summary>

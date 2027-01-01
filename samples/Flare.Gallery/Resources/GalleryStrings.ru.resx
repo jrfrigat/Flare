@@ -2567,7 +2567,7 @@
     <value>Мультивыбор</value>
   </data>
   <data name="MultiSelect_Subtitle" xml:space="preserve">
-    <value>FlareMultiSelect - выпадающий список с поддержкой множественного выбора значений.</value>
+    <value>FlareMultiSelect - выбор нескольких значений из фиксированного списка; для свободных тегов используйте FlareTagField.</value>
   </data>
   <data name="MultiSelect_Basic" xml:space="preserve">
     <value>Основное</value>
@@ -3443,7 +3443,7 @@
     <value>Поле тегов</value>
   </data>
   <data name="TagInput_Subtitle" xml:space="preserve">
-    <value>FlareTagField - без ограничений, максимум тегов и только чтение.</value>
+    <value>FlareTagField - свободные теги с необязательными подсказками; для выбора из фиксированного списка используйте FlareMultiSelect.</value>
   </data>
   <data name="TagInput_Basic" xml:space="preserve">
     <value>Базовый, лимит тегов и только чтение</value>

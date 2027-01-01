@@ -8526,7 +8526,7 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
-        ///   Ищет локализованную строку, похожую на FlareMultiSelect - a dropdown that allows selecting multiple values from a list..
+        ///   Ищет локализованную строку, похожую на FlareMultiSelect - choose multiple values from a fixed list; for free-typed tags use FlareTagField..
         /// </summary>
         public static string MultiSelect_Subtitle {
             get {
@@ -13495,7 +13495,7 @@ namespace Flare.Gallery.Resources {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на FlareTagField - unbounded, max tags, and readonly variants..
+        ///   Ищет локализованную строку, похожую на FlareTagField - type free-form tags with optional suggestions; to choose from a fixed list use FlareMultiSelect..
         /// </summary>
         public static string TagInput_Subtitle {
             get {

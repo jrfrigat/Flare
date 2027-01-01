@@ -137,7 +137,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareMonthPicker`](components/flare-components-flaremonthpicker.md) — Month field bound to a DateOnly: the first day of the chosen month on the calendar the picker shows (1 Mehr 1405 for fa-IR). The month is typed on a mask in the culture's order or picked from a month and year view in a popup or inline.
 - [`FlareMonthYearGrid`](components/flare-components-flaremonthyeargrid.md)
 - [`FlareMultiDatePicker`](components/flare-components-flaremultidatepicker.md) — Field for several dates, bound to a sorted list of DateOnly without repeats: days are toggled in a calendar popup (or an inline calendar) on the culture's calendar, or typed as a list with ; between the dates.
-- [`FlareMultiSelect`](components/flare-components-flaremultiselect.md) — Multi-value dropdown select over the shared field engine.
+- [`FlareMultiSelect`](components/flare-components-flaremultiselect.md) — Multi-value dropdown select over the shared field engine: choose several values from the fixed Items list or declarative <option> children, with optional in-field search, chips, select-all, clear and max selections. Typed text never creates a value; for free-typed tags with suggestions use FlareTagField. Both share the field chrome, popup/listbox engine and FlareChipStrip.
 - [`FlareNavGroup`](components/flare-components-flarenavgroup.md)
 - [`FlareNavLink`](components/flare-components-flarenavlink.md)
 - [`FlareNavMenu`](components/flare-components-flarenavmenu.md)
@@ -215,7 +215,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareTableOfContents`](components/flare-components-flaretableofcontents.md)
 - [`FlareTableRow`](components/flare-components-flaretablerow.md)
 - [`FlareTabs`](components/flare-components-flaretabs.md) — CSS modifiers derived from the presentation parameters of the tab set.
-- [`FlareTagField`](components/flare-components-flaretagfield.md)
+- [`FlareTagField`](components/flare-components-flaretagfield.md) — Free-typed tag field: each committed token (Enter, separators, blur or a custom factory) becomes a value, with optional local or asynchronous suggestions that exclude already-added tags. Values are not limited to a fixed options list; for choosing from a fixed list use FlareMultiSelect. Both share the field chrome, popup/listbox engine and FlareChipStrip.
 - [`FlareText`](components/flare-components-flaretext.md) — Renders a semantic HTML element (h1-h5, p) styled with the active theme's type scale. Uses BuildRenderTree to support dynamic element names - standard Razor cannot do this.
 - [`FlareTextArea`](components/flare-components-flaretextarea.md)
 - [`FlareTextField`](components/flare-components-flaretextfield.md) — A single-line text field. Convenience over FlareField for the common string case: it is FlareField<string> under a non-generic name, so you can write <FlareTextField Label="Name" @bind-Value="name" /> without the TValue="string" noise. For non-string values (numbers, dates, custom types) use the typed FlareField or a dedicated field (FlareNumericField, pickers, ...).

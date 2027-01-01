@@ -4,7 +4,7 @@
 
 `Flare.Components.FlareMultiSelect`
 
-Multi-value dropdown select over the shared field engine.
+Multi-value dropdown select over the shared field engine: choose several values from the fixed Items list or declarative <option> children, with optional in-field search, chips, select-all, clear and max selections. Typed text never creates a value; for free-typed tags with suggestions use FlareTagField. Both share the field chrome, popup/listbox engine and FlareChipStrip.
 
 ## Parameters
 
@@ -20,7 +20,7 @@ Multi-value dropdown select over the shared field engine.
 | `ItemDisabled` | `Func<TValue, bool>?` | `` | Parameter |  | Returns whether an item is disabled (shown, never committable). |
 | `ItemLabel` | `Func<TValue, string>?` | `` | Parameter |  | Returns the display text for an item. |
 | `ItemTemplate` | `RenderFragment<TValue>?` | `` | Parameter |  | Custom render template for a dropdown option row. |
-| `Items` | `IEnumerable<TValue>?` | `` | Parameter |  | Collection of items to populate the dropdown. |
+| `Items` | `IEnumerable<TValue>?` | `` | Parameter |  | Fixed collection of items to choose from. For values created from free text use FlareTagField. |
 | `MaxSelections` | `int` | `0` | Parameter |  | Maximum number of selected items; 0 means unlimited. |
 | `NoResultsText` | `string?` | `` | Parameter |  | Text shown in the dropdown when a search query matches no options. |
 | `OnMaxSelectionsReached` | `EventCallback` | `` | Callback |  | Invoked when a pick is rejected because MaxSelections is reached. |

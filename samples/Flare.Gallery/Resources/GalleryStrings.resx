@@ -2567,7 +2567,7 @@ Read the card, check the tests, and report what is left.</value>
     <value>Multi Select</value>
   </data>
   <data name="MultiSelect_Subtitle" xml:space="preserve">
-    <value>FlareMultiSelect - a dropdown that allows selecting multiple values from a list.</value>
+    <value>FlareMultiSelect - choose multiple values from a fixed list; for free-typed tags use FlareTagField.</value>
   </data>
   <data name="MultiSelect_Basic" xml:space="preserve">
     <value>Basic</value>
@@ -3443,7 +3443,7 @@ Read the card, check the tests, and report what is left.</value>
     <value>Tag Field</value>
   </data>
   <data name="TagInput_Subtitle" xml:space="preserve">
-    <value>FlareTagField - unbounded, max tags, and readonly variants.</value>
+    <value>FlareTagField - type free-form tags with optional suggestions; to choose from a fixed list use FlareMultiSelect.</value>
   </data>
   <data name="TagInput_Basic" xml:space="preserve">
     <value>Basic, max tags &amp; readonly</value>
