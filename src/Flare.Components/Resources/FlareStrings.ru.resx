@@ -196,6 +196,7 @@
   <!-- Input -->
   <data name="Input_Clear" xml:space="preserve"><value>Очистить</value></data>
   <data name="Input_ShowPassword" xml:space="preserve"><value>Показать пароль</value></data>
+  <data name="Input_RemoveValue" xml:space="preserve"><value>Удалить {0}</value></data>
 
   <!-- NumericField -->
   <data name="NumericField_Increment" xml:space="preserve"><value>Увеличить</value></data>
@@ -277,6 +278,7 @@
   <!-- MultiSelect -->
   <data name="MultiSelect_Search" xml:space="preserve"><value>Поиск…</value></data>
   <data name="MultiSelect_SelectAll" xml:space="preserve"><value>Выбрать все</value></data>
+  <data name="MultiSelect_SelectAllPartial" xml:space="preserve"><value>Выбрать все (выбрано частично)</value></data>
 
   <!-- DatePicker / DateTimePicker / DateRangePicker -->
   <data name="DatePicker_Open" xml:space="preserve"><value>Открыть выбор даты</value></data>

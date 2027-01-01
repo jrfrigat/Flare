@@ -1285,6 +1285,15 @@ namespace Flare.Components.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Remove {0}.
+        /// </summary>
+        public static string Input_RemoveValue {
+            get {
+                return ResourceManager.GetString("Input_RemoveValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Search….
         /// </summary>
         public static string MultiSelect_Search {
@@ -1299,6 +1308,15 @@ namespace Flare.Components.Resources {
         public static string MultiSelect_SelectAll {
             get {
                 return ResourceManager.GetString("MultiSelect_SelectAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select all (some selected).
+        /// </summary>
+        public static string MultiSelect_SelectAllPartial {
+            get {
+                return ResourceManager.GetString("MultiSelect_SelectAllPartial", resourceCulture);
             }
         }
         

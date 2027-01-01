@@ -132,6 +132,7 @@
                                  Multiselectable
                                  OptionClass="@Css.Classes.Multiselect.Option"
                                  Virtual
+                                 LeadingOptionCount="@(ShowSelectAll && _state.Collection.Count > 0 ? 1 : 0)"
                                  VirtualMode="@VirtualMode"
                                  VirtualThreshold="VirtualThreshold"
                                  AriaLabelledBy="@(_hasLabel ? _labelId : null)"
@@ -142,10 +143,13 @@
                         @if (ShowSelectAll && _state.Collection.Count > 0)
                         {
                             var tri = _state.SelectAllState();
+                            var selectAllTotal = _state.Collection.Count + 1;
                             <div class="@Css.Classes.Listbox.Option @Css.Classes.Multiselect.Option @Css.Classes.Multiselect.OptionSelectAll"
                                  role="option"
                                  aria-selected="@(tri == TriState.All ? "true" : "false")"
-                                 aria-checked="@(tri == TriState.All ? "true" : tri == TriState.Some ? "mixed" : "false")"
+                                 aria-label="@(tri == TriState.Some ? CoreText["MultiSelect_SelectAllPartial"].Value! : null)"
+                                 aria-posinset="1"
+                                 aria-setsize="@selectAllTotal"
                                  @onclick="ToggleSelectAllAsync"
                                  @onclick:stopPropagation
                                  @onmousedown:preventDefault="Searchable">

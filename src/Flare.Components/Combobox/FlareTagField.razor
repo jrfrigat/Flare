@@ -30,7 +30,6 @@
                             Template="ChipTemplate"
                             ChipStyle="ChipStyleOf"
                             ReadOnly="@(Disabled || ReadOnly)"
-                            RemoveLabel="@CoreText["TagInput_Remove"]"
                             OnRemove="RemoveTagAsync" />
             @if (!Disabled && !ReadOnly && (MaxTags <= 0 || _tags.Count < MaxTags))
             {

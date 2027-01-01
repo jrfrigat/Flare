@@ -93,7 +93,7 @@ public class MultiSelectSelectAllKeyboardTests : FlareTestContext
     }
 
     [Fact]
-    public void SelectAllRow_AnnouncesTheMixedState()
+    public void SelectAllRow_UsesOptionSelectionAndCountsInTheSet()
     {
         var cut = Render<FlareMultiSelect<string>>(p => p
             .Add(x => x.Items, Cities)
@@ -101,12 +101,35 @@ public class MultiSelectSelectAllKeyboardTests : FlareTestContext
             .Add(x => x.Values, new[] { "Berlin" }));
         Open(cut);
 
-        Assert.Equal("mixed", cut.Find(SelectAllRow).GetAttribute("aria-checked"));
+        var row = cut.Find(SelectAllRow);
+        Assert.Equal("false", row.GetAttribute("aria-selected"));
+        Assert.Null(row.GetAttribute("aria-checked"));
+        Assert.Equal("Select all (some selected)", row.GetAttribute("aria-label"));
+        Assert.Equal("1", row.GetAttribute("aria-posinset"));
+        Assert.Equal("4", row.GetAttribute("aria-setsize"));
         Assert.Equal("Control+A Meta+A", cut.Find(Control).GetAttribute("aria-keyshortcuts"));
+
+        var options = cut.FindAll("[role=option]");
+        Assert.Equal("2", options[1].GetAttribute("aria-posinset"));
+        Assert.Equal("4", options[1].GetAttribute("aria-setsize"));
+        Assert.Contains("Berlin", options[1].TextContent);
 
         cut.Find(Control).KeyDown(CtrlA);
 
-        Assert.Equal("true", cut.Find(SelectAllRow).GetAttribute("aria-checked"));
+        row = cut.Find(SelectAllRow);
+        Assert.Equal("true", row.GetAttribute("aria-selected"));
+        Assert.Null(row.GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void Options_CountFromOneWithoutSelectAll()
+    {
+        var cut = Render<FlareMultiSelect<string>>(p => p.Add(x => x.Items, Cities));
+        Open(cut);
+
+        var options = cut.FindAll("[role=option]");
+        Assert.Equal("1", options[0].GetAttribute("aria-posinset"));
+        Assert.Equal("3", options[0].GetAttribute("aria-setsize"));
     }
 
     [Fact]

@@ -217,7 +217,7 @@ public sealed record InputTokens
     /// <summary>Line height of a selected-value chip.</summary>
     [CssVar(InputField.ChipLineHeight)] public string ChipLineHeight { get; init; } = $"calc({Var(Css.Tokens.Typography.LabelMedium.Size)} * 1.4)";
     /// <summary>Hit box side of a chip remove button.</summary>
-    [CssVar(InputField.ChipRemoveSize)] public string ChipRemoveSize { get; init; } = Var(Css.Tokens.Spacing.S8);
+    [CssVar(InputField.ChipRemoveSize)] public string ChipRemoveSize { get; init; } = Var(Css.Tokens.Spacing.S12);
     /// <summary>Glyph size of a chip remove button.</summary>
     [CssVar(InputField.ChipRemoveGlyphSize)] public string ChipRemoveGlyphSize { get; init; } = $"calc({Var(Css.Tokens.Spacing.S4)} * 1.4)";
     /// <summary>Font weight of the multi-select select-all row.</summary>

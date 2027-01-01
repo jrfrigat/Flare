@@ -5,6 +5,7 @@
         <FlareMultiSelect TValue="string"
                           Items="Cities"
                           ShowSelectAll="true"
+                          Chips="true"
                           Placeholder="Cities"
                           @bind-Values="_selected" />
         <span id="selected">@string.Join(",", _selected)</span>

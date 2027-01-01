@@ -1,6 +1,7 @@
 @namespace Flare.Components
 @inherits FlareLocalizedComponentBase
 @typeparam TItem
+@using System.Globalization
 
 @* The removable-chip strip shared by FlareMultiSelect and FlareTagField, so the selected-values chips are
    rendered and dismissed identically once instead of being copied per component. Remove buttons are real,
@@ -8,7 +9,7 @@
    renders it and raises OnRemove. *@
 
 <span class="@Css.Classes.Multiselect.Chips">
-    @{ PrepareRemoveHandlers(); }
+    @{ if (!ReadOnly) PrepareRemoveHandlers(); }
     @for (var i = 0; i < Items.Count; i++)
     {
         var it = Items[i];
@@ -25,7 +26,7 @@
             {
                 <button type="button"
                         class="@Css.Classes.Multiselect.ChipRemove"
-                        aria-label="@(RemoveLabel ?? CoreText["Input_Clear"])"
+                        aria-label="@_removeLabels[i]"
                         @onclick="@_removeHandlers[i]"
                         @onclick:stopPropagation
                         @onmousedown:preventDefault>&#x2715;</button>
@@ -50,7 +51,8 @@
     /// <summary>Hides the remove buttons (disabled/read-only field).</summary>
     [Parameter] public bool ReadOnly { get; set; }
 
-    /// <summary>Accessible label for the remove button.</summary>
+    /// <summary>Accessible name format of the remove button; <c>{0}</c> is replaced with the chip's label.
+    /// Left null, the localized "Remove {0}" format is used. A value without <c>{0}</c> is used verbatim.</summary>
     [Parameter] public string? RemoveLabel { get; set; }
 
     /// <summary>Invoked with the item whose chip remove button was activated.</summary>
@@ -59,11 +61,18 @@
     protected override string ComponentCssClass => Css.Classes.Multiselect.Chips;
 
     private EventCallback<MouseEventArgs>[] _removeHandlers = [];
+    private string[] _removeLabels = [];
     private TItem[] _handlerItems = [];
     private int _handlerCount;
+    private bool _removeLabelsBuilt;
+    private string? _removeFormat;
+    private Func<TItem, string>? _removeLabelFn;
+    private FlareLocalizationState? _removeLocaleState;
+    private CultureInfo? _removeLocaleCulture;
 
-    // One callback per chip position, rebuilt only when that item changes: a new lambda per chip on every
-    // render is pure allocation for a strip whose items are usually the same selection.
+    // One callback and accessible name per chip position, rebuilt only when that item or the label
+    // format/localization changes: a new lambda and formatted name per chip on every render is pure
+    // allocation for a strip whose items are usually the same selection.
     private void PrepareRemoveHandlers()
     {
         var count = Items.Count;
@@ -72,14 +81,41 @@
             var capacity = Math.Max(count, _removeHandlers.Length == 0 ? 4 : _removeHandlers.Length * 2);
             System.Array.Resize(ref _removeHandlers, capacity);
             System.Array.Resize(ref _handlerItems, capacity);
+            System.Array.Resize(ref _removeLabels, capacity);
         }
+        var format = RemoveLabel ?? CoreText["Input_RemoveValue"].Value;
+        var labelFn = Label;
+        var contextChanged = !_removeLabelsBuilt
+            || !string.Equals(_removeFormat, format, StringComparison.Ordinal)
+            || !ReferenceEquals(_removeLabelFn, labelFn)
+            || !ReferenceEquals(_removeLocaleState, LocalizationState)
+            || !Equals(_removeLocaleCulture, InterfaceCulture);
+        if (contextChanged)
+        {
+            _removeLabelsBuilt = true;
+            _removeFormat = format;
+            _removeLabelFn = labelFn;
+            _removeLocaleState = LocalizationState;
+            _removeLocaleCulture = InterfaceCulture;
+        }
+        var hasPlaceholder = format.IndexOf("{0}", StringComparison.Ordinal) >= 0;
         var comparer = EqualityComparer<TItem>.Default;
         for (var i = 0; i < count; i++)
         {
             var item = Items[i];
-            if (i < _handlerCount && comparer.Equals(_handlerItems[i], item)) continue;
-            _handlerItems[i] = item;
-            _removeHandlers[i] = EventCallback.Factory.Create<MouseEventArgs>(this, _ => OnRemove.InvokeAsync(item));
+            var itemChanged = i >= _handlerCount || !comparer.Equals(_handlerItems[i], item);
+            if (itemChanged)
+            {
+                _handlerItems[i] = item;
+                _removeHandlers[i] = EventCallback.Factory.Create<MouseEventArgs>(this, _ => OnRemove.InvokeAsync(item));
+            }
+            if (contextChanged || itemChanged)
+            {
+                var labelText = labelFn(item);
+                _removeLabels[i] = hasPlaceholder
+                    ? string.Format(format, labelText).TrimEnd()
+                    : format;
+            }
         }
         _handlerCount = count;
     }

@@ -72,6 +72,11 @@
     /// <summary>Renders a trailing check mark on the selected option (single-select).</summary>
     [Parameter] public bool ShowCheck { get; set; }
 
+    /// <summary>Number of option rows supplied by <see cref="HeaderContent"/> before <see cref="Rows"/>.
+    /// They count toward <c>aria-posinset</c> and <c>aria-setsize</c> so assistive technology sees one
+    /// consistent option set.</summary>
+    [Parameter] public int LeadingOptionCount { get; set; }
+
     /// <summary>Enables virtualized rendering above <see cref="VirtualThreshold"/> when not grouped.</summary>
     [Parameter] public bool Virtual { get; set; }
 
@@ -225,8 +230,8 @@
                  role="option"
                  aria-selected="@(sel ? "true" : "false")"
                  aria-disabled="@(dis ? "true" : null)"
-                 aria-setsize="@_optionCount"
-                 aria-posinset="@(row.OptionIndex + 1)"
+                 aria-setsize="@(_optionCount + LeadingOptionCount)"
+                 aria-posinset="@(row.OptionIndex + 1 + LeadingOptionCount)"
                  @onclick="handlers.Click"
                  @onclick:stopPropagation
                  @onmouseenter="handlers.Enter">
