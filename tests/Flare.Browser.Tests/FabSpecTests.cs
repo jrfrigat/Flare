@@ -113,10 +113,10 @@ public sealed class FabSpecTests(BrowserFixture fixture) : IClassFixture<Browser
         await BrowserReady.WaitAsync(page);
 
         await page.Locator("#fab-menu-spec").ClickAsync();
-        await page.WaitForSelectorAsync(".flare-fab-menu__list--open");
+        await page.WaitForSelectorAsync($".{Css.Classes.FabMenu.ListOpen}");
         await page.WaitForFunctionAsync("""
             () => {
-                const el = document.querySelector('#fab-menu-action .flare-fab-menu__item');
+                const el = document.querySelector('#fab-menu-action');
                 return el && getComputedStyle(el).transform === 'none';
             }
             """);

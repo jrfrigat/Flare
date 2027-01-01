@@ -187,7 +187,7 @@ public sealed class FabSpecTokensTests
     {
         var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
 
-        Assert.Equal("calc(var(--flare-fab-icon-size-md) + 2 * var(--flare-fab-padding-md))", flat[Css.Tokens.FabMenu.ItemHeight]);
+        Assert.Equal($"calc(var({Css.Tokens.Fab.IconSize.Md}) + 2 * var({Css.Tokens.Fab.Padding.Md}))", flat[Css.Tokens.FabMenu.ItemHeight]);
         Assert.Equal($"var({Css.Tokens.Fab.IconSize.Md})", flat[Css.Tokens.FabMenu.ItemIconSize]);
         Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.FabMenu.ItemGap]);
         Assert.Equal($"var({Css.Tokens.Spacing.S12})", flat[Css.Tokens.FabMenu.ItemLeadingSpace]);

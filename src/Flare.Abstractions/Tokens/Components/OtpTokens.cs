@@ -15,7 +15,7 @@ public sealed record OtpTokens
     /// <summary>Fallback cell width when no shared field size is present; the size grid makes cells square.</summary>
     [CssVar(OtpField.CellWidth)] public required string CellWidth { get; init; }
 
-    /// <summary>Fallback focus-ring width when the shared field focus ring is unavailable.</summary>
+    /// <summary>Width of the cell focus outline; the shared field focus tokens supply its colour and offset.</summary>
     [CssVar(OtpField.FocusRingWidth)] public required string FocusRingWidth { get; init; }
 
     /// <summary>Fallback cell font size; the field size grid supplies the step's text size.</summary>

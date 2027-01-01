@@ -60,8 +60,9 @@
 .flare-otp__cell--focused {
     border-color: var(--flare-input-focus-border-color);
     border-bottom-color: var(--flare-input-focus-border-bottom-color);
-    box-shadow: var(--flare-input-focus-ring, 0 0 0 var(--flare-otp-focus-ring-width) var(--flare-color-primary-container));
+    box-shadow: var(--flare-input-focus-ring);
     outline: var(--flare-input-focus-outline);
+    outline-width: var(--flare-otp-focus-ring-width);
     outline-offset: var(--flare-input-focus-outline-offset);
 }
 
@@ -72,7 +73,7 @@
 
 .flare-otp__cell--error:focus,
 .flare-otp__cell--error.flare-otp__cell--focused {
-    box-shadow: var(--flare-input-error-focus-ring, 0 0 0 var(--flare-otp-focus-ring-width) var(--flare-color-error-container));
+    box-shadow: var(--flare-input-error-focus-ring);
     outline: none;
 }
 
