@@ -494,6 +494,9 @@ public class FluentUI2Tokens
     internal static readonly MenuTokens Menu = new()
     {
         GroupDivider = "none",
+        ListboxGroupHeaderWeight = "600",
+        ListboxGroupHeaderSpacing = "0.05em",
+        ListboxCheckSize = "1.15em",
         // No authoritative Fluent 2 figure for the flyout gap; keeps the 4px the menu has always used.
         PanelOffset = "0.25rem",
         PanelMinWidth = "10rem",
@@ -712,6 +715,7 @@ public class FluentUI2Tokens
         StatePressedOpacity = "0",
         FocusOutline = "2px solid var(--flare-fluent-focus-stroke-color)",
         FocusOutlineOffset = "2px",
+        ActiveTextWeight = "500",
         StopColor = "var(--flare-color-outline)",
         StopSize = "2px",
         HandleClipPath = "none",
@@ -725,6 +729,8 @@ public class FluentUI2Tokens
     // Input - Fluent outlined style (full 1px border, neutral focus box + 2px brand bottom accent).
     internal static readonly InputTokens Input = new()
     {
+        SelectAllFontWeight = "500",
+        TimespanInputWidth = "3ch",
         FilledBg = "var(--flare-color-surface)",
         BorderColor = "var(--flare-color-outline)",
         OutlinedRadius = "var(--flare-shape-small)",

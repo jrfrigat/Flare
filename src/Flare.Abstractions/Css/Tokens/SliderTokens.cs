@@ -100,6 +100,8 @@ public static class Slider
     public const string FocusOutline = "--flare-slider-focus-outline";
     /// <summary>CSS custom-property name for the keyboard focus outline offset token.</summary>
     public const string FocusOutlineOffset = "--flare-slider-focus-outline-offset";
+    /// <summary>CSS custom-property name for the active value and mark weight token.</summary>
+    public const string ActiveTextWeight = "--flare-slider-active-text-weight";
     /// <summary>CSS custom-property name for the stop color token.</summary>
     public const string StopColor = "--flare-slider-stop-color";
     /// <summary>CSS custom-property name for the stop color selected token.</summary>

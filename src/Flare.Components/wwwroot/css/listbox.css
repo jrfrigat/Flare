@@ -75,7 +75,7 @@
 }
 
 @keyframes flare-listbox-in {
-    from { opacity: 0; transform: translateY(-0.25rem); }
+    from { opacity: 0; transform: translateY(calc(var(--flare-spacing-2) * -1)); }
     to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -148,7 +148,7 @@
 }
 
 /* Trailing check on the selected single-select option. */
-.flare-listbox__check { margin-inline-start: auto; color: var(--flare-list-item-selected-color); font-size: 1.15em; }
+.flare-listbox__check { margin-inline-start: auto; color: var(--flare-list-item-selected-color); font-size: var(--flare-listbox-check-size); }
 
 /* "No results" row shown when a query matches no options. Shared by the Combobox and TagField popups
    (Select renders its own .flare-select__empty inside the trigger flow). */
@@ -189,7 +189,7 @@
     width: 28%;
     height: 56%;
     border: solid var(--flare-color-on-primary);
-    border-width: 0 2px 2px 0;
+    border-width: 0 var(--flare-border-width-emphasis) var(--flare-border-width-emphasis) 0;
     transform: rotate(45deg);
 }
 
@@ -201,15 +201,15 @@
     top: 39%;
     width: 56%;
     height: 11%;
-    border-radius: 1px;
+    border-radius: var(--flare-border-width);
     background-color: var(--flare-color-on-primary);
 }
 
 .flare-listbox__group-header {
     padding: var(--flare-spacing-4) var(--flare-spacing-6) var(--flare-spacing-2);
     font-size: var(--flare-typescale-label-small-size);
-    font-weight: 600;
+    font-weight: var(--flare-listbox-group-header-weight);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--flare-listbox-group-header-spacing);
     color: var(--flare-color-on-surface-variant);
 }

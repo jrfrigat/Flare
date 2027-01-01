@@ -24,6 +24,6 @@
 /* The inline entry field carries the shared flare-input__control (flex/transparent/border/outline/
    font/color/caret + the size grid); only its compact inline padding + a min-width are TagField's. */
 .flare-tag-input__input {
-    min-width: 8rem;
+    min-width: var(--flare-input-tag-min-width);
     padding: var(--flare-spacing-1) 0;
 }

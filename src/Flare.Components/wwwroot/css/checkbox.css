@@ -93,7 +93,7 @@
     height: calc(var(--_cb-size) * 0.5);   /* ~9px at default 18px */
     border-style: solid;
     border-color: var(--fc-on, var(--flare-color-on-primary));
-    border-width: 0 2px 2px 0;
+    border-width: 0 var(--flare-checkbox-check-stroke-width) var(--flare-checkbox-check-stroke-width) 0;
     /* center the rotated tick; -60% Y compensates for the rotation's optical offset */
     transform: translate(-50%, -60%) rotate(45deg);
 }
@@ -110,7 +110,7 @@
     left: 50%;
     top: 50%;
     width: calc(var(--_cb-size) * 0.5);   /* ~9px at default 18px */
-    height: 2px;
+    height: var(--flare-checkbox-check-stroke-width);
     background: var(--fc-on, var(--flare-color-on-primary));
     transform: translate(-50%, -50%);
 }
@@ -177,6 +177,6 @@
 }
 .flare-checkbox--custom-icon .flare-checkbox__indicator .flare-icon {
     font-size: var(--_cb-size);
-    width: 1em;
-    height: 1em;
+    width: var(--_cb-size);
+    height: var(--_cb-size);
 }

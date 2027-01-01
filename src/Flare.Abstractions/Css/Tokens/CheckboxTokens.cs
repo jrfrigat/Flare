@@ -18,6 +18,8 @@ public static class Checkbox
     public const string StateLayerSize = "--flare-checkbox-state-layer-size";
     /// <summary>CSS custom-property name for the border width token.</summary>
     public const string BorderWidth = "--flare-checkbox-border-width";
+    /// <summary>CSS custom-property name for the checkmark stroke width token.</summary>
+    public const string CheckStrokeWidth = "--flare-checkbox-check-stroke-width";
     /// <summary>CSS custom-property name for the radius token.</summary>
     public const string Radius = "--flare-checkbox-radius";
     /// <summary>CSS custom-property name for the state layer hover token.</summary>

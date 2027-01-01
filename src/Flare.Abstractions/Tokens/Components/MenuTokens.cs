@@ -115,4 +115,11 @@ public sealed record MenuTokens
     [CssVar(MenuPanel.SeparatorRule)] public string SeparatorRule { get; init; } = Var(Css.Tokens.Border.Divider);
     /// <summary>Space above and below a separator entry. The panel's item gap applies around it too.</summary>
     [CssVar(MenuPanel.SeparatorSpacing)] public string SeparatorSpacing { get; init; } = Var(Css.Tokens.Spacing.S2);
+
+    /// <summary>Font weight of a listbox group header.</summary>
+    [CssVar(MenuPanel.ListboxGroupHeaderWeight)] public required string ListboxGroupHeaderWeight { get; init; }
+    /// <summary>Letter spacing of a listbox group header.</summary>
+    [CssVar(MenuPanel.ListboxGroupHeaderSpacing)] public required string ListboxGroupHeaderSpacing { get; init; }
+    /// <summary>Font size of the trailing check on a selected listbox option.</summary>
+    [CssVar(MenuPanel.ListboxCheckSize)] public required string ListboxCheckSize { get; init; }
 }

@@ -100,7 +100,7 @@
 .flare-slider__value {
     font-family: var(--flare-typescale-label-medium-font);
     font-size: var(--flare-typescale-label-medium-size);
-    font-weight: 500;
+    font-weight: var(--flare-slider-active-text-weight);
     color: var(--_active);
 }
 
@@ -297,7 +297,7 @@
 .flare-slider__marks {
     position: absolute;
     inset-inline: 0;
-    top: calc(50% + var(--_trk-height) / 2 + 0.25rem);
+    top: calc(50% + var(--_trk-height) / 2 + var(--flare-spacing-2));
     height: 0;
     pointer-events: none;
 }
@@ -312,15 +312,15 @@
 }
 .flare-slider__mark--active {
     color: var(--_active);
-    font-weight: 500;
+    font-weight: var(--flare-slider-active-text-weight);
 }
 /* vertical: marks run to the right of the track */
 .flare-slider--vertical.flare-slider--with-marks .flare-slider__track-area {
     margin-bottom: 0;
-    margin-inline-end: 2.5rem;
+    margin-inline-end: var(--flare-spacing-20);
 }
 .flare-slider--vertical .flare-slider__marks {
-    inset-inline-start: calc(50% + var(--_trk-height) / 2 + 0.5rem);
+    inset-inline-start: calc(50% + var(--_trk-height) / 2 + var(--flare-spacing-4));
     inset-inline-end: auto;
     top: 0;
     bottom: 0;
@@ -339,11 +339,11 @@
    ignores the thumb width - precise positioning needs JS (see Summary section 0 JS-SYNC J9). */
 .flare-slider__bubble {
     position: absolute;
-    bottom: calc(100% - 6px);
+    bottom: calc(100% - var(--flare-spacing-3));
     inset-inline-start: var(--_pct, 0%);
     transform: translateX(calc(-50% * var(--_dir))) scale(0.8);
     transform-origin: bottom center;
-    min-width: 3rem;
+    min-width: var(--flare-spacing-24);
     box-sizing: border-box;
     padding: var(--flare-spacing-1) var(--flare-spacing-4);
     border-radius: var(--flare-shape-small);
@@ -351,7 +351,7 @@
     color: var(--_value-color);
     font-family: var(--flare-typescale-label-large-font);
     font-size: var(--flare-typescale-label-large-size);
-    line-height: 1.25rem;
+    line-height: var(--flare-typescale-label-large-height);
     text-align: center;
     white-space: nowrap;
     opacity: 0;
@@ -386,7 +386,7 @@
 .flare-slider__bubble--high { inset-inline-start: var(--_pct-end, 0%); }
 .flare-slider--vertical .flare-slider__bubble--high {
     bottom: var(--_pct-end, 0%);
-    inset-inline-start: calc(100% - 6px);
+    inset-inline-start: calc(100% - var(--flare-spacing-3));
 }
 
 /* ==========================================================================
@@ -473,7 +473,7 @@
 /* value bubble to the right of the handle, upright */
 .flare-slider--vertical .flare-slider__bubble {
     bottom: var(--_pct, 0%);
-    inset-inline-start: calc(100% - 6px);
+    inset-inline-start: calc(100% - var(--flare-spacing-3));
     transform: translateY(50%) scale(0.8);
     transform-origin: var(--_bubble-origin-x) center;
 }
@@ -506,8 +506,8 @@
 
 /* Forced-colors (Windows High Contrast) - keep the handle focus ring visible */
 @media (forced-colors: active) {
-    .flare-slider__input:focus-visible::-webkit-slider-thumb { outline: 2px solid ButtonText; }
-    .flare-slider__input:focus-visible::-moz-range-thumb { outline: 2px solid ButtonText; }
+    .flare-slider__input:focus-visible::-webkit-slider-thumb { outline: var(--flare-border-width-emphasis) solid ButtonText; }
+    .flare-slider__input:focus-visible::-moz-range-thumb { outline: var(--flare-border-width-emphasis) solid ButtonText; }
 }
 
 /* ==========================================================================

@@ -23,20 +23,20 @@
     background: var(--flare-color-secondary-container);
     color: var(--flare-color-on-secondary-container);
     font-size: var(--flare-typescale-label-medium-size);
-    line-height: 1.4;
+    line-height: var(--flare-input-chip-line-height);
 }
 .flare-multiselect__chip-remove {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 0;
-    width: 1rem;
-    height: 1rem;
+    width: var(--flare-input-chip-remove-size);
+    height: var(--flare-input-chip-remove-size);
     background: transparent;
     border: none;
     cursor: pointer;
     color: inherit;
-    font-size: 0.7rem;
+    font-size: var(--flare-input-chip-remove-glyph-size);
     border-radius: var(--flare-shape-full);
 }
 .flare-multiselect__chip-remove:hover { background: var(--flare-state-hover-layer); }
@@ -58,5 +58,5 @@
 /* "Select all" option sits above the list with a divider. */
 .flare-multiselect__option--select-all {
     border-bottom: var(--flare-border-divider);
-    font-weight: 500;
+    font-weight: var(--flare-input-select-all-weight);
 }

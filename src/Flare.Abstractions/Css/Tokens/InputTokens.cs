@@ -79,6 +79,32 @@ public static class InputField
     /// <summary>CSS custom-property name for the tallest the field family's dropdown list grows before it
     /// scrolls. The code block's suggestion cap defaults to the same value.</summary>
     public const string DropdownMaxHeight = "--flare-input-dropdown-max-height";
+    /// <summary>CSS custom-property name for the minimum width of a numeric stepper button.</summary>
+    public const string NumericStepMinWidth = "--flare-input-numeric-step-min-width";
+    /// <summary>CSS custom-property name for the numeric stepper arrow glyph size.</summary>
+    public const string NumericStepFontSize = "--flare-input-numeric-step-font-size";
+    /// <summary>CSS custom-property name for the focus outline of a field inner button.</summary>
+    public const string ControlFocusOutline = "--flare-input-control-focus-outline";
+    /// <summary>CSS custom-property name for the focus outline offset of a field toggle button.</summary>
+    public const string ToggleFocusOutlineOffset = "--flare-input-toggle-focus-outline-offset";
+    /// <summary>CSS custom-property name for the focus outline offset of a field clear button.</summary>
+    public const string ClearFocusOutlineOffset = "--flare-input-clear-focus-outline-offset";
+    /// <summary>CSS custom-property name for the inline inset of a floating field label.</summary>
+    public const string FloatingLabelInsetInline = "--flare-input-floating-label-inset-inline";
+    /// <summary>CSS custom-property name for the block inset of a floated field label.</summary>
+    public const string FloatingLabelInsetBlock = "--flare-input-floating-label-inset-block";
+    /// <summary>CSS custom-property name for the minimum width of the tag field's inline entry input.</summary>
+    public const string TagInputMinWidth = "--flare-input-tag-min-width";
+    /// <summary>CSS custom-property name for the line height of a selected-value chip.</summary>
+    public const string ChipLineHeight = "--flare-input-chip-line-height";
+    /// <summary>CSS custom-property name for the hit box of a chip remove button.</summary>
+    public const string ChipRemoveSize = "--flare-input-chip-remove-size";
+    /// <summary>CSS custom-property name for the glyph size of a chip remove button.</summary>
+    public const string ChipRemoveGlyphSize = "--flare-input-chip-remove-glyph-size";
+    /// <summary>CSS custom-property name for the font weight of the multi-select select-all row.</summary>
+    public const string SelectAllFontWeight = "--flare-input-select-all-weight";
+    /// <summary>CSS custom-property name for the width of a duration picker segment input.</summary>
+    public const string TimespanInputWidth = "--flare-input-timespan-input-width";
 
     /// <summary>CSS variable names of the explicit filled variant (<c>Variant="Filled"</c>). The variant
     /// class points the field's own variables at these.</summary>

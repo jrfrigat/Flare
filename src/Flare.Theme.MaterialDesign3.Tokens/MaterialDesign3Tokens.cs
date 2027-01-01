@@ -560,6 +560,9 @@ public class MaterialDesign3Tokens
     internal static readonly MenuTokens Menu = new()
     {
         GroupDivider = "none",
+        ListboxGroupHeaderWeight = "600",
+        ListboxGroupHeaderSpacing = "0.05em",
+        ListboxCheckSize = "1.15em",
         // Flush against the anchor, as material-web md-menu places it (x/y offset 0).
         PanelOffset = "0px",
         // Baseline M3 is one classic surface: a 4dp panel with square items and no group islands.
@@ -593,6 +596,8 @@ public class MaterialDesign3Tokens
     // on-surface indicator + 8% state layer, focus -> 3dp primary (Expressive).
     internal static readonly InputTokens Input = new()
     {
+        SelectAllFontWeight = "500",
+        TimespanInputWidth = "3ch",
         BorderColor = "transparent",                  // filled default: no side border, colour only
         // Focus = the 2dp primary active indicator (md.comp.filled-text-field.focus.active-indicator.height):
         // the 1dp bottom border turns primary and a 1dp inset shadow adds the second pixel without a jump.
@@ -948,6 +953,7 @@ public class MaterialDesign3Tokens
         StateLayerSize = "40px",
         FocusOutline = "none",
         FocusOutlineOffset = "0px",
+        ActiveTextWeight = "500",
         StopSize = "4px",
     };
 

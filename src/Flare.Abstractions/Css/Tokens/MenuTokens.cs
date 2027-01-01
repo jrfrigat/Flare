@@ -100,4 +100,11 @@ public static class MenuPanel
     public const string SeparatorRule = "--flare-menu-separator-rule";
     /// <summary>CSS custom-property name for the space above and below a separator token.</summary>
     public const string SeparatorSpacing = "--flare-menu-separator-spacing";
+
+    /// <summary>CSS custom-property name for the listbox group header font weight.</summary>
+    public const string ListboxGroupHeaderWeight = "--flare-listbox-group-header-weight";
+    /// <summary>CSS custom-property name for the listbox group header letter spacing.</summary>
+    public const string ListboxGroupHeaderSpacing = "--flare-listbox-group-header-spacing";
+    /// <summary>CSS custom-property name for the listbox selected option check size.</summary>
+    public const string ListboxCheckSize = "--flare-listbox-check-size";
 }

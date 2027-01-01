@@ -546,6 +546,9 @@ internal static class MaterialDesign2Tokens
     internal static readonly MenuTokens Menu = new()
     {
         GroupDivider = "none",
+        ListboxGroupHeaderWeight = "600",
+        ListboxGroupHeaderSpacing = "0.05em",
+        ListboxCheckSize = "1.15em",
         // Flush against the anchor, as MDC menu-surface places it (anchorMargin 0).
         PanelOffset = "0px",
         PanelMinWidth = "7rem",                       // 112dp
@@ -580,6 +583,8 @@ internal static class MaterialDesign2Tokens
     // 56dp field, a deliberate grid decision (2026-11-22) recorded in the README.
     internal static readonly InputTokens Input = new()
     {
+        SelectAllFontWeight = "500",
+        TimespanInputWidth = "3ch",
         FilledBg = "color-mix(in srgb, var(--flare-color-on-surface) 4%, var(--flare-color-surface))",
         DisabledBg = "color-mix(in srgb, var(--flare-color-on-surface) 2%, var(--flare-color-surface))",
         BorderColor = "transparent",                  // filled default: no side border, colour only
@@ -957,6 +962,7 @@ internal static class MaterialDesign2Tokens
         StateHoverOpacity = "0.08",
         FocusOutline = "none",
         FocusOutlineOffset = "0px",
+        ActiveTextWeight = "500",
         StopColor = "var(--flare-color-primary)",
         StopSize = "4px",
     };

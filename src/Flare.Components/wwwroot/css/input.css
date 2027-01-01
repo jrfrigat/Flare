@@ -132,7 +132,7 @@ label.flare-input__label[for] { pointer-events: auto; }
        filled (bottom bar only) and outlined (full box): the box model is identical, only the colour differs.
        The width lives here, in structural layout CSS, not in a theme token - so no theme can bake a default
        size into it, and the variant classes carry a colour, never a `1px solid`. */
-    border: 1px solid transparent;
+    border: var(--flare-border-width) solid transparent;
     border-color: var(--flare-input-border-color);
     border-bottom-color: var(--flare-input-border-bottom-color);
     transition: border-color var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard),
@@ -242,13 +242,23 @@ label.flare-input__label[for] { pointer-events: auto; }
 .flare-input--xl .flare-multiselect__control,
 .flare-input--xl .flare-timespan__segments { padding: var(--flare-input-padding-xl); font-size: var(--flare-typescale-title-large-size); }
 
-/* OTP cells take the step's text size from the same grid without the controls' padding: their
-   square box comes from the well height below and their text is centred. */
-.flare-input--xs .flare-otp__cell { font-size: var(--flare-typescale-label-medium-size); }
-.flare-input--sm .flare-otp__cell { font-size: var(--flare-typescale-body-medium-size); }
-.flare-input--md .flare-otp__cell { font-size: var(--flare-typescale-body-large-size); }
-.flare-input--lg .flare-otp__cell { font-size: var(--flare-typescale-title-medium-size); }
-.flare-input--xl .flare-otp__cell { font-size: var(--flare-typescale-title-large-size); }
+/* OTP cells and numeric affixes take the step's text size from the same grid without the controls'
+   padding: their box comes from the well height below and their text follows the control. */
+.flare-input--xs .flare-otp__cell,
+.flare-input--xs .flare-numericfield__prefix,
+.flare-input--xs .flare-numericfield__suffix { font-size: var(--flare-typescale-label-medium-size); }
+.flare-input--sm .flare-otp__cell,
+.flare-input--sm .flare-numericfield__prefix,
+.flare-input--sm .flare-numericfield__suffix { font-size: var(--flare-typescale-body-medium-size); }
+.flare-input--md .flare-otp__cell,
+.flare-input--md .flare-numericfield__prefix,
+.flare-input--md .flare-numericfield__suffix { font-size: var(--flare-typescale-body-large-size); }
+.flare-input--lg .flare-otp__cell,
+.flare-input--lg .flare-numericfield__prefix,
+.flare-input--lg .flare-numericfield__suffix { font-size: var(--flare-typescale-title-medium-size); }
+.flare-input--xl .flare-otp__cell,
+.flare-input--xl .flare-numericfield__prefix,
+.flare-input--xl .flare-numericfield__suffix { font-size: var(--flare-typescale-title-large-size); }
 
 /* The height half of the same grid. Keyed on the shared .flare-input--* modifier like the padding
    above, and applied to the WELL rather than the control, so it covers every field in the family at
@@ -320,7 +330,7 @@ label.flare-input__label[for] { pointer-events: auto; }
     border-radius: var(--flare-shape-full);
 }
 .flare-input__toggle:hover { color: var(--flare-color-on-surface); }
-.flare-input__toggle:focus-visible { outline: 2px solid var(--flare-color-primary); outline-offset: 2px; }
+.flare-input__toggle:focus-visible { outline: var(--flare-input-control-focus-outline); outline-offset: var(--flare-input-toggle-focus-outline-offset); }
 
 .flare-input__adornment {
     display: inline-flex;
@@ -374,8 +384,8 @@ label.flare-input__label[for] { pointer-events: auto; }
 }
 .flare-input__clear:hover { color: var(--flare-color-on-surface); }
 .flare-input__clear:focus-visible {
-    outline: 2px solid var(--flare-color-primary);
-    outline-offset: 1px;
+    outline: var(--flare-input-control-focus-outline);
+    outline-offset: var(--flare-input-clear-focus-outline-offset);
 }
 
 /* Supporting-text row: helper/error on the left, character counter on the right. */
@@ -450,7 +460,7 @@ label.flare-input__label[for] { pointer-events: auto; }
 .flare-input--floating .flare-input__field { position: relative; }
 .flare-input--floating .flare-input__label--floating {
     position: absolute;
-    left: 1rem;
+    left: var(--flare-input-floating-label-inset-inline);
     top: 50%;
     transform: translateY(-50%);
     font-size: var(--flare-typescale-body-large-size);
@@ -463,7 +473,7 @@ label.flare-input__label[for] { pointer-events: auto; }
 /* Float up (position + size) when focused OR populated. */
 .flare-input--floating .flare-input__field:focus-within .flare-input__label--floating,
 .flare-input--floating .flare-input__control:not(:placeholder-shown) ~ .flare-input__label--floating {
-    top: 0.25rem;
+    top: var(--flare-input-floating-label-inset-block);
     /* Populated label = 12pt / 16pt line. */
     font-size: var(--flare-typescale-body-small-size);
     line-height: var(--flare-typescale-body-small-height);

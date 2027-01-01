@@ -50,8 +50,8 @@
    trigger well and inherits its font/color; the single-select trigger collapses it (inline flex:0) until the
    field is being edited, so the rich selected value shows in its place. */
 .flare-select__search {
-    flex: 1 1 4rem;
-    min-width: 3rem;
+    flex: 1 1 var(--flare-spacing-32);
+    min-width: var(--flare-spacing-24);
     border: none;
     background: transparent;
     outline: none;

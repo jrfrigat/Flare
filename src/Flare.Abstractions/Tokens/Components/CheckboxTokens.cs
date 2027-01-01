@@ -32,6 +32,8 @@ public sealed record CheckboxTokens
     [CssVar(Checkbox.StateLayerSize)] public required string StateLayerSize { get; init; }
     /// <summary>Border (outline) thickness of the box.</summary>
     [CssVar(Checkbox.BorderWidth)] public required string BorderWidth { get; init; }
+    /// <summary>Stroke thickness of the drawn checkmark and indeterminate dash.</summary>
+    [CssVar(Checkbox.CheckStrokeWidth)] public string CheckStrokeWidth { get; init; } = Var(Css.Tokens.Border.WidthEmphasis);
 
     /// <summary>Corner radius of the box.</summary>
     [CssVar(Checkbox.Radius)] public required string Radius { get; init; }

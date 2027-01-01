@@ -120,6 +120,9 @@ public sealed record SliderTokens
     /// <summary>Gap between the track area and the keyboard focus outline.</summary>
     [CssVar(Slider.FocusOutlineOffset)] public required string FocusOutlineOffset { get; init; }
 
+    /// <summary>Font weight of the active value readout and active mark labels.</summary>
+    [CssVar(Slider.ActiveTextWeight)] public required string ActiveTextWeight { get; init; }
+
     /// <summary>Stop-indicator color on the inactive track.</summary>
     [CssVar(Slider.StopColor)] public string StopColor { get; init; } = Var(Css.Tokens.Color.OnSecondaryContainer);
 

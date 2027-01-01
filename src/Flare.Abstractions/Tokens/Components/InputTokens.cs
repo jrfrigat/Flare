@@ -197,4 +197,31 @@ public sealed record InputTokens
     /// CSS length. In a popup that has less room on screen the list shrinks below it. The code block's
     /// suggestion popup uses the same cap unless its own token overrides it.</summary>
     [CssVar(InputField.DropdownMaxHeight)] public required string DropdownMaxHeight { get; init; }
+
+    /// <summary>Minimum inline size of a numeric stepper button.</summary>
+    [CssVar(InputField.NumericStepMinWidth)] public string NumericStepMinWidth { get; init; } = $"calc({Var(Css.Tokens.Spacing.S12)} + {Var(Css.Tokens.Spacing.S2)})";
+    /// <summary>Glyph size of a numeric stepper arrow.</summary>
+    [CssVar(InputField.NumericStepFontSize)] public string NumericStepFontSize { get; init; } = $"calc({Var(Css.Tokens.Spacing.S3)} * 1.6)";
+    /// <summary>Focus outline of a field inner button (toggle and clear).</summary>
+    [CssVar(InputField.ControlFocusOutline)] public string ControlFocusOutline { get; init; } = $"{Var(Css.Tokens.Border.WidthEmphasis)} solid {Var(Css.Tokens.Color.Primary)}";
+    /// <summary>Focus outline offset of a field toggle button.</summary>
+    [CssVar(InputField.ToggleFocusOutlineOffset)] public string ToggleFocusOutlineOffset { get; init; } = Var(Css.Tokens.Spacing.S1);
+    /// <summary>Focus outline offset of a field clear button.</summary>
+    [CssVar(InputField.ClearFocusOutlineOffset)] public string ClearFocusOutlineOffset { get; init; } = Var(Css.Tokens.Border.Width);
+    /// <summary>Inline inset of a floating label inside the field well.</summary>
+    [CssVar(InputField.FloatingLabelInsetInline)] public string FloatingLabelInsetInline { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Block inset of a floated label inside the field well.</summary>
+    [CssVar(InputField.FloatingLabelInsetBlock)] public string FloatingLabelInsetBlock { get; init; } = Var(Css.Tokens.Spacing.S2);
+    /// <summary>Minimum inline size of the tag field's inline entry input.</summary>
+    [CssVar(InputField.TagInputMinWidth)] public string TagInputMinWidth { get; init; } = $"calc({Var(Css.Tokens.Spacing.S32)} * 2)";
+    /// <summary>Line height of a selected-value chip.</summary>
+    [CssVar(InputField.ChipLineHeight)] public string ChipLineHeight { get; init; } = $"calc({Var(Css.Tokens.Typography.LabelMedium.Size)} * 1.4)";
+    /// <summary>Hit box side of a chip remove button.</summary>
+    [CssVar(InputField.ChipRemoveSize)] public string ChipRemoveSize { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Glyph size of a chip remove button.</summary>
+    [CssVar(InputField.ChipRemoveGlyphSize)] public string ChipRemoveGlyphSize { get; init; } = $"calc({Var(Css.Tokens.Spacing.S4)} * 1.4)";
+    /// <summary>Font weight of the multi-select select-all row.</summary>
+    [CssVar(InputField.SelectAllFontWeight)] public required string SelectAllFontWeight { get; init; }
+    /// <summary>Width of a duration picker segment input.</summary>
+    [CssVar(InputField.TimespanInputWidth)] public required string TimespanInputWidth { get; init; }
 }
