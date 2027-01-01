@@ -20,10 +20,12 @@
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
-    /* Reserve the focus ring as transparent (no layout shift). We do NOT animate its colour: a
-       transition on outline-color would stretch the brief focus-visible flip (after a mouse-click
-       re-render) into a visible "blink". The ring appears instantly and only on :focus-visible (keyboard/Tab). */
-    outline: 3px solid transparent;
+    /* Reserve the theme's focus ring at its real width, painted transparent, so nothing shifts when
+       focus arrives. We do NOT animate its colour: a transition on outline-color would stretch the
+       brief focus-visible flip (after a mouse-click re-render) into a visible "blink". The ring
+       appears instantly and only on :focus-visible (keyboard/Tab). */
+    outline: var(--flare-btn-focus-outline);
+    outline-color: transparent;
     outline-offset: var(--flare-btn-focus-outline-offset);
     cursor: pointer;
     text-decoration: none;
@@ -237,10 +239,22 @@
 }
 
 /* Edge alignment (ButtonEdge): pull an icon/toggle button toward the container edge so its glyph lines
-   up with adjacent content in app bars, toolbars and list-item slots. Generic (not .flare-btn-scoped)
-   so it works on the icon button's inner button and on the distinct toggle-button root alike. */
-.flare-edge-start { margin-inline-start: calc(var(--flare-spacing-12) * -1); }
-.flare-edge-end   { margin-inline-end:   calc(var(--flare-spacing-12) * -1); }
+   up with adjacent content in app bars, toolbars and list-item slots. The pull is the theme's per-size
+   edge-offset token (the space around the glyph in an icon-only button by default). Generic (not
+   .flare-btn-scoped) so it works on the icon button's inner button and on the distinct toggle-button
+   root alike. */
+.flare-edge-start,
+.flare-edge-end { --_flare-edge-offset: var(--flare-btn-edge-offset-md); }
+.flare-edge-start:where(.flare-btn--xs),
+.flare-edge-end:where(.flare-btn--xs) { --_flare-edge-offset: var(--flare-btn-edge-offset-xs); }
+.flare-edge-start:where(.flare-btn--sm),
+.flare-edge-end:where(.flare-btn--sm) { --_flare-edge-offset: var(--flare-btn-edge-offset-sm); }
+.flare-edge-start:where(.flare-btn--lg),
+.flare-edge-end:where(.flare-btn--lg) { --_flare-edge-offset: var(--flare-btn-edge-offset-lg); }
+.flare-edge-start:where(.flare-btn--xl),
+.flare-edge-end:where(.flare-btn--xl) { --_flare-edge-offset: var(--flare-btn-edge-offset-xl); }
+.flare-edge-start { margin-inline-start: calc(var(--_flare-edge-offset) * -1); }
+.flare-edge-end   { margin-inline-end:   calc(var(--_flare-edge-offset) * -1); }
 
 /* ==========================================================================
    ADAPTIVE SIZE GRID
@@ -494,8 +508,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--_flare-icon-size, 1.125rem);
-    height: var(--_flare-icon-size, 1.125rem);
+    width: var(--_flare-icon-size, var(--flare-btn-icon-size-md));
+    height: var(--_flare-icon-size, var(--flare-btn-icon-size-md));
     flex-shrink: 0;
 }
 
@@ -605,9 +619,9 @@
 }
 
 .flare-btn__spinner {
-    width: var(--_flare-icon-size, 1.125rem);
-    height: var(--_flare-icon-size, 1.125rem);
-    border: 2px solid currentColor;
+    width: var(--_flare-icon-size, var(--flare-btn-icon-size-md));
+    height: var(--_flare-icon-size, var(--flare-btn-icon-size-md));
+    border: var(--flare-btn-spinner-width) solid currentColor;
     border-top-color: transparent;
     border-radius: 50%;
     animation: flare-spin var(--flare-motion-duration-cycle) var(--flare-motion-easing-linear) infinite;

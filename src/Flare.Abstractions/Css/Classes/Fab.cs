@@ -59,6 +59,8 @@ public static class FabMenu
     public const string Item = "flare-fab-menu__item";
     /// <summary>The <c>flare-fab-menu__btn</c> CSS class.</summary>
     public const string Btn = "flare-fab-menu__btn";
+    /// <summary>The <c>flare-fab-menu__btn--icon-only</c> CSS class: an action without a label.</summary>
+    public const string BtnIconOnly = "flare-fab-menu__btn--icon-only";
     /// <summary>The <c>flare-fab-menu__label</c> CSS class.</summary>
     public const string Label = "flare-fab-menu__label";
 }

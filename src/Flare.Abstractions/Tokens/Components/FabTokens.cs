@@ -27,6 +27,9 @@ public sealed record FabTokens
     /// <summary>Space between the icon and the label on an extended FAB.</summary>
     [CssVar(Fab.Gap)] public string Gap { get; init; } = Var(Css.Tokens.Spacing.S6);
 
+    /// <summary>Space between the icon and the label on a small extended FAB. Defaults to
+    /// <see cref="Gap"/>; a language whose small extended FAB tightens the gap moves this step.</summary>
+    [CssVar(Fab.GapSm)] public string GapSm { get; init; } = Var(Css.Tokens.Fab.Gap);
     /// <summary>Space between the icon and the label on a large extended FAB. A language whose
     /// extended FAB ramps its gap with the container moves this step; by default it follows
     /// <see cref="Gap"/>.</summary>
@@ -37,6 +40,18 @@ public sealed record FabTokens
     [CssVar(Fab.ExtendedPaddingBlock)] public string ExtendedPaddingBlock { get; init; } = Var(Css.Tokens.Spacing.S8);
     /// <summary>Space between an extended FAB's side edges and its icon/label.</summary>
     [CssVar(Fab.ExtendedPaddingInline)] public string ExtendedPaddingInline { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Space before an extended FAB's content.</summary>
+    [CssVar(Fab.ExtendedLeadingSpace)] public string ExtendedLeadingSpace { get; init; } = Var(Css.Tokens.Spacing.S8);
+    /// <summary>Space after an extended FAB's content.</summary>
+    [CssVar(Fab.ExtendedTrailingSpace)] public string ExtendedTrailingSpace { get; init; } = Var(Css.Tokens.Spacing.S10);
+    /// <summary>Space before a small extended FAB's content. Defaults to <see cref="ExtendedLeadingSpace"/>.</summary>
+    [CssVar(Fab.ExtendedLeadingSpaceSm)] public string ExtendedLeadingSpaceSm { get; init; } = Var(Css.Tokens.Fab.ExtendedLeadingSpace);
+    /// <summary>Space after a small extended FAB's content. Defaults to <see cref="ExtendedTrailingSpace"/>.</summary>
+    [CssVar(Fab.ExtendedTrailingSpaceSm)] public string ExtendedTrailingSpaceSm { get; init; } = Var(Css.Tokens.Fab.ExtendedTrailingSpace);
+    /// <summary>Space before a large extended FAB's content. Defaults to <see cref="ExtendedPaddingInlineLg"/>.</summary>
+    [CssVar(Fab.ExtendedLeadingSpaceLg)] public string ExtendedLeadingSpaceLg { get; init; } = Var(Css.Tokens.Fab.ExtendedPaddingInlineLg);
+    /// <summary>Space after a large extended FAB's content. Defaults to <see cref="ExtendedPaddingInlineLg"/>.</summary>
+    [CssVar(Fab.ExtendedTrailingSpaceLg)] public string ExtendedTrailingSpaceLg { get; init; } = Var(Css.Tokens.Fab.ExtendedPaddingInlineLg);
 
     /// <summary>Space above and below a large extended FAB's content. Defaults to
     /// <see cref="ExtendedPaddingBlock"/>; a language whose large extended FAB has its own height

@@ -611,6 +611,7 @@ internal class AeroTokens
         MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
+        FabMenu = new FabMenuTokens { ItemHiddenScale = "0.4" },
         List = List,
         Menu = Menu,
         Checkbox = Checkbox,

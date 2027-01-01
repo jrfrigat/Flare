@@ -215,7 +215,7 @@ Fluent rather than as Material.
   the group reads as the theme's own buttons inside a container Fluent does not draw.
 - **The split button keeps Fluent's two-button anatomy.** A primary action and a 24px menu button
   sit flush with a 1px seam, square inner joints and the 4px outer corners, at the same 24/32/40px
-  heights as the buttons; the 12px chevron matches the menu button.
+  heights as the buttons; the chevron is 12px at small and medium and 16px at large, matching the menu button.
 - **The FAB is a Flare extension.** Fluent v9 has no floating action button (actions live in a
   Toolbar or CommandBar), so Flare's FAB borrows the language's icon sizes (20/20/24px), its
   4/6/8px corners and its elevation scale, and fills it with the theme's primary container. Its

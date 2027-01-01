@@ -20,10 +20,16 @@ public sealed class FabSpecTokensTests
     {
         var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
 
-        Assert.Equal("0.5rem", flat[Css.Tokens.Fab.Gap]);                       // 8dp, small/baseline
-        Assert.Equal("1rem", flat[Css.Tokens.Fab.GapLg]);                       // 16dp
+        Assert.Equal($"var({Css.Tokens.Spacing.S6})", flat[Css.Tokens.Fab.Gap]);     // 12dp, baseline
+        Assert.Equal("0.5rem", flat[Css.Tokens.Fab.GapSm]);                           // 8dp, small
+        Assert.Equal("1rem", flat[Css.Tokens.Fab.GapLg]);                             // 16dp, large
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.ExtendedLeadingSpace]);      // 16dp, baseline leading
+        Assert.Equal($"var({Css.Tokens.Spacing.S10})", flat[Css.Tokens.Fab.ExtendedTrailingSpace]);    // 20dp, baseline trailing
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.ExtendedLeadingSpaceSm]);    // 16dp, small leading
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.ExtendedTrailingSpaceSm]);   // 16dp, small trailing
         Assert.Equal("1.875rem", flat[Css.Tokens.Fab.ExtendedPaddingBlockLg]);   // 30dp
-        Assert.Equal("1.75rem", flat[Css.Tokens.Fab.ExtendedPaddingInlineLg]);   // 28dp
+        Assert.Equal("1.75rem", flat[Css.Tokens.Fab.ExtendedLeadingSpaceLg]);    // 28dp
+        Assert.Equal("1.75rem", flat[Css.Tokens.Fab.ExtendedTrailingSpaceLg]);   // 28dp
     }
 
     [Fact]
@@ -31,8 +37,11 @@ public sealed class FabSpecTokensTests
     {
         var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
 
-        // Small/baseline extended label: title-medium, 16dp/500.
-        Assert.Equal("1rem", flat[Css.Tokens.Fab.Label.Md.Size]);
+        // Small extended label: title-medium, 16dp/500.
+        Assert.Equal("1rem", flat[Css.Tokens.Fab.Label.Sm.Size]);
+        Assert.Equal("500", flat[Css.Tokens.Fab.Label.Sm.Weight]);
+        // Baseline extended label: label-large, 14dp/500.
+        Assert.Equal("0.875rem", flat[Css.Tokens.Fab.Label.Md.Size]);
         Assert.Equal("500", flat[Css.Tokens.Fab.Label.Md.Weight]);
         // Large extended label: headline-small, 24dp/400.
         Assert.Equal("1.5rem", flat[Css.Tokens.Fab.Label.Lg.Size]);
@@ -73,10 +82,12 @@ public sealed class FabSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Shape.Large})", flat[Css.Tokens.Fab.Radius.Md]);
         Assert.Equal($"var({Css.Tokens.Shape.ExtraLarge})", flat[Css.Tokens.Fab.Radius.Lg]);
 
-        // Extended FAB: 16dp insets and the spec's 8dp icon-label gap around a 24dp glyph.
-        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Gap]);
+        // Extended FAB: 16dp leading, 20dp trailing and the baseline 12dp icon-label gap.
+        Assert.Equal($"var({Css.Tokens.Spacing.S6})", flat[Css.Tokens.Fab.Gap]);
         Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.ExtendedPaddingBlock]);
         Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.ExtendedPaddingInline]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S8})", flat[Css.Tokens.Fab.ExtendedLeadingSpace]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S10})", flat[Css.Tokens.Fab.ExtendedTrailingSpace]);
 
         // Elevation: rest 3, hover 4, pressed back to rest.
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
@@ -143,7 +154,7 @@ public sealed class FabSpecTokensTests
         Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Md]);
         Assert.Equal("2.25rem", flat[Css.Tokens.Fab.IconSize.Lg]);
         Assert.Equal("1.875rem", flat[Css.Tokens.Fab.Padding.Lg]);
-        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Gap]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S6})", flat[Css.Tokens.Fab.Gap]);
 
         // The raised gloss rests on the theme's elevation scale; a press settles back to it.
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
@@ -163,12 +174,33 @@ public sealed class FabSpecTokensTests
         Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Sm]);
         Assert.Equal("1.5rem", flat[Css.Tokens.Fab.IconSize.Md]);
         Assert.Equal("2.25rem", flat[Css.Tokens.Fab.IconSize.Lg]);
-        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.Fab.Gap]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S6})", flat[Css.Tokens.Fab.Gap]);
 
         // The sheen rests on the theme's elevation scale; a press settles back to it.
         Assert.Equal($"var({Css.Tokens.Elevation.Level3})", flat[Css.Tokens.Fab.Shadow]);
         Assert.Equal($"var({Css.Tokens.Elevation.Level4})", flat[Css.Tokens.Fab.HoverShadow]);
         Assert.Equal($"var({Css.Tokens.Fab.Shadow})", flat[Css.Tokens.Fab.PressedShadow]);
+    }
+
+    [Fact]
+    public void Md3e_FabMenuUsesPrimaryContainerActionsAndClose()
+    {
+        var flat = new MaterialDesign3ExpressiveTheme().Design.FlattenDesign();
+
+        Assert.Equal("calc(var(--flare-fab-icon-size-md) + 2 * var(--flare-fab-padding-md))", flat[Css.Tokens.FabMenu.ItemHeight]);
+        Assert.Equal($"var({Css.Tokens.Fab.IconSize.Md})", flat[Css.Tokens.FabMenu.ItemIconSize]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S4})", flat[Css.Tokens.FabMenu.ItemGap]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S12})", flat[Css.Tokens.FabMenu.ItemLeadingSpace]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S12})", flat[Css.Tokens.FabMenu.ItemTrailingSpace]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S2})", flat[Css.Tokens.FabMenu.ItemBetweenSpace]);
+        Assert.Equal($"var({Css.Tokens.Color.PrimaryContainer})", flat[Css.Tokens.FabMenu.ItemContainer]);
+        Assert.Equal($"var({Css.Tokens.Color.OnPrimaryContainer})", flat[Css.Tokens.FabMenu.ItemContent]);
+        Assert.Equal($"var({Css.Tokens.Typography.TitleMedium.Size})", flat[Css.Tokens.FabMenu.Label.Size]);
+        Assert.Equal($"var({Css.Tokens.Typography.TitleMedium.Weight})", flat[Css.Tokens.FabMenu.Label.Weight]);
+        Assert.Equal($"var({Css.Tokens.FabMenu.ItemHeight})", flat[Css.Tokens.FabMenu.CloseSize]);
+        Assert.Equal($"var({Css.Tokens.Spacing.S10})", flat[Css.Tokens.FabMenu.CloseIconSize]);
+        Assert.Equal($"var({Css.Tokens.Color.Primary})", flat[Css.Tokens.FabMenu.CloseContainer]);
+        Assert.Equal($"var({Css.Tokens.Color.OnPrimary})", flat[Css.Tokens.FabMenu.CloseContent]);
     }
 
     [Fact]

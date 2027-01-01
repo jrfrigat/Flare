@@ -137,11 +137,11 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
             FilledUnselectedBg = "var(--flare-color-surface-container)",
             FilledUnselectedColor = "var(--flare-color-on-surface-variant)",
         },
-        // The Expressive FAB ramp is the baseline one at the small and large steps - 40/56/96dp with
-        // 24/24/36dp glyphs - and the extended FAB ramps with it. The baseline extended FAB's 8dp
-        // icon-label gap applies from the small step; the large extended FAB draws a 36dp glyph in a
-        // 96dp container, so 30dp above and below, 28dp side insets and a 16dp gap. Its label takes
-        // headline-small where the small and medium steps take title-medium.
+        // The Expressive FAB ramp keeps the baseline 40/56/96dp containers with 24/24/36dp glyphs.
+        // Each extended step has its own redline: small (56dp) uses a 16dp/500 label, an 8dp gap and
+        // 16dp side insets; baseline (56dp) keeps label-large 14dp/500, a 12dp gap, 16dp leading and
+        // 20dp trailing; large (96dp) draws a 36dp glyph in a 96dp container, 30dp above and below,
+        // 28dp side insets, a 16dp gap and a 24dp/400 headline-small label.
         //
         // Expressive adds a fourth container, the 80dp medium FAB. FabSize is a three-step ramp
         // (small/baseline/large) that predates it; exposing the step would either rename the ramp or
@@ -149,9 +149,13 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
         // sizes. The step is therefore not exposed and this deviation is recorded in the README.
         Fab = MaterialDesign3Tokens.Design.Fab with
         {
-            Gap = "0.5rem",                      // 8dp, extended small/baseline
+            GapSm = "0.5rem",                    // 8dp, extended small
             GapLg = "1rem",                      // 16dp, extended large
+            ExtendedLeadingSpaceSm = "var(--flare-spacing-8)",
+            ExtendedTrailingSpaceSm = "var(--flare-spacing-8)",
             ExtendedPaddingBlockLg = "1.875rem", // 30dp, extended large
+            ExtendedLeadingSpaceLg = "1.75rem",  // 28dp, extended large
+            ExtendedTrailingSpaceLg = "1.75rem", // 28dp, extended large
             ExtendedPaddingInlineLg = "1.75rem", // 28dp, extended large
 
             LabelFontSm = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontFamily,
@@ -160,11 +164,11 @@ public sealed class MaterialDesign3ExpressiveTheme : ITheme
             LabelHeightSm = MaterialDesign3Tokens.Design.Typography.TitleMedium.LineHeight,
             LabelSpacingSm = MaterialDesign3Tokens.Design.Typography.TitleMedium.LetterSpacing,
 
-            LabelFontMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontFamily,
-            LabelWeightMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontWeight,
-            LabelSizeMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.FontSize,
-            LabelHeightMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.LineHeight,
-            LabelSpacingMd = MaterialDesign3Tokens.Design.Typography.TitleMedium.LetterSpacing,
+            LabelFontMd = MaterialDesign3Tokens.Design.Typography.LabelLarge.FontFamily,
+            LabelWeightMd = MaterialDesign3Tokens.Design.Typography.LabelLarge.FontWeight,
+            LabelSizeMd = MaterialDesign3Tokens.Design.Typography.LabelLarge.FontSize,
+            LabelHeightMd = MaterialDesign3Tokens.Design.Typography.LabelLarge.LineHeight,
+            LabelSpacingMd = MaterialDesign3Tokens.Design.Typography.LabelLarge.LetterSpacing,
 
             LabelFontLg = MaterialDesign3Tokens.Design.Typography.HeadlineSmall.FontFamily,
             LabelWeightLg = MaterialDesign3Tokens.Design.Typography.HeadlineSmall.FontWeight,

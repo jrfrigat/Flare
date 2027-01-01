@@ -2,12 +2,8 @@
 @inherits FlareComponentBase
 
 <div class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes" role="none">
-    @if (!string.IsNullOrEmpty(Label))
-    {
-        <span class="@Css.Classes.FabMenu.Label" aria-hidden="true">@Label</span>
-    }
     <button @ref="_element"
-            class="@Css.Classes.Button.Root @Css.Classes.Fab.Root @Css.Classes.Fab.SizeSm @Css.Classes.Fab.Surface @Css.Classes.FabMenu.Btn"
+            class="@_buttonClass"
             type="button"
             role="menuitem"
             tabindex="-1"
@@ -16,6 +12,10 @@
             @onclick="HandleClickAsync"
             @onkeydown="HandleKeyDownAsync">
         <FlareIconView Value="Icon" Class="@Css.Classes.Fab.Icon" />
+        @if (!string.IsNullOrEmpty(Label))
+        {
+            <span class="@Css.Classes.FabMenu.Label">@Label</span>
+        }
     </button>
 </div>
 
@@ -36,6 +36,10 @@
     private ElementReference _element;
 
     protected override string ComponentCssClass => Css.Classes.FabMenu.Item;
+
+    private string _buttonClass => string.IsNullOrEmpty(Label)
+        ? $"{Css.Classes.Button.Root} {Css.Classes.FabMenu.Btn} {Css.Classes.FabMenu.BtnIconOnly}"
+        : $"{Css.Classes.Button.Root} {Css.Classes.FabMenu.Btn}";
 
     /// <summary>Registers this action with the speed-dial menu for keyboard focus movement.</summary>
     protected override void OnInitialized()

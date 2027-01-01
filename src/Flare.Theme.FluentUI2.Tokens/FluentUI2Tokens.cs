@@ -407,12 +407,12 @@ public class FluentUI2Tokens
         TriggerWidthLg = "1.5rem",
         TriggerWidthXl = "1.5rem",
 
-        // Fluent: fixed 12dp chevron at every size
+        // Fluent: 12px chevron at small and medium; the large step (and the Xl extension) uses 16px.
         CaretSizeXs = "0.75rem",
         CaretSizeSm = "0.75rem",
         CaretSizeMd = "0.75rem",
-        CaretSizeLg = "0.75rem",
-        CaretSizeXl = "0.75rem",
+        CaretSizeLg = "1rem",
+        CaretSizeXl = "1rem",
 
         // Main: outer LEFT edges = Button radius (passthrough), inner joints - sharp 0 (Fluent)
         MainRadiusXs = new() { TopLeft = "var(--flare-btn-radius-xs-top-left)", BottomLeft = "var(--flare-btn-radius-xs-bottom-left)", TopRight = "0px", BottomRight = "0px" },
@@ -435,8 +435,8 @@ public class FluentUI2Tokens
         CaretSizeXs = "0.75rem",
         CaretSizeSm = "0.75rem",
         CaretSizeMd = "0.75rem",
-        CaretSizeLg = "0.75rem",
-        CaretSizeXl = "0.75rem",
+        CaretSizeLg = "1rem",
+        CaretSizeXl = "1rem",
     };
 
     // Toggle: currently = MD3 defaults (Fluent-specific sizes/shape - an open decision in the spec).
@@ -1590,6 +1590,7 @@ public class FluentUI2Tokens
         MenuButton = MenuButton,
         ToggleButton = ToggleButton,
         Fab = Fab,
+        FabMenu = new FabMenuTokens { ItemHiddenScale = "0.4" },
         Menu = Menu,
         List = List,
         Accordion = Accordion,

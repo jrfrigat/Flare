@@ -51,7 +51,7 @@ public sealed class FabSpecTests(BrowserFixture fixture) : IClassFixture<Browser
         AssertClose(56, boxes[16]);
         AssertClose(16, boxes[17]);
         AssertClose(16, boxes[18]);
-        AssertClose(8, boxes[19]);
+        AssertClose(12, boxes[19]);   // baseline icon-label gap
 
         // Extended large: 36dp glyph plus 30dp block padding, 28dp insets and a 16dp gap.
         AssertClose(96, boxes[21]);
@@ -68,10 +68,126 @@ public sealed class FabSpecTests(BrowserFixture fixture) : IClassFixture<Browser
               .flat()
             """);
 
-        AssertClose(16, labels[0]);   // title-medium
+        AssertClose(14, labels[0]);   // label-large, baseline
         AssertClose(500, labels[1]);
         AssertClose(24, labels[2]);   // headline-small
         AssertClose(400, labels[3]);
+
+        // Extended small and baseline insets, and an extended FAB with no icon keeps the redline height.
+        var insets = await page.EvaluateAsync<double[]>("""
+            () => ['#fab-ext-sm', '#fab-ext-md', '#fab-ext-md-noicon']
+              .map(s => {
+                const el = document.querySelector(s);
+                const cs = getComputedStyle(el);
+                return [el.getBoundingClientRect().height, parseFloat(cs.paddingLeft), parseFloat(cs.paddingRight), parseFloat(cs.columnGap)];
+              })
+              .flat()
+            """);
+        AssertClose(56, insets[0]);
+        AssertClose(16, insets[1]);
+        AssertClose(16, insets[2]);
+        AssertClose(8, insets[3]);    // small gap
+        AssertClose(56, insets[4]);
+        AssertClose(16, insets[5]);
+        AssertClose(20, insets[6]);   // baseline trailing
+        AssertClose(12, insets[7]);   // baseline gap
+        AssertClose(56, insets[8]);   // no-icon extended FAB keeps the 56dp height
+        AssertClose(16, insets[9]);
+        AssertClose(20, insets[10]);
+
+        var smallLabel = await page.EvaluateAsync<double[]>("""
+            () => { const cs = getComputedStyle(document.querySelector('#fab-ext-sm .flare-fab__label')); return [parseFloat(cs.fontSize), parseFloat(cs.fontWeight)]; }
+            """);
+        AssertClose(16, smallLabel[0]);   // title-medium, small extended
+        AssertClose(500, smallLabel[1]);
+    }
+
+    [Fact]
+    public async Task FabMenuActionItemsAndCloseButtonFollowTheSpec()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        await page.SetViewportSizeAsync(800, 720);
+        await page.GotoAsync($"{fixture.BaseUrl}/fab-spec");
+        await page.WaitForSelectorAsync("#fab-menu-spec");
+        await BrowserReady.WaitAsync(page);
+
+        await page.Locator("#fab-menu-spec").ClickAsync();
+        await page.WaitForSelectorAsync(".flare-fab-menu__list--open");
+        await page.WaitForFunctionAsync("""
+            () => {
+                const el = document.querySelector('#fab-menu-action .flare-fab-menu__item');
+                return el && getComputedStyle(el).transform === 'none';
+            }
+            """);
+
+        var values = await page.EvaluateAsync<double[]>("""
+            () => {
+                const action = document.querySelector('#fab-menu-action button[role=menuitem]');
+                const acs = getComputedStyle(action);
+                const label = action.querySelector('.flare-fab-menu__label');
+                const lcs = getComputedStyle(label);
+                const icon = action.querySelector('.flare-icon');
+                const ics = getComputedStyle(icon);
+                const close = document.querySelector('#fab-menu-spec');
+                const ccs = getComputedStyle(close);
+                const cicon = close.querySelector('.flare-icon');
+                const cics = getComputedStyle(cicon);
+                const rect = action.getBoundingClientRect();
+                const crect = close.getBoundingClientRect();
+                return [
+                    rect.height,
+                    parseFloat(acs.paddingLeft),
+                    parseFloat(acs.paddingRight),
+                    parseFloat(acs.columnGap),
+                    parseFloat(acs.borderTopLeftRadius),
+                    parseFloat(lcs.fontSize),
+                    parseFloat(lcs.fontWeight),
+                    parseFloat(ics.fontSize),
+                    crect.width,
+                    crect.height,
+                    parseFloat(cics.fontSize),
+                    parseFloat(ccs.borderTopLeftRadius),
+                ];
+            }
+            """);
+
+        AssertClose(56, values[0]);       // action container height
+        AssertClose(24, values[1]);       // leading space
+        AssertClose(24, values[2]);       // trailing space
+        AssertClose(8, values[3]);        // icon-label space
+        AssertClose(28, values[4]);       // circular pill
+        AssertClose(16, values[5]);       // label text
+        AssertClose(500, values[6]);
+        AssertClose(24, values[7]);       // action icon
+        AssertClose(56, values[8]);       // close button
+        AssertClose(56, values[9]);
+        AssertClose(20, values[10]);      // close icon
+        AssertClose(28, values[11]);
+
+        // Paint resolves from the primary-container and primary roles.
+        var colors = await page.EvaluateAsync<bool>("""
+            () => {
+                const action = document.querySelector('#fab-menu-action button[role=menuitem]');
+                const close = document.querySelector('#fab-menu-spec');
+                const probe = document.createElement('span');
+                action.appendChild(probe);
+                probe.style.color = 'var(--flare-color-primary-container)';
+                const itemBg = getComputedStyle(probe).color;
+                probe.style.color = 'var(--flare-color-on-primary-container)';
+                const itemFg = getComputedStyle(probe).color;
+                probe.style.color = 'var(--flare-color-primary)';
+                const closeBg = getComputedStyle(probe).color;
+                probe.style.color = 'var(--flare-color-on-primary)';
+                const closeFg = getComputedStyle(probe).color;
+                probe.remove();
+                const acs = getComputedStyle(action);
+                const ccs = getComputedStyle(close);
+                return acs.backgroundColor === itemBg && acs.color === itemFg
+                    && ccs.backgroundColor === closeBg && ccs.color === closeFg;
+            }
+            """);
+        Assert.True(colors, "FAB menu actions use primary-container and the close button uses primary");
     }
 
     [Fact]

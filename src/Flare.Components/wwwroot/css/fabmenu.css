@@ -1,6 +1,6 @@
 /* FAB speed-dial menu - a FlareFloatingActionButton with a child FlareFloatingActionMenu.
-   The trigger and actions reuse the themed .flare-fab styling (theme-driven shape)
-   instead of hardcoded circles. */
+   The trigger is the themed FAB; while open it becomes the primary close button. Each action is
+   a primary-container pill carrying its own icon and label. */
 
 .flare-fab-menu {
     position: relative;
@@ -21,6 +21,26 @@
     transform: rotate(45deg);
 }
 
+/* The open trigger becomes the FAB menu's primary close button: a 56dp primary container with a
+   20dp glyph. Two classes so it outranks the trigger's size and extended rules. */
+.flare-fab.flare-fab--menu-open {
+    inline-size: var(--flare-fab-menu-close-size);
+    block-size: var(--flare-fab-menu-close-size);
+    height: var(--flare-fab-menu-close-size);
+    min-block-size: var(--flare-fab-menu-close-size);
+    padding: 0;
+    gap: 0;
+    border-radius: calc(var(--flare-fab-menu-close-size) / 2);
+    --_flare-btn-container: var(--flare-fab-menu-close-container);
+    --_flare-btn-content: var(--flare-fab-menu-close-content);
+    --_flare-icon-size: var(--flare-fab-menu-close-icon-size);
+    background-color: var(--_flare-btn-container);
+    color: var(--_flare-btn-content);
+}
+.flare-fab--menu-open .flare-fab__label {
+    display: none;
+}
+
 /* Action list (FlareFloatingActionMenu). The overlay engine places it as a fixed panel in the top
    layer, so it leaves any ancestor that clips its trigger. The resting rules below only cover the
    frame before that placement lands (and a standalone render with no FAB to anchor to); the engine's
@@ -29,7 +49,7 @@
 .flare-fab-menu__list {
     position: absolute;
     display: flex;
-    gap: var(--flare-spacing-6);
+    gap: var(--flare-fab-menu-item-between-space);
     margin: 0;
     /* No wider than the room the engine publishes (the viewport minus its edge margin). A long label
        wraps instead of pushing the panel off the screen; the theme decides how much air the edge
@@ -85,11 +105,11 @@
 
 /* Items animate in when the list is open */
 .flare-fab-menu__item {
-    display: flex;
-    align-items: center;
-    gap: var(--flare-spacing-4);
+    display: inline-flex;
+    max-inline-size: 100%;
+    min-inline-size: 0;
     opacity: 0;
-    transform: scale(0.4);
+    transform: scale(var(--flare-fab-menu-item-hidden-scale));
     pointer-events: none;
     transition: opacity var(--flare-motion-duration-state-change),
                 transform var(--flare-motion-duration-small-move) var(--flare-motion-easing-decelerate);
@@ -109,25 +129,62 @@
     pointer-events: auto;
 }
 
-/* Horizontal 'right' direction places the label after the button - keep it readable */
-.flare-fab-menu__list--right .flare-fab-menu__item { flex-direction: row-reverse; }
-
-/* Action label chip. A long label wraps inside the width the engine allows the list instead of
-   running past the edge of the screen. */
-.flare-fab-menu__label {
-    font-family: var(--flare-typescale-label-large-font);
-    font-size: var(--flare-typescale-label-large-size);
-    background: var(--flare-color-inverse-surface);
-    color: var(--flare-color-inverse-on-surface);
-    padding: var(--flare-spacing-2) var(--flare-spacing-5);
-    border-radius: var(--flare-shape-extra-small);
-    white-space: normal;
-    overflow-wrap: anywhere;
-    box-shadow: var(--flare-elevation-1);
+/* Action item: a 56dp primary-container pill with the icon and label inside. Two classes so it
+   outranks .flare-btn's fixed height and per-corner radius rules. */
+.flare-fab-menu__btn.flare-btn {
+    justify-content: flex-start;
+    height: auto;
+    min-block-size: var(--flare-fab-menu-item-height);
+    max-inline-size: 100%;
+    padding-block: 0;
+    padding-inline: var(--flare-fab-menu-item-leading-space) var(--flare-fab-menu-item-trailing-space);
+    gap: var(--flare-fab-menu-item-gap);
+    border: none;
+    border-radius: calc(var(--flare-fab-menu-item-height) / 2);
+    --_flare-btn-container: var(--flare-fab-menu-item-container);
+    --_flare-btn-content: var(--flare-fab-menu-item-content);
+    --_flare-icon-size: var(--flare-fab-menu-item-icon-size);
+    background-color: var(--_flare-btn-container);
+    color: var(--_flare-btn-content);
+    box-shadow: var(--flare-fab-menu-item-shadow);
+    font-family: var(--flare-fab-menu-label-font);
+    font-size: var(--flare-fab-menu-label-size);
+    font-weight: var(--flare-fab-menu-label-weight);
+    line-height: var(--flare-fab-menu-label-height);
+    letter-spacing: var(--flare-fab-menu-label-spacing);
+    text-align: start;
 }
 
-/* Small action FAB inherits themed .flare-fab / .flare-fab--sm, glyph size included - it reads the small
-   FAB icon token through .flare-fab--sm rather than a literal of its own. */
+.flare-fab-menu__btn.flare-btn:hover {
+    box-shadow: var(--flare-fab-menu-item-hover-shadow);
+}
+
+.flare-fab-menu__btn.flare-btn:where(:disabled, [disabled]) {
+    background-color: color-mix(in srgb, var(--flare-btn-disabled-container) var(--flare-btn-disabled-repaint), var(--flare-fab-menu-item-container));
+    color: color-mix(in srgb, var(--flare-btn-disabled-content) var(--flare-btn-disabled-repaint), var(--flare-fab-menu-item-content));
+}
+
+.flare-fab-menu__btn--icon-only.flare-btn {
+    justify-content: center;
+    inline-size: var(--flare-fab-menu-item-height);
+    aspect-ratio: 1;
+    padding-inline: 0;
+}
+
 .flare-fab-menu__btn .flare-fab__icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Action label: inherits the action's typography and colour and wraps inside the width the engine
+   allows the list instead of running past the edge of the screen. */
+.flare-fab-menu__label {
+    display: block;
+    min-inline-size: 0;
+    color: inherit;
+    font: inherit;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }

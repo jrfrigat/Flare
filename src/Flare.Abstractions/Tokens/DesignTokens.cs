@@ -56,6 +56,8 @@ public sealed record DesignTokens
     public required ToggleButtonTokens ToggleButton { get; init; }
     /// <summary>Fab token.</summary>
     public required FabTokens Fab { get; init; }
+    /// <summary>FAB menu token.</summary>
+    public required FabMenuTokens FabMenu { get; init; }
     /// <summary>Menu token.</summary>
     public required MenuTokens Menu { get; init; }
     /// <summary>List token.</summary>

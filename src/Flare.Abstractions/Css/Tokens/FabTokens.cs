@@ -27,12 +27,26 @@ public static class Fab
 
     /// <summary>CSS custom-property name for the gap token.</summary>
     public const string Gap = "--flare-fab-gap";
+    /// <summary>CSS custom-property name for the small extended FAB's gap token.</summary>
+    public const string GapSm = "--flare-fab-gap-sm";
     /// <summary>CSS custom-property name for the large extended FAB's gap token.</summary>
     public const string GapLg = "--flare-fab-gap-lg";
     /// <summary>CSS custom-property name for the extended FAB's block padding.</summary>
     public const string ExtendedPaddingBlock = "--flare-fab-extended-padding-block";
     /// <summary>CSS custom-property name for the extended FAB's inline padding.</summary>
     public const string ExtendedPaddingInline = "--flare-fab-extended-padding-inline";
+    /// <summary>CSS custom-property name for the extended FAB's leading inset.</summary>
+    public const string ExtendedLeadingSpace = "--flare-fab-extended-leading-space";
+    /// <summary>CSS custom-property name for the extended FAB's trailing inset.</summary>
+    public const string ExtendedTrailingSpace = "--flare-fab-extended-trailing-space";
+    /// <summary>CSS custom-property name for the small extended FAB's leading inset.</summary>
+    public const string ExtendedLeadingSpaceSm = "--flare-fab-extended-leading-space-sm";
+    /// <summary>CSS custom-property name for the small extended FAB's trailing inset.</summary>
+    public const string ExtendedTrailingSpaceSm = "--flare-fab-extended-trailing-space-sm";
+    /// <summary>CSS custom-property name for the large extended FAB's leading inset.</summary>
+    public const string ExtendedLeadingSpaceLg = "--flare-fab-extended-leading-space-lg";
+    /// <summary>CSS custom-property name for the large extended FAB's trailing inset.</summary>
+    public const string ExtendedTrailingSpaceLg = "--flare-fab-extended-trailing-space-lg";
     /// <summary>CSS custom-property name for the large extended FAB's block padding.</summary>
     public const string ExtendedPaddingBlockLg = "--flare-fab-extended-padding-block-lg";
     /// <summary>CSS custom-property name for the large extended FAB's inline padding.</summary>

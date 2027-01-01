@@ -7,6 +7,8 @@ public static class Button
 {
     /// <summary>CSS custom-property name for the loading opacity token.</summary>
     public const string LoadingOpacity = "--flare-btn-loading-opacity";
+    /// <summary>CSS custom-property name for the loading spinner stroke width.</summary>
+    public const string SpinnerWidth = "--flare-btn-spinner-width";
     /// <summary>Fallback container corner radius for buttons that do not set a per-size radius.</summary>
     public const string ContainerRadius = "--flare-btn-radius";
     /// <summary>Minimum inline size of a labelled standalone button; icon-only and composite controls ignore it.</summary>
@@ -27,6 +29,20 @@ public static class Button
         public const string Lg = "--flare-btn-min-width-lg";
         /// <summary>CSS custom-property name for the xl token.</summary>
         public const string Xl = "--flare-btn-min-width-xl";
+    }
+    /// <summary>Negative inline offset used by edge alignment, per size.</summary>
+    public static class EdgeOffset
+    {
+        /// <summary>CSS custom-property name for the xs edge offset.</summary>
+        public const string Xs = "--flare-btn-edge-offset-xs";
+        /// <summary>CSS custom-property name for the sm edge offset.</summary>
+        public const string Sm = "--flare-btn-edge-offset-sm";
+        /// <summary>CSS custom-property name for the md edge offset.</summary>
+        public const string Md = "--flare-btn-edge-offset-md";
+        /// <summary>CSS custom-property name for the lg edge offset.</summary>
+        public const string Lg = "--flare-btn-edge-offset-lg";
+        /// <summary>CSS custom-property name for the xl edge offset.</summary>
+        public const string Xl = "--flare-btn-edge-offset-xl";
     }
     /// <summary>Inline padding of a text button, per size. Separate from <see cref="PaddingInline"/>
     /// because a text button has no container to balance, so a language usually sets it tighter.</summary>

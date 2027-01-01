@@ -45,12 +45,34 @@ public class FlareFabMenuTests : FlareTestContext
     }
 
     [Fact]
-    public void RendersActionItem_AsSmallFab()
+    public void RendersActionItem_AsPrimaryPillWithItsLabelInside()
     {
         var cut = RenderFabMenu();
 
         Assert.NotEmpty(cut.FindAll($".{Css.Classes.FabMenu.Item}"));
-        Assert.NotEmpty(cut.FindAll($"button.{Css.Classes.FabMenu.Btn}.{Css.Classes.Fab.SizeSm}"));
+        var button = cut.Find($"button.{Css.Classes.FabMenu.Btn}");
+        Assert.Contains(Css.Classes.Button.Root, button.ClassName);
+        Assert.DoesNotContain(Css.Classes.Fab.Root, button.ClassList);
+        Assert.DoesNotContain(Css.Classes.Fab.Surface, button.ClassList);
+        Assert.DoesNotContain(Css.Classes.Fab.SizeSm, button.ClassList);
+        Assert.Contains("Edit", button.QuerySelector($".{Css.Classes.FabMenu.Label}")!.TextContent);
+    }
+
+    [Fact]
+    public void ActionItemWithoutLabel_IsIconOnly()
+    {
+        var cut = Render<FlareFloatingActionButton>(p => p
+            .Add(x => x.AriaLabel, "Actions")
+            .Add(x => x.Position, FabPosition.Static)
+            .AddChildContent<FlareFloatingActionMenu>(menu => menu
+                .AddChildContent<FlareFloatingActionMenuItem>(item => item
+                    .Add(i => i.Icon, FlareIcons.Edit)
+                    .Add(i => i.AriaLabel, "Edit"))));
+
+        var button = cut.Find($"button.{Css.Classes.FabMenu.Btn}");
+        Assert.Contains(Css.Classes.FabMenu.BtnIconOnly, button.ClassName);
+        Assert.Equal("Edit", button.GetAttribute("aria-label"));
+        Assert.Empty(button.QuerySelectorAll($".{Css.Classes.FabMenu.Label}"));
     }
 
     [Fact]

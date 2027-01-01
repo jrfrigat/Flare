@@ -83,6 +83,31 @@ public class FlareFloatingActionButtonTests : FlareTestContext
     }
 
     [Fact]
+    public void RendersAnchorBottomLeft()
+    {
+        var cut = Render<FlareFloatingActionButton>(p => p
+            .Add(x => x.Position, FabPosition.BottomLeft));
+
+        Assert.NotEmpty(cut.FindAll($".{Css.Classes.Fab.AnchorBottomLeft}"));
+    }
+
+    [Fact]
+    public void OpenMenuTrigger_MorphsToCloseButton()
+    {
+        var cut = Render<FlareFloatingActionButton>(p => p
+            .Add(x => x.AriaLabel, "Actions")
+            .Add(x => x.Position, FabPosition.Static)
+            .Add(x => x.IconContent, (Microsoft.AspNetCore.Components.RenderFragment)(b => b.AddContent(0, "plus")))
+            .AddChildContent<FlareFloatingActionMenu>(menu => menu
+                .AddChildContent<FlareFloatingActionMenuItem>(item => item.Add(i => i.Label, "Edit"))));
+
+        cut.Find($"button.{Css.Classes.Fab.Root}").Click();
+
+        var trigger = cut.Find($"button.{Css.Classes.Fab.Root}");
+        Assert.Contains(Css.Classes.FabMenu.TriggerOpen, trigger.ClassName);
+    }
+
+    [Fact]
     public void RendersLabelSlot()
     {
         var cut = Render<FlareFloatingActionButton>(p => p

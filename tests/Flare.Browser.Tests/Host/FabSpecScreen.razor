@@ -18,5 +18,15 @@
         <FlareFloatingActionButton id="fab-ext-lg" Position="FabPosition.Static" Size="FabSize.Lg" Label="Edit" AriaLabel="Edit large">
             <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
         </FlareFloatingActionButton>
+        <FlareFloatingActionButton id="fab-ext-md-noicon" Position="FabPosition.Static" Size="FabSize.Md" Label="Edit" AriaLabel="Edit without icon" />
+        <FlareFloatingActionButton id="fab-ext-sm" Position="FabPosition.Static" Size="FabSize.Sm" Label="Edit" AriaLabel="Edit small">
+            <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
+        </FlareFloatingActionButton>
+        <FlareFloatingActionButton id="fab-menu-spec" Position="FabPosition.Static" AriaLabel="Actions">
+            <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
+            <FlareFloatingActionMenu Placement="Placement.Bottom">
+                <FlareFloatingActionMenuItem id="fab-menu-action" Label="Edit" />
+            </FlareFloatingActionMenu>
+        </FlareFloatingActionButton>
     </FlareStack>
 </FlareThemeProvider>

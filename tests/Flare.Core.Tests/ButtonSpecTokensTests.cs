@@ -420,7 +420,11 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal("1px", flat[Css.Tokens.SplitButton.Gap]);
         Assert.Equal("1.5rem", flat[Css.Tokens.SplitButton.TriggerWidth.Md]);
         Assert.Equal("1.5rem", flat[Css.Tokens.SplitButton.TriggerWidth.Xl]);
+        Assert.Equal("0.75rem", flat[Css.Tokens.SplitButton.CaretSize.Sm]);
         Assert.Equal("0.75rem", flat[Css.Tokens.SplitButton.CaretSize.Md]);
+        Assert.Equal("1rem", flat[Css.Tokens.SplitButton.CaretSize.Lg]);          // large 16px
+        Assert.Equal("1rem", flat[Css.Tokens.SplitButton.CaretSize.Xl]);
+        Assert.Equal("1rem", flat[Css.Tokens.MenuButton.CaretSize.Lg]);
         Assert.Equal("0px", flat[Css.Tokens.SplitButton.MainRadius.MdTopRight]);
         Assert.Equal("0px", flat[Css.Tokens.SplitButton.TriggerRadius.MdTopLeft]);
         Assert.Equal($"var({Css.Tokens.Button.Radius.MdTopLeft})", flat[Css.Tokens.SplitButton.MainRadius.MdTopLeft]);
@@ -488,5 +492,17 @@ public sealed class ButtonSpecTokensTests
         Assert.Equal($"var({Css.Tokens.Color.Secondary})", flat[Css.Tokens.Button.Toggle.TonalSelectedBg]);
         Assert.Equal($"var({Css.Tokens.Color.SecondaryContainer})", flat[Css.Tokens.Button.Toggle.TonalUnselectedBg]);
         Assert.Equal($"var({Css.Tokens.Color.SurfaceContainer})", flat[Css.Tokens.Button.Toggle.FilledUnselectedBg]);
+    }
+
+    [Fact]
+    public void ButtonEdgeOffsetAndSpinnerWidthFollowTheButtonTokens()
+    {
+        var flat = new MaterialDesign3Theme().Design.FlattenDesign();
+
+        Assert.Equal($"calc((var({Css.Tokens.Button.IconOnlySize.Md}) - var({Css.Tokens.Button.IconOnlyIconSize.Md})) / 2)",
+            flat[Css.Tokens.Button.EdgeOffset.Md]);
+        Assert.Equal($"calc((var({Css.Tokens.Button.IconOnlySize.Sm}) - var({Css.Tokens.Button.IconOnlyIconSize.Sm})) / 2)",
+            flat[Css.Tokens.Button.EdgeOffset.Sm]);
+        Assert.Equal($"calc(var({Css.Tokens.Border.Width}) * 2)", flat[Css.Tokens.Button.SpinnerWidth]);
     }
 }

@@ -14,6 +14,8 @@ public sealed record ButtonTokens
 {
     /// <summary>Opacity of the whole button while it is loading, dimming it behind the spinner.</summary>
     [CssVar(Button.LoadingOpacity)] public required string LoadingOpacity { get; init; }
+    /// <summary>Stroke width of the loading spinner ring.</summary>
+    [CssVar(Button.SpinnerWidth)] public string SpinnerWidth { get; init; } = $"calc({Var(Css.Tokens.Border.Width)} * 2)";
     /// <summary>Fallback container corner radius for buttons that do not set a per-size radius.</summary>
     [CssVar(Button.ContainerRadius)] public string ContainerRadius { get; init; } = Var(Css.Tokens.Shape.Full);
     /// <summary>Minimum inline size of a labelled standalone button. Icon-only buttons and the buttons
@@ -31,6 +33,19 @@ public sealed record ButtonTokens
     [CssVar(Button.MinWidthBySize.Lg)] public string MinWidthLg { get; init; } = Var(Css.Tokens.Button.MinWidth);
     /// <summary>Minimum inline size at the xl size. Defaults to <see cref="MinWidth"/>.</summary>
     [CssVar(Button.MinWidthBySize.Xl)] public string MinWidthXl { get; init; } = Var(Css.Tokens.Button.MinWidth);
+
+    /// <summary>Negative inline offset of an edge-aligned icon/toggle button at the xs size. Defaults to
+    /// the centred space around its glyph so the glyph lines up with adjacent content; a theme may set
+    /// its own optical inset.</summary>
+    [CssVar(Button.EdgeOffset.Xs)] public string EdgeOffsetXs { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Xs)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Xs)}) / 2)";
+    /// <summary>Negative inline offset of an edge-aligned icon/toggle button at the sm size.</summary>
+    [CssVar(Button.EdgeOffset.Sm)] public string EdgeOffsetSm { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Sm)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Sm)}) / 2)";
+    /// <summary>Negative inline offset of an edge-aligned icon/toggle button at the md size.</summary>
+    [CssVar(Button.EdgeOffset.Md)] public string EdgeOffsetMd { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Md)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Md)}) / 2)";
+    /// <summary>Negative inline offset of an edge-aligned icon/toggle button at the lg size.</summary>
+    [CssVar(Button.EdgeOffset.Lg)] public string EdgeOffsetLg { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Lg)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Lg)}) / 2)";
+    /// <summary>Negative inline offset of an edge-aligned icon/toggle button at the xl size.</summary>
+    [CssVar(Button.EdgeOffset.Xl)] public string EdgeOffsetXl { get; init; } = $"calc(({Var(Css.Tokens.Button.IconOnlySize.Xl)} - {Var(Css.Tokens.Button.IconOnlyIconSize.Xl)}) / 2)";
     // A text button has no container to sit inside, so a language usually hugs its label more tightly
     // than the contained variants do. It is a ladder rather than one value for the same reason
     // PaddingInline is: the tightening that reads right beside a small label is cramped beside a

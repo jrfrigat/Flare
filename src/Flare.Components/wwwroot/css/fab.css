@@ -19,9 +19,9 @@
     background-color: var(--_flare-btn-container);
     color: var(--_flare-btn-content);
     box-shadow: var(--flare-fab-shadow);
-    font-family: var(--flare-typescale-label-large-font);
-    font-size: var(--flare-typescale-label-large-size);
-    font-weight: var(--flare-typescale-label-large-weight);
+    font-family: var(--flare-fab-label-md-font);
+    font-size: var(--flare-fab-label-md-size);
+    font-weight: var(--flare-fab-label-md-weight);
 }
 
     /* Elevation lift on hover (FAB-specific; the hover state layer + transition come from .flare-btn). */
@@ -57,24 +57,36 @@
     border-radius: var(--flare-fab-radius-lg);
 }
 
-/* An extended FAB takes its own padding: with the icon it sets the height the language's redline
-   states, independently of the circular step the size class chose. Placed after the size classes so
-   it wins without a more specific selector. */
+/* An extended FAB takes its own insets: the language's redline states the leading and trailing
+   space separately, independently of the circular step the size class chose. Placed after the size
+   classes so it wins without a more specific selector. The minimum block size is the redline height
+   (glyph plus block padding), so a label without an icon still reaches it instead of collapsing to
+   the label's line box. */
 .flare-fab--extended {
-    padding: var(--flare-fab-extended-padding-block) var(--flare-fab-extended-padding-inline);
+    padding-block: var(--flare-fab-extended-padding-block);
+    padding-inline-start: var(--flare-fab-extended-leading-space);
+    padding-inline-end: var(--flare-fab-extended-trailing-space);
+    min-block-size: calc(var(--flare-fab-extended-padding-block) * 2 + var(--_flare-icon-size, var(--flare-fab-icon-size-md)));
 }
 
 /* The large extended FAB is its own redline: a 96dp container with wider insets and a larger gap
-   around its 36dp glyph. The small and medium steps share the extended padding above. */
+   around its 36dp glyph. */
 .flare-fab--lg.flare-fab--extended {
     gap: var(--flare-fab-gap-lg);
-    padding: var(--flare-fab-extended-padding-block-lg) var(--flare-fab-extended-padding-inline-lg);
+    padding-block: var(--flare-fab-extended-padding-block-lg);
+    padding-inline-start: var(--flare-fab-extended-leading-space-lg);
+    padding-inline-end: var(--flare-fab-extended-trailing-space-lg);
+    min-block-size: calc(var(--flare-fab-extended-padding-block-lg) * 2 + var(--_flare-icon-size, var(--flare-fab-icon-size-lg)));
 }
 
 /* An extended FAB at the small step is still the 56dp extended container (the shared padding around
    a 24dp glyph), not the 40dp small square FAB, so it draws the baseline corner rather than the
-   small step's tighter one. */
+   small step's tighter one. Its gap and insets have their own small-step tokens. */
 .flare-fab--sm.flare-fab--extended {
+    gap: var(--flare-fab-gap-sm);
+    padding-block: var(--flare-fab-extended-padding-block);
+    padding-inline-start: var(--flare-fab-extended-leading-space-sm);
+    padding-inline-end: var(--flare-fab-extended-trailing-space-sm);
     border-radius: var(--flare-fab-radius-md);
 }
 
