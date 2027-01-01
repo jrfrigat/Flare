@@ -11,6 +11,8 @@
 </FlareStack>
 
 @code {
+    public enum ContactTopic { Support, Sales, Billing }
+
     public class ContactForm
     {
         [FlareFormField(Label = "First Name", Order = 1)]
@@ -22,7 +24,16 @@
         [FlareFormField(Label = "Email", Placeholder = "you@example.com", Order = 3)]
         public string Email { get; set; } = "";
 
-        [FlareFormField(Label = "Subscribe to newsletter", Order = 4)]
+        [FlareFormField(Label = "Age", Order = 4)]
+        public int Age { get; set; } = 30;
+
+        [FlareFormField(Label = "Topic", Order = 5)]
+        public ContactTopic Topic { get; set; }
+
+        [FlareFormField(Label = "Preferred date", Order = 6)]
+        public DateOnly? PreferredDate { get; set; }
+
+        [FlareFormField(Label = "Subscribe to newsletter", Order = 7)]
         public bool Subscribe { get; set; }
     }
 

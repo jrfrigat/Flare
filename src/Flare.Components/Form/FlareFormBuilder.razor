@@ -1,24 +1,36 @@
 @namespace Flare.Components
 @typeparam TModel where TModel : new()
 @inherits FlareLocalizedComponentBase
+@using System.Diagnostics.CodeAnalysis
+@using System.Linq.Expressions
 @using System.Reflection
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Rendering
 
 <div class="@BuildCssClass()" style="@Style" @attributes="AdditionalAttributes">
-    <EditForm Model="@Model" OnValidSubmit="HandleValidSubmit">
+    <EditForm Model="@Model" OnValidSubmit="HandleValidSubmit" OnInvalidSubmit="HandleInvalidSubmit">
         <DataAnnotationsValidator />
-        @foreach (var field in _fields)
-        {
-            <div class="@Css.Classes.Formbuilder.Field">
-                @RenderField(field)
-            </div>
-        }
-        <div class="@Css.Classes.Formbuilder.Actions">
-            <FlareButton Type="@ButtonType.Submit" Variant="ButtonVariant.Filled">@(SubmitLabel ?? CoreText["FormBuilder_Submit"])</FlareButton>
-            @if (ShowReset)
+        <CascadingValue Value="_fieldRegistry" IsFixed>
+            @if (ShowValidationSummary)
             {
-                <FlareButton Type="@ButtonType.Reset" Variant="ButtonVariant.Outlined" OnClick="ResetForm">@(ResetLabel ?? CoreText["FormBuilder_Reset"])</FlareButton>
+                <FlareValidationSummary />
             }
-        </div>
+            @for (var i = 0; i < _fields.Count; i++)
+            {
+                var field = _fields[i];
+                var index = i;
+                <div class="@Css.Classes.Formbuilder.Field">
+                    @RenderField(field, index)
+                </div>
+            }
+            <div class="@Css.Classes.Formbuilder.Actions">
+                <FlareButton Type="@ButtonType.Submit" Variant="ButtonVariant.Filled">@(SubmitLabel ?? CoreText["FormBuilder_Submit"])</FlareButton>
+                @if (ShowReset)
+                {
+                    <FlareButton Type="@ButtonType.Reset" Variant="ButtonVariant.Outlined" OnClick="ResetForm">@(ResetLabel ?? CoreText["FormBuilder_Reset"])</FlareButton>
+                }
+            </div>
+        </CascadingValue>
     </EditForm>
 </div>
 
@@ -30,20 +42,50 @@
     [Parameter] public EventCallback<TModel> ModelChanged { get; set; }
     /// <summary>Callback raised after the form passes validation.</summary>
     [Parameter] public EventCallback<TModel> OnValidSubmit { get; set; }
+    /// <summary>Callback raised when a submit fails validation, carrying the form's edit context.</summary>
+    [Parameter] public EventCallback<EditContext> OnInvalidSubmit { get; set; }
     /// <summary>Label text for the form submit button. When null, falls back to the localizer key FormBuilder_Submit.</summary>
     [Parameter] public string? SubmitLabel { get; set; }
     /// <summary>Label text for the form reset button. When null, falls back to the localizer key FormBuilder_Reset.</summary>
     [Parameter] public string? ResetLabel { get; set; }
     /// <summary>Shows a reset button alongside the submit button.</summary>
     [Parameter] public bool ShowReset { get; set; } = true;
+    /// <summary>Shows the validation summary above the generated fields when validation fails.</summary>
+    [Parameter] public bool ShowValidationSummary { get; set; } = true;
 
     protected override string ComponentCssClass => Css.Classes.Formbuilder.Root;
 
     private IReadOnlyList<FormFieldMeta> _fields = [];
+    private Action<RenderTreeBuilder, FormFieldMeta, int>[] _renderers = [];
+    private LambdaExpression[] _forExpressions = [];
+    private TModel? _expressionModel;
+    private TModel? _registeredModel;
+    private readonly Dictionary<FieldIdentifier, string> _fieldRegistry = [];
 
+    [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "The model's written property types choose their typed field components; NativeAOT apps keep those model types.")]
     protected override void OnInitialized()
     {
         _fields = FormFieldMetaCache.GetOrBuild(typeof(TModel), static _ => BuildFields(typeof(TModel)));
+        _renderers = new Action<RenderTreeBuilder, FormFieldMeta, int>[_fields.Count];
+        _forExpressions = new LambdaExpression[_fields.Count];
+        _registeredModel = Model;
+        var renderMethod = typeof(FlareFormBuilder<TModel>).GetMethod(
+            nameof(RenderTypedField), BindingFlags.Instance | BindingFlags.NonPublic)!;
+        for (var i = 0; i < _fields.Count; i++)
+        {
+            var closed = renderMethod.MakeGenericMethod(_fields[i].Property.PropertyType);
+            _renderers[i] = closed.CreateDelegate<Action<RenderTreeBuilder, FormFieldMeta, int>>(this);
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        if (!ReferenceEquals(_registeredModel, Model))
+        {
+            _registeredModel = Model;
+            _fieldRegistry.Clear();
+        }
     }
 
     private static IReadOnlyList<FormFieldMeta> BuildFields(
@@ -71,12 +113,17 @@
     {
         var underlying = Nullable.GetUnderlyingType(t) ?? t;
         if (underlying == typeof(bool)) return FormFieldType.Bool;
-        if (underlying == typeof(DateTime) || underlying == typeof(DateOnly)) return FormFieldType.Date;
+        if (underlying == typeof(DateTime) || underlying == typeof(DateTimeOffset) || underlying == typeof(DateOnly))
+            return FormFieldType.Date;
         if (underlying.IsEnum) return FormFieldType.Enum;
-        if (underlying == typeof(int) || underlying == typeof(long) || underlying == typeof(double) || underlying == typeof(float) || underlying == typeof(decimal))
-            return FormFieldType.Number;
+        if (IsNumeric(underlying)) return FormFieldType.Number;
         return FormFieldType.Text;
     }
+
+    private static bool IsNumeric(Type t) => t == typeof(byte) || t == typeof(sbyte)
+        || t == typeof(short) || t == typeof(ushort) || t == typeof(int) || t == typeof(uint)
+        || t == typeof(long) || t == typeof(ulong) || t == typeof(float) || t == typeof(double)
+        || t == typeof(decimal);
 
     private static string SplitCamelCase(string name)
     {
@@ -89,38 +136,182 @@
         return sb.ToString();
     }
 
-    private RenderFragment RenderField(FormFieldMeta field) => builder =>
+    private RenderFragment RenderField(FormFieldMeta field, int index) => builder =>
+        _renderers[index](builder, field, index);
+
+    private void RenderTypedField<TProperty>(RenderTreeBuilder builder, FormFieldMeta field, int index)
     {
-        var value = field.Property.GetValue(Model);
-        switch (field.FieldType)
+        var propertyType = typeof(TProperty);
+        var underlying = Nullable.GetUnderlyingType(propertyType) ?? propertyType;
+
+        if (underlying == typeof(bool))
         {
-            case FormFieldType.Bool:
-                builder.OpenComponent<FlareCheckbox<bool>>(0);
-                builder.AddAttribute(1, "Label", field.Label);
-                builder.AddAttribute(2, "Value", (bool)(value ?? false));
-                builder.AddAttribute(3, "ValueChanged", EventCallback.Factory.Create<bool>(this, v =>
-                {
-                    field.Property.SetValue(Model, v);
-                }));
-                builder.CloseComponent();
-                break;
-            default:
-                builder.OpenComponent<FlareField<string>>(0);
-                builder.AddAttribute(1, "Label", field.Label);
-                builder.AddAttribute(2, "Placeholder", field.Placeholder);
-                builder.AddAttribute(3, "Value", value?.ToString() ?? "");
-                builder.AddAttribute(4, "ValueChanged", EventCallback.Factory.Create<string>(this, v =>
-                {
-                    try { field.Property.SetValue(Model, Convert.ChangeType(v, field.Property.PropertyType)); } catch { }
-                }));
-                builder.CloseComponent();
-                break;
+            builder.OpenComponent<FlareCheckbox<TProperty>>(0);
+            builder.AddAttribute(1, "Label", field.Label);
+            builder.AddAttribute(2, "Value", GetPropertyValue<TProperty>(field));
+            builder.AddAttribute(3, "ValueChanged", EventCallback.Factory.Create<TProperty>(this, v => SetPropertyValue(field, v)));
+            builder.AddAttribute(4, "For", GetFor<TProperty>(index, field));
+            builder.CloseComponent();
+            return;
         }
-    };
+
+        if (underlying == typeof(DateOnly))
+        {
+            var value = field.Property.GetValue(Model);
+            DateOnly? current = value is DateOnly date ? date : null;
+            builder.OpenComponent<FlareDatePicker>(0);
+            builder.AddAttribute(1, "Label", field.Label);
+            builder.AddAttribute(2, "Placeholder", field.Placeholder);
+            builder.AddAttribute(3, "Value", current);
+            builder.AddAttribute(4, "ValueChanged", EventCallback.Factory.Create<DateOnly?>(this, v => SetPropertyValue(field, v)));
+            builder.AddAttribute(5, "For", GetMatchingFor<DateOnly?>(index));
+            builder.CloseComponent();
+            return;
+        }
+
+        if (underlying == typeof(DateTime) || underlying == typeof(DateTimeOffset))
+        {
+            var value = field.Property.GetValue(Model);
+            DateTimeOffset? current = value switch
+            {
+                DateTimeOffset dto => dto,
+                DateTime dt => new DateTimeOffset(DateTime.SpecifyKind(dt, DateTimeKind.Unspecified), TimeSpan.Zero),
+                _ => null,
+            };
+            builder.OpenComponent<FlareDateTimePicker>(0);
+            builder.AddAttribute(1, "Label", field.Label);
+            builder.AddAttribute(2, "Placeholder", field.Placeholder);
+            builder.AddAttribute(3, "Value", current);
+            builder.AddAttribute(4, "ValueChanged", EventCallback.Factory.Create<DateTimeOffset?>(this, v => SetDateTimeValue(field, v)));
+            builder.AddAttribute(5, "For", GetMatchingFor<DateTimeOffset?>(index));
+            builder.CloseComponent();
+            return;
+        }
+
+        if (underlying.IsEnum)
+        {
+            builder.OpenComponent<FlareSelect<TProperty>>(0);
+            builder.AddAttribute(1, "Label", field.Label);
+            builder.AddAttribute(2, "Placeholder", field.Placeholder);
+            builder.AddAttribute(3, "Value", GetPropertyValue<TProperty>(field));
+            builder.AddAttribute(4, "ValueChanged", EventCallback.Factory.Create<TProperty?>(this, v => SetPropertyValue(field, v)));
+            builder.AddAttribute(5, "For", GetFor<TProperty>(index, field));
+            builder.AddAttribute(6, "Items", EnumField<TProperty>.Values);
+            builder.AddAttribute(7, "ItemLabel", EnumField<TProperty>.Label);
+            builder.CloseComponent();
+            return;
+        }
+
+        if (IsNumeric(underlying))
+        {
+            builder.OpenComponent<FlareNumericField<TProperty>>(0);
+            builder.AddAttribute(1, "Label", field.Label);
+            builder.AddAttribute(2, "Placeholder", field.Placeholder);
+            builder.AddAttribute(3, "Value", GetPropertyValue<TProperty>(field));
+            builder.AddAttribute(4, "ValueChanged", EventCallback.Factory.Create<TProperty?>(this, v => SetPropertyValue(field, v)));
+            builder.AddAttribute(5, "For", GetFor<TProperty>(index, field));
+            builder.CloseComponent();
+            return;
+        }
+
+        builder.OpenComponent<FlareField<TProperty>>(0);
+        builder.AddAttribute(1, "Label", field.Label);
+        builder.AddAttribute(2, "Placeholder", field.Placeholder);
+        builder.AddAttribute(3, "Value", GetPropertyValue<TProperty>(field));
+        builder.AddAttribute(4, "ValueChanged", EventCallback.Factory.Create<TProperty?>(this, v => SetPropertyValue(field, v)));
+        builder.AddAttribute(5, "For", GetFor<TProperty>(index, field));
+        builder.CloseComponent();
+    }
+
+    private TProperty GetPropertyValue<TProperty>(FormFieldMeta field)
+    {
+        var raw = field.Property.GetValue(Model);
+        if (raw is null) return default!;
+        if (raw is TProperty typed) return typed;
+        return (TProperty)raw;
+    }
+
+    [UnconditionalSuppressMessage("Trimming", "IL2072", Justification = "Value-type property defaults are written through the model's own property setter.")]
+    private void SetPropertyValue(FormFieldMeta field, object? value)
+    {
+        var propertyType = field.Property.PropertyType;
+        var underlying = Nullable.GetUnderlyingType(propertyType);
+        if (value is null)
+        {
+            if (propertyType.IsValueType && underlying is null)
+            {
+                field.Property.SetValue(Model, Activator.CreateInstance(propertyType));
+                return;
+            }
+            field.Property.SetValue(Model, null);
+            return;
+        }
+        var target = underlying ?? propertyType;
+        if (!target.IsInstanceOfType(value)) return;
+        field.Property.SetValue(Model, value);
+    }
+
+    private void SetDateTimeValue(FormFieldMeta field, DateTimeOffset? value)
+    {
+        var type = field.Property.PropertyType;
+        if (type == typeof(DateTime) || type == typeof(DateTime?))
+        {
+            SetPropertyValue(field, value is null ? null : value.Value.DateTime);
+            return;
+        }
+        SetPropertyValue(field, value);
+    }
+
+    [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Validation expressions are built from the model property once per model instance.")]
+    private void EnsureForExpressions()
+    {
+        if (ReferenceEquals(_expressionModel, Model) && _forExpressions.Length == _fields.Count) return;
+        _expressionModel = Model;
+        for (var i = 0; i < _fields.Count; i++)
+        {
+            var access = Expression.Property(Expression.Constant(Model, typeof(TModel)), _fields[i].Property);
+            _forExpressions[i] = Expression.Lambda(access, Array.Empty<ParameterExpression>());
+        }
+    }
+
+    private Expression<Func<TValue>> GetFor<TValue>(int index, FormFieldMeta field)
+    {
+        EnsureForExpressions();
+        return (Expression<Func<TValue>>)_forExpressions[index];
+    }
+
+    private Expression<Func<TValue>>? GetMatchingFor<TValue>(int index)
+    {
+        EnsureForExpressions();
+        return _forExpressions[index] as Expression<Func<TValue>>;
+    }
+
+    private static class EnumField<TValue>
+    {
+        internal static readonly TValue[] Values = BuildValues();
+        internal static readonly Func<TValue, string> Label = static item =>
+            item is Enum e ? e.ToString() : string.Empty;
+
+        [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Enum option values come from the model property's enum type.")]
+        private static TValue[] BuildValues()
+        {
+            var type = Nullable.GetUnderlyingType(typeof(TValue)) ?? typeof(TValue);
+            var raw = Enum.GetValues(type);
+            var values = new TValue[raw.Length];
+            for (var i = 0; i < raw.Length; i++)
+                values[i] = (TValue)raw.GetValue(i)!;
+            return values;
+        }
+    }
 
     private async Task HandleValidSubmit()
     {
         await OnValidSubmit.InvokeAsync(Model);
+    }
+
+    private async Task HandleInvalidSubmit(EditContext context)
+    {
+        await OnInvalidSubmit.InvokeAsync(context);
     }
 
     private async Task ResetForm()
@@ -128,6 +319,7 @@
         // Replace the model with a fresh instance and notify the parent so a bound field updates too
         // (otherwise the parent's reference would overwrite the reset on its next render).
         Model = new TModel();
+        _fieldRegistry.Clear();
         await ModelChanged.InvokeAsync(Model);
         // _fields is cached per type - no need to rebuild after reset
     }
