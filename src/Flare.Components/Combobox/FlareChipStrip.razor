@@ -8,9 +8,10 @@
    renders it and raises OnRemove. *@
 
 <span class="@Css.Classes.Multiselect.Chips">
-    @foreach (var item in Items)
+    @{ PrepareRemoveHandlers(); }
+    @for (var i = 0; i < Items.Count; i++)
     {
-        var it = item;
+        var it = Items[i];
         <span class="@Css.Classes.Multiselect.Chip" style="@ChipStyle?.Invoke(it)">
             @if (Template is not null)
             {
@@ -25,7 +26,7 @@
                 <button type="button"
                         class="@Css.Classes.Multiselect.ChipRemove"
                         aria-label="@(RemoveLabel ?? CoreText["Input_Clear"])"
-                        @onclick="@(() => OnRemove.InvokeAsync(it))"
+                        @onclick="@_removeHandlers[i]"
                         @onclick:stopPropagation
                         @onmousedown:preventDefault>&#x2715;</button>
             }
@@ -56,4 +57,30 @@
     [Parameter] public EventCallback<TItem> OnRemove { get; set; }
 
     protected override string ComponentCssClass => Css.Classes.Multiselect.Chips;
+
+    private EventCallback<MouseEventArgs>[] _removeHandlers = [];
+    private TItem[] _handlerItems = [];
+    private int _handlerCount;
+
+    // One callback per chip position, rebuilt only when that item changes: a new lambda per chip on every
+    // render is pure allocation for a strip whose items are usually the same selection.
+    private void PrepareRemoveHandlers()
+    {
+        var count = Items.Count;
+        if (_removeHandlers.Length < count)
+        {
+            var capacity = Math.Max(count, _removeHandlers.Length == 0 ? 4 : _removeHandlers.Length * 2);
+            System.Array.Resize(ref _removeHandlers, capacity);
+            System.Array.Resize(ref _handlerItems, capacity);
+        }
+        var comparer = EqualityComparer<TItem>.Default;
+        for (var i = 0; i < count; i++)
+        {
+            var item = Items[i];
+            if (i < _handlerCount && comparer.Equals(_handlerItems[i], item)) continue;
+            _handlerItems[i] = item;
+            _removeHandlers[i] = EventCallback.Factory.Create<MouseEventArgs>(this, _ => OnRemove.InvokeAsync(item));
+        }
+        _handlerCount = count;
+    }
 }

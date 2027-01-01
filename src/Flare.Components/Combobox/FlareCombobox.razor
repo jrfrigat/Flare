@@ -220,7 +220,7 @@
     private bool _editing;             // input focused / user is editing the query
     private bool _wasOpen;             // tracks Open transitions for OpenChanged
     private DeclaredOptionSet<TValue>? _declared;
-    private RenderFragment? _declaredContent;
+    private DeclaredOptions.DeclaredOptionsCache<TValue>? _declaredCache;
     private IReadOnlyList<TValue>? _sourceCache;
     private DeclaredOptionSet<TValue>? _sourceDeclared;
     private IEnumerable<TValue>? _sourceItemsCacheFor;
@@ -316,11 +316,9 @@
         }
         _prevValue = Value;
 
-        if (!ReferenceEquals(ChildContent, _declaredContent))
-        {
-            _declaredContent = ChildContent;
-            _declared = DeclaredOptions.ParseOrNull<TValue>(ChildContent, EqualityComparer<TValue>.Default);
-        }
+        // The fragment delegate is new on every parent render; the cache compares its rendered frames
+        // and returns the previous set without reparsing when the options did not change.
+        _declared = DeclaredOptions.ParseOrNullCached<TValue>(ChildContent, ref _declaredCache, EqualityComparer<TValue>.Default);
         if (SearchFunc is null) _state.SetSource(SourceItems());
         if (Current is null)
         {

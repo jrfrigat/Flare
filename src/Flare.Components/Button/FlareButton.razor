@@ -3,50 +3,14 @@
 @implements IFlareButton
 @implements IFlareSized
 
-@{
-    RenderFragment _inner =@<text>
-        @if (Loading)
-        {
-            @if (LoadingTemplate is not null)
-            {
-                @LoadingTemplate
-            }
-            else
-            {
-                <span class="@Css.Classes.Button.Spinner"></span>
-                @if (LoadingText is not null)
-                {
-                    <span class="@Css.Classes.Button.Label @_typoClass">@LoadingText</span>
-                }
-                else if (ChildContent is not null)
-                {
-                    <span class="@Css.Classes.Button.Label @_typoClass">@ChildContent</span>
-                }
-            }
-        }
-        else
-        {
-            @if (LeadingIcon is not null)
-            {
-                <span class="@Css.Classes.Button.Icon @Css.Classes.Button.IconLeading">@LeadingIcon</span>
-            }
-            @if (ChildContent is not null)
-            {
-                <span class="@Css.Classes.Button.Label @_typoClass">@ChildContent</span>
-            }
-            @if (TrailingIcon is not null)
-            {
-                <span class="@Css.Classes.Button.Icon @Css.Classes.Button.IconTrailing">@TrailingIcon</span>
-            }
-        }
-    </text>;
-}
+@using Microsoft.AspNetCore.Components.Rendering
+
 @if (Href is not null)
 {
     @* Link button: rendered as <a>. Disabled/Loading removes href and marks aria-disabled. *@
     <a @ref="_element"
        class="@ButtonCssClass"
-       style="@_buttonStyle"
+       style="@ButtonStyle"
        href="@(Disabled || Loading ? null : Href)"
        target="@Target"
        rel="@_rel"
@@ -58,13 +22,13 @@
        aria-busy="@(Loading ? "true" : null)"
        tabindex="@(Disabled || Loading ? "-1" : null)"
        @onclick="OnLinkClick"
-       @attributes="AdditionalAttributes">@_inner</a>
+       @attributes="AdditionalAttributes">@Inner</a>
 }
 else
 {
     <button @ref="_element"
             class="@ButtonCssClass"
-            style="@_buttonStyle"
+            style="@ButtonStyle"
             disabled="@(Disabled || Loading)"
             type="@_type"
             aria-label="@AriaLabel"
@@ -72,12 +36,140 @@ else
             aria-pressed="@(AriaPressed is { } p ? (p ? "true" : "false") : null)"
             aria-busy="@(Loading ? "true" : null)"
             @onclick="OnClick"
-            @attributes="AdditionalAttributes">@_inner</button>
+            @attributes="AdditionalAttributes">@Inner</button>
 }
 
 @code {
-    private string ButtonCssClass => BuildCssClassFromModifiers(
-        [_variantClass, _sizeClass, _shapeClass, _colorClass, _loadingClass, _iconOnlyClass, _labelledClass, _fullWidthClass, _selectedClass]);
+    private RenderFragment? _inner;
+    private RenderFragment Inner => _inner ??= BuildInner;
+
+    private (ButtonVariant Variant, FlareSize Size, ButtonShape Shape, FlareColor Color,
+        bool Loading, bool Selected, bool FullWidth, bool IconOnly, bool Labelled, string? Class) _classKey;
+    private bool _classBuilt;
+    private string _buttonCssClass = Css.Classes.Button.Root;
+
+    private string ButtonCssClass
+    {
+        get
+        {
+            var iconOnly = _iconOnly;
+            var labelled = !iconOnly && (ChildContent is not null || !string.IsNullOrEmpty(LoadingText));
+            var key = (_effectiveVariant, _effectiveSize, Shape, _effectiveColor,
+                Loading, Selected, FullWidth, iconOnly, labelled, Class);
+            if (_classBuilt && _classKey.Equals(key)) return _buttonCssClass;
+            _classKey = key;
+            _classBuilt = true;
+            _buttonCssClass = BuildCssClassFromModifiers(
+            [
+                ButtonCssClasses.Variant(key.Item1),
+                ButtonCssClasses.Size(key.Item2),
+                ButtonCssClasses.Shape(key.Item3),
+                key.Item4.CssClass,
+                key.Loading ? Css.Classes.Button.Loading : null,
+                key.Item8 ? Css.Classes.Button.IconOnly : null,
+                key.Item9 ? Css.Classes.Button.Labelled : null,
+                key.FullWidth ? Css.Classes.Button.Full : null,
+                key.Selected ? Css.Classes.Button.Selected : null,
+            ]);
+            return _buttonCssClass;
+        }
+    }
+
+    private TypographyScale? _typoClassFor;
+    private string? _labelClassCache = Css.Classes.Button.Label;
+    private bool _labelClassBuilt;
+    private string? _labelClass
+    {
+        get
+        {
+            if (_labelClassBuilt && _typoClassFor == Typo) return _labelClassCache;
+            _labelClassBuilt = true;
+            _typoClassFor = Typo;
+            var typo = FlareTypography.CssClass(Typo);
+            _labelClassCache = typo is null ? Css.Classes.Button.Label : string.Concat(Css.Classes.Button.Label, " ", typo);
+            return _labelClassCache;
+        }
+    }
+
+    private FlareColor _styleColor;
+    private string? _styleOnColor;
+    private string? _styleStyle;
+    private string? _buttonStyleCache;
+    private bool _styleBuilt;
+
+    private string? ButtonStyle
+    {
+        get
+        {
+            if (_styleBuilt && EqualityComparer<FlareColor>.Default.Equals(_styleColor, _effectiveColor)
+                && string.Equals(_styleOnColor, OnColor, StringComparison.Ordinal)
+                && string.Equals(_styleStyle, Style, StringComparison.Ordinal))
+                return _buttonStyleCache;
+            _styleBuilt = true;
+            _styleColor = _effectiveColor;
+            _styleOnColor = OnColor;
+            _styleStyle = Style;
+            var tokens = _effectiveColor.StyleFull(OnColor);
+            if (tokens is null) _buttonStyleCache = Style;
+            else if (string.IsNullOrEmpty(Style)) _buttonStyleCache = tokens;
+            else _buttonStyleCache = Style.TrimEnd().EndsWith(';') ? tokens + Style : tokens + ";" + Style;
+            return _buttonStyleCache;
+        }
+    }
+
+    private static readonly string LeadingIconSpanClass = $"{Css.Classes.Button.Icon} {Css.Classes.Button.IconLeading}";
+    private static readonly string TrailingIconSpanClass = $"{Css.Classes.Button.Icon} {Css.Classes.Button.IconTrailing}";
+
+    private void BuildInner(RenderTreeBuilder b)
+    {
+        if (Loading)
+        {
+            if (LoadingTemplate is not null)
+            {
+                b.AddContent(0, LoadingTemplate);
+                return;
+            }
+            b.OpenElement(1, "span");
+            b.AddAttribute(2, "class", Css.Classes.Button.Spinner);
+            b.CloseElement();
+            if (LoadingText is not null)
+            {
+                b.OpenElement(4, "span");
+                b.AddAttribute(5, "class", _labelClass);
+                b.AddContent(6, LoadingText);
+                b.CloseElement();
+            }
+            else if (ChildContent is not null)
+            {
+                b.OpenElement(4, "span");
+                b.AddAttribute(5, "class", _labelClass);
+                b.AddContent(6, ChildContent);
+                b.CloseElement();
+            }
+            return;
+        }
+        if (LeadingIcon is not null)
+        {
+            b.OpenElement(1, "span");
+            b.AddAttribute(2, "class", LeadingIconSpanClass);
+            b.AddContent(3, LeadingIcon);
+            b.CloseElement();
+        }
+        if (ChildContent is not null)
+        {
+            b.OpenElement(4, "span");
+            b.AddAttribute(5, "class", _labelClass);
+            b.AddContent(6, ChildContent);
+            b.CloseElement();
+        }
+        if (TrailingIcon is not null)
+        {
+            b.OpenElement(7, "span");
+            b.AddAttribute(8, "class", TrailingIconSpanClass);
+            b.AddContent(9, TrailingIcon);
+            b.CloseElement();
+        }
+    }
 
     /// <summary>Button label and inner content.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -175,12 +267,6 @@ else
     protected override void OnParametersSet()
         => _effectiveSize = ResolveSize(Size, SizeContext);
 
-    // Shared with FlareFileUploadButton, which cannot nest a FlareButton (a <button> inside its <label for>
-    // would not open the file picker) and so wears these classes directly.
-    private string _variantClass => ButtonCssClasses.Variant(_effectiveVariant);
-
-    private string _sizeClass => ButtonCssClasses.Size(_effectiveSize);
-
     // A switch rather than Enum.ToString, which builds its name table by reflection the first time it runs.
     private string _type => Type switch
     {
@@ -188,35 +274,6 @@ else
         ButtonType.Reset => "reset",
         _ => "button",
     };
-
-    // Optional label type-scale override. Reuses the shared typography utility classes
-    // (flare-text--*), which set font-* on the label span and so win over the inherited
-    // per-size button font. Null -> no class, label keeps the size-based typography.
-    private string? _typoClass => FlareTypography.CssClass(Typo);
-
-    private string _shapeClass => ButtonCssClasses.Shape(Shape);
-
-    private string _loadingClass => Loading ? Css.Classes.Button.Loading : string.Empty;
-
-    private string _selectedClass => Selected ? Css.Classes.Button.Selected : string.Empty;
-
-    // Role path -> shared color class (fast, cached). Custom/Default -> none.
-    private string _colorClass => _effectiveColor.CssClass ?? string.Empty;
-
-    // Custom path -> inline the 4 generic color tokens (Default/role -> null, no inline).
-    private string? _buttonStyle
-    {
-        get
-        {
-            var tokens = BuildColorTokens();
-            if (tokens is null) return Style;
-            if (string.IsNullOrEmpty(Style)) return tokens;
-            return Style.TrimEnd().EndsWith(';') ? tokens + Style : tokens + ";" + Style;
-        }
-    }
-
-    // Custom -> derived tokens; dynamic -> precomputed tonal set; role/default -> null.
-    private string? BuildColorTokens() => _effectiveColor.StyleFull(OnColor);
 
     // A disabled or loading link keeps aria-disabled and loses href, but a programmatic click still
     // reaches the handler; the guard makes the callback as inert as the native button's.
@@ -231,13 +288,4 @@ else
     private bool _iconOnly => ChildContent is null
         && (LeadingIcon is not null || TrailingIcon is not null);
 
-    private string _iconOnlyClass => _iconOnly ? Css.Classes.Button.IconOnly : string.Empty;
-
-    // A standalone button with words follows the theme's minimum width. Icon-only buttons do not, and
-    // the composite controls that compose a button keep their own width rules.
-    private string _labelledClass => !_iconOnly && (ChildContent is not null || !string.IsNullOrEmpty(LoadingText))
-        ? Css.Classes.Button.Labelled
-        : string.Empty;
-
-    private string _fullWidthClass => FullWidth ? Css.Classes.Button.Full : string.Empty;
 }

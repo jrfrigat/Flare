@@ -17,7 +17,7 @@
 
 @if (Multiline)
 {
-    <textarea class="@ControlCss()"
+    <textarea class="@ControlCss"
               id="@Id"
               style="@Style"
               value="@Value"
@@ -26,8 +26,8 @@
               readonly="@ReadOnly"
               required="@Required"
               rows="@(Rows > 0 ? Rows : null)"
-              maxlength="@(MaxLength > 0 ? MaxLength.ToString() : null)"
-              spellcheck="@(Spellcheck?.ToString().ToLowerInvariant())"
+              maxlength="@_maxLengthAttr"
+              spellcheck="@_spellcheckAttr"
               autocomplete="@Autocomplete"
               aria-label="@AriaLabel"
               aria-invalid="@(AriaInvalid ? "true" : null)"
@@ -37,7 +37,7 @@
 }
 else
 {
-    <input class="@ControlCss()"
+    <input class="@ControlCss"
            id="@Id"
            style="@Style"
            value="@Value"
@@ -46,12 +46,12 @@ else
            readonly="@ReadOnly"
            required="@Required"
            type="@Type"
-           maxlength="@(MaxLength > 0 ? MaxLength.ToString() : null)"
+           maxlength="@_maxLengthAttr"
            inputmode="@_inputMode"
            enterkeyhint="@_enterKeyHint"
            pattern="@Pattern"
            autocomplete="@Autocomplete"
-           spellcheck="@(Spellcheck?.ToString().ToLowerInvariant())"
+           spellcheck="@_spellcheckAttr"
            list="@DataList"
            aria-label="@AriaLabel"
            aria-invalid="@(AriaInvalid ? "true" : null)"
@@ -97,20 +97,45 @@ else
     // phone keypad in some browsers and a full QWERTY in others, and `type="email"` differs again. The
     // type is the semantic; this is the keyboard. An explicit InputMode always wins - a masked field
     // derives one from its mask, which is better than either.
-    private string? _inputMode => InputMode ?? Type?.ToLowerInvariant() switch
+    private string? _inputMode;
+    private string? _enterKeyHint;
+    private string? _maxLengthAttr;
+    private string? _spellcheckAttr;
+    private string? _controlCssCache;
+    private string? _controlCssControl;
+    private string? _controlCssClass;
+    private bool _controlCssBuilt;
+
+    private int _maxLengthAttrFor = int.MinValue;
+    private bool _maxLengthAttrBuilt;
+
+    private void PrepareRenderValues()
     {
-        "tel" => "tel",
-        "email" => "email",
-        "url" => "url",
-        "search" => "search",
+        // Case-insensitive comparisons instead of lowering Type: ToLowerInvariant allocated a string on
+        // every parent render for the common default "text" type.
+        _inputMode = InputMode ?? InputModeForType(Type);
+        _enterKeyHint = EnterKeyHint
+            ?? (string.Equals(Type, "search", StringComparison.OrdinalIgnoreCase) ? "search" : null);
+        if (!_maxLengthAttrBuilt || _maxLengthAttrFor != MaxLength)
+        {
+            _maxLengthAttrBuilt = true;
+            _maxLengthAttrFor = MaxLength;
+            _maxLengthAttr = MaxLength > 0 ? MaxLength.ToString() : null;
+        }
+        _spellcheckAttr = Spellcheck switch { true => "true", false => "false", _ => null };
+    }
+
+    private static string? InputModeForType(string? type)
+    {
+        if (string.Equals(type, "tel", StringComparison.OrdinalIgnoreCase)) return "tel";
+        if (string.Equals(type, "email", StringComparison.OrdinalIgnoreCase)) return "email";
+        if (string.Equals(type, "url", StringComparison.OrdinalIgnoreCase)) return "url";
+        if (string.Equals(type, "search", StringComparison.OrdinalIgnoreCase)) return "search";
         // `decimal` rather than `numeric`: numeric is digits only, and a number field that cannot type
         // a decimal separator is a defect on every locale that has one.
-        "number" => "decimal",
-        _ => null,
-    };
-
-    private string? _enterKeyHint => EnterKeyHint
-        ?? (string.Equals(Type, "search", StringComparison.OrdinalIgnoreCase) ? "search" : null);
+        if (string.Equals(type, "number", StringComparison.OrdinalIgnoreCase)) return "decimal";
+        return null;
+    }
 
     /// <summary>The HTML <c>pattern</c> regex the value must match (single-line only).</summary>
     [Parameter] public string? Pattern { get; set; }
@@ -238,6 +263,7 @@ else
 
     protected override void OnParametersSet()
     {
+        PrepareRenderValues();
         var valueChanged = !_hasLastValue || !string.Equals(_lastValue, Value, StringComparison.Ordinal);
         // The parent's echo of a value this control just published is not an external reset; treating
         // it as one would cancel a newer keystroke that is still waiting out its own delay.
@@ -258,14 +284,25 @@ else
     // The control is this component's only element, so the inherited Class belongs on it - the same
     // promise FlareComponentBase makes for every component's root. ControlClass is the component-level
     // hook and comes first, the caller's Class last, matching the order BuildCssClass uses.
-    private string ControlCss()
+    private string ControlCss
     {
-        const string root = Css.Classes.Input.Control;
-        if (string.IsNullOrWhiteSpace(ControlClass))
-            return string.IsNullOrWhiteSpace(Class) ? root : string.Concat(root, " ", Class);
-        if (string.IsNullOrWhiteSpace(Class))
-            return string.Concat(root, " ", ControlClass);
-        return string.Concat(root + " ", ControlClass, " ", Class);
+        get
+        {
+            if (_controlCssBuilt && string.Equals(_controlCssControl, ControlClass, StringComparison.Ordinal)
+                && string.Equals(_controlCssClass, Class, StringComparison.Ordinal))
+                return _controlCssCache!;
+            _controlCssBuilt = true;
+            _controlCssControl = ControlClass;
+            _controlCssClass = Class;
+            const string root = Css.Classes.Input.Control;
+            if (string.IsNullOrWhiteSpace(ControlClass))
+                _controlCssCache = string.IsNullOrWhiteSpace(Class) ? root : string.Concat(root, " ", Class);
+            else if (string.IsNullOrWhiteSpace(Class))
+                _controlCssCache = string.Concat(root, " ", ControlClass);
+            else
+                _controlCssCache = string.Concat(root + " ", ControlClass, " ", Class);
+            return _controlCssCache;
+        }
     }
 
     /// <summary>The underlying input element, for the parent field to focus it.</summary>

@@ -61,9 +61,18 @@ else
     private DotNetObjectReference<FlareFloatingActionButton>? _selfRef;
     private bool _escapeLayerRegistered;
     private bool _dismissRegistered;
-    private readonly string _escapeLayerId = "flare-fab-menu-" + Guid.NewGuid().ToString("N")[..8];
-    private readonly string _generatedTriggerId = "flare-fab-trigger-" + Guid.NewGuid().ToString("N")[..8];
-    private readonly string _menuId = "flare-fab-list-" + Guid.NewGuid().ToString("N")[..8];
+    // Ids are derived lazily from one short instance token: a plain FAB never pays for a Guid or the
+    // menu id strings, and the speed dial creates them once on first use.
+    private string? _instanceId;
+    private string? _escapeLayerId;
+    private string? _dismissLayerId;
+    private string? _generatedTriggerId;
+    private string? _menuId;
+    private string InstanceId => _instanceId ??= Guid.NewGuid().ToString("N")[..8];
+    private string EscapeLayerId => _escapeLayerId ??= "flare-fab-menu-" + InstanceId;
+    private string DismissLayerId => _dismissLayerId ??= EscapeLayerId + "-dismiss";
+    private string GeneratedTriggerId => _generatedTriggerId ??= "flare-fab-trigger-" + InstanceId;
+    private string MenuId => _menuId ??= "flare-fab-list-" + InstanceId;
     private readonly FabMenuItems _items = new();
     private bool _focusFirstOnOpen;
     private bool _focusLastOnOpen;
@@ -73,7 +82,7 @@ else
     private string TriggerId =>
         AdditionalAttributes?.TryGetValue("id", out var id) == true && id is string provided && provided.Length > 0
             ? provided
-            : _generatedTriggerId;
+            : GeneratedTriggerId;
 
     private FabMenuContext? _context;
     private string? _contextTriggerId;
@@ -89,7 +98,7 @@ else
             if (_context is null || _context.Open != _open || _contextTriggerId != triggerId)
             {
                 _closeAction ??= Close;
-                _context = new FabMenuContext(_open, _closeAction, _menuId, triggerId, _items);
+                _context = new FabMenuContext(_open, _closeAction, MenuId, triggerId, _items);
                 _contextTriggerId = triggerId;
             }
             return _context;
@@ -110,7 +119,7 @@ else
             _selfRef ??= DotNetObjectReference.Create(this);
             try
             {
-                await Overlay.PushPopupLayerAsync(_escapeLayerId, _selfRef, nameof(CloseFromEscape));
+                await Overlay.PushPopupLayerAsync(EscapeLayerId, _selfRef, nameof(CloseFromEscape));
                 _escapeLayerRegistered = true;
             }
             catch (JSDisconnectedException) { }
@@ -118,7 +127,7 @@ else
         }
         else if (!_open && _escapeLayerRegistered)
         {
-            try { await Overlay.RemovePopupLayerAsync(_escapeLayerId); }
+            try { await Overlay.RemovePopupLayerAsync(EscapeLayerId); }
             catch (JSDisconnectedException) { }
             catch (JSException) { }
             _escapeLayerRegistered = false;
@@ -130,7 +139,7 @@ else
             _selfRef ??= DotNetObjectReference.Create(this);
             try
             {
-                await Overlay.RegisterDismissAsync(_escapeLayerId + "-dismiss", _rootEl, _selfRef, nameof(CloseFromDismiss));
+                await Overlay.RegisterDismissAsync(DismissLayerId, _rootEl, _selfRef, nameof(CloseFromDismiss));
                 _dismissRegistered = true;
             }
             catch (JSDisconnectedException) { }
@@ -138,7 +147,7 @@ else
         }
         else if (!_open && _dismissRegistered)
         {
-            try { await Overlay.RemoveDismissAsync(_escapeLayerId + "-dismiss"); }
+            try { await Overlay.RemoveDismissAsync(DismissLayerId); }
             catch (JSDisconnectedException) { }
             catch (JSException) { }
             _dismissRegistered = false;
@@ -176,13 +185,13 @@ else
     {
         if (_escapeLayerRegistered)
         {
-            try { await Overlay.RemovePopupLayerAsync(_escapeLayerId); }
+            try { await Overlay.RemovePopupLayerAsync(EscapeLayerId); }
             catch (JSDisconnectedException) { }
             catch (JSException) { }
         }
         if (_dismissRegistered)
         {
-            try { await Overlay.RemoveDismissAsync(_escapeLayerId + "-dismiss"); }
+            try { await Overlay.RemoveDismissAsync(DismissLayerId); }
             catch (JSDisconnectedException) { }
             catch (JSException) { }
         }
@@ -301,7 +310,7 @@ else
                 id="@(isTrigger ? TriggerId : null)"
                 aria-label="@AriaLabel"
                 aria-haspopup="@(isTrigger ? "menu" : null)"
-                aria-controls="@(isTrigger ? _menuId : null)"
+                aria-controls="@(isTrigger ? MenuId : null)"
                 aria-expanded="@(isTrigger ? (_open ? "true" : "false") : null)"
                 type="button"
                 disabled="@Disabled"

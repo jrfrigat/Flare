@@ -2,30 +2,33 @@
 @inherits FlareFieldBase
 @inject Flare.Components.Services.IElementJsService Element
 @inject IFlareClipboard Clipboard
+@using System.Globalization
 @using System.Linq.Expressions
+@using Microsoft.AspNetCore.Components.Web
 
 @* OTP composes the shared FlareFieldChrome frame (label + helper/error + variant/size/state) like the rest
    of the field family; the N-cell row is a group control in the Field slot and keeps its own look, wired to
    the label via aria-labelledby (not a single for=) exactly like the div-trigger Select. *@
 
+@{ var displayedError = DisplayedErrorText; var invalid = Error || !string.IsNullOrEmpty(displayedError); var describedBy = invalid ? ErrorId : !string.IsNullOrEmpty(HelperText) ? HelperId : null; PrepareRenderState(invalid); }
 <FlareFieldChrome Variant="Variant" Size="EffectiveSize"
-                  Invalid="@_invalid"
+                  Invalid="@invalid"
                   Disabled="Disabled" ReadOnly="ReadOnly" Required="Required"
                   Label="@Label" LabelContent="@LabelContent" LabelId="@_labelId"
                   HelperText="@HelperText" HelperId="@HelperId"
-                  ErrorText="@DisplayedErrorText" ErrorId="@ErrorId"
+                  ErrorText="@displayedError" ErrorId="@ErrorId"
                   Class="@Class" Style="@Style" Attributes="AdditionalAttributes">
     <Field>
         <div class="@_fieldClass"
              role="group"
              aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _labelId)"
-             aria-label="@(string.IsNullOrEmpty(Label) ? (AriaLabel ?? CoreText["OtpInput_GroupLabel"]) : null)"
-             aria-describedby="@SupportDescribedBy"
-             aria-invalid="@(_invalid ? "true" : null)">
+             aria-label="@_groupAriaLabel"
+             aria-describedby="@describedBy"
+             aria-invalid="@(invalid ? "true" : null)">
             @for (var i = 0; i < Length; i++)
             {
                 var idx = i;
-                <input class="@Css.Classes.Otp.Cell @(idx == _active ? Css.Classes.Otp.CellFocused : "") @(_invalid ? Css.Classes.Otp.CellError : "")"
+                <input class="@_cellClasses[idx]"
                        type="@_inputType"
                        style="@_typoStyle"
                        inputmode="@InputMode"
@@ -35,13 +38,13 @@
                        readonly="@ReadOnly"
                        required="@(Required ? true : null)"
                        autocomplete="@AutoComplete"
-                       aria-label="@(string.Format(CoreText["OtpInput_CellLabel"], idx + 1, Length))"
+                       aria-label="@_labels[idx]"
                        @ref="_refs[idx]"
-                       @oninput="@(e => OnInput(e, idx))"
-                       @onkeydown="@(e => OnKeyDown(e, idx))"
-                       @onfocus="@(() => _active = idx)"
-                       @onblur="@(() => _active = -1)"
-                       @onpaste="@(e => OnPaste(e, idx))"
+                       @oninput="@_inputHandlers[idx]"
+                       @onkeydown="@_keyDownHandlers[idx]"
+                       @onfocus="@_focusHandlers[idx]"
+                       @onblur="@_blurHandler"
+                       @onpaste="@_pasteHandlers[idx]"
                        @onpaste:preventDefault />
             }
         </div>
@@ -75,18 +78,52 @@
     // Label, HelperText, ErrorText, Disabled, ReadOnly, Required, Variant, Size are inherited from FlareFieldBase.
 
     protected override string ComponentCssClass => Css.Classes.Otp.Root;
-    private string? _fieldClass => BuildCssClassFromModifiers(
-        [Disabled ? Css.Classes.Otp.Disabled : null, Css.Classes.Input.Field]);
-    private string? _typoStyle;
+    private string? _fieldClass;
+    private bool _fieldClassBuilt;
+    private bool _fieldClassDisabled;
+    private bool _typoStyleBuilt;
+    private TypographyScale? _typoStyleTypo;
+    private string? _typoStyleCache;
+    private string? _typoStyle
+    {
+        get
+        {
+            if (_typoStyleBuilt && Nullable.Equals(_typoStyleTypo, Typo)) return _typoStyleCache;
+            _typoStyleBuilt = true;
+            _typoStyleTypo = Typo;
+            _typoStyleCache = Typo is { } t ? FlareTypography.FontStyle(t) : null;
+            return _typoStyleCache;
+        }
+    }
+    private string? _labelIdCache;
+    private string _labelId => _labelIdCache ??= $"{ControlId}-label";
     private string _inputType => Masked ? "password" : "text";
-    private string _labelId => $"{ControlId}-label";
-    // Error is on when explicitly forced (Error) or when a message/validation error is displayed.
-    private bool _invalid => Error || !string.IsNullOrEmpty(DisplayedErrorText);
 
     private string[] _digits = [];
     private ElementReference[] _refs = [];
     private int _active = -1;
     private string? _lastValue;
+
+    private EventCallback<ChangeEventArgs>[] _inputHandlers = [];
+    private EventCallback<KeyboardEventArgs>[] _keyDownHandlers = [];
+    private EventCallback<ClipboardEventArgs>[] _pasteHandlers = [];
+    private EventCallback<FocusEventArgs>[] _focusHandlers = [];
+    private EventCallback<FocusEventArgs> _blurHandler;
+    private string[] _labels = [];
+    private int _labelsLength = -1;
+    private FlareLocalizationState? _labelsState;
+    private CultureInfo? _labelsCulture;
+    private bool _groupLabelBuilt;
+    private string? _groupLabelLabel;
+    private string? _groupLabelAria;
+    private FlareLocalizationState? _groupLabelState;
+    private CultureInfo? _groupLabelCulture;
+    private string? _groupAriaLabel;
+    private string[] _cellClasses = [];
+    private int _cellClassesLength = -1;
+    private int _cellClassesActive = int.MinValue;
+    private bool _cellClassesInvalid;
+    private bool _cellClassesBuilt;
 
     protected override void OnParametersSet()
     {
@@ -94,6 +131,19 @@
         {
             _digits = new string[Length];
             _refs = new ElementReference[Length];
+            _inputHandlers = new EventCallback<ChangeEventArgs>[Length];
+            _keyDownHandlers = new EventCallback<KeyboardEventArgs>[Length];
+            _pasteHandlers = new EventCallback<ClipboardEventArgs>[Length];
+            _focusHandlers = new EventCallback<FocusEventArgs>[Length];
+            for (var i = 0; i < Length; i++)
+            {
+                var idx = i;
+                _inputHandlers[i] = EventCallback.Factory.Create<ChangeEventArgs>(this, e => OnInput(e, idx));
+                _keyDownHandlers[i] = EventCallback.Factory.Create<KeyboardEventArgs>(this, e => OnKeyDown(e, idx));
+                _pasteHandlers[i] = EventCallback.Factory.Create<ClipboardEventArgs>(this, e => OnPaste(e, idx));
+                _focusHandlers[i] = EventCallback.Factory.Create<FocusEventArgs>(this, () => HandleFocus(idx));
+            }
+            _blurHandler = EventCallback.Factory.Create<FocusEventArgs>(this, HandleBlur);
             _lastValue = null;
         }
 
@@ -105,8 +155,70 @@
             _lastValue = Value;
         }
 
-        _typoStyle = Typo is { } t ? FlareTypography.FontStyle(t) : null;
         UpdateFieldIdentifier(For);
+    }
+
+    private void HandleFocus(int idx) => _active = idx;
+
+    private void HandleBlur() => _active = -1;
+
+    private void PrepareRenderState(bool invalid)
+    {
+        if (!_fieldClassBuilt || _fieldClassDisabled != Disabled)
+        {
+            _fieldClassBuilt = true;
+            _fieldClassDisabled = Disabled;
+            _fieldClass = BuildCssClassFromModifiers(
+                [Disabled ? Css.Classes.Otp.Disabled : null, Css.Classes.Input.Field]);
+        }
+
+        if (!_groupLabelBuilt || !string.Equals(_groupLabelLabel, Label, StringComparison.Ordinal)
+            || !string.Equals(_groupLabelAria, AriaLabel, StringComparison.Ordinal)
+            || !ReferenceEquals(_groupLabelState, LocalizationState)
+            || !Equals(_groupLabelCulture, InterfaceCulture))
+        {
+            _groupLabelBuilt = true;
+            _groupLabelLabel = Label;
+            _groupLabelAria = AriaLabel;
+            _groupLabelState = LocalizationState;
+            _groupLabelCulture = InterfaceCulture;
+            _groupAriaLabel = string.IsNullOrEmpty(Label)
+                ? (AriaLabel ?? CoreText["OtpInput_GroupLabel"])
+                : null;
+        }
+
+        if (_labelsLength != Length || !ReferenceEquals(_labelsState, LocalizationState)
+            || !Equals(_labelsCulture, InterfaceCulture))
+        {
+            _labelsLength = Length;
+            _labelsState = LocalizationState;
+            _labelsCulture = InterfaceCulture;
+            if (_labels.Length != Length) _labels = new string[Length];
+            var format = CoreText["OtpInput_CellLabel"];
+            for (var i = 0; i < Length; i++)
+                _labels[i] = string.Format(format, i + 1, Length);
+        }
+
+        if (!_cellClassesBuilt || _cellClassesLength != Length || _cellClassesActive != _active
+            || _cellClassesInvalid != invalid)
+        {
+            _cellClassesBuilt = true;
+            _cellClassesLength = Length;
+            _cellClassesActive = _active;
+            _cellClassesInvalid = invalid;
+            if (_cellClasses.Length != Length) _cellClasses = new string[Length];
+            for (var i = 0; i < Length; i++)
+            {
+                if (i == _active)
+                    _cellClasses[i] = invalid
+                        ? $"{Css.Classes.Otp.Cell} {Css.Classes.Otp.CellFocused} {Css.Classes.Otp.CellError}"
+                        : $"{Css.Classes.Otp.Cell} {Css.Classes.Otp.CellFocused}";
+                else
+                    _cellClasses[i] = invalid
+                        ? $"{Css.Classes.Otp.Cell} {Css.Classes.Otp.CellError}"
+                        : Css.Classes.Otp.Cell;
+            }
+        }
     }
 
     private bool _autofocused;
@@ -149,9 +261,12 @@
 
     private async Task FillFromAsync(int start, string text)
     {
-        var clean = new string(text.Where(char.IsLetterOrDigit).ToArray());
+        var clean = new char[text.Length];
+        var count = 0;
+        for (var c = 0; c < text.Length; c++)
+            if (char.IsLetterOrDigit(text[c])) clean[count++] = text[c];
         var written = 0;
-        for (var i = start; i < Length && written < clean.Length; i++, written++)
+        for (var i = start; i < Length && written < count; i++, written++)
             _digits[i] = clean[written].ToString();
         for (var i = start + written; i < Length; i++)
             _digits[i] = string.Empty;
@@ -210,8 +325,13 @@
         _lastValue = value;
         await ValueChanged.InvokeAsync(value);
         NotifyFieldChanged();
-        if (value.Length == Length && _digits.All(d => !string.IsNullOrEmpty(d)))
-            await OnComplete.InvokeAsync(value);
+        if (value.Length == Length)
+        {
+            var complete = true;
+            for (var i = 0; i < Length; i++)
+                if (string.IsNullOrEmpty(_digits[i])) { complete = false; break; }
+            if (complete) await OnComplete.InvokeAsync(value);
+        }
         StateHasChanged();
     }
 

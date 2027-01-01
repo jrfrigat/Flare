@@ -11,12 +11,13 @@
 @* Composes the shared FlareFieldChrome frame (root + label + helper/error). The numeric input is complex
    (type=number, min/max/step, focus-swap text mode, clamp-on-change-vs-not-on-input), so it keeps its own
    control inside the frame's Field slot rather than the shared FlareTextInput. *@
+@{ var displayedError = DisplayedErrorText; var hasError = !string.IsNullOrEmpty(displayedError); var describedBy = hasError ? ErrorId : !string.IsNullOrEmpty(HelperText) ? HelperId : null; }
 <FlareFieldChrome Variant="Variant" Size="EffectiveSize" Required="Required"
-                  Invalid="@(!string.IsNullOrEmpty(DisplayedErrorText))"
+                  Invalid="@hasError"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   Label="@Label" LabelContent="@LabelContent" LabelFor="@EffectiveControlId"
                   HelperText="@HelperText" HelperId="@HelperId"
-                  ErrorText="@DisplayedErrorText" ErrorId="@ErrorId"
+                  ErrorText="@displayedError" ErrorId="@ErrorId"
                   Class="@Class" Style="@Style" Attributes="AdditionalAttributes">
     <Field>
         <div class="@Css.Classes.Input.Field">
@@ -26,7 +27,7 @@
             }
             <input class="@Css.Classes.Input.Control"
                    id="@EffectiveControlId"
-                   style="@(Typo is { } _t ? FlareTypography.FontStyle(_t) : null)"
+                   style="@_typoStyle"
                    type="@(_useTextMode ? "text" : "number")"
                    inputmode="@_inputMode"
                    value="@_inputDisplay"
@@ -37,8 +38,8 @@
                    min="@(_useTextMode ? null : _minStr)"
                    max="@(_useTextMode ? null : _maxStr)"
                    step="@(_useTextMode ? null : _stepStr)"
-                   aria-invalid="@(!string.IsNullOrEmpty(DisplayedErrorText) ? "true" : null)"
-                   aria-describedby="@SupportDescribedBy"
+                   aria-invalid="@(hasError ? "true" : null)"
+                   aria-describedby="@describedBy"
                    @ref="_inputEl"
                    @attributes="AttributesForRender" />
             @if (!string.IsNullOrEmpty(Suffix))
@@ -61,11 +62,11 @@
                     <button type="button" class="@Css.Classes.Numericfield.Step @Css.Classes.Numericfield.StepUp"
                             tabindex="-1" disabled="@(Disabled || ReadOnly)"
                             aria-label="@(CoreText["NumericField_Increment"])"
-                            @onclick="@(() => StepBy(Step ?? 1))">▲</button>
+                            @onclick="_stepUpEventCache">▲</button>
                     <button type="button" class="@Css.Classes.Numericfield.Step @Css.Classes.Numericfield.StepDown"
                             tabindex="-1" disabled="@(Disabled || ReadOnly)"
                             aria-label="@(CoreText["NumericField_Decrement"])"
-                            @onclick="@(() => StepBy(-(Step ?? 1)))">▼</button>
+                            @onclick="_stepDownEventCache">▼</button>
                 </span>
             }
         </div>
@@ -160,9 +161,37 @@
     // provided by FlareFieldBase (ControlId/HelperId/ErrorId/SupportDescribedBy/DisplayedErrorText).
     // EditContext subscription, the bound FieldIdentifier and the validation lookup are provided by
     // FlareFieldBase; here we only feed it the For accessor and surface the resolved error.
+    private bool _typoStyleBuilt;
+    private TypographyScale? _typoStyleTypo;
+    private string? _typoStyleCache;
+    private string? _typoStyle
+    {
+        get
+        {
+            if (_typoStyleBuilt && Nullable.Equals(_typoStyleTypo, Typo)) return _typoStyleCache;
+            _typoStyleBuilt = true;
+            _typoStyleTypo = Typo;
+            _typoStyleCache = Typo is { } t ? FlareTypography.FontStyle(t) : null;
+            return _typoStyleCache;
+        }
+    }
+    private string? _minStrCache;
+    private string? _maxStrCache;
+    private string? _stepStrCache;
+    private EventCallback<MouseEventArgs>? _stepUpEvent;
+    private EventCallback<MouseEventArgs>? _stepDownEvent;
+    private EventCallback<MouseEventArgs> _stepUpEventCache => _stepUpEvent ??= EventCallback.Factory.Create<MouseEventArgs>(this, HandleStepUp);
+    private EventCallback<MouseEventArgs> _stepDownEventCache => _stepDownEvent ??= EventCallback.Factory.Create<MouseEventArgs>(this, HandleStepDown);
+
+    private Task HandleStepUp(MouseEventArgs _) => StepBy(Step ?? 1);
+    private Task HandleStepDown(MouseEventArgs _) => StepBy(-(Step ?? 1));
+
     protected override void OnParametersSet()
     {
         UpdateFieldIdentifier(For);
+        _minStrCache = Min?.ToString(CultureInfo.InvariantCulture);
+        _maxStrCache = Max?.ToString(CultureInfo.InvariantCulture);
+        _stepStrCache = Step?.ToString(CultureInfo.InvariantCulture);
         // A pending debounced commit belongs to the value the field was editing. Once the external
         // value changes, or the field becomes non-editable, that commit would resurrect stale text.
         var valueChanged = !_hasLastValue || !EqualityComparer<TValue?>.Default.Equals(_lastValue, Value);
@@ -197,25 +226,55 @@
     // buffer while focused, the formatted value when blurred.
     private string? _inputDisplay => _useTextMode
         ? (_focused ? _text : _formattedDisplay)
-        : (Value is null ? null : Convert.ToString(Value, CultureInfo.InvariantCulture));
+        : _rawInvariantDisplay;
 
+    private bool _rawDisplayBuilt;
+    private TValue? _rawDisplayValue;
+    private string? _rawDisplayText;
+    private string? _rawInvariantDisplay
+    {
+        get
+        {
+            if (_rawDisplayBuilt && EqualityComparer<TValue?>.Default.Equals(_rawDisplayValue, Value))
+                return _rawDisplayText;
+            _rawDisplayBuilt = true;
+            _rawDisplayValue = Value;
+            _rawDisplayText = Value is null ? null : Convert.ToString(Value, CultureInfo.InvariantCulture);
+            return _rawDisplayText;
+        }
+    }
+
+    private bool _formattedBuilt;
+    private TValue? _formattedValue;
+    private string? _formattedFormat;
+    private CultureInfo? _formattedCulture;
+    private string? _formattedCache;
     // Blurred display: Value rendered with Format in the chosen culture.
     private string? _formattedDisplay
     {
         get
         {
-            if (Value is null) return null;
-            try { return ((IFormattable)Value).ToString(Format, _fmtCulture); }
-            catch { return Convert.ToString(Value, _fmtCulture); }
+            var culture = _fmtCulture;
+            if (_formattedBuilt && EqualityComparer<TValue?>.Default.Equals(_formattedValue, Value)
+                && string.Equals(_formattedFormat, Format, StringComparison.Ordinal)
+                && Equals(_formattedCulture, culture))
+                return _formattedCache;
+            _formattedBuilt = true;
+            _formattedValue = Value;
+            _formattedFormat = Format;
+            _formattedCulture = culture;
+            if (Value is null) return _formattedCache = null;
+            try { return _formattedCache = ((IFormattable)Value).ToString(Format, culture); }
+            catch { return _formattedCache = Convert.ToString(Value, culture); }
         }
     }
 
     // Focused (editable) display: plain number in the culture, no group separators/symbols.
     private string _rawEditable => Value is null ? string.Empty : (Convert.ToString(Value, _fmtCulture) ?? string.Empty);
 
-    private string? _minStr  => Min?.ToString(CultureInfo.InvariantCulture);
-    private string? _maxStr  => Max?.ToString(CultureInfo.InvariantCulture);
-    private string? _stepStr => Step?.ToString(CultureInfo.InvariantCulture);
+    private string? _minStr => _minStrCache;
+    private string? _maxStr => _maxStrCache;
+    private string? _stepStr => _stepStrCache;
 
     private async Task HandleKeyDown(KeyboardEventArgs e)
     {

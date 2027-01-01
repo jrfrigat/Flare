@@ -5,6 +5,7 @@
 @inject Flare.Components.Services.IUiJsService Ui
 
 @{
+    RebuildMessages();
     var messages = _messages;
 }
 @if (messages.Count > 0)
@@ -25,7 +26,7 @@
                            control, not just to its position in the page, so a long form is navigable
                            from the summary with Tab and Enter. *@
                         <a class="@Css.Classes.Validation.SummaryLink" href="#@targetId"
-                           @onclick="() => FocusFieldAsync(targetId)" @onclick:preventDefault>@message</a>
+                           @onclick="FocusHandler(targetId)" @onclick:preventDefault>@message</a>
                     }
                 </li>
             }
@@ -48,34 +49,56 @@
     private EditContext? _subscribed;
     private bool _focusAfterValidation;
 
-    private List<(string Message, string? TargetId)> _messages
+    private readonly List<(string Message, string? TargetId)> _messages = new();
+    private readonly List<string> _allMessages = new();
+    private readonly Dictionary<string, int> _claimedCounts = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, EventCallback<MouseEventArgs>> _focusHandlers = new(StringComparer.Ordinal);
+
+    // Built once per render from reusable scratch buffers; the previous property rebuilt and allocated
+    // several lists on every read (markup and OnAfterRender both read it).
+    private void RebuildMessages()
     {
-        get
+        _messages.Clear();
+        _allMessages.Clear();
+        _claimedCounts.Clear();
+        var context = EditContext;
+        if (context is null) return;
+
+        foreach (var message in context.GetValidationMessages())
+            _allMessages.Add(message);
+
+        // A field's messages are taken one by one so each can carry its control id. The aggregate
+        // list then contributes only what no field claimed (model-level and custom messages).
+        if (FieldMap is not null)
         {
-            var result = new List<(string, string?)>();
-            var all = EditContext?.GetValidationMessages().ToList() ?? [];
-            // A field's messages are taken one by one so each can carry its control id. The aggregate
-            // list then contributes only what no field claimed (model-level and custom messages).
-            var claimed = new List<string>();
-            if (EditContext is not null && FieldMap is not null)
+            foreach (var (fieldId, controlId) in FieldMap)
             {
-                foreach (var (fieldId, controlId) in FieldMap)
+                foreach (var message in context.GetValidationMessages(fieldId))
                 {
-                    foreach (var message in EditContext.GetValidationMessages(fieldId))
-                    {
-                        result.Add((message, controlId));
-                        claimed.Add(message);
-                    }
+                    _messages.Add((message, controlId));
+                    _claimedCounts.TryGetValue(message, out var count);
+                    _claimedCounts[message] = count + 1;
                 }
             }
-            foreach (var message in all)
-            {
-                var index = claimed.IndexOf(message);
-                if (index >= 0) { claimed.RemoveAt(index); continue; }
-                result.Add((message, null));
-            }
-            return result;
         }
+        foreach (var message in _allMessages)
+        {
+            if (_claimedCounts.TryGetValue(message, out var count) && count > 0)
+            {
+                if (count == 1) _claimedCounts.Remove(message);
+                else _claimedCounts[message] = count - 1;
+                continue;
+            }
+            _messages.Add((message, null));
+        }
+    }
+
+    private EventCallback<MouseEventArgs> FocusHandler(string controlId)
+    {
+        if (_focusHandlers.TryGetValue(controlId, out var handler)) return handler;
+        handler = EventCallback.Factory.Create<MouseEventArgs>(this, _ => FocusFieldAsync(controlId));
+        _focusHandlers[controlId] = handler;
+        return handler;
     }
 
     // The cascading context can change without this component being re-created (an EditForm whose

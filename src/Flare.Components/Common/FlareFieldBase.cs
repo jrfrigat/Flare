@@ -84,6 +84,11 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField,
     /// <summary>Identifier of the bound model field, created from the component's <c>For</c> accessor.</summary>
     protected FieldIdentifier FieldId { get; private set; }
 
+    /// <summary>Whether this field watches the cascaded edit context for value changes to render its own
+    /// validation message. A wrapper field that forwards For to an inner field turns this off so the
+    /// validation update renders only once.</summary>
+    protected virtual bool TracksValidation => true;
+
     private EditContext? _validationContext;
     private bool _usesCustomValidationRendering;
     private bool _readValidationOutput;
@@ -144,6 +149,15 @@ public abstract class FlareFieldBase : FlareLocalizedComponentBase, IFlareField,
 
     private void SyncValidationSubscription()
     {
+        if (!TracksValidation)
+        {
+            if (_validationContext is not null)
+            {
+                _validationContext.OnValidationStateChanged -= HandleValidationStateChanged;
+                _validationContext = null;
+            }
+            return;
+        }
         if (ReferenceEquals(_validationContext, EditContext)) return;
         if (_validationContext is not null)
             _validationContext.OnValidationStateChanged -= HandleValidationStateChanged;

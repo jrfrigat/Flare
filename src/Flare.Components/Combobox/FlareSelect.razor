@@ -238,7 +238,7 @@
     private bool _focusQueued;
     private bool _wasOpen;
     private DeclaredOptionSet<TValue>? _declared;
-    private RenderFragment? _declaredContent;
+    private DeclaredOptions.DeclaredOptionsCache<TValue>? _declaredCache;
     private IReadOnlyList<TValue>? _sourceCache;
     private DeclaredOptionSet<TValue>? _sourceDeclared;
     private IEnumerable<TValue>? _sourceItemsCacheFor;
@@ -341,13 +341,9 @@
         else if (!_seeded || !EqualityComparer<TValue?>.Default.Equals(Value, _prevValue)) { _internal = Value; _seeded = true; }
         _prevValue = Value;
 
-        // An empty declarative set is not a source: a wrapper forwarding @ChildContent produces a
-        // non-null fragment even with no children, and "no options declared" must leave Items in charge.
-        if (!ReferenceEquals(ChildContent, _declaredContent))
-        {
-            _declaredContent = ChildContent;
-            _declared = DeclaredOptions.ParseOrNull<TValue>(ChildContent, EqualityComparer<TValue>.Default);
-        }
+        // The fragment delegate is new on every parent render; the cache compares its rendered frames
+        // and returns the previous set without reparsing when the options did not change.
+        _declared = DeclaredOptions.ParseOrNullCached<TValue>(ChildContent, ref _declaredCache, EqualityComparer<TValue>.Default);
         _state.SetSource(SourceItems());
         // With a null option "no value" IS a selection - the row renders checked - so an empty selection
         // set only means "nothing chosen" when there is no such row.

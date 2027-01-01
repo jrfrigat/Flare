@@ -3,6 +3,7 @@
 @implements IFlareMultiField<TValue>
 @typeparam TValue
 @using Flare.Components.Combobox
+@using System.Globalization
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Web
 
@@ -10,21 +11,22 @@
    list, the dropdown has leading-checkbox option rows and an optional select-all, and it stays open on each
    pick. Composes the shared primitives; the engine owns selection (incl. max + tri-state select-all). *@
 
+@{ var displayedError = _displayedError; var describedBy = !string.IsNullOrEmpty(displayedError) ? _errorId : !string.IsNullOrEmpty(HelperText) ? _helperId : null; }
 <FlareFieldChrome @ref="_chrome"
                   ComponentClass="@Css.Classes.Multiselect.Root"
                   Variant="Variant" Size="EffectiveSize" Required="Required"
-                  Invalid="@(!string.IsNullOrEmpty(_displayedError))"
+                  Invalid="@(!string.IsNullOrEmpty(displayedError))"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   ExtraClass="@(_state.IsOpen ? Css.Classes.Multiselect.Open : null)"
                   Label="@Label" LabelContent="@LabelContent" LabelId="@_labelId"
                   LabelFor="@(Searchable ? FieldInputAttributes.Id(InputAttributes, _controlId) : null)"
                   HelperText="@HelperText" HelperId="@_helperId"
-                  ErrorText="@_displayedError" ErrorId="@_errorId"
+                  ErrorText="@displayedError" ErrorId="@_errorId"
                   Class="@Class" Style="@Style" Attributes="AdditionalAttributes">
     <Field>
         <div class="@Css.Classes.Input.Field @Css.Classes.Multiselect.Control"
              @ref="_controlEl"
-             style="@(Typo is { } t ? FlareTypography.FontStyle(t) : null)"
+             style="@_typoStyle"
              role="@(Searchable ? null : "combobox")"
              aria-haspopup="@(Searchable ? null : "listbox")"
              aria-expanded="@(Searchable ? null : (_state.IsOpen ? "true" : "false"))"
@@ -32,11 +34,11 @@
              aria-activedescendant="@(Searchable ? null : _activeDescendantId)"
              aria-labelledby="@(!Searchable && _hasLabel ? _labelId : null)"
              aria-label="@(!Searchable && !_hasLabel ? Placeholder : null)"
-             aria-describedby="@(Searchable ? null : _describedBy)"
+             aria-describedby="@(Searchable ? null : describedBy)"
              aria-disabled="@(Disabled ? "true" : null)"
              aria-readonly="@(ReadOnly ? "true" : null)"
              aria-required="@(!Searchable && Required ? "true" : null)"
-             aria-invalid="@(!Searchable && !string.IsNullOrEmpty(_displayedError) ? "true" : null)"
+             aria-invalid="@(!Searchable && !string.IsNullOrEmpty(displayedError) ? "true" : null)"
              aria-keyshortcuts="@(ShowSelectAll ? "Control+A Meta+A" : null)"
              tabindex="@(Disabled || Searchable ? -1 : 0)"
              @onclick="OnControlClick"
@@ -49,10 +51,10 @@
                     {
                         <FlareChipStrip TItem="TValue"
                                         Items="_selected"
-                                        Label="ResolveLabel"
+                                        Label="ResolveLabelFunc"
                                         Template="ChipTemplate"
                                         ReadOnly="@(Disabled || ReadOnly)"
-                                        OnRemove="RemoveOneAsync" />
+                                        OnRemove="_removeOneEvent" />
                     }
                     else
                     {
@@ -82,9 +84,9 @@
                        aria-autocomplete="list"
                        aria-activedescendant="@_activeDescendantId"
                        aria-labelledby="@(_hasLabel ? _labelId : null)"
-                       aria-describedby="@_describedBy"
+                       aria-describedby="@describedBy"
                        aria-required="@(Required ? "true" : null)"
-                       aria-invalid="@(!string.IsNullOrEmpty(_displayedError) ? "true" : null)"
+                       aria-invalid="@(!string.IsNullOrEmpty(displayedError) ? "true" : null)"
                        aria-keyshortcuts="@(ShowSelectAll ? "Control+A Meta+A" : null)"
                        @oninput="HandleInputAsync"
                        @onfocus="OnInputFocus"
@@ -115,7 +117,7 @@
         @if (_chrome is not null)
         {
             <FlarePopup @ref="_popup" Open="_state.IsOpen" Anchor="_controlEl" DismissRoot="_chrome.Root"
-                        OnDismiss="HandleDismissAsync" Class="@Css.Classes.Multiselect.Dropdown"
+                        OnDismiss="_dismissEvent" Class="@Css.Classes.Multiselect.Dropdown"
                         Style="@DropdownPopupStyle" Resizable="@Resizable">
                 <FlareOptionList TItem="TValue"
                                  Id="@_listboxId"
@@ -124,7 +126,7 @@
                                  HighlightedIndex="_state.HighlightedIndex"
                                  IsSelected="_state.Selection.IsSelected"
                                  IsDisabled="_state.Collection.IsDisabled"
-                                 Label="ResolveLabel"
+                                 Label="ResolveLabelFunc"
                                  ItemTemplate="ItemTemplate"
                                  ShowCheckbox
                                  Multiselectable
@@ -133,8 +135,8 @@
                                  VirtualMode="@VirtualMode"
                                  VirtualThreshold="VirtualThreshold"
                                  AriaLabelledBy="@(_hasLabel ? _labelId : null)"
-                                 OnSelect="HandleSelectAsync"
-                                 OnHighlight="HandleHover"
+                                 OnSelect="_selectEvent"
+                                 OnHighlight="_hoverEvent"
                                  PreventMouseDownDefault>
                     <HeaderContent>
                         @if (ShowSelectAll && _state.Collection.Count > 0)
@@ -268,7 +270,7 @@
     private bool _focusQueued;
     private bool _wasOpen;
     private DeclaredOptionSet<TValue>? _declared;
-    private RenderFragment? _declaredContent;
+    private DeclaredOptions.DeclaredOptionsCache<TValue>? _declaredCache;
     private IReadOnlyList<TValue>? _sourceCache;
     private DeclaredOptionSet<TValue>? _sourceDeclared;
     private IEnumerable<TValue>? _sourceItemsCacheFor;
@@ -277,18 +279,58 @@
     private IReadOnlyList<TValue> _selected => _state.Selection.Selected;
 
     private readonly string _controlId = $"flare-multiselect-{Guid.NewGuid():N}";
-    private string _labelId => $"{_controlId}-label";
+    private string _labelId = string.Empty;
+    private string _errorId = string.Empty;
+    private string _helperId = string.Empty;
+    private string _listboxId = string.Empty;
     private bool _hasLabel => LabelContent is not null || !string.IsNullOrEmpty(Label);
-    private string _errorId => $"{_controlId}-err";
-    private string _helperId => $"{_controlId}-help";
-    private string _listboxId => $"{_controlId}-listbox";
-    private string? _describedBy =>
-        !string.IsNullOrEmpty(_displayedError) ? _errorId :
-        !string.IsNullOrEmpty(HelperText) ? _helperId : null;
-    private string? _activeDescendantId =>
-        _state.IsOpen && _state.HighlightedIndex >= 0 ? $"{_listboxId}-opt-{_state.HighlightedIndex}" : null;
+
+    private bool _activeDescendantBuilt;
+    private int _activeDescendantIndex = -1;
+    private bool _activeDescendantOpen;
+    private string? _activeDescendantCache;
+    private string? _activeDescendantId
+    {
+        get
+        {
+            var open = _state.IsOpen;
+            var highlighted = _state.HighlightedIndex;
+            if (_activeDescendantBuilt && _activeDescendantOpen == open && _activeDescendantIndex == highlighted)
+                return _activeDescendantCache;
+            _activeDescendantBuilt = true;
+            _activeDescendantOpen = open;
+            _activeDescendantIndex = highlighted;
+            _activeDescendantCache = open && highlighted >= 0 ? $"{_listboxId}-opt-{highlighted}" : null;
+            return _activeDescendantCache;
+        }
+    }
 
     private string? _displayedError => DisplayedError(ErrorText);
+
+    private bool _typoStyleBuilt;
+    private TypographyScale? _typoStyleTypo;
+    private string? _typoStyleCache;
+    private string? _typoStyle
+    {
+        get
+        {
+            if (_typoStyleBuilt && Nullable.Equals(_typoStyleTypo, Typo)) return _typoStyleCache;
+            _typoStyleBuilt = true;
+            _typoStyleTypo = Typo;
+            _typoStyleCache = Typo is { } typo ? FlareTypography.FontStyle(typo) : null;
+            return _typoStyleCache;
+        }
+    }
+    private Func<TValue, string>? _resolveLabelFunc;
+    private Func<TValue, string> ResolveLabelFunc => _resolveLabelFunc ??= ResolveLabel;
+    private EventCallback<TValue>? _removeOneEventCache;
+    private EventCallback<TValue> _removeOneEvent => _removeOneEventCache ??= EventCallback.Factory.Create<TValue>(this, RemoveOneAsync);
+    private EventCallback<TValue>? _selectEventCache;
+    private EventCallback<TValue> _selectEvent => _selectEventCache ??= EventCallback.Factory.Create<TValue>(this, HandleSelectAsync);
+    private EventCallback<int>? _hoverEventCache;
+    private EventCallback<int> _hoverEvent => _hoverEventCache ??= EventCallback.Factory.Create<int>(this, HandleHover);
+    private EventCallback? _dismissEventCache;
+    private EventCallback _dismissEvent => _dismissEventCache ??= EventCallback.Factory.Create(this, HandleDismissAsync);
 
     private bool _showPlaceholder => _selected.Count == 0 && !Searchable && !string.IsNullOrEmpty(Placeholder);
 
@@ -301,6 +343,10 @@
     protected override void OnInitialized()
     {
         base.OnInitialized();
+        _labelId = $"{_controlId}-label";
+        _errorId = $"{_controlId}-err";
+        _helperId = $"{_controlId}-help";
+        _listboxId = $"{_controlId}-listbox";
         _state = new ComboboxState<TValue>(BuildPolicy());
         _state.Changed += OnStateChanged;
         _state.ScrollRequested += OnScrollRequested;
@@ -359,13 +405,9 @@
         }
         _prevValues = Values;
 
-        // An empty declarative set is not a source: a wrapper forwarding @ChildContent produces a
-        // non-null fragment even with no children, and "no options declared" must leave Items in charge.
-        if (!ReferenceEquals(ChildContent, _declaredContent))
-        {
-            _declaredContent = ChildContent;
-            _declared = DeclaredOptions.ParseOrNull<TValue>(ChildContent, EqualityComparer<TValue>.Default);
-        }
+        // The fragment delegate is new on every parent render; the cache compares its rendered frames
+        // and returns the previous set without reparsing when the options did not change.
+        _declared = DeclaredOptions.ParseOrNullCached<TValue>(ChildContent, ref _declaredCache, EqualityComparer<TValue>.Default);
         _state.SetSource(SourceItems());
 
         // Two-way Open is only honored when the consumer controls it (binds OpenChanged); otherwise the
@@ -397,18 +439,50 @@
         return _sourceCache;
     }
 
+    // The engine mutates its selection list in place, so the cache compares its contents rather than the
+    // list reference: an unchanged selection costs comparisons only, a changed one rebuilds the string.
+    private TValue[] _selectedTextItems = [];
+    private int _selectedTextCount = -1;
+    private string? _selectedTextCache;
+    private DeclaredOptionSet<TValue>? _selectedTextDeclared;
+    private Func<TValue, string>? _selectedTextLabel;
+    private FlareLocalizationState? _selectedTextState;
+    private CultureInfo? _selectedTextCulture;
     private string SelectedText()
     {
         var selected = _selected;
         if (selected.Count == 0) return string.Empty;
-        if (selected.Count == 1) return ResolveLabel(selected[0]);
+        var label = ItemLabel;
+        if (_selectedTextCache is not null && _selectedTextCount == selected.Count
+            && ReferenceEquals(_selectedTextDeclared, _declared)
+            && ReferenceEquals(_selectedTextLabel, label)
+            && ReferenceEquals(_selectedTextState, LocalizationState)
+            && Equals(_selectedTextCulture, InterfaceCulture)
+            && SelectedItemsEqual(selected)) return _selectedTextCache;
+        if (_selectedTextItems.Length < selected.Count)
+            _selectedTextItems = new TValue[Math.Max(selected.Count, Math.Max(4, _selectedTextItems.Length * 2))];
+        for (var i = 0; i < selected.Count; i++) _selectedTextItems[i] = selected[i];
+        _selectedTextCount = selected.Count;
+        _selectedTextDeclared = _declared;
+        _selectedTextLabel = label;
+        _selectedTextState = LocalizationState;
+        _selectedTextCulture = InterfaceCulture;
+        if (selected.Count == 1) return _selectedTextCache = ResolveLabel(selected[0]);
         var sb = new System.Text.StringBuilder();
         for (var i = 0; i < selected.Count; i++)
         {
             if (i > 0) sb.Append(", ");
             sb.Append(ResolveLabel(selected[i]));
         }
-        return sb.ToString();
+        return _selectedTextCache = sb.ToString();
+    }
+
+    private bool SelectedItemsEqual(IReadOnlyList<TValue> selected)
+    {
+        var comparer = EqualityComparer<TValue>.Default;
+        for (var i = 0; i < selected.Count; i++)
+            if (!comparer.Equals(_selectedTextItems[i], selected[i])) return false;
+        return true;
     }
 
     private string ResolveLabel(TValue item)

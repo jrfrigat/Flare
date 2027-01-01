@@ -15,11 +15,13 @@ public class EnginePurityGuardTests
         "Microsoft.JSInterop",
     };
 
-    // Deliberately-exempt shell helpers that legitimately consume a RenderFragment (declarative options).
+    // Deliberately-exempt shell helpers that legitimately consume a RenderFragment (declarative options),
+    // including the frame-snapshot cache nested inside DeclaredOptions.
     private static readonly HashSet<string> Exempt = new(StringComparer.Ordinal)
     {
         "DeclaredOptions",
         "DeclaredOptionSet`1",
+        "DeclaredOptionsCache`1",
     };
 
     private static IEnumerable<Type> EngineTypes() =>

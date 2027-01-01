@@ -19,12 +19,12 @@
      @attributes="AdditionalAttributes"
      @onmousedown:preventDefault="PreventMouseDownDefault">
     @HeaderContent
-    @{ _optionCount = CountOptions(Rows); }
+    @{ PrepareRows(); }
     @if (_optionCount == 0)
     {
         @EmptyContent
     }
-    else if (Virtual && !HasHeaders(Rows) && _optionCount > VirtualThreshold)
+    else if (Virtual && !_hasHeaders && _optionCount > VirtualThreshold)
     {
         if (VirtualMode == VirtualizationMode.Virtualize)
         {
@@ -125,20 +125,54 @@
 
     private ElementReference _root;
     private int _optionCount;
+    private bool _hasHeaders;
+    private IReadOnlyList<ComboboxRow<TItem>>? _preparedRows;
+    private string? _preparedId;
+    private string?[] _optionIds = [];
+    private readonly Dictionary<ComboboxRow<TItem>, RowHandlers> _handlers = new();
 
-    private static int CountOptions(IReadOnlyList<ComboboxRow<TItem>> rows)
+    internal readonly record struct RowHandlers(EventCallback<MouseEventArgs> Click, EventCallback<MouseEventArgs> Enter);
+
+    // Row metadata, ids and event callbacks change with the row list (the engine caches it), not with a
+    // highlight move; rebuilding them here would allocate per row on every render.
+    private void PrepareRows()
     {
-        var n = 0;
-        for (var i = 0; i < rows.Count; i++)
-            if (!rows[i].IsHeader) n++;
-        return n;
+        if (ReferenceEquals(_preparedRows, Rows) && _preparedId == Id) return;
+        _preparedRows = Rows;
+        _preparedId = Id;
+        _handlers.Clear();
+        var optionCount = 0;
+        var hasHeaders = false;
+        for (var i = 0; i < Rows.Count; i++)
+        {
+            if (Rows[i].IsHeader) hasHeaders = true;
+            else optionCount++;
+        }
+        _optionCount = optionCount;
+        _hasHeaders = hasHeaders;
+        var ids = optionCount == 0 ? System.Array.Empty<string?>() : new string?[optionCount];
+        if (Id is not null)
+        {
+            for (var i = 0; i < Rows.Count; i++)
+            {
+                if (Rows[i].IsHeader) continue;
+                var index = Rows[i].OptionIndex;
+                if (index >= 0 && index < ids.Length) ids[index] = $"{Id}-opt-{index}";
+            }
+        }
+        _optionIds = ids;
     }
 
-    private static bool HasHeaders(IReadOnlyList<ComboboxRow<TItem>> rows)
+    internal RowHandlers HandlersFor(ComboboxRow<TItem> row)
     {
-        for (var i = 0; i < rows.Count; i++)
-            if (rows[i].IsHeader) return true;
-        return false;
+        if (_handlers.TryGetValue(row, out var cached)) return cached;
+        var item = row.Item;
+        var index = row.OptionIndex;
+        var handlers = new RowHandlers(
+            EventCallback.Factory.Create<MouseEventArgs>(this, _ => OnSelect.InvokeAsync(item)),
+            EventCallback.Factory.Create<MouseEventArgs>(this, _ => OnHighlight.InvokeAsync(index)));
+        _handlers[row] = handlers;
+        return handlers;
     }
 
     // Virtualize wants an ICollection. The engine's cached rows are already a List (no allocation); an
@@ -146,7 +180,8 @@
     private static ICollection<ComboboxRow<TItem>> AsCollection(IReadOnlyList<ComboboxRow<TItem>> rows)
         => rows as ICollection<ComboboxRow<TItem>> ?? rows.ToList();
 
-    private string? OptionId(int optionIndex) => Id is not null ? $"{Id}-opt-{optionIndex}" : null;
+    private string? OptionId(int optionIndex) =>
+        optionIndex >= 0 && optionIndex < _optionIds.Length ? _optionIds[optionIndex] : null;
 
     private string? _classForCss;
     private string? _baseOptionCss;
@@ -184,6 +219,7 @@
             var sel = IsSelected?.Invoke(item) ?? false;
             var dis = IsDisabled?.Invoke(item) ?? false;
             var hi = row.OptionIndex == HighlightedIndex;
+            var handlers = HandlersFor(row);
             <div class="@OptionCss(sel, hi)"
                  id="@OptionId(row.OptionIndex)"
                  role="option"
@@ -191,9 +227,9 @@
                  aria-disabled="@(dis ? "true" : null)"
                  aria-setsize="@_optionCount"
                  aria-posinset="@(row.OptionIndex + 1)"
-                 @onclick="() => OnSelect.InvokeAsync(item)"
+                 @onclick="handlers.Click"
                  @onclick:stopPropagation
-                 @onmouseenter="() => OnHighlight.InvokeAsync(row.OptionIndex)">
+                 @onmouseenter="handlers.Enter">
                 @if (ShowCheckbox)
                 {
                     <span class="@Css.Classes.Listbox.Checkbox" data-checked="@(sel ? "true" : null)" aria-hidden="true"></span>

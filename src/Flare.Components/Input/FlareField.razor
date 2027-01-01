@@ -5,6 +5,7 @@
 @using System.ComponentModel
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.Rendering
 
 @* The canonical single-line text field. Composes the shared FlareFieldChrome frame (root + label +
    helper/error + counter) and the shared FlareTextInput (the editable element), so the chrome markup
@@ -16,19 +17,16 @@
    the chrome decides whether the support row exists by asking whether this fragment is null, and a
    fragment that renders nothing is still not null. That built an empty support row whose column gap made
    every text field 4px taller than the select beside it. *@
-@{
-    RenderFragment _counter = @<span class="@Css.Classes.Input.Counter" aria-hidden="true">@_charCount@(MaxLength > 0 ? $"/{MaxLength}" : null)</span>;
-}
-
+@{ var displayedError = DisplayedErrorText; var describedBy = _ComputedDescribedBy(displayedError); var hasError = Error || Invalid || !string.IsNullOrEmpty(displayedError); }
 <FlareFieldChrome Variant="Variant" Size="EffectiveSize" Required="Required"
-                  Invalid="_hasError" Disabled="Disabled" ReadOnly="ReadOnly"
+                  Invalid="@hasError" Disabled="Disabled" ReadOnly="ReadOnly"
                   ExtraClass="@_extraClass"
                   FloatingLabel="FloatingLabel"
                   Label="@Label" LabelContent="@LabelContent" LabelFor="@EffectiveControlId"
                   HelperText="@_effectiveHelperText" HelperId="@HelperId"
-                  ErrorText="@DisplayedErrorText" ErrorId="@ErrorId"
+                  ErrorText="@displayedError" ErrorId="@ErrorId"
                   Class="@Class" Style="@_inlineStyle" Attributes="AdditionalAttributes"
-                  CounterContent="@(_showCounter ? _counter : null)">
+                  CounterContent="@(_showCounter ? CounterFragment : null)">
     <Field>
         <div class="@Css.Classes.Input.Field">
             @if (AdornmentStart is not null)
@@ -61,8 +59,8 @@
                                DataList="@DataList"
                                MaxLength="MaxLength"
                                AriaLabel="@AriaLabel"
-                               AriaInvalid="_hasError"
-                               AriaDescribedBy="@_computedDescribedBy"
+                               AriaInvalid="@hasError"
+                               AriaDescribedBy="@describedBy"
                                Immediate="Immediate"
                                DebounceInterval="DebounceInterval"
                                OnKeyDown="OnKeyDown"
@@ -222,54 +220,110 @@
 
     // ControlId/HelperId/ErrorId/DisplayedErrorText/SupportDescribedBy are inherited from FlareFieldBase.
     // FlareField additionally merges the shared describedby target with its own AriaDescribedBy parameter.
-    private string? _computedDescribedBy
+    private string? _ComputedDescribedBy(string? displayedError)
     {
-        get
-        {
-            // HelperTextOnFocus renders no helper until focus, so the raw HelperText must not leave a
-            // dangling aria-describedby pointing at an element that is not in the DOM.
-            var support = !string.IsNullOrEmpty(DisplayedErrorText) ? ErrorId :
-                !string.IsNullOrEmpty(_effectiveHelperText) ? HelperId : null;
-            if (string.IsNullOrEmpty(AriaDescribedBy))
-                return string.IsNullOrEmpty(support) ? null : support;
-            return string.IsNullOrEmpty(support) ? AriaDescribedBy : string.Concat(support, " ", AriaDescribedBy);
-        }
+        // HelperTextOnFocus renders no helper until focus, so the raw HelperText must not leave a
+        // dangling aria-describedby pointing at an element that is not in the DOM.
+        var support = !string.IsNullOrEmpty(displayedError) ? ErrorId :
+            !string.IsNullOrEmpty(_effectiveHelperText) ? HelperId : null;
+        if (string.IsNullOrEmpty(AriaDescribedBy))
+            return string.IsNullOrEmpty(support) ? null : support;
+        return string.IsNullOrEmpty(support) ? AriaDescribedBy : string.Concat(support, " ", AriaDescribedBy);
     }
 
     protected override void OnParametersSet() => UpdateFieldIdentifier(For);
 
-    // The error state is on when explicitly toggled (Error/Invalid) or when a message is displayed.
-    private bool _hasError => Error || Invalid || !string.IsNullOrEmpty(DisplayedErrorText);
+    private RenderFragment? _counterFragment;
+    private RenderFragment CounterFragment => _counterFragment ??= BuildCounter;
+
+    private void BuildCounter(RenderTreeBuilder b)
+    {
+        b.OpenElement(0, "span");
+        b.AddAttribute(1, "class", Css.Classes.Input.Counter);
+        b.AddAttribute(2, "aria-hidden", "true");
+        b.AddContent(3, _charCount);
+        if (MaxLength > 0)
+        {
+            b.AddContent(4, "/");
+            b.AddContent(5, MaxLength);
+        }
+        b.CloseElement();
+    }
 
     // Component-specific root modifiers (variant/size/state come from the frame). Floating, adornments,
     // color accent, full-width and margin are FlareField-specific.
+    private (bool Floating, bool Start, bool End, string? ColorClass, bool Mono, bool FullWidth, FieldMargin Margin) _extraKey;
+    private bool _extraBuilt;
+    private string _extraClassCache = string.Empty;
     private string _extraClass
     {
         get
         {
+            var key = (FloatingLabel, AdornmentStart is not null, AdornmentEnd is not null,
+                Color.CssClass, Mono, FullWidth, Margin);
+            if (_extraBuilt && _extraKey.Equals(key)) return _extraClassCache;
+            _extraBuilt = true;
+            _extraKey = key;
             var sb = new System.Text.StringBuilder();
             void Add(string? c) { if (!string.IsNullOrEmpty(c)) { if (sb.Length > 0) sb.Append(' '); sb.Append(c); } }
-            if (FloatingLabel) Add(Css.Classes.Input.Floating);
-            if (AdornmentStart is not null) Add(Css.Classes.Input.HasAdornmentStart);
-            if (AdornmentEnd is not null) Add(Css.Classes.Input.HasAdornmentEnd);
-            Add(Color.CssClass);
-            if (Mono) Add(Css.Classes.Input.Mono);
-            if (!FullWidth) Add(Css.Classes.Input.Auto);
-            Add(Margin switch
+            if (key.Item1) Add(Css.Classes.Input.Floating);
+            if (key.Item2) Add(Css.Classes.Input.HasAdornmentStart);
+            if (key.Item3) Add(Css.Classes.Input.HasAdornmentEnd);
+            Add(key.Item4);
+            if (key.Item5) Add(Css.Classes.Input.Mono);
+            if (!key.Item6) Add(Css.Classes.Input.Auto);
+            Add(key.Item7 switch
             {
                 FieldMargin.Dense => Css.Classes.Input.MarginDense,
                 FieldMargin.Normal => Css.Classes.Input.MarginNormal,
                 _ => null,
             });
-            return sb.ToString();
+            _extraClassCache = sb.ToString();
+            return _extraClassCache;
         }
     }
 
-    private string? _inlineStyle => Color.IsCustom ? $"{Css.Tokens.LocalColor.Main}:{Color.Value};{Style}" : Style;
-    // Typo wins over the size-derived font via an inline style (the size-grid selectors out-specify a class).
-    private string? _typoStyle => Typo is { } t ? FlareTypography.FontStyle(t) : null;
+    private string? _inlineStyleCache;
+    private string? _inlineStyleStyle;
+    private string? _inlineStyleColor;
+    private bool _inlineStyleBuilt;
+    private string? _inlineStyle
+    {
+        get
+        {
+            var color = Color.IsCustom ? Color.Value : null;
+            if (_inlineStyleBuilt && _inlineStyleColor == color
+                && string.Equals(_inlineStyleStyle, Style, StringComparison.Ordinal)) return _inlineStyleCache;
+            _inlineStyleBuilt = true;
+            _inlineStyleColor = color;
+            _inlineStyleStyle = Style;
+            _inlineStyleCache = color is null ? Style : $"{Css.Tokens.LocalColor.Main}:{color};{Style}";
+            return _inlineStyleCache;
+        }
+    }
 
-    private int _charCount => Value?.ToString()?.Length ?? 0;
+    private bool _typoStyleBuilt;
+    private TypographyScale? _typoStyleTypo;
+    private string? _typoStyleCache;
+    // Typo wins over the size-derived font via an inline style (the size-grid selectors out-specify a class).
+    private string? _typoStyle
+    {
+        get
+        {
+            if (_typoStyleBuilt && Nullable.Equals(_typoStyleTypo, Typo)) return _typoStyleCache;
+            _typoStyleBuilt = true;
+            _typoStyleTypo = Typo;
+            _typoStyleCache = Typo is { } t ? FlareTypography.FontStyle(t) : null;
+            return _typoStyleCache;
+        }
+    }
+
+    private int _charCount => Value switch
+    {
+        null => 0,
+        string s => s.Length,
+        _ => Value.ToString()?.Length ?? 0,
+    };
     // A character limit implies a visible counter; ShowCharacterCount forces one without a limit.
     private bool _showCounter => ShowCharacterCount || MaxLength > 0;
 
@@ -291,21 +345,28 @@
     // as-is; any other TValue is formatted invariantly (ConvertToInvariantString) so it round-trips
     // with the invariant ConvertFromInvariantString parse below. A plain Value.ToString() would format
     // in the current culture and then fail to re-parse (invariant) for e.g. a comma-decimal locale.
+    private bool _displayBuilt;
+    private TValue? _displayValue;
+    private string? _displayTextCache;
     private string? _displayText
     {
         get
         {
-            if (Value is null) return null;
             if (Value is string s) return s;
+            if (_displayBuilt && EqualityComparer<TValue?>.Default.Equals(_displayValue, Value))
+                return _displayTextCache;
+            _displayBuilt = true;
+            _displayValue = Value;
+            if (Value is null) return _displayTextCache = null;
             var targetType = Nullable.GetUnderlyingType(typeof(TValue)) ?? typeof(TValue);
             try
             {
                 var converter = InvariantConverter.For(targetType);
                 if (converter.CanConvertTo(typeof(string)))
-                    return converter.ConvertToInvariantString(Value);
+                    return _displayTextCache = converter.ConvertToInvariantString(Value);
             }
             catch { }
-            return Value.ToString();
+            return _displayTextCache = Value.ToString();
         }
     }
 

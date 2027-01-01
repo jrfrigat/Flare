@@ -3,6 +3,7 @@
 @implements IFlareField<string>
 @using System.Linq.Expressions
 @using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Components.Rendering
 
 @* Multi-line text field. Composes the shared FlareFieldChrome frame + FlareTextInput in multiline mode
    (a <textarea>), so it shares the family chrome + input logic and only adds the textarea-specific rows /
@@ -10,19 +11,16 @@
 
 @* Null unless _showCounter -- see the same note on FlareField: a named fragment that renders nothing is
    still not null, so wrapping the @if inside it left the chrome building an empty support row. *@
-@{
-    RenderFragment _counter = @<span class="@Css.Classes.Input.Counter" aria-hidden="true">@(Value?.Length ?? 0)@(MaxLength > 0 ? $"/{MaxLength}" : null)</span>;
-}
-
+@{ var displayedError = DisplayedErrorText; var hasError = !string.IsNullOrEmpty(displayedError); var describedBy = hasError ? ErrorId : !string.IsNullOrEmpty(HelperText) ? HelperId : null; }
 <FlareFieldChrome Variant="Variant" Size="EffectiveSize" Required="Required"
-                  Invalid="@(!string.IsNullOrEmpty(DisplayedErrorText))"
+                  Invalid="@hasError"
                   Disabled="Disabled" ReadOnly="ReadOnly"
                   ExtraClass="@_extraClass"
                   Label="@Label" LabelContent="@LabelContent" LabelFor="@EffectiveControlId"
                   HelperText="@HelperText" HelperId="@HelperId"
-                  ErrorText="@DisplayedErrorText" ErrorId="@ErrorId"
+                  ErrorText="@displayedError" ErrorId="@ErrorId"
                   Class="@Class" Style="@Style" Attributes="AdditionalAttributes"
-                  CounterContent="@(_showCounter ? _counter : null)">
+                  CounterContent="@(_showCounter ? CounterFragment : null)">
     <Field>
         @* A textarea grows by rows, so the well takes the family height step as a floor rather than as
            an exact height - which is what the grow modifier says. *@
@@ -40,8 +38,8 @@
                                Rows="Rows"
                                MaxLength="MaxLength"
                                Spellcheck="Spellcheck"
-                               AriaInvalid="@(!string.IsNullOrEmpty(DisplayedErrorText))"
-                               AriaDescribedBy="@SupportDescribedBy"
+                               AriaInvalid="@hasError"
+                               AriaDescribedBy="@describedBy"
                                Immediate="Immediate"
                                DebounceInterval="DebounceInterval"
                                OnFocus="OnFocus"
@@ -177,62 +175,118 @@
 
     private bool _showCounter => ShowCharacterCount || MaxLength > 0;
 
-    // Typo wins over the size-derived font via an inline style (size-grid selectors out-specify a class).
-    private string? _typoStyle => Typo is { } t ? FlareTypography.FontStyle(t) : null;
+    private RenderFragment? _counterFragment;
+    private RenderFragment CounterFragment => _counterFragment ??= BuildCounter;
 
+    private void BuildCounter(RenderTreeBuilder b)
+    {
+        b.OpenElement(0, "span");
+        b.AddAttribute(1, "class", Css.Classes.Input.Counter);
+        b.AddAttribute(2, "aria-hidden", "true");
+        b.AddContent(3, Value?.Length ?? 0);
+        if (MaxLength > 0)
+        {
+            b.AddContent(4, "/");
+            b.AddContent(5, MaxLength);
+        }
+        b.CloseElement();
+    }
+
+    private bool _typoStyleBuilt;
+    private TypographyScale? _typoStyleTypo;
+    private string? _typoStyleCache;
+    // Typo wins over the size-derived font via an inline style (size-grid selectors out-specify a class).
+    private string? _typoStyle
+    {
+        get
+        {
+            if (_typoStyleBuilt && Nullable.Equals(_typoStyleTypo, Typo)) return _typoStyleCache;
+            _typoStyleBuilt = true;
+            _typoStyleTypo = Typo;
+            _typoStyleCache = Typo is { } t ? FlareTypography.FontStyle(t) : null;
+            return _typoStyleCache;
+        }
+    }
+
+    private bool _controlStyleBuilt;
+    private bool _csFills;
+    private string? _csStyle;
+    private bool _csAutoGrow;
+    private int _csMaxLines;
+    private string? _csMaxHeight;
+    private TextAreaResize _csResize;
+    private FlareSize _csSize;
+    private TypographyScale? _csTypo;
+    private string? _csPaddingRaw;
+    private string? _controlStyleCache;
     private string? _controlStyle
     {
         get
         {
-            var parts = new List<string>();
+            var paddingRaw = AutoGrow && MaxLines > 0 && !_fills ? ReadTokenRaw(PaddingToken(EffectiveSize)) : null;
+            if (_controlStyleBuilt && _csFills == _fills && string.Equals(_csStyle, Style, StringComparison.Ordinal)
+                && _csAutoGrow == AutoGrow && _csMaxLines == MaxLines
+                && string.Equals(_csMaxHeight, MaxHeight, StringComparison.Ordinal)
+                && _csResize == Resize && _csSize == EffectiveSize
+                && Nullable.Equals(_csTypo, Typo)
+                && string.Equals(_csPaddingRaw, paddingRaw, StringComparison.Ordinal))
+                return _controlStyleCache;
+            _controlStyleBuilt = true;
+            _csFills = _fills;
+            _csStyle = Style;
+            _csAutoGrow = AutoGrow;
+            _csMaxLines = MaxLines;
+            _csMaxHeight = MaxHeight;
+            _csResize = Resize;
+            _csSize = EffectiveSize;
+            _csTypo = Typo;
+            _csPaddingRaw = paddingRaw;
+
+            var parts = new List<string>(4);
             // FillHeight decides the height; the content-driven caps and the manual resize would
             // contradict it, so they are not written in that mode.
-            if (!_fills)
+            if (!_csFills)
             {
                 if (MaxLines > 0) parts.Add($"{Css.Tokens.LocalVars.TextAreaMaxLines}:{MaxLines}");
-                if (_maxHeightValue is { } maxHeight) parts.Add($"max-height:{maxHeight}");
-                else if (_maxLinesHeight is { } linesHeight) parts.Add($"max-height:{linesHeight}");
+                if (_MaxHeightValue() is { } maxHeight) parts.Add($"max-height:{maxHeight}");
+                else if (_MaxLinesHeight(paddingRaw) is { } linesHeight) parts.Add($"max-height:{linesHeight}");
                 // The inline value would outrank the autogrow rule's resize:none, so it is written only
                 // when the content controls the height itself. A later toggle recomputes it.
                 var resize = AutoGrow ? null : ResizeCss();
                 if (resize is not null) parts.Add(resize);
             }
             if (_typoStyle is not null) parts.Add(_typoStyle);
-            return parts.Count > 0 ? string.Join(';', parts) : null;
+            _controlStyleCache = parts.Count > 0 ? string.Join(';', parts) : null;
+            return _controlStyleCache;
         }
     }
 
-    private string? _maxHeightValue
+    private static string PaddingToken(FlareSize size) => size switch
     {
-        get
-        {
-            if (string.IsNullOrWhiteSpace(MaxHeight)) return null;
-            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
-            return string.IsNullOrWhiteSpace(safe) ? null : safe.Trim();
-        }
+        FlareSize.Xs => Css.Tokens.InputField.PaddingXs,
+        FlareSize.Sm => Css.Tokens.InputField.PaddingSm,
+        FlareSize.Lg => Css.Tokens.InputField.PaddingLg,
+        FlareSize.Xl => Css.Tokens.InputField.PaddingXl,
+        _ => Css.Tokens.InputField.PaddingMd,
+    };
+
+    private string? _MaxHeightValue()
+    {
+        if (string.IsNullOrWhiteSpace(MaxHeight)) return null;
+        var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+        return string.IsNullOrWhiteSpace(safe) ? null : safe.Trim();
     }
 
     // The cap has to count whole lines at the control's real line height plus its block padding: the
     // textarea is border-box, so a cap of N lines alone would show less than N. The line height is `lh`;
     // the padding is the theme's input padding token for this size, the same one the CSS applies.
-    private string? _maxLinesHeight
+    private string? _MaxLinesHeight(string? paddingRaw)
     {
-        get
-        {
-            if (!AutoGrow || MaxLines <= 0) return null;
-            var token = EffectiveSize switch
-            {
-                FlareSize.Xs => Css.Tokens.InputField.PaddingXs,
-                FlareSize.Sm => Css.Tokens.InputField.PaddingSm,
-                FlareSize.Lg => Css.Tokens.InputField.PaddingLg,
-                FlareSize.Xl => Css.Tokens.InputField.PaddingXl,
-                _ => Css.Tokens.InputField.PaddingMd,
-            };
-            var padding = BlockPaddingSum(ReadTokenRaw(token));
-            return padding is null
-                ? $"calc({MaxLines} * 1lh)"
-                : $"calc({MaxLines} * 1lh + {padding})";
-        }
+        if (!AutoGrow || MaxLines <= 0) return null;
+        var padding = BlockPaddingSum(paddingRaw);
+        return padding is null
+            ? $"calc({MaxLines} * 1lh)"
+            : $"calc({MaxLines} * 1lh + {padding})";
     }
 
     // The padding token is a CSS shorthand. Its block sides are the first value when it has one or two,

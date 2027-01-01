@@ -10,7 +10,7 @@
      id="@FabContext?.MenuId"
      role="menu"
      aria-labelledby="@FabContext?.TriggerId"
-     aria-hidden="@((!_open).ToString().ToLowerInvariant())">
+     aria-hidden="@(_open ? "false" : "true")">
     @ChildContent
 </div>
 
@@ -35,15 +35,35 @@
     /// overflowing the viewport.</summary>
     [Parameter] public string? MaxHeight { get; set; }
 
+    private string? _listStyleCache;
+    private string? _listStyleStyle;
+    private string? _listStyleMaxHeight;
+    private bool _listStyleBuilt;
     private string? _listStyle
     {
         get
         {
-            if (string.IsNullOrWhiteSpace(MaxHeight)) return Style;
-            var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
-            if (string.IsNullOrWhiteSpace(safe)) return Style;
-            var cap = $"max-height:{safe.Trim()};overflow-y:auto";
-            return string.IsNullOrWhiteSpace(Style) ? cap : $"{Style};{cap}";
+            if (_listStyleBuilt && string.Equals(_listStyleStyle, Style, StringComparison.Ordinal)
+                && string.Equals(_listStyleMaxHeight, MaxHeight, StringComparison.Ordinal))
+                return _listStyleCache;
+            _listStyleBuilt = true;
+            _listStyleStyle = Style;
+            _listStyleMaxHeight = MaxHeight;
+            if (string.IsNullOrWhiteSpace(MaxHeight))
+            {
+                _listStyleCache = Style;
+            }
+            else
+            {
+                var safe = Flare.Components.Security.CssValidator.StripDangerous(MaxHeight);
+                if (string.IsNullOrWhiteSpace(safe)) _listStyleCache = Style;
+                else
+                {
+                    var cap = $"max-height:{safe.Trim()};overflow-y:auto";
+                    _listStyleCache = string.IsNullOrWhiteSpace(Style) ? cap : $"{Style};{cap}";
+                }
+            }
+            return _listStyleCache;
         }
     }
 
@@ -85,12 +105,7 @@
         // A standalone menu has no trigger to anchor to; without a FAB the caller owns its markup.
         if (FabContext is { } context)
         {
-            await _layer.SyncByIdAsync(Overlay, _open, context.TriggerId, _list, new AnchoredPanelOptions
-            {
-                Placement = _panelPlacement,
-                Gap = 12,
-                GapToken = MenuOffsetVariable,
-            });
+            await _layer.SyncByIdAsync(Overlay, _open, context.TriggerId, _list, PanelOptions());
         }
     }
 
@@ -111,6 +126,26 @@
     // Start and End name the inline edges, and the placement engine mirrors them for RTL. Doing it
     // here as well mirrored twice: the engine received End and swapped it back to Start.
     private string _panelPlacement => Placement.ToPanelPlacement();
+
+    private Placement _optionsPlacement;
+    private AnchoredPanelOptions? _panelOptions;
+
+    // The placement options only change when the side does; building them per render was one allocation
+    // on every speed-dial redraw.
+    private AnchoredPanelOptions PanelOptions()
+    {
+        if (_panelOptions is null || _optionsPlacement != Placement)
+        {
+            _optionsPlacement = Placement;
+            _panelOptions = new AnchoredPanelOptions
+            {
+                Placement = _panelPlacement,
+                Gap = 12,
+                GapToken = MenuOffsetVariable,
+            };
+        }
+        return _panelOptions;
+    }
 
     private string _sideClass => Placement switch
     {

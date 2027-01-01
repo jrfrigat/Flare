@@ -88,11 +88,44 @@ public static class DeclaredOptions
         IEqualityComparer<TValue>? comparer = null,
         Action<string>? onWarning = null)
     {
+        if (content is null) return EmptySet<TValue>(comparer);
+        var builder = new RenderTreeBuilder();
+        try
+        {
+            content(builder);
+            return ParseFrames(builder.GetFrames(), comparer, onWarning);
+        }
+        finally
+        {
+            ((IDisposable)builder).Dispose();
+        }
+    }
+
+    internal static DeclaredOptionSet<TValue>? ParseOrNullCached<TValue>(
+        RenderFragment? content,
+        ref DeclaredOptionsCache<TValue>? cache,
+        IEqualityComparer<TValue>? comparer = null,
+        Action<string>? onWarning = null)
+    {
+        cache ??= new DeclaredOptionsCache<TValue>();
+        return cache.GetOrParse(content, comparer, onWarning);
+    }
+
+    private static DeclaredOptionSet<TValue> EmptySet<TValue>(IEqualityComparer<TValue>? comparer)
+    {
+        var eq = comparer ?? EqualityComparer<TValue>.Default;
+        return new DeclaredOptionSet<TValue>(new List<TValue>(), new Dictionary<TValue, string>(eq), new HashSet<TValue>(eq));
+    }
+
+    private static DeclaredOptionSet<TValue> ParseFrames<TValue>(
+        ArrayRange<RenderTreeFrame> range,
+        IEqualityComparer<TValue>? comparer,
+        Action<string>? onWarning)
+    {
         var values = new List<TValue>();
         var eq = comparer ?? EqualityComparer<TValue>.Default;
         var labels = new Dictionary<TValue, string>(eq);
         var disabled = new HashSet<TValue>(eq);
-        if (content is null) return new DeclaredOptionSet<TValue>(values, labels, disabled);
 
         void Add(string? rawValue, string labelText, bool isDisabled)
         {
@@ -107,55 +140,123 @@ public static class DeclaredOptions
             if (isDisabled) disabled.Add(converted);
         }
 
-        var builder = new RenderTreeBuilder();
-        try
+        var frames = range.Array;
+        for (var i = 0; i < range.Count; i++)
         {
-            content(builder);
-            var range = builder.GetFrames();
-            var frames = range.Array;
-            for (var i = 0; i < range.Count; i++)
+            ref readonly var frame = ref frames[i];
+
+            if (frame.FrameType == RenderTreeFrameType.Markup)
             {
-                ref readonly var frame = ref frames[i];
-
-                if (frame.FrameType == RenderTreeFrameType.Markup)
-                {
-                    ScanMarkup(frame.MarkupContent, Add);
-                    continue;
-                }
-
-                if (frame.FrameType != RenderTreeFrameType.Element ||
-                    !string.Equals(frame.ElementName, "option", StringComparison.OrdinalIgnoreCase))
-                    continue;
-
-                string? optionValue = null;
-                var optionDisabled = false;
-                var label = new StringBuilder();
-                var end = i + frame.ElementSubtreeLength;
-                for (var j = i + 1; j < end; j++)
-                {
-                    ref readonly var child = ref frames[j];
-                    if (child.FrameType == RenderTreeFrameType.Attribute)
-                    {
-                        if (string.Equals(child.AttributeName, "value", StringComparison.OrdinalIgnoreCase))
-                            optionValue = child.AttributeValue?.ToString();
-                        else if (string.Equals(child.AttributeName, "disabled", StringComparison.OrdinalIgnoreCase))
-                            optionDisabled = IsTruthyAttribute(child.AttributeValue);
-                    }
-                    else if (child.FrameType is RenderTreeFrameType.Text or RenderTreeFrameType.Markup)
-                    {
-                        label.Append(child.TextContent);
-                    }
-                }
-                i = end - 1;
-                Add(optionValue, label.ToString().Trim(), optionDisabled);
+                ScanMarkup(frame.MarkupContent, Add);
+                continue;
             }
-        }
-        finally
-        {
-            ((IDisposable)builder).Dispose();
+
+            if (frame.FrameType != RenderTreeFrameType.Element ||
+                !string.Equals(frame.ElementName, "option", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            string? optionValue = null;
+            var optionDisabled = false;
+            var label = new StringBuilder();
+            var end = i + frame.ElementSubtreeLength;
+            for (var j = i + 1; j < end; j++)
+            {
+                ref readonly var child = ref frames[j];
+                if (child.FrameType == RenderTreeFrameType.Attribute)
+                {
+                    if (string.Equals(child.AttributeName, "value", StringComparison.OrdinalIgnoreCase))
+                        optionValue = child.AttributeValue?.ToString();
+                    else if (string.Equals(child.AttributeName, "disabled", StringComparison.OrdinalIgnoreCase))
+                        optionDisabled = IsTruthyAttribute(child.AttributeValue);
+                }
+                else if (child.FrameType is RenderTreeFrameType.Text or RenderTreeFrameType.Markup)
+                {
+                    label.Append(child.TextContent);
+                }
+            }
+            i = end - 1;
+            Add(optionValue, label.ToString().Trim(), optionDisabled);
         }
 
         return new DeclaredOptionSet<TValue>(values, labels, disabled);
+    }
+
+    // A rendered child fragment is recreated as a delegate on every parent render, so reference equality
+    // never detects an unchanged set. Render into a builder and compare the frames with the last parse
+    // instead: an unchanged declarative list then costs one pooled render and no allocation of option
+    // strings, lists or dictionaries, and a changed one is parsed again exactly as before.
+    private static bool FramesEqual(ArrayRange<RenderTreeFrame> range, RenderTreeFrame[] snapshot)
+    {
+        if (range.Count != snapshot.Length) return false;
+        var frames = range.Array;
+        for (var i = 0; i < range.Count; i++)
+        {
+            ref readonly var a = ref frames[i];
+            ref readonly var b = ref snapshot[i];
+            if (a.FrameType != b.FrameType) return false;
+            switch (a.FrameType)
+            {
+                case RenderTreeFrameType.Markup:
+                    if (!string.Equals(a.MarkupContent, b.MarkupContent, StringComparison.Ordinal)) return false;
+                    break;
+                case RenderTreeFrameType.Text:
+                    if (!string.Equals(a.TextContent, b.TextContent, StringComparison.Ordinal)) return false;
+                    break;
+                case RenderTreeFrameType.Element:
+                    if (!string.Equals(a.ElementName, b.ElementName, StringComparison.Ordinal)) return false;
+                    break;
+                case RenderTreeFrameType.Attribute:
+                    if (!string.Equals(a.AttributeName, b.AttributeName, StringComparison.Ordinal)
+                        || !Equals(a.AttributeValue, b.AttributeValue)) return false;
+                    break;
+            }
+        }
+        return true;
+    }
+
+    internal sealed class DeclaredOptionsCache<TValue>
+    {
+        private RenderTreeFrame[]? _snapshot;
+        private DeclaredOptionSet<TValue>? _result;
+        private IEqualityComparer<TValue>? _comparer;
+        private bool _parsed;
+
+        public DeclaredOptionSet<TValue>? GetOrParse(
+            RenderFragment? content,
+            IEqualityComparer<TValue>? comparer = null,
+            Action<string>? onWarning = null)
+        {
+            if (content is null)
+            {
+                _snapshot = null;
+                _result = null;
+                _parsed = false;
+                return null;
+            }
+
+            var builder = new RenderTreeBuilder();
+            DeclaredOptionSet<TValue>? parsed;
+            try
+            {
+                content(builder);
+                var range = builder.GetFrames();
+                if (_parsed && ReferenceEquals(_comparer, comparer)
+                    && _snapshot is not null && FramesEqual(range, _snapshot))
+                    return _result;
+                parsed = ParseFrames(range, comparer, onWarning);
+                var snapshot = new RenderTreeFrame[range.Count];
+                if (range.Count > 0) Array.Copy(range.Array, snapshot, range.Count);
+                _snapshot = snapshot;
+                _comparer = comparer;
+            }
+            finally
+            {
+                ((IDisposable)builder).Dispose();
+            }
+            _result = parsed.Any ? parsed : null;
+            _parsed = true;
+            return _result;
+        }
     }
 
     /// <summary>

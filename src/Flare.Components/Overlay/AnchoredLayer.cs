@@ -1,4 +1,3 @@
-using System.Globalization;
 using Flare.Components.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -25,9 +24,13 @@ internal sealed class AnchoredLayer
 {
     private readonly string _id = $"flare-layer-{Guid.NewGuid():N}";
     private bool _placed;
-    // The inputs that decide where the panel lands. A parameter change while the panel is open has to
-    // reach the browser without closing it; comparing this signature keeps an unchanged render free.
-    private string? _signature;
+    // The inputs that decide where the panel lands, stored field by field rather than as a signature
+    // string: a parameter change while open has to reach the browser, while an unchanged render must
+    // cost neither a string allocation nor a round trip.
+    private string? _panelId;
+    private string? _anchorKey;
+    private bool _anchorById;
+    private AnchoredPanelOptions? _options;
 
     /// <summary>Whether the panel is currently positioned and held in the top layer.</summary>
     public bool Placed => _placed;
@@ -43,8 +46,7 @@ internal sealed class AnchoredLayer
     /// <param name="options">Placement options; the defaults place the panel below the anchor.</param>
     public ValueTask SyncAsync(IOverlayJsService overlay, bool open,
         ElementReference anchor, ElementReference panel, AnchoredPanelOptions? options = null)
-        => SyncCoreAsync(overlay, open, panel, Signature(panel, anchor.Id, options),
-            (o, p) => o.PositionAnchoredPanelAsync(_id, anchor, p, options));
+        => SyncCoreAsync(overlay, open, byId: false, panel, anchor, anchorElementId: null, options);
 
     /// <summary>
     /// Same, with the anchor named by its DOM id - for a panel whose anchor is one of many rendered in
@@ -57,8 +59,7 @@ internal sealed class AnchoredLayer
     /// <param name="options">Placement options; the defaults place the panel below the anchor.</param>
     public ValueTask SyncByIdAsync(IOverlayJsService overlay, bool open,
         string anchorElementId, ElementReference panel, AnchoredPanelOptions? options = null)
-        => SyncCoreAsync(overlay, open, panel, Signature(panel, "#" + anchorElementId, options),
-            (o, p) => o.PositionAnchoredPanelByIdAsync(_id, anchorElementId, p, options));
+        => SyncCoreAsync(overlay, open, byId: true, panel, default, anchorElementId, options);
 
     /// <summary>
     /// Places the panel again even though it is already placed, for a panel that follows something that
@@ -75,32 +76,35 @@ internal sealed class AnchoredLayer
         try
         {
             await overlay.PositionAnchoredPanelAsync(_id, anchor, panel, options);
-            _placed = true;
+            Store(panel, byId: false, anchor.Id, options);
         }
         catch (InvalidOperationException) { }
         catch (JSDisconnectedException) { }
         catch (JSException) { }
     }
 
-    private async ValueTask SyncCoreAsync(IOverlayJsService overlay, bool open, ElementReference panel,
-        string signature, Func<IOverlayJsService, ElementReference, ValueTask> place)
+    private async ValueTask SyncCoreAsync(IOverlayJsService overlay, bool open, bool byId,
+        ElementReference panel, ElementReference anchor, string? anchorElementId, AnchoredPanelOptions? options)
     {
+        if (!open && !_placed) return;
         // Re-place an open panel whose inputs changed; the engine replaces its listeners and keeps the
         // same top-layer element, so this is a re-measure rather than a close and a reopen.
-        if (open == _placed && !(open && signature != _signature)) return;
+        if (open && Matches(panel, byId, anchor, anchorElementId, options)) return;
         try
         {
             if (open)
             {
-                await place(overlay, panel);
-                _placed = true;
-                _signature = signature;
+                if (byId) await overlay.PositionAnchoredPanelByIdAsync(_id, anchorElementId!, panel, options);
+                else await overlay.PositionAnchoredPanelAsync(_id, anchor, panel, options);
+                Store(panel, byId, byId ? anchorElementId : anchor.Id, options);
             }
             else
             {
                 await overlay.RemoveAnchoredPanelAsync(_id);
                 _placed = false;
-                _signature = null;
+                _panelId = null;
+                _anchorKey = null;
+                _options = null;
             }
         }
         catch (InvalidOperationException) { }
@@ -108,21 +112,47 @@ internal sealed class AnchoredLayer
         catch (JSException) { }
     }
 
-    private static string Signature(ElementReference panel, string anchorKey, AnchoredPanelOptions? options)
+    private void Store(ElementReference panel, bool byId, string? anchorKey, AnchoredPanelOptions? options)
     {
-        var o = options ?? new AnchoredPanelOptions();
-        var point = o.AnchorPoint;
-        var offset = o.AnchorOffset;
-        var rect = o.AnchorRect;
-        return string.Join('|',
-            panel.Id, anchorKey, o.Placement, I(o.Gap), o.GapToken ?? string.Empty, o.MatchWidth,
-            point is { } p ? $"{I(p.XPct)},{I(p.YPct)}" : string.Empty,
-            offset is { } f ? $"{I(f.X)},{I(f.Y)}" : string.Empty,
-            rect is { } r ? $"{I(r.X)},{I(r.Y)},{I(r.Width)},{I(r.Height)}" : string.Empty,
-            o.TopLayer);
+        _placed = true;
+        _panelId = panel.Id;
+        _anchorById = byId;
+        _anchorKey = anchorKey;
+        _options = options;
     }
 
-    private static string I(double value) => value.ToString(CultureInfo.InvariantCulture);
+    private bool Matches(ElementReference panel, bool byId, ElementReference anchor,
+        string? anchorElementId, AnchoredPanelOptions? options)
+    {
+        if (!_placed || _anchorById != byId || _panelId != panel.Id) return false;
+        var key = byId ? anchorElementId : anchor.Id;
+        if (_anchorKey != key) return false;
+        return OptionsEqual(_options, options);
+    }
+
+    private static bool OptionsEqual(AnchoredPanelOptions? a, AnchoredPanelOptions? b)
+    {
+        if (ReferenceEquals(a, b)) return true;
+        if (a is null || b is null) return false;
+        if (a.Placement != b.Placement || a.Gap != b.Gap || a.GapToken != b.GapToken
+            || a.MatchWidth != b.MatchWidth || a.TopLayer != b.TopLayer) return false;
+        if (a.AnchorPoint is { } ap && b.AnchorPoint is { } bp)
+        {
+            if (ap.XPct != bp.XPct || ap.YPct != bp.YPct) return false;
+        }
+        else if (a.AnchorPoint is not null || b.AnchorPoint is not null) return false;
+        if (a.AnchorOffset is { } ao && b.AnchorOffset is { } bo)
+        {
+            if (ao.X != bo.X || ao.Y != bo.Y) return false;
+        }
+        else if (a.AnchorOffset is not null || b.AnchorOffset is not null) return false;
+        if (a.AnchorRect is { } ar && b.AnchorRect is { } br)
+        {
+            if (ar.X != br.X || ar.Y != br.Y || ar.Width != br.Width || ar.Height != br.Height) return false;
+        }
+        else if (a.AnchorRect is not null || b.AnchorRect is not null) return false;
+        return true;
+    }
 
     /// <summary>
     /// Releases the panel without waiting for a render, for a component being disposed. A panel whose
@@ -134,7 +164,9 @@ internal sealed class AnchoredLayer
     {
         if (!_placed) return;
         _placed = false;
-        _signature = null;
+        _panelId = null;
+        _anchorKey = null;
+        _options = null;
         try { await overlay.RemoveAnchoredPanelAsync(_id); }
         catch (InvalidOperationException) { }
         catch (JSDisconnectedException) { }
