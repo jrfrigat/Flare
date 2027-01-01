@@ -17,6 +17,7 @@
 | `IsSelected` | `Func<TItem, bool>?` | `` | Parameter |  | Returns whether an item is selected (drives aria-selected and the selected styling). |
 | `ItemTemplate` | `RenderFragment<TItem>?` | `` | Parameter |  | Custom render template for an option row. Overrides the Label text. |
 | `Label` | `Func<TItem, string>` | `` | Parameter |  | Resolves an item's display text when no ItemTemplate is supplied. |
+| `LeadingOptionCount` | `int` | `0` | Parameter |  | Number of option rows supplied by HeaderContent before Rows. They count toward aria-posinset and aria-setsize so assistive technology sees one consistent option set. |
 | `Multiselectable` | `bool` | `false` | Parameter |  | Sets aria-multiselectable on the listbox root. |
 | `OnHighlight` | `EventCallback<int>` | `` | Callback |  | Invoked with the option index the pointer moved over (hover highlight). |
 | `OnSelect` | `EventCallback<TItem>` | `` | Callback |  | Invoked with the item of the clicked option. |

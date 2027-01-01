@@ -95,7 +95,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareFloatingActionMenu`](components/flare-components-flarefloatingactionmenu.md)
 - [`FlareFloatingActionMenuItem`](components/flare-components-flarefloatingactionmenuitem.md)
 - [`FlareForm`](components/flare-components-flareform.md)
-- [`FlareFormBuilder`](components/flare-components-flareformbuilder.md) — Builds an edit form from the public properties of TModel: one field per property, picked by its type and described by FlareFormFieldAttribute, validated with data annotations.
+- [`FlareFormBuilder`](components/flare-components-flareformbuilder.md) — Builds an edit form from the public properties of TModel: one typed field per property, chosen by its type (text, numeric, checkbox, date or date-time picker, or an enum select), described by FlareFormFieldAttribute, and validated with data annotations.
 - [`FlareFormField`](components/flare-components-flareformfield.md)
 - [`FlareFormulaBar`](components/flare-components-ide-flareformulabar.md)
 - [`FlareGantt`](components/flare-components-flaregantt.md)

@@ -4,7 +4,7 @@
 
 `Flare.Components.FlareFormBuilder`
 
-Builds an edit form from the public properties of TModel: one field per property, picked by its type and described by FlareFormFieldAttribute, validated with data annotations.
+Builds an edit form from the public properties of TModel: one typed field per property, chosen by its type (text, numeric, checkbox, date or date-time picker, or an enum select), described by FlareFormFieldAttribute, and validated with data annotations.
 
 ## Parameters
 
@@ -12,9 +12,11 @@ Builds an edit form from the public properties of TModel: one field per property
 | --- | --- | --- | --- | --- | --- |
 | `Model` | `TModel` | `` | Parameter | Yes | Model instance the form is bound to. Supports @bind-Model so a reset propagates back to the parent. |
 | `ModelChanged` | `EventCallback<TModel>` | `` | Callback |  | Raised when the bound model reference changes (e.g. on reset), for two-way binding. |
+| `OnInvalidSubmit` | `EventCallback<EditContext>` | `` | Callback |  | Callback raised when a submit fails validation, carrying the form's edit context. |
 | `OnValidSubmit` | `EventCallback<TModel>` | `` | Callback |  | Callback raised after the form passes validation. |
 | `ResetLabel` | `string?` | `` | Parameter |  | Label text for the form reset button. When null, falls back to the localizer key FormBuilder_Reset. |
 | `ShowReset` | `bool` | `true` | Parameter |  | Shows a reset button alongside the submit button. |
+| `ShowValidationSummary` | `bool` | `true` | Parameter |  | Shows the validation summary above the generated fields when validation fails. |
 | `SubmitLabel` | `string?` | `` | Parameter |  | Label text for the form submit button. When null, falls back to the localizer key FormBuilder_Submit. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
