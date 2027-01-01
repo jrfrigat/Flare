@@ -3172,31 +3172,31 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Select_TypeaheadHelp" xml:space="preserve">
     <value>Open the list, type b, pause, then p: after the reset the second search starts from p.</value>
   </data>
-  <data name="Autocomplete_Title" xml:space="preserve">
-    <value>Autocomplete</value>
+  <data name="Combobox_Title" xml:space="preserve">
+    <value>Combobox</value>
   </data>
-  <data name="Autocomplete_Subtitle" xml:space="preserve">
-    <value>FlareAutocomplete with async search, grouping and item templates.</value>
+  <data name="Combobox_Subtitle" xml:space="preserve">
+    <value>FlareCombobox with async search, grouping and item templates.</value>
   </data>
-  <data name="Autocomplete_Basic" xml:space="preserve">
+  <data name="Combobox_Basic" xml:space="preserve">
     <value>Async search</value>
   </data>
-  <data name="Autocomplete_Grouped" xml:space="preserve">
+  <data name="Combobox_Grouped" xml:space="preserve">
     <value>Grouped items</value>
   </data>
-  <data name="Autocomplete_Template" xml:space="preserve">
+  <data name="Combobox_Template" xml:space="preserve">
     <value>Item template &amp; options</value>
   </data>
-  <data name="Autocomplete_Fuzzy" xml:space="preserve">
+  <data name="Combobox_Fuzzy" xml:space="preserve">
     <value>Fuzzy search ranking</value>
   </data>
-  <data name="Autocomplete_Dynamic" xml:space="preserve">
+  <data name="Combobox_Dynamic" xml:space="preserve">
     <value>Live policy and open state</value>
   </data>
-  <data name="Autocomplete_DynamicLabel" xml:space="preserve">
+  <data name="Combobox_DynamicLabel" xml:space="preserve">
     <value>City (live fuzzy ranking)</value>
   </data>
-  <data name="Autocomplete_DynamicOpen" xml:space="preserve">
+  <data name="Combobox_DynamicOpen" xml:space="preserve">
     <value>Open</value>
   </data>
   <data name="SignaturePad_Title" xml:space="preserve">
@@ -6554,16 +6554,16 @@ Read the card, check the tests, and report what is left.</value>
   <data name="TagField_TypeAndEnter" xml:space="preserve"><value>Type and press Enter…</value></data>
   <data name="TagField_WithError" xml:space="preserve"><value>With error</value></data>
   <data name="TagField_SummaryFormat" xml:space="preserve"><value>Technologies: {0} | Skills: {1}</value></data>
-  <data name="Autocomplete_Assignee" xml:space="preserve"><value>Assignee</value></data>
-  <data name="Autocomplete_AsyncHelper" xml:space="preserve"><value>Async SearchFunc: results load as you type (the remote-source pattern).</value></data>
-  <data name="Autocomplete_City" xml:space="preserve"><value>City</value></data>
-  <data name="Autocomplete_CityAsync" xml:space="preserve"><value>City (async search)</value></data>
-  <data name="Autocomplete_CustomItemTemplate" xml:space="preserve"><value>Custom item template with avatar + email</value></data>
-  <data name="Autocomplete_FuzzyHelper" xml:space="preserve"><value>Fuzzy ranking: 'lo' puts London above Los Angeles; 'snfr' still finds San Francisco.</value></data>
-  <data name="Autocomplete_SelectOrType" xml:space="preserve"><value>Select or type to filter</value></data>
-  <data name="Autocomplete_TypeLetters" xml:space="preserve"><value>Type a few letters...</value></data>
-  <data name="Autocomplete_SelectedPrefix" xml:space="preserve"><value>Selected:</value></data>
-  <data name="Autocomplete_SelectedFormat" xml:space="preserve"><value>Selected: {0}</value></data>
+  <data name="Combobox_Assignee" xml:space="preserve"><value>Assignee</value></data>
+  <data name="Combobox_AsyncHelper" xml:space="preserve"><value>Async SearchFunc: results load as you type (the remote-source pattern).</value></data>
+  <data name="Combobox_City" xml:space="preserve"><value>City</value></data>
+  <data name="Combobox_CityAsync" xml:space="preserve"><value>City (async search)</value></data>
+  <data name="Combobox_CustomItemTemplate" xml:space="preserve"><value>Custom item template with avatar + email</value></data>
+  <data name="Combobox_FuzzyHelper" xml:space="preserve"><value>Fuzzy ranking: 'lo' puts London above Los Angeles; 'snfr' still finds San Francisco.</value></data>
+  <data name="Combobox_SelectOrType" xml:space="preserve"><value>Select or type to filter</value></data>
+  <data name="Combobox_TypeLetters" xml:space="preserve"><value>Type a few letters...</value></data>
+  <data name="Combobox_SelectedPrefix" xml:space="preserve"><value>Selected:</value></data>
+  <data name="Combobox_SelectedFormat" xml:space="preserve"><value>Selected: {0}</value></data>
   <data name="Splitter_Console" xml:space="preserve"><value>Console</value></data>
   <data name="Splitter_Customized" xml:space="preserve"><value>Customized</value></data>
   <data name="Splitter_Editor" xml:space="preserve"><value>Editor</value></data>

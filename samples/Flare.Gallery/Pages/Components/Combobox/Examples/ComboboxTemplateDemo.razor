@@ -2,7 +2,7 @@
     <FlareStack MaxWidth="24rem">
         <FlareCombobox TValue="UserItem"
                        @bind-Value="_user"
-                       Label="@GalleryStrings.Autocomplete_Assignee"
+                       Label="@GalleryStrings.Combobox_Assignee"
                        Placeholder="@GalleryStrings.Demo_SearchUsers"
                        Items="_users"
                        ItemText="@(u => u.Name)"
@@ -10,7 +10,7 @@
                        MaxItems="5"
                        DebounceMs="200"
                        NoResultsText="@GalleryStrings.Demo_NoMatchingUsers"
-                       HelperText="@GalleryStrings.Autocomplete_CustomItemTemplate">
+                       HelperText="@GalleryStrings.Combobox_CustomItemTemplate">
             <ItemTemplate Context="u">
                 <FlareStack Row Wrap Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
                     <FlareAvatar Text="@u.Name" Size="FlareSize.Sm" />

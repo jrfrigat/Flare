@@ -855,81 +855,81 @@ namespace Flare.Gallery.Resources {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Async search.
         /// </summary>
-        public static string Autocomplete_Basic {
+        public static string Combobox_Basic {
             get {
-                return ResourceManager.GetString("Autocomplete_Basic", resourceCulture);
+                return ResourceManager.GetString("Combobox_Basic", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на Fuzzy search ranking.
         /// </summary>
-        public static string Autocomplete_Fuzzy {
+        public static string Combobox_Fuzzy {
             get {
-                return ResourceManager.GetString("Autocomplete_Fuzzy", resourceCulture);
+                return ResourceManager.GetString("Combobox_Fuzzy", resourceCulture);
             }
         }
 
         /// <summary>
         ///   Looks up a localized string similar to Live policy and open state.
         /// </summary>
-        public static string Autocomplete_Dynamic {
+        public static string Combobox_Dynamic {
             get {
-                return ResourceManager.GetString("Autocomplete_Dynamic", resourceCulture);
+                return ResourceManager.GetString("Combobox_Dynamic", resourceCulture);
             }
         }
 
         /// <summary>
         ///   Looks up a localized string similar to City (live fuzzy ranking).
         /// </summary>
-        public static string Autocomplete_DynamicLabel {
+        public static string Combobox_DynamicLabel {
             get {
-                return ResourceManager.GetString("Autocomplete_DynamicLabel", resourceCulture);
+                return ResourceManager.GetString("Combobox_DynamicLabel", resourceCulture);
             }
         }
 
         /// <summary>
         ///   Looks up a localized string similar to Open.
         /// </summary>
-        public static string Autocomplete_DynamicOpen {
+        public static string Combobox_DynamicOpen {
             get {
-                return ResourceManager.GetString("Autocomplete_DynamicOpen", resourceCulture);
+                return ResourceManager.GetString("Combobox_DynamicOpen", resourceCulture);
             }
         }
 
         /// <summary>
         ///   Ищет локализованную строку, похожую на Grouped items.
         /// </summary>
-        public static string Autocomplete_Grouped {
+        public static string Combobox_Grouped {
             get {
-                return ResourceManager.GetString("Autocomplete_Grouped", resourceCulture);
+                return ResourceManager.GetString("Combobox_Grouped", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на FlareAutocomplete with async search, grouping and item templates..
+        ///   Ищет локализованную строку, похожую на FlareCombobox with async search, grouping and item templates..
         /// </summary>
-        public static string Autocomplete_Subtitle {
+        public static string Combobox_Subtitle {
             get {
-                return ResourceManager.GetString("Autocomplete_Subtitle", resourceCulture);
+                return ResourceManager.GetString("Combobox_Subtitle", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на Item template &amp; options.
         /// </summary>
-        public static string Autocomplete_Template {
+        public static string Combobox_Template {
             get {
-                return ResourceManager.GetString("Autocomplete_Template", resourceCulture);
+                return ResourceManager.GetString("Combobox_Template", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Autocomplete.
+        ///   Ищет локализованную строку, похожую на Combobox.
         /// </summary>
-        public static string Autocomplete_Title {
+        public static string Combobox_Title {
             get {
-                return ResourceManager.GetString("Autocomplete_Title", resourceCulture);
+                return ResourceManager.GetString("Combobox_Title", resourceCulture);
             }
         }
         
@@ -19098,25 +19098,25 @@ namespace Flare.Gallery.Resources {
         /// <summary>Technologies: {0} | Skills: {1}</summary>
         public static string TagField_SummaryFormat => ResourceManager.GetString("TagField_SummaryFormat", resourceCulture);
         /// <summary>Assignee</summary>
-        public static string Autocomplete_Assignee => ResourceManager.GetString("Autocomplete_Assignee", resourceCulture);
+        public static string Combobox_Assignee => ResourceManager.GetString("Combobox_Assignee", resourceCulture);
         /// <summary>Async SearchFunc: results load as you type (the remote-source pattern).</summary>
-        public static string Autocomplete_AsyncHelper => ResourceManager.GetString("Autocomplete_AsyncHelper", resourceCulture);
+        public static string Combobox_AsyncHelper => ResourceManager.GetString("Combobox_AsyncHelper", resourceCulture);
         /// <summary>City</summary>
-        public static string Autocomplete_City => ResourceManager.GetString("Autocomplete_City", resourceCulture);
+        public static string Combobox_City => ResourceManager.GetString("Combobox_City", resourceCulture);
         /// <summary>City (async search)</summary>
-        public static string Autocomplete_CityAsync => ResourceManager.GetString("Autocomplete_CityAsync", resourceCulture);
+        public static string Combobox_CityAsync => ResourceManager.GetString("Combobox_CityAsync", resourceCulture);
         /// <summary>Custom item template with avatar + email</summary>
-        public static string Autocomplete_CustomItemTemplate => ResourceManager.GetString("Autocomplete_CustomItemTemplate", resourceCulture);
+        public static string Combobox_CustomItemTemplate => ResourceManager.GetString("Combobox_CustomItemTemplate", resourceCulture);
         /// <summary>Fuzzy ranking: 'lo' puts London above Los Angeles; 'snfr' still finds San Francisco.</summary>
-        public static string Autocomplete_FuzzyHelper => ResourceManager.GetString("Autocomplete_FuzzyHelper", resourceCulture);
+        public static string Combobox_FuzzyHelper => ResourceManager.GetString("Combobox_FuzzyHelper", resourceCulture);
         /// <summary>Select or type to filter</summary>
-        public static string Autocomplete_SelectOrType => ResourceManager.GetString("Autocomplete_SelectOrType", resourceCulture);
+        public static string Combobox_SelectOrType => ResourceManager.GetString("Combobox_SelectOrType", resourceCulture);
         /// <summary>Type a few letters...</summary>
-        public static string Autocomplete_TypeLetters => ResourceManager.GetString("Autocomplete_TypeLetters", resourceCulture);
+        public static string Combobox_TypeLetters => ResourceManager.GetString("Combobox_TypeLetters", resourceCulture);
         /// <summary>Selected:</summary>
-        public static string Autocomplete_SelectedPrefix => ResourceManager.GetString("Autocomplete_SelectedPrefix", resourceCulture);
+        public static string Combobox_SelectedPrefix => ResourceManager.GetString("Combobox_SelectedPrefix", resourceCulture);
         /// <summary>Selected: {0}</summary>
-        public static string Autocomplete_SelectedFormat => ResourceManager.GetString("Autocomplete_SelectedFormat", resourceCulture);
+        public static string Combobox_SelectedFormat => ResourceManager.GetString("Combobox_SelectedFormat", resourceCulture);
         /// <summary>Console</summary>
         public static string Splitter_Console => ResourceManager.GetString("Splitter_Console", resourceCulture);
         /// <summary>Customized</summary>

@@ -3,8 +3,8 @@
     <FlareStack MaxWidth="24rem">
         <FlareCombobox TValue="string"
                        @bind-Value="_selectedCity"
-                       Label="@GalleryStrings.Autocomplete_City"
-                       Placeholder="@GalleryStrings.Autocomplete_SelectOrType"
+                       Label="@GalleryStrings.Combobox_City"
+                       Placeholder="@GalleryStrings.Combobox_SelectOrType"
                        Items="_cities"
                        Clearable="true" />
     </FlareStack>
@@ -12,14 +12,14 @@
     <FlareStack MaxWidth="24rem">
         <FlareCombobox TValue="string"
                        @bind-Value="_selectedCity"
-                       Label="@GalleryStrings.Autocomplete_CityAsync"
+                       Label="@GalleryStrings.Combobox_CityAsync"
                        Placeholder="@GalleryStrings.Demo_TypeToSearch"
                        SearchFunc="SearchCities"
                        MinChars="1"
-                       HelperText="@GalleryStrings.Autocomplete_AsyncHelper"
+                       HelperText="@GalleryStrings.Combobox_AsyncHelper"
                        Clearable="true" />
     </FlareStack>
-    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@string.Format(GalleryStrings.Autocomplete_SelectedFormat, _selectedCity)</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@string.Format(GalleryStrings.Combobox_SelectedFormat, _selectedCity)</FlareText>
 </FlareStack>
 
 @code {

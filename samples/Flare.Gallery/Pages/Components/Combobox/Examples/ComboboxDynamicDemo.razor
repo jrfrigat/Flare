@@ -3,13 +3,13 @@
    real open/close transition. *@
 <FlareStack Gap="FlareSpacing.Medium" MaxWidth="26rem">
     <FlareCombobox TValue="string" @bind-Value="_city" @bind-Open="_open"
-                   Label="@GalleryStrings.Autocomplete_DynamicLabel"
+                   Label="@GalleryStrings.Combobox_DynamicLabel"
                    Items="_cities" MinChars="1" Fuzzy="@_fuzzy" />
 
-    <FlareSwitch @bind-Value="_fuzzy" Label="@GalleryStrings.Autocomplete_Fuzzy" />
+    <FlareSwitch @bind-Value="_fuzzy" Label="@GalleryStrings.Combobox_Fuzzy" />
 
     <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
-        @GalleryStrings.Autocomplete_DynamicOpen: @_open
+        @GalleryStrings.Combobox_DynamicOpen: @_open
     </FlareText>
 </FlareStack>
 

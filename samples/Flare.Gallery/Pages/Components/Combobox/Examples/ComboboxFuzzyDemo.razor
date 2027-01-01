@@ -2,18 +2,18 @@
     <FlareStack MaxWidth="26rem">
         <FlareCombobox TValue="string"
                        @bind-Value="_city"
-                       Label="@GalleryStrings.Autocomplete_City"
-                       Placeholder="@GalleryStrings.Autocomplete_TypeLetters"
+                       Label="@GalleryStrings.Combobox_City"
+                       Placeholder="@GalleryStrings.Combobox_TypeLetters"
                        Items="_cities"
                        Fuzzy="true"
                        MinChars="1"
                        MaxItems="6"
-                       HelperText="@GalleryStrings.Autocomplete_FuzzyHelper" />
+                       HelperText="@GalleryStrings.Combobox_FuzzyHelper" />
     </FlareStack>
 
     @if (_city is not null)
     {
-        <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Autocomplete_SelectedPrefix <FlareText Element="strong" Inherit>@_city</FlareText></FlareText>
+        <FlareText Typo="TypographyScale.BodyMedium">@GalleryStrings.Combobox_SelectedPrefix <FlareText Element="strong" Inherit>@_city</FlareText></FlareText>
     }
 </FlareStack>
 

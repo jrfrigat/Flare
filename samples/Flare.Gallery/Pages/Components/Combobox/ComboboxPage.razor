@@ -1,0 +1,15 @@
+@page "/components/combobox"
+@inherits LocalizedPage
+
+<PageTitle>@GalleryStrings.Combobox_Title - Flare</PageTitle>
+
+<GalleryPageTitle Api="FlareCombobox">
+    <FlareText Typo="TypographyScale.HeadlineMedium">@GalleryStrings.Combobox_Title</FlareText>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodyLarge">@GalleryStrings.Combobox_Subtitle</FlareText>
+</GalleryPageTitle>
+
+<AutoDemoSection Title="@GalleryStrings.Combobox_Basic" DemoType="typeof(Examples.ComboboxBasicDemo)" />
+<AutoDemoSection Title="@GalleryStrings.Combobox_Grouped" DemoType="typeof(Examples.ComboboxGroupedDemo)" />
+<AutoDemoSection Title="@GalleryStrings.Combobox_Template" DemoType="typeof(Examples.ComboboxTemplateDemo)" />
+<AutoDemoSection Title="@GalleryStrings.Combobox_Fuzzy" DemoType="typeof(Examples.ComboboxFuzzyDemo)" />
+<AutoDemoSection Title="@GalleryStrings.Combobox_Dynamic" DemoType="typeof(Examples.ComboboxDynamicDemo)" />

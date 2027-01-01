@@ -88,7 +88,7 @@ public static class ComponentCatalog
     /// <summary>Every component demo page, grouped via <see cref="ComponentEntry.Group"/>.</summary>
     public static readonly IReadOnlyList<ComponentEntry> All = new[]
     {
-        new ComponentEntry("components/autocomplete",      "Autocomplete",            "Autocomplete_Title",    ComponentGroup.Field),
+        new ComponentEntry("components/combobox",          "Combobox",                "Combobox_Title",        ComponentGroup.Field),
         new ComponentEntry("components/masked-field",      "Masked Field",            "InputMask_Title",       ComponentGroup.Field),
         new ComponentEntry("components/numeric-field",     "Numeric Field",           "NumericField_Title",    ComponentGroup.Field),
         new ComponentEntry("components/otp-field",         "OTP Field",               "OtpField_Title",        ComponentGroup.Field),
