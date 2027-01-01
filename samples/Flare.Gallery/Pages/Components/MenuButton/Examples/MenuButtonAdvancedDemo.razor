@@ -1,0 +1,56 @@
+@inject ISnackbarService Snackbar
+
+<FlareStack Gap="FlareSpacing.Medium" Align="FlareAlignItems.Start">
+    <FlareStack Row Wrap Gap="FlareSpacing.Large" Align="FlareAlignItems.Center">
+        <FlareMenuButton Variant="ButtonVariant.Filled">
+            <ButtonContent>
+                <FlareStack Row Align="FlareAlignItems.Center" Gap="FlareSpacing.XSmall">
+                    <FlareIconView Value="@MaterialDesign3Icons.Regular.Edit" />
+                    <FlareText Typo="TypographyScale.LabelLarge">@GalleryStrings.MenuButton_ButtonContent</FlareText>
+                    <FlareIconView Value="@FlareIcons.ExpandMore" />
+                </FlareStack>
+            </ButtonContent>
+            <MenuItems>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit" OnClick="@(() => Snackbar.Show(GalleryStrings.MenuButton_Profile))">@GalleryStrings.MenuButton_Profile</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Settings" OnClick="@(() => Snackbar.Show(GalleryStrings.MenuButton_Billing))">@GalleryStrings.MenuButton_Billing</FlareMenuItem>
+            </MenuItems>
+        </FlareMenuButton>
+
+        <FlareMenuButton Variant="ButtonVariant.Outlined" FreeContent="true">
+            <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.Settings" /></LeadingIcon>
+            <ChildContent>@GalleryStrings.MenuButton_FreeContent</ChildContent>
+            <MenuItems>
+                <FlareStack Gap="FlareSpacing.Small" Width="14rem">
+                    <FlareTextField @bind-Value="_filter" Label="@GalleryStrings.MenuButton_FreeContentField" Size="FlareSize.Sm" />
+                    <FlareButton Size="FlareSize.Sm" OnClick="@(() => Snackbar.Show(GalleryStrings.MenuButton_FreeContentApply))">@GalleryStrings.MenuButton_FreeContentApply</FlareButton>
+                </FlareStack>
+            </MenuItems>
+        </FlareMenuButton>
+
+        <FlareMenuButton Variant="ButtonVariant.Tonal" Dense="true">
+            <ChildContent>@GalleryStrings.MenuButton_Dense</ChildContent>
+            <MenuItems>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download">@GalleryStrings.SplitButton_Export</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Print">@GalleryStrings.FabMenu_ActionPrint</FlareMenuItem>
+            </MenuItems>
+        </FlareMenuButton>
+    </FlareStack>
+
+    <FlareStack Row Wrap Gap="FlareSpacing.Medium" Align="FlareAlignItems.Center">
+        <FlareMenuButton Variant="ButtonVariant.Filled" Loading="_loading">
+            <ChildContent>@GalleryStrings.MenuButton_Actions</ChildContent>
+            <MenuItems>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Edit">@GalleryStrings.MenuButton_Profile</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Delete">@GalleryStrings.FabMenu_ActionDelete</FlareMenuItem>
+            </MenuItems>
+        </FlareMenuButton>
+        <FlareSwitch @bind-Value="_loading" Label="@GalleryStrings.MenuButton_LoadingToggle" />
+    </FlareStack>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@GalleryStrings.MenuButton_LoadingHint</FlareText>
+</FlareStack>
+
+@code {
+    private string? _filter;
+    private bool _loading;
+}

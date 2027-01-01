@@ -1,0 +1,45 @@
+@inject ISnackbarService Snackbar
+
+<FlareStack Gap="FlareSpacing.Large" Align="FlareAlignItems.Start">
+    <FlareStack Row Wrap Gap="FlareSpacing.Large" Align="FlareAlignItems.Center">
+        <FlareSplitButton Variant="ButtonVariant.Filled" Href="https://github.com/jrfrigat/Flare" Target="_blank"
+                          Placement="MenuAnchor.BottomEnd">
+            <ChildContent>@GalleryStrings.SplitButton_OpenRepo</ChildContent>
+            <MenuItems>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.ContentCopy" OnClick="@(() => Snackbar.Show(GalleryStrings.Buttons_Copy))">@GalleryStrings.Buttons_Copy</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download" OnClick="@(() => Snackbar.Show(GalleryStrings.Buttons_Download))">@GalleryStrings.Buttons_Download</FlareMenuItem>
+            </MenuItems>
+        </FlareSplitButton>
+
+        <FlareStack Gap="FlareSpacing.XSmall" Align="FlareAlignItems.Start">
+            <FlareText id="split-advanced-label" Typo="TypographyScale.LabelLarge">@GalleryStrings.SplitButton_ExternalLabel</FlareText>
+            <FlareSplitButton Variant="ButtonVariant.Tonal" AriaLabelledBy="split-advanced-label"
+                              Placement="MenuAnchor.BottomStart" OnClick="@(() => Snackbar.Show(GalleryStrings.SplitButton_ExternalLabel))">
+                <ChildContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Download" /></ChildContent>
+                <MenuItems>
+                    <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs" OnClick="@(() => Snackbar.Show(GalleryStrings.SplitButton_SaveAs))">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+                    <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download" OnClick="@(() => Snackbar.Show(GalleryStrings.SplitButton_Export))">@GalleryStrings.SplitButton_Export</FlareMenuItem>
+                </MenuItems>
+            </FlareSplitButton>
+        </FlareStack>
+    </FlareStack>
+
+    <FlareStack Row Wrap Gap="FlareSpacing.Large" Align="FlareAlignItems.End" Padding="FlareSpacing.Large">
+        <FlareSplitButton Variant="ButtonVariant.Outlined" Placement="MenuAnchor.TopStart"
+                          OnClick="@(() => Snackbar.Show(GalleryStrings.SplitButton_PlacementTopStart))">
+            <ChildContent>@GalleryStrings.SplitButton_PlacementTopStart</ChildContent>
+            <MenuItems>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download">@GalleryStrings.SplitButton_Export</FlareMenuItem>
+            </MenuItems>
+        </FlareSplitButton>
+        <FlareSplitButton Variant="ButtonVariant.Outlined" Placement="MenuAnchor.BottomEnd"
+                          OnClick="@(() => Snackbar.Show(GalleryStrings.SplitButton_PlacementBottomEnd))">
+            <ChildContent>@GalleryStrings.SplitButton_PlacementBottomEnd</ChildContent>
+            <MenuItems>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.SaveAs">@GalleryStrings.SplitButton_SaveAs</FlareMenuItem>
+                <FlareMenuItem Icon="@MaterialDesign3Icons.Regular.Download">@GalleryStrings.SplitButton_Export</FlareMenuItem>
+            </MenuItems>
+        </FlareSplitButton>
+    </FlareStack>
+</FlareStack>

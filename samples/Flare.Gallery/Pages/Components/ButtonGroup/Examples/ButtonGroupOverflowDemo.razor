@@ -1,0 +1,32 @@
+<FlareStack Gap="FlareSpacing.Large" Align="FlareAlignItems.Stretch">
+    <FlareSlider @bind-Value="_width" Min="0" Max="100" Step="1"
+                 Label="@string.Format(GalleryStrings.ButtonGroup_OverflowWidth, (int)_width)" />
+    <FlareStack Row Width="@($"{_width}%")">
+        <FlareButtonGroup Collapsible Variant="ButtonVariant.Tonal"
+                          OverflowLabel="@GalleryStrings.ButtonGroup_OverflowLabel" MaxHeight="7rem">
+            @foreach (var action in _actions)
+            {
+                <FlareButton>@action</FlareButton>
+            }
+        </FlareButtonGroup>
+    </FlareStack>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@GalleryStrings.ButtonGroup_OverflowHint</FlareText>
+</FlareStack>
+
+@code {
+    private double _width = 60;
+
+    private string[] _actions =>
+    [
+        GalleryStrings.Menu_Action_Cut,
+        GalleryStrings.Menu_Action_Copy,
+        GalleryStrings.Menu_Action_Paste,
+        GalleryStrings.FabMenu_ActionEdit,
+        GalleryStrings.FabMenu_ActionDownload,
+        GalleryStrings.FabMenu_ActionPrint,
+        GalleryStrings.FabMenu_ActionShare,
+        GalleryStrings.FabMenu_ActionDelete,
+        GalleryStrings.SplitButton_Save,
+        GalleryStrings.SplitButton_Export,
+    ];
+}

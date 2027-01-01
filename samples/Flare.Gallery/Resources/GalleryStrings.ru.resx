@@ -6705,4 +6705,37 @@
   <data name="Select_VirtualItem" xml:space="preserve">
     <value>Опция {0}</value>
   </data>
+  <data name="Buttons_TooltipOnColor" xml:space="preserve"><value>Подсказка и свой цвет текста</value></data>
+  <data name="Buttons_Copy" xml:space="preserve"><value>Копировать</value></data>
+  <data name="Buttons_Download" xml:space="preserve"><value>Скачать</value></data>
+  <data name="Buttons_TooltipCopy" xml:space="preserve"><value>Копировать ссылку</value></data>
+  <data name="Buttons_TooltipDownload" xml:space="preserve"><value>Скачать файл</value></data>
+  <data name="Buttons_OnColorLight" xml:space="preserve"><value>Светлый текст</value></data>
+  <data name="Buttons_OnColorDark" xml:space="preserve"><value>Темный текст</value></data>
+  <data name="Buttons_TooltipHint" xml:space="preserve"><value>Встроенная подсказка браузера; для стилизованного пузыря оберните кнопку в FlareTooltip.</value></data>
+  <data name="ButtonGroup_OverflowOptions" xml:space="preserve"><value>Подпись переполнения и максимальная высота</value></data>
+  <data name="ButtonGroup_OverflowLabel" xml:space="preserve"><value>Еще инструменты</value></data>
+  <data name="ButtonGroup_OverflowWidth" xml:space="preserve"><value>Ширина контейнера: {0}%</value></data>
+  <data name="ButtonGroup_OverflowHint" xml:space="preserve"><value>Сузьте группу ползунком; свернутые кнопки откроются в меню высотой до 7rem.</value></data>
+  <data name="MenuButton_Advanced" xml:space="preserve"><value>Свое содержимое, свободная панель, плотное меню и загрузка</value></data>
+  <data name="MenuButton_ButtonContent" xml:space="preserve"><value>Мой профиль</value></data>
+  <data name="MenuButton_Profile" xml:space="preserve"><value>Профиль</value></data>
+  <data name="MenuButton_Billing" xml:space="preserve"><value>Оплата</value></data>
+  <data name="MenuButton_FreeContent" xml:space="preserve"><value>Фильтры</value></data>
+  <data name="MenuButton_FreeContentField" xml:space="preserve"><value>Название фильтра</value></data>
+  <data name="MenuButton_FreeContentApply" xml:space="preserve"><value>Применить</value></data>
+  <data name="MenuButton_Dense" xml:space="preserve"><value>Плотное</value></data>
+  <data name="MenuButton_LoadingToggle" xml:space="preserve"><value>Загрузка</value></data>
+  <data name="MenuButton_Actions" xml:space="preserve"><value>Действия</value></data>
+  <data name="MenuButton_LoadingHint" xml:space="preserve"><value>Включите загрузку: кнопка покажет спиннер и не откроет меню.</value></data>
+  <data name="SplitButton_Advanced" xml:space="preserve"><value>Действие-ссылка, позиция и aria-labelledby</value></data>
+  <data name="SplitButton_ExternalLabel" xml:space="preserve"><value>Экспорт отчета</value></data>
+  <data name="SplitButton_OpenRepo" xml:space="preserve"><value>Открыть репозиторий</value></data>
+  <data name="SplitButton_PlacementTopStart" xml:space="preserve"><value>Сверху слева</value></data>
+  <data name="SplitButton_PlacementBottomEnd" xml:space="preserve"><value>Снизу справа</value></data>
+  <data name="Fab_AnchoredTitle" xml:space="preserve"><value>Закрепленные позиции</value></data>
+  <data name="Fab_AnchoredDesc" xml:space="preserve"><value>Закрепленные FAB располагаются в углах окна. Включите предпросмотр, чтобы они не перекрывали навигацию Gallery.</value></data>
+  <data name="Fab_PreviewBottomRight" xml:space="preserve"><value>Показать снизу справа</value></data>
+  <data name="Fab_PreviewBottomLeft" xml:space="preserve"><value>Показать снизу слева</value></data>
+  <data name="Fab_ActionClicked" xml:space="preserve"><value>Нажата плавающая кнопка</value></data>
 </root>

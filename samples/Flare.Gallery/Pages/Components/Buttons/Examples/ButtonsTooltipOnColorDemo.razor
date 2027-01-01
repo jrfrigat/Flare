@@ -1,0 +1,20 @@
+<FlareStack Gap="FlareSpacing.Medium">
+    <FlareStack Row Wrap Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+        <FlareButton Tooltip="@GalleryStrings.Buttons_TooltipCopy">@GalleryStrings.Buttons_Copy</FlareButton>
+        <FlareButton Variant="ButtonVariant.Outlined" Tooltip="@GalleryStrings.Buttons_TooltipDownload">@GalleryStrings.Buttons_Download</FlareButton>
+        <FlareButton Variant="ButtonVariant.Text" Tooltip="@GalleryStrings.Buttons_TooltipCopy">
+            <LeadingIcon><FlareIconView Value="@MaterialDesign3Icons.Regular.ContentCopy" /></LeadingIcon>
+            <ChildContent>@GalleryStrings.Buttons_Copy</ChildContent>
+        </FlareButton>
+    </FlareStack>
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">@GalleryStrings.Buttons_TooltipHint</FlareText>
+    <FlareStack Row Wrap Gap="FlareSpacing.Small">
+        <FlareButton Color="@_dark" OnColor="#FFFFFF">@GalleryStrings.Buttons_OnColorLight</FlareButton>
+        <FlareButton Color="@_amber" OnColor="#1C1B1F">@GalleryStrings.Buttons_OnColorDark</FlareButton>
+    </FlareStack>
+</FlareStack>
+
+@code {
+    private readonly FlareColor _dark = FlareColor.Custom("#263238");
+    private readonly FlareColor _amber = FlareColor.Custom("#FFC107");
+}

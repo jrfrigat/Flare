@@ -6705,4 +6705,37 @@ Read the card, check the tests, and report what is left.</value>
   <data name="Select_VirtualItem" xml:space="preserve">
     <value>Option {0}</value>
   </data>
+  <data name="Buttons_TooltipOnColor" xml:space="preserve"><value>Tooltip &amp; custom foreground</value></data>
+  <data name="Buttons_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Buttons_Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Buttons_TooltipCopy" xml:space="preserve"><value>Copy link</value></data>
+  <data name="Buttons_TooltipDownload" xml:space="preserve"><value>Download file</value></data>
+  <data name="Buttons_OnColorLight" xml:space="preserve"><value>Light text</value></data>
+  <data name="Buttons_OnColorDark" xml:space="preserve"><value>Dark text</value></data>
+  <data name="Buttons_TooltipHint" xml:space="preserve"><value>Native tooltip hint; wrap the button in FlareTooltip for a styled bubble.</value></data>
+  <data name="ButtonGroup_OverflowOptions" xml:space="preserve"><value>Overflow label &amp; max height</value></data>
+  <data name="ButtonGroup_OverflowLabel" xml:space="preserve"><value>More tools</value></data>
+  <data name="ButtonGroup_OverflowWidth" xml:space="preserve"><value>Container width: {0}%</value></data>
+  <data name="ButtonGroup_OverflowHint" xml:space="preserve"><value>Narrow the group with the slider; folded buttons open in a menu capped at 7rem.</value></data>
+  <data name="MenuButton_Advanced" xml:space="preserve"><value>Custom content, free panel, dense &amp; loading</value></data>
+  <data name="MenuButton_ButtonContent" xml:space="preserve"><value>My profile</value></data>
+  <data name="MenuButton_Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="MenuButton_Billing" xml:space="preserve"><value>Billing</value></data>
+  <data name="MenuButton_FreeContent" xml:space="preserve"><value>Filters</value></data>
+  <data name="MenuButton_FreeContentField" xml:space="preserve"><value>Filter name</value></data>
+  <data name="MenuButton_FreeContentApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="MenuButton_Dense" xml:space="preserve"><value>Dense</value></data>
+  <data name="MenuButton_LoadingToggle" xml:space="preserve"><value>Loading</value></data>
+  <data name="MenuButton_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="MenuButton_LoadingHint" xml:space="preserve"><value>Toggle loading: the button shows a spinner and does not open.</value></data>
+  <data name="SplitButton_Advanced" xml:space="preserve"><value>Link action, placement &amp; labelledby</value></data>
+  <data name="SplitButton_ExternalLabel" xml:space="preserve"><value>Export report</value></data>
+  <data name="SplitButton_OpenRepo" xml:space="preserve"><value>Open repository</value></data>
+  <data name="SplitButton_PlacementTopStart" xml:space="preserve"><value>Top start</value></data>
+  <data name="SplitButton_PlacementBottomEnd" xml:space="preserve"><value>Bottom end</value></data>
+  <data name="Fab_AnchoredTitle" xml:space="preserve"><value>Anchored positions</value></data>
+  <data name="Fab_AnchoredDesc" xml:space="preserve"><value>Pinned FABs sit in the viewport corners. Preview them on demand so they do not cover the Gallery navigation.</value></data>
+  <data name="Fab_PreviewBottomRight" xml:space="preserve"><value>Show bottom right</value></data>
+  <data name="Fab_PreviewBottomLeft" xml:space="preserve"><value>Show bottom left</value></data>
+  <data name="Fab_ActionClicked" xml:space="preserve"><value>Floating action clicked</value></data>
 </root>

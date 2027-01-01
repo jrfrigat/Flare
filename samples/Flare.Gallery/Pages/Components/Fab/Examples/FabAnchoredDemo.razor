@@ -1,0 +1,15 @@
+@inject ISnackbarService Snackbar
+
+@* Pinned FABs sit in the viewport corners in an app. Inside the Gallery preview the section's lazy
+   container keeps them in its own corners, so both anchored positions are visible without covering
+   the Gallery navigation. *@
+<FlareFloatingActionButton Position="FabPosition.BottomRight" Color="@Colors.Primary"
+                           AriaLabel="@GalleryStrings.ButtonExtras_AriaAddPrimary"
+                           OnClick="@(() => Snackbar.Show(GalleryStrings.Fab_ActionClicked))">
+    <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Add" /></IconContent>
+</FlareFloatingActionButton>
+<FlareFloatingActionButton Position="FabPosition.BottomLeft" Color="@Colors.Secondary"
+                           AriaLabel="@GalleryStrings.ButtonExtras_AriaEditSecondary"
+                           OnClick="@(() => Snackbar.Show(GalleryStrings.Fab_ActionClicked))">
+    <IconContent><FlareIconView Value="@MaterialDesign3Icons.Regular.Edit" /></IconContent>
+</FlareFloatingActionButton>
