@@ -4,7 +4,7 @@
 @inject Flare.Components.Services.IOverlayJsService Overlay
 
 @* The group manages geometry via CSS (seams + per-corner radii) and cascades
-   Size/Variant/Color to child FlareButton via FlareButtonGroupContext. *@
+   Size/Variant/Color/Disabled to child FlareButton via FlareButtonGroupContext. *@
 <div @ref="_root"
      class="@BuildCssClass(_verticalClass, _fullWidthClass, _modelClass, _collapsibleClass)"
      style="@Style"
@@ -117,6 +117,11 @@
     /// <summary>Size applied to all buttons in the group. Null keeps each button's own Size.</summary>
     [Parameter] public FlareSize? Size { get; set; }
 
+    /// <summary>Disables every button in the group, including the overflow control. A button cannot
+    /// re-enable itself inside a disabled group; default false leaves each button's own
+    /// <c>Disabled</c> in charge.</summary>
+    [Parameter] public bool Disabled { get; set; }
+
     protected override string ComponentCssClass => Css.Classes.ButtonGroup.Root;
 
     // The group is itself a size layer: its size overrides every segment's own Size. Keeping the outer
@@ -138,9 +143,9 @@
     protected override void OnParametersSet()
     {
         if (_context.Size == Size && _context.Variant == Variant && _context.Color == Color
-            && ReferenceEquals(_context.Outer, OuterSizeContext))
+            && _context.Disabled == Disabled && ReferenceEquals(_context.Outer, OuterSizeContext))
             return;
-        _context = new(Size, Variant, Color) { Outer = OuterSizeContext };
+        _context = new(Size, Variant, Color) { Outer = OuterSizeContext, Disabled = Disabled };
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

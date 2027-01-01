@@ -262,4 +262,118 @@ public class FlareButtonGroupTests : FlareTestContext
         Assert.Equal("group", root.GetAttribute("role"));
         Assert.Equal("Filter by status", root.GetAttribute("aria-label"));
     }
+
+    private static RenderFragment Buttons(params (string Text, bool Disabled, bool Link)[] specs) => b =>
+    {
+        var seq = 0;
+        foreach (var spec in specs)
+        {
+            b.OpenComponent<FlareButton>(seq++);
+            b.AddAttribute(seq++, nameof(FlareButton.Disabled), spec.Disabled);
+            if (spec.Link)
+            {
+                b.AddAttribute(seq++, nameof(FlareButton.Href), "#target");
+                b.AddAttribute(seq++, nameof(FlareButton.OnClick),
+                    EventCallback.Factory.Create<Microsoft.AspNetCore.Components.Web.MouseEventArgs>(b, _ => { }));
+            }
+            b.AddAttribute(seq++, nameof(FlareButton.ChildContent),
+                (RenderFragment)(c => c.AddContent(0, spec.Text)));
+            b.CloseComponent();
+        }
+    };
+
+    [Fact]
+    public void GroupDisabled_DisablesEveryButtonAndCannotBeOverridden()
+    {
+        var cut = Render<FlareButtonGroup>(p => p
+            .Add(x => x.Disabled, true)
+            .AddChildContent(Buttons(("One", false, false), ("Two", false, false))));
+
+        var buttons = cut.FindAll("button");
+        Assert.Equal(2, buttons.Count);
+        Assert.All(buttons, b => Assert.True(b.HasAttribute("disabled")));
+    }
+
+    [Fact]
+    public void GroupDisabled_TogglesWithTheGroupParameter()
+    {
+        var child = Buttons(("One", false, false));
+        var cut = Render<FlareButtonGroup>(p => p.Add(x => x.Disabled, false).AddChildContent(child));
+        Assert.False(cut.Find("button").HasAttribute("disabled"));
+
+        cut.Render(p => p.Add(x => x.Disabled, true).AddChildContent(child));
+        Assert.True(cut.Find("button").HasAttribute("disabled"));
+
+        cut.Render(p => p.Add(x => x.Disabled, false).AddChildContent(child));
+        Assert.False(cut.Find("button").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void GroupDisabledFalse_KeepsEachButtonsOwnDisabled()
+    {
+        var cut = Render<FlareButtonGroup>(p => p
+            .Add(x => x.Disabled, false)
+            .AddChildContent(Buttons(("One", true, false), ("Two", false, false))));
+
+        var buttons = cut.FindAll("button");
+        Assert.True(buttons[0].HasAttribute("disabled"));
+        Assert.False(buttons[1].HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void GroupDisabled_DisablesLinkButtonAndBlocksItsClick()
+    {
+        var clicks = 0;
+        RenderFragment child = b =>
+        {
+            b.OpenComponent<FlareButton>(0);
+            b.AddAttribute(1, nameof(FlareButton.Href), "#target");
+            b.AddAttribute(2, nameof(FlareButton.OnClick),
+                EventCallback.Factory.Create<Microsoft.AspNetCore.Components.Web.MouseEventArgs>(this, _ => clicks++));
+            b.AddAttribute(3, nameof(FlareButton.ChildContent), (RenderFragment)(c => c.AddContent(0, "Go")));
+            b.CloseComponent();
+        };
+        var cut = Render<FlareButtonGroup>(p => p.Add(x => x.Disabled, true).AddChildContent(child));
+
+        var link = cut.Find("a");
+        Assert.Null(link.GetAttribute("href"));
+        Assert.Equal("true", link.GetAttribute("aria-disabled"));
+        Assert.Equal("-1", link.GetAttribute("tabindex"));
+        link.Click();
+        Assert.Equal(0, clicks);
+
+        cut.Render(p => p.Add(x => x.Disabled, false).AddChildContent(child));
+        link = cut.Find("a");
+        Assert.Equal("#target", link.GetAttribute("href"));
+        Assert.Null(link.GetAttribute("aria-disabled"));
+        Assert.Null(link.GetAttribute("tabindex"));
+        link.Click();
+        Assert.Equal(1, clicks);
+    }
+
+    [Fact]
+    public void GroupDisabled_ReachesIconButtonAndOverflowControl()
+    {
+        RenderFragment child = b =>
+        {
+            b.OpenComponent<FlareIconButton>(0);
+            b.AddAttribute(1, nameof(FlareIconButton.AriaLabel), "Save");
+            b.CloseComponent();
+            b.OpenComponent<FlareToggleButton>(2);
+            b.AddAttribute(3, nameof(FlareToggleButton.ChildContent),
+                (RenderFragment)(c => c.AddContent(0, "Bold")));
+            b.CloseComponent();
+        };
+        var cut = Render<FlareButtonGroup>(p => p
+            .Add(x => x.Disabled, true)
+            .Add(x => x.Collapsible, true)
+            .AddChildContent(child));
+
+        var icon = cut.Find($".{Css.Classes.Button.Root}[aria-label='Save']");
+        var overflow = cut.Find($".{Css.Classes.ButtonGroup.More} .{Css.Classes.Button.Root}");
+        var toggle = cut.FindAll("button").First(b => b.TextContent.Contains("Bold"));
+        Assert.True(icon.HasAttribute("disabled"));
+        Assert.True(overflow.HasAttribute("disabled"));
+        Assert.True(toggle.HasAttribute("disabled"));
+    }
 }

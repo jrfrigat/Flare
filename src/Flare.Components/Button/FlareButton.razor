@@ -11,32 +11,32 @@
     <a @ref="_element"
        class="@ButtonCssClass"
        style="@ButtonStyle"
-       href="@(Disabled || Loading ? null : Href)"
+       href="@(_effectiveDisabled || Loading ? null : Href)"
        target="@Target"
        rel="@_rel"
        role="button"
        aria-label="@AriaLabel"
        title="@Tooltip"
        aria-pressed="@(AriaPressed is { } p ? (p ? "true" : "false") : null)"
-       aria-disabled="@(Disabled || Loading ? "true" : null)"
+       aria-disabled="@(_effectiveDisabled || Loading ? "true" : null)"
        aria-busy="@(Loading ? "true" : null)"
-       tabindex="@(Disabled || Loading ? "-1" : null)"
+       tabindex="@(_effectiveDisabled || Loading ? "-1" : null)"
        @onclick="OnLinkClick"
-       @attributes="AdditionalAttributes">@Inner</a>
+       @attributes="ForwardedAttributes">@Inner</a>
 }
 else
 {
     <button @ref="_element"
             class="@ButtonCssClass"
             style="@ButtonStyle"
-            disabled="@(Disabled || Loading)"
+            disabled="@(_effectiveDisabled || Loading)"
             type="@_type"
             aria-label="@AriaLabel"
             title="@Tooltip"
             aria-pressed="@(AriaPressed is { } p ? (p ? "true" : "false") : null)"
             aria-busy="@(Loading ? "true" : null)"
             @onclick="OnClick"
-            @attributes="AdditionalAttributes">@Inner</button>
+            @attributes="ForwardedAttributes">@Inner</button>
 }
 
 @code {
@@ -122,6 +122,9 @@ else
 
     private void BuildInner(RenderTreeBuilder b)
     {
+        // Each branch keeps its own static sequence range. Sharing numbers across branches made Blazor
+        // reuse the spinner span as the leading-icon span (and label frames across text modes) when
+        // Loading flipped, carrying DOM state between nodes that are different roles.
         if (Loading)
         {
             if (LoadingTemplate is not null)
@@ -129,44 +132,47 @@ else
                 b.AddContent(0, LoadingTemplate);
                 return;
             }
-            b.OpenElement(1, "span");
-            b.AddAttribute(2, "class", Css.Classes.Button.Spinner);
+            b.OpenElement(10, "span");
+            b.AddAttribute(11, "class", Css.Classes.Button.Spinner);
             b.CloseElement();
-            if (LoadingText is not null)
+            if (!_iconOnly)
             {
-                b.OpenElement(4, "span");
-                b.AddAttribute(5, "class", _labelClass);
-                b.AddContent(6, LoadingText);
-                b.CloseElement();
-            }
-            else if (ChildContent is not null)
-            {
-                b.OpenElement(4, "span");
-                b.AddAttribute(5, "class", _labelClass);
-                b.AddContent(6, ChildContent);
-                b.CloseElement();
+                if (LoadingText is not null)
+                {
+                    b.OpenElement(12, "span");
+                    b.AddAttribute(13, "class", _labelClass);
+                    b.AddContent(14, LoadingText);
+                    b.CloseElement();
+                }
+                else if (ChildContent is not null)
+                {
+                    b.OpenElement(15, "span");
+                    b.AddAttribute(16, "class", _labelClass);
+                    b.AddContent(17, ChildContent);
+                    b.CloseElement();
+                }
             }
             return;
         }
         if (LeadingIcon is not null)
         {
-            b.OpenElement(1, "span");
-            b.AddAttribute(2, "class", LeadingIconSpanClass);
-            b.AddContent(3, LeadingIcon);
+            b.OpenElement(20, "span");
+            b.AddAttribute(21, "class", LeadingIconSpanClass);
+            b.AddContent(22, LeadingIcon);
             b.CloseElement();
         }
         if (ChildContent is not null)
         {
-            b.OpenElement(4, "span");
-            b.AddAttribute(5, "class", _labelClass);
-            b.AddContent(6, ChildContent);
+            b.OpenElement(23, "span");
+            b.AddAttribute(24, "class", _labelClass);
+            b.AddContent(25, ChildContent);
             b.CloseElement();
         }
         if (TrailingIcon is not null)
         {
-            b.OpenElement(7, "span");
-            b.AddAttribute(8, "class", TrailingIconSpanClass);
-            b.AddContent(9, TrailingIcon);
+            b.OpenElement(26, "span");
+            b.AddAttribute(27, "class", TrailingIconSpanClass);
+            b.AddContent(28, TrailingIcon);
             b.CloseElement();
         }
     }
@@ -194,7 +200,8 @@ else
     /// <see cref="ButtonShape.Square"/> force a rounded rectangle, pill, or sharp corners.
     /// </summary>
     [Parameter] public ButtonShape Shape { get; set; } = ButtonShape.Default;
-    /// <summary>Disables the button when true.</summary>
+    /// <summary>Disables the button when true. Also disabled when the enclosing
+    /// <see cref="FlareButtonGroup.Disabled"/> is true.</summary>
     [Parameter] public bool Disabled { get; set; }
     /// <summary>HTML type attribute of the button element (Button, Submit, or Reset).</summary>
     [Parameter] public ButtonType Type { get; set; } = ButtonType.Button;
@@ -218,7 +225,9 @@ else
     [Parameter] public bool Selected { get; set; }
     /// <summary>Shows a spinner and disables the button when true.</summary>
     [Parameter] public bool Loading { get; set; }
-    /// <summary>Replaces the button label text while Loading is true.</summary>
+    /// <summary>Replaces the button label text while Loading is true. Ignored on an icon-only button
+    /// (an icon with no ChildContent), which keeps its square footprint and shows only the spinner; a
+    /// <see cref="LoadingTemplate"/> still replaces the spinner there.</summary>
     [Parameter] public string? LoadingText { get; set; }
     /// <summary>Custom content shown while <see cref="Loading"/> is true, replacing the default spinner
     /// (and <see cref="LoadingText"/>). Use it for a bespoke loading indicator.</summary>
@@ -242,7 +251,8 @@ else
     /// is <c>_blank</c>, Flare defaults it to <c>noopener noreferrer</c> to prevent reverse tabnabbing.</summary>
     [Parameter] public string? Rel { get; set; }
 
-    /// <summary>Settings inherited from an enclosing FlareButtonGroup; group values override when set.</summary>
+    /// <summary>Settings inherited from an enclosing FlareButtonGroup: size, variant and color overrides
+    /// when set, and a disabled group disables the button.</summary>
     [CascadingParameter] private FlareButtonGroupContext? GroupContext { get; set; }
 
     /// <summary>The nearest size layer, including the group context above and any enclosing scope.</summary>
@@ -263,6 +273,7 @@ else
     private ButtonVariant _effectiveVariant => GroupContext?.Variant ?? Variant;
     private FlareColor _effectiveColor => GroupContext?.Color ?? Color;
     private FlareSize _effectiveSize = FlareSize.Md;
+    private bool _effectiveDisabled => Disabled || (GroupContext?.Disabled ?? false);
 
     protected override void OnParametersSet()
         => _effectiveSize = ResolveSize(Size, SizeContext);
@@ -279,8 +290,38 @@ else
     // reaches the handler; the guard makes the callback as inert as the native button's.
     private async Task OnLinkClick(MouseEventArgs e)
     {
-        if (Disabled || Loading) return;
+        if (_effectiveDisabled || Loading) return;
         await OnClick.InvokeAsync(e);
+    }
+
+    // Attribute keys the button renders itself. A caller-supplied dictionary in AdditionalAttributes
+    // used to land after those attributes and replace them, stripping the flare classes or removing the
+    // disabled guard while Loading. Unmatched keys still pass through unchanged.
+    private static readonly HashSet<string> OwnedAttributeNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "class", "style", "disabled", "href", "type", "role", "aria-disabled", "aria-busy",
+        "tabindex", "target", "rel",
+    };
+
+    private IReadOnlyDictionary<string, object>? ForwardedAttributes
+    {
+        get
+        {
+            var attributes = AdditionalAttributes;
+            if (attributes is null || attributes.Count == 0) return attributes;
+            var hasOwned = false;
+            foreach (var name in attributes.Keys)
+            {
+                if (OwnedAttributeNames.Contains(name)) { hasOwned = true; break; }
+            }
+            if (!hasOwned) return attributes;
+            var copy = new Dictionary<string, object>(attributes.Count, StringComparer.OrdinalIgnoreCase);
+            foreach (var (name, value) in attributes)
+            {
+                if (!OwnedAttributeNames.Contains(name)) copy[name] = value;
+            }
+            return copy.Count == 0 ? null : copy;
+        }
     }
 
     // Icon-only: an icon is present but no text (ChildContent) -> square icon button. Loading keeps

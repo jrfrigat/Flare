@@ -12,13 +12,13 @@
 | `AriaPressed` | `bool?` | `` | Parameter |  | Toggle state, forwarded as aria-pressed. Left null the attribute is absent and the button is an ordinary command; false renders aria-pressed="false", which is what makes assistive technology announce a toggle that is currently off rather than a plain button. The distinction is why this is nullable: an absent attribute and an explicit "false" are different controls, not the same control in different states. |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | Button label and inner content. |
 | `Color` | `FlareColor` | `` | Parameter |  | Color of the button. Use a semantic preset (FlareColor.Primary) - rendered via a shared CSS class (fast path) - or an arbitrary color via FlareColor.Custom("#FF0000") / @("#FF0000"), which inlines the local color tokens (filled text auto-contrasted, or set via OnColor). Default keeps the theme default. |
-| `Disabled` | `bool` | `false` | Parameter |  | Disables the button when true. |
+| `Disabled` | `bool` | `false` | Parameter |  | Disables the button when true. Also disabled when the enclosing Disabled is true. |
 | `FullWidth` | `bool` | `false` | Parameter |  | Stretches the button to the full width of its container. |
 | `Href` | `string?` | `` | Parameter |  | When set, the button renders as a link (<a>) to this URL. Disabled/Loading removes the href. |
 | `LeadingIcon` | `RenderFragment?` | `` | Parameter |  | Icon rendered before the button label. |
 | `Loading` | `bool` | `false` | Parameter |  | Shows a spinner and disables the button when true. |
 | `LoadingTemplate` | `RenderFragment?` | `` | Parameter |  | Custom content shown while Loading is true, replacing the default spinner (and LoadingText). Use it for a bespoke loading indicator. |
-| `LoadingText` | `string?` | `` | Parameter |  | Replaces the button label text while Loading is true. |
+| `LoadingText` | `string?` | `` | Parameter |  | Replaces the button label text while Loading is true. Ignored on an icon-only button (an icon with no ChildContent), which keeps its square footprint and shows only the spinner; a LoadingTemplate still replaces the spinner there. |
 | `OnClick` | `EventCallback<MouseEventArgs>` | `` | Callback |  | Callback invoked when the button is clicked. |
 | `OnColor` | `string?` | `` | Parameter |  | Optional foreground color for the filled variant when Color is a custom color. |
 | `Rel` | `string?` | `` | Parameter |  | The link's rel attribute (link button only). When left null and Target is _blank, Flare defaults it to noopener noreferrer to prevent reverse tabnabbing. |
