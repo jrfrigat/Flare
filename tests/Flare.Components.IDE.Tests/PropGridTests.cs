@@ -279,7 +279,7 @@ public sealed class PropGridTests : FlareTestContext
     }
 
     private static string ReadCss() =>
-        File.ReadAllText(Path.Combine(FindRepoRoot(), "src", "Flare.Components.IDE", "wwwroot", "css", "flare-ide.css"));
+        IdeCss.Read();
 
     private static string FindRepoRoot()
     {

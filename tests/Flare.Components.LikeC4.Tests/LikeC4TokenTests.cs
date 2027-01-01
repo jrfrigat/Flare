@@ -15,10 +15,17 @@ namespace Flare.Components.LikeC4.Tests;
 /// </summary>
 public sealed class LikeC4TokenTests
 {
-    private static readonly string CssPath = Path.Combine(
-        Root(), "src", "Flare.Components.LikeC4", "wwwroot", "css", "likec4.css");
+    private static readonly string Css = ReadCss();
 
-    private static readonly string Css = File.ReadAllText(CssPath);
+    private static string ReadCss()
+    {
+        var root = Root();
+        var cssDir = Path.Combine(root, "src", "Flare.Components.LikeC4", "wwwroot", "css");
+        var manifest = File.ReadAllText(Path.Combine(root, "src", "Flare.Components.LikeC4", "likec4.imports.css"));
+        var names = Regex.Matches(manifest, @"@import\s+['""]([^'""]+)['""]")
+            .Select(match => match.Groups[1].Value);
+        return string.Concat(names.Select(name => File.ReadAllText(Path.Combine(cssDir, name))));
+    }
 
     [Fact]
     public void DefaultsComeFromBaseTokens()
