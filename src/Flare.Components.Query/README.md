@@ -7,8 +7,14 @@ built on the Querio query model. Add-on package that extends `Flare.Components`.
 dotnet add package Flare.Components.Query
 ```
 
-Requires `Flare.Components` and a `Flare.Theme.*` package. Use `<FlareQueryBuilder ... />` or
-`<FlareQueryEditor ... />` once Flare is set up (see the `Flare.Components` readme).
+Requires `Flare.Blazor` (which brings `Flare.Components` and the `AddFlare` DI entry point) and a
+`Flare.Theme.*` package. Use `<FlareQueryBuilder ... />` or `<FlareQueryEditor ... />` once Flare is
+set up (see the `Flare.Components` readme), and include the package stylesheet after the core one:
+
+```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
+<link rel="stylesheet" href="_content/Flare.Components.Query/css/query-builder.css" />
+```
 
 Composes joins, aggregates, grouping, conditions and paging over a schema the caller supplies, and
 emits a serializable query spec. It does not connect to a database and does not execute anything: what

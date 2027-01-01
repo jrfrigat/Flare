@@ -8,8 +8,9 @@
 dotnet add package Flare.Components.IDE
 ```
 
-Требует `Flare.Components` и пакет `Flare.Theme.*`. Регистрируется вызовом
-`builder.Services.AddFlareIde()` (базовая настройка - в readme пакета `Flare.Components`).
+Требует `Flare.Blazor` (он приносит `Flare.Components` и точку входа DI `AddFlare`) и пакет `Flare.Theme.*`.
+Регистрируется вызовом `builder.Services.AddFlareIde()` (базовая настройка - в readme пакета
+`Flare.Components`).
 
 Геометрия хрома - набор переменных `--flare-ide-*`, которые хост задает на экземпляре; их
 дефолты живут в стилях, а тема дает только базовые роли. Типизированные переопределения лежат в
@@ -30,8 +31,13 @@ dotnet add package Flare.Components.IDE
 
 `FlareDockWorkspace` позволяет разместить произвольный Blazor-контент во вкладках.
 Передайте `DockGroup` для начального набора вкладок или дерево из `DockSplit` и
-`DockGroup`. Подключите `_content/Flare.Components.IDE/css/flare-ide.css` и выделите
-место для рабочей области.
+`DockGroup`. Подключите основной CSS и `_content/Flare.Components.IDE/css/flare-ide.css` и выделите место для
+рабочей области:
+
+```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
+<link rel="stylesheet" href="_content/Flare.Components.IDE/css/flare-ide.css" />
+```
 
 ```razor
 @using Flare.Components.IDE
@@ -82,6 +88,12 @@ dotnet add package Flare.Components.IDE
 и использует `DockItem.Icon` или короткую подпись в компактном виде.
 Индикаторы, которые должны оставаться видимыми, выводите через `TabMarkerTemplate`, а кнопки
 вкладки через `TabActionsTemplate`.
+
+Установите `UseTabContextMenu`, чтобы перенести действия вкладки с конца каждой полосы в меню,
+открываемое правым кликом по вкладке, клавишей контекстного меню или Shift+F10. Передайте
+`TabContextMenuTemplate`, чтобы заменить пункты этого меню: шаблон получает `DockTabContext` с
+элементом вкладки, его группой, признаками допустимости закрытия и разделения, а также действиями
+`CloseAsync()` и `SplitAsync(DockAxis)`.
 
 Приложение владеет принятой раскладкой. Если оно отклоняет операцию, сохраняется текущая
 раскладка. После асинхронного подтверждения проверьте, что `Previous` еще актуальна.

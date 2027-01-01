@@ -17,7 +17,8 @@ assembled at runtime is a name it cannot prove exists.
 - `[L]` a name written as text in a component: one the registry already owns, or a bare `flare-*` in a
   class attribute, which is what a name built from a stem looks like. Comments are not code and are
   dropped first. A string that only reads like a class - a storage key, say - is exempted on its own
-  line with `cssaudit:allow-literal`, followed by the reason.
+  line with the `cssaudit:allow-literal` marker; the reason after it is for readers, because the scanner
+  checks only that the marker is present.
 
 `packages` - the same, once per optional package (`src/Flare.Components.*`), each against its own
 `Css/Classes` registry and its own stylesheet. The main check cannot see these: it reads one
@@ -30,7 +31,9 @@ stylesheet folder and one registry, and every package has its own pair. One dire
 `tokens` - `--flare-*` usage against `Css.Tokens` (`[T+]`, `[T-]`, `[T~]`).
 
 `generate` / `merge` - emit constants for the `[+]` classes, grouped by CSS file, with field names
-derived from the class (`flare-datepicker__day--today` -> `DayToday`).
+derived from the class (`flare-datepicker__day--today` -> `DayToday`). `generate` prints them and can
+write a review file (`generated-cssclasses.txt`); `merge` adds the missing classes to the
+`CssClasses` partials under `src/Flare.Abstractions/Css/Classes/`.
 
 ## Usage
 
@@ -42,6 +45,7 @@ dotnet run --project tools/Flare.CssAudit -- check      # exit 1 on mismatch
 dotnet run --project tools/Flare.CssAudit -- packages   # exit 1 on mismatch
 dotnet run --project tools/Flare.CssAudit -- tokens     # report only, always exit 0
 dotnet run --project tools/Flare.CssAudit -- generate
+dotnet run --project tools/Flare.CssAudit -- merge      # add missing classes to CssClasses partials
 ```
 
 `check`, `packages` and `tokens` also run as tests (`CssAuditTests`), so CI fails on drift without

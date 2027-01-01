@@ -10,8 +10,8 @@ Canvas-грид для библиотеки компонентов [Flare](https
 dotnet add package Flare.Components.Canvas
 ```
 
-Подключите `Flare.Components`, пакет `Flare.Theme.*` и этот пакет. Подключите оба стиля и
-зарегистрируйте сервисы пакета рядом с `AddFlare()`:
+Подключите `Flare.Blazor` (он приносит `Flare.Components` и точку входа DI `AddFlare`), пакет
+`Flare.Theme.*` и этот пакет. Подключите оба стиля и зарегистрируйте сервисы пакета рядом с `AddFlare()`:
 
 ```html
 <link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />

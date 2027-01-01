@@ -594,12 +594,12 @@ var palette = new Palette
     Name = "My Brand",
     Light = lightScheme,
     Dark = darkScheme,
-    HighContrast = new ColorScheme
+    HighContrast = lightScheme with
     {
-        // High contrast colors (WCAG AAA)
+        // High contrast colors (WCAG AAA): derive from a full scheme,
+        // then raise every role to >=7:1 contrast ratio
         Primary = "#000000",
         OnPrimary = "#FFFFFF",
-        // ... all roles with >=7:1 contrast ratio
     }
 };
 ```

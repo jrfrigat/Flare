@@ -16,6 +16,7 @@ builder.Services.AddFlareLikeC4();
 ```
 
 ```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
 <link rel="stylesheet" href="_content/Flare.Components.LikeC4/css/likec4.css" />
 ```
 
@@ -23,7 +24,8 @@ builder.Services.AddFlareLikeC4();
 <FlareLikeC4 Source="@likeC4Source" ViewIdChanged="OnViewChanged" SelectionChanged="OnSelectionChanged" />
 ```
 
-Requires a `Flare.Theme.*` package. The viewer reads `--flare-*` semantic tokens and every `--flare-likec4-*`
+Requires `Flare.Blazor` (which brings `Flare.Components` and the `AddFlare` DI entry point) and a
+`Flare.Theme.*` package. The viewer reads `--flare-*` semantic tokens and every `--flare-likec4-*`
 override falls back to them at the point of use; a theme needs no LikeC4-specific values.
 
 ## What it does
@@ -81,8 +83,9 @@ attributes. Methods: `FitAsync`, `FocusAsync`, `SetViewAsync`, `SetFlowAsync`, `
 ## Look and texts
 
 Every visual value is exposed through `LikeC4Tokens` (`--flare-likec4-*`): surfaces, borders, radii, spacings,
-typography sizes, opacities, dash patterns, motion and the semantic tone palette. Defaults are built from the
-theme's base tokens. Apply overrides with `CssVarMap.FlattenTokens`:
+typography sizes, opacities, dash patterns, motion and the semantic tone palette. Most defaults are built
+from the theme's base tokens; a few structural values are literals where no base scale exists (text
+transform, edge opacity). Apply overrides with `CssVarMap.FlattenTokens`:
 
 ```csharp
 var tokens = new LikeC4Tokens { Radius = Var(Css.Tokens.Shape.ExtraLarge) }.FlattenTokens();

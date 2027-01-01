@@ -19,9 +19,11 @@ Flare построен как **чистая / луковичная (порты 
                ^        ^      ^
         Flare.Theming   |   Flare.Infrastructure   (Кольцо 1 движок / Кольцо 2 адаптеры)
         (-> Abstractions)   (-> Abstractions, Theming)
-               ^                    ^
-        Flare.Components   --------/   (Кольцо 3 - UI; -> Abstractions, Theming; НЕ Infrastructure)
-               ^
+           ^          ^              ^
+           |          |              |
+    Flare.Icons   Flare.Components --/   (Кольцо 3 - UI; -> Abstractions, Theming, Icons; НЕ Infrastructure)
+    (-> Theming)       ^
+                       |
         Flare (Flare.Blazor)   (Кольцо 4 - корень композиции; -> Components, Infrastructure)
 
 Reference-пакеты токенов (-> Flare.Abstractions): содержат полностью заполненный базовый
@@ -40,9 +42,9 @@ DesignTokens, от которого производится каждая лин
   Самодостаточная: .MaterialDesign2 - она предшествует тональным палитрам, капсульным формам и
     возвышению заливкой, которые несет база Material 3, поэтому задает все свои токены сама
 
-Опциональные пакеты компонентов (каждый -> Flare.Components):
+Опциональные пакеты компонентов (каждый -> Flare.Components, если не указано иное):
   Flare.Components.Barcode, .Canvas, .Carousel, .Gantt, .IDE, .Kanban, .LikeC4, .Media, .QrCode,
-  .Query, .RichTextEditor, .Scheduler, .Scheduler.Ical, .Transfer
+  .Query, .RichTextEditor, .Transfer; .Scheduler -> .Gantt; .Scheduler.Ical -> .Scheduler
 
 samples/Flare.Gallery        -> Flare (umbrella) + все пакеты тем
 tests/*                      -> Abstractions + Theming + Components + Infrastructure
@@ -55,18 +57,23 @@ tests/*                      -> Abstractions + Theming + Components + Infrastruc
 ### Flare.Abstractions  (Кольцо 0 - контракты)
 **Назначение.** Ядро без зависимостей, на котором строятся все остальные пакеты: **порты** плюс модель
 дизайн-системы. Без зависимостей от хоста и JS.
-- `Abstractions/` - порты: `ITheme`, `IThemeService`, `IPaletteProvider`, `IPaletteGenerator`,
-  `ICssVariableInjector`, `IThemeStorageService`, `IThemeJsService`, `IThemeValidator`,
-  `ICollisionService`, `ISnackbarService`, `IDialogService`, `IMessageBoxService`,
-  `IVersionCheckService`, и JS-порты `IFlareClipboard`, `IFlareDownload`, `IFlareColorExtractor`,
-  `ISplitterJsService`, `ITreeJsService`.
+- `Abstractions/` - порты: `ITheme`, `IThemeService`, `IPaletteProvider`, `IPaletteGenerator`
+  (с входным `PaletteSeed`), `ICssVariableInjector`, `IThemeStorageService`, `IThemeJsService`,
+  `IThemeValidator`, `IBrowserStorage`, `ICollisionService`, `ISnackbarService`, `IDialogService`,
+  `IMessageBoxService`, `IVersionCheckService`, `IFlareLocalization`, и JS-порты `IFlareClipboard`,
+  `IFlareDownload`, `IFlareColorExtractor`, `ISplitterJsService`, `IOverlayJsService`,
+  `IBrowserViewportService`, `IDragDropJsService`, `IResizeJsService`, `IScrollService`,
+  `IFlareUpload`, `IFlareNotifications`, `IFlareWebPush`, `ITocJsService` и остальные типизированные
+  порты в `Notifications/`, `Scroll/`, `Upload/`, `Viewport/`, `WebPush/`.
 - `Tokens/` - неизменяемые `record`-типы ЗНАЧЕНИЙ токенов: `DesignTokens`, `ColorScheme`, `Palette`,
   `TypographyTokens`, `ShapeTokens`, `ElevationTokens`, `MotionTokens`, `StateTokens`, `SpacingTokens`,
-  `TypeStyle`, `PaletteSeed`, `ThemeMode`, `ThemeDelivery`, `ThemeSnapshot` + записи в `Tokens/Components/`.
+  `TypeStyle`, `ThemeMode`, `ThemeDelivery`, `ThemeSnapshot` + записи в `Tokens/Components/`.
+  `PaletteSeed` живет рядом со своим портом в `Abstractions/IPaletteGenerator.cs`
+  (namespace `Flare.Abstractions`).
 - `Css/` - реестр ИМЕН CSS-переменных (`Css.Tokens.*`, `Css.Classes.*`, `Vars`) и атрибут `[CssVar]`,
   связывающий свойство-значение токена с именем `--flare-*`, которое оно заполняет.
 - `JsInterop/` - `FlareJsModule`, общая база для типизированных JS-interop сервисов.
-- `Security/` - чистые утилиты `HtmlSanitizer` / `CssValidator` (internal).
+- `Security/` - чистая утилита `CssValidator` (internal).
 
 **NuGet:** `Flare.Abstractions` - зависит от `Microsoft.AspNetCore.Components.Web` и
 `Microsoft.Extensions.Localization.Abstractions` для стандартного контракта localizer.
@@ -84,29 +91,35 @@ tests/*                      -> Abstractions + Theming + Components + Infrastruc
 **NuGet:** `Flare.Theming` - зависит от `Flare.Abstractions`.
 
 ### Flare.Infrastructure  (Кольцо 2 - адаптеры)
-**Назначение.** Адаптеры браузера/хоста - конкретные реализации портов. Единственное кольцо, работающее
-с `IJSRuntime`/`localStorage`. Зависит от `Flare.Abstractions` (+ `Flare.Theming`).
+**Назначение.** Адаптеры браузера/хоста - конкретные реализации сервисных портов. Infrastructure
+владеет host-facing JS-модулями и адаптерами `localStorage`; единственное исключение в ядре -
+`FlareThemeProvider`, который внедряет `IJSRuntime` для загрузки стилей/шрифтов и сигнала сплэша, а
+несколько опциональных пакетов владеют типизированными JS-сервисами для своих ассетов. Зависит от
+`Flare.Abstractions` (+ `Flare.Theming` для сплющивания токенов в инжекторе CSS-переменных).
 - `JsInterop/` - `CssVariableInjector`, `CollisionService`, `ThemeJsService`, `SplitterJsService`,
-  `TreeJsService`, типизированные `FlareClipboardService`/`FlareDownloadService`/`FlareColorExtractor`.
-- `Storage/` - `LocalStorageThemeStorage`, `NullThemeStorage`. `Feedback/` - `DialogService`,
-  `SnackbarService`, `MessageBoxService`. `VersionCheck/` - `VersionCheckService`.
+  `OverlayJsService`, `BrowserViewportService`, `ScrollService`, типизированные
+  `FlareClipboardService`/`FlareDownloadService`/`FlareColorExtractor`, `FlareNotificationsService`,
+  `FlareWebPushService` и остальные типизированные interop-сервисы.
+- `Storage/` - `LocalStorageThemeStorage`, `NullThemeStorage`, `BrowserStorage`. `Feedback/` -
+  `DialogService`, `SnackbarService`, `MessageBoxService`. `VersionCheck/` - `VersionCheckService`.
 
 **NuGet:** `Flare.Infrastructure` - зависит от `Flare.Abstractions`, `Flare.Theming`.
 
 ### Flare.Components  (Кольцо 3 - UI)
 **Назначение.** Только UI-компоненты - реализаций сервисов здесь нет. Каждый компонент в своей подпапке;
-базовые компоненты в `Base/`. Зависит от `Flare.Abstractions` + `Flare.Theming` и использует адаптеры
-только через их порты (внедряются через DI). **НЕ ссылается на `Flare.Infrastructure`** - этот инвариант
-делает хост заменяемым.
+базовые компоненты в `Base/`. Зависит от `Flare.Abstractions` + `Flare.Theming` + `Flare.Icons` и
+использует адаптеры только через их порты (внедряются через DI). **НЕ ссылается на
+`Flare.Infrastructure`** - этот инвариант делает хост заменяемым.
 - Каждый компонент наследует `FlareComponentBase` (в `Base/`, пространство имен `Flare.Components`).
 - CSS поставляется единым бандлом на токенах в `wwwroot/css/` (агрегируется в `flare-components.css`) -
-  не scoped CSS. Все правила используют только токены `var(--flare-*)`.
+  не scoped CSS. Правила используют токены `var(--flare-*)`, цветовые роли `--fc-*` и выражения
+  `color-mix()` над ними; несколько структурных литералов остаются там, где шкалы токена нет.
 - Хранит весь статический JS в `wwwroot/js/` (`_content/Flare.Components/js/`); адаптеры Infrastructure
   импортируют его по URL (у статических ассетов нет связи на уровне сборок).
 - `Resources/` - локализация EN/RU; `Theme/` - UI-контролы темы (`FlareColorCustomizer`, `FlareColorModeToggle`).
 - Каждый `[Parameter]` имеет `/// <summary>` XML doc-комментарий.
 
-**NuGet:** `Flare.Components` - зависит от `Flare.Abstractions`, `Flare.Theming`.
+**NuGet:** `Flare.Components` - зависит от `Flare.Abstractions`, `Flare.Theming`, `Flare.Icons`.
 
 ### Flare.Theme.* (семь дизайн-систем)
 Каждый пакет темы предоставляет одну реализацию `ITheme` плюс палитры и статические ассеты:
@@ -161,7 +174,8 @@ Infrastructure.
 ### samples/Flare.Gallery
 Blazor WebAssembly PWA. Интерактивная галерея с переключением EN/RU, сворачиваемыми примерами кода с
 подсветкой и живым переключателем тем (дизайн-система x палитра x режим, плюс генерация палитры из
-цвета). Регистрирует все пять тем через `AddFlareTheme`. Docker-готова.
+цвета). Регистрирует все семь встроенных тем (MD3 Expressive по умолчанию плюс остальные шесть через
+`AddFlareTheme`). Docker-готова.
 
 ---
 
@@ -174,10 +188,12 @@ Blazor WebAssembly PWA. Интерактивная галерея с перек�
 public abstract class FlareComponentBase : ComponentBase, IAsyncDisposable
 {
     [CascadingParameter] protected IThemeService? ThemeService { get; set; } // операции с темой
-    [CascadingParameter] protected ThemeSnapshot? Theme { get; set; }        // текущее состояние (перерисовка)
+    protected ThemeSnapshot? Theme => ThemeHolder?.Snapshot;                 // текущее состояние (перерисовка)
+    [CascadingParameter] private ThemeState? ThemeHolder { get; set; }       // фиксированный holder от провайдера
+    [CascadingParameter(Name = "FlareThemeVersion")] private int ThemeVersion { get; set; }
     [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
     [Parameter] public string? Class { get; set; }
-    [Parameter] public string? Style { get; set; }
+    [Parameter] public virtual string? Style { get; set; }
 
     protected abstract string ComponentCssClass { get; }
     protected string BuildCssClass(params string?[] additionalClasses);
@@ -190,9 +206,10 @@ public abstract class FlareComponentBase : ComponentBase, IAsyncDisposable
 - `BuildCssClass(...)` ставит `ComponentCssClass` в начало, добавляет модификаторы, затем пользовательский
   `Class`. Список классов никогда не строится вручную в разметке.
 - `AdditionalAttributes` прокидывается через `@attributes`; `Style` - в атрибут `style`.
-- Состояние темы приходит **каскадным значением**: `FlareThemeProvider` каскадирует `IThemeService` и
-  неизменяемый `ThemeSnapshot`. При смене любой оси ссылка на снимок меняется и Blazor перерисовывает
-  потребителей - без пер-компонентных подписок на события.
+- Состояние темы приходит **каскадным значением**: `FlareThemeProvider` каскадирует `IThemeService`,
+  фиксированный holder `ThemeState`, версию его снимка как именованное число `FlareThemeVersion` и сам
+  снимок. Компоненты Flare читают `ThemeHolder.Snapshot`; их перерисовывает только новая версия (реальная
+  смена темы), а не каждый рендер родителя провайдера, и без пер-компонентных подписок на события.
 - Реализован `IAsyncDisposable` - дочерние классы переопределяют `DisposeAsync` и вызывают
   `await base.DisposeAsync()`.
 
@@ -207,9 +224,10 @@ public abstract class FlareComponentBase : ComponentBase, IAsyncDisposable
 | Слот ведущей иконки | `flare-btn__icon flare-btn__icon--leading` |
 | Активная вкладка | `flare-tabs__tab flare-tabs__tab--active` |
 | Сортируемый заголовок | `flare-datagrid__th flare-datagrid__th--sortable` |
+| Липкий app bar | `flare-appbar flare-appbar--sticky` |
 
-Все CSS-правила используют только `var(--flare-*)` - никаких жестко заданных цветов, размеров шрифтов или
-тайминга анимаций.
+CSS-правила используют токены `var(--flare-*)` и цветовые роли `--fc-*` (включая `color-mix()` над ними);
+никаких жестко заданных цветов, размеров шрифтов или тайминга анимаций там, где есть шкала токена.
 
 ### Паттерн составного компонента (Cascading Parent)
 
@@ -253,7 +271,7 @@ ITheme
 
 Palette
   +-- Id, Name, Source
-  +-- Light (ColorScheme), Dark (ColorScheme)    - ~47 цветовых ролей каждая
+  +-- Light (ColorScheme), Dark (ColorScheme)    - по 63 обязательных цветовых роли каждая
   +-- HighContrast (ColorScheme?)
   +-- StyleAsset (string?)
 ```
@@ -296,7 +314,7 @@ Flare загрузочный сплэш не рисует - его рисует 
 ### Хранение
 
 `IThemeStorageService` (порт в `Flare.Abstractions`, реализация `LocalStorageThemeStorage` в
-`Flare.Blazor`) читает/пишет выбор в `localStorage`, с защитой от SSR/prerender. `FlareThemeProvider`
+`Flare.Infrastructure`) читает/пишет выбор в `localStorage`, с защитой от SSR/prerender. `FlareThemeProvider`
 восстанавливает сохраненный выбор при первом интерактивном рендере.
 
 ### Как добавить новую тему
@@ -331,7 +349,8 @@ Flare загрузочный сплэш не рисует - его рисует 
 `AddFlareTheme` / `AddFlarePalette`, и настроенной `DefaultTheme`. Темы/палитры регистрируются прямо в экземпляр
 `ThemeService` (не как отдельные DI-сервисы), чтобы корректный выбор был доступен с первого рендера.
 
-> Ссылка на пакет темы не регистрирует его. Используйте `DefaultTheme` или `AddFlareTheme`.
+> Ссылка на пакет темы не регистрирует его. Используйте `DefaultTheme` или `AddFlareTheme`; экземпляр
+> темы, созданный через `new Theme()`, удерживает ее тип в trimmed/WASM-сборке.
 
 ### Прочие сервисы, регистрируемые `AddFlare` (все Scoped)
 

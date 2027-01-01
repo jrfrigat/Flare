@@ -18,7 +18,7 @@ builder.Services.AddFlareTheme(new LiquidGlassTheme());
 ## Colors and palettes
 
 The exact frosted fills and glow of Liquid Glass live in this theme's palettes
-(`LiquidGlassPalettes.Tokens`/`DarkTokens`). The theme's defaults are mixes of the palette's surface
+(`LiquidGlassPalettes.Blue.Tokens`/`DarkTokens`, set on every built-in Liquid Glass palette). The theme's defaults are mixes of the palette's surface
 and primary, so a palette that does not know the theme still recolors the glass. The rim, sheen and
 float shadow are the material and stay exact.
 

@@ -597,12 +597,12 @@ var palette = new Palette
     Name = "My Brand",
     Light = lightScheme,
     Dark = darkScheme,
-    HighContrast = new ColorScheme
+    HighContrast = lightScheme with
     {
-        // Цвета высокой контрастности (WCAG AAA)
+        // Цвета высокой контрастности (WCAG AAA): выводятся из полной схемы,
+        // затем каждая роль поднимается до контраста >= 7:1
         Primary = "#000000",
         OnPrimary = "#FFFFFF",
-        // ... все роли с контрастом >= 7:1
     }
 };
 ```
@@ -616,4 +616,3 @@ var palette = new Palette
 5. **Валидируйте тему** - используйте `ThemeValidator` перед регистрацией
 6. **Держите темы минимальными** - переопределяйте только нужное; остальное наследуйте из дефолтов
 7. **Документируйте токены** - добавляйте XML-доки к кастомным token-записям
-```

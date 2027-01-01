@@ -18,7 +18,7 @@ builder.Services.AddFlareTheme(new FluentUI2Theme());
 ## Colors and palettes
 
 The exact Fluent spec values for the theme's private surface, status and neutral tokens live in this
-theme's palettes (`Fluent2Palettes.Tokens`/`DarkTokens`). The theme's own defaults name palette roles,
+theme's palettes (`Fluent2Palettes.Blue.Tokens`/`DarkTokens`, set on every built-in Fluent palette). The theme's own defaults name palette roles,
 so a palette that does not know Fluent still recolors those surfaces; a derived theme no longer needs
 a `ComponentColors` override for them. Focus rings, the disabled palette, shadows and the overlay
 opacity stay the language's own.
@@ -67,8 +67,10 @@ Fluent rather than as Material.
 
 - **Discrete state fills, not a translucent wash.** Where Material paints a `currentColor` overlay at a
   state opacity, Fluent assigns a flat fill per state through the same `--flare-state-*-layer` tokens.
-- **Disabled repaints instead of dimming.** Every component's `DisabledOpacity` is `1` here, and the
-  flat disabled palette does the work - Material fades the whole element to 38%.
+- **Disabled repaints instead of dimming.** Nearly every component's `DisabledOpacity` is `1` here,
+  and the flat disabled palette does the work - Material fades the whole element to 38%. The
+  exceptions keep a measured opacity: the shared disabled state token is `0.4` and the picker's
+  `DisabledOpacity` is `0.3`.
 - **Focus is a stroke that coexists with hover**, which is why the theme sets
   `--flare-state-focus-hover-layer` to its hover fill rather than to its focus one.
 - **Squarer corners** and a tighter type ramp than either Material generation.
@@ -93,7 +95,8 @@ Fluent rather than as Material.
   hover/pressed container steps are painted as Flare's overlay layers (4%/12% black in light,
   9.3% white/24% black in dark). `FlareLayout` and the splitter handles are Flare extensions: the
   shell bar is 64px with a 1px chrome stroke, the drawer is 260px, and a floating drawer dims the
-  page with the theme's 32% scrim. Dividers draw v9's 1px stroke2 line at a 12px inset. Fluent's
+  page with the theme's overlay opacity (`--flare-fluent-overlay-opacity`: 0.4 light / 0.5 dark, with
+  a 0.32 fallback when the variable is absent). Dividers draw v9's 1px stroke2 line at a 12px inset. Fluent's
   double focus ring becomes Flare's single 2px brand ring, and the theme draws no disabled or
   selected card of its own (the `Disabled` parameter and the selected ring are Flare extensions);
   card text keeps the on-surface role.
@@ -104,8 +107,9 @@ Fluent rather than as Material.
   draws no divider and tabs carry 20px icons. Fluent's hovered and pressed selected-indicator steps
   (`colorCompoundBrandStrokeHover`/`Pressed`) are not modelled - the indicator keeps the brand stroke
   in every state, as MD3 does. Pagination page buttons follow the 24/24/32/40/48 button ladder.
-  Breadcrumb is a transparent navigation line whose chevron divider is 12/16/20px by size (16px at
-  the medium default) in neutralForeground4, with item text on the Button typography of its size.
+  Breadcrumb is Flare's own trail: Label Large item text with the current item on-surface, primary
+  links, and the textual `Separator` parameter (default `/`) in on-surface-variant; Fluent only
+  overrides the link hover opacity (0.8) and separator opacity (0.5).
 - **Presentation is the Fluent list and table set.** The row surfaces are Flare's: list rows at
   56/72px with the neutral selected pair (#EBEBEB/#242424 light, #1F1F1F/#FFFFFF dark), tree rows
   and grid cells washing with Fluent's state fills through the same tokens, and the table and grid

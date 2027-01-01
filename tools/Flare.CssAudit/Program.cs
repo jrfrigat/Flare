@@ -100,11 +100,12 @@ internal static partial class Program
     private static int Usage()
     {
         Console.WriteLine("Flare.CssAudit - keeps CssClasses and Css.Tokens in sync with component CSS.");
-        Console.WriteLine("Usage: cssaudit [check|packages|tokens|generate]");
+        Console.WriteLine("Usage: cssaudit [check|packages|tokens|generate|merge]");
         Console.WriteLine("  check     Report classes missing in CssClasses and constants missing in CSS (exit 1 on mismatch).");
         Console.WriteLine("  packages  Same check per optional package (src/Flare.Components.*), each against its own registry.");
         Console.WriteLine("  tokens    Report --flare-* token drift between CSS and Css.Tokens (report only, always exit 0).");
         Console.WriteLine("  generate  Emit C# constants for CSS classes missing from CssClasses, grouped by CSS file.");
+        Console.WriteLine("  merge     Add missing CSS class constants directly to the CssClasses partials.");
         Console.WriteLine("  (no arg)  Interactive menu.");
         return 0;
     }

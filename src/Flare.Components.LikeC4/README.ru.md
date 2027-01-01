@@ -16,6 +16,7 @@ builder.Services.AddFlareLikeC4();
 ```
 
 ```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
 <link rel="stylesheet" href="_content/Flare.Components.LikeC4/css/likec4.css" />
 ```
 
@@ -23,7 +24,8 @@ builder.Services.AddFlareLikeC4();
 <FlareLikeC4 Source="@likeC4Source" ViewIdChanged="OnViewChanged" SelectionChanged="OnSelectionChanged" />
 ```
 
-Нужна тема `Flare.Theme.*`. Просмотрщик читает семантические токены `--flare-*`, а каждое переопределение
+Нужны `Flare.Blazor` (он приносит `Flare.Components` и точку входа DI `AddFlare`) и тема `Flare.Theme.*`.
+Просмотрщик читает семантические токены `--flare-*`, а каждое переопределение
 `--flare-likec4-*` наследует их в месте использования; самой теме ничего для LikeC4 задавать не нужно.
 
 ## Возможности
@@ -81,8 +83,10 @@ builder.Services.AddFlareLikeC4();
 ## Вид и тексты
 
 Все визуальные значения вынесены в `LikeC4Tokens` (`--flare-likec4-*`): поверхности, границы, радиусы, отступы,
-размеры типографики, прозрачности, пунктир, движение и семантическая палитра тонов. Значения по умолчанию
-построены из базовых токенов темы. Переопределения применяются через `CssVarMap.FlattenTokens`:
+размеры типографики, прозрачности, пунктир, движение и семантическая палитра тонов. Большинство значений
+по умолчанию построены из базовых токенов темы; несколько структурных значений заданы литералами там, где
+базовой шкалы нет (text-transform, прозрачность связей). Переопределения применяются через
+`CssVarMap.FlattenTokens`:
 
 ```csharp
 var tokens = new LikeC4Tokens { Radius = Var(Css.Tokens.Shape.ExtraLarge) }.FlattenTokens();

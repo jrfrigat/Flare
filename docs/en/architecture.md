@@ -20,11 +20,11 @@ root (`Flare.Blazor`) is the only package that binds ports to their adapter impl
                |        |      |
         Flare.Theming   |   Flare.Infrastructure   (Ring 1 engine / Ring 2 adapters)
         (-> Abstractions)   (-> Abstractions, Theming)
-               ^                    ^
-               |                    |
-        Flare.Components   --------/   (Ring 3 - UI; -> Abstractions, Theming; NOT Infrastructure)
-               ^
-               |
+           ^          ^              ^
+           |          |              |
+    Flare.Icons   Flare.Components --/   (Ring 3 - UI; -> Abstractions, Theming, Icons; NOT Infrastructure)
+    (-> Theming)       ^
+                       |
         Flare (Flare.Blazor)   (Ring 4 - composition root; -> Components, Infrastructure)
 
 Reference token packages (-> Flare.Abstractions): hold the fully-populated baseline
@@ -43,9 +43,9 @@ shares that lineage's opinions; none referenced by the umbrella): the seven ship
   Self-contained: .MaterialDesign2 - it predates the tonal palettes, pill shapes and surface-tint
     elevation the Material 3 baseline carries, so it states all of its own tokens instead
 
-Optional component packages (each -> Flare.Components):
+Optional component packages (each -> Flare.Components, except where noted):
   Flare.Components.Barcode, .Canvas, .Carousel, .Gantt, .IDE, .Kanban, .LikeC4, .Media, .QrCode,
-  .Query, .RichTextEditor, .Scheduler, .Scheduler.Ical, .Transfer
+  .Query, .RichTextEditor, .Transfer; .Scheduler -> .Gantt; .Scheduler.Ical -> .Scheduler
 
 samples/Flare.Gallery        -> Flare (umbrella) + all theme packages
 tests/Flare.Core.Tests       -> Abstractions + Theming + Components + Infrastructure
@@ -59,20 +59,24 @@ tests/Flare.Components.Tests -> Abstractions + Theming + Components + Infrastruc
 ### Flare.Abstractions  (Ring 0 - contracts)
 **Purpose.** The dependency-free core every other package builds on: the **ports** plus the
 design-system model. No host or JS dependency.
-- `Abstractions/` - the ports: `ITheme`, `IThemeService`, `IPaletteProvider`, `IPaletteGenerator`,
-  `ICssVariableInjector`, `IThemeStorageService`, `IThemeJsService`, `IThemeValidator`,
-  `ICollisionService`, `ISnackbarService`, `IDialogService`, `IMessageBoxService`,
-  `IVersionCheckService`, and the JS-interop ports `IFlareClipboard`, `IFlareDownload`,
-  `IFlareColorExtractor`, `ISplitterJsService`, `ITreeJsService`.
+- `Abstractions/` - the ports: `ITheme`, `IThemeService`, `IPaletteProvider`, `IPaletteGenerator`
+  (with its input `PaletteSeed`), `ICssVariableInjector`, `IThemeStorageService`, `IThemeJsService`,
+  `IThemeValidator`, `IBrowserStorage`, `ICollisionService`, `ISnackbarService`, `IDialogService`,
+  `IMessageBoxService`, `IVersionCheckService`, `IFlareLocalization`, and the JS-interop ports
+  `IFlareClipboard`, `IFlareDownload`, `IFlareColorExtractor`, `ISplitterJsService`,
+  `IOverlayJsService`, `IBrowserViewportService`, `IDragDropJsService`, `IResizeJsService`,
+  `IScrollService`, `IFlareUpload`, `IFlareNotifications`, `IFlareWebPush`, `ITocJsService`, and
+  the other typed ports under `Notifications/`, `Scroll/`, `Upload/`, `Viewport/`, `WebPush/`.
 - `Tokens/` - immutable `record` token VALUE types: `DesignTokens`, `ColorScheme`, `Palette`,
   `TypographyTokens`, `ShapeTokens`, `ElevationTokens`, `MotionTokens`, `StateTokens`, `SpacingTokens`,
-  `TypeStyle`, `PaletteSeed`, `ThemeMode`, `ThemeDelivery`, `ThemeSnapshot`, plus per-component records
-  under `Tokens/Components/`.
+  `TypeStyle`, `ThemeMode`, `ThemeDelivery`, `ThemeSnapshot`, plus per-component records
+  under `Tokens/Components/`. `PaletteSeed` lives beside its port in `Abstractions/IPaletteGenerator.cs`
+  (namespace `Flare.Abstractions`).
 - `Css/` - the CSS custom-property NAME registry (`Css.Tokens.*`, `Css.Classes.*`, `Vars`) and the
   `[CssVar]` attribute that links a token value property to the `--flare-*` name it populates.
 - `JsInterop/` - `FlareJsModule`, the shared base for typed JS-interop services (used by adapters and
   add-on packs alike).
-- `Security/` - pure `HtmlSanitizer` / `CssValidator` utilities (internal).
+- `Security/` - pure `CssValidator` utility (internal).
 - No static web assets of its own.
 
 **NuGet:** `Flare.Abstractions` - depends on `Microsoft.AspNetCore.Components.Web` and
@@ -93,12 +97,16 @@ theme. Depends only on `Flare.Abstractions`.
 **NuGet:** `Flare.Theming` - depends on `Flare.Abstractions`.
 
 ### Flare.Infrastructure  (Ring 2 - adapters)
-**Purpose.** The browser/host adapters - the concrete implementations of the ports. This is the only
-ring that talks to `IJSRuntime`/`localStorage`. Depends on `Flare.Abstractions` (+ `Flare.Theming`
-for the token flattening used by the CSS-variable injector).
+**Purpose.** The browser/host adapters - the concrete implementations of the ports for services.
+Infrastructure owns the host-facing JS modules and `localStorage` adapters; the only in-core exception is
+`FlareThemeProvider`, which injects `IJSRuntime` for stylesheet/font loading and splash signalling, and a
+few satellite packages own typed JS services for their own assets. Depends on `Flare.Abstractions`
+(+ `Flare.Theming` for the token flattening used by the CSS-variable injector).
 - `JsInterop/` - `CssVariableInjector`, `CollisionService`, `ThemeJsService`, `SplitterJsService`,
-  `TreeJsService`, and the typed `FlareClipboardService` / `FlareDownloadService` / `FlareColorExtractor`.
-- `Storage/` - `LocalStorageThemeStorage`, `NullThemeStorage`.
+  `OverlayJsService`, `BrowserViewportService`, `ScrollService`, the typed
+  `FlareClipboardService` / `FlareDownloadService` / `FlareColorExtractor`,
+  `FlareNotificationsService`, `FlareWebPushService`, and the other typed interop services.
+- `Storage/` - `LocalStorageThemeStorage`, `NullThemeStorage`, `BrowserStorage`.
 - `Feedback/` - the UI-state services `DialogService`, `SnackbarService`, `MessageBoxService`.
 - `VersionCheck/` - `VersionCheckService`.
 
@@ -107,11 +115,14 @@ for the token flattening used by the CSS-variable injector).
 ### Flare.Components  (Ring 3 - UI)
 **Purpose.** The UI components and nothing else - no service implementations live here. Each component
 lives in its own sub-namespace folder; the base components are in `Base/`. Depends on
-`Flare.Abstractions` + `Flare.Theming` and consumes adapters only through their ports (injected by DI).
-**It does NOT reference `Flare.Infrastructure`** - that invariant is what makes the host swappable.
+`Flare.Abstractions` + `Flare.Theming` + `Flare.Icons` and consumes adapters only through their ports
+(injected by DI). **It does NOT reference `Flare.Infrastructure`** - that invariant is what makes the
+host swappable.
 - Every component inherits `FlareComponentBase` (in `Base/`, namespace `Flare.Components`).
 - CSS ships as a global, token-driven bundle in `wwwroot/css/` (aggregated into
-  `flare-components.css`, one request) - not scoped CSS. All rules consume `var(--flare-*)` tokens only.
+  `flare-components.css`, one request) - not scoped CSS. Rules consume `var(--flare-*)` tokens, `--fc-*`
+  color roles and `color-mix()` expressions over them; a few structural literals remain where no token
+  scale exists.
 - Hosts all static JS in `wwwroot/js/` (served at `_content/Flare.Components/js/`): the
   `flare-bootstrap.js` anti-FOUC head script and the lazily-imported interop ES modules. The
   Infrastructure adapters import these by URL (static assets have no assembly coupling).
@@ -120,7 +131,7 @@ lives in its own sub-namespace folder; the base components are in `Base/`. Depen
 - Every `[Parameter]` carries a `/// <summary>` XML doc comment for IntelliSense on NuGet consumers
   (`GenerateDocumentationFile` is enabled solution-wide).
 
-**NuGet:** `Flare.Components` - depends on `Flare.Abstractions`, `Flare.Theming`.
+**NuGet:** `Flare.Components` - depends on `Flare.Abstractions`, `Flare.Theming`, `Flare.Icons`.
 
 ### Flare.Theme.* (seven design systems)
 Each theme package provides one concrete `ITheme` plus its palettes and static style assets:
@@ -173,7 +184,8 @@ only in those two reference packages.
 ### samples/Flare.Gallery
 Blazor WebAssembly PWA. Interactive component gallery with EN/RU language toggle, collapsible
 syntax-highlighted code examples, and a live theme switcher (design system x palette x mode, plus
-"generate a palette from a color"). Registers all five themes via `AddFlareTheme`. Docker-ready.
+"generate a palette from a color"). Registers all seven built-in themes (MD3 Expressive as the default
+plus the other six via `AddFlareTheme`). Docker-ready.
 
 ---
 
@@ -186,10 +198,12 @@ syntax-highlighted code examples, and a live theme switcher (design system x pal
 public abstract class FlareComponentBase : ComponentBase, IAsyncDisposable
 {
     [CascadingParameter] protected IThemeService? ThemeService { get; set; } // theme operations
-    [CascadingParameter] protected ThemeSnapshot? Theme { get; set; }        // current state (re-renders)
+    protected ThemeSnapshot? Theme => ThemeHolder?.Snapshot;                 // current state (re-renders)
+    [CascadingParameter] private ThemeState? ThemeHolder { get; set; }       // fixed holder cascaded by the provider
+    [CascadingParameter(Name = "FlareThemeVersion")] private int ThemeVersion { get; set; }
     [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
     [Parameter] public string? Class { get; set; }
-    [Parameter] public string? Style { get; set; }
+    [Parameter] public virtual string? Style { get; set; }
 
     protected abstract string ComponentCssClass { get; }
     protected string BuildCssClass(params string?[] additionalClasses);
@@ -203,9 +217,11 @@ Key contract rules for all components:
   user-supplied `Class` parameter. Markup never builds the class list manually.
 - `AdditionalAttributes` is forwarded via `@attributes` for arbitrary HTML attribute pass-through;
   `Style` is forwarded as the `style` attribute.
-- Theme state arrives by **cascading value**: `FlareThemeProvider` cascades the `IThemeService` and
-  an immutable `ThemeSnapshot`. When any axis changes, the snapshot reference changes and Blazor
-  re-renders the consumers - no per-component event subscriptions.
+- Theme state arrives by **cascading value**: `FlareThemeProvider` cascades the `IThemeService`, a
+  fixed `ThemeState` holder, its snapshot's version as the named number `FlareThemeVersion`, and the
+  snapshot itself. Flare components read `ThemeHolder.Snapshot`; only a new version (a real theme
+  change) re-renders them - not every render of the provider's parent, and no per-component event
+  subscriptions.
 - `IAsyncDisposable` is implemented - child classes that hold additional resources override
   `DisposeAsync` and call `await base.DisposeAsync()` first via the base virtual.
 
@@ -222,8 +238,8 @@ All classes follow a BEM-variant pattern: `flare-[component]__[element]--[modifi
 | Sortable header | `flare-datagrid__th flare-datagrid__th--sortable` |
 | Sticky app bar | `flare-appbar flare-appbar--sticky` |
 
-All CSS rules consume only `var(--flare-*)` custom properties - no hard-coded colors, font sizes, or
-animation timings.
+CSS rules consume `var(--flare-*)` custom properties and `--fc-*` color roles (including `color-mix()`
+over them); no hard-coded colors, font sizes or animation timings where a token scale exists.
 
 ### Compound Component Pattern (Cascading State)
 
@@ -277,7 +293,7 @@ ITheme
 
 Palette
   +-- Id, Name, Source
-  +-- Light (ColorScheme), Dark (ColorScheme)    - ~47 color roles each
+  +-- Light (ColorScheme), Dark (ColorScheme)    - 63 required color roles each
   +-- HighContrast (ColorScheme?)
   +-- StyleAsset (string?)
 ```
@@ -358,7 +374,7 @@ the `ThemeService` instance (not as separate DI services) so the correct selecti
 the first render.
 
 > Referencing a theme package does not register it. Use `DefaultTheme` or `AddFlareTheme`; the theme
-> instance you construct keeps its type referenced in a trimmed/WASM build.
+> instance you construct with `new Theme()` keeps its type referenced in a trimmed/WASM build.
 
 ### Other services registered by `AddFlare` (all Scoped)
 

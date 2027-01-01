@@ -1,8 +1,8 @@
 # Иконки
 
-Иконки Flare - это **полиморфный тип-значение**, а не один компонент. `FlareIcon` - абстрактный дескриптор;
-каждый провайдер - это конкретный `FlareIcon`, который подставляется в любой параметр типа `FlareIcon`
-(`Icon` у кнопки, элемент навигации, адорнмент поля, ...) или рисуется отдельно через `<FlareIconView>`.
+Иконки Flare - это **полиморфный тип**, а не один компонент. `FlareIcon` - абстрактный record; каждый
+провайдер - конкретный неизменяемый record, наследующий его, который подставляется в любой параметр типа
+`FlareIcon` (`FlareIconButton.Icon`, элемент навигации, адорнмент поля, ...) или рисуется отдельно через `<FlareIconView>`.
 
 По умолчанию все - **inline-SVG**: без иконочного шрифта, без сетевого запроса, без FOUT, и независимо от темы
 (иконки наследуют `currentColor`).
@@ -14,7 +14,7 @@ namespace. Добавьте `using Flare.Icons` (или `@using Flare.Icons`). �
 
 ## Встроенный набор: `FlareIcons`
 
-Пакет `Flare.Icons` поставляет собственный SVG-набор без внешних зависимостей (`FlareIcons`, ~90 иконок),
+Пакет `Flare.Icons` поставляет собственный SVG-набор без внешних зависимостей (`FlareIcons`, 110+ членов),
 которым рисуется дефолтный хром компонентов (шевроны, close, сортировка, тогглы дерева, ...). `Flare.Components`
 зависит от него, так что все работает из коробки без дополнительных пакетов.
 
@@ -34,9 +34,9 @@ namespace. Добавьте `using Flare.Icons` (или `@using Flare.Icons`). �
 
 | Пакет | Тип / каталог | Доставка |
 | :-- | :-- | :-- |
-| `Flare.Icons.MaterialDesign3.Svg` | `MaterialDesign3Icons.Regular.*` / `.Filled.*` (3894) | inline-SVG |
+| `Flare.Icons.MaterialDesign3.Svg` | `MaterialDesign3Icons.Regular.*` / `.Filled.*` (по 3894) | inline-SVG |
 | `Flare.Icons.MaterialDesign2.Svg` | `MaterialDesign2Icons.*` (2122, filled) | inline-SVG |
-| `Flare.Icons.FluentUI.Svg` | `FluentUIIcons.Regular.*` / `.Filled.*` (~5000) | inline-SVG |
+| `Flare.Icons.FluentUI.Svg` | `FluentUIIcons.Regular.*` / `.Filled.*` (2585 Regular / 2621 Filled) | inline-SVG |
 | `Flare.Icons.MaterialDesign3.Symbols` | `FlareMaterialDesign3Icon` | вариативный шрифт Material Symbols |
 | `Flare.Icons.MaterialDesign2.Symbols` | `FlareMaterialDesign2Icon` | шрифт Material Icons |
 | `Flare.Icons.FontAwesome.Symbols` | `FlareFontAwesomeIcon` | шрифт Font Awesome |
@@ -53,7 +53,7 @@ namespace. Добавьте `using Flare.Icons` (или `@using Flare.Icons`). �
 
 @* Шрифтовые провайдеры - шрифт грузит хост; оси/стили - опции провайдера *@
 <FlareIconView Value="@(new FlareMaterialDesign3Icon { Name = "home", Fill = true, Weight = 500 })" />
-<FlareIconView Value="@(new FlareFontAwesomeIcon { Name = "house", Variant = FontAwesomeVariant.Solid })" />
+<FlareIconView Value="@(new FlareFontAwesomeIcon { Name = "house", Variant = FaStyle.Solid })" />
 ```
 
 `.Svg`-версия набора предпочтительна (самодостаточна, темизируема, без FOUT); `.Symbols` берите только когда вы
@@ -76,8 +76,9 @@ namespace. Добавьте `using Flare.Icons` (или `@using Flare.Icons`). �
 
 ## Размер и цвет
 
-`FlareIconView` и каждый `FlareIcon` принимают `Size` (любая CSS-длина) или `SizePx`, и `Color` (роль
-`FlareColor` или кастомный цвет). Иначе иконки наследуют `currentColor` и совпадают с окружающим текстом.
+`FlareIconView` принимает `Size` (любая CSS-длина) или `SizePx`, и `Color` (роль `FlareColor` или кастомный
+цвет); каждый дескриптор `FlareIcon` также несет `Size` и `Color`. Иначе иконки наследуют `currentColor` и
+совпадают с окружающим текстом.
 
 ```razor
 <FlareIconView Value="@FlareIcons.Star" SizePx="32" Color="FlareColor.Primary" />
@@ -158,6 +159,6 @@ menu/close, галочка после успеха), а не перерисов�
   перечисляет тип рефлексией) - это удержит весь набор. Питайте такие страницы явным списком типизированных
   членов.
 
-Замер на Flare Gallery: он ссылается на ~160 из 3894 Material Symbols, и trimmed-публикация ужимает
+Замер на Flare Gallery: он ссылается на ~160 из 3894 Material Symbols на вариант, и trimmed-публикация ужимает
 `Flare.Icons.MaterialDesign3.Svg` с **8.9 MB до ~180 KB**. Пакет, на который вы не ссылаетесь (например,
 `FluentUI.Svg` в этой сборке), не приезжает вообще.

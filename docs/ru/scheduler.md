@@ -1,9 +1,10 @@
 # Scheduler
 
 Scheduler предоставляет детали календарного интерфейса поверх модели приложения. Можно использовать
-готовую сборку или самостоятельно расположить виды, навигацию, действия и формы. Month/Year используют
-FlareCalendar, Timeline использует FlareGantt, жесты сетки используют общие Draggable, DropZone и
-Resizable. Calendar и Gantt остаются самостоятельными компонентами.
+готовую сборку или самостоятельно расположить виды, навигацию, действия и формы. Month/Year рисуют
+собственную сетку планировщика (многодневные полосы по неделям, не FlareCalendar), Timeline использует
+FlareGantt, жесты сетки используют общие Draggable, DropZone и Resizable. Calendar и Gantt остаются
+самостоятельными компонентами.
 
 ## Подключение и готовая сборка
 
@@ -60,7 +61,7 @@ IDialogService.
 | `Views` | Задайте `FlareSchedulerToolbar.Views`, чтобы выбрать пункты переключателя представлений. |
 | `EditorTemplate` | Передайте содержимое редактора в `FlareSchedulerDialog.ChildContent` или покажите `context.Edit` в своей компоновке. См. [пример с боковой панелью](#своя-поверхность-редактирования). |
 | Корневой `EventTemplate` | Задайте `EventTemplate` на поверхности или отдельном представлении. Читайте событие через `context.Occurrence`, а для его основного действия используйте `FlareSchedulerEventAction`. |
-| `AllDayHeight` | Используйте `AllDayRowHeight` (`--flare-scheduler-all-day-row-height`), чтобы задать минимальную высоту строки событий на весь день. |
+| `AllDayHeight` | Стилизуйте токен `--flare-scheduler-all-day-row-height` (`SchedulerTokens.AllDayRowHeight`); это CSS-токен, а не параметр компонента, и он задает минимальную высоту строки событий на весь день. |
 
 Выбор слота обновляет выделение. Чтобы открыть сессию редактирования, вызовите
 `context.Commands.CreateEventAsync(slot)` из действия создания. Сохраняйте принятые изменения в `OnChange`.
@@ -75,7 +76,7 @@ IDialogService.
 | FlareSchedulerToolbar | Необязательные стандартные команды; параметр Views находится здесь |
 | FlareSchedulerTimeGrid | Колонки Day/Week/WorkWeek, слоты, линия текущего времени и жесты |
 | FlareSchedulerAllDay | Независимые уровни событий на весь день и действия переполнения |
-| FlareSchedulerCalendar | Month/Year на сетке Calendar |
+| FlareSchedulerCalendar | Month/Year с собственной сеткой и заголовками (не FlareCalendar) |
 | FlareSchedulerAgenda | Хронологический список |
 | FlareSchedulerEvent | Общая обертка interaction, drag и resize события |
 | FlareSchedulerEventAction | Основное действие выбора и клавиатуры для своих шаблонов |
@@ -183,9 +184,10 @@ EventTemplate у вида/Surface заменяет визуальное соде
 
 TimeGrid предоставляет DayHeaderTemplate, неинтерактивный SlotTemplate, ShowAllDay и AllDayTemplate.
 Последний получает SchedulerTimeGridContext с View и точными видимыми Dates, включая рабочую неделю.
-Calendar предоставляет заголовки месяца, дня недели и даты. Scheduler использует
-Calendar.EventContainerTemplate, чтобы не вкладывать действия в стандартный control Calendar.
-Timeline использует Gantt.ItemInteractionTemplate с сохранением команд объекта/оси.
+FlareSchedulerCalendar предоставляет MonthHeaderTemplate, DateTemplate, DayHeaderTemplate и EventTemplate
+(из базового класса вида); он сам раскладывает многодневные полосы и не использует
+Calendar.EventContainerTemplate. Timeline использует Gantt.ItemInteractionTemplate с сохранением команд
+объекта/оси.
 Timeline также предоставляет Scale, UnitWidth, RowHeight и RowHeaderTemplate. Стандартная виртуализация требует измерения viewport; для небольшого статического серверного вида задайте Virtual=false.
 Отмечайте вторичные действия бара атрибутом data-gantt-no-drag; поля сохраняют нативное редактирование.
 
@@ -234,8 +236,9 @@ ReloadAsync обновляет внешние изменения; OnLoadError и
 
 Готовые вхождения backend работают без RFC-зависимости. SeriesKey/RecurrenceId сохраняют идентичность
 серии. Flare.Components.Scheduler.Ical - необязательный локальный адаптер RRULE/RDATE/EXDATE;
-явно задайте RecurrenceExpander=IcalSchedulerRecurrenceExpander.Default. Хранение, правила повторов,
-разделение серии, приглашения и workflow остаются задачами приложения/backend.
+явно задайте RecurrenceExpander=IcalSchedulerRecurrenceExpander.Default (namespace
+`Flare.Components.Scheduler.Ical`). Хранение, правила повторов, разделение серии, приглашения и
+workflow остаются задачами приложения/backend.
 
 Токены Scheduler по умолчанию используют семантические базовые токены. SchedulerTokens с [CssVar]
 преобразуется общим mapper, как в остальных независимых пакетах:

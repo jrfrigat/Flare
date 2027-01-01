@@ -12,7 +12,13 @@ follow any theme without touching the component.
 dotnet add package Flare.Components.Transfer
 ```
 
-Requires `Flare.Components` and a `Flare.Theme.*` package. Use `<FlareTransfer>` once Flare is set up
-(see the `Flare.Components` readme).
+Requires `Flare.Blazor` (which brings `Flare.Components` and the `AddFlare` DI entry point) and a
+`Flare.Theme.*` package. Use `<FlareTransfer>` once Flare is set up (see the `Flare.Components` readme),
+and include the package stylesheet after the core one:
+
+```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
+<link rel="stylesheet" href="_content/Flare.Components.Transfer/css/transfer.css" />
+```
 
 Repository & docs: https://github.com/jrfrigat/Flare  -  MIT licensed.

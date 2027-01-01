@@ -13,10 +13,17 @@ fallback-надписи и радиус плашки иконки через `Qr
 dotnet add package Flare.Components.QrCode
 ```
 
-Требует `Flare.Components` и пакет `Flare.Theme.*`. Используйте `<FlareQrCode Value="..." />`, когда Flare уже
-настроен (см. readme пакета `Flare.Components`).
+Требует `Flare.Blazor` (он приносит `Flare.Components` и точку входа DI `AddFlare`) и пакет `Flare.Theme.*`.
+Используйте `<FlareQrCode Value="..." />`, когда Flare уже настроен (см. readme пакета `Flare.Components`),
+и подключите стили пакета после основного:
 
-Кодирует в байтовом режиме по всему диапазону ISO/IEC 18004, версии с 1 по 40, выбирая наименьший
-подходящий символ: до 2953 байт на уровне коррекции ошибок L и до 1273 на уровне H.
+```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
+<link rel="stylesheet" href="_content/Flare.Components.QrCode/css/qrcode.css" />
+```
+
+Кодирует в байтовом режиме с побайтовым отображением Latin-1, версии с 1 по 40 ISO/IEC 18004, выбирая
+наименьший подходящий символ: до 2953 байт на уровне коррекции ошибок L и до 1273 на уровне H.
+Символы вне U+0000..U+00FF кодируются как `?`, поэтому для нелатинского текста нужен другой энкодер.
 
 Репозиторий и документация: https://github.com/jrfrigat/Flare  -  лицензия MIT.

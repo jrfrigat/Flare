@@ -1,8 +1,8 @@
 # Icons
 
-Flare icons are a **polymorphic value type**, not a single component. `FlareIcon` is an abstract descriptor;
-each provider is a concrete `FlareIcon` that drops into any parameter typed `FlareIcon` (a button's `Icon`, a
-nav item, a field adornment, ...) or renders standalone through `<FlareIconView>`.
+Flare icons are a **polymorphic type**, not a single component. `FlareIcon` is an abstract record; each
+provider is a concrete immutable record inheriting it that drops into any parameter typed `FlareIcon`
+(`FlareIconButton.Icon`, a nav item, a field adornment, ...) or renders standalone through `<FlareIconView>`.
 
 Everything is **inline SVG by default** - no icon font, no network request, no flash of unstyled content, and
 theme-agnostic (icons inherit `currentColor`).
@@ -14,7 +14,7 @@ lives in `Flare.Components`.
 
 ## The built-in set: `FlareIcons`
 
-The `Flare.Icons` package ships Flare's own dependency-free SVG set (`FlareIcons`, ~90 icons) that backs the
+The `Flare.Icons` package ships Flare's own dependency-free SVG set (`FlareIcons`, 110+ members) that backs the
 default component chrome (chevrons, close, sort, tree toggles, ...). `Flare.Components` depends on it, so it
 works out of the box with no extra package.
 
@@ -34,9 +34,9 @@ Core depends on no third-party icon set. Add only the package you need; each is 
 
 | Package | Type / catalog | Delivery |
 | :-- | :-- | :-- |
-| `Flare.Icons.MaterialDesign3.Svg` | `MaterialDesign3Icons.Regular.*` / `.Filled.*` (3894) | inline SVG |
+| `Flare.Icons.MaterialDesign3.Svg` | `MaterialDesign3Icons.Regular.*` / `.Filled.*` (3894 each) | inline SVG |
 | `Flare.Icons.MaterialDesign2.Svg` | `MaterialDesign2Icons.*` (2122, filled) | inline SVG |
-| `Flare.Icons.FluentUI.Svg` | `FluentUIIcons.Regular.*` / `.Filled.*` (~5000) | inline SVG |
+| `Flare.Icons.FluentUI.Svg` | `FluentUIIcons.Regular.*` / `.Filled.*` (2585 Regular / 2621 Filled) | inline SVG |
 | `Flare.Icons.MaterialDesign3.Symbols` | `FlareMaterialDesign3Icon` | Material Symbols variable webfont |
 | `Flare.Icons.MaterialDesign2.Symbols` | `FlareMaterialDesign2Icon` | Material Icons webfont |
 | `Flare.Icons.FontAwesome.Symbols` | `FlareFontAwesomeIcon` | Font Awesome webfont |
@@ -53,7 +53,7 @@ Core depends on no third-party icon set. Add only the package you need; each is 
 
 @* Font providers - the host loads the font; axes/styles are provider options *@
 <FlareIconView Value="@(new FlareMaterialDesign3Icon { Name = "home", Fill = true, Weight = 500 })" />
-<FlareIconView Value="@(new FlareFontAwesomeIcon { Name = "house", Variant = FontAwesomeVariant.Solid })" />
+<FlareIconView Value="@(new FlareFontAwesomeIcon { Name = "house", Variant = FaStyle.Solid })" />
 ```
 
 The `.Svg` version of a set is preferred (self-contained, themeable, no FOUT); reach for `.Symbols` only when
@@ -76,8 +76,9 @@ Pass any SVG directly - path data or full inner markup - via `FlareSvgIcon`:
 
 ## Sizing & color
 
-`FlareIconView` and every `FlareIcon` accept `Size` (any CSS length) or `SizePx`, and `Color` (a `FlareColor`
-role or a custom color). Icons inherit `currentColor` otherwise, so they match surrounding text.
+`FlareIconView` accepts `Size` (any CSS length) or `SizePx`, and `Color` (a `FlareColor` role or a custom
+color); every `FlareIcon` descriptor also carries `Size` and `Color`. Icons inherit `currentColor` otherwise,
+so they match surrounding text.
 
 ```razor
 <FlareIconView Value="@FlareIcons.Star" SizePx="32" Color="FlareColor.Primary" />
@@ -158,6 +159,6 @@ only for the icons you actually use.
 - Avoid rooting a whole catalog from always-loaded code (e.g. a "browse every icon" page that enumerates the
   type by reflection) - that keeps the entire set. Drive such pages from an explicit list of typed members.
 
-Measured on the Flare Gallery: it references ~160 of the 3894 Material Symbols, and a trimmed publish shrinks
+Measured on the Flare Gallery: it references ~160 of the 3894 Material Symbols per variant, and a trimmed publish shrinks
 `Flare.Icons.MaterialDesign3.Svg` from **8.9 MB to ~180 KB**. A package you never reference (e.g.
 `FluentUI.Svg` in that build) ships nothing at all.

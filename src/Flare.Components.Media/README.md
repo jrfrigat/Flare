@@ -14,7 +14,13 @@ touching the component.
 dotnet add package Flare.Components.Media
 ```
 
-Requires `Flare.Components` and a `Flare.Theme.*` package (see the `Flare.Components` readme for base
-setup).
+Requires `Flare.Blazor` (which brings `Flare.Components` and the `AddFlare` DI entry point) and a
+`Flare.Theme.*` package (see the `Flare.Components` readme for base setup). Include the package
+stylesheet after the core one; it imports the video player and signature pad stylesheets:
+
+```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
+<link rel="stylesheet" href="_content/Flare.Components.Media/css/flare-media.css" />
+```
 
 Repository & docs: https://github.com/jrfrigat/Flare  -  MIT licensed.

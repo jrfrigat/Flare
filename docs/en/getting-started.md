@@ -21,7 +21,7 @@ dotnet add package Flare.Blazor
 This pulls in the core:
 - `Flare.Abstractions` - ports + design-token model (dependency-free)
 - `Flare.Theming` - theme engine; `Flare.Infrastructure` - browser/host adapters
-- `Flare.Components` - 160+ UI components
+- `Flare.Components` - 180+ UI components
 
 Flare ships **no themes** - each design system is a separate package. Add the ones you need:
 
@@ -94,10 +94,14 @@ A theme ships its own CSS - fonts, base tokens, component overrides - listed in 
 There are two ways to get it onto the page.
 
 **Automatic (the default).** `FlareThemeProvider` writes the links itself and waits for the active
-theme's sheets to load before it reveals the app. There is nothing to add. The cost shows in a
-WebAssembly app: the links reach the page only after .NET has started, so the theme CSS is a second
-wave of requests behind the runtime, and every registered theme's sheets are fetched, not just the
-active one. With server prerendering the links are already part of the first HTML.
+theme's sheets to load before it reveals the app. There is nothing to add. By default `FlareStyles`
+has `ActiveOnly="true"`: only the active theme's and palette's sheets are emitted, and a theme or
+palette the user switches to has its missing sheets fetched on the way in. Render
+`<FlareStyles ActiveOnly="false" />` yourself only when every registered theme's and palette's sheets
+must be in the head up front - for CSS of your own that reads an inactive theme's variables, or for
+switching without the provider. The cost shows in a WebAssembly app: the links reach the page only
+after .NET has started, so the theme CSS is a second wave of requests behind the runtime. With server
+prerendering the links are already part of the first HTML.
 
 **Manual (fastest first frame).** Put the active theme's links in your `<head>`, next to the component
 CSS, so the browser fetches them with the page:
@@ -121,10 +125,12 @@ wrote by its address however it is spelled (`_content/...`, `/_content/...`, `./
 only what is missing - a theme or palette the user switches to at run time, or a sheet a newer theme
 version lists. A link you forget costs a late request, not an unstyled page.
 
-An in-box theme ships all of its own CSS as one stylesheet, `_content/Flare.Theme.<Name>/css/components.css`;
-the Material themes add a Google Fonts link in front of it. The exact list is the theme's `StyleAssets` -
-print it once with `@foreach (var href in ThemeService.CurrentTheme.StyleAssets)` or read it from the
-browser's network panel - and its order is the order to keep.
+Most in-box themes ship all of their CSS as one stylesheet, `_content/Flare.Theme.<Name>/css/components.css`;
+the Material Design 2 and Material Design 3 Expressive themes add a Google Fonts link in front of it, and
+the baseline Material Design 3 theme lists only its Google Fonts link (its colors and tokens are applied
+by the component CSS). The exact list is the theme's `StyleAssets` - print it once with
+`@foreach (var href in ThemeService.CurrentTheme.StyleAssets)` or read it from the browser's network
+panel - and its order is the order to keep.
 
 ---
 
@@ -439,4 +445,4 @@ the fixed-item virtualizer.
 - [Architecture](architecture.md) - modules, tokens and services in detail
 - [Theme creation](theme-creation-guide.md) - design tokens, palettes, custom themes
 - [Scheduler](scheduler.md) - event models, windowed loading, editing and optional recurrence
-- [Gallery](https://jrfrigat.github.io/Flare/) - live examples of every component
+- [Gallery](https://jrfrigat.github.io/Flare/) - live examples across the component library

@@ -7,8 +7,14 @@
 dotnet add package Flare.Components.Query
 ```
 
-Требует `Flare.Components` и пакет `Flare.Theme.*`. Используйте `<FlareQueryBuilder ... />` или
-`<FlareQueryEditor ... />`, когда Flare уже настроен (см. readme пакета `Flare.Components`).
+Требует `Flare.Blazor` (он приносит `Flare.Components` и точку входа DI `AddFlare`) и пакет `Flare.Theme.*`.
+Используйте `<FlareQueryBuilder ... />` или `<FlareQueryEditor ... />`, когда Flare уже настроен (см.
+readme пакета `Flare.Components`), и подключите стили пакета после основного:
+
+```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
+<link rel="stylesheet" href="_content/Flare.Components.Query/css/query-builder.css" />
+```
 
 Собирает соединения, агрегаты, группировку, условия и постраничность поверх схемы, которую дает
 вызывающий, и выдает сериализуемую спецификацию запроса. К базе данных он не подключается и ничего

@@ -15,10 +15,12 @@ builder.Services.AddFlareGantt();
 ```
 
 ```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
 <link rel="stylesheet" href="_content/Flare.Components.Gantt/css/gantt.css" />
 ```
 
-Requires a `Flare.Theme.*` package. The timeline takes its look from the theme's semantic `--flare-*` tokens; the
+Requires `Flare.Blazor` (which brings `Flare.Components` and the `AddFlare` DI entry point) and a
+`Flare.Theme.*` package. The timeline takes its look from the theme's semantic `--flare-*` tokens; the
 theme itself needs nothing for the Gantt.
 
 ## What it does and does not do
@@ -40,7 +42,7 @@ theme itself needs nothing for the Gantt.
 | `GanttMarker(Kind, At, RowKey?, Label?)` | A point in time: a milestone, a deadline, today. Without `RowKey` it spans every row. |
 | `GanttRegion(Kind, Span, RowKey?, Label?)` | A highlighted range: a sprint, a holiday, maintenance. |
 | `GanttCell(RowKey, Span, Kind, Text?, Title?)` | A row's value over a stretch of the axis with a status: hours per day, occupancy. |
-| `GanttLink(From, To, Type, Lag, Kind?)` | A FS / SS / FF / SF dependency with a lag. |
+| `GanttLink(FromKey, ToKey, Type, Lag, Kind?)` | A FS / SS / FF / SF dependency with a lag. |
 | `GanttChange(ItemKey, Span, RowKey?)` | A new position of an item; suggestions (`Suggested`) use it too. |
 
 Rows and items are **your own types** with selectors - no wrappers. A **Kind** is a string key rendered as the

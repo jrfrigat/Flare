@@ -37,7 +37,7 @@
 
 **[Живое демо / галерея компонентов ->](https://jrfrigat.github.io/Flare/)**
 
-**190+ компонентов - своя тема на семантических токенах - 7 необязательных preset-дизайн-систем x 30+ палитр (+ Dynamic Color) x светлая/темная/авто - нет зависимостей от сторонних CSS**
+**230+ компонентов - своя тема на семантических токенах - 7 необязательных preset-дизайн-систем x 30+ палитр (+ Dynamic Color) x светлая/темная/авто - нет зависимостей от сторонних CSS-фреймворков**
 
 ---
 
@@ -50,7 +50,7 @@
   `Style` и атрибуты.
 - **Токены - единственный язык визуального.** Базовые токены задает тема, компонентные по умолчанию
   берутся из базовых; литералы запрещены.
-- **Производительность first-class.** Минимум JS, никаких сторонних CSS и шрифтов; на горячих путях
+- **Производительность first-class.** Минимум JS, никаких сторонних CSS-фреймворков; на горячих путях
   не должно быть лишних аллокаций, zero allocation - ориентир.
 - **Строгое превосходство.** Цель - быть лучше, а не просто не хуже: по функциональности, удобству
   API и производительности.
@@ -62,11 +62,11 @@
 
 ## Возможности
 
-- **190+ готовых к production компонентов** - ввод данных, макет, навигация, отображение данных, обратная связь, утилиты
+- **230+ готовых к production компонентов** - ввод данных, макет, навигация, отображение данных, обратная связь, утилиты и IDE
 - **Три независимые оси темы** - отдельно переключаются дизайн-система (MD3 Expressive / MD3 / MD2 / Fluent UI 2 / Aero / Liquid Glass / Visual Studio 2026), палитра и режим светлая/темная/авто, во время выполнения
 - **Семь дизайн-систем отдельными пакетами** - подключаете только нужные темы; umbrella-пакет `Flare.Blazor` не содержит собственных тем
 - **Доставка class-toggle** - переключение это смена классов на `<html>` (без переинъекции CSS-переменных на каждом переключении); есть запасной `ThemeDelivery.Inject`
-- **Переиспользуемые палитры и генераторы** - встроенные наборы Material/Office/Aero/Liquid Glass/Visual Studio (30+ палитр) + `Palette.FromColors(id, name, seed)` для вывода полной палитры light+dark (MD3 тональный / Fluent рампа по активной теме)
+- **Переиспользуемые палитры и генераторы** - встроенные наборы Material/Office/Aero/Liquid Glass/Visual Studio (30+ палитр) + `PaletteFactory.FromColors(id, name, main)` для вывода полной палитры light+dark генератором по умолчанию или `IThemeService.GeneratePalette(id, name, new PaletteSeed(...))` генератором активной темы
 - **Динамический цвет (Dynamic Color)** - опциональная палитра, выводимая во время выполнения из акцентного цвета ОС/браузера (акцент Windows/macOS, Android Material You через CSS-системный цвет `AccentColor`) генератором активной темы; откат на готовую `DynamicFallbackPalette` там, где реальный акцент недоступен - в частности Chrome/Edge, которые отдают фиксированный плейсхолдер, а не подлинный акцент (`opts.UseDynamicPalette = true`)
 - **Автоматический темный режим** - `ThemeMode.Auto` следует за `prefers-color-scheme`; одностроковый бутстрап-скрипт убирает FOUC до первого кадра
 - **Единый API цвета** - один параметр `Color` (`FlareColor`) у каждого компонента с цветом: семантическая роль (`FlareColor.Primary`) дает кэшируемый класс темы, либо любой произвольный цвет (`FlareColor.Custom("#E91E63")`) через инлайн-токены
@@ -77,7 +77,7 @@
 - **Полная интеграция EditContext** - валидация форм с `DataAnnotationsValidator` из коробки
 - **Расширенный DataGrid** - множественная сортировка, изменение размера столбцов, выбор строк, редактирование в ячейке, экспорт CSV, группировка, виртуализация
 - **Blazor Server - WASM - SSR** - JS-вызовы защищены от предварительного рендера
-- **Без Bootstrap / без сторонних CSS** - все стили используют только токены `var(--flare-*)`
+- **Без Bootstrap / без сторонних CSS-фреймворков** - стили компонентов строятся на токенах `var(--flare-*)` и цветовых ролях `--fc-*`; темы MD2, MD3 и MD3 Expressive подключают веб-шрифт Roboto из Google Fonts как `StyleAsset`
 
 ---
 
@@ -117,8 +117,9 @@ builder.Services.AddFlareTheme(new FluentUI2Theme());
 
 **`index.html` / `App.razor` `<head>`:**
 ```html
-<!-- Одна строка: классы темы + анти-FOUC сплэш до первого кадра. data-default-* задает тему,
-     которую рисуем до старта .NET, - ту же, что регистрируете в Program.cs. -->
+<!-- Одна строка: классы темы до первой отрисовки + событие "flare:ready" (сплэш рисует ваше приложение).
+     Ставьте после <base>, перед всеми таблицами стилей; скрипт должен быть синхронным (без async/defer).
+     data-default-* задает тему, которую рисуем до старта .NET, - ту же, что регистрируете в Program.cs. -->
 <script src="_content/Flare.Components/js/flare-bootstrap.js"
         data-default-theme="md3-expressive" data-default-palette="md3-violet"></script>
 <!-- Стили компонентов -->
@@ -181,7 +182,7 @@ var isDark = ThemeService.IsDark;
 ## Иконки
 
 Иконки - это **inline-SVG по умолчанию**: без иконочного шрифта, без сетевого запроса, без FOUT.
-Встроенный набор `FlareIcons` (~90 иконок, пакет `Flare.Icons`) рисует дефолтный хром компонентов, а
+Встроенный набор `FlareIcons` (110+ иконок, пакет `Flare.Icons`) рисует дефолтный хром компонентов, а
 каталоги провайдеров (Material Design 3, Material Design 2, Fluent UI 2, Font Awesome - SVG или
 веб-шрифт) идут опциональными пакетами; SVG-пакеты помечены `IsTrimmable`, поэтому trimmed-публикация
 Blazor WebAssembly приносит только те иконки, на которые вы ссылаетесь.
@@ -192,16 +193,18 @@ Blazor WebAssembly приносит только те иконки, на кот�
 
 ## Компоненты
 
-| Категория | Кол-во | Основные компоненты |
-|-----------|------:|---------------------|
-| **Ввод данных** | 18 | Button, Input, Checkbox, Switch, Radio, Select, Autocomplete, DatePicker, TimePicker, DateRangePicker, NumericField, Slider (одиночный + диапазон), Rating, FileUpload, ColorPicker, TagInput, InputMask, FormBuilder |
-| **Макет** | 11 | Stack, Grid, Col, Container, Hidden, Layout, LayoutAppBar, LayoutDrawer, LayoutContent, Card, Divider |
-| **Навигация** | 11 | AppBar, NavMenu, NavGroup, NavLink, Tabs, Tab, Accordion, Breadcrumb, Pagination, Stepper, Drawer |
-| **Отображение данных** | 17 | DataGrid, Column, Table, VirtualList, InfiniteScroll, TreeView, DataTree, List, Timeline, Chart, Calendar, Gantt, LikeC4, Scheduler, Kanban, Transfer, Carousel |
-| **Обратная связь** | 9 | Dialog, DialogProvider, MessageBoxProvider, Alert, Snackbar, Progress, Skeleton, Tooltip, Overlay |
-| **Дисплей** | 9 | Typography (FlareText), Avatar, Badge, Chip, Icon, Image, Link, Popover, ScrollTop |
-| **Утилиты** | 5 | Menu, MenuItem, SpeedDial, SpeedDialAction, DropZone, RichTextEditor |
-| **IDE** *(отдельный пакет)* | 6 | Ribbon, DocumentTabs, ToolPanel, Splitter, StatusBar, MenuBar |
+| Категория | Основные компоненты |
+|-----------|---------------------|
+| **Ввод данных** | `FlareButton`, `FlareButtonGroup`, `FlareTextInput`, `FlareTextArea`, `FlarePasswordField`, `FlareCheckbox`, `FlareSwitch`, `FlareRadio`, `FlareSelect`, `FlareCombobox`, `FlareMultiSelect`, `FlareDatePicker`, `FlareDateRangePicker`, `FlareTimePicker`, `FlareDateTimePicker`, `FlareNumericField`, `FlareSlider`, `FlareRating`, `FlareColorPicker`, `FlareFileUploadZone`, `FlareFileUploadButton`, `FlareTagField`, `FlareMaskedField`, `FlareOtpField`, `FlareFormBuilder` |
+| **Макет** | `FlareStack`, `FlareGrid`, `FlareCol`, `FlareContainer`, `FlareHidden`, `FlareLayout`, `FlareLayoutAppBar`, `FlareLayoutDrawer`, `FlareLayoutContent`, `FlareCard`, `FlarePaper`, `FlareDivider`, `FlareSplitter` |
+| **Навигация** | `FlareAppBar`, `FlareNavMenu`, `FlareNavGroup`, `FlareNavLink`, `FlareTabs`, `FlareTab`, `FlareAccordion`, `FlareBreadcrumb`, `FlarePagination`, `FlareStepper`, `FlareDrawer`, `FlareBottomNav` |
+| **Отображение данных** | `FlareDataGrid`, `FlareColumn`, `FlareTypedColumn`, `FlareColumnBand`, `FlareTable`, `FlareVirtualList`, `FlareInfiniteScroll`, `FlareTreeView`, `FlareDataTree`, `FlareList`, `FlareTimeline`, `FlareChart`, `FlareGauge`, `FlareCalendar`, `FlareDescriptionList`, `FlareKanban`*, `FlareTransfer`*, `FlareCarousel`*, `FlareGantt`*, `FlareScheduler`*, `FlareLikeC4`*, `FlareQueryBuilder`*, `FlareRichTextEditor`* |
+| **Обратная связь** | `FlareDialog`, `FlareDialogProvider`, `FlareMessageBoxProvider`, `FlareConfirmDialogProvider`, `FlareAlert`, `FlareSnackbarProvider`, `FlareProgressLinear`, `FlareProgressCircular`, `FlareSkeleton`, `FlareTooltip`, `FlareOverlay`, `FlareBusy` |
+| **Дисплей** | `FlareText`, `FlareAvatar`, `FlareBadge`, `FlareChip`, `FlareIconView`, `FlareImage`, `FlareLink`, `FlarePopover`, `FlareScrollTop`, `FlareMarkdown`, `FlareCodeBlock`, `FlareBarcode`*, `FlareQrCode`*, `FlareVideoPlayer`*, `FlareSignaturePad`* |
+| **Утилиты** | `FlareMenu`, `FlareMenuItem`, `FlareFloatingActionButton`, `FlareFloatingActionMenu`, `FlareFloatingActionMenuItem`, `FlareClipboard`, `FlareDropZone`, `FlareStyles`, `FlareThemeProvider`, `FlareLazy` |
+| **IDE** *(отдельный пакет)* | `FlareRibbon`, `FlareDockWorkspace`, `FlareBackstage`, `FlarePropertyGrid`, `FlareToolPanel`, `FlareStatusBar`, `FlareMenuBar`, `FlareToolbar`, `FlareCaptionButton`, `FlareSettings`, `FlareShortcutEditor`, `FlareDiagnosticList` |
+
+\* Поставляется в собственном пакете `Flare.Components.*`. `Flare.Blazor` содержит базовый набор `Flare.Components` (180+ компонентов); всего в библиотеке со всеми пакетами 230+ компонентов.
 
 ---
 
@@ -250,7 +253,7 @@ var ocean = new Palette
 };
 
 // ...или вывести полную палитру light+dark из бренд-цвета:
-var brand = Palette.FromColors("brand", "Brand", "#7B1FA2");
+var brand = PaletteFactory.FromColors("brand", "Brand", "#7B1FA2");
 
 builder.Services.AddFlare(opts => opts.DefaultPalette = ocean);   // на старте
 themeService.RegisterPalette(brand);                              // ...или в рантайме
@@ -306,7 +309,7 @@ dotnet test         # Включает C# браузерные тесты Playwr
 Отсутствие Chromium приводит к ошибке, а не пропуску тестов. При падении скриншоты и трассы
 Playwright сохраняются в `tests/Flare.Browser.Tests/bin/<configuration>/net10.0/TestResults`.
 
-CI запускается при пушах и pull request в `main`: сборка -> установка Chromium -> тесты -> упаковка NuGet.
+CI запускается при пушах и pull request в `main`: сборка -> наборы тестов components, core, guards и packages + JavaScript-тесты -> проверка API-документации и валидация упаковки NuGet. Браузерный набор Playwright запускается локально, не в CI.
 
 Процесс для контрибьюторов - ветки, pull request, соглашения: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -325,7 +328,7 @@ CI запускается при пушах и pull request в `main`: сбор�
 | [localization](docs/ru/localization.md) - [en](docs/en/localization.md) | RU - EN | Смена языка, отдельное форматирование, переводы приложения |
 | [theme-creation-guide](docs/ru/theme-creation-guide.md) - [en](docs/en/theme-creation-guide.md) | RU - EN | Создание тем: дизайн-токены, палитры, кастомные темы |
 | [component-conventions](docs/ru/component-conventions.md) - [en](docs/en/component-conventions.md) | RU - EN | Конвенции кода компонентов (CSS-токены, единый цвет, XML-доки) |
-| [scheduler](docs/ru/scheduler.md) - [en](docs/en/scheduler.md) | RU - EN | Планирование, оконная загрузка, редактирование, необязательные повторы и токены |
+| [scheduler](docs/ru/scheduler.md) - [en](docs/en/scheduler.md) | RU - EN | Планирование, провайдеры, редактирование, необязательные повторы и токены |
 | [Full API Reference](docs/api/README.md) | EN | Сгенерировано автоматически на основе общедоступных сборок и XML-документации. Содержит подробные технические характеристики всех компонентов. |
 
 ---

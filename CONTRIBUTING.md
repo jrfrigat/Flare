@@ -5,7 +5,7 @@ merged.
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/)
+- [.NET 11 SDK](https://dotnet.microsoft.com/) (pinned in `global.json`); the .NET 8, 9 and 10 SDKs are also required to build every target framework
 - A recent IDE (Visual Studio 2022/2026, Rider, or VS Code with the C#/Razor extensions)
 
 ## Build & test
@@ -45,7 +45,9 @@ In short:
 - **CSS** lives in the global bundle `src/Flare.Components/wwwroot/css/*.css` (not scoped), driven by
   semantic design tokens; minimal JavaScript.
 - **Public API** (types, `[Parameter]`s, methods, enums) must carry meaningful XML documentation -
-  it drives the generated API docs and is enforced as a build error.
+  it drives the generated API docs. `CS1591` is a build error in the core packages (`Flare.Abstractions`,
+  `Flare.Theming`, `Flare.Infrastructure`, `Flare.Components`, `Flare.Icons*`, `Flare`, `Flare.Components.LikeC4`);
+  other packages should match them.
 - **ASCII only** in code, comments and XML docs (no smart quotes, arrows, em-dashes or emoji).
 - **Gallery first**: every component has a demo page in `samples/Flare.Gallery`; extend it when you
   change a component so the behavior can be reviewed visually.

@@ -8,8 +8,9 @@ library - ribbon, document tabs, tool panels, splitter and status bar. Add-on pa
 dotnet add package Flare.Components.IDE
 ```
 
-Requires `Flare.Components` and a `Flare.Theme.*` package. Register with
-`builder.Services.AddFlareIde()` (see the `Flare.Components` readme for base setup).
+Requires `Flare.Blazor` (which brings `Flare.Components` and the `AddFlare` DI entry point) and a
+`Flare.Theme.*` package. Register with `builder.Services.AddFlareIde()` (see the `Flare.Components`
+readme for base setup).
 
 The chrome's geometry is a set of `--flare-ide-*` variables a host can set per instance; their
 defaults live in the stylesheet, and the theme supplies only the base roles. Typed overrides sit in
@@ -29,8 +30,13 @@ the name column track of one grid.
 ## Dynamic docking
 
 Use `FlareDockWorkspace` to make any Blazor content dockable. Supply a `DockGroup` for
-the initial tabs or a tree of `DockSplit` and `DockGroup` nodes. Reference
-`_content/Flare.Components.IDE/css/flare-ide.css` and give the workspace room to expand.
+the initial tabs or a tree of `DockSplit` and `DockGroup` nodes. Reference the core stylesheet and `_content/Flare.Components.IDE/css/flare-ide.css`, and give the
+workspace room to expand:
+
+```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
+<link rel="stylesheet" href="_content/Flare.Components.IDE/css/flare-ide.css" />
+```
 
 ```razor
 @using Flare.Components.IDE
@@ -81,7 +87,7 @@ Use `TabMarkerTemplate` for indicators that should stay visible and `TabActionsT
 Set `UseTabContextMenu` to move tab actions from the end of each strip into a menu opened from a tab
 with right-click, the context-menu key or Shift+F10. Supply `TabContextMenuTemplate` to replace that
 menu's entries: the template receives a `DockTabContext` with the tab item, its group, whether closing
-and splitting are allowed, and `CloseAsync`/`SplitAsync` actions.
+and splitting are allowed, and `CloseAsync()`/`SplitAsync(DockAxis)` actions.
 
 The application owns the accepted layout. It can reject a request by keeping its current
 layout. After an asynchronous confirmation, check that the request's `Previous` layout

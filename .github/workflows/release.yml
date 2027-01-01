@@ -40,9 +40,9 @@ jobs:
       - name: Build (Release)
         run: dotnet build Flare.slnx -c Release --no-restore
 
-      # The browser suite drives a real Chromium against a live server, so a slow runner can fail it. CI runs it
-      # on every push and pull request; a release publishes a commit CI has already checked, so it runs only the
-      # tests that do not depend on timing: every test project except Flare.Browser.Tests.
+      # The browser suite drives a real Chromium against a live server, so a slow runner can fail it. It is
+      # not part of CI; a release publishes a commit CI has already checked, so it runs only the tests that
+      # do not depend on timing: every test project except Flare.Browser.Tests.
       - name: Test (without the browser suite)
         run: |
           for project in tests/*/*.Tests.csproj; do

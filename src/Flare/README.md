@@ -1,7 +1,7 @@
 # Flare.Blazor
 
-Blazor component library with runtime theme switching, 160+ components and zero third-party CSS
-dependencies. This is the convenience meta-package: it pulls in `Flare.Components` (the UI components)
+Blazor component library with runtime theme switching, 180+ components and no third-party CSS
+frameworks (the MD2, MD3 and MD3 Expressive themes load Roboto from Google Fonts as a `StyleAsset`). This is the convenience meta-package: it pulls in `Flare.Components` (the UI components)
 and `Flare.Infrastructure` (the JS-interop and service adapters) and adds the `AddFlare` DI entry point.
 Themes ship as separate `Flare.Theme.*` packages, so your app only carries the ones it uses.
 

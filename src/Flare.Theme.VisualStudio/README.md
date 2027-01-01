@@ -18,16 +18,16 @@ builder.Services.AddFlareTheme(new VisualStudioTheme());
 ## Colors and palettes
 
 The measured VS 2026 dark chrome lives in this theme's palettes
-(`VisualStudioPalettes.DarkTokens`), and the theme's own map names palette roles. A palette that does
+(`VisualStudioPalettes.Blue.DarkTokens`, set on every built-in palette), and the theme's own map names palette roles. A palette that does
 not know Visual Studio therefore recolors the shell; `--flare-vs-chrome-accent` is the palette's
 primary. The focus ring stays the language's own.
 
 ## What this theme styles
 
 The theme styles Flare's base component set - buttons, fields, menus, trees, tabs, dialogs, grids. It
-does not style optional application-shell components or declare their tokens. An application that
-wants Visual Studio-like IDE chrome sets those tokens in its own scope; the shell package supplies
-base-token defaults.
+ships no IDE-package CSS or `--flare-ide-*` tokens, though it does customize the `Layout` and `AppBar`
+token records to pin their surfaces. An application that wants Visual Studio-like IDE chrome sets
+the IDE tokens in its own scope; the shell package supplies base-token defaults.
 
 Buttons, fields, checkboxes and grids are the standard Flare component set wearing this theme's
 tokens; VS does not rename them.
@@ -88,7 +88,7 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   pitch and 4px hover pills. A selected row takes the accent fill and its on-accent label, and the
   trigger heights stay on the 24/24/28/36/44 grid.
 - **Buttons.** 24px square at Xs/Sm - the measured toolbar command button - and 28px at Md, the
-  classic command button; a 16px glyph and 4px corners throughout.
+  classic command button; a 16px glyph on Xs-Md (18px on Lg, 20px on Xl) and 4px corners throughout.
 - **The toggle is a Flare extension.** Visual Studio has no toggle button of its own, so Flare's
   toggle is a command button that changes colour without moving: the accent fill on the tonal,
   outlined and elevated variants, a neutral surface-container on an unselected filled one, and the
@@ -99,18 +99,22 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   button heights - and its checked segment takes the accent pair. A toggled command changes colour,
   not shape, so the segments stay put.
 - **FAB.** A Flare extension (Visual Studio has no floating action button): the Fluent extension's
-  20/20/24px glyphs and 12px extended gap with the theme's dense 4/4/6px corners, over the
-  Material 3 size ladder (40/56/96px).
+  20/20/24px glyphs and 12px extended gap with the theme's dense 4/4/6px corners, over the inherited
+  Fluent 36/52/80px ladder (glyph plus padding), not the Material 3 40/56/96px ladder.
 - **The split button is a command-bar pair.** A 1px seam joins the action and a 20px menu button
   with square inner joints and the theme's 4px outer corners; the 12px chevron matches the menu
   button.
-- **Surfaces are flat tool-window panels.** A card is the panel surface with a 1px outline-variant
-  frame, the compact 4/4/6px corners and no shadow or hover lift; an interactive card still shows
-  Flare's state wash. Dividers draw the theme's neutral line at a 12px inset. The splitter and
-  resizable handles keep the Fluent base geometry - an 8dp gutter with a 2x28dp grip - and answer
-  hover with the IDE's neutral chrome hover rather than an accent wash. The application shell stays
-  the host's: this theme does not style `FlareLayout` or declare shell tokens; an IDE shell package
-  paints its regions with the `--flare-vs-chrome-*` variables above.
+- **Surfaces are flat tool-window panels.** A card is the panel surface with the compact 4/4/6px
+  corners: Elevated has no frame and no resting shadow, Outlined adds a 1px outline-variant frame,
+  and an interactive card still shows Flare's state wash; filled, tonal and outlined hover and
+  pressed elevations stay flat, while interactive elevated cards take the hover lift through
+  `ElevationHover = var(--flare-elevation-2)`. Dividers draw the theme's neutral line at a 12px
+  inset. The splitter and resizable handles keep the Fluent base geometry - an 8dp gutter with a
+  2x28dp grip - and answer hover with the IDE's neutral chrome hover rather than an accent wash.
+  The application shell stays mostly the host's: this theme ships no IDE CSS and declares no
+  `--flare-ide-*` tokens, but it does customize the `Layout` and `AppBar` token records (surface
+  backgrounds and the 36px app-bar toggle); an IDE shell package paints its regions with the
+  `--flare-vs-chrome-*` variables above.
 - **Navigation is the IDE chrome.** Document tabs are the measured VS 2026 strip: a neutral `#262626`
   bar with a 2px gap, the active tab a lighter `#282828` (the white editor surface in light)
   flowing over the strip on rounded top corners, no underline, and - in the dark shell - a 1px
@@ -195,9 +199,11 @@ declare them: an application that wants the measured IDE surfaces sets those tok
   layer with its own live defaults.
 - **Feedback sits on the tool-window chrome.** A dialog is the measured panel: the 6px corner, the
   tool-window surface (#282828 in the dark shell, the surface plane in the light one) and the
-  level-3 shadow; a snackbar is the same panel at the 4px corner. The alert is the InfoBar-style
-  bar - a 1px frame, 10/14 padding, the 4px corner and the IDE palette's status containers - and
-  progress follows the theme's thin bars and three-pixel rings on the Fluent spinner ramp. A
+  inherited Fluent `shadow64` (`0 0 8px var(--flare-shadow-penumbra), 0 32px 64px
+  var(--flare-shadow-umbra)`), not `elevation-3`; a snackbar is the same panel at the 4px corner.
+  The alert is the InfoBar-style bar - a 1px frame, 10/14 padding, the 4px corner and the IDE
+  palette's status containers - and progress follows the theme's thin bars and 3/3/4/4/5px rings
+  (Xs..Xl) on the Fluent spinner ramp. A
   skeleton is the surface-variant placeholder, and the empty state is a Flare extension.
 - **Focus.** A single 1px `#9184EE` accent line on fields, buttons, checkboxes and radios; no outer
   glow.

@@ -17,7 +17,7 @@ builder.Services.AddFlareTheme(new AeroTheme());
 
 ## Colors and palettes
 
-The exact Aero glow values live in this theme's palettes (`AeroPalettes.Tokens`/`DarkTokens`). The
+The exact Aero glow values live in this theme's palettes (`AeroPalettes.Blue.Tokens`/`DarkTokens`, set on every built-in Aero palette). The
 theme's own glow default is a mix of the palette's primary, so a palette that does not know Aero still
 recolors the glow; the glass highlight is the material and stays exact.
 
@@ -70,7 +70,7 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   extension: the theme's raised gloss with a 1px inset highlight, its constant 3/3/4px corners and
   the Material 3 size ladder (40/56/96dp, extended at 56dp).
 - **The icon button is a toolbar button.** It keeps the compact Win7/Office scale - 22/24/28/36/44px
-  containers with 14/16/16/18/20px glyphs and the theme's 3px corners - and the default Text variant
+  containers with 14/16/16/18/20px glyphs and the theme's size-dependent corners (2/3/3/3/4px) - and the default Text variant
   is the flat toolbar look; the gloss belongs to the raised surfaces.
 - **The toggle is a Flare extension.** Aero has no toggle control of its own, so Flare's toggle
   wears the button family's chrome: the tonal, outlined and elevated variants turn the accent fill
@@ -84,10 +84,11 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
 - **The split button is the classic two-part command.** A 1px seam joins the primary action and a
   20px menu button with square inner joints and the theme's 3px outer corners; the 12px chevron
   matches the menu button.
-- **Panels are glass, and the gloss stays.** A card is a flat panel: the theme's surface, a 1px frame
-  and an inset top highlight instead of a drop shadow - the Aero "glass" hint. The highlight is also
-  the card's hover and pressed elevation token, so a clickable card keeps it under the pointer and
-  while pressed instead of going flat. Cards take the compact Aero corners (3/3/4px). `FlareLayout`
+- **Panels are glass, and the gloss stays.** An outlined card is a flat panel: the theme's surface, a
+  1px frame and an inset top highlight instead of a drop shadow - the Aero "glass" hint. Elevated and
+  filled cards take the same flat surface and gloss without the 1px frame. The highlight is also the
+  card's hover and pressed elevation token, so a clickable card keeps it under the pointer and while
+  pressed instead of going flat. Cards take the compact Aero corners (3/3/4px). `FlareLayout`
   and the splitter handles are Flare extensions: the shell bar sits on the surface plane, the drawer
   on surface-container-low, a floating drawer dims the page with the theme's 32% scrim, and the
   splitter draws an 8dp gutter with a 2x28dp grip. Dividers use the theme's 1px outline-variant line
@@ -176,8 +177,9 @@ a desktop-looking app - a 1C or Office 2010 style line-of-business UI - this is 
   surface-container-high tone, the compact 4px glass corner and the soft level-3 shadow - under a
   glossy header band; a snackbar is the darker inverse-surface bar carrying the top gloss; an alert
   keeps its 1px frame, compact 10/14 padding and the same glass sheen, with the status intents on
-  the theme's accent containers. Progress bars are the chunky glossy capsules (12px at Md, round
-  ends, the blue highlight) and the spinner keeps the 4px ring grade. A skeleton is the
+  the theme's accent containers. Progress bars are the chunky glossy bars (12px at Md, 2px capped
+  ends from `TrackRadius = var(--flare-shape-extra-small)`, the blue highlight) and the spinner
+  keeps the 4px ring grade. A skeleton is the
   surface-variant placeholder and the empty state is a Flare extension; severity snackbars are one
   too.
 - All of it is built from theme tokens resolved through `color-mix`, so the gloss follows the palette

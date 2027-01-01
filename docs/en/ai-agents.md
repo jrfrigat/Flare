@@ -12,10 +12,10 @@ per component in [docs/api/components](../api/components) and per enum in [docs/
 ## 1. What Flare is
 
 - A **.NET 8 / 9 / 10 / 11 Blazor** UI library (net11-first). Works in **both** Blazor WebAssembly and Blazor Server.
-- **190+ components**, all prefixed `Flare*` (e.g. `FlareButton`, `FlareDataGrid`).
+- **230+ components** across the library (180+ in the core `Flare.Components` package; mostly prefixed `Flare*`, plus a few DataGrid and Query helpers such as `DataGridColumnPicker` and `QueryConditionEditor`).
 - **Token-based theming - you own the design system.** Components ship with zero baked-in styling; every
   color, shape, size and motion comes from a theme via one semantic token API. Seven preset design systems
-  (Material Design 3 Expressive, MD3, MD2, Fluent UI 2, Aero, Liquid Glass, Visual Studio) ship as
+  (Material Design 3 Expressive, MD3, MD2, Fluent UI 2, Aero, Liquid Glass, Visual Studio 2026) ship as
   independent, optional packages - use one instantly or build a fully custom theme from scratch. You never
   write theme CSS.
 - Component **variants/sizes/shapes are enums**, not strings (e.g. `Variant="ButtonVariant.Filled"`).
@@ -24,8 +24,10 @@ per component in [docs/api/components](../api/components) and per enum in [docs/
 
 ## 2. Hard rules (read first)
 
-1. **Every component starts with `Flare`.** There is no `FlareIconButton`; an icon button is a
-   `FlareButton` with an `Icon`. When unsure a component exists, check the catalog in section 9.
+1. **Most components start with `Flare`** (`FlareButton`, `FlareDataGrid`); a few DataGrid and Query
+   helpers are unprefixed (`DataGridColumnPicker`, `QueryConditionEditor`). Icon-only buttons use
+   `FlareIconButton`; `FlareButton` takes icon content through `LeadingIcon`/`TrailingIcon` fragments.
+   When unsure a component exists, check the catalog in section 9.
 2. **Two-way binding uses `@bind-Value`** (Blazor standard). Read-only value uses `Value="..."`.
 3. **Variants are enums.** Use `ButtonVariant.Filled`, `TypographyScale.HeadlineMedium`,
    `SnackbarSeverity.Success`, etc. Never pass a bare string where an enum is expected.
@@ -44,7 +46,7 @@ per component in [docs/api/components](../api/components) and per enum in [docs/
 ## 3. Install
 
 ```sh
-# Core (pulls in Flare.Components (+ the Abstractions/Theming/Infrastructure rings), 160+ components):
+# Core (pulls in Flare.Components (+ the Abstractions/Theming/Infrastructure rings), 180+ components):
 dotnet add package Flare.Blazor
 
 # A theme - use a preset package below, or build your own (docs/en/theme-creation-guide.md):
@@ -138,13 +140,19 @@ Automatic dark mode follows the OS by default; disable with `RespectSystemColorS
 **Buttons:**
 ```razor
 <FlareButton Variant="ButtonVariant.Filled" OnClick="Save">Save</FlareButton>
-<FlareButton Variant="ButtonVariant.Outlined" Icon="delete">Delete</FlareButton>
+<FlareButton Variant="ButtonVariant.Outlined">
+    <LeadingIcon><FlareIconView Value="@FlareIcons.Delete" /></LeadingIcon>
+    Delete
+</FlareButton>
+<FlareIconButton Icon="@FlareIcons.Search" AriaLabel="Search" />
 <FlareButton Type="ButtonType.Submit" Variant="ButtonVariant.Filled">Submit</FlareButton>
 ```
 
-**Icons** are the polymorphic `FlareIcon` value type. Use a typed member - built-in `Icon="@FlareIcons.Search"`
-or a provider catalog `Icon="@MaterialDesign3Icons.Regular.Delete"` - and render standalone with
-`<FlareIconView Value="@FlareIcons.Home" />`. Everything is inline SVG; no icon font. See `docs/en/icons.md`.
+**Icons** are the polymorphic `FlareIcon` record type. There is no string-to-icon conversion: pass a typed
+member - e.g. `Icon="@FlareIcons.Search"` on `FlareIconButton`, or a provider catalog entry
+`Icon="@MaterialDesign3Icons.Regular.Delete"` - or render standalone with `<FlareIconView Value="@FlareIcons.Home" />`.
+`FlareButton` takes icon content through `LeadingIcon`/`TrailingIcon` RenderFragments (see the button
+example above). The built-in set is inline SVG; no icon font. See `docs/en/icons.md`.
 
 **Two-way binding:**
 ```razor
@@ -201,10 +209,10 @@ Validation messages render on the Flare field automatically via the shared `Edit
 ## 8. Data grid (most-asked component)
 
 ```razor
-<FlareDataGrid Items="_people" Filterable="true" Sortable="true" Pageable="true">
-    <FlareColumn Field="@nameof(Person.Name)" Title="Name" />
-    <FlareColumn Field="@nameof(Person.Age)" Title="Age" Align="ColumnAlign.End" />
-    <FlareColumn Field="@nameof(Person.Email)" Title="Email" />
+<FlareDataGrid Items="_people" PageSize="10">
+    <FlareColumn Field="@(p => p.Name)" Title="Name" Sortable="true" Filterable="true" />
+    <FlareColumn Field="@(p => p.Age)" Title="Age" Align="ColumnAlign.End" Sortable="true" />
+    <FlareColumn Field="@(p => p.Email)" Title="Email" Filterable="true" />
 </FlareDataGrid>
 ```
 The grid supports sorting, single/multi-column sort, filtering, paging, grouping, inline/batch editing,
@@ -297,4 +305,4 @@ See [Component Conventions](component-conventions.md) and [Architecture](archite
 - **[API Reference](../api/README.md)** - every public type, parameter, and enum as markdown under `docs/api`, generated from XML docs by `tools/Flare.ApiDocGen`; browsable in the gallery at https://jrfrigat.github.io/Flare/api.
 - **[Getting Started](getting-started.md)** - the same setup with more prose.
 - **[Architecture](architecture.md)** - modules, tokens, services, theming engine.
-- **Gallery** - interactive live examples of every component (in `samples/Flare.Gallery`).
+- **Gallery** - interactive live examples across the component library (in `samples/Flare.Gallery`).

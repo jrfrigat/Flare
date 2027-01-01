@@ -44,8 +44,10 @@ The generator fails instead of writing when:
   `@fluentui/theme`, so the light and dark columns would come from different releases;
 - the dark export is missing or not inverted;
 - the light and dark themes differ in `fonts`, `effects` or `spacing` (the foundation file has one
-  column);
-- a palette or semantic color key matches no group in the generator.
+  column).
+
+Both group lists end in a catch-all group, so a new palette or semantic color key does not fail the
+run: it lands in the catch-all section of the generated file until the group list is refined.
 
 ## Updating the version
 

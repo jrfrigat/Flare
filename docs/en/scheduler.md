@@ -2,8 +2,9 @@
 
 Scheduler is a set of calendar UI building blocks over application-owned events. Use the ready-made
 composition or arrange independent views, navigation, event actions and editing surfaces yourself.
-Month/Year reuse FlareCalendar; Timeline reuses FlareGantt; time-grid gestures reuse the shared
-Draggable, DropZone and Resizable. Calendar and Gantt remain independent components.
+Month/Year render their own scheduler grid (multi-day bars per week, not FlareCalendar); Timeline
+reuses FlareGantt; time-grid gestures reuse the shared Draggable, DropZone and Resizable. Calendar
+and Gantt remain independent components.
 
 ## Setup and ready-made composition
 
@@ -60,7 +61,7 @@ For a customized scheduler, move the former root parameters to the appropriate c
 | `Views` | Set `FlareSchedulerToolbar.Views` to control the view picker. |
 | `EditorTemplate` | Put editor content in `FlareSchedulerDialog.ChildContent` or present `context.Edit` in your own layout. See the [drawer example](#own-the-editing-surface). |
 | Root `EventTemplate` | Set `EventTemplate` on the surface or an individual view. Use `context.Occurrence` to read the event and `FlareSchedulerEventAction` for its primary action. |
-| `AllDayHeight` | Use `AllDayRowHeight` (`--flare-scheduler-all-day-row-height`) to set the minimum height of an all-day lane. |
+| `AllDayHeight` | Style the `--flare-scheduler-all-day-row-height` token (`SchedulerTokens.AllDayRowHeight`); it is a CSS token, not a component parameter, and sets the minimum height of an all-day lane. |
 
 Selecting a slot updates the selection. Call `context.Commands.CreateEventAsync(slot)` from a
 create action when it should open an editing session. Use `OnChange` to persist accepted changes.
@@ -75,7 +76,7 @@ create action when it should open an editing session. Use `OnChange` to persist 
 | FlareSchedulerToolbar | Optional standard commands; Views belongs to this toolbar |
 | FlareSchedulerTimeGrid | Day/Week/WorkWeek columns, slots, now line and gestures |
 | FlareSchedulerAllDay | Independent date-only lanes and overflow actions |
-| FlareSchedulerCalendar | Month/Year using Calendar's grid and headings |
+| FlareSchedulerCalendar | Month/Year with its own grid and headings (not FlareCalendar) |
 | FlareSchedulerAgenda | Chronological list |
 | FlareSchedulerEvent | Shared event interaction, drag and resize wrapper |
 | FlareSchedulerEventAction | Primary event selection and keyboard control for custom templates |
@@ -182,9 +183,10 @@ allocated timed geometry; keep large details in a separate presentation.
 
 TimeGrid exposes DayHeaderTemplate, noninteractive SlotTemplate, ShowAllDay and AllDayTemplate.
 The latter receives SchedulerTimeGridContext with View and the exact visible Dates, including
-work-week filtering. Calendar exposes month, weekday and date headings. Its Scheduler events use
-Calendar.EventContainerTemplate rather than placing nested actions in Calendar's default control.
-Timeline uses Gantt.ItemInteractionTemplate, whose context preserves the standard item/axis commands.
+work-week filtering. FlareSchedulerCalendar exposes MonthHeaderTemplate, DateTemplate, DayHeaderTemplate
+and EventTemplate (from the view base); it lays out multi-day bars itself and does not use
+FlareCalendar's EventContainerTemplate. Timeline uses Gantt.ItemInteractionTemplate, whose context
+preserves the standard item/axis commands.
 Timeline also exposes Scale, UnitWidth, RowHeight and RowHeaderTemplate. Its default virtualized mode needs viewport measurement; set Virtual=false for a small static server-rendered projection.
 Mark secondary bar actions with data-gantt-no-drag; input fields retain native editing behavior.
 
@@ -233,8 +235,9 @@ renders. Set MaximumOccurrences/MaximumEvaluationSteps to bound local work.
 
 Ready backend occurrences work without an RFC dependency. Stable SeriesKey/RecurrenceId retain
 series identity. Flare.Components.Scheduler.Ical is an optional local RRULE/RDATE/EXDATE adapter;
-explicitly set RecurrenceExpander to IcalSchedulerRecurrenceExpander.Default. Storage, recurrence
-rules, series splitting, invitations and application workflows remain application/backend concerns.
+explicitly set RecurrenceExpander to IcalSchedulerRecurrenceExpander.Default (namespace
+`Flare.Components.Scheduler.Ical`). Storage, recurrence rules, series splitting, invitations and
+application workflows remain application/backend concerns.
 
 Scheduler tokens default to semantic base tokens. Override SchedulerTokens with [CssVar] and the
 common mapper, just like other independent packages:

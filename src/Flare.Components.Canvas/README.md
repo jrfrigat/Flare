@@ -9,8 +9,9 @@ follow the names of `FlareDataGrid`, so a grid moves over by changing columns fr
 dotnet add package Flare.Components.Canvas
 ```
 
-Reference `Flare.Components`, a `Flare.Theme.*` package and this package. Link both stylesheets and
-register the package services next to `AddFlare()`:
+Reference `Flare.Blazor` (which brings `Flare.Components` and the `AddFlare` DI entry point), a
+`Flare.Theme.*` package and this package. Link both stylesheets and register the package services next
+to `AddFlare()`:
 
 ```html
 <link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />

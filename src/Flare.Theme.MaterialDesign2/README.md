@@ -62,9 +62,9 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
 - **Uppercase button labels**, which M3 abandoned.
 - **The icon toggle is the 24dp accent glyph.** M2 draws one icon toggle: a 24dp glyph that turns the
   accent (primary) when on, with no container. Flare's icon button defaults to the Text variant, so
-  selection lands there; the filled/tonal/outlined icon variants are Flare extensions. The M2 48dp
-  control has no exact step in Flare's 28/32/36/44/52 grid - the 2026-11-22 grid decision, which
-  keeps a button and a field of the same size aligned, wins over the external spec.
+  selection lands there; the filled/tonal/outlined icon variants are Flare extensions. Icon-only
+  buttons use their own ladder - 32/40/48/56/64dp, so the M2 48dp control lands exactly on Md - while
+  labelled buttons and fields share the 28/32/36/44/52px grid fixed by the 2026-11-22 decision.
 - **The toggle is the checkable outlined button.** M2 draws it as an outlined button: a transparent
   container with a 1dp outline-variant frame and an on-surface-variant label at rest. Selection paints
   an 8% primary wash on the container and turns the label and the frame primary, as MDC's checked
@@ -105,16 +105,15 @@ also serves an M3 concept. Where M2 and M3 disagree about a name, the M2 name is
   two-line, 40/60 dense - with a 24px graphic, square containers and the 12% on-surface selected
   wash under a primary label; a two-line row with a graphic does not get a separate 72dp step.
   The data grid, table, tree, timeline and stepper are Flare extensions on the M2 colour roles and
-  typography; the grid keeps Flare's content-sized row (its 52/56dp row and header heights are not
-  tokenized yet) with 18px sort glyphs, a 4px resize rail and a 3px filter rail. Charts are
-  Flare-native with the baseline mark set.
+  typography; the grid uses tokenized row/header heights of 52/56px (36px dense) with 18px sort
+  glyphs, a 4px resize rail and a 3px filter rail. Charts are Flare-native with the baseline mark set.
 - **Feedback is the M2 set.** A dialog is the surface panel with the 4dp corner and the 24dp
   elevation shadow, at the spec's 280px minimum and 560px maximum width and the headline6 title;
   the full-screen preset stays Flare's nearly-full dialog rather than M2's edge-to-edge one. A
   snackbar is the on-surface/surface 80% grey bar at the 4dp corner and the 6dp shadow, 344px to
-  672px wide, with the surface-tinted label and action; severity snackbars, like the alert, take
-  the status container pairs - M2 draws banners rather than alerts, so the alert is a Flare
-  extension. Progress runs the M2 4dp linear and 40dp circular ramp, a skeleton is the
+  672px wide, with the surface-tinted label and the default inverse-primary action; severity
+  snackbars, like the alert, take the status container pairs - M2 draws banners rather than alerts,
+  so the alert is a Flare extension. Progress runs the M2 4dp linear and 40dp circular ramp, a skeleton is the
   surface-variant placeholder, and the empty state is a Flare extension.
 - **The carousel is a Flare extension.** M2 has no carousel, so Flare builds one on the M2 roles:
   the viewport sits on `surface` with the theme's 4px corner, the selected dot takes the primary

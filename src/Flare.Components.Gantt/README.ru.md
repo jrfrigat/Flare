@@ -15,10 +15,11 @@ builder.Services.AddFlareGantt();
 ```
 
 ```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
 <link rel="stylesheet" href="_content/Flare.Components.Gantt/css/gantt.css" />
 ```
 
-Нужна тема `Flare.Theme.*`. Лента берет вид из семантических токенов темы `--flare-*`; самой теме ничего для Gantt
+Нужны `Flare.Blazor` (он приносит `Flare.Components` и точку входа DI `AddFlare`) и тема `Flare.Theme.*`. Лента берет вид из семантических токенов темы `--flare-*`; самой теме ничего для Gantt
 задавать не нужно.
 
 ## Граница
@@ -40,7 +41,7 @@ builder.Services.AddFlareGantt();
 | `GanttMarker(Kind, At, RowKey?, Label?)` | Точка во времени: веха, срок, сегодня. Без `RowKey` - на всю высоту. |
 | `GanttRegion(Kind, Span, RowKey?, Label?)` | Подсвеченный диапазон: спринт, отпуск, ТО. |
 | `GanttCell(RowKey, Span, Kind, Text?, Title?)` | Значение строки на отрезке оси со статусом: часы в день, занятость. |
-| `GanttLink(From, To, Type, Lag, Kind?)` | Связь FS / SS / FF / SF с лагом. |
+| `GanttLink(FromKey, ToKey, Type, Lag, Kind?)` | Связь FS / SS / FF / SF с лагом. |
 | `GanttChange(ItemKey, Span, RowKey?)` | Новое положение элемента; так же задаются предложения (`Suggested`). |
 
 Строки и элементы - **ваши собственные типы** с селекторами, оберток нет. **Kind** - строка-ключ: она выводится в

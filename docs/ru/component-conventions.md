@@ -132,6 +132,7 @@ public sealed record WidgetTokens
     public string Surface { get; init; } = Var(Css.Tokens.Color.Surface);
 }
 
+// Применяйте тем же runtime-путем, что и другие override темы.
 themeService.SetCustomTokens(new WidgetTokens
 {
     Surface = Var(Css.Tokens.Color.SecondaryContainer)
@@ -153,7 +154,9 @@ themeService.SetCustomTokens(new WidgetTokens
 ### Правила токенов
 - Опирайся на семантические токены: `--flare-color-*`, `--flare-shape-*`, `--flare-typescale-*`,
   `--flare-state-*`, `--flare-elevation-*`, `--flare-motion-*`.
-- **Никаких хардкоднутых значений** в CSS - только `var(--flare-*)`.
+- **Никаких захардкоженных дизайн-значений** в CSS - цвета, размеры, тайминги и формы используют
+  токены `var(--flare-*)` (либо цветовые роли `--fc-*` и `color-mix()` над ними); несколько структурных
+  литералов остаются там, где шкалы токена нет.
 - Один набор CSS-правил работает и в MD3, и в Fluent - различия задает тема через значения токенов.
 - Компонент-специфичные токены (геометрия, типографика, состояния) выносятся в отдельный
   `XxxTokens.cs` (см. `ButtonTokens`, `MenuTokens` как образцы).

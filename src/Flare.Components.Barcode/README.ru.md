@@ -12,13 +12,19 @@ scan-safe черным на белом при любой теме и режим�
 dotnet add package Flare.Components.Barcode
 ```
 
-Требует `Flare.Components` и пакет `Flare.Theme.*`. Используйте
-`<FlareBarcode Value="..." Symbology="BarcodeSymbology.Code128" />`, когда Flare уже настроен
-(см. readme пакета `Flare.Components`).
+Требует `Flare.Blazor` (он приносит `Flare.Components` и точку входа DI `AddFlare`) и пакет `Flare.Theme.*`.
+Используйте `<FlareBarcode Value="..." Symbology="BarcodeSymbology.Code128" />`, когда Flare уже настроен
+(см. readme пакета `Flare.Components`), и подключите стили пакета после основного:
+
+```html
+<link rel="stylesheet" href="_content/Flare.Components/css/flare-components.css" />
+<link rel="stylesheet" href="_content/Flare.Components.Barcode/css/barcode.css" />
+```
 
 Семь символик, закодированных управляемым кодом - без JavaScript и без внешнего энкодера: Code 128
 (с автоматическим переключением подмножеств A/B/C), EAN-13, EAN-8, UPC-A, Code 39, ITF-14 и Codabar.
-Контрольная цифра считается там, где символика ее определяет, а ввод, который символика представить
-не может, не рисует ничего - вместо несканируемого символа.
+Контрольная цифра считается там, где символика ее определяет, а ввод, который символика представить не
+может, не рисует полосы: компонент показывает локализованное сообщение об ошибке (`<span role="status">`)
+вместо несканируемого символа и один раз вызывает `OnInvalid` для ошибочного значения.
 
 Репозиторий и документация: https://github.com/jrfrigat/Flare  -  лицензия MIT.

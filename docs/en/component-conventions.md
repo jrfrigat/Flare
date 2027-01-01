@@ -154,14 +154,17 @@ properties and trimmed applications. Core tokens continue to use their generated
 ### Token rules
 - Rely on semantic tokens: `--flare-color-*`, `--flare-shape-*`, `--flare-typescale-*`,
   `--flare-state-*`, `--flare-elevation-*`, `--flare-motion-*`.
-- **No hardcoded values** in CSS - only `var(--flare-*)`.
+- **No hardcoded design values** in CSS - colors, sizes, timings and shapes use `var(--flare-*)`
+  tokens (or `--fc-*` color roles and `color-mix()` over them); a few structural literals remain where no
+  token scale exists.
 - One set of CSS rules works in both MD3 and Fluent - the theme supplies the differences via token values.
 - Component-specific tokens (geometry, typography, states) go in a separate `XxxTokens.cs`
   (see `ButtonTokens`, `MenuTokens` as references).
 - The theme sets the base tokens. A component token that base tokens express is not `required`: its
   default is a `var(--flare-...)` reference or an expression made only of Flare token references,
-  percentages and keywords. A theme sets it only to differ. A length, time or colour literal in a default
-  is not allowed - such a token stays `required`. Guard:
+  percentages and keywords. A theme sets it only to differ. A length, time or colour literal in a default,
+  a `calc` with a literal, `deg`, `url(` and a fallback inside `var()` are not allowed - such a token
+  stays `required`; `calc` over token references only is fine. Guard:
   `ThemeIndependenceTests.AbstractionsTokenRecords_DefaultOnlyToFlareTokens`.
   A grid (steps Xs-Xl, the Size/Weight/Tracking facets) is optional as a whole or required as a whole. A
   default is written through the constants: `= Var(Css.Tokens.Spacing.S3)`, not the string `"var(--flare-spacing-3)"`.
@@ -298,6 +301,20 @@ consumers more than the collision risk is worth.
 
 Separately: an `Icon` parameter of type `FlareIcon` is a **value**, not a slot, and needs no rename. That
 distinction is the reason the fragments moved to `IconContent`: `Icon` now means an icon everywhere.
+
+## 4b. Escape and overlay layers
+
+Escape ordering belongs to the overlay engine (`flare-overlay.js`), not to components or ARIA:
+
+- every dismissible popup registers as a layer through `IOverlayJsService.PushPopupLayerAsync` when it
+  opens and removes the layer on close and in `DisposeAsync`; `FlarePopup` and `PickerPopup` already do
+  this for their consumers;
+- Escape goes to the **top** layer: a menu/select/picker above a dialog closes alone, the dialog below
+  stays open; among nested dialogs Escape goes to the top one in focus-trap order;
+- `aria-expanded`/`aria-haspopup` are for AT only. Never derive Escape ownership from them: a menu moves
+  focus into its panel, and ARIA on the focused element already gave the wrong answer;
+- a new popup without a registration breaks `OverlayEscapeLayerTests`; if the layer is genuinely
+  unnecessary, add the file to the test allowlist with a reason.
 
 ## 4c. Size context
 

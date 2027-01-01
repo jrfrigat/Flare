@@ -37,7 +37,7 @@ filed as one.
 
 **[Live demo / component gallery ->](https://jrfrigat.github.io/Flare/)**
 
-**190+ components - build your own theme with semantic tokens - 7 optional preset design systems x 30+ palettes (+ Dynamic Color) x light/dark/auto - zero third-party CSS dependencies**
+**230+ components - build your own theme with semantic tokens - 7 optional preset design systems x 30+ palettes (+ Dynamic Color) x light/dark/auto - no third-party CSS frameworks**
 
 ---
 
@@ -50,7 +50,7 @@ filed as one.
   tokens, `Class`, `Style` and attributes.
 - **Tokens are the only visual language.** The theme supplies the base tokens; component tokens
   default to them; literal values are forbidden.
-- **Performance is first-class.** Minimal JavaScript, no third-party CSS or fonts, and no unnecessary
+- **Performance is first-class.** Minimal JavaScript, no third-party CSS frameworks, and no unnecessary
   allocations on hot paths; zero allocation is the target.
 - **Strict superiority, not parity.** The goal is to be better, not merely equal, on functionality,
   API ease of use and performance.
@@ -62,11 +62,11 @@ filed as one.
 
 ## Features
 
-- **190+ production-ready components** across inputs, layout, navigation, data display, feedback, and utilities
+- **230+ production-ready components** across inputs, layout, navigation, data display, feedback, utilities and IDE
 - **Three independent theme axes** - swap the design system (MD3 Expressive / MD3 / MD2 / Fluent UI 2 / Aero / Liquid Glass / Visual Studio 2026), the color palette, and light/dark/auto separately, at runtime
 - **Seven design systems, shipped as independent packages** - reference only the themes you use; the umbrella `Flare.Blazor` package ships no themes of its own
 - **Class-toggle delivery** - switching is a class swap on `<html>` (no per-switch CSS-var injection); `ThemeDelivery.Inject` available as a fallback
-- **Reusable palettes & generators** - built-in Material/Office/Aero/Liquid Glass/Visual Studio palettes (30+ in total), plus `Palette.FromColors(id, name, seed)` to derive a full light+dark palette (MD3 tonal / Fluent ramp per active theme)
+- **Reusable palettes & generators** - built-in Material/Office/Aero/Liquid Glass/Visual Studio palettes (30+ in total), plus `PaletteFactory.FromColors(id, name, main)` to derive a full light+dark palette with the theme-independent default generator, or `IThemeService.GeneratePalette(id, name, new PaletteSeed(...))` to use the active theme's generator
 - **Dynamic Color** - opt-in palette derived at runtime from the OS/browser accent color (Windows/macOS accent, Android Material You via the CSS `AccentColor` system color) through the active theme's generator; falls back to a curated `DynamicFallbackPalette` where the real accent is unavailable - notably Chrome/Edge, which return a fixed placeholder, not the genuine accent (`opts.UseDynamicPalette = true`)
 - **Auto dark mode** - `ThemeMode.Auto` tracks `prefers-color-scheme`; a one-line bootstrap script kills the FOUC before first paint
 - **Unified color API** - one `Color` parameter (`FlareColor`) on every color-aware component: pass a semantic role (`FlareColor.Primary`) for a cached theme class, or any custom value (`FlareColor.Custom("#E91E63")`) for inline tokens
@@ -77,7 +77,7 @@ filed as one.
 - **Full EditContext integration** - form validation with `DataAnnotationsValidator` out of the box
 - **Advanced DataGrid** - multi-sort, column resize, row selection, inline editing, CSV export, grouping, virtualization
 - **Blazor Server - WASM - SSR** compatible - JS interop calls are guarded against prerender
-- **No Bootstrap / no third-party CSS** - all styles use `var(--flare-*)` tokens exclusively
+- **No Bootstrap / no third-party CSS frameworks** - component styles are driven by `var(--flare-*)` tokens and `--fc-*` color roles; the MD2, MD3 and MD3 Expressive themes load the Roboto web font from Google Fonts as a `StyleAsset`
 
 ---
 
@@ -182,7 +182,7 @@ subset they need, so MD3 and Fluent stay in sync automatically.
 ## Icons
 
 Icons are **inline SVG by default** - no icon font, no network request, no FOUT. The built-in
-`FlareIcons` set (~90 members, the `Flare.Icons` package) backs the default component chrome, and the
+`FlareIcons` set (110+ members, the `Flare.Icons` package) backs the default component chrome, and the
 provider catalogs (Material Design 3, Material Design 2, Fluent UI 2, Font Awesome - SVG or webfont)
 are optional packages; the SVG ones are `IsTrimmable`, so a trimmed Blazor WebAssembly publish ships
 only the icons you reference.
@@ -193,16 +193,18 @@ Full guide: [docs/en/icons.md](docs/en/icons.md).
 
 ## Components
 
-| Category | Count | Key Components |
-|----------|------:|----------------|
-| **Inputs** | 18 | Button, Input, Checkbox, Switch, Radio, Select, Autocomplete, DatePicker, TimePicker, DateRangePicker, NumericField, Slider (single + range), Rating, FileUpload, ColorPicker, TagInput, InputMask, FormBuilder |
-| **Layout** | 11 | Stack, Grid, Col, Container, Hidden, Layout, LayoutAppBar, LayoutDrawer, LayoutContent, Card, Divider |
-| **Navigation** | 11 | AppBar, NavMenu, NavGroup, NavLink, Tabs, Tab, Accordion, Breadcrumb, Pagination, Stepper, Drawer |
-| **Data Display** | 17 | DataGrid, Column, Table, VirtualList, InfiniteScroll, TreeView, DataTree, List, Timeline, Chart, Calendar, Gantt, LikeC4, Scheduler, Kanban, Transfer, Carousel |
-| **Feedback** | 9 | Dialog, DialogProvider, MessageBoxProvider, Alert, Snackbar, Progress, Skeleton, Tooltip, Overlay |
-| **Display** | 9 | Typography (FlareText), Avatar, Badge, Chip, Icon, Image, Link, Popover, ScrollTop |
-| **Utilities** | 5 | Menu, MenuItem, SpeedDial, SpeedDialAction, Clipboard, RichTextEditor |
-| **IDE** *(separate package)* | 6 | Ribbon, DocumentTabs, ToolPanel, Splitter, StatusBar, MenuBar |
+| Category | Key components |
+|----------|----------------|
+| **Inputs** | `FlareButton`, `FlareButtonGroup`, `FlareTextInput`, `FlareTextArea`, `FlarePasswordField`, `FlareCheckbox`, `FlareSwitch`, `FlareRadio`, `FlareSelect`, `FlareCombobox`, `FlareMultiSelect`, `FlareDatePicker`, `FlareDateRangePicker`, `FlareTimePicker`, `FlareDateTimePicker`, `FlareNumericField`, `FlareSlider`, `FlareRating`, `FlareColorPicker`, `FlareFileUploadZone`, `FlareFileUploadButton`, `FlareTagField`, `FlareMaskedField`, `FlareOtpField`, `FlareFormBuilder` |
+| **Layout** | `FlareStack`, `FlareGrid`, `FlareCol`, `FlareContainer`, `FlareHidden`, `FlareLayout`, `FlareLayoutAppBar`, `FlareLayoutDrawer`, `FlareLayoutContent`, `FlareCard`, `FlarePaper`, `FlareDivider`, `FlareSplitter` |
+| **Navigation** | `FlareAppBar`, `FlareNavMenu`, `FlareNavGroup`, `FlareNavLink`, `FlareTabs`, `FlareTab`, `FlareAccordion`, `FlareBreadcrumb`, `FlarePagination`, `FlareStepper`, `FlareDrawer`, `FlareBottomNav` |
+| **Data display** | `FlareDataGrid`, `FlareColumn`, `FlareTypedColumn`, `FlareColumnBand`, `FlareTable`, `FlareVirtualList`, `FlareInfiniteScroll`, `FlareTreeView`, `FlareDataTree`, `FlareList`, `FlareTimeline`, `FlareChart`, `FlareGauge`, `FlareCalendar`, `FlareDescriptionList`, `FlareKanban`*, `FlareTransfer`*, `FlareCarousel`*, `FlareGantt`*, `FlareScheduler`*, `FlareLikeC4`*, `FlareQueryBuilder`*, `FlareRichTextEditor`* |
+| **Feedback** | `FlareDialog`, `FlareDialogProvider`, `FlareMessageBoxProvider`, `FlareConfirmDialogProvider`, `FlareAlert`, `FlareSnackbarProvider`, `FlareProgressLinear`, `FlareProgressCircular`, `FlareSkeleton`, `FlareTooltip`, `FlareOverlay`, `FlareBusy` |
+| **Display** | `FlareText`, `FlareAvatar`, `FlareBadge`, `FlareChip`, `FlareIconView`, `FlareImage`, `FlareLink`, `FlarePopover`, `FlareScrollTop`, `FlareMarkdown`, `FlareCodeBlock`, `FlareBarcode`*, `FlareQrCode`*, `FlareVideoPlayer`*, `FlareSignaturePad`* |
+| **Utilities** | `FlareMenu`, `FlareMenuItem`, `FlareFloatingActionButton`, `FlareFloatingActionMenu`, `FlareFloatingActionMenuItem`, `FlareClipboard`, `FlareDropZone`, `FlareStyles`, `FlareThemeProvider`, `FlareLazy` |
+| **IDE** *(separate package)* | `FlareRibbon`, `FlareDockWorkspace`, `FlareBackstage`, `FlarePropertyGrid`, `FlareToolPanel`, `FlareStatusBar`, `FlareMenuBar`, `FlareToolbar`, `FlareCaptionButton`, `FlareSettings`, `FlareShortcutEditor`, `FlareDiagnosticList` |
+
+\* Shipped in its own `Flare.Components.*` package. `Flare.Blazor` ships the core `Flare.Components` set (180+ components); the full library across all packages has 230+ components.
 
 ---
 
@@ -251,7 +253,7 @@ var ocean = new Palette
 };
 
 // ...or derive a full light+dark palette from a brand color:
-var brand = Palette.FromColors("brand", "Brand", "#7B1FA2");
+var brand = PaletteFactory.FromColors("brand", "Brand", "#7B1FA2");
 
 builder.Services.AddFlare(opts => opts.DefaultPalette = ocean);   // at startup
 themeService.RegisterPalette(brand);                              // ...or at runtime
@@ -307,7 +309,7 @@ Browser tests start and stop their own local Blazor host and headless Chromium. 
 the tests rather than skipping them. Failures save screenshots and Playwright traces under
 `tests/Flare.Browser.Tests/bin/<configuration>/net10.0/TestResults`.
 
-CI runs on pushes and pull requests to `main`: build -> install Chromium -> test -> pack NuGet.
+CI runs on pushes and pull requests to `main`: build -> components, core, guards and packages test suites + JavaScript tests -> API docs check and NuGet pack validation. The Playwright browser suite runs locally, not in CI.
 
 Contributor workflow - branches, pull requests, conventions: [CONTRIBUTING.md](CONTRIBUTING.md).
 

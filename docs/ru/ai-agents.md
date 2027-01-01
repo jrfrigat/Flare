@@ -12,10 +12,10 @@ markdown-странице на компонент в [docs/api/components](../ap
 ## 1. Что такое Flare
 
 - UI-библиотека для **.NET 8 / 9 / 10 / 11 Blazor** (приоритет net11). Работает и в Blazor WebAssembly, и в Blazor Server.
-- **190+ компонентов**, все с префиксом `Flare*` (например `FlareButton`, `FlareDataGrid`).
+- **230+ компонентов** во всей библиотеке (180+ в базовом пакете `Flare.Components`; большинство с префиксом `Flare*`, плюс несколько помощников DataGrid и Query, например `DataGridColumnPicker` и `QueryConditionEditor`).
 - **Темизация на токенах - дизайн-система в ваших руках.** Компоненты не содержат вшитых стилей; каждый
   цвет, форма, размер и анимация берутся из темы через единый API семантических токенов. Семь готовых
-  дизайн-систем (Material Design 3 Expressive, MD3, MD2, Fluent UI 2, Aero, Liquid Glass, Visual Studio)
+  дизайн-систем (Material Design 3 Expressive, MD3, MD2, Fluent UI 2, Aero, Liquid Glass, Visual Studio 2026)
   поставляются как независимые, необязательные пакеты - используйте готовую или создайте свою с нуля. CSS
   темы писать не нужно.
 - **Варианты/размеры/формы компонентов - это enum'ы**, а не строки (например `Variant="ButtonVariant.Filled"`).
@@ -24,8 +24,10 @@ markdown-странице на компонент в [docs/api/components](../ap
 
 ## 2. Главные правила (прочитать первыми)
 
-1. **Каждый компонент начинается с `Flare`.** Отдельного `FlareIconButton` нет; кнопка-иконка - это
-   `FlareButton` с параметром `Icon`. Если не уверены, что компонент существует, проверьте каталог в разделе 9.
+1. **Большинство компонентов начинается с `Flare`** (`FlareButton`, `FlareDataGrid`); несколько помощников
+   DataGrid и Query без префикса (`DataGridColumnPicker`, `QueryConditionEditor`). Кнопка-иконка - это
+   `FlareIconButton`; `FlareButton` принимает содержимое иконки через фрагменты `LeadingIcon`/`TrailingIcon`.
+   Если не уверены, что компонент существует, проверьте каталог в разделе 9.
 2. **Двусторонняя привязка - через `@bind-Value`** (стандарт Blazor). Только чтение - `Value="..."`.
 3. **Варианты - это enum'ы.** Используйте `ButtonVariant.Filled`, `TypographyScale.HeadlineMedium`,
    `SnackbarSeverity.Success` и т.д. Не передавайте строку там, где ожидается enum.
@@ -44,7 +46,7 @@ markdown-странице на компонент в [docs/api/components](../ap
 ## 3. Установка
 
 ```sh
-# Ядро (тянет Flare.Components (+ кольца Abstractions/Theming/Infrastructure), 160+ компонентов):
+# Ядро (тянет Flare.Components (+ кольца Abstractions/Theming/Infrastructure), 180+ компонентов):
 dotnet add package Flare.Blazor
 
 # Тема - подключите preset-пакет ниже или создайте свою (docs/ru/theme-creation-guide.md):
@@ -138,14 +140,20 @@ CSS темы (шрифты, базовые токены) подключаетс�
 **Кнопки:**
 ```razor
 <FlareButton Variant="ButtonVariant.Filled" OnClick="Save">Сохранить</FlareButton>
-<FlareButton Variant="ButtonVariant.Outlined" Icon="delete">Удалить</FlareButton>
+<FlareButton Variant="ButtonVariant.Outlined">
+    <LeadingIcon><FlareIconView Value="@FlareIcons.Delete" /></LeadingIcon>
+    Удалить
+</FlareButton>
+<FlareIconButton Icon="@FlareIcons.Search" AriaLabel="Поиск" />
 <FlareButton Type="ButtonType.Submit" Variant="ButtonVariant.Filled">Отправить</FlareButton>
 ```
 
-**Иконки** - это полиморфный тип-значение `FlareIcon`. Используйте типизированный член - встроенный
-`Icon="@FlareIcons.Search"` или каталог провайдера `Icon="@MaterialDesign3Icons.Regular.Delete"` - и рисуйте
-отдельно через `<FlareIconView Value="@FlareIcons.Home" />`. Все - inline-SVG, без иконочного шрифта. См.
-`docs/ru/icons.md`.
+**Иконки** - это полиморфный тип `FlareIcon` (record). Преобразования строки в иконку нет: передавайте
+типизированный член - например `Icon="@FlareIcons.Search"` у `FlareIconButton` или запись каталога
+провайдера `Icon="@MaterialDesign3Icons.Regular.Delete"` - либо рисуйте отдельно через
+`<FlareIconView Value="@FlareIcons.Home" />`. `FlareButton` принимает содержимое иконки через
+`RenderFragment`-слоты `LeadingIcon`/`TrailingIcon` (см. пример кнопок выше). Встроенный набор - inline-SVG,
+без иконочного шрифта. См. `docs/ru/icons.md`.
 
 **Двусторонняя привязка:**
 ```razor
@@ -202,10 +210,10 @@ CSS темы (шрифты, базовые токены) подключаетс�
 ## 8. Таблица данных (самый частый компонент)
 
 ```razor
-<FlareDataGrid Items="_people" Filterable="true" Sortable="true" Pageable="true">
-    <FlareColumn Field="@nameof(Person.Name)" Title="Имя" />
-    <FlareColumn Field="@nameof(Person.Age)" Title="Возраст" Align="ColumnAlign.End" />
-    <FlareColumn Field="@nameof(Person.Email)" Title="Email" />
+<FlareDataGrid Items="_people" PageSize="10">
+    <FlareColumn Field="@(p => p.Name)" Title="Имя" Sortable="true" Filterable="true" />
+    <FlareColumn Field="@(p => p.Age)" Title="Возраст" Align="ColumnAlign.End" Sortable="true" />
+    <FlareColumn Field="@(p => p.Email)" Title="Email" Filterable="true" />
 </FlareDataGrid>
 ```
 Таблица поддерживает сортировку (в т.ч. много-колоночную), фильтрацию, пагинацию, группировку,
@@ -299,4 +307,4 @@ inline/batch-редактирование, выделение, переупор�
 - **[API Reference](../api/README.md)** - каждый public-тип, параметр и enum в виде markdown в `docs/api`, сгенерировано из XML-доков утилитой `tools/Flare.ApiDocGen`; browsable-версия - https://jrfrigat.github.io/Flare/api.
 - **[Начало работы](getting-started.md)** - та же настройка подробнее.
 - **[Архитектура](architecture.md)** - модули, токены, сервисы, движок темизации.
-- **Gallery** - живые интерактивные примеры каждого компонента (в `samples/Flare.Gallery`).
+- **Gallery** - живые интерактивные примеры по всей библиотеке компонентов (в `samples/Flare.Gallery`).
