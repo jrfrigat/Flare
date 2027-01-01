@@ -13,7 +13,7 @@ public sealed class PopupOpeningDismissTests(BrowserFixture fixture) : IClassFix
     {
         await using var context = await fixture.Browser.NewContextAsync();
         await context.AddInitScriptAsync("window.delayPopupSync = true;");
-        await context.RouteAsync("**/flare-overlay.js*", async route =>
+        await context.RouteAsync("**/flare-overlay-focus.js*", async route =>
         {
             var response = await route.FetchAsync();
             var source = await response.TextAsync();
