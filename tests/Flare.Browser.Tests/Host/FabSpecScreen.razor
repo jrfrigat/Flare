@@ -24,9 +24,11 @@
         </FlareFloatingActionButton>
         <FlareFloatingActionButton id="fab-menu-spec" Position="FabPosition.Static" AriaLabel="Actions">
             <IconContent><FlareIconView Value="@FlareIcons.Add" /></IconContent>
-            <FlareFloatingActionMenu Placement="Placement.Bottom">
-                <FlareFloatingActionMenuItem id="fab-menu-action" Label="Edit" />
-            </FlareFloatingActionMenu>
+            <ChildContent>
+                <FlareFloatingActionMenu Placement="Placement.Bottom">
+                    <FlareFloatingActionMenuItem id="fab-menu-action" Label="Edit" />
+                </FlareFloatingActionMenu>
+            </ChildContent>
         </FlareFloatingActionButton>
     </FlareStack>
 </FlareThemeProvider>
