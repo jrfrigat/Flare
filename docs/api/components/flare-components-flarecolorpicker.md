@@ -4,6 +4,8 @@
 
 `Flare.Components.FlareColorPicker`
 
+Interactive color picker with a palette strip, canvas picker and hex input.
+
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |
@@ -31,6 +33,7 @@
 
 ### `OnCanvasPick(double saturation, double lightness)`
 
+Updates saturation and lightness from the canvas pointer position and raises the value change.
 Returns: `Task`.
 
 | Parameter | Type | Description |

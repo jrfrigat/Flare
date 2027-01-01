@@ -48,18 +48,18 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareClipboard`](components/flare-components-flareclipboard.md)
 - [`FlareClockDial`](components/flare-components-flareclockdial.md)
 - [`FlareCode`](components/flare-components-flarecode.md)
-- [`FlareCodeBlock`](components/flare-components-flarecodeblock.md)
+- [`FlareCodeBlock`](components/flare-components-flarecodeblock.md) — Syntax-highlighted code block with optional editing, copy and line numbers.
 - [`FlareCol`](components/flare-components-flarecol.md)
 - [`FlareCollapse`](components/flare-components-flarecollapse.md)
 - [`FlareColorCustomizer`](components/flare-components-flarecolorcustomizer.md)
 - [`FlareColorModeToggle`](components/flare-components-flarecolormodetoggle.md)
-- [`FlareColorPicker`](components/flare-components-flarecolorpicker.md)
+- [`FlareColorPicker`](components/flare-components-flarecolorpicker.md) — Interactive color picker with a palette strip, canvas picker and hex input.
 - [`FlareColorScope`](components/flare-components-flarecolorscope.md)
 - [`FlareColumn`](components/flare-components-flarecolumn.md) — One data column of a FlareDataGrid: what to read from a row, how to display and edit it, and which of sorting, filtering, grouping and aggregation it takes part in. Declaring it registers the column with the enclosing grid, band or composite row - the markup is a description, not the cells themselves, which the grid draws.
 - [`FlareColumnBand`](components/flare-components-flarecolumnband.md) — A heading that spans several columns, turning a flat header into a banded one. It draws no cells of its own: nested columns and bands register into it, and the grid reads that tree to lay the header rows out. Bands may nest to any depth.
 - [`FlareColumnBase`](components/flare-components-flarecolumnbase.md) — Shared heading node of a FlareDataGrid: the geometry, identity and pinning every kind of header carries, whether it ends up drawing cells (a column) or only grouping others (a band or a composite row). Declaration order is captured at construction, so the grid can rebuild the header tree in the order the markup states it.
 - [`FlareColumnRow`](components/flare-components-flarecolumnrow.md) — One visual line inside a composite column - the way several fields of a record are stacked in a single cell instead of spread across columns. The fields declared in it are laid out left to right; the row itself renders nothing.
-- [`FlareCombobox`](components/flare-components-flarecombobox.md)
+- [`FlareCombobox`](components/flare-components-flarecombobox.md) — Single-value editable combo box over the shared field engine.
 - [`FlareComponentBase`](components/flare-components-flarecomponentbase.md) — Base class for all Flare components. Provides theme access via cascading parameters and automatic re-renders when the theme changes (via CascadingValue pattern, not subscriptions).
 - [`FlareConfirmDialogProvider`](components/flare-components-flareconfirmdialogprovider.md) — Host for the confirmation dialogs raised through IConfirmDialogService. It cascades itself, so anything beneath it can take the service as a cascading parameter and await a yes/no answer instead of wiring up a dialog and its state.
 - [`FlareContainer`](components/flare-components-flarecontainer.md)
@@ -136,12 +136,12 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareMonthPicker`](components/flare-components-flaremonthpicker.md) — Month field bound to a DateOnly: the first day of the chosen month on the calendar the picker shows (1 Mehr 1405 for fa-IR). The month is typed on a mask in the culture's order or picked from a month and year view in a popup or inline.
 - [`FlareMonthYearGrid`](components/flare-components-flaremonthyeargrid.md)
 - [`FlareMultiDatePicker`](components/flare-components-flaremultidatepicker.md) — Field for several dates, bound to a sorted list of DateOnly without repeats: days are toggled in a calendar popup (or an inline calendar) on the culture's calendar, or typed as a list with ; between the dates.
-- [`FlareMultiSelect`](components/flare-components-flaremultiselect.md)
+- [`FlareMultiSelect`](components/flare-components-flaremultiselect.md) — Multi-value dropdown select over the shared field engine.
 - [`FlareNavGroup`](components/flare-components-flarenavgroup.md)
 - [`FlareNavLink`](components/flare-components-flarenavlink.md)
 - [`FlareNavMenu`](components/flare-components-flarenavmenu.md)
 - [`FlareNavigationGuard`](components/flare-components-flarenavigationguard.md)
-- [`FlareNumericField`](components/flare-components-flarenumericfield.md)
+- [`FlareNumericField`](components/flare-components-flarenumericfield.md) — Numeric input field with stepping, clamping and formatting.
 - [`FlareOnThisPage`](components/flare-components-flareonthispage.md)
 - [`FlareOptionList`](components/flare-components-flareoptionlist.md)
 - [`FlareOtpField`](components/flare-components-flareotpfield.md)
@@ -195,7 +195,7 @@ Generated from the public Flare assemblies and XML documentation. Do not edit by
 - [`FlareSignaturePad`](components/flare-components-flaresignaturepad.md)
 - [`FlareSizeScope`](components/flare-components-flaresizescope.md)
 - [`FlareSkeleton`](components/flare-components-flareskeleton.md)
-- [`FlareSlider`](components/flare-components-flareslider.md)
+- [`FlareSlider`](components/flare-components-flareslider.md) — Slider input supporting a single value, a range and stepped zones.
 - [`FlareSnackbarProvider`](components/flare-components-flaresnackbarprovider.md)
 - [`FlareSpacer`](components/flare-components-flarespacer.md)
 - [`FlareSplitButton`](components/flare-components-flaresplitbutton.md)

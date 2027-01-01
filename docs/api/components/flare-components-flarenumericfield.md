@@ -4,6 +4,8 @@
 
 `Flare.Components.FlareNumericField`
 
+Numeric input field with stepping, clamping and formatting.
+
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |

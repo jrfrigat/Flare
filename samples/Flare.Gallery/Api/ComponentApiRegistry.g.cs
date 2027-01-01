@@ -1698,7 +1698,7 @@ public static class ComponentApiRegistry
             @"FlareCodeBlock",
             @"Flare.Components.FlareCodeBlock",
             @"Flare.Components",
-            null,
+            @"Syntax-highlighted code block with optional editing, copy and line numbers.",
             null,
             new ApiParameterInfo[]
             {
@@ -1889,7 +1889,7 @@ public static class ComponentApiRegistry
             @"FlareColorPicker",
             @"Flare.Components.FlareColorPicker",
             @"Flare.Components",
-            null,
+            @"Interactive color picker with a palette strip, canvas picker and hex input.",
             null,
             new ApiParameterInfo[]
             {
@@ -1914,7 +1914,7 @@ public static class ComponentApiRegistry
             },
             new ApiMethodInfo[]
             {
-                new ApiMethodInfo(@"OnCanvasPick", @"OnCanvasPick(double saturation, double lightness)", @"Task", null, null,
+                new ApiMethodInfo(@"OnCanvasPick", @"OnCanvasPick(double saturation, double lightness)", @"Task", null, @"Updates saturation and lightness from the canvas pointer position and raises the value change.",
                     new ApiMethodParameter[]
                     {
                         new ApiMethodParameter(@"saturation", @"double", null),
@@ -2096,7 +2096,7 @@ public static class ComponentApiRegistry
             @"FlareCombobox",
             @"Flare.Components.FlareCombobox",
             @"Flare.Components",
-            null,
+            @"Single-value editable combo box over the shared field engine.",
             null,
             new ApiParameterInfo[]
             {
@@ -5605,7 +5605,7 @@ public static class ComponentApiRegistry
             @"FlareMultiSelect",
             @"Flare.Components.FlareMultiSelect",
             @"Flare.Components",
-            null,
+            @"Multi-value dropdown select over the shared field engine.",
             null,
             new ApiParameterInfo[]
             {
@@ -5792,7 +5792,7 @@ public static class ComponentApiRegistry
             @"FlareNumericField",
             @"Flare.Components.FlareNumericField",
             @"Flare.Components",
-            null,
+            @"Numeric input field with stepping, clamping and formatting.",
             null,
             new ApiParameterInfo[]
             {
@@ -7703,7 +7703,7 @@ public static class ComponentApiRegistry
             @"FlareSlider",
             @"Flare.Components.FlareSlider",
             @"Flare.Components",
-            null,
+            @"Slider input supporting a single value, a range and stepped zones.",
             null,
             new ApiParameterInfo[]
             {

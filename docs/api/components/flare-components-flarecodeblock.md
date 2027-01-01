@@ -4,6 +4,8 @@
 
 `Flare.Components.FlareCodeBlock`
 
+Syntax-highlighted code block with optional editing, copy and line numbers.
+
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |

@@ -3,7 +3,7 @@
 All notable changes to Flare are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.77.0] - 2027-01-01
 
 ### Added
 
@@ -26,6 +26,7 @@ All notable changes to Flare are documented here. This project adheres to
 - `FlareFieldBase` caches its first validation message and helper/error ids per validation change, so a form validation event re-renders only fields whose displayed error changed.
 - `FlareDataGrid` virtual row window adapts to scroll speed and render latency: at rest or slow scrolling the in-memory scroll window holds `OverscanCount` rows around the visible area, and it only widens while fast scrolling needs a cushion wide enough to keep the viewport covered until the next render arrives; rows of different heights hold a wider guard band driven by the slow-decaying latency peak so a fast fling stays covered under load. The compact resting window renders far fewer rows and removes long main-thread frames during a fast fling while keeping the scroll height stable. The uniform-height margin caps the latency term so an extreme render stall cannot expand one window to most of the list.
 - `FlareDataGrid` boolean cells paint their check icon with the cell's `::before` pseudo-element (the icon size, state classes and tokens are unchanged), and a plain column header no longer wraps its label in a flex content wrapper. A 100-column row renders 101 DOM elements instead of 121 and the header 202 instead of 302; the boolean cell keeps its accessible name through `aria-label`.
+- Internal code cleanup: unused private members were removed and oversized source files were split by responsibility (theme token classes, Razor code-behind, CSS and JavaScript modules), with no change to the public API or behavior.
 
 ### Fixed
 
@@ -38,6 +39,7 @@ All notable changes to Flare are documented here. This project adheres to
 - RTL and token fixes: input adornment padding and the character counter use logical properties, the radio-group legend and listbox check mark mirror in RTL, OTP disabled cells use the theme opacity token, the checkbox custom icon scales with the checkbox size, and the switch CSS has one icon selector with a token-sized glyph.
 - `FlareDataGrid` frozen columns keep their sticky offsets after a column is resized: the width re-render no longer leaves the resized header without its `left` offset, so frozen headers, a frozen row header and the frozen body cells stay aligned.
 - Masked date and time pickers keep fast typing intact: the caret read for a keystroke uses the selection recorded when the input event fired, and a delayed caret restore skips a control that has already taken a newer edit, so rapid digits no longer overwrite text or move the caret to the wrong segment.
+- `FlareQueryBuilder` nested condition groups inherit all custom and localized captions (`AndLabel`, `OrLabel`, `AddConditionLabel`, `AddGroupLabel`, `RemoveLabel`, `ValueHint`, `ValuesHint`, `RelativeLabel`) from the parent editor.
 
 ## [0.76.1] - 2026-12-31
 

@@ -4,6 +4,8 @@
 
 `Flare.Components.FlareMultiSelect`
 
+Multi-value dropdown select over the shared field engine.
+
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |

@@ -4,6 +4,8 @@
 
 `Flare.Components.FlareSlider`
 
+Slider input supporting a single value, a range and stepped zones.
+
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |

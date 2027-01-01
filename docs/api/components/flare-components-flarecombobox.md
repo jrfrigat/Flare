@@ -4,6 +4,8 @@
 
 `Flare.Components.FlareCombobox`
 
+Single-value editable combo box over the shared field engine.
+
 ## Parameters
 
 | Name | Type | Default | Kind | Required | Description |
