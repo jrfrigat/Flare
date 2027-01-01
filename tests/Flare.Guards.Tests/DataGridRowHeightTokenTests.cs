@@ -16,7 +16,7 @@ namespace Flare.Guards.Tests;
 /// </summary>
 public sealed class DataGridRowHeightTokenTests
 {
-    private static readonly string DataGridCss = Read("datagrid.css");
+    private static readonly string DataGridCss = CssSource.ReadCore("datagrid.css");
 
     private static readonly Regex LengthPattern =
         new(@"^(?<value>\d+(?:\.\d+)?)(?<unit>rem|px)$", RegexOptions.CultureInvariant | RegexOptions.Compiled);

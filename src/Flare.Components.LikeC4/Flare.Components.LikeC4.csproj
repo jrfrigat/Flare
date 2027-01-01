@@ -10,6 +10,8 @@
     <Description>Flare LikeC4 viewer for the Flare Blazor component library: parses the LikeC4 DSL, lays out the architecture map, and offers zoom, flows, focus, legend and details over theme tokens.</Description>
     <PackageTags>blazor;components;likec4;architecture;diagram;c4</PackageTags>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <!-- Built from likec4.imports.css into wwwroot/css/likec4.css; see Directory.Build.targets. -->
+    <FlareCssBundle>likec4</FlareCssBundle>
     <!-- An app publishing for WebAssembly trims what it does not use out of this assembly. -->
     <IsTrimmable>true</IsTrimmable>
     <!-- Public API must stay fully XML-documented (drives the generated API docs). -->

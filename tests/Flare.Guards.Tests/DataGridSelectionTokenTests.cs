@@ -9,8 +9,7 @@ namespace Flare.Guards.Tests;
 /// </summary>
 public class DataGridSelectionTokenTests
 {
-    private static readonly string Css = File.ReadAllText(
-        Path.Combine(FindRepoRoot(), "src", "Flare.Components", "wwwroot", "css", "datagrid.css"));
+    private static readonly string Css = CssSource.ReadCore("datagrid.css");
 
     [Fact]
     public void StateSurfaces_PaintThroughDataGridTokens()

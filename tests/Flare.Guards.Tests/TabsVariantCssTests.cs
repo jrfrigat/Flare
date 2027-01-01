@@ -10,8 +10,7 @@ public sealed class TabsVariantCssTests
     [Fact]
     public void TextIndicator_ReassertsItsOwnOuterEdgeAfterOrientationRules()
     {
-        var css = File.ReadAllText(Path.Combine(
-            FindRepoRoot(), "src", "Flare.Components", "wwwroot", "css", "tabs.css"));
+        var css = CssSource.ReadCore("tabs.css");
         var orientation = css.IndexOf(
             @".flare-tabs--bottom .flare-tabs__tab {", StringComparison.Ordinal);
         var overrideRule = css.IndexOf(

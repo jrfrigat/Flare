@@ -1,0 +1,374 @@
+/* The hit area straddles the last --flare-datagrid-resize-handle-width pixels of the header and paints
+   nothing itself: the column divider is already drawn by the cell, and a wide handle bar read as a
+   thicker divider shifted away from the boundary. The indicator is one border-width wide and sits on
+   the divider line itself, so revealing it never moves the visible edge. */
+.flare-datagrid__resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--flare-datagrid-resize-handle-width);
+  cursor: col-resize;
+  background: none;
+}
+
+.flare-datagrid__resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--flare-border-width);
+  background: var(--flare-color-outline);
+  transition: opacity var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard),
+              background-color var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
+}
+
+/* Hidden until the header is hovered - but only where hovering exists. On a touch screen there is no
+   hover to reveal it with, so the indicator stays visible: an affordance nothing can uncover is an
+   affordance nobody finds. */
+@media (hover: hover) {
+  .flare-datagrid__resize-handle::after {
+    opacity: 0;
+  }
+
+  .flare-datagrid__th:hover .flare-datagrid__resize-handle::after {
+    opacity: 1;
+    background: var(--flare-color-primary);
+  }
+}
+
+/* The handle is a real keyboard control: hover may not have uncovered it, so focus has to. */
+.flare-datagrid__resize-handle:focus-visible {
+  outline: 2px solid var(--flare-color-primary);
+  outline-offset: -1px;
+}
+
+.flare-datagrid__resize-handle:focus-visible::after {
+  opacity: 1;
+  background: var(--flare-color-primary);
+}
+
+.flare-datagrid__group-header td {
+  padding: 0;
+  font-family: var(--flare-table-group-label-font);
+  font-size: var(--flare-table-group-label-size);
+  font-weight: var(--flare-table-group-label-weight);
+  line-height: var(--flare-table-group-label-line-height);
+  letter-spacing: var(--flare-table-group-label-spacing);
+  color: var(--flare-color-on-surface-variant);
+  background: var(--flare-color-surface-container-low);
+  border-bottom: var(--flare-border-divider);
+}
+
+/* Collapsible group header button: full-width, indents by nesting level. */
+.flare-datagrid__group-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-4);
+  width: 100%;
+  /* 1.5rem indent per nesting level (var set inline as a unitless multiplier). */
+  padding: 0.5rem 1rem 0.5rem calc(1rem + var(--_group-indent, 0) * 1.5rem);
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.flare-datagrid__group-toggle:hover {
+  background: var(--flare-color-surface-container);
+}
+
+.flare-datagrid__group-toggle:focus-visible {
+  outline: 2px solid var(--flare-color-primary);
+  outline-offset: -2px;
+}
+
+.flare-datagrid__group-chevron {
+  font-size: var(--flare-datagrid-chevron-size);
+  line-height: 1;
+  color: var(--flare-color-on-surface-variant);
+}
+
+.flare-datagrid__group-label {
+  flex: 0 1 auto;
+}
+
+/* Row count pill following the group label. */
+.flare-datagrid__group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.25rem;
+  padding: 0 var(--flare-spacing-3);
+  border-radius: 0.625rem;
+  background: var(--flare-datagrid-group-count-bg);
+  color: var(--flare-datagrid-group-count-color);
+  font-size: var(--flare-typescale-label-small-size);
+  font-weight: 600;
+}
+
+/* Per-group aggregate chips pushed to the trailing edge. */
+.flare-datagrid__group-aggregate {
+  font-weight: 500;
+  color: var(--flare-color-on-surface-variant);
+  font-size: var(--flare-typescale-label-medium-size);
+}
+
+.flare-datagrid__group-aggregate:first-of-type {
+  margin-left: auto;
+}
+
+.flare-datagrid__group-aggregate + .flare-datagrid__group-aggregate {
+  margin-left: var(--flare-spacing-8);
+}
+
+/* Keyboard navigation focus (ring only for keyboard focus, not mouse clicks). Uses the per-theme
+   focus-ring token so each theme renders its own focus-ring spec. */
+.flare-datagrid__table:focus-visible {
+  outline: var(--flare-focus-ring);
+  outline-offset: 2px;
+}
+
+.flare-datagrid__td:focus-visible {
+  outline: var(--flare-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Filter row */
+.flare-datagrid__filter-row th {
+  padding: var(--flare-spacing-2) var(--flare-spacing-6);
+  background: var(--flare-color-surface-container-low);
+  border-bottom: var(--flare-border-divider);
+}
+
+/* Filter editors (row + advanced builder) use the outlined field variant regardless of theme. They wear
+   .flare-input-variant--outlined for it now, rather than copying its declarations: the copy carried four
+   of the variant's six and dropped --flare-input-focus-ring and --flare-input-focus-outline, so a filter
+   editor looked outlined but kept whatever focus treatment the theme's own variant brought - a filled
+   theme's bottom bar under an outlined box. */
+
+.flare-datagrid__filter-builder {
+  position: relative;
+  display: inline-flex;
+}
+
+.flare-datagrid__filter-builder-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  margin-left: var(--flare-spacing-2);
+  padding: 0 var(--flare-spacing-2);
+  border-radius: 0.5625rem;
+  background: var(--flare-datagrid-filter-count-bg);
+  color: var(--flare-datagrid-filter-count-color);
+  font-size: var(--flare-typescale-label-small-size);
+  font-weight: 600;
+}
+
+/* Resting form only - see the column picker above and FloatingPanelPlacementTests. */
+.flare-datagrid__filter-builder-panel:not([data-flare-placed]) {
+  top: calc(100% + 0.25rem);
+  right: 0;
+}
+
+.flare-datagrid__filter-builder-panel {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--flare-spacing-4);
+  min-width: 34rem;
+  max-width: calc(100vw - var(--flare-overlay-viewport-inset));
+  padding: var(--flare-spacing-6);
+  background: var(--flare-color-surface-container-high);
+  color: var(--flare-color-on-surface);
+  border: var(--flare-border-divider);
+  border-radius: var(--flare-shape-medium);
+  box-shadow: var(--flare-elevation-3);
+}
+
+.flare-datagrid__filter-builder-tree {
+  display: flex;
+  flex-direction: column;
+  /* dvh: the cap exists so the tree fits the SCREEN, and on a phone  counts the space behind the
+     browser chrome - the one place the cap is needed is the one place it would be too generous. */
+  max-block-size: var(--flare-datagrid-filter-builder-max-height);
+  overflow: auto;
+}
+
+/* A logical group: a card with a left accent rail; nested groups indent visually. */
+.flare-datagrid__filter-builder-group {
+  border: var(--flare-border-divider);
+  border-left: var(--flare-datagrid-filter-group-rail) solid var(--flare-datagrid-filter-group-rail-color);
+  border-radius: var(--flare-shape-small);
+  background: var(--flare-color-surface-container);
+  padding: var(--flare-spacing-4);
+}
+
+.flare-datagrid__filter-builder-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-2);
+  flex-wrap: wrap;
+}
+
+.flare-datagrid__filter-builder-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flare-spacing-3);
+  padding-top: var(--flare-spacing-3);
+}
+
+/* AND/OR connector chip toggled by clicking. */
+.flare-datagrid__filter-builder-connector {
+  min-width: 3rem;
+  padding: var(--flare-spacing-1) var(--flare-spacing-5);
+  border: var(--flare-border-width) var(--flare-border-style) var(--flare-datagrid-connector-border);
+  border-radius: var(--flare-shape-full);
+  background: var(--flare-datagrid-connector-bg);
+  color: var(--flare-datagrid-connector-color);
+  font-size: var(--flare-typescale-label-medium-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.flare-datagrid__filter-builder-connector:hover { filter: brightness(1.05); }
+
+.flare-datagrid__filter-builder-row {
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-3);
+}
+
+.flare-datagrid__filter-builder-range-sep {
+  color: var(--flare-color-on-surface-variant);
+  font-size: var(--flare-typescale-label-medium-size);
+}
+
+/* Wrappers around the reused Flare Select / Input editors (sizing only). */
+.flare-datagrid__filter-builder-field { flex: 1 1 30%; min-width: 0; }
+.flare-datagrid__filter-builder-op    { flex: 1 1 28%; min-width: 0; }
+.flare-datagrid__filter-builder-value { flex: 1 1 26%; min-width: 0; }
+
+.flare-datagrid__filter-builder-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-4);
+  padding-top: var(--flare-spacing-2);
+}
+
+/* Reorderable column headers (drag-and-drop) */
+
+/* Composite cell: stacked fields laid out as a CSS grid inside one cell */
+.flare-datagrid__composite {
+    display: grid;
+    gap: var(--flare-spacing-1) var(--flare-spacing-6);
+    align-items: baseline;
+    width: 100%;
+}
+.flare-datagrid__composite-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.flare-datagrid__composite-label {
+    font-size: var(--flare-datagrid-composite-label-size);
+    color: var(--flare-color-on-surface-variant);
+    line-height: 1.2;
+}
+.flare-datagrid__composite-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Excel-like cell-range selection (CellSelection). Range cells get a tinted primary wash; the
+   active (focus) cell gets a solid primary outline. */
+/* Not the selected layer: an Excel-style range is a different state from a selected row, and saying
+   so with one token would assert they are the same. It gets its own DataGrid paint. */
+.flare-datagrid__cell--range,
+.flare-datagrid__cell--preview-range {
+  background: var(--flare-datagrid-range-layer);
+}
+.flare-datagrid__cell--active,
+.flare-datagrid__cell--preview-active {
+  outline: var(--flare-datagrid-active-cell-outline);
+  outline-offset: -2px;
+}
+
+/* While cell selection is on, suppress native text selection so a drag selects cells, not text. */
+.flare-datagrid--cell-select { user-select: none; }
+
+/* Pinned rows (PinnedTopRows / PinnedBottomRows): always visible, tinted to stand apart from data. */
+.flare-datagrid__row--pinned > .flare-datagrid__td {
+  background: var(--flare-color-surface-container);
+  font-weight: var(--flare-typescale-label-large-weight);
+}
+thead .flare-datagrid__row--pinned > .flare-datagrid__td {
+  border-bottom: var(--flare-border-divider);
+}
+tfoot .flare-datagrid__row--pinned > .flare-datagrid__td {
+  border-top: var(--flare-border-divider);
+}
+
+/* Sticky footer aggregate row in scrolling/virtualized grids (mirrors the sticky header). */
+.flare-datagrid__wrapper tfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+.flare-datagrid__wrapper tfoot .flare-datagrid__td {
+  background: var(--flare-color-surface-container-low);
+}
+
+/* Column text alignment (logical: end = right in LTR). Applied to both header and body cells. */
+.flare-datagrid__cell--center { text-align: center; }
+.flare-datagrid__cell--end { text-align: end; }
+
+/* Boolean cell: read-only checkbox icon (true = primary, false = muted outline). A plain cell
+   paints the glyph on ::before from an SVG mask, so a rendered row adds no element for it; editing
+   and composite cells still render FlareIconView, which keeps the icon sizing below. The masks use
+   the same 24x24 paths as FlareIcons.CheckBox and FlareIcons.CheckBoxOutlineBlank. */
+/* Icon elements and the canvas grid's hidden color probe keep the icon sizing contract; the table
+   cell itself inherits its table cell font and draws the glyph on ::before instead. */
+.flare-datagrid__bool:not(td) {
+    --_flare-icon-size: var(--flare-datagrid-bool-icon-size);
+    font-size: var(--_flare-icon-size);
+    line-height: 1;
+    vertical-align: middle;
+}
+.flare-datagrid__bool--on {
+    color: var(--flare-color-primary);
+}
+.flare-datagrid__bool--off {
+    color: var(--flare-color-outline);
+}
+.flare-datagrid__td.flare-datagrid__bool::before {
+    content: "";
+    display: inline-block;
+    inline-size: var(--flare-datagrid-bool-icon-size);
+    block-size: var(--flare-datagrid-bool-icon-size);
+    vertical-align: middle;
+    background-color: currentColor;
+    -webkit-mask-image: var(--_dg-bool-mask);
+    mask-image: var(--_dg-bool-mask);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+.flare-datagrid__td.flare-datagrid__bool--on {
+    --_dg-bool-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+}
+.flare-datagrid__td.flare-datagrid__bool--off {
+    --_dg-bool-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E");
+}

@@ -50,7 +50,7 @@ public class StickyTableEdgeTests
     [MemberData(nameof(Edges))]
     public void StickyEdge_IsPaintedByTheCellAndNotByACollapsedBorder(string selector, string shadow, string dropsBorder)
     {
-        var css = StripComments(File.ReadAllText(Path.Combine(CssDir, "datagrid.css")));
+        var css = StripComments(CssSource.ReadCore("datagrid.css"));
         var body = RuleBody(css, selector);
 
         Assert.True(body is not null,

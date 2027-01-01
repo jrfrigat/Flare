@@ -10,7 +10,7 @@ namespace Flare.Guards.Tests;
 public sealed class RowStateTokenTests
 {
     private static readonly string TableCss = Read("table.css");
-    private static readonly string DataGridCss = Read("datagrid.css");
+    private static readonly string DataGridCss = CssSource.ReadCore("datagrid.css");
 
     [Fact]
     public void BothStylesheets_ReadTheSharedRowStateTokens()

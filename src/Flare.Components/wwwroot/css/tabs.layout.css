@@ -1,0 +1,245 @@
+/* ---- FillHeight: the tab set spends the height it is given instead of its content's ----
+   A tab set is a flex column, but its panels container had no share of the free space and the panel
+   itself was a plain block, so a child asking for `height: 100%` or `flex: 1` measured against
+   `auto` and collapsed to its content. The failure is worse than short: give that collapsed child
+   `overflow`, and a zero-height box with a scrollbar clips everything away.
+
+   The tab set's own share of the height is the shared `.flare-fill`; what follows is the part only a
+   tab set knows: the panels container takes the free space, `min-block-size: 0` lets it shrink below
+   its content (a flex item refuses to by default, which is what makes an inner scroller grow the page
+   instead of scrolling), and the visible panel repeats both so the chain reaches whatever the panel
+   holds. The `:not()` keeps the inactive panels hidden - `display: flex` here would otherwise outrank
+   their `display: none`. Child combinators throughout: a nested tab set inside a panel decides its
+   own fill. */
+.flare-tabs--fill > .flare-tabs__panels {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+.flare-tabs--fill > .flare-tabs__panels > .flare-tabs__panel:not(.flare-tab-panel--hidden) {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Vertical orientation */
+.flare-tabs--vertical { flex-direction: row; }
+
+.flare-tabs--vertical .flare-tabs__bar {
+  flex-basis: auto;
+  flex-direction: column;
+  border-bottom: none;
+  border-right: var(--flare-border-width) var(--flare-border-style) var(--flare-tabs-divider-color);
+  overflow-x: unset;
+  overflow-y: auto;
+  min-width: 10rem;
+}
+
+.flare-tabs--vertical .flare-tabs__tab {
+  justify-content: flex-start;
+  padding-block: var(--flare-tabs-tab-vertical-padding-block);
+  border-bottom: none;
+  border-right: var(--flare-tabs-indicator-thickness) solid transparent;
+  margin-bottom: 0;
+  border-radius: var(--flare-shape-small) 0 0 var(--flare-shape-small);
+  width: 100%;
+}
+
+.flare-tabs--vertical .flare-tabs__tab--active {
+  border-right-color: var(--flare-tabs-indicator-color);
+  background-color: var(--flare-state-selected-layer);
+}
+
+.flare-tabs--vertical .flare-tabs__panels {
+  flex: 1;
+  padding-top: 0;
+  padding-left: var(--flare-spacing-12);
+}
+
+.flare-tabs--bottom { flex-direction: column-reverse; }
+.flare-tabs--bottom .flare-tabs__bar-wrap {
+  border-bottom: none;
+  border-top: var(--flare-border-width) var(--flare-border-style) var(--flare-tabs-divider-color);
+}
+.flare-tabs--bottom .flare-tabs__tab {
+  border-bottom: none;
+  border-top: var(--flare-tabs-indicator-thickness) solid transparent;
+}
+.flare-tabs--bottom .flare-tabs__tab--active {
+  border-top-color: var(--flare-tabs-indicator-color);
+}
+.flare-tabs--bottom .flare-tabs__panels { padding-top: 0; padding-bottom: var(--flare-tabs-panel-padding-block); }
+
+.flare-tabs--vertical.flare-tabs--right { flex-direction: row-reverse; }
+.flare-tabs--vertical.flare-tabs--right .flare-tabs__bar {
+  border-right: none;
+  border-left: var(--flare-border-width) var(--flare-border-style) var(--flare-tabs-divider-color);
+}
+.flare-tabs--vertical.flare-tabs--right .flare-tabs__tab {
+  border-right: none;
+  border-left: var(--flare-tabs-indicator-thickness) solid transparent;
+  border-radius: 0 var(--flare-shape-small) var(--flare-shape-small) 0;
+}
+.flare-tabs--vertical.flare-tabs--right .flare-tabs__tab--active {
+  border-left-color: var(--flare-tabs-indicator-color);
+}
+.flare-tabs--vertical.flare-tabs--right .flare-tabs__panels {
+  padding-left: 0;
+  padding-right: var(--flare-spacing-12);
+}
+
+/* TextIndicator owns its outer-edge line through ::after in every orientation. The shared
+   bottom/vertical border model above belongs to the bordered tab variants, not to this variant. */
+.flare-tabs--text-indicator.flare-tabs--bottom .flare-tabs__tab,
+.flare-tabs--text-indicator.flare-tabs--vertical .flare-tabs__tab,
+.flare-tabs--text-indicator.flare-tabs--vertical.flare-tabs--right .flare-tabs__tab {
+  border: none;
+}
+/* The vertical active rule above fills with the generic selected layer; TextIndicator keeps its
+   own active background in vertical strips too. */
+.flare-tabs--text-indicator.flare-tabs--vertical .flare-tabs__tab--active {
+  background-color: var(--flare-tabs-active-bg);
+}
+
+.flare-tabs__label {
+  display: inline-block;
+  transform: rotate(var(--flare-tab-label-rotation, 0deg));
+  transform-origin: center;
+}
+/* 90/270 makes the label read vertically. transform:rotate keeps the original
+   (horizontal) layout box, so reserve room on the tab to avoid neighbours overlapping. */
+.flare-tabs--rotated .flare-tabs__tab {
+  min-height: 5rem;
+  align-items: center;
+  justify-content: center;
+}
+.flare-tabs--rotated .flare-tabs__label { white-space: nowrap; }
+
+/* ---- Bar-only tab sets (docking and host strips) ----
+   The same tab contract without panels: the bar wrap fills a row and the header-end zone carries
+   the host's actions. Values come from the shared tab tokens. */
+.flare-tabs--bar-only {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  flex-direction: row;
+  max-inline-size: none;
+}
+
+.flare-tabs--bar-only > .flare-tabs__bar-wrap {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+}
+
+.flare-tabs--bar-only > .flare-tabs__bar-wrap > .flare-tabs__strip {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* Fit: the bar does not scroll and has no overflow menu. The tabs share the width, their labels
+   ellipsize, and a tab that has an icon drops to the icon alone once its share is too narrow for
+   text. The compact state is written by the shared fit measurer as data-flare-tab-compact on the
+   tab button, because Blazor owns the class attribute and would drop a class written by script.
+   The label is clipped into the visually-hidden recipe rather than removed, so the accessible name
+   survives in every state. */
+.flare-tabs--fit .flare-tabs__bar-wrap {
+  flex-wrap: nowrap;
+}
+
+.flare-tabs--fit .flare-scroller__content {
+  overflow: hidden;
+}
+
+.flare-tabs--fit .flare-tabs__bar {
+  overflow: hidden;
+}
+
+.flare-tabs--fit .flare-tabs__item {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+.flare-tabs--fit .flare-tabs__tab {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+/* The icon keeps its size; the label is the part that gives way. Inline SVG, the morph wrapper and
+   the font-based providers (a span carrying .flare-icon) are all covered. */
+.flare-tabs--fit .flare-tabs__tab > :is(svg, .flare-icon, .flare-icon-morph) {
+  flex-shrink: 0;
+}
+
+.flare-tabs--fit .flare-tabs__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flare-tabs--fit .flare-tabs__tab[data-flare-tab-compact] {
+  justify-content: center;
+}
+
+.flare-tabs--fit .flare-tabs__tab[data-flare-tab-compact] .flare-tabs__label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Fold: the bar does not scroll and the tabs that do not fit fold into the trailing overflow
+   menu. The fold itself is an attribute the measurer writes; these rules only take the scroll
+   surfaces away and place the menu beside the bar (below it when the bar is vertical). */
+.flare-tabs--fold .flare-tabs__bar-wrap {
+  flex-wrap: nowrap;
+}
+
+.flare-tabs--fold .flare-scroller__content {
+  overflow: hidden;
+}
+
+.flare-tabs--fold .flare-tabs__bar {
+  overflow: hidden;
+}
+
+.flare-tabs--vertical.flare-tabs--fold .flare-scroller__content {
+  flex-direction: column;
+}
+
+.flare-tabs--fold [data-flare-tabs-hidden] {
+  display: none;
+}
+
+/* The overflow control is measured to reserve its room in the fold, so it must keep its width even
+   while the attribute hides it. */
+.flare-tabs__more {
+  flex: 0 0 auto;
+  align-self: stretch;
+  display: flex;
+}
+
+.flare-tabs__more > .flare-btn {
+  block-size: 100%;
+}
+
+.flare-tabs__overflow-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--flare-spacing-1);
+}
+
+.flare-tabs__overflow-tab {
+  justify-content: flex-start;
+  inline-size: 100%;
+}

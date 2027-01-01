@@ -1,0 +1,5 @@
+/* Built into wwwroot/css/flare-ide.css; order is the cascade order. */
+@import 'flare-ide.base.css';
+@import 'flare-ide.properties.css';
+@import 'flare-ide.docking.css';
+@import 'flare-ide.droptargets.css';

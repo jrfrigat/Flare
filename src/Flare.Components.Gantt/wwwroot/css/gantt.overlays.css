@@ -1,0 +1,241 @@
+/* Markers: a vertical line with an optional caption. */
+.flare-gantt__marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    border-left: var(--flare-gantt-marker-width, var(--flare-border-width-emphasis)) var(--flare-gantt-marker-style, var(--flare-border-style)) var(--flare-gantt-marker, var(--flare-color-error));
+    pointer-events: none;
+}
+
+.flare-gantt__marker-label {
+    position: absolute;
+    top: var(--flare-spacing-1, 0.125rem);
+    left: var(--flare-spacing-1, 0.125rem);
+    padding: 0 var(--flare-spacing-2, 0.25rem);
+    border-radius: var(--flare-shape-extra-small);
+    background: var(--flare-gantt-marker, var(--flare-color-error));
+    color: var(--flare-gantt-marker-fg, var(--flare-color-on-error));
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Links. */
+.flare-gantt__links {
+    position: absolute;
+    top: 0;
+    left: var(--_gantt-side);
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.flare-gantt__link {
+    fill: none;
+    stroke: var(--flare-gantt-link, var(--flare-color-outline));
+    stroke-width: var(--flare-gantt-link-width, var(--flare-border-width));
+    stroke-dasharray: var(--flare-gantt-link-dash, none);
+}
+
+.flare-gantt__link--critical {
+    stroke: var(--flare-gantt-critical, var(--flare-color-error));
+}
+
+.flare-gantt__arrow {
+    fill: var(--flare-gantt-link, var(--flare-color-outline));
+}
+
+/* Drop targets for an outside drag: one per row, the unit under the pointer lit by the axis script. */
+.flare-gantt__drop {
+    position: absolute;
+    inset: 0;
+}
+
+.flare-gantt__drop-unit {
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+/* While a drag is on, whatever in a track does not take the payload lets the pointer through, so a unit
+   covered by a bar or a cell still takes a payload only the units accept, and a bar takes one only bars accept. */
+.flare-gantt:has(.flare-drop-zone--candidate) .flare-gantt__track > :not(.flare-drop-zone--candidate) {
+    pointer-events: none;
+}
+
+/* A grid of outlined units is noise; the chart tints them instead and outlines only the one under the pointer. */
+.flare-gantt__drop.flare-drop-zone--candidate,
+.flare-gantt__item-drop.flare-drop-zone--candidate {
+    outline: none;
+}
+
+.flare-gantt__drop.flare-drop-zone--candidate {
+    background: var(--flare-gantt-drop-candidate, color-mix(in srgb, var(--flare-color-primary) 6%, transparent));
+}
+
+.flare-gantt__drop.flare-drop-zone--over,
+.flare-gantt__item-drop.flare-drop-zone--over {
+    outline: none;
+}
+
+.flare-gantt__drop.flare-drop-zone--over {
+    background: var(--flare-gantt-drop-row, color-mix(in srgb, var(--flare-color-primary) 10%, transparent));
+}
+
+.flare-gantt__drop.flare-drop-zone--over > .flare-gantt__drop-unit {
+    display: block;
+    background: var(--flare-gantt-drop-over, color-mix(in srgb, var(--flare-color-primary) 22%, transparent));
+    box-shadow: inset 0 0 0 var(--flare-gantt-drop-inset-ring, calc(var(--flare-border-width) * 2)) var(--flare-gantt-drop-outline, var(--flare-color-primary));
+}
+
+.flare-gantt__item-drop.flare-drop-zone--candidate .flare-gantt__bar {
+    box-shadow: 0 0 0 var(--flare-gantt-drop-candidate-ring, var(--flare-border-width)) var(--flare-gantt-drop-outline, var(--flare-color-primary));
+}
+
+.flare-gantt__item-drop.flare-drop-zone--over .flare-gantt__bar {
+    box-shadow: 0 0 0 var(--flare-gantt-drop-over-ring, calc(var(--flare-border-width) * 3)) var(--flare-gantt-drop-outline, var(--flare-color-primary));
+}
+
+/* Legend: each sample is the chart's own element for its kind, sized down, so it takes the same look. */
+.flare-gantt-legend {
+    font-family: var(--flare-gantt-font, var(--flare-typescale-body-small-font));
+    font-weight: var(--flare-gantt-font-weight, var(--flare-typescale-body-small-weight));
+    line-height: var(--flare-gantt-line-height, var(--flare-typescale-body-small-height));
+    letter-spacing: var(--flare-gantt-letter-spacing, var(--flare-typescale-body-small-spacing));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--flare-gantt-legend-gap, var(--flare-spacing-5));
+    font-size: var(--flare-gantt-legend-font-size, var(--flare-typescale-body-small-size));
+    color: var(--flare-gantt-legend-fg, var(--flare-color-on-surface-variant));
+}
+
+.flare-gantt-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--flare-spacing-2);
+}
+
+.flare-gantt-legend .flare-gantt-legend__sample {
+    position: relative;
+    inset: auto;
+    display: inline-block;
+    flex: none;
+    width: var(--flare-gantt-legend-sample-width, var(--flare-spacing-10));
+    height: var(--flare-gantt-legend-sample-height, var(--flare-spacing-5));
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* A cell sample can be the colour of the page (free time); a hairline keeps it visible. */
+.flare-gantt-legend .flare-gantt-legend__sample.flare-gantt__cell {
+    border: var(--flare-border-width) solid var(--flare-gantt-legend-sample-border, var(--flare-color-outline-variant));
+}
+
+/* A region is drawn edge to edge on the chart; in the key its own dashed border goes all the way round. */
+.flare-gantt-legend .flare-gantt-legend__sample.flare-gantt__region {
+    border: var(--flare-border-width) dashed var(--flare-gantt-region-border, var(--flare-color-primary));
+}
+
+.flare-gantt-legend .flare-gantt-legend__sample > .flare-gantt__segment {
+    inset: 0;
+    padding: 0;
+}
+
+.flare-gantt__announce {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Resizable panes: the outer box is a column with a fixed horizontal header above the stacked panel
+   scrollports. Each panel shrinks to the share written on its style, the header stays aligned with the panes,
+   and the row-header column keeps sticking to the left inside its own panel scrollport. */
+.flare-gantt--panels .flare-gantt__scroll {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: none;
+}
+
+.flare-gantt--panels .flare-gantt__header {
+    position: relative;
+    top: auto;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.flare-gantt--panels .flare-gantt__header::-webkit-scrollbar {
+    display: none;
+}
+
+.flare-gantt--panels .flare-gantt__panels {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.flare-gantt--panels .flare-gantt__panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.flare-gantt--panels .flare-gantt__panel + .flare-gantt__panel {
+    border-top: 0;
+}
+
+.flare-gantt--panels .flare-gantt__panel-header {
+    position: static;
+    flex: none;
+    width: auto;
+    max-width: none;
+    overflow: hidden;
+}
+
+.flare-gantt--panels .flare-gantt__panel-scroll {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+}
+
+/* The handle between panes reads the Gantt-level splitter tokens first and falls back to the shared splitter
+   tokens, so a theme or a page can tune the panel separator on its own. */
+.flare-gantt__panel-splitter {
+    background: var(--flare-gantt-panel-splitter-color, var(--flare-splitter-color));
+}
+
+.flare-gantt__panel-splitter.flare-splitter--vertical {
+    height: var(--flare-gantt-panel-splitter-size, var(--flare-splitter-gutter-size));
+}
+
+.flare-gantt__panel-splitter:hover,
+.flare-gantt__panel-splitter:focus-visible {
+    background: var(--flare-gantt-panel-splitter-hover-color, var(--flare-splitter-hover-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flare-gantt__toggle::before { transition: none; }
+}

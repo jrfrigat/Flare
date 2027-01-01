@@ -1,0 +1,448 @@
+
+.flare-ribbon {
+    display: flex;
+    flex-direction: column;
+}
+
+.flare-ribbon__tabs {
+    display: flex;
+    gap: var(--flare-ide-spacing-1, var(--flare-spacing-1));
+    padding: 0 var(--flare-ide-spacing-2, var(--flare-spacing-2));
+}
+
+.flare-ribbon__tab {
+    padding: var(--flare-ide-spacing-3, var(--flare-spacing-3)) var(--flare-ide-spacing-8, var(--flare-spacing-8));
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: var(--flare-ide-typescale-body-medium-size, var(--flare-typescale-body-medium-size));
+    border-radius: var(--flare-ide-shape-extra-small, var(--flare-shape-extra-small)) var(--flare-ide-shape-extra-small, var(--flare-shape-extra-small)) 0 0;
+    color: inherit;
+    transition: background var(--flare-ide-motion-duration-state-change, var(--flare-motion-duration-state-change)) var(--flare-ide-motion-easing-standard, var(--flare-motion-easing-standard));
+    font-family: var(--flare-ide-typescale-body-medium-font, var(--flare-typescale-body-medium-font));
+    font-weight: var(--flare-ide-typescale-body-medium-weight, var(--flare-typescale-body-medium-weight));
+    line-height: var(--flare-ide-typescale-body-medium-height, var(--flare-typescale-body-medium-height));
+    letter-spacing: var(--flare-ide-typescale-body-medium-spacing, var(--flare-typescale-body-medium-spacing));
+}
+
+.flare-ribbon__tab:hover {
+    background: color-mix(in srgb, var(--flare-ide-on-surface, var(--flare-color-on-surface)) calc(var(--flare-ide-state-hover-opacity, var(--flare-state-hover-opacity)) * 100%), transparent);
+}
+
+.flare-ribbon__tab--active {
+    background: var(--flare-ide-surface, var(--flare-color-surface));
+    font-weight: var(--flare-ide-typescale-label-large-weight, var(--flare-typescale-label-large-weight));
+}
+
+/* A disabled tab stays focusable (it is announced as unavailable) but looks and reacts like nothing. */
+.flare-ribbon__tab[aria-disabled="true"] {
+    opacity: var(--flare-ide-state-disabled-opacity, var(--flare-state-disabled-opacity));
+    cursor: default;
+}
+
+.flare-ribbon__tab[aria-disabled="true"]:hover {
+    background: none;
+}
+
+.flare-ribbon__commands {
+    display: flex;
+    padding: var(--flare-ide-spacing-2, var(--flare-spacing-2));
+    gap: 0;
+    min-height: var(--flare-ide-ribbon-commands-min-height, 74px);
+    align-items: stretch;
+}
+
+/* The active tab panel hosts the groups; lay them out in a row. */
+.flare-ribbon__tabpanel {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 0;
+}
+
+.flare-ribbon__group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-4, var(--flare-spacing-4));
+    border-right: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
+}
+
+.flare-ribbon__group:last-child {
+    border-right: none;
+}
+
+.flare-ribbon__group-content {
+    display: flex;
+    gap: var(--flare-ide-spacing-1, var(--flare-spacing-1));
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Each ribbon button is wrapped in a FlareTooltip; that wrapper is the flex item. Center small
+   (icon) buttons vertically; let large (icon + label) buttons fill the group height. */
+/* Every command wrapper stretches to the full group height so small (icon-only) and large
+   (icon + label) buttons share one height and never float at different vertical offsets. */
+.flare-ribbon__group-content > .flare-tooltip {
+    display: flex;
+    align-self: stretch;
+}
+
+/* Dropdown commands (FlareRibbonDropdown) nest the button inside a FlareMenu activator; carry the
+   full height through those wrappers so a dropdown matches the plain buttons beside it. */
+.flare-ribbon__group-content .flare-menu,
+.flare-ribbon__group-content .flare-menu__activator {
+    height: 100%;
+}
+
+.flare-ribbon__group-label {
+    font-size: var(--flare-ide-typescale-label-small-size, var(--flare-typescale-label-small-size));
+    color: var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant));
+    margin-top: var(--flare-ide-spacing-2, var(--flare-spacing-2));
+    text-align: center;
+    font-family: var(--flare-ide-typescale-label-small-font, var(--flare-typescale-label-small-font));
+    font-weight: var(--flare-ide-typescale-label-small-weight, var(--flare-typescale-label-small-weight));
+    line-height: var(--flare-ide-typescale-label-small-height, var(--flare-typescale-label-small-height));
+    letter-spacing: var(--flare-ide-typescale-label-small-spacing, var(--flare-typescale-label-small-spacing));
+}
+
+.flare-ribbon__button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Compress the base FlareButton chrome and let every command fill the group height, so all
+   buttons share one height instead of floating at their own intrinsic sizes. */
+.flare-ribbon__commands .flare-ribbon__button {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-3, var(--flare-spacing-3));
+    gap: var(--flare-ide-spacing-1, var(--flare-spacing-1));
+    border-radius: var(--flare-ide-shape-extra-small, var(--flare-shape-extra-small));
+}
+
+.flare-ribbon__commands .flare-ribbon__button--large {
+    min-width: var(--flare-ide-ribbon-large-button-min-width, 60px);
+    height: 100%;
+    padding: var(--flare-ide-spacing-3, var(--flare-spacing-3)) var(--flare-ide-spacing-4, var(--flare-spacing-4));
+}
+
+.flare-ribbon__button .flare-icon {
+    font-size: var(--flare-ide-ribbon-icon-size, var(--flare-spacing-10));
+}
+
+.flare-ribbon__button--large .flare-icon {
+    font-size: var(--flare-ide-ribbon-large-icon-size, var(--flare-spacing-12));
+}
+
+/* Large commands stack the icon over the label. FlareButton wraps the icon + label spans in a
+   single .flare-btn__label, so the column direction has to live on that wrapper, not the button. */
+.flare-ribbon__button--large .flare-btn__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The dropdown caret is a small affordance, not a primary icon - keep it from inheriting the large
+   icon size (which would inflate the label line and make a dropdown row taller than its neighbours). */
+.flare-ribbon__button .flare-ribbon__caret,
+.flare-ribbon__button--large .flare-ribbon__caret {
+    font-size: var(--flare-ide-typescale-body-small-size, var(--flare-typescale-body-small-size));
+}
+
+.flare-ribbon__button-label {
+    font-size: var(--flare-ide-typescale-label-small-size, var(--flare-typescale-label-small-size));
+    margin-top: var(--flare-ide-spacing-1, var(--flare-spacing-1));
+    line-height: 1.1;
+    white-space: nowrap;
+    font-family: var(--flare-ide-typescale-label-small-font, var(--flare-typescale-label-small-font));
+    font-weight: var(--flare-ide-typescale-label-small-weight, var(--flare-typescale-label-small-weight));
+    letter-spacing: var(--flare-ide-typescale-label-small-spacing, var(--flare-typescale-label-small-spacing));
+}
+
+.flare-ribbon--collapsed .flare-ribbon__commands {
+    display: none;
+}
+
+.flare-ribbon__separator {
+    align-self: stretch;
+    width: var(--flare-ide-ribbon-separator-width, var(--flare-border-width));
+    margin: var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-3, var(--flare-spacing-3));
+    background: var(--flare-ide-outline-variant, var(--flare-color-outline-variant));
+}
+
+.flare-ribbon__caret {
+    font-size: var(--flare-ide-ribbon-caret-size, var(--flare-spacing-8));
+    vertical-align: middle;
+}
+
+.flare-toolpanel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    /* A tool window is a surface of its own. The neutral variant is the role the IDE chrome uses,
+       so the panel and its header read as one window under every theme. */
+    background: var(--flare-ide-surface-variant, var(--flare-color-surface-variant));
+}
+
+/* The panel's author display rule outranks the user-agent [hidden] rule, so a host that hides a
+   panel with the hidden attribute needs a declaration here to actually remove it from the layout. */
+.flare-toolpanel[hidden] {
+    display: none;
+}
+
+.flare-toolpanel__header {
+    display: flex;
+    align-items: center;
+    gap: var(--flare-ide-spacing-2, var(--flare-spacing-2));
+    padding: var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-4, var(--flare-spacing-4));
+    min-height: var(--flare-ide-tool-header-height, 28px);
+    background: var(--flare-ide-tool-header-bg, transparent);
+}
+
+.flare-toolpanel__title {
+    font-size: var(--flare-ide-typescale-body-small-size, var(--flare-typescale-body-small-size));
+    font-weight: var(--flare-ide-typescale-label-small-weight, var(--flare-typescale-label-small-weight));
+    text-transform: uppercase;
+    letter-spacing: var(--flare-ide-toolpanel-title-tracking, calc(var(--flare-typescale-body-small-size) * 0.02));
+    flex: 1;
+    font-family: var(--flare-ide-typescale-body-small-font, var(--flare-typescale-body-small-font));
+    line-height: var(--flare-ide-typescale-body-small-height, var(--flare-typescale-body-small-height));
+}
+
+.flare-toolpanel__toolbar {
+    display: flex;
+    gap: var(--flare-ide-spacing-1, var(--flare-spacing-1));
+}
+
+.flare-toolpanel__content {
+    flex: 1;
+    overflow: auto;
+    padding: var(--flare-ide-spacing-2, var(--flare-spacing-2));
+}
+
+.flare-toolpanel--collapsed .flare-toolpanel__content {
+    display: none;
+}
+
+.flare-toolpanel--collapsed .flare-toolpanel__title {
+    display: none;
+}
+
+.flare-toolpanel--collapsed .flare-toolpanel__toolbar {
+    display: none;
+}
+
+.flare-statusbar {
+    display: flex;
+    align-items: center;
+    padding: var(--flare-ide-statusbar-padding, 0 var(--flare-ide-spacing-6, var(--flare-spacing-6)));
+    background: var(--flare-ide-statusbar-surface, var(--flare-ide-statusbar-bg, transparent));
+    color: var(--flare-ide-statusbar-color, inherit);
+    font-size: var(--flare-ide-typescale-body-medium-size, var(--flare-typescale-body-medium-size));
+    min-height: var(--flare-ide-statusbar-height, 24px);
+    font-family: var(--flare-ide-typescale-body-medium-font, var(--flare-typescale-body-medium-font));
+    font-weight: var(--flare-ide-typescale-body-medium-weight, var(--flare-typescale-body-medium-weight));
+    line-height: var(--flare-ide-typescale-body-medium-height, var(--flare-typescale-body-medium-height));
+    letter-spacing: var(--flare-ide-typescale-body-medium-spacing, var(--flare-typescale-body-medium-spacing));
+}
+
+.flare-statusbar__left,
+.flare-statusbar__center,
+.flare-statusbar__right {
+    display: flex;
+    align-items: center;
+    gap: var(--flare-ide-statusbar-gap, var(--flare-ide-spacing-4, var(--flare-spacing-4)));
+}
+
+.flare-statusbar__left {
+    flex: 1;
+}
+
+.flare-statusbar__center {
+    flex-shrink: 0;
+}
+
+.flare-statusbar__right {
+    flex: 1;
+    justify-content: flex-end;
+}
+
+/* Ordinary commands take their paint from the IDE surface. Dialogs and free-content overlays
+   have their own action hierarchy even when opened from inside a tool panel. */
+@scope (.flare-menubar, [role="toolbar"], .flare-ribbon__commands, .flare-toolpanel,
+        .flare-editor-breadcrumb-bar__actions, .flare-dock__header)
+    to (.flare-dialog, .flare-popover__paper, .flare-menu__panel[role="group"]) {
+    :is(.flare-btn--text, .flare-btn--filled, .flare-btn--default):where(:not(:disabled, [aria-disabled="true"], [aria-pressed])) {
+        --_flare-btn-command-content: var(--flare-ide-on-surface, var(--flare-color-on-surface));
+        --_flare-btn-command-container: var(--flare-color-surface-container-high);
+    }
+}
+
+.flare-menubar {
+    display: flex;
+    align-items: center;
+    gap: var(--flare-ide-menubar-gap, var(--flare-spacing-1));
+    padding: 0 var(--flare-ide-spacing-2, var(--flare-spacing-2));
+    min-block-size: var(--flare-ide-menubar-height, 28px);
+    background: var(--flare-ide-menubar-bg, transparent);
+}
+
+/* While a menu is open the bar renders one shared backdrop. Raising the bar's own menus above it keeps
+   every other title clickable: the next click switches menus instead of being swallowed by the
+   backdrop and needing a second click. A descendant selector keeps a title wrapped in a layout element
+   clickable too. */
+.flare-menubar--open .flare-menu {
+    position: relative;
+    z-index: calc(var(--flare-z-dropdown) + 1);
+}
+
+.flare-qat {
+    display: flex;
+    align-items: center;
+    gap: var(--flare-ide-spacing-1, var(--flare-spacing-1));
+    padding: var(--flare-ide-spacing-1, var(--flare-spacing-1)) var(--flare-ide-spacing-3, var(--flare-spacing-3));
+}
+
+.flare-toolbar {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    box-sizing: border-box;
+    gap: var(--flare-ide-toolbar-gap, var(--flare-ide-spacing-2, var(--flare-spacing-2)));
+    padding: var(--flare-ide-toolbar-padding, var(--flare-ide-spacing-2, var(--flare-spacing-2)) var(--flare-ide-spacing-4, var(--flare-spacing-4)));
+    /* External breathing room, not the inner padding: a host that stacks menu, command rows and tabs
+       gets a gap around each row without a local margin. The theme's spacing step supplies it. */
+    margin-block: var(--flare-ide-toolbar-margin-block, var(--flare-spacing-2));
+    min-height: var(--flare-ide-toolbar-height, 36px);
+    flex-wrap: wrap;
+    background: var(--flare-ide-toolbar-surface, var(--flare-ide-commandbar-bg, transparent));
+    /* No edge of its own: the toolbar sits between chrome rows that already carry their separators,
+       and a second line read as a rule across the whole shell. --flare-ide-toolbar-edge-color stays
+       public for hosts that paint their own chrome; the group borders below are the visible dividers. */
+}
+
+.flare-toolbar--dense {
+    gap: var(--flare-ide-toolbar-dense-gap, var(--flare-ide-spacing-1, var(--flare-spacing-1)));
+    padding: var(--flare-ide-toolbar-dense-padding, var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-spacing-2, var(--flare-spacing-2)));
+    min-height: var(--flare-ide-toolbar-dense-height, 28px);
+}
+
+/* The drop zone is the ordered list of groups, not a second toolbar row. */
+.flare-toolbar > .flare-drag-context > .flare-drop-zone {
+    display: contents;
+}
+
+.flare-toolbar .flare-btn--icon-only.flare-btn--xs {
+    --_flare-btn-height: var(--flare-ide-toolbar-icon-button-size, var(--flare-btn-icon-only-size-xs));
+    --_flare-icon-size: var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs));
+}
+
+/* The narrow and wide icon-only variants derive their width from the glyph and their own side space,
+   so they follow the toolbar glyph size instead of the base XS glyph size. */
+.flare-toolbar .flare-btn--icon-only--narrow.flare-btn--xs {
+    width: calc(var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs)) + 2 * var(--flare-btn-icon-only-narrow-space-xs));
+}
+
+.flare-toolbar .flare-btn--icon-only--wide.flare-btn--xs {
+    width: calc(var(--flare-ide-toolbar-icon-size, var(--flare-btn-icon-only-icon-size-xs)) + 2 * var(--flare-btn-icon-only-wide-space-xs));
+}
+
+/* A group can carry its own surface so a theme can paint the command-bar fill per group and leave the
+   toolbar's backdrop visible in the gaps between them. */
+.flare-toolbar__group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    background: var(--flare-ide-toolbar-group-surface, var(--flare-color-surface));
+    gap: var(--flare-ide-toolbar-group-gap, var(--flare-ide-spacing-1, var(--flare-spacing-1)));
+    padding: var(--flare-ide-toolbar-group-padding, var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-spacing-1, var(--flare-spacing-1)));
+    border: var(--flare-ide-toolbar-group-border-width, var(--flare-ide-border-width, var(--flare-border-width))) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-toolbar-edge-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
+    border-radius: var(--flare-ide-shape-small, var(--flare-shape-small));
+}
+
+.flare-toolbar__group:has(> .flare-menu > .flare-menu__activator > .flare-toolbar__handle) {
+    padding-inline-start: 0;
+}
+
+/* Editor breadcrumb/toolbar row: the chrome strip under the document tabs. Its height comes from the
+   components it hosts and the theme's typography; the host fills the leading slot with
+   FlareEditorBreadcrumbSegment items and the trailing slot with commands. Every colour and metric is
+   a public hook so a theme can restyle the row. */
+.flare-editor-breadcrumb-bar {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    border-block: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-breadcrumb-edge-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
+    background: var(--flare-ide-breadcrumb-surface, var(--flare-ide-surface, var(--flare-color-surface)));
+    color: var(--flare-ide-breadcrumb-color, var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant)));
+    font-size: var(--flare-ide-typescale-body-small-size, var(--flare-typescale-body-small-size));
+    font-family: var(--flare-ide-typescale-body-small-font, var(--flare-typescale-body-small-font));
+    font-weight: var(--flare-ide-typescale-body-small-weight, var(--flare-typescale-body-small-weight));
+    line-height: var(--flare-ide-typescale-body-small-height, var(--flare-typescale-body-small-height));
+    letter-spacing: var(--flare-ide-typescale-body-small-spacing, var(--flare-typescale-body-small-spacing));
+}
+
+.flare-editor-breadcrumb-bar__breadcrumb {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    min-inline-size: 0;
+    padding-inline: var(--flare-ide-breadcrumb-bar-padding, var(--flare-ide-spacing-2, var(--flare-spacing-2)));
+    overflow: hidden;
+}
+
+/* The action area is its own surface, so the host's commands read as a distinct block at the end of
+   the row. The row grows if a command is taller than the measured strip rather than clipping it. */
+.flare-editor-breadcrumb-bar__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--flare-ide-breadcrumb-actions-gap, var(--flare-ide-spacing-1, var(--flare-spacing-1)));
+    padding-inline: var(--flare-ide-breadcrumb-actions-padding, var(--flare-ide-spacing-2, var(--flare-spacing-2)));
+    background: var(--flare-ide-breadcrumb-actions-surface, var(--flare-ide-surface-variant, var(--flare-color-surface-variant)));
+}
+
+/* A text command in the action area is chrome, not an accent action. A bare action icon takes the
+   row's icon size instead of the generic title-large default; icons inside a host button keep the
+   button's own sizing. */
+.flare-editor-breadcrumb-bar__actions .flare-btn--text {
+    color: var(--flare-ide-breadcrumb-color, var(--flare-ide-on-surface-variant, var(--flare-color-on-surface-variant)));
+}
+
+.flare-editor-breadcrumb-bar__actions > .flare-icon {
+    font-size: var(--flare-ide-breadcrumb-icon-size, var(--flare-spacing-8));
+}
+
+.flare-editor-breadcrumb-bar__segment {
+    display: flex;
+    align-items: stretch;
+    min-inline-size: 0;
+    background: transparent;
+    transition: background var(--flare-ide-motion-duration-state-change, var(--flare-motion-duration-state-change)) var(--flare-ide-motion-easing-standard, var(--flare-motion-easing-standard));
+}
+
+/* The measured 1px separator sits between neighbouring segments, not before the first one. */
+.flare-editor-breadcrumb-bar__segment + .flare-editor-breadcrumb-bar__segment {
+    border-inline-start: var(--flare-ide-border-width, var(--flare-border-width)) var(--flare-ide-border-style, var(--flare-border-style)) var(--flare-ide-breadcrumb-separator-color, var(--flare-ide-outline-variant, var(--flare-color-outline-variant)));
+}
+
+.flare-editor-breadcrumb-bar__segment:hover {
+    background: color-mix(in srgb, var(--flare-ide-on-surface, var(--flare-color-on-surface)) calc(var(--flare-ide-state-hover-opacity, var(--flare-state-hover-opacity)) * 100%), transparent);
+}
+
+.flare-editor-breadcrumb-bar__segment--active,
+.flare-editor-breadcrumb-bar__segment--active:hover {
+    background: var(--flare-ide-breadcrumb-active-surface, var(--flare-ide-editor-bg, var(--flare-ide-surface, var(--flare-color-surface))));
+    color: var(--flare-ide-breadcrumb-active-color, var(--flare-color-on-surface));
+}

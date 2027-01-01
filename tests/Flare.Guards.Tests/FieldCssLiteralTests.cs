@@ -33,7 +33,7 @@ public sealed class FieldCssLiteralTests
         {
             var path = Path.Combine(cssDir, name);
             Assert.True(File.Exists(path), "Missing field/button stylesheet: " + name);
-            var css = WithoutVars(StripComments(File.ReadAllText(path)));
+            var css = WithoutVars(StripComments(CssSource.ReadCore(name)));
 
             foreach (Match m in Length.Matches(css))
                 if (double.Parse(m.Groups["n"].Value, CultureInfo.InvariantCulture) != 0)

@@ -14,7 +14,7 @@ namespace Flare.Guards.Tests;
 /// </summary>
 public sealed class DataGridContainerTokenTests
 {
-    private static readonly string DataGridCss = Read("datagrid.css");
+    private static readonly string DataGridCss = CssSource.ReadCore("datagrid.css");
     private static readonly string TableCss = Read("table.css");
 
     // The single vertical divider both the header and the body paint inside the trailing edge of a cell.

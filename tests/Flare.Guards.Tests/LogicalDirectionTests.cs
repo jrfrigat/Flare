@@ -12,7 +12,7 @@ public sealed class LogicalDirectionTests
     // Files whose inline-direction geometry is load-bearing. Kept explicit rather than repo-wide:
     // a physical offset is legitimate in plenty of places (a decorative corner, an LTR-only glyph),
     // so this guard covers the components whose ends carry meaning.
-    private static readonly string[] Guarded = ["progress.css", "meter.css", "slider.css"];
+    private static readonly string[] Guarded = ["progress.css", "meter.css", "slider.css", "slider.range.css"];
 
     private static readonly string[] Physical =
     [

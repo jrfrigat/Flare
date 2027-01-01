@@ -1,0 +1,277 @@
+/* Banded multi-row composite: each record spans several rows; cells align across the table */
+.flare-datagrid__th--composite,
+.flare-datagrid__td--composite {
+    border-inline-end: var(--flare-border-divider);
+}
+.flare-datagrid__row--record > td {
+    border-bottom: var(--flare-border-divider);
+}
+/* Heavier separator at the start of each record */
+.flare-datagrid__row--record-first > td,
+.flare-datagrid__row--record-first > th {
+    border-top: var(--flare-datagrid-record-divider-width) solid var(--flare-color-outline-variant);
+}
+.flare-datagrid__table tbody > .flare-datagrid__row--record-first:first-child > td {
+    border-top: 0;
+}
+/* Per-field inline filter inside a composite sub-header */
+.flare-datagrid__composite-filter {
+    margin-top: var(--flare-spacing-2);
+    font-weight: 400;
+    cursor: auto;
+}
+
+/* Column band header (groups leaf columns under a shared title) */
+.flare-datagrid__th--band {
+    text-align: center;
+    font-weight: var(--flare-table-header-weight);
+    border-bottom: var(--flare-border-divider);
+}
+
+/* Reorderable rows (drag-and-drop) */
+
+/* Frozen / sticky columns. With frozen columns the table grows to its natural width
+   (instead of compressing to 100%) so it scrolls horizontally and the sticky columns
+   have content to pin over. Per-cell `left` offsets are set by JS (updateFrozenOffsets). */
+.flare-datagrid__table--scroll-x {
+  width: max-content;
+  min-width: 100%;
+}
+
+/* The exact sum is written inline by the component; it must also win over the scroll-x minimum. */
+.flare-datagrid__table--widths-exact {
+  min-width: 0;
+}
+
+/* Fixed layout takes every column width from the header, so a label wider than its column is cut
+   with an ellipsis instead of spilling into the next one. Only the plain label is cut: the sort,
+   resize and filter affordances stay visible, and the label takes whatever room they leave. A table
+   whose every visible column declares a plain Width also takes exactly their sum, written as an
+   inline calc() width by the component; the spare part of the wrapper stays empty, painted as grid
+   surface by the wrapper rule. */
+.flare-datagrid__table--fixed .flare-datagrid__th-label {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flare-datagrid__th--frozen,
+.flare-datagrid__td--frozen {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: var(--flare-color-surface-container);
+}
+
+.flare-datagrid__th--frozen {
+  z-index: 3;
+  background-color: var(--flare-color-surface-container-high);
+}
+
+.flare-datagrid__th--frozen-right,
+.flare-datagrid__td--frozen-right {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background-color: var(--flare-color-surface-container);
+}
+
+.flare-datagrid__th--frozen-right {
+  z-index: 3;
+  background-color: var(--flare-color-surface-container-high);
+}
+
+/* A frozen cell is the one place the row's hover cannot reach it: the cell needs an opaque background
+   of its own (it is sticky, and the rows scrolling underneath would otherwise read straight through
+   it), and that background paints above the row's. So the column would sit unlit while the rest of
+   its row highlighted.
+
+   It gets the layer instead - and unlike an ordinary cell it can take one without any new stacking
+   context to trap a popover, because `position: sticky` with a z-index already made it one. That is
+   also why `inset: 0` needs no `position: relative` here. */
+.flare-datagrid__td--frozen::before,
+.flare-datagrid__td--frozen-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
+}
+
+/* Selected and editing rows are excluded here rather than switched off below: a rule that turns the
+   layer back off has to out-specify the one that turned it on, and `--selected:hover` is a class
+   short of that. Both states paint their own opaque tint on the cells, so the row's hover does not
+   show through them - and the frozen column has to agree with the rest of its row. */
+.flare-datagrid--hoverable .flare-datagrid__row:hover:not(.flare-datagrid__row--selected):not(.flare-datagrid__row--editing) > .flare-datagrid__td--frozen::before,
+.flare-datagrid--hoverable .flare-datagrid__row:hover:not(.flare-datagrid__row--selected):not(.flare-datagrid__row--editing) > .flare-datagrid__td--frozen-right::before {
+  background: var(--flare-state-hover-layer);
+  opacity: 1;
+}
+
+/* Expandable row detail */
+.flare-datagrid__detail-toggle-th {
+  width: 3rem;
+}
+
+.flare-datagrid__detail-toggle {
+  width: 3rem;
+  text-align: center;
+  padding: var(--flare-spacing-2);
+}
+
+.flare-datagrid__detail-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--flare-color-on-surface-variant);
+  padding: var(--flare-spacing-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--flare-shape-full);
+  line-height: 1;
+}
+
+/* State layer for the grid's interactive CHROME - the detail toggle, the column-picker rows, the
+   filter trigger and the filter menu's checkboxes. Their hover was computed here as
+   `color-mix(on-surface x hover-opacity, ...)`, i.e. core deciding what hover MEANS for every theme;
+   the theme now names the paint. It sits under the content at z-index -1, so the host needs its own
+   stacking context - see tabs.css for the reasoning.
+
+   The grid's ROWS are not here and do not need to be: a row can carry the theme's paint as its own
+   background, so it takes no layer and no stacking context at all (see the hover rule near the top of
+   this file). Only the frozen column, whose opaque cells paint above the row, needs one. */
+.flare-datagrid__detail-btn,
+.flare-datagrid__column-picker-item,
+.flare-datagrid__filter-trigger,
+.flare-datagrid__filter-menu-list .flare-checkbox {
+  position: relative;
+  z-index: 0;
+}
+
+.flare-datagrid__detail-btn::before,
+.flare-datagrid__column-picker-item::before,
+.flare-datagrid__filter-trigger::before,
+.flare-datagrid__filter-menu-list .flare-checkbox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
+}
+
+.flare-datagrid__detail-btn:hover::before {
+  background: var(--flare-state-hover-layer);
+  opacity: 1;
+}
+
+.flare-datagrid__detail-btn > .flare-icon {
+  font-size: var(--flare-datagrid-detail-icon-size);
+}
+
+/* Batch-edit selection count in the toolbar. Text style comes from the shared supporting-text rule (input.css). */
+
+/* Tree-mode expand/collapse toggle in the first cell. */
+.flare-datagrid__tree-toggle {
+  font-size: var(--flare-datagrid-tree-toggle-size);
+  cursor: pointer;
+  margin-right: var(--flare-spacing-2);
+  vertical-align: middle;
+}
+/* The toggle is a clickable wrapper around the built-in SVG icon; size the icon itself. */
+.flare-datagrid__tree-toggle .flare-icon {
+  font-size: var(--flare-datagrid-tree-toggle-size);
+}
+
+/* Scroll-extent spacer rows above and below the rendered virtual window; the height is inline.
+   Transparent top and bottom borders match the cell divider so border-collapse gives the first
+   and last rendered rows the same height as interior rows; a borderless spacer made them half a
+   pixel shorter, and every window shift lost that half pixel from the measured scroll extent. */
+.flare-datagrid__virtual-spacer {
+  padding: 0;
+  border: 0;
+  border-block: var(--flare-border-width) solid transparent;
+}
+
+/* Infinite-scroll IntersectionObserver sentinel (visually collapsed). */
+.flare-datagrid__sentinel-cell {
+  padding: 0;
+  border: 0;
+  height: 1px;
+}
+
+.flare-datagrid__sentinel {
+  height: 1px;
+}
+
+/* Material-symbol icon sized for toolbar/leading-icon button slots. */
+.flare-datagrid__btn-icon {
+  font-size: var(--flare-datagrid-btn-icon-size);
+}
+
+/* Small close ("x") icon in filter-builder rows/groups. */
+.flare-datagrid__close-icon {
+  font-size: var(--flare-datagrid-close-icon-size);
+}
+
+/* Flexible spacer that pushes following toolbar actions to the end. */
+.flare-datagrid__spacer {
+  flex: 1 1 auto;
+}
+
+.flare-datagrid__detail-row {
+  background-color: var(--flare-color-surface-container-low);
+}
+
+.flare-datagrid__detail-cell {
+  padding: var(--flare-spacing-8) var(--flare-spacing-12);
+}
+
+/* Inline edit */
+.flare-datagrid__th--edit-actions,
+.flare-datagrid__td--edit-actions {
+  width: 5.5rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* An editor fills its cell without taking part in the table's width calculation. Auto table layout
+   otherwise measures the editor's intrinsic width and redistributes every column the moment a row
+   enters edit mode; size containment on the inline axis makes the wrapper contribute no width. */
+.flare-datagrid__edit-input {
+  contain: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* The editor contributes no inline width, so the display cell stays in the cell as a hidden
+   zero-height block: its text is what the automatic table layout measures for this column, and
+   without it the column - and every column measured alongside it - shrank on entering edit mode. */
+.flare-datagrid__edit-sizing {
+  display: block;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.flare-datagrid__edit-input > .flare-input {
+  inline-size: 100%;
+}
+
+.flare-datagrid__row--editing .flare-datagrid__td {
+  background: var(--flare-datagrid-editing-bg);
+}
+
+.flare-datagrid__cell--edit {
+  padding: var(--flare-spacing-3) var(--flare-spacing-4);
+}

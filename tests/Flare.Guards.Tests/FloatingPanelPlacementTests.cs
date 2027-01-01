@@ -38,7 +38,7 @@ public class FloatingPanelPlacementTests
     [MemberData(nameof(Panels))]
     public void RestingPlacement_StepsAsideOnceTheEngineHasPlacedThePanel(string file, string panelClass)
     {
-        var css = StripComments(File.ReadAllText(Path.Combine(CssDir, file)));
+        var css = StripComments(CssSource.ReadCore(file));
 
         foreach (var (selectors, body) in Rules(css))
         {

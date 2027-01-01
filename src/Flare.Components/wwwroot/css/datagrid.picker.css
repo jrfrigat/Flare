@@ -1,0 +1,229 @@
+/* Column picker */
+.flare-datagrid__toolbar-end {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-4);
+}
+
+.flare-datagrid__column-picker-wrap {
+  position: relative;
+}
+
+/* Resting form only - the placement engine takes over the moment the picker opens, and `right` is one
+   of the two edges it cannot override. See FloatingPanelPlacementTests. */
+.flare-datagrid__column-picker:not([data-flare-placed]) {
+  right: 0;
+  top: calc(100% + 4px);
+}
+
+.flare-datagrid__column-picker {
+  position: absolute;
+  background: var(--flare-color-surface);
+  border: var(--flare-border-outline);
+  border-radius: var(--flare-shape-small);
+  padding: var(--flare-spacing-4);
+  min-width: var(--flare-datagrid-column-picker-min-width);
+  z-index: 10;
+  display: none;
+  box-shadow: var(--flare-elevation-2);
+  max-height: var(--flare-datagrid-column-picker-max-height);
+  overflow-y: auto;
+}
+
+.flare-datagrid__column-picker--open {
+  display: block;
+}
+
+.flare-datagrid__column-picker-item {
+  display: flex;
+  align-items: center;
+  gap: var(--flare-spacing-4);
+  padding: var(--flare-spacing-2) var(--flare-spacing-4);
+  cursor: pointer;
+  border-radius: var(--flare-shape-extra-small);
+  font-size: var(--flare-typescale-body-small-size);
+  color: var(--flare-color-on-surface);
+  user-select: none;
+}
+
+.flare-datagrid__column-picker-item:hover::before {
+  background: var(--flare-state-hover-layer);
+  opacity: 1;
+}
+
+/* Menu filter (FilterMode.Menu): per-column trigger button + popover panel. The trigger and its
+   popup live in one widget root, which is what the popup's outside-click dismissal measures:
+   a pointer-down on the trigger is inside the widget and only toggles the menu. */
+.flare-datagrid__filter-widget {
+  display: inline-flex;
+  align-items: center;
+  /* The heading's casing must not reach the popup: the widget sits inside the th, so an uppercase
+     heading would transform the value labels and the text the user types. The menu label sets its
+     own uppercase. */
+  text-transform: none;
+}
+
+.flare-datagrid__filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--flare-shape-full);
+  background: transparent;
+  color: var(--flare-color-on-surface-variant);
+  cursor: pointer;
+  transition: background var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard),
+              color var(--flare-motion-duration-state-change) var(--flare-motion-easing-standard);
+}
+
+.flare-datagrid__filter-trigger > .flare-icon { font-size: var(--flare-datagrid-filter-icon-size); }
+
+.flare-datagrid__filter-trigger:hover::before {
+  background: var(--flare-state-hover-layer);
+  opacity: 1;
+}
+
+.flare-datagrid__filter-trigger:hover { color: var(--flare-color-on-surface); }
+
+.flare-datagrid__filter-trigger--active {
+  color: var(--flare-color-primary);
+}
+
+/* Placed and raised into the top layer by the placement engine (see FlareDataGrid.OnAfterRenderAsync):
+   the panel is taller than most grids and drops from the header into the body, so the grid's own scroll
+   container and any card around it used to cut off the end of it - which is where the actions row is.
+   The rules below are what the panel looks like and where it rests for the frame before the engine
+   places it; `left` rather than `inset-inline-start` because the engine writes `left` inline, and in RTL
+   the logical property would resolve to `right` and leave the box constrained from both sides.
+   The height cap is not about clipping: a filter list longer than the screen has to scroll somewhere,
+   and the panel is the right place, so the actions row stays reachable. */
+.flare-datagrid__filter-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--flare-spacing-4);
+  min-width: 13rem;
+  min-block-size: 6rem;
+  max-inline-size: calc(100vw - var(--flare-overlay-viewport-inset-compact));
+  max-block-size: calc(100dvh - var(--flare-overlay-viewport-inset-compact));
+  /* The shared panel resize gesture owns the grip. The panel must not scroll - the value list is the
+     scroller - or the absolutely positioned grip would travel with the content. */
+  overflow: hidden;
+  padding: var(--flare-spacing-6);
+  background: var(--flare-color-surface-container);
+  border: var(--flare-border-divider);
+  border-radius: var(--flare-shape-small);
+  box-shadow: var(--flare-elevation-2);
+  text-align: start;
+  white-space: normal;
+  cursor: default;
+  font-weight: var(--flare-typescale-body-medium-weight);
+  color: var(--flare-color-on-surface);
+}
+
+/* A user-chosen height gives the value checklist the extra room: it takes what the fixed controls
+   leave instead of staying at its 11rem default. */
+.flare-datagrid__filter-menu--sized {
+  /* The panel does not scroll (the grip stays on its corner), so the minimum must fit the fixed
+     controls; only the value list may collapse. */
+  min-block-size: 20rem;
+}
+
+.flare-datagrid__filter-menu--sized > :not(.flare-datagrid__filter-menu-list) {
+  flex: 0 0 auto;
+}
+
+.flare-datagrid__filter-menu--sized .flare-datagrid__filter-menu-list {
+  flex: 1 1 auto;
+  max-height: none;
+  min-block-size: 0;
+}
+
+/* The filter popup's grip for the shared panel resize gesture. The panel is positioned (absolute
+   before placement, fixed after), so the grip stays on its bottom-right corner. */
+.flare-datagrid__filter-resizer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  inline-size: var(--flare-spacing-8);
+  block-size: var(--flare-spacing-8);
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, var(--flare-color-outline) 50%);
+  opacity: 0.6;
+  touch-action: none;
+  border-bottom-right-radius: var(--flare-shape-small);
+}
+
+.flare-datagrid__filter-menu-label {
+  font-family: var(--flare-typescale-label-small-font);
+  font-size: var(--flare-typescale-label-small-size);
+  font-weight: var(--flare-typescale-label-large-weight);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--flare-color-on-surface-variant);
+}
+
+.flare-datagrid__filter-menu-field { display: block; }
+
+/* One operator in a select: the icon column and the label share a line in the list and in the
+   closed field, so "equals" and "greater than" read apart at a glance. */
+.flare-datagrid__filter-op {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--flare-spacing-3);
+  min-width: 0;
+}
+
+/* Excel-style value checklist inside the menu filter. The outer box keeps the border and pins the
+   select-all row; only the values scroll, so "all values" stays reachable however long the list is.
+   The scroller is also what the Virtualize component measures, so the panel mounts a window of rows
+   rather than every distinct value at once. */
+.flare-datagrid__filter-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flare-spacing-1);
+  min-height: 0;
+  max-height: var(--flare-datagrid-filter-menu-list-max-height);
+  padding: var(--flare-spacing-1);
+  border: var(--flare-border-divider);
+  border-radius: var(--flare-shape-extra-small);
+}
+
+.flare-datagrid__filter-menu-list-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flare-spacing-1);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.flare-datagrid__filter-menu-list .flare-checkbox {
+  padding: var(--flare-spacing-1) var(--flare-spacing-2);
+  border-radius: var(--flare-shape-extra-small);
+}
+
+.flare-datagrid__filter-menu-list .flare-checkbox:hover::before {
+  background: var(--flare-state-hover-layer);
+  opacity: 1;
+}
+
+.flare-datagrid__filter-menu-divider {
+  height: 1px;
+  background: var(--flare-color-outline-variant);
+  margin: var(--flare-spacing-1) 0;
+}
+
+.flare-datagrid__filter-menu-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--flare-spacing-4);
+  margin-top: var(--flare-spacing-2);
+}
