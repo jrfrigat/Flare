@@ -59,6 +59,9 @@ jobs:
             **/obj/Release/**
             src/Flare.Theme.*/wwwroot/css/components.css
             src/Flare.Components/wwwroot/css/flare-components.css
+            src/Flare.Components.Gantt/wwwroot/css/gantt.css
+            src/Flare.Components.IDE/wwwroot/css/flare-ide.css
+            src/Flare.Components.LikeC4/wwwroot/css/likec4.css
           if-no-files-found: error
           retention-days: 1
 

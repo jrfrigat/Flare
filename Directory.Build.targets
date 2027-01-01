@@ -163,7 +163,7 @@
        The bundle is written into wwwroot, not into obj: a static web asset's public path is derived from
        where it sits under wwwroot, and a file generated elsewhere and linked in is registered by the SDK
        but served empty. It is git-ignored. -->
-  <Target Name="FlareBundleCss" BeforeTargets="ResolveStaticWebAssetsInputs;BeforeBuild"
+  <Target Name="FlareBundleCss" BeforeTargets="ResolveStaticWebAssetsInputs;BeforeBuild;Pack;GenerateNuspec"
           Condition="'$(FlareCssBundle)' != ''">
     <BundleFlareCss Manifest="$(MSBuildProjectDirectory)\$(FlareCssBundle).imports.css"
                     CssDirectory="$(MSBuildProjectDirectory)\wwwroot\css"
