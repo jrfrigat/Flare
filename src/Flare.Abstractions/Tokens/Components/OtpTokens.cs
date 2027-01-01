@@ -6,19 +6,19 @@ namespace Flare.Abstractions.Tokens.Components;
 /// <summary>Design tokens for otp - component-specific geometry read by otp.css.</summary>
 public sealed record OtpTokens
 {
-    /// <summary>Border Width.</summary>
-    [CssVar(OtpField.BorderWidth)] public string BorderWidth { get; init; } = Var(Css.Tokens.Border.WidthEmphasis);
+    /// <summary>Width of each cell's border; defaults to the shared well rule width.</summary>
+    [CssVar(OtpField.BorderWidth)] public string BorderWidth { get; init; } = Var(Css.Tokens.Border.Width);
 
-    /// <summary>Cell Height.</summary>
+    /// <summary>Fallback cell height when no shared field size is present; the size grid supplies the height.</summary>
     [CssVar(OtpField.CellHeight)] public required string CellHeight { get; init; }
 
-    /// <summary>Cell Width.</summary>
+    /// <summary>Fallback cell width when no shared field size is present; the size grid makes cells square.</summary>
     [CssVar(OtpField.CellWidth)] public required string CellWidth { get; init; }
 
-    /// <summary>Focus Ring Width.</summary>
+    /// <summary>Fallback focus-ring width when the shared field focus ring is unavailable.</summary>
     [CssVar(OtpField.FocusRingWidth)] public required string FocusRingWidth { get; init; }
 
-    /// <summary>Font Size.</summary>
+    /// <summary>Fallback cell font size; the field size grid supplies the step's text size.</summary>
     [CssVar(OtpField.FontSize)] public required string FontSize { get; init; }
 
     /// <summary>Font Weight.</summary>

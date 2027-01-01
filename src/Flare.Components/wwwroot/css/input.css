@@ -242,6 +242,14 @@ label.flare-input__label[for] { pointer-events: auto; }
 .flare-input--xl .flare-multiselect__control,
 .flare-input--xl .flare-timespan__segments { padding: var(--flare-input-padding-xl); font-size: var(--flare-typescale-title-large-size); }
 
+/* OTP cells take the step's text size from the same grid without the controls' padding: their
+   square box comes from the well height below and their text is centred. */
+.flare-input--xs .flare-otp__cell { font-size: var(--flare-typescale-label-medium-size); }
+.flare-input--sm .flare-otp__cell { font-size: var(--flare-typescale-body-medium-size); }
+.flare-input--md .flare-otp__cell { font-size: var(--flare-typescale-body-large-size); }
+.flare-input--lg .flare-otp__cell { font-size: var(--flare-typescale-title-medium-size); }
+.flare-input--xl .flare-otp__cell { font-size: var(--flare-typescale-title-large-size); }
+
 /* The height half of the same grid. Keyed on the shared .flare-input--* modifier like the padding
    above, and applied to the WELL rather than the control, so it covers every field in the family at
    once - the ones rendering .flare-input__control and the two combobox triggers alike. */

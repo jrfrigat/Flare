@@ -9445,6 +9445,51 @@ namespace Flare.Gallery.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Sizes, variants and typography.
+        /// </summary>
+        public static string OtpField_Variants {
+            get {
+                return ResourceManager.GetString("OtpField_Variants", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Small, filled.
+        /// </summary>
+        public static string OtpField_SmallFilled {
+            get {
+                return ResourceManager.GetString("OtpField_SmallFilled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Medium, theme default.
+        /// </summary>
+        public static string OtpField_MediumDefault {
+            get {
+                return ResourceManager.GetString("OtpField_MediumDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Large, outlined, custom typography.
+        /// </summary>
+        public static string OtpField_LargeOutlinedTypo {
+            get {
+                return ResourceManager.GetString("OtpField_LargeOutlinedTypo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Extra large, bare.
+        /// </summary>
+        public static string OtpField_ExtraLargeBare {
+            get {
+                return ResourceManager.GetString("OtpField_ExtraLargeBare", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Read only.
         /// </summary>
         public static string OtpField_ReadOnly {

@@ -80,6 +80,10 @@ public sealed class FieldGeometryContractTests : FlareTestContext
     public void TimeSpanPicker_CarriesTheSharedWell() =>
         AssertOneSharedWell(Render<FlareTimeSpanPicker>(p => p.Add(x => x.Label, "L")), grows: false);
 
+    [Fact]
+    public void OtpField_CarriesTheSharedWell() =>
+        AssertOneSharedWell(Render<FlareOtpField>(p => p.Add(x => x.Label, "L")), grows: false);
+
     // The two wells whose height is legitimately their content.
     [Fact]
     public void TextArea_CarriesTheSharedWellAndGrows() =>

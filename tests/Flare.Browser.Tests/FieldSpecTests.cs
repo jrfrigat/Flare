@@ -243,6 +243,74 @@ public sealed class FieldSpecTests(BrowserFixture fixture) : IClassFixture<Brows
         Assert.All(disabled[..4], color => Assert.Equal(disabled[4], color));
     }
 
+    [Fact]
+    public async Task OtpFieldFollowsTheFieldSizeVariantsAndTypography()
+    {
+        await using var context = await fixture.Browser.NewContextAsync();
+        await context.AddInitScriptAsync("localStorage.setItem('flare-theme', 'md3-expressive');");
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{fixture.BaseUrl}/field-spec");
+        await page.WaitForSelectorAsync($".{Css.Classes.Theme.ForTheme("md3-expressive")} #otp-md .{Css.Classes.Otp.Cell}");
+        await BrowserReady.WaitAsync(page);
+
+        var values = await page.EvaluateAsync<double[]>("""
+            () => {
+              const measure = (sel) => {
+                const el = document.querySelector(sel);
+                const s = getComputedStyle(el);
+                const rect = el.getBoundingClientRect();
+                return [rect.width, rect.height, parseFloat(s.fontSize), parseFloat(s.fontWeight)];
+              };
+              return [
+                ...measure('#otp-sm-filled .flare-otp__cell'),
+                ...measure('#otp-md .flare-otp__cell'),
+                ...measure('#otp-lg-outlined .flare-otp__cell'),
+                ...measure('#otp-xl-bare .flare-otp__cell'),
+              ];
+            }
+            """);
+
+        // MD3 Expressive field heights: 32/40/56/96/136; cells are square and follow the step's text.
+        Assert.Equal(40, values[0]);
+        Assert.Equal(40, values[1]);
+        Assert.Equal(14, values[2]);
+        Assert.Equal(56, values[4]);
+        Assert.Equal(56, values[5]);
+        Assert.Equal(16, values[6]);
+        Assert.Equal(96, values[8]);
+        Assert.Equal(96, values[9]);
+        Assert.Equal(24, values[10]);   // explicit HeadlineSmall Typo
+        Assert.Equal(400, values[11]);
+        Assert.Equal(136, values[12]);
+        Assert.Equal(136, values[13]);
+        Assert.Equal(22, values[14]);   // TitleLarge from the Xl step
+
+        var paints = await page.EvaluateAsync<bool[]>("""
+            () => {
+              const probe = (el, name) => {
+                const p = document.createElement('span');
+                p.style.color = getComputedStyle(el).getPropertyValue(name).trim();
+                document.body.appendChild(p);
+                const c = getComputedStyle(p).color;
+                p.remove();
+                return c;
+              };
+              const style = (sel) => getComputedStyle(document.querySelector(sel));
+              const sm = document.querySelector('#otp-sm-filled .flare-otp__cell');
+              const lg = document.querySelector('#otp-lg-outlined .flare-otp__cell');
+              const xl = document.querySelector('#otp-xl-bare .flare-otp__cell');
+              return [
+                getComputedStyle(sm).backgroundColor === probe(sm, '--flare-input-filled-bg'),
+                getComputedStyle(lg).backgroundColor === probe(lg, '--flare-input-outlined-bg'),
+                style('#otp-lg-outlined .flare-otp__cell').borderTopColor === probe(lg, '--flare-input-outlined-border-color'),
+                style('#otp-xl-bare .flare-otp__cell').backgroundColor === 'rgba(0, 0, 0, 0)',
+                style('#otp-xl-bare .flare-otp__cell').borderTopColor === 'rgba(0, 0, 0, 0)',
+              ];
+            }
+            """);
+        Assert.All(paints, Assert.True);
+    }
+
     private static Task WaitForFrameAsync(IPage page, string selector, string token) =>
         page.WaitForFunctionAsync(
             """

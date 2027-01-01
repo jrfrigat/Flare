@@ -16,7 +16,7 @@
                   ErrorText="@DisplayedErrorText" ErrorId="@ErrorId"
                   Class="@Class" Style="@Style" Attributes="AdditionalAttributes">
     <Field>
-        <div class="@BuildCssClass(_disabledClass)"
+        <div class="@_fieldClass"
              role="group"
              aria-labelledby="@(string.IsNullOrEmpty(Label) ? null : _labelId)"
              aria-label="@(string.IsNullOrEmpty(Label) ? (AriaLabel ?? CoreText["OtpInput_GroupLabel"]) : null)"
@@ -27,6 +27,7 @@
                 var idx = i;
                 <input class="@Css.Classes.Otp.Cell @(idx == _active ? Css.Classes.Otp.CellFocused : "") @(_invalid ? Css.Classes.Otp.CellError : "")"
                        type="@_inputType"
+                       style="@_typoStyle"
                        inputmode="@InputMode"
                        maxlength="1"
                        value="@(_digits[idx])"
@@ -74,7 +75,9 @@
     // Label, HelperText, ErrorText, Disabled, ReadOnly, Required, Variant, Size are inherited from FlareFieldBase.
 
     protected override string ComponentCssClass => Css.Classes.Otp.Root;
-    private string _disabledClass => Disabled ? Css.Classes.Otp.Disabled : string.Empty;
+    private string? _fieldClass => BuildCssClassFromModifiers(
+        [Disabled ? Css.Classes.Otp.Disabled : null, Css.Classes.Input.Field]);
+    private string? _typoStyle;
     private string _inputType => Masked ? "password" : "text";
     private string _labelId => $"{ControlId}-label";
     // Error is on when explicitly forced (Error) or when a message/validation error is displayed.
@@ -102,6 +105,7 @@
             _lastValue = Value;
         }
 
+        _typoStyle = Typo is { } t ? FlareTypography.FontStyle(t) : null;
         UpdateFieldIdentifier(For);
     }
 

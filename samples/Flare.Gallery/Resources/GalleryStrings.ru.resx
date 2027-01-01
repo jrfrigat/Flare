@@ -4721,6 +4721,11 @@
   <data name="OtpField_ReadOnly" xml:space="preserve"><value>Только для чтения</value></data>
   <data name="OtpField_Paste" xml:space="preserve"><value>Вставка и правка середины</value></data>
   <data name="OtpField_PasteHelp" xml:space="preserve"><value>Вставьте код целиком или удалите среднюю цифру; пустая позиция сохранится.</value></data>
+  <data name="OtpField_Variants" xml:space="preserve"><value>Размеры, варианты и типографика</value></data>
+  <data name="OtpField_SmallFilled" xml:space="preserve"><value>Малый, filled</value></data>
+  <data name="OtpField_MediumDefault" xml:space="preserve"><value>Средний, тема по умолчанию</value></data>
+  <data name="OtpField_LargeOutlinedTypo" xml:space="preserve"><value>Большой, outlined, своя типографика</value></data>
+  <data name="OtpField_ExtraLargeBare" xml:space="preserve"><value>Очень большой, bare</value></data>
   <data name="Responsive_Title" xml:space="preserve"><value>Адаптивность и отзывчивость</value></data>
   <data name="Responsive_Subtitle" xml:space="preserve"><value>Измените размер окна, чтобы увидеть адаптацию Flare. Контрольные точки: xs &lt;600 · sm ≥600 · md ≥960 · lg ≥1280 · xl ≥1920 · xxl ≥2560.</value></data>
   <data name="Responsive_GridTitle" xml:space="preserve"><value>Адаптивная сетка (FlareGrid / FlareCol)</value></data>

@@ -1,3 +1,5 @@
+/* The OTP row is the shared field well for height/contract purposes, but it draws no surface of its
+   own: each cell is its own box and reads the field variant tokens inherited from the chrome root. */
 .flare-otp {
     display: flex;
     gap: var(--flare-spacing-4);
@@ -5,45 +7,85 @@
     max-inline-size: 100%;
 }
 
+.flare-otp.flare-input__field {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.flare-otp.flare-input__field:hover,
+.flare-otp.flare-input__field:focus-within {
+    border-color: transparent;
+    border-bottom-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+
 .flare-otp__cell {
     /* The width is a preference, not a floor: on a narrow screen a six-cell code has to give ground
-       somewhere, and cells that shrink together read better than a row that leaves the viewport. */
+       somewhere, and cells that shrink together read better than a row that leaves the viewport.
+       Height and width follow the shared field step, so the cells align with a field beside them and
+       scale through Xs..Xl; the OTP tokens remain fallbacks for standalone markup. */
+    box-sizing: border-box;
     min-inline-size: 0;
-    width: var(--flare-otp-cell-width);
-    height: var(--flare-otp-cell-height);
+    inline-size: var(--_flare-input-height, var(--flare-otp-cell-width));
+    block-size: var(--_flare-input-height, var(--flare-otp-cell-height));
     text-align: center;
+    font-family: var(--flare-typescale-body-large-font);
     font-size: var(--flare-otp-font-size);
     font-weight: var(--flare-otp-font-weight);
     letter-spacing: 0;
-    border: var(--flare-otp-border-width) solid var(--flare-color-outline);
-    border-radius: var(--flare-shape-small);
-    background: var(--flare-color-surface);
     color: var(--flare-color-on-surface);
+    background-color: var(--flare-input-bg);
+    border: var(--flare-otp-border-width) solid transparent;
+    border-color: var(--flare-input-border-color);
+    border-bottom-color: var(--flare-input-border-bottom-color);
+    border-radius: var(--flare-input-radius);
     outline: none;
     transition: border-color var(--flare-motion-duration-state-change),
-                box-shadow  var(--flare-motion-duration-state-change);
+                box-shadow  var(--flare-motion-duration-state-change),
+                background-color var(--flare-motion-duration-state-change);
     caret-color: transparent;
     cursor: pointer;
 }
 
+.flare-otp__cell:hover {
+    border-bottom-color: var(--flare-input-hover-border-bottom-color);
+}
+
 .flare-otp__cell:focus,
 .flare-otp__cell--focused {
-    border-color: var(--flare-color-primary);
-    box-shadow: 0 0 0 var(--flare-otp-focus-ring-width) var(--flare-color-primary-container);
+    border-color: var(--flare-input-focus-border-color);
+    border-bottom-color: var(--flare-input-focus-border-bottom-color);
+    box-shadow: var(--flare-input-focus-ring, 0 0 0 var(--flare-otp-focus-ring-width) var(--flare-color-primary-container));
+    outline: var(--flare-input-focus-outline);
+    outline-offset: var(--flare-input-focus-outline-offset);
 }
 
 .flare-otp__cell--error {
-    border-color: var(--flare-color-error);
+    border-color: var(--flare-input-error-border-color);
+    border-bottom-color: var(--flare-input-error-border-bottom-color);
 }
 
-.flare-otp__cell--error:focus {
-    box-shadow: 0 0 0 var(--flare-otp-focus-ring-width) var(--flare-color-error-container);
+.flare-otp__cell--error:focus,
+.flare-otp__cell--error.flare-otp__cell--focused {
+    box-shadow: var(--flare-input-error-focus-ring, 0 0 0 var(--flare-otp-focus-ring-width) var(--flare-color-error-container));
+    outline: none;
 }
 
 .flare-otp--disabled .flare-otp__cell {
+    background-color: var(--flare-input-disabled-bg);
+    border-color: var(--flare-input-disabled-indicator);
+    border-bottom-color: var(--flare-input-disabled-indicator);
     opacity: var(--flare-input-disabled-opacity);
     cursor: not-allowed;
     pointer-events: none;
+}
+.flare-input-variant--outlined.flare-otp--disabled .flare-otp__cell {
+    border-color: var(--flare-input-outlined-disabled-border-color);
 }
 
 @media (prefers-reduced-motion: reduce) {
