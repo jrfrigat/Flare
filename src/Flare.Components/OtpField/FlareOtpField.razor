@@ -42,6 +42,7 @@
                        @ref="_refs[idx]"
                        @oninput="@_inputHandlers[idx]"
                        @onkeydown="@_keyDownHandlers[idx]"
+                       @onclick="@_clickHandlers[idx]"
                        @onfocus="@_focusHandlers[idx]"
                        @onblur="@_blurHandler"
                        @onpaste="@_pasteHandlers[idx]"
@@ -106,6 +107,7 @@
 
     private EventCallback<ChangeEventArgs>[] _inputHandlers = [];
     private EventCallback<KeyboardEventArgs>[] _keyDownHandlers = [];
+    private EventCallback<MouseEventArgs>[] _clickHandlers = [];
     private EventCallback<ClipboardEventArgs>[] _pasteHandlers = [];
     private EventCallback<FocusEventArgs>[] _focusHandlers = [];
     private EventCallback<FocusEventArgs> _blurHandler;
@@ -133,6 +135,7 @@
             _refs = new ElementReference[Length];
             _inputHandlers = new EventCallback<ChangeEventArgs>[Length];
             _keyDownHandlers = new EventCallback<KeyboardEventArgs>[Length];
+            _clickHandlers = new EventCallback<MouseEventArgs>[Length];
             _pasteHandlers = new EventCallback<ClipboardEventArgs>[Length];
             _focusHandlers = new EventCallback<FocusEventArgs>[Length];
             for (var i = 0; i < Length; i++)
@@ -140,6 +143,7 @@
                 var idx = i;
                 _inputHandlers[i] = EventCallback.Factory.Create<ChangeEventArgs>(this, e => OnInput(e, idx));
                 _keyDownHandlers[i] = EventCallback.Factory.Create<KeyboardEventArgs>(this, e => OnKeyDown(e, idx));
+                _clickHandlers[i] = EventCallback.Factory.Create<MouseEventArgs>(this, () => HandleClick(idx));
                 _pasteHandlers[i] = EventCallback.Factory.Create<ClipboardEventArgs>(this, e => OnPaste(e, idx));
                 _focusHandlers[i] = EventCallback.Factory.Create<FocusEventArgs>(this, () => HandleFocus(idx));
             }
@@ -158,7 +162,26 @@
         UpdateFieldIdentifier(For);
     }
 
-    private void HandleFocus(int idx) => _active = idx;
+    private void HandleFocus(int idx)
+    {
+        _active = idx;
+        _ = SelectCellAsync(idx);
+    }
+
+    private void HandleClick(int idx)
+    {
+        _active = idx;
+        _ = SelectCellAsync(idx);
+    }
+
+    // Selecting the cell content is what lets a keystroke replace a filled digit while maxlength="1"
+    // stays in place: the browser only replaces selected text. Programmatic focus already selects
+    // through FocusAndSelectAsync; focus and click cover keyboard entry and pointer clicks on a filled cell.
+    private async Task SelectCellAsync(int idx)
+    {
+        try { await Element.SelectAsync(_refs[idx]); }
+        catch { /* ignore if not yet rendered */ }
+    }
 
     private void HandleBlur() => _active = -1;
 

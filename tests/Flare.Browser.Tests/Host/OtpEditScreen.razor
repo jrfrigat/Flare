@@ -1,0 +1,31 @@
+@page "/otp-edit"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main>
+        <div id="otp-edit">
+            <FlareOtpField Length="6" Value="@_code" ValueChanged="OnCodeChanged"
+                           OnComplete="Validate" Label="Code" />
+            <span id="otp-edit-value">@_code</span>
+        </div>
+        <div id="otp-error">
+            <FlareOtpField Length="6" Value="@_badCode" ValueChanged="OnBadCodeChanged"
+                           OnComplete="ValidateBad" Error="_bad" Label="Code with error" />
+            <span id="otp-error-value">@_badCode</span>
+            <span id="otp-error-state">@(_bad ? "invalid" : "valid")</span>
+        </div>
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private string _code = "123456";
+    private string _badCode = "000000";
+    private bool _bad = true;
+
+    private void OnCodeChanged(string value) => _code = value;
+
+    private void OnBadCodeChanged(string value) => _badCode = value;
+
+    private void Validate(string _) { }
+
+    private void ValidateBad(string value) => _bad = value != "123456";
+}
