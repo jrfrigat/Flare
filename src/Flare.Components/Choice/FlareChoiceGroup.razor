@@ -9,7 +9,7 @@
      @attributes="AdditionalAttributes">
     @if (_hasLabel)
     {
-        <span id="@_labelId" class="@Css.Classes.ChoiceGroup.Label">@if (LabelContent is not null) { @LabelContent } else { @Label }</span>
+        <div id="@_labelId" class="@Css.Classes.ChoiceGroup.Label">@if (LabelContent is not null) { @LabelContent } else { @Label }</div>
     }
     <div class="@Css.Classes.ChoiceGroup.Options">
         @* Not fixed: the context record is rebuilt when the selection, Disabled or MultiSelect moves,

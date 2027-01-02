@@ -17,19 +17,19 @@
     <span class="@Css.Classes.ChoiceCard.Body">
         @if (TitleContent is not null)
         {
-            <span class="@Css.Classes.ChoiceCard.Title">@TitleContent</span>
+            <div class="@Css.Classes.ChoiceCard.Title">@TitleContent</div>
         }
         else if (!string.IsNullOrEmpty(Title))
         {
-            <span class="@Css.Classes.ChoiceCard.Title">@Title</span>
+            <div class="@Css.Classes.ChoiceCard.Title">@Title</div>
         }
         @if (HintContent is not null)
         {
-            <span class="@Css.Classes.ChoiceCard.Hint">@HintContent</span>
+            <div class="@Css.Classes.ChoiceCard.Hint">@HintContent</div>
         }
         else if (!string.IsNullOrEmpty(Hint))
         {
-            <span class="@Css.Classes.ChoiceCard.Hint">@Hint</span>
+            <div class="@Css.Classes.ChoiceCard.Hint">@Hint</div>
         }
         @ChildContent
     </span>
