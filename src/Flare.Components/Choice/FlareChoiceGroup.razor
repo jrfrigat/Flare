@@ -3,17 +3,17 @@
 @typeparam TValue
 
 <div class="@BuildCssClass(_disabledClass)"
-     role="radiogroup"
+     role="@_role"
      aria-labelledby="@_labelledBy"
      style="@_gridStyle"
      @attributes="AdditionalAttributes">
-    @if (!string.IsNullOrEmpty(Label))
+    @if (_hasLabel)
     {
-        <span id="@_labelId" class="@Css.Classes.ChoiceGroup.Label">@Label</span>
+        <span id="@_labelId" class="@Css.Classes.ChoiceGroup.Label">@if (LabelContent is not null) { @LabelContent } else { @Label }</span>
     }
     <div class="@Css.Classes.ChoiceGroup.Options">
-        @* Not fixed: the context record is rebuilt from Value/Disabled, and value equality means the
-           cards are notified only when the selection or the disabled state really moves. *@
+        @* Not fixed: the context record is rebuilt when the selection, Disabled or MultiSelect moves,
+           and value equality means the cards are notified only when something they read really changed. *@
         <CascadingValue Value="_context">
             @ChildContent
         </CascadingValue>
@@ -21,17 +21,44 @@
 </div>
 
 @code {
-    /// <summary>Currently selected value in the group.</summary>
+    /// <summary>
+    /// Currently selected value in single-select mode. Ignored when <see cref="MultiSelect"/> is true.
+    /// When neither this parameter nor <see cref="ValueChanged"/> is supplied the group keeps its
+    /// selection locally; otherwise the parameter is authoritative.
+    /// </summary>
     [Parameter] public TValue? Value { get; set; }
 
-    /// <summary>Callback invoked when the selected value changes.</summary>
+    /// <summary>Callback invoked when the selected value changes in single-select mode.</summary>
     [Parameter] public EventCallback<TValue?> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Allows several cards to be selected at once. The cards then render native checkboxes and the
+    /// group is announced as a group; the selection lives in <see cref="Values"/> and
+    /// <see cref="ValuesChanged"/> instead of <see cref="Value"/> and <see cref="ValueChanged"/>.
+    /// </summary>
+    [Parameter] public bool MultiSelect { get; set; }
+
+    /// <summary>
+    /// Selected values when <see cref="MultiSelect"/> is true. Ignored in single-select mode. When
+    /// neither this parameter nor <see cref="ValuesChanged"/> is supplied the group keeps its
+    /// selection locally; otherwise the parameter is authoritative.
+    /// </summary>
+    [Parameter] public IReadOnlyList<TValue?>? Values { get; set; }
+
+    /// <summary>
+    /// Callback invoked when the multi-selection changes. The list is in the order the user picked
+    /// the values: a newly selected value is appended, and deselecting removes it.
+    /// </summary>
+    [Parameter] public EventCallback<IReadOnlyList<TValue?>> ValuesChanged { get; set; }
 
     /// <summary>The cards rendered as options, written between the tags.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     /// <summary>Visible label of the group, which also names it for assistive technology.</summary>
     [Parameter] public string? Label { get; set; }
+
+    /// <summary>Markup rendered as the visible group label instead of <see cref="Label"/>.</summary>
+    [Parameter] public RenderFragment? LabelContent { get; set; }
 
     /// <summary>Number of grid columns the cards are laid out in. Default 3.</summary>
     [Parameter] public int Columns { get; set; } = 3;
@@ -41,15 +68,19 @@
 
     protected override string ComponentCssClass => Css.Classes.ChoiceGroup.Root;
 
-    // One name for the whole group: native radio inputs sharing it are what gives the group a single
-    // tab stop and arrow-key navigation between the cards, without any JavaScript.
+    // One name for the whole group: native radio inputs sharing it are what gives a single-select group
+    // a single tab stop and arrow-key navigation between the cards, without any JavaScript.
     private readonly string _groupName = $"flare-choice-{Guid.NewGuid():N}";
     private readonly string _labelId = $"flare-choice-label-{Guid.NewGuid():N}";
+    private readonly List<object?> _selected = new();
+    private readonly HashSet<object?> _selectionScratch = new();
     private FlareChoiceGroupContext _context = default!;
     private bool _contextBuilt;
-    private TValue? _lastValue;
     private bool _lastDisabled;
-    private Func<object?, Task>? _selectDelegate;
+    private bool _lastMulti;
+    private bool _valueSupplied;
+    private bool _valuesSupplied;
+    private Func<object?, Task>? _toggleDelegate;
     private string? _gridStyleCache;
     private bool _gridStyleBuilt;
     private int _lastColumns;
@@ -57,7 +88,11 @@
 
     private string? _disabledClass => Disabled ? Css.Classes.ChoiceGroup.Disabled : null;
 
-    private string? _labelledBy => string.IsNullOrEmpty(Label) ? null : _labelId;
+    private bool _hasLabel => LabelContent is not null || !string.IsNullOrEmpty(Label);
+
+    private string? _labelledBy => _hasLabel ? _labelId : null;
+
+    private string _role => MultiSelect ? "group" : "radiogroup";
 
     // The column count travels as a private custom property; the stylesheet reads it with the
     // component's own default, so nothing about it is a theme value.
@@ -77,24 +112,128 @@
         }
     }
 
+    /// <inheritdoc />
+    public override Task SetParametersAsync(ParameterView parameters)
+    {
+        _valueSupplied = parameters.TryGetValue(nameof(Value), out TValue? _);
+        _valuesSupplied = parameters.TryGetValue(nameof(Values), out IReadOnlyList<TValue?>? _);
+        return base.SetParametersAsync(parameters);
+    }
+
     protected override void OnParametersSet()
     {
+        var multi = MultiSelect;
+        var selectionControlled = multi
+            ? (_valuesSupplied || ValuesChanged.HasDelegate)
+            : (_valueSupplied || ValueChanged.HasDelegate);
+        var modeChanged = _contextBuilt && multi != _lastMulti;
+        var selectionMatches = !selectionControlled || SelectionMatches(multi);
         if (_contextBuilt
-            && EqualityComparer<TValue?>.Default.Equals(Value, _lastValue)
+            && !modeChanged
+            && selectionMatches
             && Disabled == _lastDisabled)
         {
             return;
         }
+        if (!_contextBuilt || !selectionMatches || modeChanged)
+        {
+            if (selectionControlled || !_contextBuilt)
+            {
+                RebuildSelection(multi);
+            }
+            else if (modeChanged && !multi && _selected.Count > 1)
+            {
+                // An uncontrolled group switching to single-select keeps its first answer.
+                var first = _selected[0];
+                _selected.Clear();
+                _selected.Add(first);
+            }
+        }
         _contextBuilt = true;
-        _lastValue = Value;
+        _lastMulti = multi;
         _lastDisabled = Disabled;
-        _selectDelegate ??= SelectBoxedAsync;
-        _context = new FlareChoiceGroupContext(Value, Disabled, _selectDelegate, _groupName);
+        _context = BuildContext();
     }
 
-    private async Task SelectBoxedAsync(object? boxedValue)
+    // Compares the incoming selection with the stored one without allocating a new set on every render.
+    private bool SelectionMatches(bool multi)
     {
-        TValue? value = boxedValue is TValue typed ? typed : default;
-        await ValueChanged.InvokeAsync(value);
+        if (!multi)
+        {
+            if (Value is null) return _selected.Count == 0;
+            return _selected.Count == 1 && EqualityComparer<object?>.Default.Equals(_selected[0], Value);
+        }
+        var values = Values;
+        if (values is null) return _selected.Count == 0;
+        if (values.Count != _selected.Count) return false;
+        if (values.Count == 0) return true;
+        _selectionScratch.Clear();
+        for (var i = 0; i < values.Count; i++)
+        {
+            var value = (object?)values[i];
+            if (!_selectionScratch.Add(value) || !_selected.Contains(value)) return false;
+        }
+        return true;
     }
+
+    private void RebuildSelection(bool multi)
+    {
+        _selected.Clear();
+        if (multi)
+        {
+            var values = Values;
+            if (values is not null)
+            {
+                for (var i = 0; i < values.Count; i++)
+                {
+                    var value = (object?)values[i];
+                    if (!_selected.Contains(value)) _selected.Add(value);
+                }
+            }
+        }
+        else if (Value is not null)
+        {
+            _selected.Add(Value);
+        }
+    }
+
+    private FlareChoiceGroupContext BuildContext()
+    {
+        _toggleDelegate ??= ToggleAsync;
+        return new FlareChoiceGroupContext(
+            new HashSet<object?>(_selected),
+            MultiSelect,
+            _toggleDelegate,
+            _groupName,
+            Disabled);
+    }
+
+    private async Task ToggleAsync(object? boxedValue)
+    {
+        if (Disabled) return;
+        if (MultiSelect)
+        {
+            if (!_selected.Remove(boxedValue))
+                _selected.Add(boxedValue);
+            _context = BuildContext();
+            var snapshot = new TValue?[_selected.Count];
+            for (var i = 0; i < snapshot.Length; i++)
+                snapshot[i] = ToValue(_selected[i]);
+            if (ValuesChanged.HasDelegate)
+                await ValuesChanged.InvokeAsync(snapshot);
+        }
+        else
+        {
+            if (_selected.Count == 1 && EqualityComparer<object?>.Default.Equals(_selected[0], boxedValue))
+                return;
+            _selected.Clear();
+            _selected.Add(boxedValue);
+            _context = BuildContext();
+            if (ValueChanged.HasDelegate)
+                await ValueChanged.InvokeAsync(ToValue(boxedValue));
+        }
+        StateHasChanged();
+    }
+
+    private static TValue? ToValue(object? boxed) => boxed is TValue typed ? typed : default;
 }

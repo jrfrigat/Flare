@@ -1,8 +1,9 @@
 /* Choice card: a grid of selectable option cards.
    The card half is a card, so it reads the card surface and selection tokens - CardTokens already
-   states SelectedBorder / SelectedBg / StateLayer for a selected card - and the control half is a
-   radio, so it reads the radio size, focus and disabled tokens. One family per likeness rather than a
-   third token set: a theme repaints the choice card through tokens it already supplies. */
+   states SelectedBorder / SelectedBg / StateLayer for a selected card. The control half is a radio
+   in single-select mode and a checkbox in multi-select mode, so it reads the radio tokens in the
+   first case and the checkbox tokens in the second. One family per likeness rather than a third
+   token set: a theme repaints the choice card through tokens it already supplies. */
 
 .flare-choice-group {
     display: block;
@@ -142,4 +143,45 @@
 
 .flare-choice-card__input:checked ~ .flare-choice-card__control::after {
     transform: translate(-50%, -50%) scale(1);
+}
+
+/* Multi-select: the control is the checkbox of the same size, not a second ring. The square, its
+   radius and the stroke come from the checkbox tokens; the selected card keeps the card surface
+   treatment above. */
+.flare-choice-card:has(.flare-choice-card__input[type="checkbox"]:focus-visible) {
+    outline: var(--flare-checkbox-focus-outline);
+    outline-offset: var(--flare-checkbox-focus-outline-offset);
+    box-shadow: var(--flare-checkbox-focus-shadow);
+}
+
+.flare-choice-card:has(.flare-choice-card__input[type="checkbox"]:disabled) {
+    opacity: var(--flare-checkbox-disabled-opacity);
+}
+
+.flare-choice-card__input[type="checkbox"] ~ .flare-choice-card__control {
+    box-sizing: border-box;
+    width: var(--flare-checkbox-size-md);
+    height: var(--flare-checkbox-size-md);
+    border-width: var(--flare-checkbox-border-width);
+    border-radius: var(--flare-checkbox-radius);
+}
+
+.flare-choice-card__input[type="checkbox"] ~ .flare-choice-card__control::after {
+    width: calc(var(--flare-checkbox-size-md) * 0.28);
+    height: calc(var(--flare-checkbox-size-md) * 0.5);
+    border-radius: 0;
+    background: none;
+    border-style: solid;
+    border-color: var(--fc-on, var(--flare-color-on-primary));
+    border-width: 0 var(--flare-checkbox-check-stroke-width) var(--flare-checkbox-check-stroke-width) 0;
+    transform: translate(-50%, -60%) rotate(45deg) scale(0);
+}
+
+.flare-choice-card__input[type="checkbox"]:checked ~ .flare-choice-card__control {
+    border-color: var(--fc-main, var(--flare-color-primary));
+    background-color: var(--fc-main, var(--flare-color-primary));
+}
+
+.flare-choice-card__input[type="checkbox"]:checked ~ .flare-choice-card__control::after {
+    transform: translate(-50%, -60%) rotate(45deg) scale(1);
 }

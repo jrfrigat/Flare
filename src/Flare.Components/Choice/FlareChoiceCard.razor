@@ -3,23 +3,31 @@
 @typeparam TValue
 
 @* The card follows the same escape hatch as every other Flare component: Class/Style on the root,
-   unmatched attributes (id, data-*, aria-*) on the control they describe - here the native radio, so
+   unmatched attributes (id, data-*, aria-*) on the control they describe - here the native input, so
    aria-label names the option itself rather than only the label wrapping it. *@
-<label class="@BuildCssClass(_selected ? Css.Classes.ChoiceCard.Selected : null, _disabled ? Css.Classes.ChoiceCard.Disabled : null)"
+<label class="@BuildCssClass(IsSelected ? Css.Classes.ChoiceCard.Selected : null, IsDisabled ? Css.Classes.ChoiceCard.Disabled : null)"
        style="@Style">
     <input class="@Css.Classes.ChoiceCard.Input"
            @attributes="AdditionalAttributes"
-           type="radio"
-           name="@GroupContext?.GroupName"
-           checked="@_selected"
-           disabled="@_disabled"
+           type="@_inputType"
+           name="@_inputName"
+           checked="@IsSelected"
+           disabled="@IsDisabled"
            @onchange="HandleChange" />
     <span class="@Css.Classes.ChoiceCard.Body">
-        @if (!string.IsNullOrEmpty(Title))
+        @if (TitleContent is not null)
+        {
+            <span class="@Css.Classes.ChoiceCard.Title">@TitleContent</span>
+        }
+        else if (!string.IsNullOrEmpty(Title))
         {
             <span class="@Css.Classes.ChoiceCard.Title">@Title</span>
         }
-        @if (!string.IsNullOrEmpty(Hint))
+        @if (HintContent is not null)
+        {
+            <span class="@Css.Classes.ChoiceCard.Hint">@HintContent</span>
+        }
+        else if (!string.IsNullOrEmpty(Hint))
         {
             <span class="@Css.Classes.ChoiceCard.Hint">@Hint</span>
         }
@@ -29,16 +37,26 @@
 </label>
 
 @code {
-    [CascadingParameter] private FlareChoiceGroupContext? GroupContext { get; set; }
+    /// <summary>
+    /// The enclosing group's context, cascaded by <c>FlareChoiceGroup</c>; null when the card is
+    /// rendered outside a group.
+    /// </summary>
+    [CascadingParameter] public FlareChoiceGroupContext? Group { get; set; }
 
     /// <summary>Value this card represents in the group.</summary>
     [Parameter] public TValue? Value { get; set; }
 
-    /// <summary>Title of the option.</summary>
+    /// <summary>Title of the option. Ignored when <see cref="TitleContent"/> is set.</summary>
     [Parameter] public string? Title { get; set; }
 
-    /// <summary>Explanatory line under the title.</summary>
+    /// <summary>Markup rendered as the option title instead of <see cref="Title"/>.</summary>
+    [Parameter] public RenderFragment? TitleContent { get; set; }
+
+    /// <summary>Explanatory line under the title. Ignored when <see cref="HintContent"/> is set.</summary>
     [Parameter] public string? Hint { get; set; }
+
+    /// <summary>Markup rendered as the option hint instead of <see cref="Hint"/>.</summary>
+    [Parameter] public RenderFragment? HintContent { get; set; }
 
     /// <summary>Disables this card individually.</summary>
     [Parameter] public bool Disabled { get; set; }
@@ -49,18 +67,25 @@
     /// </summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    private bool _selected => GroupContext is not null
-        && GroupContext.SelectedValue is TValue selected
-        && EqualityComparer<TValue>.Default.Equals(selected, Value);
+    /// <summary>Whether this card is currently selected in its group.</summary>
+    protected bool IsSelected => Group?.IsSelected(Value) ?? false;
 
-    private bool _disabled => Disabled || (GroupContext?.GroupDisabled ?? false);
+    /// <summary>Whether this card is disabled, either by itself or by its group.</summary>
+    protected bool IsDisabled => Disabled || (Group?.Disabled ?? false);
+
+    /// <summary>Whether the enclosing group selects several options at once.</summary>
+    protected bool IsMultiSelect => Group is { MultiSelect: true };
+
+    private string _inputType => IsMultiSelect ? "checkbox" : "radio";
+
+    private string? _inputName => IsMultiSelect ? null : Group?.GroupName;
 
     /// <inheritdoc />
     protected override string ComponentCssClass => Css.Classes.ChoiceCard.Root;
 
     private async Task HandleChange()
     {
-        if (GroupContext is not null)
-            await GroupContext.Select(Value);
+        if (Group is not null && !IsDisabled)
+            await Group.Toggle(Value);
     }
 }

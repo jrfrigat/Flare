@@ -165,9 +165,76 @@ public class ControlledStateContractTests : FlareTestContext
 
     // ---- FlareChoiceGroup ----------------------------------------------------------------------
 
-    // The group deliberately holds no local selection: the answer lives in the Value parameter, so a
-    // parent that listens always wins. This pins the half that matters - the cards follow the
-    // parameter on every render, including after the parent moves it itself.
+    private static RenderFragment TwoChoiceCards =>
+        c =>
+        {
+            c.OpenComponent<FlareChoiceCard<string>>(0);
+            c.AddAttribute(1, "Value", "a");
+            c.CloseComponent();
+            c.OpenComponent<FlareChoiceCard<string>>(10);
+            c.AddAttribute(11, "Value", "b");
+            c.CloseComponent();
+        };
+
+    [Fact]
+    public void ChoiceGroup_Uncontrolled_KeepsSelectionAcrossAnUnrelatedParentRerender()
+    {
+        var cut = Render<UnrelatedRerenderHost>(ps => ps
+            .Add(p => p.Tick, 0)
+            .Add(p => p.ChildContent, (RenderFragment)(b =>
+            {
+                b.OpenComponent<FlareChoiceGroup<string>>(0);
+                b.AddAttribute(1, "ChildContent", TwoChoiceCards);
+                b.CloseComponent();
+            })));
+
+        cut.FindAll("input[type=radio]")[1].Change();
+        Assert.Contains(Css.Classes.ChoiceCard.Selected, cut.FindAll($".{Css.Classes.ChoiceCard.Root}")[1].ClassName);
+
+        cut.Render(ps => ps.Add(p => p.Tick, 1));
+        Assert.Contains(Css.Classes.ChoiceCard.Selected, cut.FindAll($".{Css.Classes.ChoiceCard.Root}")[1].ClassName);
+        Assert.DoesNotContain(Css.Classes.ChoiceCard.Selected, cut.FindAll($".{Css.Classes.ChoiceCard.Root}")[0].ClassName);
+    }
+
+    [Fact]
+    public void ChoiceGroup_MultiUncontrolled_KeepsSelectionAcrossAnUnrelatedParentRerender()
+    {
+        var cut = Render<UnrelatedRerenderHost>(ps => ps
+            .Add(p => p.Tick, 0)
+            .Add(p => p.ChildContent, (RenderFragment)(b =>
+            {
+                b.OpenComponent<FlareChoiceGroup<string>>(0);
+                b.AddAttribute(1, "MultiSelect", true);
+                b.AddAttribute(2, "ChildContent", TwoChoiceCards);
+                b.CloseComponent();
+            })));
+
+        cut.FindAll("input[type=checkbox]")[0].Change();
+        cut.FindAll("input[type=checkbox]")[1].Change();
+
+        cut.Render(ps => ps.Add(p => p.Tick, 1));
+        Assert.All(cut.FindAll("input[type=checkbox]"), i => Assert.True(i.HasAttribute("checked")));
+    }
+
+    [Fact]
+    public void ChoiceGroup_MultiControlled_FollowsTheValuesParameterWhenTheParentDeclinesTheChange()
+    {
+        var cut = Render<FlareChoiceGroup<string>>(ps => ps
+            .Add(p => p.MultiSelect, true)
+            .Add(p => p.Values, new[] { "a" })
+            .Add(p => p.ValuesChanged, EventCallback.Factory.Create<IReadOnlyList<string?>>(this, _ => { }))
+            .Add(p => p.ChildContent, TwoChoiceCards));
+
+        cut.FindAll("input[type=checkbox]")[1].Change();
+
+        cut.Render(ps => ps.Add(p => p.Values, new[] { "a" }));
+        Assert.True(cut.FindAll("input[type=checkbox]")[0].HasAttribute("checked"));
+        Assert.False(cut.FindAll("input[type=checkbox]")[1].HasAttribute("checked"));
+    }
+
+    // Controlled single-select: the answer lives in the Value parameter, so a parent that listens
+    // always wins. This pins the half that matters - the cards follow the parameter on every render,
+    // including after the parent moves it itself.
     [Fact]
     public void ChoiceGroup_SelectionFollowsTheValueParameter()
     {

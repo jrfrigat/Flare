@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Flare.Components.Tests;
 
@@ -135,5 +136,119 @@ public class FlareChoiceCardTests : FlareTestContext
         cut.FindAll("input[type=radio]")[1].Change();
 
         Assert.Equal(new string?[] { "ask" }, raised);
+    }
+
+    [Fact]
+    public void TitleAndHintContentSlotsReplaceTheStringParameters()
+    {
+        var cut = Render<FlareChoiceCard<string>>(p => p
+            .Add(x => x.Title, "Plain title")
+            .Add(x => x.Hint, "Plain hint")
+            .Add(x => x.TitleContent, (RenderFragment)(b => b.AddContent(0, "Rich title")))
+            .Add(x => x.HintContent, (RenderFragment)(b => b.AddContent(0, "Rich hint"))));
+
+        var title = cut.Find($".{Css.Classes.ChoiceCard.Title}");
+        Assert.Contains("Rich title", title.TextContent);
+        Assert.DoesNotContain("Plain title", title.TextContent);
+        var hint = cut.Find($".{Css.Classes.ChoiceCard.Hint}");
+        Assert.Contains("Rich hint", hint.TextContent);
+        Assert.DoesNotContain("Plain hint", hint.TextContent);
+    }
+
+    [Fact]
+    public void ChildContentIsRenderedInTheCardBody()
+    {
+        var cut = Render<FlareChoiceCard<string>>(p => p
+            .Add(x => x.Title, "Title")
+            .Add(x => x.ChildContent, (RenderFragment)(b => b.AddContent(0, "Extra line"))));
+
+        Assert.Contains("Extra line", cut.Find($".{Css.Classes.ChoiceCard.Body}").TextContent);
+    }
+
+    [Fact]
+    public void MultiSelectCardRendersACheckboxWithoutAName()
+    {
+        var cut = Render<FlareChoiceGroup<string>>(p => p
+            .Add(x => x.MultiSelect, true)
+            .Add(x => x.ChildContent, (RenderFragment)(b =>
+            {
+                b.OpenComponent<FlareChoiceCard<string>>(0);
+                b.AddAttribute(1, nameof(FlareChoiceCard<string>.Value), "a");
+                b.CloseComponent();
+            })));
+
+        var input = cut.Find("input");
+        Assert.Equal("checkbox", input.GetAttribute("type"));
+        Assert.Null(input.GetAttribute("name"));
+    }
+
+    private sealed class ContextCard : ComponentBase
+    {
+        [CascadingParameter] public FlareChoiceGroupContext? Group { get; set; }
+        [Parameter] public string? Value { get; set; }
+
+        protected override void BuildRenderTree(RenderTreeBuilder b)
+        {
+            b.OpenElement(0, "button");
+            b.AddAttribute(1, "type", "button");
+            b.AddAttribute(2, "class", "context-card");
+            b.AddAttribute(3, "data-value", Value);
+            b.AddAttribute(4, "data-selected", Group?.IsSelected(Value) == true ? "true" : "false");
+            b.AddAttribute(5, "data-disabled", Group?.Disabled == true ? "true" : "false");
+            b.AddAttribute(6, "onclick", EventCallback.Factory.Create<MouseEventArgs>(this, HandleClick));
+            b.AddContent(7, Value);
+            b.CloseElement();
+        }
+
+        private async Task HandleClick()
+        {
+            if (Group is not null)
+                await Group.Toggle(Value);
+        }
+    }
+
+    private static RenderFragment CustomCards =>
+        b =>
+        {
+            b.OpenComponent<ContextCard>(0);
+            b.AddAttribute(1, nameof(ContextCard.Value), "a");
+            b.CloseComponent();
+            b.OpenComponent<ContextCard>(10);
+            b.AddAttribute(11, nameof(ContextCard.Value), "b");
+            b.CloseComponent();
+        };
+
+    [Fact]
+    public void ACustomCardCanReadThePublicContextAndToggleTheGroup()
+    {
+        var cut = Render<FlareChoiceGroup<string>>(p => p
+            .Add(x => x.MultiSelect, true)
+            .Add(x => x.ChildContent, CustomCards));
+
+        cut.FindAll("button.context-card")[0].Click();
+        Assert.Equal("true", cut.FindAll("button.context-card")[0].GetAttribute("data-selected"));
+        Assert.Equal("false", cut.FindAll("button.context-card")[1].GetAttribute("data-selected"));
+
+        cut.FindAll("button.context-card")[1].Click();
+        Assert.Equal("true", cut.FindAll("button.context-card")[1].GetAttribute("data-selected"));
+
+        cut.FindAll("button.context-card")[0].Click();
+        Assert.Equal("false", cut.FindAll("button.context-card")[0].GetAttribute("data-selected"));
+        Assert.Equal("true", cut.FindAll("button.context-card")[1].GetAttribute("data-selected"));
+    }
+
+    [Fact]
+    public void ACustomCardSeesTheDisabledGroupAndItsToggleIsIgnored()
+    {
+        var cut = Render<FlareChoiceGroup<string>>(p => p
+            .Add(x => x.Disabled, true)
+            .Add(x => x.MultiSelect, true)
+            .Add(x => x.ChildContent, CustomCards));
+
+        var card = cut.FindAll("button.context-card")[0];
+        Assert.Equal("true", card.GetAttribute("data-disabled"));
+
+        card.Click();
+        Assert.Equal("false", cut.FindAll("button.context-card")[0].GetAttribute("data-selected"));
     }
 }

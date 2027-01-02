@@ -1,0 +1,33 @@
+@page "/choice-keyboard"
+
+<FlareThemeProvider ManageSplash="false" RespectSystemColorScheme="false">
+    <main>
+        <section id="single">
+            <FlareChoiceGroup TValue="string" @bind-Value="_single" Label="Single">
+                <FlareChoiceCard TValue="string" Value="@("a")" Title="Alpha" Hint="First" />
+                <FlareChoiceCard TValue="string" Value="@("b")" Title="Beta" Hint="Second" />
+                <FlareChoiceCard TValue="string" Value="@("c")" Title="Gamma" Hint="Third" />
+            </FlareChoiceGroup>
+        </section>
+        <section id="multi">
+            <FlareChoiceGroup TValue="string" MultiSelect="true" @bind-Values="_picked" Label="Multi" Columns="2">
+                <FlareChoiceCard TValue="string" Value="@("a")" Title="Alpha" Hint="First" />
+                <FlareChoiceCard TValue="string" Value="@("b")" Title="Beta" Hint="Second" />
+                <FlareChoiceCard TValue="string" Value="@("c")" Title="Gamma" Hint="Third" />
+            </FlareChoiceGroup>
+            <span id="multi-status">@string.Join(",", _picked)</span>
+        </section>
+        <section id="rtl" dir="rtl" style="max-width:24rem">
+            <FlareChoiceGroup TValue="string" MultiSelect="true" @bind-Values="_rtl" Label="RTL" Columns="1">
+                <FlareChoiceCard TValue="string" Value="@("a")" Title="Alpha" Hint="First" />
+                <FlareChoiceCard TValue="string" Value="@("b")" Title="Beta" Hint="Second" />
+            </FlareChoiceGroup>
+        </section>
+    </main>
+</FlareThemeProvider>
+
+@code {
+    private string? _single = "a";
+    private IReadOnlyList<string> _picked = [];
+    private IReadOnlyList<string> _rtl = ["a"];
+}
