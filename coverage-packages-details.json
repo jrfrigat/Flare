@@ -1,0 +1,90 @@
+{
+  "group": "packages",
+  "scope": [
+    "Flare.Components.Barcode",
+    "Flare.Components.Canvas",
+    "Flare.Components.Carousel",
+    "Flare.Components.Gantt",
+    "Flare.Components.IDE",
+    "Flare.Components.Kanban",
+    "Flare.Components.LikeC4",
+    "Flare.Components.Media",
+    "Flare.Components.QrCode",
+    "Flare.Components.Query",
+    "Flare.Components.RichTextEditor",
+    "Flare.Components.Scheduler",
+    "Flare.Components.Scheduler.Ical",
+    "Flare.Components.Transfer"
+  ],
+  "sourceLineUnion": {
+    "covered": 8371,
+    "valid": 10089,
+    "percent": 82.97
+  },
+  "perTfm": {
+    "net10.0": {
+      "covered": 8371,
+      "valid": 10089,
+      "percent": 82.97,
+      "branchCovered": 5852,
+      "branchValid": 8273
+    },
+    "net11.0": {
+      "covered": 8371,
+      "valid": 10089,
+      "percent": 82.97,
+      "branchCovered": 5852,
+      "branchValid": 8273
+    },
+    "net8.0": {
+      "covered": 8371,
+      "valid": 10088,
+      "percent": 82.98,
+      "branchCovered": 5852,
+      "branchValid": 8271
+    },
+    "net9.0": {
+      "covered": 8371,
+      "valid": 10089,
+      "percent": 82.97,
+      "branchCovered": 5852,
+      "branchValid": 8273
+    }
+  },
+  "categories": {
+    "authored": {
+      "Valid": 10089,
+      "Files": 161,
+      "Covered": 8371
+    },
+    "generated": {
+      "Valid": 14,
+      "Files": 1,
+      "Covered": 0
+    }
+  },
+  "observedModules": [
+    "Flare.Components.Barcode",
+    "Flare.Components.Canvas",
+    "Flare.Components.Carousel",
+    "Flare.Components.Gantt",
+    "Flare.Components.IDE",
+    "Flare.Components.Kanban",
+    "Flare.Components.LikeC4",
+    "Flare.Components.Media",
+    "Flare.Components.QrCode",
+    "Flare.Components.Query",
+    "Flare.Components.RichTextEditor",
+    "Flare.Components.Scheduler",
+    "Flare.Components.Scheduler.Ical",
+    "Flare.Components.Transfer"
+  ],
+  "missingModules": [],
+  "missingProjects": [],
+  "missingTfms": [],
+  "partial": false,
+  "inputs": {
+    "files": 58,
+    "projects": 16
+  }
+}

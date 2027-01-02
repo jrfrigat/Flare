@@ -1,0 +1,57 @@
+{
+  "group": "core",
+  "scope": [
+    "Flare",
+    "Flare.Abstractions",
+    "Flare.Theming",
+    "Flare.Theme.*"
+  ],
+  "sourceLineUnion": {
+    "covered": 9315,
+    "valid": 10241,
+    "percent": 90.96
+  },
+  "perTfm": {
+    "net10.0": {
+      "covered": 9315,
+      "valid": 10241,
+      "percent": 90.96,
+      "branchCovered": 401,
+      "branchValid": 863
+    }
+  },
+  "categories": {
+    "authored": {
+      "Valid": 10241,
+      "Files": 109,
+      "Covered": 9315
+    },
+    "generated": {
+      "Valid": 1424,
+      "Files": 1,
+      "Covered": 1424
+    }
+  },
+  "observedModules": [
+    "Flare",
+    "Flare.Abstractions",
+    "Flare.Theme.Aero",
+    "Flare.Theme.FluentUI2",
+    "Flare.Theme.FluentUI2.Tokens",
+    "Flare.Theme.LiquidGlass",
+    "Flare.Theme.MaterialDesign2",
+    "Flare.Theme.MaterialDesign3",
+    "Flare.Theme.MaterialDesign3.Tokens",
+    "Flare.Theme.MaterialDesign3Expressive",
+    "Flare.Theme.VisualStudio",
+    "Flare.Theming"
+  ],
+  "missingModules": [],
+  "missingProjects": [],
+  "missingTfms": [],
+  "partial": false,
+  "inputs": {
+    "files": 1,
+    "projects": 1
+  }
+}

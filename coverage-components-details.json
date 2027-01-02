@@ -1,0 +1,63 @@
+{
+  "group": "components",
+  "scope": [
+    "Flare.Components",
+    "Flare.Icons",
+    "Flare.Infrastructure"
+  ],
+  "sourceLineUnion": {
+    "covered": 20316,
+    "valid": 23279,
+    "percent": 87.27
+  },
+  "perTfm": {
+    "net10.0": {
+      "covered": 20313,
+      "valid": 23276,
+      "percent": 87.27,
+      "branchCovered": 14473,
+      "branchValid": 18731
+    },
+    "net11.0": {
+      "covered": 20313,
+      "valid": 23276,
+      "percent": 87.27,
+      "branchCovered": 14473,
+      "branchValid": 18731
+    },
+    "net8.0": {
+      "covered": 20312,
+      "valid": 23275,
+      "percent": 87.27,
+      "branchCovered": 14469,
+      "branchValid": 18727
+    },
+    "net9.0": {
+      "covered": 20313,
+      "valid": 23276,
+      "percent": 87.27,
+      "branchCovered": 14473,
+      "branchValid": 18731
+    }
+  },
+  "categories": {
+    "authored": {
+      "Valid": 23279,
+      "Files": 413,
+      "Covered": 20316
+    }
+  },
+  "observedModules": [
+    "Flare.Components",
+    "Flare.Icons",
+    "Flare.Infrastructure"
+  ],
+  "missingModules": [],
+  "missingProjects": [],
+  "missingTfms": [],
+  "partial": false,
+  "inputs": {
+    "files": 4,
+    "projects": 1
+  }
+}
