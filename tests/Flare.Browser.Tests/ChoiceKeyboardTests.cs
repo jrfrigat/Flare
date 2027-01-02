@@ -85,11 +85,11 @@ public sealed class ChoiceKeyboardTests(BrowserFixture fixture) : IClassFixture<
         await Expect(card).ToHaveClassAsync(HasClass(Css.Classes.ChoiceCard.Selected));
 
         var geometry = await page.EvaluateAsync<double[]>(
-            """
+            $$"""
             () => {
-                const card = document.querySelector('#rtl .flare-choice-card');
-                const body = card.querySelector('.flare-choice-card__body');
-                const control = card.querySelector('.flare-choice-card__control');
+                const card = document.querySelector('#rtl .{{Css.Classes.ChoiceCard.Root}}');
+                const body = card.querySelector('.{{Css.Classes.ChoiceCard.Body}}');
+                const control = card.querySelector('.{{Css.Classes.ChoiceCard.Control}}');
                 const c = card.getBoundingClientRect();
                 const b = body.getBoundingClientRect();
                 const k = control.getBoundingClientRect();
@@ -103,8 +103,10 @@ public sealed class ChoiceKeyboardTests(BrowserFixture fixture) : IClassFixture<
         Assert.True(geometry[3] <= geometry[1] + 0.5, "body escaped the card's right edge");
         Assert.True(geometry[6] <= geometry[7] + 1, $"card overflows horizontally: {geometry[6]} > {geometry[7]}");
 
+        var controlSelector = $"#rtl .{Css.Classes.ChoiceCard.Root} .{Css.Classes.ChoiceCard.Control}";
         var selectedBackground = await page.EvaluateAsync<string>(
-            "() => getComputedStyle(document.querySelector('#rtl .flare-choice-card .flare-choice-card__control')).backgroundColor");
+            "selector => getComputedStyle(document.querySelector(selector)).backgroundColor",
+            controlSelector);
         Assert.NotEqual("rgba(0, 0, 0, 0)", selectedBackground);
     }
 }

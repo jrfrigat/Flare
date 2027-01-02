@@ -1,3 +1,4 @@
+using Flare.Css;
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
 
@@ -17,7 +18,8 @@ public sealed class MultiSelectChipWrapTests(BrowserFixture fixture) : IClassFix
         await page.GotoAsync($"{fixture.BaseUrl}/multiselect-chips-wrap");
         await BrowserReady.WaitAsync(page);
 
-        var control = page.Locator("#wrap-four .flare-multiselect__control");
+        var chip = $".{Css.Classes.Multiselect.Chip}";
+        var control = page.Locator($"#wrap-four .{Css.Classes.Multiselect.Control}");
         await Expect(control).ToBeVisibleAsync();
         var emptyHeight = (await control.BoundingBoxAsync())!.Height;
 
@@ -26,19 +28,19 @@ public sealed class MultiSelectChipWrapTests(BrowserFixture fixture) : IClassFix
         for (var i = 0; i < chosen.Length; i++)
         {
             await page.GetByRole(AriaRole.Option, new() { Name = chosen[i], Exact = true }).ClickAsync();
-            await Expect(page.Locator("#wrap-four .flare-multiselect__chip")).ToHaveCountAsync(i + 1);
+            await Expect(page.Locator($"#wrap-four {chip}")).ToHaveCountAsync(i + 1);
         }
         await page.Keyboard.PressAsync("Escape");
 
-        var chipCount = await page.Locator("#wrap-four .flare-multiselect__chip").CountAsync();
+        var chipCount = await page.Locator($"#wrap-four {chip}").CountAsync();
         Assert.Equal(4, chipCount);
 
         var geometry = await page.EvaluateAsync<double[]>(
-            """
+            $$"""
             () => {
-                const control = document.querySelector('#wrap-four .flare-multiselect__control');
+                const control = document.querySelector('#wrap-four .{{Css.Classes.Multiselect.Control}}');
                 const controlRect = control.getBoundingClientRect();
-                const chips = [...control.querySelectorAll('.flare-multiselect__chip')];
+                const chips = [...control.querySelectorAll('.{{Css.Classes.Multiselect.Chip}}')];
                 const after = document.querySelector('#after').getBoundingClientRect();
                 const maxChipBottom = Math.max(...chips.map(c => c.getBoundingClientRect().bottom));
                 const minChipTop = Math.min(...chips.map(c => c.getBoundingClientRect().top));

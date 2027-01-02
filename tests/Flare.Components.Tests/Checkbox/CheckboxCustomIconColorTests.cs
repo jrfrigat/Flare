@@ -88,7 +88,7 @@ public class CheckboxCustomIconColorTests : FlareTestContext
     {
         var cut = RenderChecked(FlareColor.Secondary, Icon(FlareIcons.Favorite, FlareColor.Error));
 
-        var icon = cut.Find(".flare-icon");
+        var icon = cut.Find($".{Css.Classes.Icon.Root}");
         Assert.Contains(Css.Classes.Color.Error, icon.ClassList);
     }
 

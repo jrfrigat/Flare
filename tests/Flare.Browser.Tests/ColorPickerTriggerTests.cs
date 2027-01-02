@@ -154,8 +154,9 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         await page.GotoAsync($"{fixture.BaseUrl}/colorpicker-trigger");
         await BrowserReady.WaitAsync(page);
 
-        var trigger = page.Locator("#cp-draft .flare-colorpicker__trigger");
-        var label = page.Locator("#cp-draft .flare-colorpicker__trigger-label");
+        var trigger = page.Locator($"#cp-draft .{Css.Classes.Colorpicker.Trigger}");
+        var label = page.Locator($"#cp-draft .{Css.Classes.Colorpicker.TriggerLabel}");
+        var actions = page.Locator($"#cp-draft .{Css.Classes.Colorpicker.Actions} button");
         var value = page.Locator("#cp-draft-value");
         var panel = page.Locator("#cp-draft [role=dialog]");
         await Expect(label).ToHaveTextAsync("#1188EE");
@@ -163,23 +164,23 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
 
         await trigger.ClickAsync();
         await Expect(panel).ToBeVisibleAsync();
-        await page.Locator("#cp-draft .flare-colorpicker__preset[title='#00FF00']").ClickAsync();
+        await page.Locator($"#cp-draft .{Css.Classes.Colorpicker.Preset}[title='#00FF00']").ClickAsync();
         await Expect(label).ToHaveTextAsync("#00FF00");
         await Expect(value).ToHaveTextAsync("#1188ee");
-        await page.Locator("#cp-draft .flare-colorpicker__actions button").Nth(0).ClickAsync();
+        await actions.Nth(0).ClickAsync();
         await Expect(panel).ToHaveCountAsync(0);
         await Expect(label).ToHaveTextAsync("#1188EE");
         await Expect(value).ToHaveTextAsync("#1188ee");
 
         await trigger.ClickAsync();
-        await page.Locator("#cp-draft .flare-colorpicker__preset[title='#00FF00']").ClickAsync();
-        await page.Locator("#cp-draft .flare-colorpicker__actions button").Nth(1).ClickAsync();
+        await page.Locator($"#cp-draft .{Css.Classes.Colorpicker.Preset}[title='#00FF00']").ClickAsync();
+        await actions.Nth(1).ClickAsync();
         await Expect(panel).ToHaveCountAsync(0);
         await Expect(value).ToHaveTextAsync("#00FF00");
         await Expect(label).ToHaveTextAsync("#00FF00");
 
         await trigger.ClickAsync();
-        await page.Locator("#cp-draft .flare-colorpicker__preset[title='#FF0000']").ClickAsync();
+        await page.Locator($"#cp-draft .{Css.Classes.Colorpicker.Preset}[title='#FF0000']").ClickAsync();
         await Expect(label).ToHaveTextAsync("#FF0000");
         await page.Keyboard.PressAsync("Escape");
         await Expect(panel).ToHaveCountAsync(0);
@@ -187,7 +188,7 @@ public sealed class ColorPickerTriggerTests(BrowserFixture fixture) : IClassFixt
         await Expect(label).ToHaveTextAsync("#00FF00");
 
         await trigger.ClickAsync();
-        await page.Locator("#cp-draft .flare-colorpicker__preset[title='#FF0000']").ClickAsync();
+        await page.Locator($"#cp-draft .{Css.Classes.Colorpicker.Preset}[title='#FF0000']").ClickAsync();
         await page.Mouse.ClickAsync(5, 5);
         await Expect(panel).ToHaveCountAsync(0);
         await Expect(value).ToHaveTextAsync("#00FF00");

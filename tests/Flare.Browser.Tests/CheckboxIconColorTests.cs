@@ -17,24 +17,25 @@ public sealed class CheckboxIconColorTests(BrowserFixture fixture) : IClassFixtu
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{fixture.BaseUrl}/checkbox-icon-color");
         await BrowserReady.WaitAsync(page);
-        await Expect(page.Locator("#cb-default .flare-icon")).ToBeVisibleAsync();
+        await Expect(page.Locator($"#cb-default .{Css.Classes.Icon.Root}")).ToBeVisibleAsync();
 
         var primary = await ResolveTokenAsync(page, Css.Tokens.Color.Primary);
         var secondary = await ResolveTokenAsync(page, Css.Tokens.Color.Secondary);
         var error = await ResolveTokenAsync(page, Css.Tokens.Color.Error);
         var neutral = await ResolveTokenAsync(page, Css.Tokens.Color.OnSurfaceVariant);
 
-        Assert.Equal(primary, await IconColorAsync(page, "#cb-default"));
-        Assert.Equal(neutral, await IconColorAsync(page, "#cb-default-unchecked"));
-        Assert.Equal(secondary, await IconColorAsync(page, "#cb-secondary-checked"));
-        Assert.Equal(neutral, await IconColorAsync(page, "#cb-secondary-unchecked"));
-        Assert.Equal("rgb(255, 0, 0)", await IconColorAsync(page, "#cb-custom-checked"));
-        Assert.Equal(error, await IconColorAsync(page, "#cb-explicit"));
+        var icon = $".{Css.Classes.Icon.Root}";
+        Assert.Equal(primary, await IconColorAsync(page, $"#cb-default {icon}"));
+        Assert.Equal(neutral, await IconColorAsync(page, $"#cb-default-unchecked {icon}"));
+        Assert.Equal(secondary, await IconColorAsync(page, $"#cb-secondary-checked {icon}"));
+        Assert.Equal(neutral, await IconColorAsync(page, $"#cb-secondary-unchecked {icon}"));
+        Assert.Equal("rgb(255, 0, 0)", await IconColorAsync(page, $"#cb-custom-checked {icon}"));
+        Assert.Equal(error, await IconColorAsync(page, $"#cb-explicit {icon}"));
     }
 
     private static Task<string> IconColorAsync(IPage page, string selector) =>
         page.EvaluateAsync<string>(
-            "selector => getComputedStyle(document.querySelector(selector + ' .flare-icon')).color",
+            "selector => getComputedStyle(document.querySelector(selector)).color",
             selector);
 
     private static Task<string> ResolveTokenAsync(IPage page, string token) =>
