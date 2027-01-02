@@ -1,0 +1,23 @@
+@inherits LocalizedPage
+
+<FlareStack Gap="FlareSpacing.Large">
+    <FlareChoiceGroup TValue="string" MultiSelect="true" @bind-Values="_feed" Label="@GalleryStrings.Choice_FeedLabel"
+                      Columns="2">
+        <FlareChoiceCard TValue="string" Value="@("errors")" Title="@GalleryStrings.Choice_FeedErrors"
+                         Hint="@GalleryStrings.Choice_FeedErrorsHint" />
+        <FlareChoiceCard TValue="string" Value="@("approvals")" Title="@GalleryStrings.Choice_FeedApprovals"
+                         Hint="@GalleryStrings.Choice_FeedApprovalsHint" />
+        <FlareChoiceCard TValue="string" Value="@("commits")" Title="@GalleryStrings.Choice_FeedCommits"
+                         Hint="@GalleryStrings.Choice_FinishedStage" />
+        <FlareChoiceCard TValue="string" Value="@("summary")" Title="@GalleryStrings.Choice_FeedSummary"
+                         Hint="@GalleryStrings.Choice_NotAvailableYet" Disabled="true" />
+    </FlareChoiceGroup>
+
+    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.LabelSmall">
+        @string.Format(GalleryStrings.Choice_MultiStatusFormat, _feed.Count == 0 ? GalleryStrings.Choice_None : string.Join(", ", _feed))
+    </FlareText>
+</FlareStack>
+
+@code {
+    private IReadOnlyList<string?> _feed = ["errors", "approvals"];
+}

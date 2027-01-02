@@ -1,0 +1,38 @@
+@inherits LocalizedPage
+
+<FlareChoiceGroup TValue="string" @bind-Value="_plan" Columns="2">
+    <LabelContent>
+        <FlareStack Row Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+            <FlareIconView Value="@FlareIcons.Schedule" />
+            <FlareText Typo="TypographyScale.LabelMedium">@GalleryStrings.Choice_PlanLabel</FlareText>
+        </FlareStack>
+    </LabelContent>
+
+    <ChildContent>
+        <FlareChoiceCard TValue="string" Value="@("daily")">
+            <TitleContent>
+                <FlareStack Row Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+                    <FlareIconView Value="@FlareIcons.Star" />
+                    <FlareText Typo="TypographyScale.BodyLarge">@GalleryStrings.Choice_PlanDaily</FlareText>
+                </FlareStack>
+            </TitleContent>
+            <HintContent>
+                <FlareStack Row Wrap Gap="FlareSpacing.Small" Align="FlareAlignItems.Center">
+                    <FlareText Color="FlareColor.OnSurfaceVariant" Typo="TypographyScale.BodySmall">@GalleryStrings.Choice_PlanDailyHint</FlareText>
+                    <FlareChip Label="@GalleryStrings.Choice_PlanPopular" Size="FlareSize.Xs" Variant="ChipVariant.Filled" />
+                </FlareStack>
+            </HintContent>
+        </FlareChoiceCard>
+
+        <FlareChoiceCard TValue="string" Value="@("weekly")" Title="@GalleryStrings.Choice_PlanWeekly"
+                         Hint="@GalleryStrings.Choice_PlanWeeklyHint">
+            <ChildContent>
+                <FlareText Color="FlareColor.Primary" Typo="TypographyScale.LabelSmall">@GalleryStrings.Choice_PlanSave</FlareText>
+            </ChildContent>
+        </FlareChoiceCard>
+    </ChildContent>
+</FlareChoiceGroup>
+
+@code {
+    private string? _plan = "daily";
+}

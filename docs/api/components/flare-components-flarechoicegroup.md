@@ -4,7 +4,7 @@
 
 `Flare.Components.FlareChoiceGroup`
 
-A single choice among several presented as a grid of FlareChoiceCard options - the "selectable option card" composition, where each option carries a title and a hint rather than a one-line label. The group owns the value; a card reports its title, its hint and the value it contributes, and reads the selection and the disabled state from the enclosing group.
+A choice among several presented as a grid of FlareChoiceCard options - the "selectable option card" composition, where each option carries a title and a hint rather than a one-line label. Single-select groups use radio semantics; a MultiSelect group uses checkbox semantics and raises ValuesChanged. The group owns the answer; a card reports its title, its hint and the value it contributes, and reads the selection and the disabled state from the enclosing group.
 
 ## Parameters
 
@@ -14,8 +14,12 @@ A single choice among several presented as a grid of FlareChoiceCard options - t
 | `Columns` | `int` | `3` | Parameter |  | Number of grid columns the cards are laid out in. Default 3. |
 | `Disabled` | `bool` | `false` | Parameter |  | Disables every card in the group. |
 | `Label` | `string?` | `` | Parameter |  | Visible label of the group, which also names it for assistive technology. |
-| `Value` | `TValue?` | `` | Parameter |  | Currently selected value in the group. |
-| `ValueChanged` | `EventCallback<TValue?>` | `` | Callback |  | Callback invoked when the selected value changes. |
+| `LabelContent` | `RenderFragment?` | `` | Parameter |  | Markup rendered as the visible group label instead of Label. |
+| `MultiSelect` | `bool` | `false` | Parameter |  | Allows several cards to be selected at once. The cards then render native checkboxes and the group is announced as a group; the selection lives in Values and ValuesChanged instead of Value and ValueChanged. |
+| `Value` | `TValue?` | `` | Parameter |  | Currently selected value in single-select mode. Ignored when MultiSelect is true. When neither this parameter nor ValueChanged is supplied the group keeps its selection locally; otherwise the parameter is authoritative. |
+| `ValueChanged` | `EventCallback<TValue?>` | `` | Callback |  | Callback invoked when the selected value changes in single-select mode. |
+| `Values` | `IReadOnlyList<TValue?>?` | `` | Parameter |  | Selected values when MultiSelect is true. Ignored in single-select mode. When neither this parameter nor ValuesChanged is supplied the group keeps its selection locally; otherwise the parameter is authoritative. |
+| `ValuesChanged` | `EventCallback<IReadOnlyList<TValue?>>` | `` | Callback |  | Callback invoked when the multi-selection changes. The list is in the order the user picked the values: a newly selected value is appended, and deselecting removes it. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
 | `Style` | `string?` | `` | Parameter |  | Inline style string appended to the component's root element. Inherited from `FlareComponentBase`. |

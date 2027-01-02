@@ -1886,10 +1886,10 @@
     <value>Карточка-опция (Choice Card)</value>
   </data>
   <data name="Choice_Subtitle" xml:space="preserve">
-    <value>FlareChoiceGroup - сетка карточек-опций с заголовком и пояснением.</value>
+    <value>FlareChoiceGroup - сетка карточек-опций для одиночного и множественного выбора.</value>
   </data>
   <data name="Choice_Basic" xml:space="preserve">
-    <value>Три опции, две колонки и выключенная опция</value>
+    <value>Одиночный выбор: три опции, две колонки и выключенная опция</value>
   </data>
   <data name="Radio_Title" xml:space="preserve">
     <value>Группа радио (Radio Group)</value>
@@ -6749,4 +6749,22 @@
   <data name="Fab_PreviewBottomRight" xml:space="preserve"><value>Показать снизу справа</value></data>
   <data name="Fab_PreviewBottomLeft" xml:space="preserve"><value>Показать снизу слева</value></data>
   <data name="Fab_ActionClicked" xml:space="preserve"><value>Нажата плавающая кнопка</value></data>
+  <data name="Choice_Multi" xml:space="preserve"><value>Множественный выбор</value></data>
+  <data name="Choice_Custom" xml:space="preserve"><value>Пользовательское содержимое и слоты</value></data>
+  <data name="Choice_FeedLabel" xml:space="preserve"><value>Уведомлять о</value></data>
+  <data name="Choice_FeedErrors" xml:space="preserve"><value>Ошибки</value></data>
+  <data name="Choice_FeedErrorsHint" xml:space="preserve"><value>Запуск, остановившийся из-за ошибки</value></data>
+  <data name="Choice_FeedApprovals" xml:space="preserve"><value>Согласования</value></data>
+  <data name="Choice_FeedApprovalsHint" xml:space="preserve"><value>Запуск, ожидающий вашего одобрения</value></data>
+  <data name="Choice_FeedCommits" xml:space="preserve"><value>Коммиты</value></data>
+  <data name="Choice_FeedSummary" xml:space="preserve"><value>Недельная сводка</value></data>
+  <data name="Choice_MultiStatusFormat" xml:space="preserve"><value>Выбрано: {0}</value></data>
+  <data name="Choice_None" xml:space="preserve"><value>ничего</value></data>
+  <data name="Choice_PlanLabel" xml:space="preserve"><value>План доставки</value></data>
+  <data name="Choice_PlanDaily" xml:space="preserve"><value>Ежедневно</value></data>
+  <data name="Choice_PlanDailyHint" xml:space="preserve"><value>Каждое утро в 8:00</value></data>
+  <data name="Choice_PlanPopular" xml:space="preserve"><value>Популярный</value></data>
+  <data name="Choice_PlanWeekly" xml:space="preserve"><value>Еженедельно</value></data>
+  <data name="Choice_PlanWeeklyHint" xml:space="preserve"><value>Каждый понедельник одной сводкой</value></data>
+  <data name="Choice_PlanSave" xml:space="preserve"><value>Экономит 4 доставки</value></data>
 </root>

@@ -19392,5 +19392,41 @@ namespace Flare.Gallery.Resources {
         public static string Fab_PreviewBottomLeft => ResourceManager.GetString("Fab_PreviewBottomLeft", resourceCulture);
         /// <summary>Looks up the localized Fab_ActionClicked text.</summary>
         public static string Fab_ActionClicked => ResourceManager.GetString("Fab_ActionClicked", resourceCulture);
+        /// <summary>Looks up the localized Choice_Multi text.</summary>
+        public static string Choice_Multi => ResourceManager.GetString("Choice_Multi", resourceCulture);
+        /// <summary>Looks up the localized Choice_Custom text.</summary>
+        public static string Choice_Custom => ResourceManager.GetString("Choice_Custom", resourceCulture);
+        /// <summary>Looks up the localized Choice_FeedLabel text.</summary>
+        public static string Choice_FeedLabel => ResourceManager.GetString("Choice_FeedLabel", resourceCulture);
+        /// <summary>Looks up the localized Choice_FeedErrors text.</summary>
+        public static string Choice_FeedErrors => ResourceManager.GetString("Choice_FeedErrors", resourceCulture);
+        /// <summary>Looks up the localized Choice_FeedErrorsHint text.</summary>
+        public static string Choice_FeedErrorsHint => ResourceManager.GetString("Choice_FeedErrorsHint", resourceCulture);
+        /// <summary>Looks up the localized Choice_FeedApprovals text.</summary>
+        public static string Choice_FeedApprovals => ResourceManager.GetString("Choice_FeedApprovals", resourceCulture);
+        /// <summary>Looks up the localized Choice_FeedApprovalsHint text.</summary>
+        public static string Choice_FeedApprovalsHint => ResourceManager.GetString("Choice_FeedApprovalsHint", resourceCulture);
+        /// <summary>Looks up the localized Choice_FeedCommits text.</summary>
+        public static string Choice_FeedCommits => ResourceManager.GetString("Choice_FeedCommits", resourceCulture);
+        /// <summary>Looks up the localized Choice_FeedSummary text.</summary>
+        public static string Choice_FeedSummary => ResourceManager.GetString("Choice_FeedSummary", resourceCulture);
+        /// <summary>Looks up the localized Choice_MultiStatusFormat text.</summary>
+        public static string Choice_MultiStatusFormat => ResourceManager.GetString("Choice_MultiStatusFormat", resourceCulture);
+        /// <summary>Looks up the localized Choice_None text.</summary>
+        public static string Choice_None => ResourceManager.GetString("Choice_None", resourceCulture);
+        /// <summary>Looks up the localized Choice_PlanLabel text.</summary>
+        public static string Choice_PlanLabel => ResourceManager.GetString("Choice_PlanLabel", resourceCulture);
+        /// <summary>Looks up the localized Choice_PlanDaily text.</summary>
+        public static string Choice_PlanDaily => ResourceManager.GetString("Choice_PlanDaily", resourceCulture);
+        /// <summary>Looks up the localized Choice_PlanDailyHint text.</summary>
+        public static string Choice_PlanDailyHint => ResourceManager.GetString("Choice_PlanDailyHint", resourceCulture);
+        /// <summary>Looks up the localized Choice_PlanPopular text.</summary>
+        public static string Choice_PlanPopular => ResourceManager.GetString("Choice_PlanPopular", resourceCulture);
+        /// <summary>Looks up the localized Choice_PlanWeekly text.</summary>
+        public static string Choice_PlanWeekly => ResourceManager.GetString("Choice_PlanWeekly", resourceCulture);
+        /// <summary>Looks up the localized Choice_PlanWeeklyHint text.</summary>
+        public static string Choice_PlanWeeklyHint => ResourceManager.GetString("Choice_PlanWeeklyHint", resourceCulture);
+        /// <summary>Looks up the localized Choice_PlanSave text.</summary>
+        public static string Choice_PlanSave => ResourceManager.GetString("Choice_PlanSave", resourceCulture);
     }
 }

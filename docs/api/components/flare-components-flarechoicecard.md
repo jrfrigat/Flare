@@ -4,7 +4,7 @@
 
 `Flare.Components.FlareChoiceCard`
 
-One option of a FlareChoiceGroup: a card with a title, a hint and a radio control, laid out by the group. It takes its name, its selected and its disabled state from the enclosing group, so the group stays the one place the answer lives.
+One option of a FlareChoiceGroup: a card with a title, a hint and a selection control, laid out by the group. The control is a native radio in a single-select group and a native checkbox in a multi-select group. The card takes its name, selected state and disabled state from the enclosing group, so the group stays the one place the answer lives.
 
 ## Parameters
 
@@ -12,8 +12,11 @@ One option of a FlareChoiceGroup: a card with a title, a hint and a radio contro
 | --- | --- | --- | --- | --- | --- |
 | `ChildContent` | `RenderFragment?` | `` | Parameter |  | Extra markup rendered under the title and hint, for an option whose body is more than two lines. Writing it between the tags binds here. |
 | `Disabled` | `bool` | `false` | Parameter |  | Disables this card individually. |
-| `Hint` | `string?` | `` | Parameter |  | Explanatory line under the title. |
-| `Title` | `string?` | `` | Parameter |  | Title of the option. |
+| `Group` | `FlareChoiceGroupContext?` | `` | Cascading |  | The enclosing group's context, cascaded by FlareChoiceGroup; null when the card is rendered outside a group. |
+| `Hint` | `string?` | `` | Parameter |  | Explanatory line under the title. Ignored when HintContent is set. |
+| `HintContent` | `RenderFragment?` | `` | Parameter |  | Markup rendered as the option hint instead of Hint. |
+| `Title` | `string?` | `` | Parameter |  | Title of the option. Ignored when TitleContent is set. |
+| `TitleContent` | `RenderFragment?` | `` | Parameter |  | Markup rendered as the option title instead of Title. |
 | `Value` | `TValue?` | `` | Parameter |  | Value this card represents in the group. |
 | `AdditionalAttributes` | `IReadOnlyDictionary<string, object>?` | `` | Parameter |  | Additional attributes. Inherited from `FlareComponentBase`. |
 | `Class` | `string?` | `` | Parameter |  | Additional CSS class(es) appended to the component's root element. Inherited from `FlareComponentBase`. |
